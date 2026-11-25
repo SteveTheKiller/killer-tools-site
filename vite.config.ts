@@ -39,10 +39,28 @@ function bgRemovalAssets() {
   };
 }
 
+// Injects the Content-Security-Policy meta tag with hashes of the final inline scripts.
+// Build only: the dev server injects its own inline client scripts.
+function contentSecurityPolicy() {
+  return {
+    name: 'killertools-csp',
+    apply: 'build' as const,
+    transformIndexHtml: {
+      order: 'post' as const,
+      async handler(html: string) {
+        const script = new URL('./scripts/csp.mjs', import.meta.url).href;
+        const { applyCsp } = await import(script) as { applyCsp: (source: string) => string };
+        return applyCsp(html);
+      },
+    },
+  };
+}
+
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
     bgRemovalAssets(),
+    contentSecurityPolicy(),
     VueI18n({
       runtimeOnly: true,
       strictMessage: false,
