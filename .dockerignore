@@ -3,3 +3,5 @@ playwright-report
 coverage
 dist
 test-results
+*.keystore
+*.jks
