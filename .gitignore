@@ -48,8 +48,6 @@ build-out.txt
 build-err.txt
 .vite-ssg-temp/
 *.tsbuildinfo
-# Background remover files, fetched and SHA-256 checked by scripts/bg-removal-assets.mjs
-/public/bg-removal/
 
 # Scratch / temp files
 _tmp.js

@@ -23,26 +23,9 @@ import { configDefaults } from 'vitest/config';
 const baseUrl = process.env.BASE_URL ?? '/';
 vueCompiler.registerTS(() => typescript6);
 
-// Places the pinned, SHA-256 checked background remover files in public/bg-removal before
-// dev or build, so the signature tool never loads them from a third-party host.
-function bgRemovalAssets() {
-  return {
-    name: 'killertools-bg-removal-assets',
-    async buildStart() {
-      if (process.env.VITEST) {
-        return;
-      }
-      const script = new URL('./scripts/bg-removal-assets.mjs', import.meta.url).href;
-      const { ensure } = await import(script) as { ensure: (log: (message: string) => void) => Promise<number> };
-      await ensure(message => console.log(message));
-    },
-  };
-}
-
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    bgRemovalAssets(),
     VueI18n({
       runtimeOnly: true,
       strictMessage: false,
@@ -164,7 +147,7 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/store\//, /^\/api\//],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        globIgnores: ['**/*.wasm', '**/ort-*', 'bg-removal/**'],
+        globIgnores: ['**/*.wasm', '**/ort-*'],
       },
       manifest: {
         name: 'Killer Tools',

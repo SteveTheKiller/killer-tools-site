@@ -2,8 +2,6 @@
 import { removeBackground } from '@imgly/background-removal';
 import SignaturePad from 'signature_pad';
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
-import bgRemovalAssets from './bg-removal-assets.json';
-import { withVerifiedAssets } from './verified-assets';
 
 type Mode = 'draw' | 'removebg';
 
@@ -174,9 +172,7 @@ async function runRemoveBackground() {
     const blob = await response.blob();
 
     processingStatus.value = t('tools.signature-creator.ui.removingBackgroundStatus');
-    const publicPath = new URL(`${import.meta.env.BASE_URL}bg-removal/${bgRemovalAssets.version}/`, location.origin).href;
-    const resultBlob = await withVerifiedAssets(bgRemovalAssets.files, publicPath, () => removeBackground(blob, {
-      publicPath,
+    const resultBlob = await removeBackground(blob, {
       progress: (key: string, current: number, total: number) => {
         if (key.includes('inference') || key.includes('compute')) {
           const pct = total > 0 ? Math.round((current / total) * 100) : 0;
@@ -187,7 +183,7 @@ async function runRemoveBackground() {
           processingStatus.value = t('tools.signature-creator.ui.downloadingModelPercentStatus', { pct });
         }
       },
-    }));
+    });
 
     if (resultImage.value) {
       URL.revokeObjectURL(resultImage.value);
