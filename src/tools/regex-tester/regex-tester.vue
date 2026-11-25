@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import type { ShadowRootExpose } from 'vue-shadow-dom';
 import { render } from '@regexper/render';
-import RandExp from 'randexp';
 import { useQueryParamOrStorage } from '@/composable/queryParams';
 import { useValidation } from '@/composable/validation';
 import { matchRegex } from './regex-tester.service';
 
 const { t } = useI18n();
 
-const regex = useQueryParamOrStorage({ name: 'regex', storageName: 'regex-tester:regex', defaultValue: '' });
+const regex = useQueryParamOrStorage({ name: 'regex', storageName: 'regex-tester:regex', defaultValue: '', persistQuery: false });
 const text = ref('');
 const global = ref(true);
 const ignoreCase = ref(false);
@@ -61,15 +60,48 @@ const results = computed(() => {
   }
 });
 
-const sample = computed(() => {
-  try {
-    const randexp = new RandExp(new RegExp(regex.value.replace(/\(\?<[^>]*>/g, '(?:')));
-    return randexp.gen();
+// The sample is built off the main thread so a pathological pattern can only stall the Worker,
+// which is dropped after SAMPLE_TIMEOUT_MS.
+const SAMPLE_TIMEOUT_MS = 1000;
+const sample = ref('');
+let sampleWorker: Worker | undefined;
+let sampleTimer: ReturnType<typeof setTimeout> | undefined;
+let sampleRequest = 0;
+
+function stopSampleWorker() {
+  clearTimeout(sampleTimer);
+  sampleWorker?.terminate();
+  sampleWorker = undefined;
+}
+
+watch(regex, (pattern) => {
+  const id = ++sampleRequest;
+  clearTimeout(sampleTimer);
+  if (!pattern) {
+    sample.value = '';
+    return;
   }
-  catch {
-    return '';
+  if (!sampleWorker) {
+    sampleWorker = new Worker(new URL('./regex-sample.worker.ts', import.meta.url), { type: 'module' });
+    sampleWorker.onmessage = ({ data }: MessageEvent<{ id: number, sample: string }>) => {
+      if (data.id === sampleRequest) {
+        clearTimeout(sampleTimer);
+        sample.value = data.sample;
+      }
+    };
+    sampleWorker.onerror = () => {
+      stopSampleWorker();
+      sample.value = '';
+    };
   }
-});
+  sampleTimer = setTimeout(() => {
+    stopSampleWorker();
+    sample.value = '';
+  }, SAMPLE_TIMEOUT_MS);
+  sampleWorker.postMessage({ id, pattern });
+}, { immediate: true });
+
+onBeforeUnmount(stopSampleWorker);
 
 watchEffect(
   async () => {
