@@ -143,6 +143,8 @@ export default defineConfig({
       strategies: 'generateSW',
       workbox: {
         navigateFallback: '/index.html',
+        // /store/ and /api/ belong to Workers on this zone; the app shell must never answer them.
+        navigateFallbackDenylist: [/^\/store\//, /^\/api\//],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         globIgnores: ['**/*.wasm', '**/ort-*'],
