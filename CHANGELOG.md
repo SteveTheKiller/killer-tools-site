@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Updated tiptap, slugify, jsdom, randexp, country-code-lookup and vite-plugin-sitemap, and removed three type stubs whose packages now ship their own types.
 - Updated the ESLint config to version 10.
 - Removed the unused composerize-ts package, which carried ip-address and deepmerge-ts advisories.
+- The local MCP server's file tools only read and write inside `KILLERTOOLS_FILE_ROOT`, or the server's working directory when that is unset, and they now carry read-only and destructive hints for MCP clients.
 - Regex Tester builds its sample in a background worker with a one second limit, skips patterns whose sample could pass 10,000 characters, and no longer saves a pattern that arrived in a link until you edit it.
 - CVE Lookup links a reference only when it is an http or https URL, and shows any other value as plain text.
 - The Store download Worker now serves the Store build when a Store file name is requested, instead of the regular installer.

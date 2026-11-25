@@ -6,8 +6,9 @@ import { mkdtemp, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
-const child = spawn(process.argv[3] ?? process.execPath, [process.argv[2] ?? 'dist/killermcp.mjs'], { cwd: process.argv[4] ?? new URL('..', import.meta.url), stdio: ['pipe', 'pipe', 'pipe'] });
+const child = spawn(process.argv[3] ?? process.execPath, [process.argv[2] ?? 'dist/killermcp.mjs'], { cwd: process.argv[4] ?? new URL('..', import.meta.url), env: { ...process.env, KILLERTOOLS_FILE_ROOT: tmpdir() }, stdio: ['pipe', 'pipe', 'pipe'] });
 let nextId = 1;
 const pending = new Map();
 let buffer = '';
@@ -109,6 +110,9 @@ try {
     const overwrite = await request('tools/call', { name: 'decode_file_base64_local', arguments: { path: decoded, base64: encoded.base64 } });
     assert.equal(overwrite.result.isError, true);
     assert.equal((await request('tools/call', { name: 'check_pdf_signatures_local', arguments: { path: original } })).result.isError, true);
+    const outside = await request('tools/call', { name: 'encode_file_base64_local', arguments: { path: fileURLToPath(new URL('../package.json', import.meta.url)) } });
+    assert.equal(outside.result.isError, true);
+    assert.match(outside.result.content[0].text, /outside the KillerTools file root/);
   }
   finally {
     await unlink(original);
