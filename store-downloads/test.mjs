@@ -52,6 +52,19 @@ test("each app site serves its own installer", async () => {
     });
   }
 });
+test("Store file names fetch and name the Store build, not the regular installer", async () => {
+  for (const [path, repo, file] of [["https://killerpdf.net/store/1.2.3/KillerPDF-Store.exe", "KillerPDF", "KillerPDF-Store.exe"],
+    ["https://killerbench.net/store/1.2.3/KillerBench-Store.exe", "KillerBench", "KillerBench-Store.exe"],
+    ["https://killertools.net/store/killershot/1.2.3/KillerShot-Store.exe", "KillerShot", "KillerShot-Store.exe"]]) {
+    let source;
+    const response = await handleRequest(new Request(path), async u => {
+      source = u;
+      return new Response("MZ", { headers: { "content-type": "application/octet-stream" } });
+    });
+    assert.equal(source, `https://github.com/SteveTheKiller/${repo}/releases/download/v1.2.3/${file}`);
+    assert.equal(response.headers.get("content-disposition"), `attachment; filename="${file}"`);
+  }
+});
 test("installer return codes are documented on every app site", async () => {
   for (const host of ["killerpdf.net", "killerscan.net", "killernotes.net", "killershell.net", "killendar.net", "killerbench.net"])
     assert.equal((await handleRequest(new Request(`https://${host}/store/installer-codes`))).status, 200);

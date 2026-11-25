@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Updated tiptap, slugify, jsdom, randexp, country-code-lookup and vite-plugin-sitemap, and removed three type stubs whose packages now ship their own types.
 - Updated the ESLint config to version 10.
 - Removed the unused composerize-ts package, which carried ip-address and deepmerge-ts advisories.
+- The Store download Worker now serves the Store build when a Store file name is requested, instead of the regular installer.
 
 ### Tools
 

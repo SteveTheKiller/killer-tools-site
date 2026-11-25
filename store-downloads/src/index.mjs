@@ -98,7 +98,7 @@ export async function handleRequest(request, upstreamFetch = fetch) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }
-  const origin = "https://github.com/SteveTheKiller/" + entry.repo + "/releases/download/v" + version + "/" + entry.file;
+  const origin = "https://github.com/SteveTheKiller/" + entry.repo + "/releases/download/v" + version + "/" + file;
   let upstream;
   try {
     upstream = await upstreamFetch(origin, { method: request.method, headers, redirect: "follow" });
@@ -114,7 +114,7 @@ export async function handleRequest(request, upstreamFetch = fetch) {
 
   const responseHeaders = new Headers({
     "content-type": "application/octet-stream",
-    "content-disposition": 'attachment; filename="' + entry.file + '"',
+    "content-disposition": 'attachment; filename="' + file + '"',
     "cache-control": "no-store",
     "x-content-type-options": "nosniff",
   });
