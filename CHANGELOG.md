@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Updated tiptap, slugify, jsdom, randexp, country-code-lookup and vite-plugin-sitemap, and removed three type stubs whose packages now ship their own types.
 - Updated the ESLint config to version 10.
 - Removed the unused composerize-ts package, which carried ip-address and deepmerge-ts advisories.
+- Signature Creator's background remover loads its model and onnxruntime files from killertools.net at a pinned version instead of staticimgly.com. The build refuses any file whose SHA-256 differs from the committed manifest, and the browser checks every file again before using it.
 - Moved esbuild, serialize-javascript, KaTeX, glob and minimatch to patched versions, which clears the esbuild, serialize-javascript, KaTeX, glob and minimatch advisories. esbuild is now a direct development dependency because the local MCP bundle build uses it.
 - Killer Scripts copies a command pinned to one reviewed killer-scripts commit, and the command checks the script's SHA-256 before running it.
 - The local MCP server's file tools only read and write inside `KILLERTOOLS_FILE_ROOT`, or the server's working directory when that is unset, and they now carry read-only and destructive hints for MCP clients.
