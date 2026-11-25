@@ -48,9 +48,8 @@ const authRes = await fetch(`${base}/api/auth/login`, {
   body: JSON.stringify({ username: UMAMI_USER, password: UMAMI_PASS }),
 });
 if (!authRes.ok) {
-  const body = await authRes.text();
+  // The status says enough. The response body can echo account details, so it is not logged.
   console.error(`Auth failed: ${authRes.status} ${authRes.statusText}`);
-  console.error(`Response body: ${body}`);
   process.exit(1);
 }
 const { token } = await authRes.json();
@@ -74,12 +73,14 @@ const metricsRes = await fetch(
   { headers: { Authorization: `Bearer ${token}` } },
 );
 const metricsBody = await metricsRes.text();
-console.log(`Metrics response ${metricsRes.status}: ${metricsBody.slice(0, 500)}`);
+// Status only: the body is the site's private analytics.
+console.log(`Metrics response ${metricsRes.status}`);
 if (!metricsRes.ok) {
   process.exit(1);
 }
 
 const metrics = JSON.parse(metricsBody);
+console.log(`Metrics rows: ${metrics.length}`);
 
 // ── 3. Build path → pageview map ─────────────────────────────────────────────
 // Umami returns [{ x: '/path', y: pageviewCount }, ...]
