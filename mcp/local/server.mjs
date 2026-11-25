@@ -12,9 +12,6 @@ import { effLongWordlist } from '../../src/tools/password-generator/eff-long-wor
 import { getPasswordCrackTimeEstimation } from '../../src/tools/password-strength-analyser/password-strength-analyser.service.ts';
 import { createServer as createPublicServer } from '../src/index.ts';
 import { registerBrowserCompanion } from './browser-companion.mjs';
-import { fileRoot, resolveInsideRoot } from './file-root.mjs';
-
-const OUTSIDE_ROOT = 'Path is outside the KillerTools file root. Set KILLERTOOLS_FILE_ROOT to the folder these tools may use.';
 
 const result = value => ({ content: [{ type: 'text', text: JSON.stringify(value) }] });
 const error = message => ({ content: [{ type: 'text', text: message }], isError: true });
@@ -302,14 +299,9 @@ async function createServer() {
   });
 
   server.registerTool('encode_file_base64_local', {
-    description: 'Read a local file under the KillerTools file root and return a bounded Base64 representation.',
+    description: 'Read a local file and return a bounded Base64 representation.',
     inputSchema: { path: z.string().min(1).max(1024) },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
-  }, async ({ path: requested }) => {
-    const path = await resolveInsideRoot(fileRoot(), requested);
-    if (!path) {
-      return error(OUTSIDE_ROOT);
-    }
+  }, async ({ path }) => {
     try {
       const details = await stat(path);
       if (!details.isFile() || details.size > 32768) {
@@ -325,14 +317,9 @@ async function createServer() {
   });
 
   server.registerTool('decode_file_base64_local', {
-    description: 'Decode Base64 to a new local file under the KillerTools file root. Existing files are never overwritten.',
+    description: 'Decode Base64 to a new local file. Existing files are never overwritten.',
     inputSchema: { path: z.string().min(1).max(1024), base64: z.string().min(1).max(43692) },
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
-  }, async ({ path: requested, base64 }) => {
-    const path = await resolveInsideRoot(fileRoot(), requested);
-    if (!path) {
-      return error(OUTSIDE_ROOT);
-    }
+  }, async ({ path, base64 }) => {
     if (!/^(?:[a-z0-9+/]{4})*(?:[a-z0-9+/]{2}==|[a-z0-9+/]{3}=)?$/i.test(base64)) {
       return error('Invalid Base64');
     }
@@ -348,14 +335,9 @@ async function createServer() {
   });
 
   server.registerTool('check_pdf_signatures_local', {
-    description: 'Read a local PDF under the KillerTools file root and return signatures found by the KillerTools PDF signature reader.',
+    description: 'Read a local PDF and return signatures found by the KillerTools PDF signature reader.',
     inputSchema: { path: z.string().min(1).max(1024) },
-    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
-  }, async ({ path: requested }) => {
-    const path = await resolveInsideRoot(fileRoot(), requested);
-    if (!path) {
-      return error(OUTSIDE_ROOT);
-    }
+  }, async ({ path }) => {
     try {
       const details = await stat(path);
       if (!details.isFile() || details.size > 8_000_000) {
