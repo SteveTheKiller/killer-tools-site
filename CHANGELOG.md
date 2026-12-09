@@ -50,6 +50,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Added Arabic, Hebrew, Persian, Urdu, Hindi and Indonesian, bringing the site to 28 languages across pages, tool reference catalogs, the language menu and the KillerMCP directory descriptions.
 - Arabic, Hebrew, Persian and Urdu read right to left. The sidebar, top bar, footer, menus and form controls mirror, dropdowns open under their buttons, and the KillerMCP name still reads left to right.
 - Arabic, Hebrew and Hindi text uses a proper face for its script instead of the stretched terminal monospace, while Latin words keep the terminal font.
+- The language menu uses the app landing pages' flags, so Portuguese shows Brazil to match its pt-BR text, and the Korean, Norwegian, Swedish, Slovenian and Vietnamese flags are redrawn to match.
 - The language menu keeps space between long names and their codes, and the home page sort buttons wrap under the heading instead of breaking it.
 
 ## 2026-07-04
