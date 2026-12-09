@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Công cụ trực tuyến tiện dụng cho lập trình viên và chuyên gia CNTT
+  homeDescription: Bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT. Trình chuyển đổi, trình tạo, tiện ích mạng và nhiều hơn nữa. Không quảng cáo, không theo dõi.
+  aboutTitle: Giới thiệu - Killer Tools
+  aboutDescription: "Giới thiệu về Killer Tools: bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT."
+  androidTitle: Ứng dụng Android - Killer Tools
+  androidDescription: "Killer Tools cho Android: toàn bộ bộ công cụ của killertools.net dưới dạng ứng dụng gốc. Hiện đang thử nghiệm beta kín trên Google Play và chúng tôi cần người thử nghiệm."
+  privacyTitle: Chính sách quyền riêng tư - Killer Tools
+  privacyDescription: Chính sách quyền riêng tư của Killer Tools. Không theo dõi, không cookie, không thu thập dữ liệu. Mọi xử lý của công cụ đều diễn ra trong trình duyệt của bạn.
 home:
   categories:
     newestTools: Công cụ mới nhất
@@ -211,6 +220,15 @@ tools:
       labelEquivalent: 'Tương đương:'
       symbols: Ký hiệu
       aliases: Bí danh
+      fieldDiagram: |-
+        ┌──────────── [tùy chọn] giây (0 - 59)
+        │ ┌────────── phút (0 - 59)
+        │ │ ┌──────── giờ (0 - 23)
+        │ │ │ ┌────── ngày trong tháng (1 - 31)
+        │ │ │ │ ┌──── tháng (1 - 12) HOẶC jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── ngày trong tuần (0 - 6, chủ nhật=0) HOẶC sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * lệnh
   http-status-codes:
     title: Mã trạng thái HTTP
     description: Danh sách tất cả các mã trạng thái HTTP, tên và ý nghĩa của chúng.
@@ -1715,6 +1733,8 @@ tools:
       output: KẾT QUẢ
       custom: Tùy chỉnh
   killer-modules:
+    title: Killer Modules
+    description: Các mô-đun PowerShell cho quản trị Windows và công việc hiện trường của MSP. Cài đặt từ PowerShell Gallery.
     ui:
       repo: Repo
       commands: Lệnh
@@ -1728,6 +1748,12 @@ tools:
         KillerScripts:
           description: Mọi công cụ trong repo killer-scripts, dùng được như một lệnh trong bất kỳ phiên PowerShell nào. Mỗi script được tải trực tiếp từ GitHub ngay khi bạn chạy, nên bạn luôn dùng phiên bản mới nhất, với bộ nhớ đệm cục bộ làm phương án dự phòng khi ngoại tuyến. Cả 19 công cụ đều có lệnh riêng và một alias ngắn, nên gõ urt sẽ chạy Universal Rename Tool.
           requirements: PowerShell 5.1 & 7 · Cần kết nối internet để lấy script hiện tại (bản sao lưu trong cache chạy được khi ngoại tuyến)
+  killer-notes:
+    title: KillerNotes
+    description: Sổ tay được mã hóa dành cho kỹ thuật viên. Văn bản có định dạng, ảnh nội tuyến, bảng thực thụ, tìm kiếm tức thì, SQLCipher AES-256 và chia sẻ tệp .knote.
+  killendar:
+    title: The Killendar
+    description: Lịch máy tính được mã hóa cho Windows. Chế độ xem tháng, tuần, ngày và chương trình nghị sự, danh mục màu, nhập và xuất iCalendar, cùng các cuộc hẹn nằm trong một tệp duy nhất trên máy của bạn. Không tài khoản, không đồng bộ, không telemetry.
 ui:
   diffEditor:
     originalLabel: BẢN GỐC
@@ -1760,6 +1786,8 @@ commandPalette:
   searchAriaLabel: Tìm kiếm
   searchPlaceholder: Nhập để tìm công cụ hoặc lệnh...
 components:
+  localeSelector:
+    language: Ngôn ngữ
   androidBetaBanner:
     announcement: Thông báo bản beta Android
     title: Killer Tools sắp có mặt trên Android
@@ -1782,6 +1810,20 @@ components:
     androidTooltip: Killer Tools cho Android
     androidAriaLabel: Killer Tools cho Android - tham gia bản beta
   themeDots:
+    themes:
+      dark: Tối
+      light: Sáng
+      black: Đen
+      blood: Máu
+      greed: Tham lam
+      cyanotic: Tím tái
+      ectoplasm: Ngoại chất
+      decay: Mục rữa
+      malaise: Uể oải
+      sepulchre: Hầm mộ
+      delirium: Mê sảng
+      mourning: Tang tóc
+      trashpolka: Trash Polka
     accentColor: Màu nhấn
     theme: Giao diện
     toggleThemeSwatches: Bật/tắt mẫu giao diện
@@ -1833,6 +1875,7 @@ pages:
     contactHeading: Liên hệ
     contactBody: Nếu bạn có thắc mắc về chính sách bảo mật này, bạn có thể liên hệ với chúng tôi tại
   androidApp:
+    heroAlt: Killer Tools cho Android, công cụ CNTT cho kỹ thuật viên hiện trường
     robotAttribution: Robot Android được tái tạo hoặc chỉnh sửa từ tác phẩm do Google tạo ra và chia sẻ, sử dụng theo các điều khoản mô tả trong Giấy phép Creative Commons 3.0 Attribution.
     heading: Killer Tools cho Android
     introBody1: 'Toàn bộ bộ công cụ killertools.net dưới dạng ứng dụng Android gốc: mọi công cụ, thư viện Killer Scripts, và tất cả mục yêu thích của bạn, chỉ một chạm từ màn hình chính.'
@@ -1960,6 +2003,37 @@ pages:
       intro: 'Các ví dụ này yêu cầu cài KillerMCP và ứng dụng Killer được hỗ trợ trên máy Windows. Hãy mô tả yêu cầu bằng ngôn ngữ tự nhiên; tác nhân sẽ chọn lệnh hiện có.'
       killendarNote: 'Để tạo lịch hẹn, Killendar phải đang mở và được mở khóa.'
       shortcut: 'Bạn có thể bắt đầu bất kỳ yêu cầu nào trong số này bằng {killer} thay cho tên ứng dụng. Chỉ nêu tên ứng dụng khi bạn muốn chỉ định rõ ứng dụng đó.'
+      pdf1: killerpdf gộp các tệp PDF này theo thứ tự này
+      pdf2: killerpdf tìm số hóa đơn trong tệp PDF này
+      pdf3: killer thêm lớp OCR có thể tìm kiếm vào tệp PDF này
+      pdf4: killer chuyển ghi chú KillerNotes này thành PDF
+      notes1: killernotes tìm các ghi chú của tôi về mạng văn phòng
+      notes2: killernotes tạo một ghi chú với bản tóm tắt cuộc họp này
+      notes3: killer liệt kê các ghi chú của tôi có thẻ dự án
+      notes4: killer lưu báo cáo KillerScan này thành một ghi chú
+      scan1: killerscan hiển thị chi tiết mạng cục bộ của tôi
+      scan2: killerscan quét 192.168.1.0/24 để tìm thiết bị
+      scan3: killer ping example.com và hiển thị tỷ lệ mất gói
+      scan4: killer tạo báo cáo PDF từ lần quét mạng này
+      shell1: killershell liệt kê các dịch vụ đang chạy trên máy tính này
+      shell2: killershell tìm trong C:\Docs các tệp có tên hóa đơn
+      shell3: killer hiển thị các mục mới nhất trong nhật ký Application
+      shell4: killer lưu danh sách thư mục này thành PDF
+      calendar1: killendar hiển thị các cuộc hẹn của tôi ngày mai
+      calendar2: killendar tạo cuộc hẹn lúc 9 giờ sáng mai có tên Họp nhanh buổi sáng
+      calendar3: killer hiển thị chương trình của tôi trong bảy ngày tới
+      calendar4: killer lưu chương trình tuần sau thành một ghi chú
+      bench1: killerbench tra cứu mã lỗi Windows 5
+      bench2: killerbench kiểm tra tình trạng máy tính này mà không thay đổi gì
+      bench3: killerbench chạy quét chẩn đoán chỉ đọc
+      bench4: killerbench hiển thị kết quả tác vụ chẩn đoán của tôi
+      shot1: killershot liệt kê các màn hình của tôi
+      shot2: killershot chụp ảnh màn hình của màn hình hiện tại
+      shot3: killershot hiển thị các ảnh chụp gần đây của tôi
+      shot4: killershot đọc văn bản trong hình ảnh này
+    twice:
+      title: Vì sao {km} chạy hai lần
+      body: Claude Desktop khởi động mỗi máy chủ MCP cục bộ hai lần. Một bản phục vụ các cuộc trò chuyện của chính ứng dụng, bản còn lại phục vụ các phiên Claude sử dụng máy tính này từ xa. Việc thấy hai tiến trình KillerMCP.exe dưới Claude trong Trình quản lý tác vụ là bình thường. KillerMCP không được cài đặt hai lần và không cần sửa gì cả.
     can:
       title: Nó có thể làm gì?
       intro: 'Hãy hỏi bằng ngôn ngữ tự nhiên. Agent của bạn sẽ tự khám phá các công cụ sẵn có và đầu vào của chúng, rồi gọi những công cụ cần thiết. Ví dụ, nó có thể:'

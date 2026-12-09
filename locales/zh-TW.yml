@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - 為開發人員與 IT 專業人員打造的實用線上工具
+  homeDescription: 一套免費開源的實用線上工具集合，適合開發人員、系統管理員與 IT 專業人員。包含轉換器、產生器、網路工具等。無廣告，無追蹤。
+  aboutTitle: 關於 - Killer Tools
+  aboutDescription: 關於 Killer Tools：一套免費開源的實用線上工具集合，適合開發人員、系統管理員與 IT 專業人員。
+  androidTitle: Android 應用程式 - Killer Tools
+  androidDescription: Killer Tools for Android：把 killertools.net 的整套工具箱做成原生應用程式。目前在 Google Play 進行封閉測試，正在徵求測試人員。
+  privacyTitle: 隱私權政策 - Killer Tools
+  privacyDescription: Killer Tools 隱私權政策。無追蹤，無 Cookie，不蒐集資料。所有工具的處理都在你的瀏覽器中完成。
 home:
   categories:
     newestTools: 最新工具
@@ -428,6 +437,15 @@ tools:
       labelEquivalent: '相當於:'
       symbols: 符號
       aliases: 別名
+      fieldDiagram: |-
+        ┌──────────── [選用] 秒 (0 - 59)
+        │ ┌────────── 分鐘 (0 - 59)
+        │ │ ┌──────── 小時 (0 - 23)
+        │ │ │ ┌────── 日期 (1 - 31)
+        │ │ │ │ ┌──── 月份 (1 - 12) 或 jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── 星期 (0 - 6, 星期日=0) 或 sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * 指令
   http-status-codes:
     title: HTTP 狀態碼
     description: 所有 HTTP 狀態碼的清單、名稱與意義。
@@ -1711,6 +1729,8 @@ tools:
       output: 輸出
       custom: 自訂
   killer-modules:
+    title: Killer Modules
+    description: 適用於 Windows 管理與 MSP 現場工作的 PowerShell 模組。可從 PowerShell Gallery 安裝。
     ui:
       repo: Repo
       commands: 指令
@@ -1724,6 +1744,12 @@ tools:
         KillerScripts:
           description: killer-scripts repo 中的每個工具,都能在任何 PowerShell 工作階段中當作指令使用。每次執行時都會直接從 GitHub 抓取最新版本,同時以本機快取做為離線備援。全部 19 個工具都有各自的指令與簡短別名,輸入 urt 即可執行 Universal Rename Tool。
           requirements: PowerShell 5.1 & 7 · 需要網路連線以取得最新指令碼 (快取副本可離線執行)
+  killer-notes:
+    title: KillerNotes
+    description: 專為技術人員打造的加密記事本。支援格式化文字、內嵌圖片、真正的表格、即時搜尋、SQLCipher AES-256 與 .knote 分享。
+  killendar:
+    title: The Killendar
+    description: 適用於 Windows 的加密桌面行事曆。提供月、週、日與行程檢視，支援顏色分類、iCalendar 匯入匯出，所有行程都存放在你自己電腦上的單一檔案中。無需帳號，無同步，無遙測。
 ui:
   diffEditor:
     originalLabel: 原始
@@ -1756,6 +1782,8 @@ commandPalette:
   searchAriaLabel: 搜尋
   searchPlaceholder: 輸入以搜尋工具或命令...
 components:
+  localeSelector:
+    language: 語言
   androidBetaBanner:
     announcement: Android 測試版公告
     title: Killer Tools 即將登陸 Android
@@ -1778,6 +1806,20 @@ components:
     androidTooltip: Killer Tools 安卓版
     androidAriaLabel: Killer Tools 安卓版 - 加入測試版
   themeDots:
+    themes:
+      dark: 深色
+      light: 淺色
+      black: 黑色
+      blood: 血紅
+      greed: 貪婪綠
+      cyanotic: 藍紫
+      ectoplasm: 靈質
+      decay: 腐朽
+      malaise: 倦怠
+      sepulchre: 陵墓
+      delirium: 譫妄
+      mourning: 哀悼
+      trashpolka: Trash Polka
     accentColor: 強調色
     theme: 主題
     toggleThemeSwatches: 切換主題色板
@@ -1829,6 +1871,7 @@ pages:
     contactHeading: 聯絡方式
     contactBody: 如果您對本隱私政策有任何疑問，可透過以下方式與我們聯絡：
   androidApp:
+    heroAlt: Killer Tools for Android，為現場技術人員打造的 IT 實用工具
     robotAttribution: Android 機器人圖案改編或重製自 Google 創作並分享的作品，依照 Creative Commons 3.0 姓名標示授權條款使用。
     heading: Android 版 Killer Tools
     introBody1: killertools.net 的完整工具箱現已推出原生 Android 應用程式：每個工具、Killer Scripts 指令碼庫，以及您所有的收藏，主畫面輕點即可開啟。
@@ -1956,6 +1999,34 @@ pages:
       intro: '這些範例需要在 Windows 電腦上安裝 KillerMCP 和支援的 Killer 應用程式。用自然語言描述工作，代理會選擇可用指令。'
       killendarNote: '建立行程時，Killendar 必須保持開啟且已解鎖。'
       shortcut: '這些提示詞都可以用 {killer} 開頭，不必寫應用程式名稱。只有想明確指定某個應用程式時，才需要寫出它的名稱。'
+      pdf1: killerpdf 依此順序合併這些 PDF
+      pdf2: killerpdf 在這個 PDF 中搜尋發票號碼
+      pdf3: killer 為這個 PDF 加入可搜尋的 OCR 文字層
+      pdf4: killer 把這則 KillerNotes 筆記轉成 PDF
+      notes1: killernotes 尋找我關於辦公室網路的筆記
+      notes2: killernotes 用這份會議摘要建立一則筆記
+      notes3: killer 列出標記為「專案」的筆記
+      notes4: killer 把這份 KillerScan 報告儲存為筆記
+      scan1: killerscan 顯示我的區域網路詳細資料
+      scan2: killerscan 掃描 192.168.1.0/24 中的裝置
+      scan3: killer ping example.com 並顯示封包遺失率
+      scan4: killer 根據這次網路掃描產生 PDF 報告
+      shell1: killershell 列出這台電腦上正在執行的服務
+      shell2: killershell 在 C:\Docs 中搜尋名稱為發票的檔案
+      shell3: killer 顯示 Application 記錄檔的最新項目
+      shell4: killer 把這個目錄清單儲存為 PDF
+      calendar1: killendar 顯示我明天的行程
+      calendar2: killendar 建立明天上午 9 點的行程，名稱為晨會
+      calendar3: killer 顯示我未來七天的行程表
+      calendar4: killer 把下週的行程表儲存為筆記
+      bench1: killerbench 查詢 Windows 錯誤碼 5
+      bench2: killerbench 在不做任何變更的情況下檢查這台電腦的健康狀況
+      bench3: killerbench 執行唯讀診斷掃描
+      bench4: killerbench 顯示我的診斷工作的結果
+      shot1: killershot 列出我的螢幕
+      shot2: killershot 對我目前的螢幕擷取畫面
+      shot3: killershot 顯示我最近的擷取畫面
+      shot4: killershot 讀取這張圖片中的文字
     can:
       title: 它能做什麼?
       intro: '用自然語言提問即可。你的代理會自動找出可用的工具及其輸入參數,並呼叫所需的工具。舉例來說,它可以:'

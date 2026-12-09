@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Praktiske nettverktøy for utviklere og IT-folk
+  homeDescription: En gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk. Konverterere, generatorer, nettverksverktøy og mer. Ingen reklame, ingen sporing.
+  aboutTitle: Om oss - Killer Tools
+  aboutDescription: "Om Killer Tools: en gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk."
+  androidTitle: Android-app - Killer Tools
+  androidDescription: "Killer Tools for Android: hele verktøykassen fra killertools.net som en innebygd app. Foreløpig i lukket beta på Google Play, og vi trenger testere."
+  privacyTitle: Personvernerklæring - Killer Tools
+  privacyDescription: Personvernerklæring for Killer Tools. Ingen sporing, ingen informasjonskapsler, ingen datainnsamling. All behandling i verktøyene skjer i nettleseren din.
 home:
   categories:
     newestTools: Nyeste verktøy
@@ -211,6 +220,15 @@ tools:
       labelEquivalent: 'Tilsvarende:'
       symbols: Symboler
       aliases: Aliaser
+      fieldDiagram: |-
+        ┌──────────── [valgfritt] sekunder (0 - 59)
+        │ ┌────────── minutt (0 - 59)
+        │ │ ┌──────── time (0 - 23)
+        │ │ │ ┌────── dag i måneden (1 - 31)
+        │ │ │ │ ┌──── måned (1 - 12) ELLER jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── ukedag (0 - 6, søndag=0) ELLER sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * kommando
   http-status-codes:
     title: HTTP status koder
     description: Liste over alle HTTP-statuskoder, deres navn og betydning.
@@ -1715,6 +1733,8 @@ tools:
     title: KillerShell
     description: Gratis skall for avanserte brukere. En filutforsker, en terminal og en tekstredigerer deler ett vindu, en fanelinje og et sett med taster.
   killer-modules:
+    title: Killer Modules
+    description: PowerShell-moduler for Windows-administrasjon og MSP-arbeid ute hos kunden. Installer fra PowerShell Gallery.
     ui:
       repo: Repo
       commands: Kommandoer
@@ -1728,6 +1748,12 @@ tools:
         KillerScripts:
           description: Alle verktøyene i killer-scripts repoet, tilgjengelig som en kommando i enhver PowerShell-økt. Hvert skript hentes direkte fra GitHub når du kjører det, så du er alltid på nyeste versjon, med en lokal buffer som reserve når du er offline. Alle 19 verktøyene får sin egen kommando og et kort alias, så det å skrive urt kjører Universal Rename Tool.
           requirements: PowerShell 5.1 & 7 · Internettilgang for å hente gjeldende skript (bufrede kopier kjører offline)
+  killer-notes:
+    title: KillerNotes
+    description: Kryptert notatblokk for teknikere. Rik tekst, bilder i teksten, ekte tabeller, umiddelbart søk, SQLCipher AES-256 og deling av .knote-filer.
+  killendar:
+    title: The Killendar
+    description: Kryptert skrivebordskalender for Windows. Måneds-, uke-, dags- og agendavisning, fargekategorier, import og eksport av iCalendar, og avtaler som ligger i én fil på din egen maskin. Ingen konto, ingen synkronisering, ingen telemetri.
 ui:
   diffEditor:
     originalLabel: ORIGINAL
@@ -1760,6 +1786,8 @@ commandPalette:
   searchAriaLabel: Søk
   searchPlaceholder: Skriv for å søke etter et verktøy eller en kommando...
 components:
+  localeSelector:
+    language: Språk
   androidBetaBanner:
     announcement: Android-beta-kunngjøring
     title: Killer Tools kommer til Android
@@ -1782,6 +1810,20 @@ components:
     androidTooltip: Killer Tools for Android
     androidAriaLabel: Killer Tools for Android - bli med i betaen
   themeDots:
+    themes:
+      dark: Mørk
+      light: Lys
+      black: Svart
+      blood: Blod
+      greed: Grådighet
+      cyanotic: Cyanotisk
+      ectoplasm: Ektoplasma
+      decay: Forfall
+      malaise: Ubehag
+      sepulchre: Gravkammer
+      delirium: Delirium
+      mourning: Sorg
+      trashpolka: Trash Polka
     accentColor: Aksentfarge
     theme: Tema
     toggleThemeSwatches: Veksle temafargeprøver
@@ -1833,6 +1875,7 @@ pages:
     contactHeading: Kontakt
     contactBody: Hvis du har spørsmål om denne personvernerklæringen, kan du kontakte oss på
   androidApp:
+    heroAlt: Killer Tools for Android, IT-verktøy for felttekniker
     robotAttribution: Android-roboten er gjengitt eller endret fra arbeid skapt og delt av Google, og brukt i henhold til vilkårene beskrevet i Creative Commons 3.0 Attribution License.
     heading: Killer Tools for Android
     introBody1: 'Hele killertools.net-verktøykassen som en native Android-app: hvert verktøy, Killer Scripts-biblioteket og alle favorittene dine, ett trykk unna fra hjemskjermen.'
@@ -1960,6 +2003,37 @@ pages:
       intro: 'Disse eksemplene krever at KillerMCP og den støttede Killer-appen er installert på Windows-maskinen. Beskriv oppgaven med vanlige ord; agenten velger en tilgjengelig kommando.'
       killendarNote: 'For å opprette avtaler må Killendar være åpen og låst opp.'
       shortcut: 'Du kan starte hvilken som helst av disse forespørslene med {killer} i stedet for appnavnet. Nevn appen bare når du vil angi den uttrykkelig.'
+      pdf1: killerpdf slå sammen disse PDF-ene i denne rekkefølgen
+      pdf2: killerpdf søk i denne PDF-en etter fakturanummer
+      pdf3: killer legg til et søkbart OCR-lag i denne PDF-en
+      pdf4: killer gjør dette KillerNotes-notatet om til en PDF
+      notes1: killernotes finn notatene mine om kontornettverket
+      notes2: killernotes opprett et notat med dette møtereferatet
+      notes3: killer list notatene mine med taggen prosjekter
+      notes4: killer lagre denne KillerScan-rapporten som et notat
+      scan1: killerscan vis detaljer om mitt lokale nettverk
+      scan2: killerscan skann 192.168.1.0/24 etter enheter
+      scan3: killer ping example.com og vis pakketap
+      scan4: killer lag en PDF-rapport av denne nettverksskanningen
+      shell1: killershell list tjenestene som kjører på denne datamaskinen
+      shell2: killershell søk i C:\Docs etter filer med navnet faktura
+      shell3: killer vis de siste oppføringene i Application-loggen
+      shell4: killer lagre denne mappelisten som PDF
+      calendar1: killendar vis avtalene mine for i morgen
+      calendar2: killendar opprett en avtale i morgen kl. 9 som heter Morgenmøte
+      calendar3: killer vis agendaen min for de neste sju dagene
+      calendar4: killer lagre neste ukes agenda som et notat
+      bench1: killerbench slå opp Windows-feilkode 5
+      bench2: killerbench sjekk tilstanden til denne datamaskinen uten å endre noe
+      bench3: killerbench kjør en skrivebeskyttet diagnoseskanning
+      bench4: killerbench vis resultatet av diagnosejobben min
+      shot1: killershot list skjermene mine
+      shot2: killershot ta et skjermbilde av gjeldende skjerm
+      shot3: killershot vis de siste opptakene mine
+      shot4: killershot les teksten i dette bildet
+    twice:
+      title: Hvorfor {km} kjører to ganger
+      body: Claude Desktop starter hver lokale MCP-server to ganger. Én kopi betjener appens egne chatter, og den andre betjener Claude-økter som bruker denne datamaskinen eksternt. Det er helt normalt å se to KillerMCP.exe-prosesser under Claude i Oppgavebehandling. KillerMCP er ikke installert to ganger, og ingenting må rettes.
     can:
       title: Hva kan den gjøre?
       intro: 'Spør i vanlig språk. Agenten din finner de tilgjengelige verktøyene og deres inndata, og kaller deretter dem den trenger. Den kan for eksempel:'

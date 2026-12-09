@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Geliştiriciler ve BT profesyonelleri için kullanışlı çevrimiçi araçlar
+  homeDescription: Geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon. Dönüştürücüler, oluşturucular, ağ araçları ve daha fazlası. Reklam yok, izleme yok.
+  aboutTitle: Hakkında - Killer Tools
+  aboutDescription: "Killer Tools hakkında: geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon."
+  androidTitle: Android Uygulaması - Killer Tools
+  androidDescription: "Android için Killer Tools: killertools.net araç kutusunun tamamı yerel bir uygulama olarak. Şu anda Google Play üzerinde kapalı beta aşamasında ve test edecek kişilere ihtiyacımız var."
+  privacyTitle: Gizlilik Politikası - Killer Tools
+  privacyDescription: Killer Tools gizlilik politikası. İzleme yok, çerez yok, veri toplama yok. Tüm araç işlemleri tarayıcınızda gerçekleşir.
 home:
   categories:
     newestTools: En yeni araçlar
@@ -428,6 +437,15 @@ tools:
       labelEquivalent: 'Eşdeğer:'
       symbols: Semboller
       aliases: Takma adlar
+      fieldDiagram: |-
+        ┌──────────── [isteğe bağlı] saniye (0 - 59)
+        │ ┌────────── dakika (0 - 59)
+        │ │ ┌──────── saat (0 - 23)
+        │ │ │ ┌────── ayın günü (1 - 31)
+        │ │ │ │ ┌──── ay (1 - 12) VEYA jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── haftanın günü (0 - 6, pazar=0) VEYA sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * komut
   http-status-codes:
     title: HTTP durum kodları
     description: Tüm HTTP durum kodlarının listesi, adları ve anlamları.
@@ -1711,6 +1729,8 @@ tools:
       output: ÇIKTI
       custom: Özel
   killer-modules:
+    title: Killer Modules
+    description: Windows yönetimi ve MSP saha işleri için PowerShell modülleri. PowerShell Gallery üzerinden yükleyin.
     ui:
       repo: Repo
       commands: Komutlar
@@ -1724,6 +1744,12 @@ tools:
         KillerScripts:
           description: killer-scripts reposundaki her araç, herhangi bir PowerShell oturumunda komut olarak kullanılabilir. Her betik çalıştırıldığı anda doğrudan GitHub'dan çekilir, böylece her zaman güncel sürümde olursunuz; çevrimdışı yedek olarak yerel bir önbellek bulunur. 19 aracın tümünün kendi komutu ve kısa bir takma adı vardır, bu yüzden urt yazmak Universal Rename Tool'u çalıştırır.
           requirements: PowerShell 5.1 & 7 · Güncel betiği almak için internet erişimi gerekir (önbelleğe alınmış kopyalar çevrimdışı çalışır)
+  killer-notes:
+    title: KillerNotes
+    description: Teknisyenler için şifreli not defteri. Zengin metin, satır içi görseller, gerçek tablolar, anında arama, SQLCipher AES-256 ve .knote paylaşımı.
+  killendar:
+    title: The Killendar
+    description: Windows için şifreli masaüstü takvimi. Ay, hafta, gün ve ajanda görünümleri, renk kategorileri, iCalendar içe ve dışa aktarma ve kendi bilgisayarınızda tek bir dosyada duran randevular. Hesap yok, eşitleme yok, telemetri yok.
 ui:
   diffEditor:
     originalLabel: ORİJİNAL
@@ -1756,6 +1782,8 @@ commandPalette:
   searchAriaLabel: Ara
   searchPlaceholder: Bir araç veya komut aramak için yazın...
 components:
+  localeSelector:
+    language: Dil
   androidBetaBanner:
     announcement: Android beta duyurusu
     title: Killer Tools Android'e geliyor
@@ -1778,6 +1806,20 @@ components:
     androidTooltip: Android için Killer Tools
     androidAriaLabel: Android için Killer Tools - beta programına katıl
   themeDots:
+    themes:
+      dark: Koyu
+      light: Açık
+      black: Siyah
+      blood: Kan
+      greed: Hırs
+      cyanotic: Siyanotik
+      ectoplasm: Ektoplazma
+      decay: Çürüme
+      malaise: Halsizlik
+      sepulchre: Kabir
+      delirium: Hezeyan
+      mourning: Yas
+      trashpolka: Trash Polka
     accentColor: Vurgu rengi
     theme: Tema
     toggleThemeSwatches: Tema örneklerini aç/kapat
@@ -1829,6 +1871,7 @@ pages:
     contactHeading: İletişim
     contactBody: 'Bu gizlilik politikasıyla ilgili sorularınız varsa bize şu adresten ulaşabilirsiniz:'
   androidApp:
+    heroAlt: Android için Killer Tools, saha teknisyenleri için BT yardımcı araçları
     robotAttribution: Android robotu, Google tarafından oluşturulup paylaşılan çalışmadan üretilmiş veya değiştirilmiştir ve Creative Commons 3.0 Attribution Lisansı'nda açıklanan koşullara göre kullanılmaktadır.
     heading: Android için Killer Tools
     introBody1: 'killertools.net araç kutusunun tamamı yerel bir Android uygulaması olarak: her araç, Killer Scripts kütüphanesi ve tüm favorileriniz, ana ekranınızdan tek dokunuşla.'
@@ -1956,6 +1999,34 @@ pages:
       intro: 'Bu örnekler için Windows bilgisayarınızda KillerMCP ve desteklenen Killer uygulaması yüklü olmalıdır. İsteğinizi doğal bir dille yazın; ajanınız kullanılabilir komutu seçer.'
       killendarNote: 'Randevu oluşturmak için Killendar açık ve kilidi kaldırılmış olmalıdır.'
       shortcut: 'Bu istemlerden herhangi birine uygulama adı yerine {killer} ile başlayabilirsiniz. Uygulamayı yalnızca özellikle belirtmek istediğinizde adıyla anın.'
+      pdf1: killerpdf bu PDF dosyalarını şu sırayla birleştir
+      pdf2: killerpdf bu PDF içinde fatura numarasını ara
+      pdf3: killer bu PDF dosyasına aranabilir bir OCR katmanı ekle
+      pdf4: killer bu KillerNotes notunu PDF yap
+      notes1: killernotes ofis ağıyla ilgili notlarımı bul
+      notes2: killernotes bu toplantı özetiyle bir not oluştur
+      notes3: killer projeler etiketli notlarımı listele
+      notes4: killer bu KillerScan raporunu not olarak kaydet
+      scan1: killerscan yerel ağımın ayrıntılarını göster
+      scan2: killerscan 192.168.1.0/24 aralığındaki cihazları tara
+      scan3: killer example.com adresine ping at ve paket kaybını göster
+      scan4: killer bu ağ taramasından bir PDF raporu oluştur
+      shell1: killershell bu bilgisayarda çalışan hizmetleri listele
+      shell2: killershell C:\Docs içinde adı fatura olan dosyaları ara
+      shell3: killer Application günlüğündeki en son kayıtları göster
+      shell4: killer bu dizin listesini PDF olarak kaydet
+      calendar1: killendar yarınki randevularımı göster
+      calendar2: killendar yarın saat 9:00 için Sabah toplantısı adlı bir randevu oluştur
+      calendar3: killer önümüzdeki yedi günün ajandasını göster
+      calendar4: killer gelecek haftanın ajandasını not olarak kaydet
+      bench1: killerbench Windows hata kodu 5 için arama yap
+      bench2: killerbench bu bilgisayarın sağlığını hiçbir şeyi değiştirmeden kontrol et
+      bench3: killerbench salt okunur bir tanılama taraması çalıştır
+      bench4: killerbench tanılama işimin sonucunu göster
+      shot1: killershot monitörlerimi listele
+      shot2: killershot geçerli monitörümün ekran görüntüsünü al
+      shot3: killershot son ekran görüntülerimi göster
+      shot4: killershot bu görseldeki metni oku
     can:
       title: Neler yapabilir?
       intro: 'Sade bir dille sorun. Ajanınız mevcut araçları ve girdilerini keşfeder, ardından ihtiyaç duyduklarını çağırır. Örneğin şunları yapabilir:'

@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - ডেভেলপার ও IT প্রফেশনালদের জন্য কাজের অনলাইন টুল
+  homeDescription: ডেভেলপার, সিসঅ্যাডমিন ও IT প্রফেশনালদের জন্য কাজের অনলাইন টুলের একটি বিনামূল্যের ওপেন সোর্স সংগ্রহ। কনভার্টার, জেনারেটর, নেটওয়ার্ক ইউটিলিটি এবং আরও অনেক কিছু। কোনো বিজ্ঞাপন নেই, কোনো ট্র্যাকিং নেই।
+  aboutTitle: সম্পর্কে - Killer Tools
+  aboutDescription: "Killer Tools সম্পর্কে: ডেভেলপার, সিসঅ্যাডমিন ও IT প্রফেশনালদের জন্য কাজের অনলাইন টুলের একটি বিনামূল্যের ওপেন সোর্স সংগ্রহ।"
+  androidTitle: Android অ্যাপ - Killer Tools
+  androidDescription: "Android-এর জন্য Killer Tools: পুরো killertools.net টুলবক্স একটি নেটিভ অ্যাপ হিসেবে। এখন Google Play-তে ক্লোজড বেটায় আছে, টেস্টার দরকার।"
+  privacyTitle: গোপনীয়তা নীতি - Killer Tools
+  privacyDescription: Killer Tools-এর গোপনীয়তা নীতি। কোনো ট্র্যাকিং নেই, কোনো কুকি নেই, কোনো ডেটা সংগ্রহ নেই। সব টুলের প্রসেসিং আপনার ব্রাউজারেই হয়।
 home:
   categories:
     newestTools: সবচেয়ে নতুন টুল
@@ -428,6 +437,15 @@ tools:
       labelEquivalent: 'সমতুল্য:'
       symbols: প্রতীকসমূহ
       aliases: উপনাম
+      fieldDiagram: |-
+        ┌──────────── [ঐচ্ছিক] সেকেন্ড (0 - 59)
+        │ ┌────────── মিনিট (0 - 59)
+        │ │ ┌──────── ঘণ্টা (0 - 23)
+        │ │ │ ┌────── মাসের দিন (1 - 31)
+        │ │ │ │ ┌──── মাস (1 - 12) অথবা jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── সপ্তাহের দিন (0 - 6, রবিবার=0) অথবা sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * কমান্ড
   http-status-codes:
     title: HTTP স্ট্যাটাস কোড
     description: সব HTTP স্ট্যাটাস কোডের তালিকা, তাদের নাম এবং অর্থ।
@@ -1711,6 +1729,8 @@ tools:
       rawPlaceholder: এখানে আপনার কাঁচা YAML পেস্ট করুন...
       prettifiedLabel: আপনার YAML এর সুবিন্যস্ত সংস্করণ
   killer-modules:
+    title: Killer Modules
+    description: Windows প্রশাসন ও MSP ফিল্ডের কাজের জন্য PowerShell মডিউল। PowerShell Gallery থেকে ইনস্টল করুন।
     ui:
       repo: রেপো
       commands: কমান্ড
@@ -1724,7 +1744,15 @@ tools:
         KillerScripts:
           description: killer-scripts রেপোর প্রতিটি টুল, যেকোনো PowerShell সেশনে একটি কমান্ড হিসেবে ব্যবহারযোগ্য। প্রতিটি স্ক্রিপ্ট চালানোর মুহূর্তে GitHub থেকে সরাসরি টেনে আনা হয়, তাই আপনি সবসময় সর্বশেষ সংস্করণে থাকেন, আর অফলাইন ব্যাকআপ হিসেবে একটি লোকাল ক্যাশ থাকে। সব ১৯টি টুলের নিজস্ব কমান্ড ও একটি ছোট alias আছে, তাই urt লিখলে Universal Rename Tool চলে।
           requirements: PowerShell 5.1 & 7 · বর্তমান স্ক্রিপ্ট আনতে ইন্টারনেট সংযোগ প্রয়োজন (ক্যাশ করা কপি অফলাইনে চলে)
+  killer-notes:
+    title: KillerNotes
+    description: টেকনিশিয়ানদের জন্য এনক্রিপ্টেড নোটপ্যাড। রিচ টেক্সট, ইনলাইন ছবি, আসল টেবিল, তাৎক্ষণিক সার্চ, SQLCipher AES-256 এবং .knote শেয়ারিং।
+  killendar:
+    title: The Killendar
+    description: Windows-এর জন্য এনক্রিপ্টেড ডেস্কটপ ক্যালেন্ডার। মাস, সপ্তাহ, দিন ও এজেন্ডা ভিউ, রঙিন ক্যাটাগরি, iCalendar ইমপোর্ট ও এক্সপোর্ট, এবং অ্যাপয়েন্টমেন্ট থাকে আপনার নিজের মেশিনের একটি ফাইলেই। কোনো অ্যাকাউন্ট নেই, কোনো সিঙ্ক নেই, কোনো টেলিমেট্রি নেই।
 components:
+  localeSelector:
+    language: ভাষা
   androidBetaBanner:
     announcement: Android বিটা ঘোষণা
     title: Killer Tools এবার Android-এ আসছে
@@ -1747,6 +1775,20 @@ components:
     androidTooltip: Android-এর জন্য Killer Tools
     androidAriaLabel: Android-এর জন্য Killer Tools, বিটাতে যোগ দিন
   themeDots:
+    themes:
+      dark: গাঢ়
+      light: হালকা
+      black: কালো
+      blood: রক্ত
+      greed: লোভ
+      cyanotic: নীলাভ
+      ectoplasm: এক্টোপ্লাজম
+      decay: ক্ষয়
+      malaise: অস্বস্তি
+      sepulchre: সমাধি
+      delirium: প্রলাপ
+      mourning: শোক
+      trashpolka: Trash Polka
     accentColor: অ্যাকসেন্ট রং
     theme: থিম
     toggleThemeSwatches: থিম সোয়াচ টগল করুন
@@ -1798,6 +1840,7 @@ pages:
     contactHeading: যোগাযোগ
     contactBody: এই গোপনীয়তা নীতি সম্পর্কে আপনার প্রশ্ন থাকলে, আপনি আমাদের সাথে যোগাযোগ করতে পারেন
   androidApp:
+    heroAlt: Android-এর জন্য Killer Tools, ফিল্ড টেকনিশিয়ানদের জন্য IT ইউটিলিটি টুল
     robotAttribution: অ্যান্ড্রয়েড রোবটটি Google দ্বারা তৈরি এবং শেয়ার করা কাজ থেকে পুনরুৎপাদিত বা পরিবর্তিত, এবং Creative Commons 3.0 Attribution License-এ বর্ণিত শর্ত অনুসারে ব্যবহৃত।
     heading: অ্যান্ড্রয়েডের জন্য KillerTools
     introBody1: 'পুরো killertools.net টুলবক্স একটি নেটিভ অ্যান্ড্রয়েড অ্যাপ হিসেবে: প্রতিটি টুল, Killer Scripts লাইব্রেরি, এবং আপনার সব পছন্দের জিনিস, আপনার হোম স্ক্রিন থেকে এক ট্যাপ দূরে।'
@@ -1925,6 +1968,34 @@ pages:
       intro: 'এই উদাহরণগুলির জন্য আপনার Windows কম্পিউটারে KillerMCP এবং সমর্থিত Killer অ্যাপ ইনস্টল থাকতে হবে। সাধারণ ভাষায় বলুন; আপনার এজেন্ট উপলব্ধ কমান্ডটি বেছে নেবে।'
       killendarNote: 'অ্যাপয়েন্টমেন্ট তৈরি করতে Killendar খোলা ও আনলক করা থাকতে হবে।'
       shortcut: 'এই প্রম্পটগুলোর যেকোনোটি অ্যাপের নামের বদলে {killer} দিয়ে শুরু করতে পারেন। নির্দিষ্ট অ্যাপকে লক্ষ্য করতে চাইলে তবেই তার নাম লিখুন।'
+      pdf1: killerpdf এই PDF-গুলো এই ক্রমে মার্জ করো
+      pdf2: killerpdf এই PDF-এ ইনভয়েস নম্বর খোঁজো
+      pdf3: killer এই PDF-এ সার্চযোগ্য OCR লেয়ার যোগ করো
+      pdf4: killer এই KillerNotes নোটটি PDF বানাও
+      notes1: killernotes অফিস নেটওয়ার্ক নিয়ে আমার নোটগুলো খোঁজো
+      notes2: killernotes এই মিটিং সারাংশ দিয়ে একটি নোট তৈরি করো
+      notes3: killer projects ট্যাগ দেওয়া আমার নোটগুলো দেখাও
+      notes4: killer এই KillerScan রিপোর্টটি নোট হিসেবে সেভ করো
+      scan1: killerscan আমার লোকাল নেটওয়ার্কের তথ্য দেখাও
+      scan2: killerscan 192.168.1.0/24 স্ক্যান করে ডিভাইস খোঁজো
+      scan3: killer example.com পিং করো এবং প্যাকেট লস দেখাও
+      scan4: killer এই নেটওয়ার্ক স্ক্যান থেকে একটি PDF রিপোর্ট বানাও
+      shell1: killershell এই কম্পিউটারে চলমান সার্ভিসগুলোর তালিকা দেখাও
+      shell2: killershell C:\Docs-এ invoice নামের ফাইল খোঁজো
+      shell3: killer Application লগের সর্বশেষ এন্ট্রিগুলো দেখাও
+      shell4: killer এই ডিরেক্টরি তালিকাটি PDF হিসেবে সেভ করো
+      calendar1: killendar আগামীকালের জন্য আমার অ্যাপয়েন্টমেন্ট দেখাও
+      calendar2: killendar আগামীকাল সকাল ৯টায় Morning standup নামে একটি অ্যাপয়েন্টমেন্ট তৈরি করো
+      calendar3: killer আগামী সাত দিনের আমার এজেন্ডা দেখাও
+      calendar4: killer আগামী সপ্তাহের এজেন্ডা নোট হিসেবে সেভ করো
+      bench1: killerbench Windows এরর কোড 5 খুঁজে দেখাও
+      bench2: killerbench কিছু পরিবর্তন না করে এই কম্পিউটারের স্বাস্থ্য পরীক্ষা করো
+      bench3: killerbench একটি রিড-অনলি ডায়াগনস্টিক স্ক্যান চালাও
+      bench4: killerbench আমার ডায়াগনস্টিক জবের ফলাফল দেখাও
+      shot1: killershot আমার মনিটরগুলোর তালিকা দেখাও
+      shot2: killershot আমার বর্তমান মনিটরের একটি স্ক্রিনশট নাও
+      shot3: killershot আমার সাম্প্রতিক ক্যাপচারগুলো দেখাও
+      shot4: killershot এই ছবির লেখা পড়ো
     can:
       title: এটি কী করতে পারে?
       intro: 'সাধারণ ভাষায় জিজ্ঞাসা করুন। আপনার এজেন্ট উপলব্ধ টুল এবং তাদের ইনপুট খুঁজে বের করে, তারপর যা প্রয়োজন তা কল করে। উদাহরণস্বরূপ, এটি পারে:'

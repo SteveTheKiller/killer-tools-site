@@ -2019,6 +2019,14 @@ pages:
       calendar2: killendar ustvari sestanek jutri ob 9. uri z naslovom Jutranji sestanek
       calendar3: killer prikaži moj dnevni red za naslednjih sedem dni
       calendar4: killer shrani dnevni red za naslednji teden kot beležko
+      bench1: killerbench poišči kodo napake Windows 5
+      bench2: killerbench preveri stanje tega računalnika brez kakršnih koli sprememb
+      bench3: killerbench zaženi diagnostično skeniranje samo za branje
+      bench4: killerbench pokaži rezultat mojega diagnostičnega opravila
+      shot1: killershot naštej moje monitorje
+      shot2: killershot naredi posnetek zaslona mojega trenutnega monitorja
+      shot3: killershot pokaži moje nedavne posnetke
+      shot4: killershot preberi besedilo na tej sliki
     twice:
       title: Zakaj se {km} izvaja dvakrat
       body: Claude Desktop vsak lokalni strežnik MCP zažene dvakrat. En primerek je namenjen pogovorom v aplikaciji, drugi pa sejam Claude, ki ta računalnik uporabljajo na daljavo. Dva procesa KillerMCP.exe pod aplikacijo Claude v Upravitelju opravil sta običajna. KillerMCP ni nameščen dvakrat in ničesar ni treba popravljati.

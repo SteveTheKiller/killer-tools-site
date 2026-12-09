@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Полезные онлайн-инструменты для разработчиков и IT-специалистов
+  homeDescription: Бесплатная коллекция полезных онлайн-инструментов с открытым исходным кодом для разработчиков, системных администраторов и IT-специалистов. Конвертеры, генераторы, сетевые утилиты и многое другое. Без рекламы и без слежки.
+  aboutTitle: О проекте - Killer Tools
+  aboutDescription: "О Killer Tools: бесплатная коллекция полезных онлайн-инструментов с открытым исходным кодом для разработчиков, системных администраторов и IT-специалистов."
+  androidTitle: Приложение для Android - Killer Tools
+  androidDescription: "Killer Tools для Android: весь набор инструментов killertools.net в виде нативного приложения. Сейчас идёт закрытое бета-тестирование в Google Play, нужны тестировщики."
+  privacyTitle: Политика конфиденциальности - Killer Tools
+  privacyDescription: Политика конфиденциальности Killer Tools. Без слежки, без файлов cookie, без сбора данных. Вся обработка в инструментах выполняется в вашем браузере.
 home:
   categories:
     newestTools: Новые инструменты
@@ -428,6 +437,15 @@ tools:
       labelEquivalent: 'Эквивалент:'
       symbols: Символы
       aliases: Псевдонимы
+      fieldDiagram: |-
+        ┌──────────── [необязательно] секунды (0 - 59)
+        │ ┌────────── минута (0 - 59)
+        │ │ ┌──────── час (0 - 23)
+        │ │ │ ┌────── день месяца (1 - 31)
+        │ │ │ │ ┌──── месяц (1 - 12) ИЛИ jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── день недели (0 - 6, воскресенье=0) ИЛИ sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * команда
   http-status-codes:
     title: Коды состояния HTTP
     description: Список всех кодов состояния HTTP, их названий и значений.
@@ -1711,6 +1729,8 @@ tools:
       output: РЕЗУЛЬТАТ
       custom: Другое
   killer-modules:
+    title: Killer Modules
+    description: Модули PowerShell для администрирования Windows и выездной работы MSP. Устанавливаются из PowerShell Gallery.
     ui:
       repo: Repo
       commands: Команды
@@ -1724,6 +1744,12 @@ tools:
         KillerScripts:
           description: Все инструменты из репозитория killer-scripts доступны как команда в любой сессии PowerShell. Каждый скрипт загружается напрямую с GitHub в момент запуска, поэтому у вас всегда актуальная версия, а локальный кэш служит запасным вариантом офлайн. У всех 19 инструментов есть своя команда и короткий алиас, поэтому urt запускает Universal Rename Tool.
           requirements: PowerShell 5.1 & 7 · Нужен доступ в интернет для загрузки текущего скрипта (кэшированные копии работают офлайн)
+  killer-notes:
+    title: KillerNotes
+    description: Зашифрованный блокнот для техников. Форматированный текст, встроенные изображения, настоящие таблицы, мгновенный поиск, SQLCipher AES-256 и обмен файлами .knote.
+  killendar:
+    title: The Killendar
+    description: Зашифрованный настольный календарь для Windows. Представления месяца, недели, дня и повестки, цветовые категории, импорт и экспорт iCalendar, а события хранятся в одном файле на вашем компьютере. Без учётной записи, без синхронизации, без телеметрии.
 ui:
   diffEditor:
     originalLabel: ОРИГИНАЛ
@@ -1756,6 +1782,8 @@ commandPalette:
   searchAriaLabel: Поиск
   searchPlaceholder: Введите название инструмента или команды...
 components:
+  localeSelector:
+    language: Язык
   androidBetaBanner:
     announcement: Анонс бета-версии для Android
     title: Killer Tools скоро на Android
@@ -1778,6 +1806,20 @@ components:
     androidTooltip: Killer Tools для Android
     androidAriaLabel: Killer Tools для Android - присоединиться к бета-тестированию
   themeDots:
+    themes:
+      dark: Тёмная
+      light: Светлая
+      black: Чёрная
+      blood: Кровь
+      greed: Алчность
+      cyanotic: Цианоз
+      ectoplasm: Эктоплазма
+      decay: Распад
+      malaise: Недомогание
+      sepulchre: Склеп
+      delirium: Бред
+      mourning: Траур
+      trashpolka: Trash Polka
     accentColor: Акцентный цвет
     theme: Тема
     toggleThemeSwatches: Переключить образцы темы
@@ -1829,6 +1871,7 @@ pages:
     contactHeading: Контакты
     contactBody: Если у вас есть вопросы об этой политике конфиденциальности, вы можете связаться с нами по адресу
   androidApp:
+    heroAlt: Killer Tools для Android, IT-инструменты для выездных техников
     robotAttribution: Робот Android воспроизведен или изменен на основе работы, созданной и опубликованной Google, и используется в соответствии с условиями лицензии Creative Commons 3.0 Attribution.
     heading: Killer Tools для Android
     introBody1: 'Весь набор инструментов killertools.net в виде нативного приложения для Android: каждый инструмент, библиотека Killer Scripts и все избранное - в одно касание с главного экрана.'
@@ -1956,6 +1999,34 @@ pages:
       intro: 'Для этих примеров на компьютере с Windows должны быть установлены KillerMCP и поддерживаемое приложение Killer. Опишите задачу обычными словами; агент выберет доступную команду.'
       killendarNote: 'Для создания встреч Killendar должен быть открыт и разблокирован.'
       shortcut: 'Любой из этих запросов можно начать с {killer} вместо названия приложения. Указывайте название приложения только тогда, когда хотите выбрать его явно.'
+      pdf1: killerpdf объедини эти PDF в таком порядке
+      pdf2: killerpdf найди в этом PDF номер счёта
+      pdf3: killer добавь в этот PDF слой OCR с возможностью поиска
+      pdf4: killer преврати эту заметку KillerNotes в PDF
+      notes1: killernotes найди мои заметки про сеть в офисе
+      notes2: killernotes создай заметку с итогами этой встречи
+      notes3: killer покажи мои заметки с тегом проекты
+      notes4: killer сохрани этот отчёт KillerScan как заметку
+      scan1: killerscan покажи сведения о моей локальной сети
+      scan2: killerscan просканируй 192.168.1.0/24 на наличие устройств
+      scan3: killer выполни ping example.com и покажи потерю пакетов
+      scan4: killer сделай PDF-отчёт по этому сканированию сети
+      shell1: killershell покажи службы, запущенные на этом компьютере
+      shell2: killershell найди в C:\Docs файлы с именем счёт
+      shell3: killer покажи последние записи журнала Application
+      shell4: killer сохрани этот список каталога как PDF
+      calendar1: killendar покажи мои встречи на завтра
+      calendar2: killendar создай встречу на завтра в 9:00 с названием Утренняя планёрка
+      calendar3: killer покажи мою повестку на ближайшие семь дней
+      calendar4: killer сохрани повестку на следующую неделю как заметку
+      bench1: killerbench найди код ошибки Windows 5
+      bench2: killerbench проверь состояние этого компьютера, ничего не меняя
+      bench3: killerbench запусти диагностическое сканирование только для чтения
+      bench4: killerbench покажи результат моего диагностического задания
+      shot1: killershot покажи мои мониторы
+      shot2: killershot сделай снимок текущего монитора
+      shot3: killershot покажи мои последние снимки
+      shot4: killershot прочитай текст на этом изображении
     can:
       title: Что он умеет?
       intro: 'Спрашивайте простым языком. Ваш агент сам находит доступные инструменты и их параметры, а затем вызывает нужные. Например, он может:'

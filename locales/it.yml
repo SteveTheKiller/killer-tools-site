@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Pratici strumenti online per sviluppatori e professionisti IT
+  homeDescription: Una raccolta gratuita e open source di pratici strumenti online per sviluppatori, sistemisti e professionisti IT. Convertitori, generatori, utilità di rete e altro ancora. Nessuna pubblicità, nessun tracciamento.
+  aboutTitle: Informazioni - Killer Tools
+  aboutDescription: "Informazioni su Killer Tools: una raccolta gratuita e open source di pratici strumenti online per sviluppatori, sistemisti e professionisti IT."
+  androidTitle: App Android - Killer Tools
+  androidDescription: "Killer Tools per Android: l'intera cassetta degli attrezzi di killertools.net come app nativa. Attualmente in beta chiusa su Google Play, cerchiamo tester."
+  privacyTitle: Informativa sulla privacy - Killer Tools
+  privacyDescription: Informativa sulla privacy di Killer Tools. Nessun tracciamento, nessun cookie, nessuna raccolta di dati. Tutta l'elaborazione degli strumenti avviene nel tuo browser.
 home:
   categories:
     newestTools: Strumenti più recenti
@@ -428,6 +437,15 @@ tools:
       labelEquivalent: 'Equivalente:'
       symbols: Simboli
       aliases: Alias
+      fieldDiagram: |-
+        ┌──────────── [facoltativo] secondi (0 - 59)
+        │ ┌────────── minuto (0 - 59)
+        │ │ ┌──────── ora (0 - 23)
+        │ │ │ ┌────── giorno del mese (1 - 31)
+        │ │ │ │ ┌──── mese (1 - 12) OPPURE jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── giorno della settimana (0 - 6, domenica=0) OPPURE sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * comando
   http-status-codes:
     title: Codici di stato HTTP
     description: L'elenco di tutti i codici di stato HTTP, il loro nome e il loro significato.
@@ -1711,6 +1729,8 @@ tools:
         windowsServer: Windows Server
       wrappedInScriptBlock: verrà incluso in un blocco di script
   killer-modules:
+    title: Killer Modules
+    description: Moduli PowerShell per l'amministrazione di Windows e il lavoro sul campo in MSP. Installali dalla PowerShell Gallery.
     ui:
       repo: Repo
       commands: Comandi
@@ -1724,6 +1744,12 @@ tools:
         KillerScripts:
           description: Ogni strumento del repo killer-scripts, disponibile come comando in qualsiasi sessione PowerShell. Ogni script viene scaricato direttamente da GitHub al momento dell'esecuzione, quindi hai sempre la versione più recente, con una cache locale come riserva offline. Tutti e 19 gli strumenti hanno un proprio comando e un alias breve, quindi digitare urt esegue lo Universal Rename Tool.
           requirements: PowerShell 5.1 & 7 · Accesso a internet per scaricare lo script attuale (le copie in cache funzionano offline)
+  killer-notes:
+    title: KillerNotes
+    description: Blocco note cifrato per tecnici. Testo formattato, immagini inline, vere tabelle, ricerca istantanea, SQLCipher AES-256 e condivisione di file .knote.
+  killendar:
+    title: The Killendar
+    description: Calendario desktop cifrato per Windows. Viste mese, settimana, giorno e agenda, categorie colorate, importazione ed esportazione iCalendar, e appuntamenti che restano in un unico file sul tuo computer. Nessun account, nessuna sincronizzazione, nessuna telemetria.
 ui:
   diffEditor:
     originalLabel: ORIGINALE
@@ -1756,6 +1782,8 @@ commandPalette:
   searchAriaLabel: Cerca
   searchPlaceholder: Digita per cercare uno strumento o un comando...
 components:
+  localeSelector:
+    language: Lingua
   androidBetaBanner:
     announcement: Annuncio beta Android
     title: Killer Tools sta arrivando su Android
@@ -1778,6 +1806,20 @@ components:
     androidTooltip: Killer Tools per Android
     androidAriaLabel: Killer Tools per Android - unisciti alla beta
   themeDots:
+    themes:
+      dark: Scuro
+      light: Chiaro
+      black: Nero
+      blood: Sangue
+      greed: Avidità
+      cyanotic: Cianotico
+      ectoplasm: Ectoplasma
+      decay: Decadenza
+      malaise: Malessere
+      sepulchre: Sepolcro
+      delirium: Delirio
+      mourning: Lutto
+      trashpolka: Trash Polka
     accentColor: Colore accento
     theme: Tema
     toggleThemeSwatches: Attiva/disattiva campioni tema
@@ -1829,6 +1871,7 @@ pages:
     contactHeading: Contatti
     contactBody: Se hai domande su questa informativa sulla privacy, puoi contattarci a
   androidApp:
+    heroAlt: Killer Tools per Android, utilità IT per tecnici sul campo
     robotAttribution: Il robot Android è riprodotto o modificato da un'opera creata e condivisa da Google, utilizzata secondo i termini descritti nella licenza Creative Commons 3.0 Attribution.
     heading: Killer Tools per Android
     introBody1: 'L''intero toolbox di killertools.net come app nativa per Android: ogni strumento, la libreria Killer Scripts e tutti i tuoi preferiti, a un tocco dalla schermata home.'
@@ -1956,6 +1999,34 @@ pages:
       intro: 'Questi esempi richiedono KillerMCP e l''app Killer supportata installati sul computer Windows. Descrivi la richiesta in linguaggio naturale; l''agente sceglierà il comando disponibile.'
       killendarNote: 'Per creare appuntamenti, Killendar deve essere aperto e sbloccato.'
       shortcut: 'Puoi iniziare qualsiasi richiesta con {killer} invece del nome dell''app. Indica il nome dell''app solo se vuoi specificarla esplicitamente.'
+      pdf1: killerpdf unisci questi PDF in quest'ordine
+      pdf2: killerpdf cerca il numero di fattura in questo PDF
+      pdf3: killer aggiungi a questo PDF un livello OCR ricercabile
+      pdf4: killer trasforma questa nota di KillerNotes in un PDF
+      notes1: killernotes trova le mie note sulla rete dell'ufficio
+      notes2: killernotes crea una nota con questo riepilogo della riunione
+      notes3: killer elenca le mie note con il tag projects
+      notes4: killer salva questo report di KillerScan come nota
+      scan1: killerscan mostra i dettagli della mia rete locale
+      scan2: killerscan scansiona 192.168.1.0/24 per trovare dispositivi
+      scan3: killer fai il ping di example.com e mostra la perdita di pacchetti
+      scan4: killer crea un report PDF da questa scansione di rete
+      shell1: killershell elenca i servizi in esecuzione su questo computer
+      shell2: killershell cerca in C:\Docs i file di nome invoice
+      shell3: killer mostra le ultime voci del registro Application
+      shell4: killer salva questo elenco della cartella come PDF
+      calendar1: killendar mostra i miei appuntamenti di domani
+      calendar2: killendar crea un appuntamento domani alle 9:00 chiamato Riunione del mattino
+      calendar3: killer mostra la mia agenda dei prossimi sette giorni
+      calendar4: killer salva l'agenda della prossima settimana come nota
+      bench1: killerbench cerca il codice di errore 5 di Windows
+      bench2: killerbench controlla lo stato di questo computer senza modificare nulla
+      bench3: killerbench esegui una scansione diagnostica in sola lettura
+      bench4: killerbench mostra il risultato del mio lavoro di diagnostica
+      shot1: killershot elenca i miei monitor
+      shot2: killershot fai uno screenshot del mio monitor attuale
+      shot3: killershot mostra le mie acquisizioni recenti
+      shot4: killershot leggi il testo in questa immagine
     can:
       title: Cosa può fare?
       intro: 'Chiedi in linguaggio semplice. Il tuo agente scopre gli strumenti disponibili e i loro input, poi richiama quelli di cui ha bisogno. Ad esempio, può:'

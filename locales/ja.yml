@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - 開発者とIT担当者のための便利なオンラインツール
+  homeDescription: 開発者、システム管理者、IT担当者のための便利なオンラインツールを集めた、無料のオープンソースコレクションです。変換ツール、ジェネレーター、ネットワークユーティリティなど。広告もトラッキングもありません。
+  aboutTitle: 概要 - Killer Tools
+  aboutDescription: "Killer Toolsについて: 開発者、システム管理者、IT担当者のための便利なオンラインツールを集めた、無料のオープンソースコレクションです。"
+  androidTitle: Androidアプリ - Killer Tools
+  androidDescription: "Android版Killer Tools: killertools.netのツールボックス全体をネイティブアプリで。現在Google Playでクローズドベータ中で、テスターを募集しています。"
+  privacyTitle: プライバシーポリシー - Killer Tools
+  privacyDescription: Killer Toolsのプライバシーポリシーです。トラッキングなし、Cookieなし、データ収集なし。ツールの処理はすべてブラウザー内で行われます。
 home:
   categories:
     newestTools: 新着ツール
@@ -428,6 +437,15 @@ tools:
       labelEquivalent: 相当：
       symbols: 記号
       aliases: エイリアス
+      fieldDiagram: |-
+        ┌──────────── [省略可] 秒 (0 - 59)
+        │ ┌────────── 分 (0 - 59)
+        │ │ ┌──────── 時 (0 - 23)
+        │ │ │ ┌────── 日 (1 - 31)
+        │ │ │ │ ┌──── 月 (1 - 12) または jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── 曜日 (0 - 6, 日曜=0) または sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * コマンド
   http-status-codes:
     title: HTTPステータスコード
     description: すべてのHTTPステータスコードを、その名前と意味とともに一覧表示します。
@@ -1711,6 +1729,8 @@ tools:
         windowsServer: Windows Server
       wrappedInScriptBlock: スクリプト ブロックにラップされます
   killer-modules:
+    title: Killer Modules
+    description: Windows管理とMSP現場作業のためのPowerShellモジュール集です。PowerShell Galleryからインストールできます。
     ui:
       repo: Repo
       commands: コマンド
@@ -1724,6 +1744,12 @@ tools:
         KillerScripts:
           description: killer-scripts repoのすべてのツールを、PowerShellのどのセッションでもコマンドとして使えます。各スクリプトは実行時にGitHubから直接取得されるため常に最新版になり、オフライン時はローカルキャッシュが使われます。19個すべてのツールに専用コマンドと短いエイリアスがあり、urtと入力するとUniversal Rename Toolが実行されます。
           requirements: PowerShell 5.1 & 7 · 最新スクリプト取得にはインターネット接続が必要 (キャッシュされたコピーはオフラインで動作)
+  killer-notes:
+    title: KillerNotes
+    description: 技術者向けの暗号化メモ帳です。リッチテキスト、インライン画像、本物の表、即時検索、SQLCipher AES-256、.knote共有に対応しています。
+  killendar:
+    title: The Killendar
+    description: Windows向けの暗号化デスクトップカレンダーです。月、週、日、予定リストの表示、色分けカテゴリ、iCalendarのインポートとエクスポートに対応し、予定はお使いのPC上の1つのファイルに保存されます。アカウント不要、同期なし、テレメトリなし。
 ui:
   diffEditor:
     originalLabel: オリジナル
@@ -1756,6 +1782,8 @@ commandPalette:
   searchAriaLabel: 検索
   searchPlaceholder: ツールやコマンドを検索するには入力してください...
 components:
+  localeSelector:
+    language: 言語
   androidBetaBanner:
     announcement: Androidベータのお知らせ
     title: Killer ToolsがAndroidに登場
@@ -1778,6 +1806,20 @@ components:
     androidTooltip: Android版Killer Tools
     androidAriaLabel: Android版Killer Tools - ベータに参加
   themeDots:
+    themes:
+      dark: ダーク
+      light: ライト
+      black: ブラック
+      blood: ブラッド
+      greed: グリード
+      cyanotic: シアノティック
+      ectoplasm: エクトプラズム
+      decay: ディケイ
+      malaise: マレーズ
+      sepulchre: セパルカー
+      delirium: デリリウム
+      mourning: モーニング
+      trashpolka: Trash Polka
     accentColor: アクセントカラー
     theme: テーマ
     toggleThemeSwatches: テーマスウォッチの切り替え
@@ -1829,6 +1871,7 @@ pages:
     contactHeading: お問い合わせ
     contactBody: このプライバシーポリシーについて質問がある場合は、次の連絡先までご連絡ください
   androidApp:
+    heroAlt: Android版Killer Tools、現場の技術者のためのITユーティリティツール
     robotAttribution: AndroidロボットはGoogleが作成し公開した作品を複製または改変したもので、Creative Commons 3.0 Attribution Licenseに記載された条件に従って使用しています。
     heading: Android版Killer Tools
     introBody1: killertools.netのツールボックスをまるごとネイティブAndroidアプリに。すべてのツール、Killer Scriptsライブラリ、お気に入りすべてに、ホーム画面からワンタップでアクセスできます。
@@ -1956,6 +1999,34 @@ pages:
       intro: 'これらの例を使うには、Windows コンピューターに KillerMCP と対応する Killer アプリをインストールしてください。自然な言葉で依頼すると、エージェントが利用可能なコマンドを選びます。'
       killendarNote: '予定を作成するには、Killendar を開いてロックを解除してください。'
       shortcut: 'これらのプロンプトは、アプリ名の代わりに {killer} で始められます。特定のアプリを明示的に指定したい場合だけ、アプリ名を使ってください。'
+      pdf1: killerpdf これらのPDFをこの順番で結合して
+      pdf2: killerpdf このPDFから請求書番号を検索して
+      pdf3: killer このPDFに検索可能なOCRレイヤーを追加して
+      pdf4: killer このKillerNotesのノートをPDFにして
+      notes1: killernotes オフィスネットワークに関するノートを探して
+      notes2: killernotes この会議の要約でノートを作成して
+      notes3: killer projectsタグが付いたノートを一覧表示して
+      notes4: killer このKillerScanレポートをノートとして保存して
+      scan1: killerscan ローカルネットワークの詳細を表示して
+      scan2: killerscan 192.168.1.0/24をスキャンしてデバイスを探して
+      scan3: killer example.comにpingを送ってパケットロスを表示して
+      scan4: killer このネットワークスキャンからPDFレポートを作成して
+      shell1: killershell このコンピューターで実行中のサービスを一覧表示して
+      shell2: killershell C:\Docsからinvoiceという名前のファイルを検索して
+      shell3: killer Applicationログの最新のエントリを表示して
+      shell4: killer このディレクトリの一覧をPDFとして保存して
+      calendar1: killendar 明日の予定を表示して
+      calendar2: killendar 明日の午前9時に「朝のスタンドアップ」という予定を作成して
+      calendar3: killer 今後7日間のアジェンダを表示して
+      calendar4: killer 来週のアジェンダをノートとして保存して
+      bench1: killerbench Windowsのエラーコード5を調べて
+      bench2: killerbench 何も変更せずにこのコンピューターの状態を確認して
+      bench3: killerbench 読み取り専用の診断スキャンを実行して
+      bench4: killerbench 診断ジョブの結果を表示して
+      shot1: killershot モニターを一覧表示して
+      shot2: killershot 現在のモニターのスクリーンショットを撮って
+      shot3: killershot 最近のキャプチャを表示して
+      shot4: killershot この画像のテキストを読み取って
     can:
       title: 何ができますか?
       intro: 普段の言葉で聞いてください。エージェントは利用可能なツールとその入力を検出し、必要なものを呼び出します。たとえば次のようなことができます。

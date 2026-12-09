@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Praktické online nástroje pro vývojáře a IT profesionály
+  homeDescription: Bezplatná open source sbírka praktických online nástrojů pro vývojáře, správce systémů a IT profesionály. Převodníky, generátory, síťové utility a další. Žádné reklamy, žádné sledování.
+  aboutTitle: O projektu - Killer Tools
+  aboutDescription: "O Killer Tools: bezplatná open source sbírka praktických online nástrojů pro vývojáře, správce systémů a IT profesionály."
+  androidTitle: Aplikace pro Android - Killer Tools
+  androidDescription: "Killer Tools pro Android: celá sada nástrojů z killertools.net jako nativní aplikace. Aktuálně v uzavřené betě na Google Play, hledáme testery."
+  privacyTitle: Zásady ochrany soukromí - Killer Tools
+  privacyDescription: Zásady ochrany soukromí pro Killer Tools. Žádné sledování, žádné cookies, žádný sběr dat. Veškeré zpracování v nástrojích probíhá ve vašem prohlížeči.
 home:
   categories:
     newestTools: Nejnovější nástroje
@@ -428,6 +437,15 @@ tools:
       labelEquivalent: 'Ekvivalent:'
       symbols: Symboly
       aliases: Aliasy
+      fieldDiagram: |-
+        ┌──────────── [volitelné] sekundy (0 - 59)
+        │ ┌────────── minuta (0 - 59)
+        │ │ ┌──────── hodina (0 - 23)
+        │ │ │ ┌────── den v měsíci (1 - 31)
+        │ │ │ │ ┌──── měsíc (1 - 12) NEBO jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── den v týdnu (0 - 6, neděle=0) NEBO sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * příkaz
   http-status-codes:
     title: Stavové kódy HTTP
     description: Seznam všech stavových kódů HTTP, jejich názvů a významu.
@@ -1711,6 +1729,8 @@ tools:
       rawPlaceholder: Vložte sem své nezpracované YAML...
       prettifiedLabel: Upravená verze vašeho YAML
   killer-modules:
+    title: Killer Modules
+    description: Moduly PowerShellu pro správu Windows a práci MSP v terénu. Instalujte z PowerShell Gallery.
     ui:
       repo: Repo
       commands: Příkazy
@@ -1724,7 +1744,15 @@ tools:
         KillerScripts:
           description: Každý nástroj z repozitáře killer-scripts, dostupný jako příkaz v jakékoli relaci PowerShellu. Každý skript se při spuštění stáhne přímo z GitHubu, takže máte vždy aktuální verzi, s místní cache jako záložním řešením offline. Všech 19 nástrojů má vlastní příkaz a krátký alias, takže napsáním urt spustíte Universal Rename Tool.
           requirements: PowerShell 5.1 & 7 · Přístup k internetu pro stažení aktuálního skriptu (uložené kopie fungují offline)
+  killer-notes:
+    title: KillerNotes
+    description: Šifrovaný poznámkový blok pro techniky. Formátovaný text, obrázky v textu, skutečné tabulky, okamžité vyhledávání, SQLCipher AES-256 a sdílení souborů .knote.
+  killendar:
+    title: The Killendar
+    description: Šifrovaný stolní kalendář pro Windows. Zobrazení měsíce, týdne, dne a agendy, barevné kategorie, import a export iCalendar a schůzky uložené v jediném souboru na vašem vlastním počítači. Bez účtu, bez synchronizace, bez telemetrie.
 components:
+  localeSelector:
+    language: Jazyk
   androidBetaBanner:
     announcement: Oznámení o beta verzi pro Android
     title: Killer Tools míří na Android
@@ -1747,6 +1775,20 @@ components:
     androidTooltip: Killer Tools pro Android
     androidAriaLabel: Killer Tools pro Android, přidejte se do beta programu
   themeDots:
+    themes:
+      dark: Tmavý
+      light: Světlý
+      black: Černý
+      blood: Krvavý
+      greed: Chamtivost
+      cyanotic: Cyanotický
+      ectoplasm: Ektoplazma
+      decay: Rozklad
+      malaise: Malátnost
+      sepulchre: Hrobka
+      delirium: Delirium
+      mourning: Smutek
+      trashpolka: Trash Polka
     accentColor: 'Barva zvýraznění'
     theme: Motiv
     toggleThemeSwatches: 'Přepnout vzorky motivu'
@@ -1798,6 +1840,7 @@ pages:
     contactHeading: Kontakt
     contactBody: Pokud máte dotazy ohledně těchto zásad ochrany osobních údajů, můžete nás kontaktovat na
   androidApp:
+    heroAlt: Killer Tools pro Android, IT nástroje pro techniky v terénu
     robotAttribution: Android robot je reprodukován nebo upraven z díla vytvořeného a sdíleného společností Google a používán podle podmínek licence Creative Commons 3.0 Attribution.
     heading: KillerTools pro Android
     introBody1: 'Celá sada nástrojů killertools.net jako nativní Android aplikace: každý nástroj, knihovna Killer Scripts a všechny vaše oblíbené, jedno klepnutí od plochy.'
@@ -1925,6 +1968,34 @@ pages:
       intro: 'Tyto příklady vyžadují nainstalovaný KillerMCP a podporovanou aplikaci Killer v počítači se systémem Windows. Požadavek popište běžným jazykem; agent vybere dostupný příkaz.'
       killendarNote: 'Při vytváření událostí musí být Killendar otevřený a odemčený.'
       shortcut: 'Kterýkoli z těchto požadavků můžete začít slovem {killer} místo názvu aplikace. Název aplikace uveďte jen tehdy, když ji chcete výslovně vybrat.'
+      pdf1: killerpdf spoj tyto PDF v tomto pořadí
+      pdf2: killerpdf najdi v tomto PDF číslo faktury
+      pdf3: killer přidej do tohoto PDF prohledávatelnou vrstvu OCR
+      pdf4: killer udělej z této poznámky v KillerNotes PDF
+      notes1: killernotes najdi moje poznámky o firemní síti
+      notes2: killernotes vytvoř poznámku s tímto shrnutím schůzky
+      notes3: killer zobraz moje poznámky se štítkem projects
+      notes4: killer ulož tuto zprávu z KillerScan jako poznámku
+      scan1: killerscan zobraz podrobnosti o mé místní síti
+      scan2: killerscan prohledej 192.168.1.0/24 a najdi zařízení
+      scan3: killer pošli ping na example.com a ukaž ztrátu paketů
+      scan4: killer udělej z tohoto síťového skenu PDF zprávu
+      shell1: killershell vypiš služby spuštěné na tomto počítači
+      shell2: killershell najdi v C:\Docs soubory s názvem invoice
+      shell3: killer zobraz nejnovější záznamy z protokolu Application
+      shell4: killer ulož tento výpis složky jako PDF
+      calendar1: killendar zobraz moje schůzky na zítřek
+      calendar2: killendar vytvoř na zítra v 9:00 schůzku s názvem Ranní porada
+      calendar3: killer zobraz můj program na dalších sedm dní
+      calendar4: killer ulož program na příští týden jako poznámku
+      bench1: killerbench vyhledej chybový kód Windows 5
+      bench2: killerbench zkontroluj stav tohoto počítače bez jakýchkoli změn
+      bench3: killerbench spusť diagnostický sken jen pro čtení
+      bench4: killerbench zobraz výsledek mé diagnostické úlohy
+      shot1: killershot vypiš moje monitory
+      shot2: killershot udělej snímek mého aktuálního monitoru
+      shot3: killershot zobraz moje nedávné snímky
+      shot4: killershot přečti text na tomto obrázku
     can:
       title: Co dokáže?
       intro: 'Zeptejte se běžným jazykem. Váš agent zjistí dostupné nástroje a jejich vstupy a poté zavolá ty, které potřebuje. Může například:'

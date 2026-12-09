@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Praktikus online eszközök fejlesztőknek és IT-szakembereknek
+  homeDescription: Ingyenes, nyílt forráskódú praktikus online eszközgyűjtemény fejlesztőknek, rendszergazdáknak és IT-szakembereknek. Átalakítók, generátorok, hálózati segédprogramok és még sok más. Nincsenek hirdetések, nincs követés.
+  aboutTitle: Névjegy - Killer Tools
+  aboutDescription: "A Killer Tools névjegye: ingyenes, nyílt forráskódú praktikus online eszközgyűjtemény fejlesztőknek, rendszergazdáknak és IT-szakembereknek."
+  androidTitle: Android alkalmazás - Killer Tools
+  androidDescription: "Killer Tools Androidra: a teljes killertools.net eszköztár natív alkalmazásként. Jelenleg zárt bétában a Google Play-en, tesztelőket keresünk."
+  privacyTitle: Adatvédelmi irányelvek - Killer Tools
+  privacyDescription: A Killer Tools adatvédelmi irányelvei. Nincs követés, nincsenek sütik, nincs adatgyűjtés. Az eszközök minden feldolgozása a böngészőben történik.
 home:
   categories:
     newestTools: Legújabb eszközök
@@ -428,6 +437,15 @@ tools:
       labelEquivalent: 'Egyenérték:'
       symbols: Szimbólumok
       aliases: Aliasok
+      fieldDiagram: |-
+        ┌──────────── [opcionális] másodperc (0 - 59)
+        │ ┌────────── perc (0 - 59)
+        │ │ ┌──────── óra (0 - 23)
+        │ │ │ ┌────── a hónap napja (1 - 31)
+        │ │ │ │ ┌──── hónap (1 - 12) VAGY jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── a hét napja (0 - 6, vasárnap=0) VAGY sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * parancs
   http-status-codes:
     title: HTTP állapotkódok
     description: Az összes HTTP állapotkód listája, nevükkel és jelentésükkel.
@@ -1711,6 +1729,8 @@ tools:
       rawPlaceholder: Illessze be ide a nyers YAML-t...
       prettifiedLabel: Az Ön YAML-jének formázott verziója
   killer-modules:
+    title: Killer Modules
+    description: PowerShell modulok Windows-felügyelethez és MSP terepmunkához. Telepítés a PowerShell Gallery-ből.
     ui:
       repo: Repo
       commands: Parancsok
@@ -1724,7 +1744,15 @@ tools:
         KillerScripts:
           description: A killer-scripts repo minden eszköze, parancsként elérhető bármely PowerShell munkamenetben. Minden szkript futtatáskor frissen a GitHubról töltődik le, így mindig az aktuális verzión dolgozik, helyi gyorsítótárral offline tartalékként. Mind a 19 eszköznek saját parancsa és rövid aliasa van, így az urt begépelése a Universal Rename Toolt futtatja.
           requirements: PowerShell 5.1 & 7 · Internetkapcsolat szükséges az aktuális szkript letöltéséhez (a gyorsítótárazott másolatok offline is futnak)
+  killer-notes:
+    title: KillerNotes
+    description: Titkosított jegyzettömb technikusoknak. Formázott szöveg, beágyazott képek, valódi táblázatok, azonnali keresés, SQLCipher AES-256 és .knote megosztás.
+  killendar:
+    title: The Killendar
+    description: Titkosított asztali naptár Windowshoz. Hónap, hét, nap és napirend nézet, színes kategóriák, iCalendar import és export, és a találkozók egyetlen fájlban maradnak a saját gépeden. Fiók, szinkronizálás és telemetria nélkül.
 components:
+  localeSelector:
+    language: Nyelv
   androidBetaBanner:
     announcement: 'Android beta bejelentés'
     title: A Killer Tools hamarosan Androidon is elérhető
@@ -1747,6 +1775,20 @@ components:
     androidTooltip: Killer Tools Androidra
     androidAriaLabel: Killer Tools Androidra, csatlakozz a bétához
   themeDots:
+    themes:
+      dark: Sötét
+      light: Világos
+      black: Fekete
+      blood: Vér
+      greed: Kapzsiság
+      cyanotic: Cianotikus
+      ectoplasm: Ektoplazma
+      decay: Bomlás
+      malaise: Rosszullét
+      sepulchre: Sír
+      delirium: Delírium
+      mourning: Gyász
+      trashpolka: Trash Polka
     accentColor: 'Kiemelőszín'
     theme: 'Téma'
     toggleThemeSwatches: Téma minták be- vagy kikapcsolása
@@ -1798,6 +1840,7 @@ pages:
     contactHeading: Kapcsolat
     contactBody: Ha kérdése van ezzel az adatvédelmi tájékoztatóval kapcsolatban, elérhet minket a
   androidApp:
+    heroAlt: Killer Tools Androidra, IT segédeszközök terepen dolgozó technikusoknak
     robotAttribution: Az Android robot a Google által létrehozott és megosztott munkából készült vagy módosított reprodukció, a Creative Commons 3.0 Attribution License feltételei szerint használva.
     heading: KillerTools Androidra
     introBody1: 'A teljes killertools.net eszköztár natív Android alkalmazásként: minden eszköz, a Killer Scripts könyvtár és az összes kedvenced, egyetlen érintésre a kezdőképernyőről.'
@@ -1925,6 +1968,34 @@ pages:
       intro: 'Ezekhez a példákhoz a KillerMCP és a támogatott Killer alkalmazás telepítése szükséges a Windows számítógépen. Írja le a feladatot természetes nyelven; az ügynök kiválasztja az elérhető parancsot.'
       killendarNote: 'Időpont létrehozásához a Killendarnak nyitva és feloldva kell lennie.'
       shortcut: 'Bármelyik kérést kezdheted a {killer} szóval az alkalmazás neve helyett. Csak akkor nevezd meg az alkalmazást, ha kifejezetten azt szeretnéd használni.'
+      pdf1: killerpdf fűzd össze ezeket a PDF-eket ebben a sorrendben
+      pdf2: killerpdf keresd meg a számlaszámot ebben a PDF-ben
+      pdf3: killer adj hozzá kereshető OCR réteget ehhez a PDF-hez
+      pdf4: killer készíts PDF-et ebből a KillerNotes jegyzetből
+      notes1: killernotes keresd meg az irodai hálózatról szóló jegyzeteimet
+      notes2: killernotes hozz létre jegyzetet ezzel az értekezlet-összefoglalóval
+      notes3: killer listázd a projects címkéjű jegyzeteimet
+      notes4: killer mentsd el ezt a KillerScan jelentést jegyzetként
+      scan1: killerscan mutasd a helyi hálózatom részleteit
+      scan2: killerscan vizsgáld át a 192.168.1.0/24 hálózatot eszközök után
+      scan3: killer pingeld az example.com címet és mutasd a csomagvesztést
+      scan4: killer készíts PDF jelentést ebből a hálózati vizsgálatból
+      shell1: killershell listázd az ezen a számítógépen futó szolgáltatásokat
+      shell2: killershell keress a C:\Docs mappában invoice nevű fájlokat
+      shell3: killer mutasd az Application napló legutóbbi bejegyzéseit
+      shell4: killer mentsd el ezt a könyvtárlistát PDF-ként
+      calendar1: killendar mutasd a holnapi találkozóimat
+      calendar2: killendar hozz létre holnapra 9 órára egy Reggeli megbeszélés nevű találkozót
+      calendar3: killer mutasd a következő hét napom napirendjét
+      calendar4: killer mentsd el a jövő heti napirendet jegyzetként
+      bench1: killerbench keresd ki az 5-ös Windows hibakódot
+      bench2: killerbench ellenőrizd ennek a számítógépnek az állapotát bármi módosítása nélkül
+      bench3: killerbench futtass csak olvasási módú diagnosztikai vizsgálatot
+      bench4: killerbench mutasd a diagnosztikai feladatom eredményét
+      shot1: killershot listázd a monitoraimat
+      shot2: killershot készíts képernyőképet az aktuális monitoromról
+      shot3: killershot mutasd a legutóbbi képernyőfelvételeimet
+      shot4: killershot olvasd le a szöveget ezen a képen
     can:
       title: Mit tud csinálni?
       intro: 'Kérdezzen köznyelven. Az ügynöke felfedezi az elérhető eszközöket és bemeneteiket, majd meghívja azokat, amelyekre szüksége van. Például képes:'

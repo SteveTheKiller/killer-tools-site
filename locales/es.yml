@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Herramientas online prácticas para desarrolladores y profesionales de TI
+  homeDescription: Una colección gratuita y de código abierto de herramientas online prácticas para desarrolladores, administradores de sistemas y profesionales de TI. Conversores, generadores, utilidades de red y más. Sin anuncios, sin rastreo.
+  aboutTitle: Acerca de - Killer Tools
+  aboutDescription: "Acerca de Killer Tools: una colección gratuita y de código abierto de herramientas online prácticas para desarrolladores, administradores de sistemas y profesionales de TI."
+  androidTitle: Aplicación para Android - Killer Tools
+  androidDescription: "Killer Tools para Android: toda la caja de herramientas de killertools.net como aplicación nativa. Actualmente en beta cerrada en Google Play, se buscan testers."
+  privacyTitle: Política de privacidad - Killer Tools
+  privacyDescription: Política de privacidad de Killer Tools. Sin rastreo, sin cookies, sin recopilación de datos. Todo el procesamiento de las herramientas ocurre en tu navegador.
 home:
   categories:
     newestTools: Nuevas herramientas
@@ -849,6 +858,15 @@ tools:
       labelEquivalent: 'Equivalente:'
       symbols: Símbolos
       aliases: Alias
+      fieldDiagram: |-
+        ┌──────────── [opcional] segundos (0 - 59)
+        │ ┌────────── minuto (0 - 59)
+        │ │ ┌──────── hora (0 - 23)
+        │ │ │ ┌────── día del mes (1 - 31)
+        │ │ │ │ ┌──── mes (1 - 12) O jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── día de la semana (0 - 6, domingo=0) O sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * comando
     title: Generador de crontab
     description: Valida y genera crontab y obtén la descripción legible del horario cron.
   device-information:
@@ -1715,6 +1733,8 @@ tools:
     title: KillerShell
     description: Shell gratuita para usuarios avanzados. Un explorador de archivos, una terminal y un editor de texto comparten una sola ventana, una sola barra de pestañas y un solo conjunto de teclas.
   killer-modules:
+    title: Killer Modules
+    description: Módulos de PowerShell para la administración de Windows y el trabajo de campo de MSP. Instálalos desde la PowerShell Gallery.
     ui:
       repo: Repo
       commands: Comandos
@@ -1728,7 +1748,15 @@ tools:
         KillerScripts:
           description: Todas las herramientas del repo killer-scripts, disponibles como comando en cualquier sesión de PowerShell. Cada script se descarga directo de GitHub al ejecutarlo, así que siempre tienes la versión actual, con una caché local como respaldo sin conexión. Las 19 herramientas tienen su propio comando y un alias corto, así que escribir urt ejecuta el Universal Rename Tool.
           requirements: PowerShell 5.1 & 7 · Acceso a internet para obtener el script actual (las copias en caché funcionan sin conexión)
+  killer-notes:
+    title: KillerNotes
+    description: Bloc de notas cifrado para técnicos. Texto enriquecido, imágenes en línea, tablas reales, búsqueda instantánea, SQLCipher AES-256 y uso compartido de archivos .knote.
+  killendar:
+    title: The Killendar
+    description: Calendario de escritorio cifrado para Windows. Vistas de mes, semana, día y agenda, categorías de color, importación y exportación de iCalendar, y citas que se guardan en un solo archivo en tu propio equipo. Sin cuenta, sin sincronización, sin telemetría.
 components:
+  localeSelector:
+    language: Idioma
   androidBetaBanner:
     announcement: Anuncio de la beta de Android
     title: Killer Tools llega a Android
@@ -1751,6 +1779,20 @@ components:
     androidTooltip: Killer Tools para Android
     androidAriaLabel: Killer Tools para Android, únete a la beta
   themeDots:
+    themes:
+      dark: Oscuro
+      light: Claro
+      black: Negro
+      blood: Sangre
+      greed: Codicia
+      cyanotic: Cianótico
+      ectoplasm: Ectoplasma
+      decay: Descomposición
+      malaise: Malestar
+      sepulchre: Sepulcro
+      delirium: Delirio
+      mourning: Luto
+      trashpolka: Trash Polka
     accentColor: Color de acento
     theme: Tema
     toggleThemeSwatches: Mostrar u ocultar muestras de tema
@@ -1802,6 +1844,7 @@ pages:
     contactHeading: Contacto
     contactBody: Si tienes preguntas sobre esta política de privacidad, puedes contactarnos en
   androidApp:
+    heroAlt: Killer Tools para Android, herramientas de TI para técnicos de campo
     robotAttribution: El robot de Android se reproduce o modifica a partir de un trabajo creado y compartido por Google, y se usa según los términos descritos en la Creative Commons 3.0 Attribution License.
     heading: KillerTools para Android
     introBody1: 'Toda la caja de herramientas de killertools.net como aplicación nativa de Android: cada herramienta, la biblioteca Killer Scripts y todos tus favoritos, a un toque desde tu pantalla de inicio.'
@@ -1929,6 +1972,34 @@ pages:
       intro: 'Estos ejemplos requieren KillerMCP y la aplicación Killer compatible instalados en su equipo Windows. Pida lo que necesita en lenguaje natural; su agente elegirá el comando disponible.'
       killendarNote: 'Para crear citas, Killendar debe estar abierto y desbloqueado.'
       shortcut: 'Puedes empezar cualquiera de estas solicitudes con {killer} en lugar del nombre de la aplicación. Menciona la aplicación solo cuando quieras indicarla expresamente.'
+      pdf1: killerpdf une estos PDF en este orden
+      pdf2: killerpdf busca el número de factura en este PDF
+      pdf3: killer añade una capa de OCR con búsqueda a este PDF
+      pdf4: killer convierte esta nota de KillerNotes en un PDF
+      notes1: killernotes busca mis notas sobre la red de la oficina
+      notes2: killernotes crea una nota con este resumen de la reunión
+      notes3: killer muestra mis notas con la etiqueta projects
+      notes4: killer guarda este informe de KillerScan como nota
+      scan1: killerscan muestra los detalles de mi red local
+      scan2: killerscan escanea 192.168.1.0/24 en busca de dispositivos
+      scan3: killer haz ping a example.com y muestra la pérdida de paquetes
+      scan4: killer crea un informe en PDF a partir de este escaneo de red
+      shell1: killershell lista los servicios que se ejecutan en este equipo
+      shell2: killershell busca en C:\Docs archivos llamados invoice
+      shell3: killer muestra las últimas entradas del registro Application
+      shell4: killer guarda este listado de directorio como PDF
+      calendar1: killendar muestra mis citas de mañana
+      calendar2: killendar crea una cita mañana a las 9:00 llamada Reunión diaria
+      calendar3: killer muestra mi agenda de los próximos siete días
+      calendar4: killer guarda la agenda de la próxima semana como nota
+      bench1: killerbench busca el código de error 5 de Windows
+      bench2: killerbench comprueba el estado de este equipo sin cambiar nada
+      bench3: killerbench ejecuta un escaneo de diagnóstico de solo lectura
+      bench4: killerbench muestra el resultado de mi trabajo de diagnóstico
+      shot1: killershot lista mis monitores
+      shot2: killershot haz una captura de pantalla de mi monitor actual
+      shot3: killershot muestra mis capturas recientes
+      shot4: killershot lee el texto de esta imagen
     can:
       title: ¿Qué puede hacer?
       intro: 'Pregunte en lenguaje sencillo. Su agente descubre las herramientas disponibles y sus entradas, y luego llama a las que necesita. Por ejemplo, puede:'

@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Praktische Online-Tools für Entwickler und IT-Profis
+  homeDescription: Eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis. Konverter, Generatoren, Netzwerk-Utilities und mehr. Keine Werbung, kein Tracking.
+  aboutTitle: Über uns - Killer Tools
+  aboutDescription: "Über Killer Tools: eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis."
+  androidTitle: Android-App - Killer Tools
+  androidDescription: "Killer Tools für Android: die gesamte Toolbox von killertools.net als native App. Derzeit in der geschlossenen Beta auf Google Play, Tester werden gesucht."
+  privacyTitle: Datenschutzerklärung - Killer Tools
+  privacyDescription: Datenschutzerklärung für Killer Tools. Kein Tracking, keine Cookies, keine Datenerhebung. Die gesamte Verarbeitung der Tools findet in Ihrem Browser statt.
 '404':
   notFound: 404 Nicht gefunden
   sorry: Entschuldigung, diese Seite scheint nicht zu existieren
@@ -211,6 +220,15 @@ tools:
       labelEquivalent: 'Äquivalent:'
       symbols: Symbole
       aliases: Aliase
+      fieldDiagram: |-
+        ┌──────────── [optional] Sekunden (0 - 59)
+        │ ┌────────── Minute (0 - 59)
+        │ │ ┌──────── Stunde (0 - 23)
+        │ │ │ ┌────── Tag des Monats (1 - 31)
+        │ │ │ │ ┌──── Monat (1 - 12) ODER jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── Wochentag (0 - 6, Sonntag=0) ODER sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * Befehl
   http-status-codes:
     title: HTTP-Statuscodes
     description: Liste aller HTTP-Statuscodes, ihrer Namen und ihrer Bedeutung.
@@ -1715,6 +1733,8 @@ tools:
     title: KillerShell
     description: Kostenlose Shell für Power-User. Ein Dateibrowser, ein Terminal und ein Texteditor teilen sich ein Fenster, eine Tableiste und einen Satz Tastenkürzel.
   killer-modules:
+    title: Killer Modules
+    description: PowerShell-Module für die Windows-Administration und den MSP-Außendienst. Installation über die PowerShell Gallery.
     ui:
       repo: Repo
       commands: Befehle
@@ -1728,7 +1748,15 @@ tools:
         KillerScripts:
           description: Jedes Tool aus dem killer-scripts Repo, verfügbar als Befehl in jeder PowerShell-Sitzung. Jedes Skript wird beim Ausführen direkt von GitHub geladen, sodass Sie immer die aktuelle Version haben, mit einem lokalen Cache als Offline-Fallback. Alle 19 Tools bekommen einen eigenen Befehl und einen kurzen Alias, sodass urt das Universal Rename Tool startet.
           requirements: PowerShell 5.1 & 7 · Internetzugang zum Abrufen des aktuellen Skripts (zwischengespeicherte Kopien laufen offline)
+  killer-notes:
+    title: KillerNotes
+    description: Verschlüsselter Notizblock für Techniker. Rich Text, Bilder im Text, echte Tabellen, sofortige Suche, SQLCipher AES-256 und .knote-Freigabe.
+  killendar:
+    title: The Killendar
+    description: Verschlüsselter Desktop-Kalender für Windows. Monats-, Wochen-, Tages- und Agenda-Ansicht, Farbkategorien, iCalendar-Import und -Export und Termine, die in einer einzigen Datei auf Ihrem eigenen Rechner bleiben. Kein Konto, keine Synchronisierung, keine Telemetrie.
 components:
+  localeSelector:
+    language: Sprache
   androidBetaBanner:
     announcement: Ankündigung zur Android-Betaversion
     title: Killer Tools kommt für Android
@@ -1751,6 +1779,20 @@ components:
     androidTooltip: Killer Tools für Android
     androidAriaLabel: Killer Tools für Android, der Beta beitreten
   themeDots:
+    themes:
+      dark: Dunkel
+      light: Hell
+      black: Schwarz
+      blood: Blut
+      greed: Gier
+      cyanotic: Zyanotisch
+      ectoplasm: Ektoplasma
+      decay: Verfall
+      malaise: Unwohlsein
+      sepulchre: Grabmal
+      delirium: Delirium
+      mourning: Trauer
+      trashpolka: Trash Polka
     accentColor: Akzentfarbe
     theme: Design
     toggleThemeSwatches: Design-Farbmuster umschalten
@@ -1802,6 +1844,7 @@ pages:
     contactHeading: Kontakt
     contactBody: Wenn Sie Fragen zu dieser Datenschutzerklärung haben, erreichen Sie uns unter
   androidApp:
+    heroAlt: Killer Tools für Android, IT-Hilfsprogramme für Außendiensttechniker
     robotAttribution: Der Android-Roboter wird aus Arbeiten reproduziert oder verändert, die von Google erstellt und geteilt wurden, gemäß den Bedingungen der Creative Commons 3.0 Attribution License.
     heading: 'Killer Tools für Android'
     introBody1: 'Die gesamte killertools.net-Werkzeugkiste als native Android-App: jedes Werkzeug, die Killer Scripts Bibliothek und alle Ihre Favoriten, einen Tipp vom Startbildschirm entfernt.'
@@ -1929,6 +1972,37 @@ pages:
       intro: 'Diese Beispiele erfordern KillerMCP und die unterstützte Killer-App auf Ihrem Windows-PC. Beschreiben Sie Ihre Aufgabe in Alltagssprache; Ihr Agent wählt den verfügbaren Befehl.'
       killendarNote: 'Zum Erstellen von Terminen muss Killendar geöffnet und entsperrt sein.'
       shortcut: 'Du kannst jede dieser Anfragen mit {killer} statt mit dem App-Namen beginnen. Nenne die App nur, wenn du sie ausdrücklich auswählen möchtest.'
+      pdf1: killerpdf führe diese PDFs in dieser Reihenfolge zusammen
+      pdf2: killerpdf suche in diesem PDF nach der Rechnungsnummer
+      pdf3: killer füge diesem PDF eine durchsuchbare OCR-Ebene hinzu
+      pdf4: killer mach aus dieser KillerNotes-Notiz ein PDF
+      notes1: killernotes finde meine Notizen zum Büronetzwerk
+      notes2: killernotes erstelle eine Notiz mit dieser Besprechungszusammenfassung
+      notes3: killer liste meine Notizen mit dem Tag projects auf
+      notes4: killer speichere diesen KillerScan-Bericht als Notiz
+      scan1: killerscan zeige die Details meines lokalen Netzwerks
+      scan2: killerscan scanne 192.168.1.0/24 nach Geräten
+      scan3: killer pinge example.com an und zeige den Paketverlust
+      scan4: killer erstelle aus diesem Netzwerk-Scan einen PDF-Bericht
+      shell1: killershell liste die auf diesem Computer laufenden Dienste auf
+      shell2: killershell suche in C:\Docs nach Dateien mit dem Namen invoice
+      shell3: killer zeige die neuesten Einträge im Anwendungsprotokoll
+      shell4: killer speichere diese Verzeichnisliste als PDF
+      calendar1: killendar zeige meine Termine für morgen
+      calendar2: killendar erstelle morgen um 9 Uhr einen Termin namens Morning Standup
+      calendar3: killer zeige meine Agenda für die nächsten sieben Tage
+      calendar4: killer speichere die Agenda der nächsten Woche als Notiz
+      bench1: killerbench schlage den Windows-Fehlercode 5 nach
+      bench2: killerbench prüfe den Zustand dieses Computers, ohne etwas zu verändern
+      bench3: killerbench führe einen schreibgeschützten Diagnose-Scan durch
+      bench4: killerbench zeige das Ergebnis meines Diagnoseauftrags
+      shot1: killershot liste meine Monitore auf
+      shot2: killershot mache einen Screenshot meines aktuellen Monitors
+      shot3: killershot zeige meine letzten Aufnahmen
+      shot4: killershot lies den Text in diesem Bild
+    twice:
+      title: Warum {km} zweimal läuft
+      body: Claude Desktop startet jeden lokalen MCP-Server zweimal. Eine Kopie bedient die Chats der App selbst, die andere bedient Claude-Sitzungen, die diesen Computer aus der Ferne nutzen. Zwei KillerMCP.exe-Prozesse unter Claude im Task-Manager zu sehen ist normal. KillerMCP ist nicht doppelt installiert, und es muss nichts repariert werden.
     can:
       title: Was kann es tun?
       intro: 'Fragen Sie in normaler Sprache. Ihr Agent erkennt die verfügbaren Tools und deren Eingaben und ruft dann die benötigten auf. Er kann zum Beispiel:'

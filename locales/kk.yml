@@ -1,3 +1,12 @@
+metadata:
+  homeTitle: Killer Tools - Әзірлеушілер мен IT мамандарына арналған ыңғайлы онлайн құралдар
+  homeDescription: Әзірлеушілерге, жүйе әкімшілеріне және IT мамандарына арналған ыңғайлы онлайн құралдардың тегін, ашық бастапқы кодты жинағы. Түрлендіргіштер, генераторлар, желі утилиталары және тағы басқалар. Жарнамасыз, бақылаусыз.
+  aboutTitle: Біз туралы - Killer Tools
+  aboutDescription: "Killer Tools туралы: әзірлеушілерге, жүйе әкімшілеріне және IT мамандарына арналған ыңғайлы онлайн құралдардың тегін, ашық бастапқы кодты жинағы."
+  androidTitle: Android қолданбасы - Killer Tools
+  androidDescription: "Android үшін Killer Tools: killertools.net құралдар жинағының бәрі төл қолданба ретінде. Қазір Google Play-де жабық бета сынақта, тестілеушілер қажет."
+  privacyTitle: Құпиялылық саясаты - Killer Tools
+  privacyDescription: Killer Tools құпиялылық саясаты. Бақылау жоқ, cookie жоқ, деректер жиналмайды. Құралдардың барлық өңдеуі браузеріңізде орындалады.
 home:
   categories:
     newestTools: Ең жаңа құралдар
@@ -428,6 +437,15 @@ tools:
       labelEquivalent: 'Баламасы:'
       symbols: Белгілер
       aliases: Балама атаулар
+      fieldDiagram: |-
+        ┌──────────── [міндетті емес] секунд (0 - 59)
+        │ ┌────────── минут (0 - 59)
+        │ │ ┌──────── сағат (0 - 23)
+        │ │ │ ┌────── айдың күні (1 - 31)
+        │ │ │ │ ┌──── ай (1 - 12) НЕМЕСЕ jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── аптаның күні (0 - 6, жексенбі=0) НЕМЕСЕ sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * команда
   http-status-codes:
     title: HTTP күй кодтары
     description: Барлық HTTP күй кодтарының тізімі, олардың атаулары мен мағыналары.
@@ -1711,6 +1729,8 @@ tools:
         windowsServer: Windows Server
       wrappedInScriptBlock: скрипт блогына оралады
   killer-modules:
+    title: Killer Modules
+    description: Windows әкімшілігі мен MSP далалық жұмысына арналған PowerShell модульдері. PowerShell Gallery арқылы орнатыңыз.
     ui:
       repo: Repo
       commands: Командалар
@@ -1724,6 +1744,12 @@ tools:
         KillerScripts:
           description: killer-scripts repo ішіндегі әрбір құрал кез келген PowerShell сеансында команда ретінде қолжетімді. Әрбір скрипт іске қосылған сәтте GitHub-тан тікелей алынады, сондықтан сіз әрқашан ағымдағы нұсқада боласыз, ал жергілікті кэш офлайн қосалқы нұсқа ретінде қызмет етеді. 19 құралдың бәрінде өз командасы және қысқа бүркеншік аты бар, сондықтан urt деп теру Universal Rename Tool құралын іске қосады.
           requirements: PowerShell 5.1 & 7 · Ағымдағы скриптті алу үшін интернет байланысы қажет (кэштелген көшірмелер офлайн жұмыс істейді)
+  killer-notes:
+    title: KillerNotes
+    description: Техниктерге арналған шифрланған блокнот. Пішімделген мәтін, кірістірілген суреттер, нақты кестелер, лезде іздеу, SQLCipher AES-256 және .knote бөлісу.
+  killendar:
+    title: The Killendar
+    description: Windows үшін шифрланған жұмыс үстелі күнтізбесі. Ай, апта, күн және күн тәртібі көріністері, түсті санаттар, iCalendar импорты мен экспорты және кездесулер өз компьютеріңіздегі бір файлда сақталады. Тіркелгісіз, синхрондаусыз, телеметрисіз.
 ui:
   diffEditor:
     originalLabel: ТҮПНҰСҚА
@@ -1756,6 +1782,8 @@ commandPalette:
   searchAriaLabel: Іздеу
   searchPlaceholder: Құрал немесе команданы іздеу үшін теріңіз...
 components:
+  localeSelector:
+    language: Тіл
   androidBetaBanner:
     announcement: Android бета хабарламасы
     title: Killer Tools Android-ке келеді
@@ -1778,6 +1806,20 @@ components:
     androidTooltip: Android үшін Killer Tools
     androidAriaLabel: Android үшін Killer Tools - бетаға қосылу
   themeDots:
+    themes:
+      dark: Қараңғы
+      light: Ашық
+      black: Қара
+      blood: Қан
+      greed: Ашкөздік
+      cyanotic: Цианоз
+      ectoplasm: Эктоплазма
+      decay: Ыдырау
+      malaise: Науқастық
+      sepulchre: Кесене
+      delirium: Сандырақ
+      mourning: Аза
+      trashpolka: Trash Polka
     accentColor: Екпін түсі
     theme: Тема
     toggleThemeSwatches: Тема үлгілерін ауыстыру
@@ -1829,6 +1871,7 @@ pages:
     contactHeading: Байланыс
     contactBody: 'Осы құпиялылық саясаты бойынша сұрақтарыңыз болса, бізге мына жерден хабарласа аласыз:'
   androidApp:
+    heroAlt: Android үшін Killer Tools, далада жұмыс істейтін техниктерге арналған IT утилиталары
     robotAttribution: Android роботы Google жасаған және таратқан жұмыстан көшірілген немесе өзгертілген, Creative Commons 3.0 Attribution License шарттарына сәйкес пайдаланылады.
     heading: Android үшін Killer Tools
     introBody1: 'killertools.net құралдар жинағының толығы жергілікті Android қосымшасы түрінде: барлық құралдар, Killer Scripts кітапханасы және барлық таңдаулыларыңыз, басты экраннан бір түймемен қолжетімді.'
@@ -1956,6 +1999,34 @@ pages:
       intro: 'Бұл мысалдар үшін Windows компьютерінде KillerMCP және қолдау көрсетілетін Killer қолданбасы орнатылуы керек. Тапсырманы қарапайым тілмен сипаттаңыз; агент қолжетімді пәрменді таңдайды.'
       killendarNote: 'Кездесу жасау үшін Killendar ашық және құлпы алынған болуы керек.'
       shortcut: 'Осы сұраулардың кез келгенін қолданба атауының орнына {killer} сөзінен бастай аласыз. Қолданбаны нақты көрсеткіңіз келгенде ғана оның атауын жазыңыз.'
+      pdf1: killerpdf осы PDF файлдарын осы ретпен біріктір
+      pdf2: killerpdf осы PDF ішінен шот нөмірін ізде
+      pdf3: killer осы PDF файлына іздеуге болатын OCR қабатын қос
+      pdf4: killer осы KillerNotes жазбасын PDF-ке айналдыр
+      notes1: killernotes кеңсе желісі туралы жазбаларымды тап
+      notes2: killernotes осы жиналыс қорытындысымен жазба жаса
+      notes3: killer projects тегі бар жазбаларымның тізімін көрсет
+      notes4: killer осы KillerScan есебін жазба ретінде сақта
+      scan1: killerscan жергілікті желімнің мәліметтерін көрсет
+      scan2: killerscan 192.168.1.0/24 желісін құрылғыларға сканерле
+      scan3: killer example.com адресіне ping жібер және пакет жоғалуын көрсет
+      scan4: killer осы желі сканерлеуінен PDF есеп жаса
+      shell1: killershell осы компьютерде жұмыс істеп тұрған қызметтердің тізімін көрсет
+      shell2: killershell C:\Docs ішінен invoice атты файлдарды ізде
+      shell3: killer Application журналындағы соңғы жазбаларды көрсет
+      shell4: killer осы қалта тізімін PDF ретінде сақта
+      calendar1: killendar ертеңгі кездесулерімді көрсет
+      calendar2: killendar ертең сағат 9:00-ге Таңғы жиын атты кездесу жаса
+      calendar3: killer келесі жеті күнге арналған күн тәртібімді көрсет
+      calendar4: killer келесі аптаның күн тәртібін жазба ретінде сақта
+      bench1: killerbench Windows 5 қате кодын тап
+      bench2: killerbench ештеңені өзгертпей осы компьютердің күйін тексер
+      bench3: killerbench тек оқуға арналған диагностикалық сканерлеуді іске қос
+      bench4: killerbench диагностикалық тапсырмамның нәтижесін көрсет
+      shot1: killershot мониторларымның тізімін көрсет
+      shot2: killershot ағымдағы мониторымның скриншотын түсір
+      shot3: killershot соңғы түсірілімдерімді көрсет
+      shot4: killershot осы суреттегі мәтінді оқы
     can:
       title: Ол не істей алады?
       intro: 'Қарапайым тілде сұраңыз. Агентіңіз қолжетімді құралдар мен олардың кірістерін анықтап, қажеттілерін шақырады. Мысалы, ол мыналарды істей алады:'
