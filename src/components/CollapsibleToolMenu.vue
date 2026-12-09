@@ -190,10 +190,11 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
       letter-spacing: 0.4px;
     }
     ::v-deep(.n-menu-item-content::before) {
-      left: 0;
+      /* Logical insets so the 7px gap faces the content pane in RTL too */
+      inset-inline-start: 0;
       /* 7px: pill end sits 17px from the content pane (8 box + 7 + 2 pane
          gap), matching the 17px on the left (was 13px = 23px total) */
-      right: 7px;
+      inset-inline-end: 7px;
       border-radius: 6px;
       transition: background-color 0.15s ease;
     }
@@ -203,7 +204,8 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
       position: relative;
       transition: transform 0.16s ease;
       &:hover {
-        transform: translateX(3px);
+        /* --kt-dir is -1 in right-to-left languages (App.vue) */
+        transform: translateX(calc(3px * var(--kt-dir, 1)));
       }
     }
     ::v-deep(.n-menu-item-content--selected) {
@@ -253,7 +255,7 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
       border-radius: 2px;
       position: absolute;
       top: 0;
-      left: 14px;
+      inset-inline-start: 14px;
     }
     &:hover {
       opacity: 0.5;

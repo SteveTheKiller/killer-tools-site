@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
     </n-layout>
     <!-- Statusbar: offset right by the sider width so the footer never sits
          under the sidebar (the sider runs full height to own the corner) -->
-    <div class="kt-statusbar" :style="{ marginLeft: footerLeft }">
+    <div class="kt-statusbar" :style="{ marginInlineStart: footerLeft }">
       <a class="sb-link reddit-community" href="https://www.reddit.com/r/KillerTools/" aria-label="r/KillerTools" target="_blank" rel="noopener noreferrer">
         <IconBrandReddit :size="16" :stroke-width="1.8" aria-hidden="true" />
         <span>r/KillerTools</span>
@@ -210,8 +210,9 @@ onBeforeUnmount(() => {
      menu pill reads directly against the content edge. No bottom margin:
      the statusbar text then sits 4px from the pane and 4px from the window
      edge, evenly (was 8px above / 4px below). */
-  margin: 8px 8px 0 2px;
-  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin: 8px 0 0;
+  margin-inline: 2px 8px;
+  transition: margin-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
   border-radius: 14px;
   overflow: hidden;
@@ -250,7 +251,7 @@ html:not(.dark) .content {
 /* No sidebar hugging the pane (collapsed, or drawer mode on small screens):
    match the right-side gutter so the frame reads even on both edges */
 .content.no-sider {
-  margin-left: 8px;
+  margin-inline-start: 8px;
 }
 
 /* ── Frame titlebar shell (Grunge chrome): sidebar tone + grain + frame edge ── */
@@ -318,7 +319,7 @@ html:not(.dark) .content {
   background-size: 256px 256px, 100vw 100vh;
   background-attachment: scroll, fixed;
   position: relative;
-  transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: margin-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   font-family: Consolas, monospace;
   font-size: 11px;
   color: var(--kt-rail-text, #888);
@@ -332,7 +333,7 @@ html:not(.dark) .content {
      Flex with shrink priorities: when space runs out the GPLv3/Github middle
      ellipsizes first, then the site name. "Steve the Killer" NEVER trims. */
   .sb-right {
-    margin-left: auto;
+    margin-inline-start: auto;
     margin-right: 14px;
     white-space: nowrap;
     min-width: 0;
@@ -367,7 +368,7 @@ html:not(.dark) .content {
   }
 
   .sb-xtra {
-    margin-left: 5px;
+    margin-inline-start: 5px;
   }
 
   /* Phones: the flex shrink weights above ellipsize the middle gracefully;
@@ -418,6 +419,16 @@ html:not(.dark) .content {
   background-position: bottom right;
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
   pointer-events: none;
+}
+
+/* Right to left: the grip stays in the window's bottom-right corner, so the
+   14px clearance moves from the GPLv3 group to the r/KillerTools link. */
+:global(html[dir='rtl'] .kt-statusbar .sb-right) {
+  margin-right: auto;
+  margin-left: 0;
+}
+:global(html[dir='rtl'] .kt-statusbar .reddit-community) {
+  margin-right: 14px;
 }
 
 html:not(.dark) .kt-statusbar .kt-grip {

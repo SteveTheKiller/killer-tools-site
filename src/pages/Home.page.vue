@@ -137,7 +137,7 @@ const sortedTools = computed(() => {
       <div
         class="home-all-tools-row"
         :class="{ 'home-all-tools-leading': !config.showBanner && toolStore.favoriteTools.length === 0 && toolStore.newTools.length === 0 }"
-        style="display: flex; align-items: center; gap: 12px;"
+        style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;"
       >
         <h3 class="home-all-tools" style="margin: 0;">
           {{ $t('home.categories.allTools') }}
@@ -193,7 +193,7 @@ const sortedTools = computed(() => {
   margin-top: 25px;
   margin-bottom: 10px;
   /* Lines the heading up with the card titles instead of the card edge */
-  padding-left: 8px;
+  padding-inline-start: 8px;
 }
 
 /* Nothing rendered above it (no banner, favorites, or Newest strip): the row
@@ -209,6 +209,8 @@ const sortedTools = computed(() => {
   font-size: 1.3rem;
   font-weight: normal;
   letter-spacing: 0.5px;
+  /* Never breaks mid-title; the sort buttons wrap to the next row instead */
+  white-space: nowrap;
   color: rgba(255, 255, 255, 0.94);
   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
 }
@@ -272,19 +274,23 @@ html:not(.dark) .home-all-tools {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.6);
+  white-space: nowrap;
   cursor: pointer;
   transition: background 0.12s, color 0.12s, border-color 0.12s;
 
   & + & {
-    margin-left: -1px;
+    margin-inline-start: -1px;
   }
 
+  /* Logical corners so the group's rounded ends mirror in right to left */
   &:first-child {
-    border-radius: 5px 0 0 5px;
+    border-start-start-radius: 5px;
+    border-end-start-radius: 5px;
   }
 
   &:last-child {
-    border-radius: 0 5px 5px 0;
+    border-start-end-radius: 5px;
+    border-end-end-radius: 5px;
   }
 
   &:hover {

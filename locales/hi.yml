@@ -1,0 +1,2064 @@
+metadata:
+  homeTitle: Killer Tools - डेवलपर और IT पेशेवरों के लिए काम के ऑनलाइन टूल
+  homeDescription: डेवलपर, सिस्टम एडमिन और IT पेशेवरों के लिए काम के ऑनलाइन टूल का मुफ़्त, ओपन-सोर्स संग्रह। कन्वर्टर, जनरेटर, नेटवर्क यूटिलिटी और बहुत कुछ। न विज्ञापन, न ट्रैकिंग।
+  aboutTitle: परिचय - Killer Tools
+  aboutDescription: 'Killer Tools का परिचय: डेवलपर, सिस्टम एडमिन और IT पेशेवरों के लिए काम के ऑनलाइन टूल का मुफ़्त, ओपन-सोर्स संग्रह।'
+  androidTitle: Android ऐप - Killer Tools
+  androidDescription: 'Android के लिए Killer Tools: पूरा killertools.net टूलबॉक्स एक नेटिव ऐप के रूप में। फ़िलहाल Google Play पर क्लोज़्ड बीटा में है और टेस्टर चाहिए।'
+  privacyTitle: गोपनीयता नीति - Killer Tools
+  privacyDescription: Killer Tools की गोपनीयता नीति। कोई ट्रैकिंग नहीं, कोई कुकी नहीं, कोई डेटा संग्रह नहीं। सभी टूल की प्रोसेसिंग आपके ब्राउज़र में होती है।
+home:
+  categories:
+    newestTools: नए टूल
+    favoriteTools: आपके पसंदीदा टूल
+    allTools: सभी टूल
+    favoritesDndToolTip: पसंदीदा का क्रम बदलने के लिए खींचकर छोड़ें
+  subtitle: डेवलपर के लिए काम के टूल
+  toggleMenu: मेनू खोलें या बंद करें
+  home: होम
+  uiLib: UI लाइब्रेरी
+  support: killer-tools के विकास में सहयोग करें
+  buyMeACoffee: मुझे एक कॉफ़ी पिलाएँ
+  follow:
+    title: क्या आपको killer-tools पसंद है?
+    p1: इस पर मुझे स्टार दें
+    githubRepository: StevetheKiller GitHub रिपॉज़िटरी
+    thankYou: धन्यवाद!
+  nav:
+    github: GitHub रिपॉज़िटरी
+    githubRepository: killer-tools GitHub रिपॉज़िटरी
+    about: killer-tools के बारे में
+    aboutLabel: परिचय
+    darkMode: डार्क मोड
+    lightMode: लाइट मोड
+    mode: डार्क/लाइट मोड बदलें
+about:
+  content: |
+    # killer-tools
+
+    फ़ील्ड टेक्नीशियन के पास फ़ालतू बोझ के लिए समय नहीं होता। यहाँ का हर टूल इसलिए है कि मुझे काम के दौरान उसकी ज़रूरत पड़ी और मुझे ऐसा कुछ नहीं मिला जो बिना अकाउंट, बिना इंस्टॉल और बिना टेलीमेट्री के सीधे काम करे।
+
+    मैं एक MSP में फ़ील्ड टेक्नीशियन हूँ और नेटवर्किंग, सिस्टम एडमिन और एंडपॉइंट सपोर्ट का काम संभालता हूँ। killer-tools की शुरुआत शानदार [IT-Tools](https://github.com/CorentinTh/it-tools) प्रोजेक्ट के फ़ोर्क के रूप में हुई और अब यह उस तरह के काम के लिए बना है जो मैं वास्तव में करता हूँ। मैंने इसे इसलिए बनाया कि टिकट पर काम करते हुए NDR कोड देख सकूँ, किसी क्लाइंट का सबनेट स्कैन कर सकूँ और SafeLink को क्लिक करने से पहले डिकोड कर सकूँ।
+
+    सब कुछ आपके ब्राउज़र में चलता है। कुछ भी ट्रैक नहीं किया जाता। अकाउंट की ज़रूरत कभी नहीं पड़ती।
+
+    इसे [Steve the Killer](https://thekiller.net) ने बनाया है और वही इसका रखरखाव करते हैं। अगर इससे आपका काम का समय बचता है, तो [मुझे एक कॉफ़ी पिलाना](https://www.buymeacoffee.com/StevetheKiller) सराहनीय है, पर कभी अपेक्षित नहीं।
+
+    ## कोई टूल कम है? कोई बग मिला?
+
+    GitHub पर [issues सेक्शन](https://github.com/SteveTheKiller/killer-tools-site/issues/new/choose) में फ़ीचर रिक्वेस्ट या बग रिपोर्ट खोलें। मैं उन्हें पढ़ता हूँ।
+404:
+  notFound: 404 नहीं मिला
+  sorry: क्षमा करें, यह पेज मौजूद नहीं लगता
+  maybe: हो सकता है कैश कुछ गड़बड़ कर रहा हो, फ़ोर्स रिफ़्रेश करके देखें?
+  backHome: होम पर वापस जाएँ
+favoriteButton:
+  remove: पसंदीदा से हटाएँ
+  add: पसंदीदा में जोड़ें
+toolCard:
+  new: नया
+search:
+  label: खोजें
+tools:
+  categories:
+    favorite-tools: आपके पसंदीदा टूल
+    crypto: क्रिप्टो
+    conversion: रूपांतरण
+    web: वेब
+    images and videos: इमेज और वीडियो
+    development: डेवलपमेंट
+    network: नेटवर्क
+    math: गणित
+    measurement: माप
+    text: टेक्स्ट
+    data: डेटा
+    windows: Windows
+    killer apps: Killer ऐप्स
+    photography: फ़ोटोग्राफ़ी
+  password-strength-analyser:
+    title: पासवर्ड मज़बूती विश्लेषक
+    description: इस केवल-क्लाइंट-साइड पासवर्ड मज़बूती विश्लेषक और क्रैक समय अनुमान टूल से अपने पासवर्ड की मज़बूती जानें।
+  password-generator:
+    title: पासवर्ड जनरेटर
+    description: मज़बूत पासवर्ड, डाइसवेयर पासफ़्रेज़, उच्चारण योग्य स्ट्रिंग, hex/base64/UUID टोकन बनाएँ। इसमें MSP प्रीसेट (लोकल एडमिन, सर्विस अकाउंट, Wi-Fi PSK, PIN), भ्रमित करने वाले अक्षर हटाने का विकल्प, एंट्रॉपी मीटर, QR कोड और NATO फ़ोनेटिक रीडआउट शामिल हैं।
+    ui:
+      terminal:
+        passwordTitle: पासवर्ड
+        optionsTitle: विकल्प
+      meta:
+        entropyLabel: 'एंट्रॉपी:'
+        bits: बिट
+        crackLabel: 'क्रैक:'
+      actions:
+        copy: कॉपी करें
+        refresh: रिफ़्रेश करें
+      section:
+        preset: प्रीसेट
+        mode: मोड
+        format: फ़ॉर्मैट
+        length: लंबाई ({length})
+        wordCount: शब्दों की संख्या ({count})
+        separator: विभाजक
+        characterClasses: वर्ण वर्ग
+        options: विकल्प
+      charClass:
+        uppercase: बड़े अक्षर
+        lowercase: छोटे अक्षर
+        numbers: अंक
+        symbols: चिह्न
+      option:
+        excludeAmbiguous: भ्रमित करने वाले अक्षर छोड़ें
+        requireOneOfEach: हर प्रकार का एक ज़रूर रखें
+        capitalizeWords: शब्दों को कैपिटल करें
+        appendNumber: 2 अंक जोड़ें
+      mode:
+        random: रैंडम
+        passphrase: पासफ़्रेज़
+        pronounceable: उच्चारण योग्य
+        format: फ़ॉर्मैट
+      format:
+        plain: सादा
+        hex: Hex
+        base64: Base64
+        base64url: Base64-URL
+        uuid: UUID v4
+      separator:
+        none: कोई नहीं
+      qr:
+        caption: कॉपी करने के लिए स्कैन करें
+      phonetic:
+        title: फ़ोनेटिक
+      bulk:
+        generateLabel: बनाएँ
+        single: एक
+        atOnce: 'एक साथ {n}'
+        passwordsTitle: '{count} पासवर्ड'
+        copyAll: सभी कॉपी करें
+      toast:
+        passwordCopied: पासवर्ड क्लिपबोर्ड पर कॉपी हो गया
+        passwordsCopied: पासवर्ड क्लिपबोर्ड पर कॉपी हो गए
+        phoneticCopied: फ़ोनेटिक वर्तनी कॉपी हो गई
+  percentage-calculator:
+    title: प्रतिशत कैलकुलेटर
+    description: एक मान से दूसरे मान तक या प्रतिशत से मान तक प्रतिशत आसानी से निकालें।
+    ui:
+      whatIsXPercentOfYTitle: Y का X% क्या है
+      whatIsLabel: क्या है
+      percentOfLabel: '% का'
+      resultPlaceholder: परिणाम
+      xIsWhatPercentOfYTitle: X, Y का कितना प्रतिशत है
+      isWhatPercentOfLabel: कितने % के बराबर है
+      percentageChangeTitle: प्रतिशत वृद्धि / कमी
+      fromLabel: से
+      toLabel: तक
+  svg-placeholder-generator:
+    title: SVG प्लेसहोल्डर जनरेटर
+    description: अपने एप्लिकेशन में प्लेसहोल्डर के रूप में इस्तेमाल करने के लिए svg इमेज बनाएँ।
+    ui:
+      widthLabel: चौड़ाई (px)
+      backgroundLabel: बैकग्राउंड
+      heightLabel: ऊँचाई (px)
+      textColorLabel: टेक्स्ट का रंग
+      fontSizeLabel: फ़ॉन्ट आकार
+      customTextLabel: कस्टम टेक्स्ट
+      customTextPlaceholder: डिफ़ॉल्ट {size} है
+      useExactSizeToggle: सटीक आकार इस्तेमाल करें
+      svgHtmlElementLabel: SVG HTML एलिमेंट
+      svgBase64Label: BASE64 में SVG
+      copySvgButton: svg कॉपी करें
+      copyBase64Button: base64 कॉपी करें
+      downloadSvgButton: svg डाउनलोड करें
+      previewLabel: पूर्वावलोकन
+      svgPreviewAlt: SVG पूर्वावलोकन
+  json-to-csv:
+    title: JSON से CSV
+    description: हेडर अपने आप पहचानकर JSON को CSV में बदलें।
+    ui:
+      invalidJson: दिया गया JSON मान्य नहीं है।
+      yourRawJson: आपका रॉ JSON
+      pasteRawJsonPlaceholder: अपना रॉ JSON यहाँ पेस्ट करें...
+      csvOutputLabel: आपके JSON का CSV रूप
+  camera-recorder:
+    title: कैमरा रिकॉर्डर
+    description: अपने वेबकैम या कैमरे से तस्वीर लें या वीडियो रिकॉर्ड करें।
+    ui:
+      selectCamera: कैमरा चुनें
+      selectMicrophone: माइक्रोफ़ोन चुनें
+      notSupported: आपका ब्राउज़र कैमरा रिकॉर्डिंग का समर्थन नहीं करता।
+      accessRequired: कैमरा और माइक्रोफ़ोन की अनुमति आवश्यक है।
+      permissionBlocked: अनुमति ब्लॉक कर दी गई थी। अपने ब्राउज़र के एड्रेस बार में लॉक आइकन से मैन्युअल रूप से अनुमति दें।
+      grantPermission: अनुमति दें
+      video: वीडियो
+      audio: ऑडियो
+      startWebcam: वेबकैम शुरू करें
+      paused: रुका हुआ
+      rec: REC
+      screenshot: स्क्रीनशॉट
+      record: रिकॉर्ड करें
+      pause: रोकें
+      resume: फिर शुरू करें
+      stop: बंद करें
+      recordingNotSupported: इस ब्राउज़र में रिकॉर्डिंग समर्थित नहीं है
+      captures: कैप्चर ({count})
+      clearAll: सभी साफ़ करें
+      screenshotAlt: स्क्रीनशॉट
+      download: डाउनलोड करें
+      delete: हटाएँ
+  reciprocity-calculator:
+    title: रेसिप्रोसिटी फ़ेलियर कैलकुलेटर
+    description: Schwarzschild पावर लॉ से 40+ एनालॉग फ़िल्म स्टॉक के लिए सुधारे हुए लंबे एक्सपोज़र की गणना करें। B&W, कलर नेगेटिव और स्लाइड फ़िल्म शामिल हैं।
+    ui:
+      barReciprocity: रेसिप्रोसिटी कैलकुलेटर
+      barCorrected: सुधारा हुआ एक्सपोज़र
+      fieldFilmStock: फ़िल्म स्टॉक
+      typeBw: श्वेत-श्याम
+      typeColorNeg: कलर नेगेटिव
+      typeSlide: स्लाइड / E6
+      noFailureUpTo: '{seconds} सेकंड तक कोई फ़ेलियर नहीं'
+      sourceManufacturer: निर्माता का डेटा
+      sourceCommunity: समुदाय का डेटा
+      fieldMeteredExposure: मीटर किया गया एक्सपोज़र
+      unitSeconds: सेकंड
+      noFailureMessage: किसी सुधार की ज़रूरत नहीं है। इस एक्सपोज़र अवधि पर इस स्टॉक में रेसिप्रोसिटी फ़ेलियर नहीं होता।
+      copyDone: ✓ कॉपी हो गया
+      copySeconds: सेकंड कॉपी करें
+      devReduce10: बढ़ी हुई शैडो डेंसिटी की भरपाई के लिए डेवलपमेंट लगभग 10% घटाने पर विचार करें।
+      devReduce1015: डेवलपमेंट 10 से 15% घटाने की सिफ़ारिश की जाती है।
+      devReduce1520: डेवलपमेंट 15 से 20% घटाने की सिफ़ारिश की जाती है।
+      devReduce2030: बहुत लंबे एक्सपोज़र के लिए डेवलपमेंट 20 से 30% घटाने की सिफ़ारिश की जाती है।
+      colorShiftWarning: 'कलर फ़िल्म: इस एक्सपोज़र अवधि पर रंग में बदलाव की आशंका रखें।'
+      colorShiftSlide: स्लाइड फ़िल्म में बाद में सुधार करना कठिन होता है, इसलिए कैमरे में ही CC फ़िल्ट्रेशन की सिफ़ारिश की जाती है।
+      colorShiftNeg: कलर नेगेटिव में लैटिट्यूड अधिक होता है, इसलिए सुधार प्रिंटिंग या स्कैनिंग में संभव है।
+  nd-filter-calculator:
+    title: ND फ़िल्टर कैलकुलेटर
+    description: न्यूट्रल डेंसिटी फ़िल्टर के लिए सुधारी हुई शटर स्पीड की गणना करें। सभी सामान्य ND क्षमताओं और कस्टम स्टॉप मान का समर्थन करता है।
+    ui:
+      titleInputs: ND फ़िल्टर कैलकुलेटर
+      baseShutterSpeed: बेस शटर स्पीड (फ़िल्टर के बिना)
+      dragOrClick: खींचें या क्लिक करें
+      custom: कस्टम
+      secPlaceholder: सेकंड
+      ndFilter: ND फ़िल्टर
+      stopOne: '{count} स्टॉप'
+      stopMany: '{count} स्टॉप'
+      enterStops: स्टॉप दर्ज करें
+      stopsPlaceholder: स्टॉप
+      titleResult: सुधारा हुआ एक्सपोज़र
+      copied: कॉपी हो गया
+      copySeconds: सेकंड कॉपी करें
+      longExposureAlert: लंबा एक्सपोज़र - Bulb मोड इस्तेमाल करने पर विचार करें।
+      stackingFilters: 'फ़िल्टर जोड़ने पर: उनके स्टॉप जोड़ें'
+      legendT1: बेस शटर स्पीड (फ़िल्टर के बिना)
+      legendT2: सुधारी हुई शटर स्पीड
+      legendStops: ND फ़िल्टर की क्षमता
+  depth-of-field-calculator:
+    title: डेप्थ ऑफ़ फ़ील्ड कैलकुलेटर
+    description: किसी भी लेंस और सेंसर संयोजन के लिए नज़दीकी सीमा, दूर की सीमा और कुल डेप्थ ऑफ़ फ़ील्ड की गणना करें। हाइपरफ़ोकल दूरी का आउटपुट भी शामिल है।
+    ui:
+      sensorMedFormat: मीडियम फ़ॉर्मैट
+      sensorCustom: कस्टम
+      sensorEnterCoc: CoC दर्ज करें
+      infinity: अनंत
+      title: डेप्थ ऑफ़ फ़ील्ड कैलकुलेटर
+      sensorFormat: सेंसर फ़ॉर्मैट
+      cocPlaceholder: CoC मिमी में (जैसे 0.029)
+      focalLength: फ़ोकल लेंथ (मिमी)
+      aperture: अपर्चर
+      dragOrClick: खींचें या क्लिक करें
+      focusDistance: फ़ोकस दूरी
+      distancePlaceholder: दूरी
+      results: परिणाम
+      hyperfocalDistance: हाइपरफ़ोकल दूरी
+      hyperfocalHint: इस दूरी के आधे से अनंत तक अधिकतम शार्पनेस के लिए यहाँ फ़ोकस करें
+      nearLimit: नज़दीकी सीमा
+      farLimit: दूर की सीमा
+      totalDof: कुल डेप्थ ऑफ़ फ़ील्ड
+      beyondHyperfocal: फ़ोकस दूरी हाइपरफ़ोकल के बराबर या उससे अधिक है, इसलिए दूर की सीमा अनंत तक फैली है।
+      legendHyperfocal: हाइपरफ़ोकल दूरी
+      legendFocalLength: फ़ोकल लेंथ
+      legendFNumber: f-नंबर (अपर्चर)
+      legendCoc: सर्कल ऑफ़ कन्फ़्यूज़न
+      legendFocusDistance: फ़ोकस दूरी
+  exposure-equivalence:
+    title: एक्सपोज़र समतुल्यता
+    description: समान एक्सपोज़र के लिए सभी अपर्चर पर समतुल्य शटर स्पीड खोजें। अपना बेस शटर और अपर्चर चुनें और हर दूसरे f-स्टॉप पर ज़रूरी मान देखें।
+    ui:
+      titleInputs: एक्सपोज़र समतुल्यता
+      shutterSpeed: शटर स्पीड
+      dragOrClick: खींचें या क्लिक करें
+      custom: कस्टम
+      secPlaceholder: सेकंड
+      aperture: अपर्चर
+      titleResults: समतुल्य एक्सपोज़र
+      isoIndependent: किसी भी निश्चित ISO पर ISO से स्वतंत्र
+      highlightedBase: हाइलाइट की गई पंक्ति आपका बेस है
+      legendT1: बेस शटर स्पीड
+      legendT2: समतुल्य शटर स्पीड
+      legendN1: बेस अपर्चर (f-नंबर)
+      legendN2: लक्ष्य अपर्चर (f-नंबर)
+  dev-calculator:
+    title: फ़िल्म डेवलपमेंट कैलकुलेटर
+    description: तापमान क्षतिपूर्ति, पुश/पुल प्रोसेसिंग और डाइल्यूशन मिक्सिंग के साथ समायोजित डेवलपमेंट समय की गणना करें। इसमें आम B&W डेवलपर और फ़िल्म स्टॉक का डेटाबेस शामिल है।
+    ui:
+      hasData: डेटा उपलब्ध है
+      noDataGroup: डेटा नहीं है, बेस समय मैन्युअल रूप से दर्ज करें
+      colorBelow: '{process} 36°C से कम पर: रंग बदलने और अधूरे डेवलपमेंट की आशंका'
+      colorAbove: '{process} 40°C से अधिक पर: फ़ॉगिंग और कलर क्रॉसओवर का जोखिम'
+      bwBelow: '18°C से कम पर: डेवलपमेंट बहुत धीमा होगा'
+      bwAbove: '24°C से अधिक पर: रेटिकुलेशन और फ़ॉगिंग का जोखिम'
+      start: शुरू करें
+      pause: रोकें
+      resume: फिर शुरू करें
+      calculatorTitle: फ़िल्म डेवलपमेंट कैलकुलेटर
+      developer: डेवलपर
+      dilution: डाइल्यूशन
+      filmStock: फ़िल्म स्टॉक
+      baseTimeAt: '{temp}°C पर बेस समय'
+      noData: डेटा नहीं है
+      overridePlaceholder: ओवरराइड (से.)
+      customBaseActive: कस्टम बेस समय सक्रिय है
+      temperature: 'तापमान:'
+      pushPull: पुश / पुल
+      tankVolume: टैंक की मात्रा
+      customMlPlaceholder: कस्टम मिली
+      adjustedTime: समायोजित समय
+      baseTimeTemp: बेस समय ({temp}°C)
+      tempAdj: तापमान समायोजन ({temp})
+      pushStop: '{n} स्टॉप पुश'
+      pushStops: '{n} स्टॉप पुश'
+      pullStop: '{n} स्टॉप पुल'
+      pullStops: '{n} स्टॉप पुल'
+      mixFor: '{volume} मिली के लिए मिलाएँ'
+      mixDeveloper: डेवलपर
+      mixWater: पानी
+      noDataWarning: '{film} + {developer} के लिए डेटा नहीं है। बेस समय मैन्युअल रूप से दर्ज करें।'
+      pushPullEstimate: पुश/पुल समय अनुमानित हैं। टेस्ट रोल की सिफ़ारिश की जाती है।
+      sourceNote: बेस समय Massive Dev Chart और निर्माताओं की डेटाशीट से लिए गए हैं।
+      processTimer: प्रोसेस टाइमर
+      devComplete: डेवलपमेंट पूरा हुआ
+      devCompleteHint: सूखने के लिए लटका दें और अपने नेगेटिव का आनंद लें।
+      stageOf: 'चरण {current} / {total}'
+      agitation: एजिटेशन
+      reset: रीसेट करें
+      skip: छोड़ें
+      stDeveloper: डेवलपर
+      stBleach: ब्लीच
+      stWash: वॉश
+      stFixer: फ़िक्सर
+      stWash2: वॉश 2
+      stStabilizer: स्टेबलाइज़र
+      stFirstDeveloper: फ़र्स्ट डेवलपर
+      stReversalBath: रिवर्सल बाथ
+      stColorDeveloper: कलर डेवलपर
+      stPreBleach: प्री-ब्लीच
+      stFinalWash: फ़ाइनल वॉश
+      stStopBath: स्टॉप बाथ
+      agC30s10: पहले 30 सेकंड लगातार, फिर हर 30 सेकंड में 10 सेकंड
+      agRun3Full: बहता पानी या 3 पूरे बदलाव
+      agGentle: केवल हल्का घुमाएँ, बाद में न धोएँ
+      agC30s5: पहले 30 सेकंड लगातार, फिर हर 30 सेकंड में 5 सेकंड
+      agRun3: बहता पानी या 3 बदलाव
+      agContinuous: लगातार
+      ag10per30: हर 30 सेकंड में 10 सेकंड
+      agRun5: बहता पानी या 5 बदलाव
+      agC60s10: पहले 30 सेकंड लगातार, फिर हर 60 सेकंड में 10 सेकंड
+      agCont60: 60 सेकंड लगातार
+      ag10per60: हर 60 सेकंड में 10 सेकंड
+      agRun5Full: बहता पानी या 5 पूरे बदलाव
+  keycode-info:
+    title: कीकोड जानकारी
+    description: दबाई गई किसी भी कुंजी का javascript keycode, code, location और modifiers जानें।
+    ui:
+      pressAnyKey: जानकारी पाने के लिए कोई भी कुंजी दबाएँ
+      key: Key
+      keycode: Keycode
+      code: Code
+      location: Location
+      modifiers: संशोधक कुंजियाँ
+  emoji-picker:
+    title: इमोजी पिकर
+    description: इमोजी आसानी से कॉपी और पेस्ट करें और हर इमोजी का unicode और code point मान पाएँ।
+    ui:
+      emojiCopied: इमोजी {emoji} क्लिपबोर्ड पर कॉपी हो गया
+      codePointsCopied: Code points '{codePoints}' क्लिपबोर्ड पर कॉपी हो गए
+      unicodeCopied: Unicode '{unicode}' क्लिपबोर्ड पर कॉपी हो गया
+      searchPlaceholder: इमोजी खोजें (जैसे 'smile')...
+      noResults: कोई परिणाम नहीं
+      searchResult: खोज परिणाम
+  color-converter:
+    title: रंग कन्वर्टर
+    description: रंग को अलग-अलग फ़ॉर्मैट (hex, rgb, hsl और css नाम) में बदलें
+    ui:
+      color: रंग
+      formats: फ़ॉर्मैट
+  bcrypt:
+    title: Bcrypt
+    description: bcrypt से टेक्स्ट स्ट्रिंग को हैश करें और मिलान करें। Bcrypt, Blowfish सिफ़र पर आधारित पासवर्ड-हैशिंग फ़ंक्शन है।
+    ui:
+      copiedToClipboard: हैश की गई स्ट्रिंग क्लिपबोर्ड पर कॉपी हो गई
+      hashTitle: हैश
+      compareTitle: मिलान
+      stringLabel: स्ट्रिंग
+      stringPlaceholder: bcrypt के लिए आपकी स्ट्रिंग...
+      saltRoundsLabel: सॉल्ट राउंड
+      outputLabel: आउटपुट
+      copyHash: हैश कॉपी करें
+      compareStringPlaceholder: मिलान के लिए आपकी स्ट्रिंग...
+      hashLabel: हैश
+      compareHashPlaceholder: मिलान के लिए आपका हैश...
+      matchLabel: मेल खाता है
+      yes: हाँ
+      no: नहीं
+  crontab-generator:
+    title: क्रॉनटैब जनरेटर
+    description: crontab को मान्य करें और बनाएँ, और cron शेड्यूल का सरल भाषा में विवरण पाएँ।
+    ui:
+      symbolAnyValue: कोई भी मान
+      symbolEveryMinute: हर मिनट
+      symbolRange: मानों की सीमा
+      symbolRangeEquivalent: मिनट 1 से 10 तक
+      symbolList: मानों की सूची
+      symbolListEquivalent: मिनट 1 और 10 पर
+      symbolStep: स्टेप मान
+      symbolStepEquivalent: हर 10 मिनट में
+      aliasYearly: साल में एक बार (1 जनवरी, आधी रात)
+      aliasMonthly: हर महीने की पहली तारीख, आधी रात
+      aliasWeekly: रविवार, आधी रात
+      aliasDaily: हर दिन आधी रात को
+      aliasHourly: हर घंटे, ठीक घंटे की शुरुआत पर
+      aliasReboot: स्टार्टअप पर एक बार चलाएँ
+      aliasRebootEquivalent: (स्टार्टअप पर)
+      invalidCron: यह cron मान्य नहीं है
+      use24HourTime: 24 घंटे का समय
+      daysStartAtZero: दिन 0 से शुरू होते हैं
+      labelSymbol: 'चिह्न:'
+      labelMeaning: 'अर्थ:'
+      labelExample: 'उदाहरण:'
+      labelEquivalent: 'समतुल्य:'
+      symbols: चिह्न
+      aliases: उपनाम
+      fieldDiagram: |-
+        ┌──────────── [वैकल्पिक] सेकंड (0 - 59)
+        │ ┌────────── मिनट (0 - 59)
+        │ │ ┌──────── घंटा (0 - 23)
+        │ │ │ ┌────── महीने का दिन (1 - 31)
+        │ │ │ │ ┌──── महीना (1 - 12) या jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── सप्ताह का दिन (0 - 6, रविवार=0) या sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * command
+  http-status-codes:
+    title: HTTP स्टेटस कोड
+    description: सभी HTTP स्टेटस कोड की सूची, उनके नाम और अर्थ।
+    ui:
+      searchResults: खोज परिणाम
+      searchPlaceholder: http स्टेटस खोजें...
+      copiedTooltip: कॉपी हो गया!
+      clickToCopy: स्टेटस कोड कॉपी करने के लिए क्लिक करें
+      copiedLabel: कॉपी हो गया
+  sql-prettify:
+    title: SQL प्रेटिफ़ाई और फ़ॉर्मैट
+    description: अपनी SQL क्वेरी को ऑनलाइन फ़ॉर्मैट और प्रेटिफ़ाई करें (यह कई SQL बोलियों का समर्थन करता है)।
+    ui:
+      dialectLabel: डायलेक्ट
+      keywordCaseLabel: कीवर्ड केस
+      indentStyleLabel: इंडेंट शैली
+      yourSqlQueryLabel: आपकी SQL क्वेरी
+      sqlQueryPlaceholder: अपनी SQL क्वेरी यहाँ डालें...
+      prettifiedQueryLabel: आपकी क्वेरी का प्रेटिफ़ाई किया हुआ रूप
+      keywordCaseUpper: बड़े अक्षर
+      keywordCaseLower: छोटे अक्षर
+      keywordCasePreserve: जैसा है वैसा रखें
+      indentStyleStandard: मानक
+      indentStyleTabularLeft: टैबुलर बाएँ
+      indentStyleTabularRight: टैबुलर दाएँ
+  git-memo:
+    title: Git चीटशीट
+    description: सबसे आम Git कमांड और वर्कफ़्लो का त्वरित संदर्भ।
+  encryption:
+    title: टेक्स्ट एन्क्रिप्ट / डिक्रिप्ट करें
+    description: AES, TripleDES, Rabbit या RC4 जैसे क्रिप्टो एल्गोरिदम से सादे टेक्स्ट को एन्क्रिप्ट और सिफ़रटेक्स्ट को डिक्रिप्ट करें।
+    ui:
+      decryptError: आपका टेक्स्ट डिक्रिप्ट नहीं हो सका
+      encryptTitle: एन्क्रिप्ट
+      decryptTitle: डिक्रिप्ट
+      yourText: आपका टेक्स्ट
+      yourSecretKey: आपकी गुप्त कुंजी
+      algorithm: एल्गोरिदम
+      encryptedOutput: एन्क्रिप्ट किया हुआ आउटपुट
+      yourEncryptedText: आपका एन्क्रिप्ट किया हुआ टेक्स्ट
+      decryptedOutput: डिक्रिप्ट किया हुआ आउटपुट
+      encryptPlaceholder: एन्क्रिप्ट करने के लिए स्ट्रिंग
+      decryptPlaceholder: डिक्रिप्ट करने के लिए सिफ़रटेक्स्ट
+      secretKeyPlaceholder: गुप्त कुंजी...
+  yaml-prettify:
+    title: YAML प्रेटिफ़ाई और फ़ॉर्मैट
+    description: अपनी YAML स्ट्रिंग को पढ़ने में आसान, सुव्यवस्थित रूप में बदलें।
+  roman-numeral-converter:
+    title: रोमन अंक कन्वर्टर
+    description: रोमन अंकों को संख्याओं में और संख्याओं को रोमन अंकों में बदलें।
+    ui:
+      converterTitle: कन्वर्टर
+      arabicSideLabel: अरबी
+      romanSideLabel: रोमन अंक
+      arabicRangeError: '{min} से {max} के बीच होना चाहिए'
+      invalidRoman: मान्य रोमन अंक नहीं है
+      copied: कॉपी हो गया
+      copy: कॉपी करें
+      romanCopiedToast: रोमन अंक कॉपी हो गया
+      arabicCopiedToast: अरबी संख्या कॉपी हो गई
+  hmac-generator:
+    title: Hmac जनरेटर
+    description: गुप्त कुंजी और आपके पसंदीदा हैशिंग फ़ंक्शन से हैश-आधारित संदेश प्रमाणीकरण कोड (HMAC) की गणना करता है।
+    ui:
+      encodingBinary: बाइनरी (base 2)
+      encodingHex: हेक्साडेसिमल (base 16)
+      copied: HMAC क्लिपबोर्ड पर कॉपी हो गया
+      plainText: सादा टेक्स्ट
+      secretKey: गुप्त कुंजी
+      hashingFunction: हैशिंग फ़ंक्शन
+      outputEncoding: आउटपुट एन्कोडिंग
+      hmacOutput: HMAC आउटपुट
+      plainTextPlaceholder: हैश की गणना के लिए सादा टेक्स्ट...
+      secretKeyPlaceholder: गुप्त कुंजी दर्ज करें...
+      clear: साफ़ करें
+      copyHmac: HMAC कॉपी करें
+  bip39-generator:
+    title: BIP39 पासफ़्रेज़ जनरेटर
+    description: मौजूदा या रैंडम mnemonic से BIP39 पासफ़्रेज़ बनाएँ, या पासफ़्रेज़ से mnemonic प्राप्त करें।
+    ui:
+      languageEnglish: अंग्रेज़ी
+      languageChineseSimplified: सरलीकृत चीनी
+      languageChineseTraditional: पारंपरिक चीनी
+      languageCzech: चेक
+      languageFrench: फ़्रेंच
+      languageItalian: इतालवी
+      languageJapanese: जापानी
+      languageKorean: कोरियाई
+      languagePortuguese: पुर्तगाली
+      languageSpanish: स्पेनिश
+      entropyLengthError: एंट्रॉपी की लंबाई >= 16, <= 32 और 4 का गुणज होनी चाहिए
+      entropyHexError: एंट्रॉपी एक हेक्साडेसिमल स्ट्रिंग होनी चाहिए
+      invalidMnemonic: अमान्य mnemonic
+      entropyCopied: एंट्रॉपी क्लिपबोर्ड पर कॉपी हो गई
+      passphraseCopied: पासफ़्रेज़ क्लिपबोर्ड पर कॉपी हो गया
+      languageLabel: भाषा
+      entropyHeading: एंट्रॉपी (सीड)
+      entropyPlaceholder: Hex एंट्रॉपी...
+      regenerate: फिर से बनाएँ
+      copyEntropy: एंट्रॉपी कॉपी करें
+      passphraseHeading: पासफ़्रेज़ (MNEMONIC)
+      passphrasePlaceholder: Mnemonic शब्द...
+      copyPassphrase: पासफ़्रेज़ कॉपी करें
+  base64-file-converter:
+    title: Base64 फ़ाइल कन्वर्टर
+    description: किसी स्ट्रिंग, फ़ाइल या इमेज को उसके base64 रूप में बदलें।
+    ui:
+      copiedToClipboard: Base64 स्ट्रिंग क्लिपबोर्ड पर कॉपी हो गई
+      base64ToFileTitle: BASE64 से फ़ाइल
+      fileNameLabel: फ़ाइल का नाम
+      fileNamePlaceholder: डाउनलोड फ़ाइल का नाम
+      extensionLabel: एक्सटेंशन
+      extensionPlaceholder: एक्सटेंशन
+      base64StringLabel: BASE64 स्ट्रिंग
+      base64InputPlaceholder: अपनी base64 फ़ाइल स्ट्रिंग यहाँ डालें...
+      invalidBase64: अमान्य base64 स्ट्रिंग
+      previewImage: इमेज का पूर्वावलोकन
+      downloadFile: फ़ाइल डाउनलोड करें
+      fileToBase64Title: फ़ाइल से BASE64
+      dropHint: फ़ाइल यहाँ खींचकर छोड़ें, या चुनने के लिए क्लिक करें
+      fileInBase64Label: BASE64 में फ़ाइल
+      fileOutputPlaceholder: base64 में फ़ाइल यहाँ दिखेगी
+      copied: कॉपी हो गया!
+      copyBase64: base64 कॉपी करें
+  base64-string-converter:
+    title: Base64 स्ट्रिंग एनकोडर/डिकोडर
+    description: स्ट्रिंग को आसानी से base64 रूप में एनकोड और डिकोड करें।
+    ui:
+      base64CopiedToClipboard: Base64 स्ट्रिंग क्लिपबोर्ड पर कॉपी हो गई
+      stringCopiedToClipboard: स्ट्रिंग क्लिपबोर्ड पर कॉपी हो गई
+      stringToBase64Title: स्ट्रिंग से BASE64
+      encodingLabel: एन्कोडिंग
+      standard: मानक
+      urlSafe: URL सुरक्षित
+      stringToEncodeLabel: एनकोड करने के लिए स्ट्रिंग
+      stringInputPlaceholder: अपनी स्ट्रिंग यहाँ डालें...
+      base64OutputLabel: BASE64 आउटपुट
+      base64OutputPlaceholder: आपकी स्ट्रिंग का base64 एन्कोडिंग यहाँ दिखेगा
+      copied: कॉपी हो गया!
+      copyBase64: base64 कॉपी करें
+      base64ToStringTitle: BASE64 से स्ट्रिंग
+      base64ToDecodeLabel: डिकोड करने के लिए BASE64 स्ट्रिंग
+      base64InputPlaceholder: आपकी base64 स्ट्रिंग...
+      invalidBase64: अमान्य base64 स्ट्रिंग
+      decodedStringLabel: डिकोड की गई स्ट्रिंग
+      decodedOutputPlaceholder: डिकोड की गई स्ट्रिंग यहाँ दिखेगी
+      copyDecodedString: डिकोड की गई स्ट्रिंग कॉपी करें
+  math-evaluator:
+    title: गणित मूल्यांकनकर्ता
+    description: गणितीय व्यंजकों का मान निकालने वाला कैलकुलेटर। आप sqrt, cos, sin, abs आदि फ़ंक्शन इस्तेमाल कर सकते हैं।
+    ui:
+      placeholder: 'आपका गणितीय व्यंजक (जैसे: 2*sqrt(6) )...'
+      result: परिणाम
+  url-parser:
+    title: URL पार्सर
+    description: URL को उसके अलग-अलग घटकों (protocol, origin, params, port, username-password, ...) में बाँटें
+    ui:
+      sectionHost: होस्ट
+      protocol: प्रोटोकॉल
+      hostname: होस्टनाम
+      port: Port
+      sectionAuthentication: प्रमाणीकरण
+      username: उपयोगकर्ता नाम
+      password: पासवर्ड
+      sectionPath: पाथ
+      pathname: पाथनाम
+      search: क्वेरी
+      hash: Hash
+      urlTitle: URL
+      invalidUrl: अमान्य URL
+      params: पैरामीटर
+      emptyHint: पार्स करने के लिए ऊपर URL दर्ज करें
+  phone-parser-and-formatter:
+    title: फ़ोन नंबर पार्सर
+    description: फ़ोन नंबर को पार्स और फ़ॉर्मैट करें। देश पहचानें, मान्य करें और अंतरराष्ट्रीय, राष्ट्रीय, E.164 और RFC3966 फ़ॉर्मैट में दिखाएँ।
+    ui:
+      invalidPhoneNumber: अमान्य फ़ोन नंबर
+      sectionLocation: स्थान
+      countryCode: देश कोड
+      country: देश
+      callingCode: कॉलिंग कोड
+      sectionValidation: सत्यापन
+      isValid: मान्य है?
+      yes: हाँ
+      no: नहीं
+      isPossible: संभव है?
+      type: प्रकार
+      unknown: अज्ञात
+      sectionFormats: फ़ॉर्मैट
+      international: अंतरराष्ट्रीय
+      national: राष्ट्रीय
+      defaultCountry: डिफ़ॉल्ट देश
+      phoneNumber: फ़ोन नंबर
+      emptyStatePrompt: पार्स करने के लिए ऊपर फ़ोन नंबर दर्ज करें
+  user-agent-parser:
+    title: यूज़र-एजेंट पार्सर
+    description: user-agent स्ट्रिंग से ब्राउज़र, इंजन, OS, CPU और डिवाइस का प्रकार/मॉडल पहचानें और पार्स करें।
+    ui:
+      sectionBrowser: ब्राउज़र
+      sectionEngine: इंजन
+      sectionOs: OS
+      sectionDevice: डिवाइस
+      sectionCpu: CPU
+      name: नाम
+      version: संस्करण
+      model: मॉडल
+      type: प्रकार
+      vendor: विक्रेता
+      architecture: आर्किटेक्चर
+      userAgentString: USER AGENT स्ट्रिंग
+      placeholder: अपना user-agent यहाँ डालें...
+      unknown: अज्ञात
+      error: त्रुटि
+      parseError: user agent स्ट्रिंग पार्स नहीं हो सकी
+  case-converter:
+    title: केस कन्वर्टर
+    description: किसी स्ट्रिंग का केस बदलें और अलग-अलग फ़ॉर्मैट में से चुनें
+    ui:
+      inputPlaceholder: आपकी स्ट्रिंग...
+      output: आउटपुट
+  html-entities:
+    title: HTML एंटिटी एस्केप करें
+    description: HTML एंटिटी को एस्केप या अनएस्केप करें (<,>, &, " और \' जैसे वर्णों को उनके HTML रूप से बदलें)
+    ui:
+      yourString: आपकी स्ट्रिंग
+      escapePlaceholder: एस्केप करने के लिए स्ट्रिंग...
+      escapedOutput: एस्केप किया हुआ आउटपुट
+      copied: कॉपी हो गया
+      copy: कॉपी करें
+      yourEscapedString: आपकी एस्केप की हुई स्ट्रिंग
+      unescapePlaceholder: अनएस्केप करने के लिए स्ट्रिंग...
+      unescapedOutput: अनएस्केप किया हुआ आउटपुट
+  json-prettify:
+    title: JSON प्रेटिफ़ाई और फ़ॉर्मैट
+    description: अपनी JSON स्ट्रिंग को पढ़ने में आसान, सुव्यवस्थित रूप में बदलें।
+  docker-run-to-docker-compose-converter:
+    title: Docker run से Docker compose कन्वर्टर
+    description: '"docker run" कमांड को docker-compose फ़ाइलों में बदलता है!'
+  mac-address-lookup:
+    title: MAC एड्रेस लुकअप
+    description: किसी डिवाइस का विक्रेता और निर्माता उसके MAC एड्रेस से खोजें।
+    ui:
+      macAddressLabel: MAC एड्रेस
+      copiedTooltip: कॉपी हो गया!
+      copyTooltip: विक्रेता की जानकारी कॉपी करने के लिए क्लिक करें
+      copiedTitle: ✓ कॉपी हो गया
+      vendorInfoTitle: विक्रेता की जानकारी
+      unknownVendor: इस एड्रेस के लिए विक्रेता अज्ञात है
+  lorem-ipsum-generator:
+    title: Lorem ipsum जनरेटर
+    description: मॉकअप और डिज़ाइन कार्य के लिए प्लेसहोल्डर lorem ipsum टेक्स्ट बनाएँ।
+    ui:
+      copiedMessage: Lorem ipsum क्लिपबोर्ड पर कॉपी हो गया
+      paragraphs: अनुच्छेद
+      sentencesPerParagraph: वाक्य / अनुच्छेद
+      wordsPerSentence: शब्द / वाक्य
+      startWithLoremIpsum: lorem ipsum से शुरू करें
+      asHtml: HTML के रूप में
+      output: आउटपुट
+      wordCount: '{count} शब्द'
+      charCount: '{count} वर्ण'
+      copy: कॉपी करें
+      refresh: रिफ़्रेश करें
+  qrcode-generator:
+    title: QR कोड जनरेटर
+    description: URL, सादे टेक्स्ट या Wi-Fi नेटवर्क क्रेडेंशियल के लिए QR कोड बनाएँ और डाउनलोड करें। टर्मिनल, क्लासिक और कस्टम रंग थीम, और कॉन्फ़िगर करने योग्य त्रुटि सुधार के साथ।
+  signature-creator:
+    title: हस्ताक्षर निर्माता
+    description: कैनवास पर हाथ से लिखा हस्ताक्षर बनाएँ और पारदर्शी PNG के रूप में निर्यात करें। या कोई भी इमेज अपलोड करें और डिवाइस पर चलने वाले AI से एक क्लिक में उसका बैकग्राउंड हटाएँ।
+    ui:
+      drawSignatureTab: हस्ताक्षर बनाएँ
+      removeBackgroundTab: बैकग्राउंड हटाएँ
+      inkColorLabel: स्याही का रंग
+      strokeWeightLabel: रेखा की मोटाई
+      actionsLabel: क्रियाएँ
+      undoButton: ↩ पूर्ववत करें
+      clearButton: ✕ साफ़ करें
+      downloadTransparentPng: ↓ पारदर्शी PNG डाउनलोड करें
+      uploadImageLabel: इमेज अपलोड करें
+      dropzoneText: इमेज यहाँ छोड़ें या ब्राउज़ करने के लिए क्लिक करें
+      dropzoneHint: PNG, JPG, WEBP
+      imageLoadedLabel: इमेज लोड हो गई
+      removeButton: ✕ हटाएँ
+      removeBackgroundButton: ⚡ बैकग्राउंड हटाएँ
+      exportLabel: निर्यात
+      downloadNoBgPng: ↓ PNG डाउनलोड करें (बिना बैकग्राउंड)
+      originalLabel: मूल
+      resultLabel: परिणाम
+      uploadPrompt: शुरू करने के लिए इमेज अपलोड करें
+      originalAlt: मूल
+      resultAlt: बैकग्राउंड हटाया हुआ परिणाम
+      loadingModelStatus: AI मॉडल लोड हो रहा है...
+      removingBackgroundStatus: बैकग्राउंड हटाया जा रहा है...
+      processingPercentStatus: प्रोसेस हो रहा है... {pct}%
+      downloadingModelPercentStatus: मॉडल डाउनलोड हो रहा है... {pct}%
+      removeBackgroundFailedStatus: बैकग्राउंड हटाने में विफल रहा। कोई दूसरी इमेज आज़माएँ।
+  xml-formatter:
+    title: XML फ़ॉर्मैटर
+    description: अपनी XML स्ट्रिंग को पढ़ने में आसान, सुव्यवस्थित रूप में बदलें।
+    ui:
+      invalidXml: दिया गया XML मान्य नहीं है।
+      collapse: समेटें
+      indentSize: इंडेंट आकार
+      inputLabel: आपका XML
+      inputPlaceholder: अपना XML यहाँ पेस्ट करें...
+      outputLabel: आपके XML से फ़ॉर्मैट किया गया XML
+  temperature-converter:
+    title: तापमान कन्वर्टर
+    description: केल्विन, सेल्सियस, फ़ारेनहाइट, रैंकिन, डेलिस्ल, न्यूटन, रेओमुर और रोमर के बीच तापमान रूपांतरण।
+    ui:
+      kelvin: केल्विन
+      celsius: सेल्सियस
+      fahrenheit: फ़ारेनहाइट
+      rankine: रैंकिन
+      delisle: डेलिस्ल
+      newton: न्यूटन
+      reaumur: रेओमुर
+      romer: रोमर
+  chmod-calculator:
+    title: Chmod कैलकुलेटर
+    description: इस ऑनलाइन chmod कैलकुलेटर से अपनी chmod अनुमतियाँ और कमांड निकालें।
+    ui:
+      read: पढ़ें
+      write: लिखें
+      execute: चलाएँ
+      owner: स्वामी
+      group: समूह
+      public: सार्वजनिक
+      commandCopied: chmod कमांड कॉपी हो गई
+      copyCommand: कमांड कॉपी करें
+  rsa-key-pair-generator:
+    title: RSA कुंजी युग्म जनरेटर
+    description: नया रैंडम RSA निजी और सार्वजनिक pem प्रमाणपत्र कुंजी युग्म बनाएँ।
+    ui:
+      bitsRangeError: बिट 256 से 16384 के बीच और 8 का गुणज होने चाहिए
+      bitsLabel: बिट
+      refreshButton: कुंजी युग्म रिफ़्रेश करें
+      publicKeyTitle: सार्वजनिक कुंजी
+      copyPublicKeyTitle: सार्वजनिक कुंजी कॉपी करें
+      copy: कॉपी करें
+      generating: बनाया जा रहा है...
+      privateKeyTitle: निजी कुंजी
+      copyPrivateKeyTitle: निजी कुंजी कॉपी करें
+      publicKeyCopiedToast: सार्वजनिक कुंजी कॉपी हो गई
+      privateKeyCopiedToast: निजी कुंजी कॉपी हो गई
+  html-wysiwyg-editor:
+    title: HTML WYSIWYG एडिटर
+    description: फ़ीचर-समृद्ध ऑनलाइन WYSIWYG HTML एडिटर, जो सामग्री का सोर्स कोड तुरंत बनाता है।
+    ui:
+      bold: बोल्ड
+      italic: इटैलिक
+      strike: स्ट्राइकथ्रू
+      inlineCode: इनलाइन कोड
+      heading1: शीर्षक 1
+      heading2: शीर्षक 2
+      heading3: शीर्षक 3
+      heading4: शीर्षक 4
+      bulletList: बुलेट सूची
+      orderedList: क्रमबद्ध सूची
+      codeBlock: कोड ब्लॉक
+      blockquote: ब्लॉककोट
+      hardBreak: हार्ड ब्रेक
+      clearFormat: फ़ॉर्मैट साफ़ करें
+      undo: पूर्ववत करें
+      redo: फिर से करें
+  json-diff:
+    title: JSON अंतर
+    description: दो JSON ऑब्जेक्ट की तुलना करें और उनके बीच के अंतर पाएँ।
+    ui:
+      onlyShowDifferences: केवल अंतर दिखाएँ
+      jsonsAreTheSame: दिए गए JSON समान हैं
+      firstJsonTitle: आपका पहला JSON
+      firstJsonPlaceholder: अपना पहला JSON यहाँ पेस्ट करें...
+      invalidJson: अमान्य JSON फ़ॉर्मैट
+      secondJsonTitle: तुलना के लिए आपका JSON
+      secondJsonPlaceholder: तुलना के लिए अपना JSON यहाँ पेस्ट करें...
+  jwt-parser:
+    title: JWT पार्सर
+    description: अपने JSON Web Token (jwt) को पार्स और डिकोड करें और उसकी सामग्री दिखाएँ।
+    ui:
+      header: Header
+      payload: Payload
+      jwtToDecodeTitle: डिकोड करने के लिए JWT
+      tokenPlaceholder: अपना टोकन यहाँ डालें...
+      invalidJwt: अमान्य JWT
+  date-converter:
+    title: दिनांक-समय कन्वर्टर
+    description: दिनांक और समय को अलग-अलग फ़ॉर्मैट में बदलें
+  ipv4-subnet-calculator:
+    title: IPv4 सबनेट कैलकुलेटर
+    description: अपने IPv4 CIDR ब्लॉक पार्स करें और अपने सबनेट के बारे में सारी ज़रूरी जानकारी पाएँ।
+    ui:
+      invalidAddress: हम इस एड्रेस को पार्स नहीं कर सकते, फ़ॉर्मैट जाँचें
+      netmask: नेटमास्क
+      networkAddress: नेटवर्क एड्रेस
+      networkMask: नेटवर्क मास्क
+      networkMaskBinary: बाइनरी में नेटवर्क मास्क
+      cidrNotation: CIDR नोटेशन
+      wildcardMask: वाइल्डकार्ड मास्क
+      networkSize: नेटवर्क आकार
+      firstAddress: पहला एड्रेस
+      lastAddress: अंतिम एड्रेस
+      broadcastAddress: ब्रॉडकास्ट एड्रेस
+      noBroadcast: इस मास्क के साथ कोई ब्रॉडकास्ट एड्रेस नहीं है
+      ipClass: IP क्लास
+      unknownClassType: अज्ञात क्लास प्रकार
+      decimal: दशमलव
+      hexadecimal: हेक्साडेसिमल
+      binary: बाइनरी
+      ipv6Short: IPv6 (संक्षिप्त)
+      inputLabel: मास्क के साथ या उसके बिना IPv4 एड्रेस
+      bitMap: बिट मैप
+      network: नेटवर्क
+      host: होस्ट
+      setPrefix: प्रीफ़िक्स को /{prefix} पर सेट करें
+      networkTag: नेटवर्क
+      broadcastTag: ब्रॉडकास्ट
+      hostsCount: '{count} होस्ट'
+      privateIp: निजी IP
+      publicIp: सार्वजनिक IP
+      subnetDetail: सबनेट विवरण
+      subnetInfo: सबनेट जानकारी
+      addressRepresentations: एड्रेस निरूपण
+      copy: कॉपी करें
+      enterValidIpv4: निरूपण देखने के लिए मान्य IPv4 एड्रेस दर्ज करें
+      previousBlock: पिछला ब्लॉक
+      nextBlock: अगला ब्लॉक
+      collapseCheatSheet: चीट शीट समेटें
+      subnetCheatSheet: सबनेट चीट शीट
+  og-meta-generator:
+    title: Open graph मेटा जनरेटर
+    description: अपनी वेबसाइट के लिए open-graph और सोशल HTML मेटा टैग बनाएँ।
+  ipv6-ula-generator:
+    title: IPv6 ULA जनरेटर
+    description: RFC4193 के अनुसार अपने नेटवर्क के लिए अपने खुद के लोकल, नॉन-रूटेबल IP एड्रेस बनाएँ।
+    ui:
+      ipv6Ula: IPv6 ULA
+      firstRoutable: पहला रूटेबल
+      lastRoutable: अंतिम रूटेबल
+      infoAlert: वर्तमान टाइमस्टैम्प + MAC एड्रेस का उपयोग करता है, SHA1 से हैश किया गया। RFC 4193 के अनुसार निचले 40 बिट ग्लोबल ID बनाते हैं।
+      macAddress: MAC एड्रेस
+      output: आउटपुट
+      copied: कॉपी हो गया!
+      copy: कॉपी करें
+  hash-text:
+    title: टेक्स्ट हैश करें
+    description: MD5, SHA1, SHA256, SHA512, SHA3, RIPEMD160 और अन्य से टेक्स्ट हैश करें।
+    ui:
+      encodingBinary: बाइनरी (base 2)
+      encodingHex: हेक्साडेसिमल (base 16)
+      encodingBase64: Base64 (base 64)
+      encodingBase64url: Base64url (URL-सुरक्षित base 64)
+      inputPlaceholder: हैश करने के लिए आपकी स्ट्रिंग...
+      encoding: एन्कोडिंग
+      output: आउटपुट
+  json-to-toml:
+    title: JSON से TOML
+    description: JSON को पार्स करके TOML में बदलें।
+  device-information:
+    title: डिवाइस जानकारी
+    description: अपने मौजूदा डिवाइस की जानकारी पाएँ (स्क्रीन आकार, पिक्सल-रेशियो, user agent, ...)
+    ui:
+      screen: स्क्रीन
+      hardware: हार्डवेयर
+      network: नेटवर्क
+      browser: ब्राउज़र
+      screenSize: स्क्रीन आकार
+      windowSize: विंडो आकार
+      pixelRatio: पिक्सल रेशियो
+      colorDepth: कलर डेप्थ
+      orientation: ओरिएंटेशन
+      orientationAngle: ओरिएंटेशन कोण
+      touchPoints: टच पॉइंट
+      cpuCores: CPU कोर
+      deviceMemory: डिवाइस मेमोरी
+      platform: प्लेटफ़ॉर्म
+      online: ऑनलाइन
+      connectionType: कनेक्शन प्रकार
+      downlinkSpeed: डाउनलिंक गति
+      roundTripTime: राउंड ट्रिप समय
+      dataSaver: डेटा सेवर
+      vendor: विक्रेता
+      languages: भाषाएँ
+      cookiesEnabled: कुकी सक्षम हैं
+      pdfViewer: PDF व्यूअर
+      doNotTrack: Do Not Track
+      userAgent: User agent
+      maxTouchPoints: 'अधिकतम {count}'
+      none: कोई नहीं
+      logicalCores: '{count} लॉजिकल कोर'
+      yes: हाँ
+      no: नहीं
+      enabled: सक्षम
+      disabled: अक्षम
+      supported: समर्थित
+      notSupported: समर्थित नहीं
+      notSet: सेट नहीं है
+  pdf-signature-checker:
+    title: PDF हस्ताक्षर जाँचकर्ता
+    description: PDF फ़ाइल के हस्ताक्षर सत्यापित करें। हस्ताक्षरित PDF फ़ाइल में एक या अधिक हस्ताक्षर होते हैं, जिनसे पता चलता है कि हस्ताक्षर के बाद फ़ाइल की सामग्री बदली गई है या नहीं।
+    ui:
+      tableHeaderValidityPeriod: वैधता अवधि
+      tableHeaderIssuedBy: जारीकर्ता
+      tableHeaderIssuedTo: जिसे जारी किया गया
+      tableHeaderPemCertificate: PEM प्रमाणपत्र
+      notBefore: इससे पहले नहीं
+      notAfter: इसके बाद नहीं
+      commonName: कॉमन नेम
+      organizationName: संगठन का नाम
+      countryName: देश का नाम
+      localityName: स्थान का नाम
+      organizationalUnitName: संगठनात्मक इकाई का नाम
+      stateOrProvinceName: राज्य या प्रांत का नाम
+      viewPemCert: PEM प्रमाणपत्र देखें
+      uploadPrompt: PDF फ़ाइल यहाँ खींचकर छोड़ें, या फ़ाइल चुनने के लिए क्लिक करें
+      noSignaturesFound: दी गई फ़ाइल में कोई हस्ताक्षर नहीं मिला।
+      signatureCertificatesLabel: 'हस्ताक्षर {number} के प्रमाणपत्र :'
+  json-minify:
+    title: JSON मिनिफ़ाई
+    description: अनावश्यक रिक्त स्थान हटाकर अपने JSON को मिनिफ़ाई और संपीड़ित करें।
+    ui:
+      invalidJson: दिया गया JSON मान्य नहीं है।
+      inputLabel: आपका रॉ JSON
+      inputPlaceholder: अपना रॉ JSON यहाँ पेस्ट करें...
+      outputLabel: आपके JSON का मिनिफ़ाई किया हुआ रूप
+  ulid-generator:
+    title: ULID जनरेटर
+    description: रैंडम Universally Unique Lexicographically Sortable Identifier (ULID) बनाएँ।
+    ui:
+      copiedMessage: ULID क्लिपबोर्ड पर कॉपी हो गए
+      quantity: संख्या
+      format: फ़ॉर्मैट
+      formatRaw: रॉ
+      formatJson: JSON
+      output: आउटपुट
+      copy: कॉपी करें
+      refresh: रिफ़्रेश करें
+  base-converter:
+    title: पूर्णांक आधार कन्वर्टर
+    description: किसी संख्या को अलग-अलग आधारों (decimal, hexadecimal, binary, octal, base64, ...) में बदलें
+  uuid-generator:
+    title: UUID जनरेटर
+    description: रैंडम UUID (v1 और v4) बनाएँ और उनकी संरचना जाँचें।
+    ui:
+      copiedMessage: UUID क्लिपबोर्ड पर कॉपी हो गए
+      version: संस्करण
+      quantity: संख्या
+      namespacePreset: नेमस्पेस प्रीसेट
+      namespaceUuid: नेमस्पेस UUID
+      invalidUuid: अमान्य UUID
+      name: नाम
+      namePlaceholder: हैश करने के लिए नाम...
+      output: आउटपुट
+      copy: कॉपी करें
+      refresh: रिफ़्रेश करें
+  ipv4-address-converter:
+    title: IPv4 एड्रेस कन्वर्टर
+    description: IP एड्रेस को decimal, binary, hexadecimal या उसके IPv6 रूप में भी बदलें।
+    ui:
+      decimal: दशमलव
+      hexadecimal: हेक्साडेसिमल
+      binary: बाइनरी
+      ipv6Short: IPv6 (संक्षिप्त)
+      invalidIpv4: अमान्य ipv4 एड्रेस
+      ipv4Address: IPv4 एड्रेस
+      output: आउटपुट
+      copied: कॉपी हो गया!
+      copy: कॉपी करें
+  text-statistics:
+    title: टेक्स्ट आँकड़े
+    description: किसी टेक्स्ट की जानकारी पाएँ, जैसे वर्णों की संख्या, शब्दों की संख्या, बाइट में उसका आकार, ...
+    ui:
+      textPlaceholder: आपका टेक्स्ट...
+      characterCount: वर्णों की संख्या
+      wordCount: शब्दों की संख्या
+      lineCount: पंक्तियों की संख्या
+      byteSize: बाइट आकार
+  text-to-nato-alphabet:
+    title: टेक्स्ट से NATO वर्णमाला
+    description: मौखिक संचार के लिए टेक्स्ट को NATO फ़ोनेटिक वर्णमाला में बदलें।
+    ui:
+      yourText: आपका टेक्स्ट
+      inputPlaceholder: जैसे Hello world
+      natoPhonetic: NATO फ़ोनेटिक
+      copied: कॉपी हो गया
+      copyAll: सभी कॉपी करें
+      natoStringCopied: NATO स्ट्रिंग कॉपी हो गई।
+  ipv4-range-expander:
+    title: IPv4 रेंज एक्सपैंडर
+    description: शुरुआती और अंतिम IPv4 एड्रेस देने पर यह टूल CIDR नोटेशन के साथ एक मान्य IPv4 सबनेट की गणना करता है।
+    ui:
+      startAddress: शुरुआती एड्रेस
+      endAddress: अंतिम एड्रेस
+      addressesInRange: रेंज में एड्रेस
+      invalidIpv4: अमान्य ipv4 एड्रेस
+      invalidCombinationTitle: शुरुआती और अंतिम IPv4 एड्रेस का अमान्य संयोजन
+      invalidCombinationDescription: अंतिम IPv4 एड्रेस शुरुआती IPv4 एड्रेस से छोटा है। यह मान्य नहीं है और कोई परिणाम नहीं निकाला जा सका।
+      switchStartEnd: शुरुआती और अंतिम IPv4 एड्रेस आपस में बदलें
+      result: परिणाम
+      copied: कॉपी हो गया!
+      copyResult: परिणाम कॉपी करें
+  text-diff:
+    title: टेक्स्ट अंतर
+    description: दो टेक्स्ट की तुलना करें और उनके बीच के अंतर देखें।
+  otp-generator:
+    title: OTP कोड जनरेटर
+    description: मल्टी-फ़ैक्टर प्रमाणीकरण के लिए समय-आधारित OTP (वन टाइम पासवर्ड) बनाएँ और मान्य करें।
+  text-to-binary:
+    title: टेक्स्ट से ASCII बाइनरी
+    description: टेक्स्ट को उसके ASCII बाइनरी रूप में और उलटे क्रम में भी बदलें।
+    ui:
+      textCopied: टेक्स्ट कॉपी हो गया
+      binaryCopied: बाइनरी कॉपी हो गई
+      panelTitle: टेक्स्ट ↔ ASCII बाइनरी
+      textLabel: टेक्स्ट
+      binaryLabel: बाइनरी
+      copied: कॉपी हो गया
+      copy: कॉपी करें
+      textPlaceholder: जैसे Hello world
+      invalidBinary: मान्य ASCII बाइनरी होनी चाहिए (8 बिट के गुणज)
+  ascii-word-art:
+    title: ASCII वर्ड आर्ट जनरेटर
+    description: कई फ़ॉन्ट और शैलियों में ASCII वर्ड आर्ट टेक्स्ट बनाएँ।
+  killer-scripts:
+    title: Killer Scripts
+    description: Windows प्रशासन और MSP फ़ील्ड कार्य के लिए PowerShell स्क्रिप्ट।
+    ui:
+      loadError: GitHub से स्क्रिप्ट लोड नहीं हो सकीं। अपना कनेक्शन जाँचें या फिर से कोशिश करें।
+      retry: फिर कोशिश करें
+      copyCommand: कमांड कॉपी करें
+      copied: कॉपी हो गया!
+      copy: कॉपी करें
+      infoCopySuffix: बटन आपके क्लिपबोर्ड पर एक वन-लाइनर कॉपी करता है, जो स्क्रिप्ट को डाउनलोड करके सीधे PowerShell में चलाता है।
+      infoDownloadPrefix: 'ध्यान दें:'
+      infoDownloadMiddle: बटन
+      infoDownloadSuffix: फ़ाइल को मैन्युअल उपयोग के लिए आपके कंप्यूटर में सहेजता है।
+      license: ये स्क्रिप्ट MIT लाइसेंस के तहत मुफ़्त और ओपन सोर्स हैं।
+  powershell-builder:
+    title: PowerShell बिल्डर
+    description: कोई cmdlet चुनें, पैरामीटर भरें और अपनी तैयार PowerShell कमांड कॉपी करें।
+  group-policy-reference:
+    title: ग्रुप पॉलिसी संदर्भ
+    description: Windows ग्रुप पॉलिसी की आम सेटिंग को नाम, GPO पाथ, रजिस्ट्री कुंजी या विवरण से खोजें।
+    ui:
+      searchPlaceholder: पॉलिसी, पाथ, रजिस्ट्री कुंजी खोजें...
+      copied: कॉपी हो गया!
+      clickToCopyRegistry: रजिस्ट्री कुंजी कॉपी करने के लिए क्लिक करें
+      copiedShort: कॉपी हो गया
+      default: डिफ़ॉल्ट
+      recommended: अनुशंसित
+  windows-event-lookup:
+    title: Windows इवेंट लुकअप
+    description: Windows इवेंट ID को विवरण, गंभीरता स्तर और आम कारणों के साथ खोजें।
+    ui:
+      searchResults: खोज परिणाम
+      searchPlaceholder: इवेंट ID, नाम या विवरण से खोजें...
+      copied: कॉपी हो गया!
+      clickToCopyEventId: इवेंट ID कॉपी करने के लिए क्लिक करें
+      copiedShort: कॉपी हो गया
+  m365-sku-decoder:
+    title: M365 लाइसेंस SKU डिकोडर
+    description: Microsoft 365 लाइसेंस SKU स्ट्रिंग और GUID को उनके उत्पाद नामों में डिकोड करें।
+    ui:
+      searchPlaceholder: SKU नाम, स्ट्रिंग ID या विवरण से खोजें...
+      copied: कॉपी हो गया!
+      clickToCopy: स्ट्रिंग ID कॉपी करने के लिए क्लिक करें
+      copiedMark: ✓ कॉपी हो गया
+  windows-error-codes:
+    title: Windows एरर कोड लुकअप
+    description: Windows एरर कोड को hex या decimal से खोजें, जिनमें सिस्टम एरर, BSOD स्टॉप कोड, WMI, RPC, MSI इंस्टॉलर एरर और अन्य शामिल हैं।
+    ui:
+      searchResults: खोज परिणाम
+      searchPlaceholder: hex कोड, एरर नाम या विवरण से खोजें...
+      copied: कॉपी हो गया!
+      clickToCopy: hex कोड कॉपी करने के लिए क्लिक करें
+      copiedShort: कॉपी हो गया
+      decimal: दशमलव {decimal}
+  exchange-ndr-lookup:
+    title: Exchange NDR लुकअप
+    description: Exchange और M365 बाउंस कोड को सरल भाषा में कारण और समाधान मार्गदर्शन के साथ खोजें।
+    ui:
+      searchResults: खोज परिणाम
+      searchPlaceholder: NDR कोड, एरर नाम, कारण या समाधान से खोजें...
+      copied: कॉपी हो गया!
+      clickToCopy: NDR कोड कॉपी करने के लिए क्लिक करें
+      copiedShort: कॉपी हो गया
+      cause: कारण
+      fix: समाधान
+  safelink-decoder:
+    title: Outlook Safelink डिकोडर
+    description: मूल गंतव्य URL देखने के लिए Microsoft Defender SafeLinks को खोलें।
+  port-protocol-reference:
+    title: पोर्ट और प्रोटोकॉल संदर्भ
+    description: सुरक्षा टिप्पणियों और ख़तरनाक पोर्ट फ़्लैग के साथ आम नेटवर्क पोर्ट और प्रोटोकॉल।
+  cve-lookup:
+    title: CVE लुकअप
+    description: NIST NVD में CVE को ID या कीवर्ड से खोजें। NVD API से लाइव डेटा।
+    ui:
+      chainedWith: इनके साथ जुड़ा
+      searchThisCve: इस CVE को खोजें
+      range6m: 6 महीने
+      range1y: 1 वर्ष
+      range2y: 2 वर्ष
+      range5y: 5 वर्ष
+      rangeAll: पूरा समय
+      noDescription: कोई विवरण उपलब्ध नहीं है।
+      fetchError: NVD API तक नहीं पहुँच सके। अपना कनेक्शन जाँचें।
+      sortNewest: सबसे नया पहले
+      sortOldest: सबसे पुराना पहले
+      sortSeverity: सर्वोच्च गंभीरता
+      severityCritical: गंभीर
+      severityHigh: उच्च
+      severityMedium: मध्यम
+      severityLow: निम्न
+      placeholder: CVE ID या कीवर्ड (जैसे CVE-2021-44228, log4j)
+      searching: खोजा जा रहा है...
+      search: खोजें
+      hint: CVE ID, आंशिक संख्या (जैसे 43284), प्रचलित नाम (जैसे log4shell, dirty frag) या कीवर्ड से खोजें। NVD और GitHub Advisory Database से लाइव डेटा।
+      noResults: '"{query}" के लिए कोई CVE नहीं मिला।'
+      noResultsInRange: 'चुनी गई तारीख़ सीमा में "{query}" के लिए कोई CVE नहीं मिला।'
+      noExactMatch: 'चुनी गई तारीख़ सीमा में कोई सटीक वाक्यांश मेल नहीं मिला। प्रचलित कमज़ोरी के नाम (जैसे "dirty frag") NVD विवरणों में हू-ब-हू नहीं दिख सकते। इसके बजाय CVE संख्या का हिस्सा आज़माएँ (जैसे "43284" से CVE-2026-43284 मिलता है)।'
+      searchAllTime: पूरे समय में खोजें
+      showingResults: कुल {total} में से {shown} परिणाम दिखाए जा रहे हैं
+      allSeverities: सभी गंभीरता स्तर
+      allYears: सभी वर्ष
+      copied: कॉपी हो गया!
+      clickToCopyId: CVE ID कॉपी करने के लिए क्लिक करें
+      copiedShort: कॉपी हो गया
+      cveDetail: CVE विवरण
+      published: प्रकाशित
+      modified: संशोधित
+      clickToCopy: कॉपी करने के लिए क्लिक करें
+      references: संदर्भ
+      kevActionDue: 'CISA KEV कार्रवाई की अंतिम तिथि:'
+      cvssMetrics: CVSS मेट्रिक्स
+      metricAttackVector: अटैक वेक्टर
+      metricAttackComplexity: अटैक जटिलता
+      metricPrivilegesRequired: आवश्यक विशेषाधिकार
+      metricUserInteraction: यूज़र इंटरैक्शन
+      metricScope: स्कोप
+      metricConfidentiality: गोपनीयता
+      metricIntegrity: अखंडता
+      metricAvailability: उपलब्धता
+  email-dns-checker:
+    title: ईमेल DNS जाँचकर्ता
+    description: किसी भी डोमेन के MX, SPF, DKIM और DMARC रिकॉर्ड जाँचें। ईमेल प्रमाणीकरण कॉन्फ़िगरेशन को मान्य करता है और आम गलत कॉन्फ़िगरेशन को चिह्नित करता है।
+  email-header-parser:
+    title: ईमेल हेडर पार्सर
+    description: भेजने वाले की जानकारी निकालने, डिलीवरी हॉप की शृंखला का पता लगाने और SPF, DKIM और DMARC प्रमाणीकरण परिणाम देखने के लिए रॉ ईमेल हेडर पेस्ट करें।
+    ui:
+      pasteHint: रॉ ईमेल हेडर नीचे पेस्ट करें।
+      parseButton: हेडर पार्स करें
+      parseAnother: दूसरा पार्स करें
+      messageDetails: संदेश विवरण
+      senderMismatch: भेजने वाले का डोमेन From डोमेन से अलग है। यह स्पूफ़िंग या प्रतिनिधि द्वारा भेजे जाने का संकेत हो सकता है।
+      deliveryHops: डिलीवरी हॉप
+      oldestFirst: सबसे पुराना पहले
+      authResults: प्रमाणीकरण परिणाम
+      spamAnalysis: स्पैम विश्लेषण
+      spamScore: स्पैम स्कोर
+      spamStatus: स्पैम स्थिति
+  whois-checker:
+    title: WHOIS लुकअप
+    description: किसी भी डोमेन का पंजीकरण विवरण खोजें, जिसमें रजिस्ट्रार, निर्माण और समाप्ति तिथियाँ, नेमसर्वर और स्थिति फ़्लैग शामिल हैं।
+  ascii-text-drawer:
+    title: ASCII वर्ड आर्ट जनरेटर
+    description: कई फ़ॉन्ट और शैलियों में ASCII वर्ड आर्ट टेक्स्ट बनाएँ।
+    ui:
+      yourText: आपका टेक्स्ट
+      textPlaceholder: बनाने के लिए आपका टेक्स्ट
+      options: विकल्प
+      font: फ़ॉन्ट
+      searchFonts: फ़ॉन्ट खोजें...
+      noFontsMatch: कोई फ़ॉन्ट मेल नहीं खाता
+      width: चौड़ाई
+      output: ASCII आर्ट आउटपुट
+      loadingFont: फ़ॉन्ट लोड हो रहा है...
+      error: मौजूदा सेटिंग से त्रुटि हुई।
+      copied: कॉपी हो गया!
+      copy: कॉपी करें
+  regex-tester:
+    title: Regex टेस्टर
+    description: नमूना टेक्स्ट के साथ अपने रेगुलर एक्सप्रेशन जाँचें।
+    ui:
+      regexLabel: 'जाँचने के लिए Regex:'
+      regexPlaceholder: जाँचने के लिए regex डालें
+      globalLabel: ग्लोबल
+      globalTitle: ग्लोबल खोज
+      ignoreCaseLabel: केस अनदेखा करें
+      ignoreCaseTitle: केस-असंवेदी खोज
+      multilineLabel: मल्टीलाइन
+      singlelineLabel: सिंगललाइन
+      singlelineTitle: . को नई पंक्ति वर्णों से मेल खाने देता है।
+      unicodeLabel: Unicode
+      unicodeTitle: Unicode; पैटर्न को Unicode कोड पॉइंट के अनुक्रम की तरह मानें।
+      unicodeSetsLabel: यूनिकोड सेट
+      unicodeSetsTitle: u मोड का उन्नत रूप, जिसमें अधिक Unicode सुविधाएँ हैं।
+      textLabel: 'मिलान के लिए टेक्स्ट:'
+      textPlaceholder: मिलान के लिए टेक्स्ट डालें
+      regexBarTitle: REGEX
+      matchesBarTitle: मिलान
+      matchIndex: इंडेक्स
+      matchValue: मान
+      matchCaptures: कैप्चर
+      matchGroups: समूह
+      noMatch: कोई मिलान नहीं
+      sampleBarTitle: नमूना
+      diagramBarTitle: डायग्राम
+      quickReference: त्वरित संदर्भ
+  yaml-converter:
+    title: YAML कन्वर्टर
+    description: YAML को JSON या TOML में बदलें।
+    ui:
+      convertTo: 'इसमें बदलें:'
+      inputLabel: आपका YAML
+      inputPlaceholder: अपना YAML यहाँ पेस्ट करें...
+      invalidYaml: दिया गया YAML मान्य नहीं है।
+      outputLabel: '{format} आउटपुट'
+  json-converter:
+    title: JSON कन्वर्टर
+    description: JSON को YAML या TOML में बदलें।
+    ui:
+      convertTo: इसमें बदलें
+      yourJson: आपका JSON
+      pasteJsonPlaceholder: अपना JSON यहाँ पेस्ट करें...
+      invalidJson: अमान्य JSON फ़ॉर्मैट
+      formatOutput: '{format} आउटपुट'
+  toml-converter:
+    title: TOML कन्वर्टर
+    description: TOML को JSON या YAML में बदलें।
+    ui:
+      convertTo: 'इसमें बदलें:'
+      yourToml: आपका TOML
+      pastePlaceholder: अपना TOML यहाँ पेस्ट करें...
+      invalidToml: दिया गया TOML मान्य नहीं है।
+      outputLabel: '{format} आउटपुट'
+  xml-json-converter:
+    title: XML ↔ JSON कन्वर्टर
+    description: दोनों दिशाओं में काम करने वाला XML और JSON कन्वर्टर। किसी भी तरफ़ बदलाव करें और दूसरी तरफ़ अपने आप अपडेट हो जाता है।
+    ui:
+      invalidXml: अमान्य XML।
+      invalidJson: अमान्य JSON।
+      xmlLabel: XML
+      xmlPlaceholder: अपना XML यहाँ पेस्ट करें...
+      jsonLabel: JSON
+      jsonPlaceholder: अपना JSON यहाँ पेस्ट करें...
+  markdown-to-html:
+    title: Markdown से HTML
+    description: Markdown को HTML में बदलें और PDF के रूप में निर्यात या प्रिंट करें।
+    ui:
+      copiedSuccess: HTML क्लिपबोर्ड पर कॉपी हो गया!
+      copyFailed: टेक्स्ट कॉपी नहीं हो सका।
+      inputLabel: 'बदलने के लिए आपका Markdown:'
+      inputPlaceholder: आपकी Markdown सामग्री...
+      outputLabel: 'आउटपुट HTML:'
+      copyHtmlButton: HTML कॉपी करें
+      printAsPdfButton: PDF के रूप में प्रिंट करें
+  killer-pdf:
+    title: KillerPDF
+    description: Windows के लिए ओपन-सोर्स PDF एडिटर। PDF देखें, एनोटेट करें, मर्ज करें, स्प्लिट करें, फ़्लैटन करें, पासवर्ड-सुरक्षित PDF खोलें, टेक्स्ट एडिट करें, ड्रॉ करें, हाइलाइट करें, हस्ताक्षर करें और प्रिंट करें।
+  killer-bench:
+    title: KillerBench
+    description: Windows के लिए ओपन-सोर्स निदान और मरम्मत वर्कबेंच
+  killer-scan:
+    title: KillerScan
+    description: फ़ील्ड टेक्नीशियन के लिए तेज़ नेटवर्क स्कैनर। ARP + ping डिस्कवरी, पोर्ट प्रोबिंग, विक्रेता लुकअप और अपने आप डिवाइस वर्गीकरण।
+  killer-shot:
+    title: KillerShot
+    description: 'एन्क्रिप्टेड स्क्रीनशॉट एल्बम और स्क्रीन कैप्चर टूल। Print Screen से किसी क्षेत्र, किसी विंडो या हर मॉनिटर को कैप्चर करें, उस पर मार्कअप करें और रिडैक्ट करें, और तस्वीर के अंदर के टेक्स्ट से उसे दोबारा खोजें। जब तस्वीर काफ़ी न हो, तो स्क्रीन को MP4 या GIF में रिकॉर्ड करें।'
+  gif-search:
+    title: GIF खोज
+    description: रिएक्शन GIF के लिए Giphy खोजें। URL कॉपी करने के लिए किसी भी परिणाम पर क्लिक करें।
+    ui:
+      errorStatus: त्रुटि {status}
+      fetchFailed: GIF लाने में विफल रहा।
+      searchPlaceholder: GIF खोजें (जैसे facepalm, nice work, this is fine)
+      searching: खोजा जा रहा है...
+      search: खोजें
+      noResults: '"{query}" के लिए कोई GIF नहीं मिला।'
+      copied: कॉपी हो गया!
+      copyUrl: URL कॉपी करें
+      resultsHint: '{count} परिणाम। URL कॉपी करने के लिए क्लिक करें, फिर उसे Teams, Telegram या Slack में पेस्ट करें।'
+  killer-shell:
+    title: KillerShell
+    description: पावर यूज़र के लिए मुफ़्त शेल। फ़ाइल ब्राउज़र, टर्मिनल और टेक्स्ट एडिटर एक ही विंडो, एक ही टैब पट्टी और एक ही कुंजी सेट में साथ चलते हैं।
+  domain-lookup:
+    title: डोमेन लुकअप
+    description: किसी भी डोमेन के लिए WHOIS पंजीकरण विवरण और ईमेल DNS जाँच (MX, SPF, DKIM, DMARC) एक ही दृश्य में।
+    ui:
+      statusDesc:
+        active: डोमेन सक्रिय और चालू है।
+        inactive: डोमेन निष्क्रिय है।
+        clientDeleteProhibited: रजिस्ट्रार ने डोमेन को हटाए जाने से लॉक कर रखा है।
+        clientTransferProhibited: रजिस्ट्रार ने डोमेन को किसी दूसरे रजिस्ट्रार को ट्रांसफ़र होने से लॉक कर रखा है।
+        clientUpdateProhibited: रजिस्ट्रार ने डोमेन को अपडेट होने से लॉक कर रखा है।
+        clientHold: रजिस्ट्रार ने डोमेन को होल्ड पर रखा है, इसलिए हो सकता है DNS रिज़ॉल्व न हो।
+        serverDeleteProhibited: रजिस्ट्री ने डोमेन को हटाए जाने से लॉक कर रखा है।
+        serverTransferProhibited: रजिस्ट्री ने डोमेन को ट्रांसफ़र होने से लॉक कर रखा है।
+        serverUpdateProhibited: रजिस्ट्री ने डोमेन को अपडेट होने से लॉक कर रखा है।
+        serverHold: रजिस्ट्री ने डोमेन को होल्ड पर रखा है, इसलिए हो सकता है DNS रिज़ॉल्व न हो।
+        pendingCreate: डोमेन बनाया जाना लंबित है।
+        pendingDelete: डोमेन का हटाया जाना लंबित है और वह जल्द ही मुक्त हो सकता है।
+        pendingRenew: डोमेन का नवीनीकरण लंबित है।
+        pendingRestore: हटाए गए डोमेन की बहाली लंबित है।
+        pendingTransfer: किसी दूसरे रजिस्ट्रार को डोमेन का ट्रांसफ़र लंबित है।
+        pendingUpdate: डोमेन का अपडेट लंबित है।
+        redemptionPeriod: डोमेन की अवधि समाप्त हो चुकी है और वह रिडेम्पशन में है। पंजीकरणकर्ता अब भी उसे वापस पा सकता है।
+        renewPeriod: डोमेन पंजीकरण के बाद नवीनीकरण की छूट अवधि में है।
+        autoRenewPeriod: डोमेन ऑटो-नवीनीकरण की छूट अवधि में है।
+        transferPeriod: डोमेन ट्रांसफ़र की छूट अवधि में है।
+      expiredAlert: इस डोमेन की अवधि {days} दिन पहले समाप्त हो चुकी है और यह पंजीकरण के लिए उपलब्ध हो सकता है।
+      expiresAlert: इस डोमेन की अवधि {days} दिन में समाप्त हो रही है। नवीनीकरण की व्यवस्था जल्द कर लेनी चाहिए।
+      expiredTag: '{days} दिन पहले समाप्त'
+      remainingTag: '{days} दिन शेष'
+      registrar: रजिस्ट्रार
+      registrarIanaId: रजिस्ट्रार IANA ID
+      created: बनाया गया
+      updated: अपडेट किया गया
+      expires: समाप्ति
+      noMx: कोई MX रिकॉर्ड नहीं मिला।
+      dnsFailed: DNS लुकअप विफल रहा।
+      noSpf: कोई SPF रिकॉर्ड नहीं मिला।
+      noDkim: आम सेलेक्टर के लिए कोई DKIM रिकॉर्ड नहीं मिला। कस्टम सेलेक्टर अब भी मौजूद हो सकते हैं।
+      noDmarc: कोई DMARC रिकॉर्ड नहीं मिला। डोमेन स्पूफ़िंग से असुरक्षित है।
+      spfPlusAll: 'चेतावनी: +all ख़तरनाक है क्योंकि यह किसी भी सर्वर को इस डोमेन के नाम से मेल भेजने देता है।'
+      spfNeutralAll: 'चेतावनी: ?all तटस्थ है और कोई सुरक्षा नहीं देता।'
+      dmarcPNone: 'चेतावनी: p=none केवल निगरानी के लिए है, इसमें कोई प्रवर्तन नहीं होता। ईमेल अस्वीकार नहीं किए जाएँगे।'
+      dmarcNoRua: 'चेतावनी: कोई एग्रीगेट रिपोर्ट एड्रेस (rua=) नहीं है। आपको DMARC रिपोर्ट नहीं मिलेंगी।'
+      pass: सफल
+      fail: विफल
+      warning: चेतावनी
+      checking: जाँच हो रही है...
+      overallPass: सभी ईमेल जाँच सफल रहीं। यह डोमेन ईमेल के लिए ठीक से कॉन्फ़िगर है।
+      overallFail: एक या अधिक ज़रूरी रिकॉर्ड गायब हैं। यह डोमेन स्पूफ़िंग के प्रति असुरक्षित हो सकता है।
+      overallWarn: कुछ रिकॉर्ड मौजूद हैं लेकिन उनके कॉन्फ़िगरेशन में समीक्षा योग्य समस्याएँ हैं।
+      rdapHttpError: 'HTTP {status}: हो सकता है डोमेन मौजूद न हो या TLD समर्थित न हो।'
+      lookupFailed: लुकअप विफल रहा।
+      domainPlaceholder: डोमेन दर्ज करें (जैसे killertools.net)
+      searching: खोजा जा रहा है...
+      search: खोजें
+      signed: हस्ताक्षरित
+      unsigned: हस्ताक्षरित नहीं
+      delegationSigned: डेलिगेशन हस्ताक्षरित है।
+      dsRecord: '{count} DS रिकॉर्ड।'
+      dsRecords: '{count} DS रिकॉर्ड।'
+      keyRecord: '{count} की रिकॉर्ड।'
+      keyRecords: '{count} की रिकॉर्ड।'
+      dnssecUnsigned: यह डोमेन DNSSEC से सुरक्षित नहीं है। DNS प्रतिक्रियाओं को क्रिप्टोग्राफ़िक रूप से सत्यापित नहीं किया जा सकता।
+      status: स्थिति
+      contacts: संपर्क
+      remarks: टिप्पणियाँ
+      nameservers: नेमसर्वर
+      mxRecords: MX रिकॉर्ड
+      spfRecord: SPF रिकॉर्ड
+      dkimRecords: DKIM रिकॉर्ड
+      dmarcRecord: DMARC रिकॉर्ड
+      role:
+        registrant: पंजीकरणकर्ता
+        administrative: प्रशासनिक
+        technical: तकनीकी
+        abuse: दुरुपयोग
+      name: नाम
+      organization: संगठन
+      email: ईमेल
+      phone: फ़ोन
+  email-record-generator:
+    title: ईमेल रिकॉर्ड जनरेटर
+    description: SPF और DMARC DNS TXT रिकॉर्ड बनाएँ। अपने मेल प्रदाता और नीतियाँ चुनें, फिर आउटपुट सीधे अपने DNS में कॉपी करें।
+    ui:
+      hardFailRecommended: हार्ड फ़ेल, अनुशंसित
+      softFail: सॉफ़्ट फ़ेल
+      neutralNotRecommended: न्यूट्रल, अनुशंसित नहीं
+      blockFailingMail: विफल मेल को ब्लॉक करें
+      sendToSpam: स्पैम में भेजें
+      monitorOnly: केवल निगरानी
+      relaxedDefault: ढीला (डिफ़ॉल्ट)
+      strict: सख़्त
+      sameAsMainPolicy: मुख्य नीति जैसा
+      spfRecordTitle: SPF रिकॉर्ड
+      dmarcRecordTitle: DMARC रिकॉर्ड
+      spfRecordLocation: आपके रूट डोमेन पर TXT रिकॉर्ड
+      dmarcRecordLocation: इस पर TXT रिकॉर्ड
+      copied: कॉपी हो गया
+      clickToCopy: कॉपी करने के लिए क्लिक करें
+      lookupWarning: '{count} DNS लुकअप चुने गए हैं; SPF की सीमा 10 लुकअप है'
+      mailProviders: मेल प्रदाता
+      customIps: कस्टम IP या रेंज (वैकल्पिक)
+      examplePrefix: जैसे
+      enforcement: प्रवर्तन
+      policy: नीति
+      subdomainPolicy: सबडोमेन नीति (वैकल्पिक)
+      policyCoverage: 'नीति कवरेज: {percent}%'
+      coverageHint: 'विफल मेल के {percent}% पर कार्रवाई की जाएगी। चरणबद्ध रोलआउट के लिए 100% से कम रखें।'
+      aggregateReportEmail: एग्रीगेट रिपोर्ट ईमेल (rua)
+      forensicReportEmail: फ़ॉरेंसिक रिपोर्ट ईमेल (ruf, वैकल्पिक)
+      dkimAlignment: DKIM अलाइनमेंट
+      spfAlignment: SPF अलाइनमेंट
+  basic-auth-generator:
+    ui:
+      copied: हेडर क्लिपबोर्ड पर कॉपी हो गया
+      username: उपयोगकर्ता नाम
+      usernamePlaceholder: आपका उपयोगकर्ता नाम...
+      password: पासवर्ड
+      passwordPlaceholder: आपका पासवर्ड...
+      headerLabel: 'Authorization हेडर:'
+      copyHeader: हेडर कॉपी करें
+  date-time-converter:
+    ui:
+      formatJsLocaleDateString: JS लोकेल दिनांक स्ट्रिंग
+      formatUnixTimestamp: Unix टाइमस्टैम्प
+      formatTimestamp: टाइमस्टैम्प
+      formatUtc: UTC फ़ॉर्मैट
+      formatExcelDateTime: Excel दिनांक/समय
+      invalidDateRule: यह दिनांक इस फ़ॉर्मैट के लिए अमान्य है
+      inputPlaceholder: दिनांक स्ट्रिंग पेस्ट करें या लाइव घड़ी के लिए खाली छोड़ें...
+      invalidDate: इस फ़ॉर्मैट के लिए अमान्य दिनांक
+      output: आउटपुट
+      live: लाइव
+  integer-base-converter:
+    ui:
+      binary: बाइनरी
+      octal: ऑक्टल
+      decimal: दशमलव
+      hexadecimal: हेक्साडेसिमल
+      base: आधार
+      output: आउटपुट
+      custom: कस्टम
+  json-viewer:
+    ui:
+      invalidJson: दिया गया JSON मान्य नहीं है।
+      sortKeys: कुंजियाँ क्रमबद्ध करें
+      indentSize: इंडेंट आकार
+      yourRawJson: आपका रॉ JSON
+      pasteRawJsonPlaceholder: अपना रॉ JSON यहाँ पेस्ट करें...
+      prettifiedVersion: आपके JSON का प्रेटिफ़ाई किया हुआ रूप
+  meta-tag-generator:
+    ui:
+      copiedSuccess: मेटा टैग कॉपी हो गए!
+      copiedLabel: ✓ कॉपी हो गया
+      copyButton: कॉपी करें
+      outputTitle: आपके मेटा टैग
+  mime-types:
+    ui:
+      mimeToExtensionTitle: Mime type से एक्सटेंशन
+      mimeToExtensionDescription: जानें कि किसी mime-type से कौन-से फ़ाइल एक्सटेंशन जुड़े हैं
+      mimeTypeSelectPlaceholder: 'यहाँ अपना mimetype चुनें... (जैसे: application/pdf)'
+      extensionsFoundPrefix: उन फ़ाइलों के एक्सटेंशन, जिनका
+      extensionsFoundSuffix: 'mime-type है:'
+      extensionToMimeTitle: फ़ाइल एक्सटेंशन से mime type
+      extensionToMimeDescription: जानें कि किसी फ़ाइल एक्सटेंशन से कौन-सा mime type जुड़ा है
+      mimeFoundPrefix: एक्सटेंशन से जुड़ा Mime type
+      mimeFoundSuffix: 'फ़ाइल एक्सटेंशन:'
+      tableMimeTypesHeader: MIME प्रकार
+      tableExtensionsHeader: एक्सटेंशन
+  otpCodeGeneratorAndValidator:
+    ui:
+      secretHexLabel: सीक्रेट (hex)
+      epochLabel: Epoch
+      countLabel: काउंट
+      paddedHexLabel: पैडेड hex
+      secretLabel: सीक्रेट
+      secretPlaceholder: अपना TOTP सीक्रेट पेस्ट करें...
+      generateNewSecret: नया सीक्रेट बनाएँ
+      tokenLabel: टोकन
+      copied: ✓ कॉपी हो गया
+      clickToCopy: कॉपी करने के लिए क्लिक करें
+      nextIn: '>_ अगला {seconds} सेकंड में'
+      adjacentTokensLabel: आसन्न टोकन
+      prevLabel: पिछला
+      nextLabel: अगला
+      detailsLabel: विवरण
+      scanToAuthenticate: '>_ प्रमाणित करने के लिए स्कैन करें'
+      openKeyUriInNewTab: Key URI को नए टैब में खोलें
+      tokenDisplayPreviousLabel: पिछला
+      tokenDisplayCurrentLabel: वर्तमान OTP
+      tokenDisplayNextLabel: अगला
+      copiedExclaim: कॉपी हो गया !
+      copyPreviousOtp: पिछला OTP कॉपी करें
+      copyCurrentOtp: वर्तमान OTP कॉपी करें
+      copyNextOtp: अगला OTP कॉपी करें
+  passwordStrengthAnalyser:
+    ui:
+      strongLabel: मज़बूत
+      moderateLabel: मध्यम
+      weakLabel: कमज़ोर
+      veryWeakLabel: बहुत कमज़ोर
+      lengthLabel: लंबाई
+      entropyLabel: एंट्रॉपी
+      charsetSizeLabel: वर्ण समूह का आकार
+      scoreDetailLabel: स्कोर
+      passwordPlaceholder: पासवर्ड दर्ज करें...
+      hideLabel: छिपाएँ
+      showLabel: दिखाएँ
+      clearLabel: साफ़ करें
+      crackTimeSublabel: ब्रूट फ़ोर्स से क्रैक होने का समय
+      crackTimeNote: मज़बूती का अनुमान 1B अनुमान/सेकंड की ब्रूट फ़ोर्स गति के आधार पर लगाया जाता है। डिक्शनरी अटैक का मॉडल नहीं बनाया गया है।
+  portProtocolReference:
+    ui:
+      searchPlaceholder: पोर्ट, सेवा, प्रोटोकॉल या विवरण से खोजें...
+      allProtocols: सभी
+      dangerousOnly: केवल ख़तरनाक
+      showingPorts: '{count} पोर्ट दिखाए जा रहे हैं'
+      copied: कॉपी हो गया!
+      clickToCopy: पोर्ट नंबर कॉपी करने के लिए क्लिक करें
+      copiedCheck: ✓ कॉपी हो गया
+      dangerousPill: ख़तरनाक
+  powershellBuilder:
+    ui:
+      cmdletBrowser: Cmdlet ब्राउज़र
+      adminBadge: एडमिन
+      cmdletSearchPlaceholder: नाम, विवरण या मॉड्यूल से खोजें...
+      noCmdletsMatch: '"{query}" से कोई cmdlet मेल नहीं खाता'
+      generatedCommand: बनाई गई कमांड
+      copiedCheck: ✓ कॉपी हो गया!
+      copyCommand: कमांड कॉपी करें
+      commonExamples: आम उदाहरण
+      selectCmdletPrompt: अपनी कमांड बनाना शुरू करने के लिए बाईं ओर से कोई cmdlet चुनें।
+      parameters: पैरामीटर
+      noParametersNeeded: किसी पैरामीटर की ज़रूरत नहीं है, यह cmdlet जैसा है वैसा चलता है।
+      required: आवश्यक
+      separateMultipleValues: कई मानों को अल्पविराम से अलग करें
+      showFewerParameters: कम पैरामीटर दिखाएँ
+      showMoreParameters: '{count} और पैरामीटर'
+      collapseQuickReference: त्वरित संदर्भ समेटें
+      openQuickReference: त्वरित संदर्भ खोलें
+      quickReference: त्वरित संदर्भ
+      cheatsheetComparisonOperators: तुलना ऑपरेटर
+      cheatsheetEqualTo: के बराबर
+      cheatsheetNotEqualTo: के बराबर नहीं
+      cheatsheetGreaterLessThan: से बड़ा / से छोटा
+      cheatsheetGreaterLessEqual: बड़ा या बराबर / छोटा या बराबर
+      cheatsheetStringOperators: स्ट्रिंग ऑपरेटर
+      cheatsheetWildcardMatch: वाइल्डकार्ड मिलान  (* और ?)
+      cheatsheetWildcardNonMatch: वाइल्डकार्ड से मेल नहीं
+      cheatsheetRegexMatch: Regex मिलान
+      cheatsheetRegexNonMatch: Regex से मेल नहीं
+      cheatsheetCollectionContains: संग्रह में मान है
+      cheatsheetValueInCollection: मान किसी संग्रह में है
+      cheatsheetLogicalOperators: तार्किक ऑपरेटर
+      cheatsheetBothTrue: दोनों शर्तें सही होनी चाहिए
+      cheatsheetEitherTrue: कोई एक शर्त सही है
+      cheatsheetNegateCondition: किसी शर्त को उलटें
+      cheatsheetAutomaticVariables: स्वचालित वेरिएबल
+      cheatsheetCurrentPipelineObject: वर्तमान पाइपलाइन ऑब्जेक्ट
+      cheatsheetNullEmptyValue: Null / खाली मान
+      cheatsheetBooleanTrueFalse: Boolean सही / गलत
+      cheatsheetLocalComputerName: लोकल कंप्यूटर का नाम
+      cheatsheetCurrentUser: वर्तमान में लॉग-ऑन उपयोगकर्ता
+      cheatsheetPsVersionInfo: PS संस्करण की जानकारी
+      cheatsheetDateHelpers: दिनांक सहायक
+      cheatsheetCurrentDateTime: वर्तमान दिनांक और समय
+      cheatsheetThirtyDaysAgo: 30 दिन पहले
+      cheatsheetThreeMonthsAgo: 3 महीने पहले
+      cheatsheetParseDateString: दिनांक स्ट्रिंग पार्स करें
+      cheatsheetPipelineTricks: पाइपलाइन के तरीके
+      cheatsheetLimitFirst10: पहले 10 परिणामों तक सीमित करें
+      cheatsheetCountSumMinMax: गिनती / योग / न्यूनतम / अधिकतम
+      cheatsheetInteractiveGuiViewer: इंटरैक्टिव GUI व्यूअर (लोकल)
+      cheatsheetConvertToJson: आउटपुट को JSON में बदलें
+      cheatsheetOutputScreenAndFile: स्क्रीन और फ़ाइल दोनों में आउटपुट
+      cheatsheetSuppressErrors: गैर-घातक त्रुटियाँ छिपाएँ
+      cheatsheetRemoteExecution: रिमोट निष्पादन
+      cheatsheetCmdletsSupportDirectly: कई cmdlet इसे सीधे समर्थित करते हैं
+      cheatsheetRunViaRemoting: PS Remoting (WinRM) से चलाएँ
+      cheatsheetInteractiveRemoteSession: इंटरैक्टिव रिमोट PS सेशन
+      categories:
+        all: सभी
+        activeDirectory: Active Directory
+        m365Exchange: M365 / Exchange
+        networking: नेटवर्किंग
+        system: सिस्टम
+        services: सेवाएँ
+        filesRegistry: फ़ाइलें और रजिस्ट्री
+        pipeline: पाइपलाइन
+        bitlocker: BitLocker
+        securityDefender: सुरक्षा और Defender
+        windowsUpdate: Windows Update
+        certificates: प्रमाणपत्र
+        printManagement: प्रिंट प्रबंधन
+        diskStorage: डिस्क और स्टोरेज
+        fileSharing: फ़ाइल शेयरिंग
+        groupPolicy: ग्रुप पॉलिसी
+        dnsServer: DNS सर्वर
+        dhcpServer: DHCP सर्वर
+        hyperV: Hyper-V
+        iis: IIS
+        windowsServer: Windows Server
+      wrappedInScriptBlock: स्क्रिप्ट ब्लॉक में लपेटा जाएगा
+  qrcode-reader:
+    title: QR कोड रीडर
+    description: किसी इमेज से QR कोड लोकल रूप से पढ़ें, लिंक चेतावनियों और Wi-Fi पासवर्ड कॉपी करने की सुविधा के साथ।
+    privacy: इमेज और डिकोड की गई सामग्री आपके ब्राउज़र में ही रहती है। लिंक तभी खुलते हैं जब आप खोलें चुनते हैं।
+    pick: QR कोड इमेज चुनें या यहाँ छोड़ें
+    reading: QR कोड लोकल रूप से पढ़े जा रहे हैं...
+    error: यह इमेज पढ़ी नहीं जा सकी। 40 MB और 16 मिलियन पिक्सल से कम का PNG, JPEG, WebP, BMP या GIF इस्तेमाल करें।
+    none: कोई QR कोड नहीं मिला।
+    preview: QR कोड की रूपरेखा के साथ इमेज
+    copy: कॉपी करें
+    copyPassword: पासवर्ड कॉपी करें
+    copied: कॉपी हो गया।
+    copyFailed: कॉपी नहीं हो सका। टेक्स्ट चुनकर मैन्युअल रूप से कॉपी करें।
+    open: खोलें
+    cancel: रद्द करें
+    confirmTitle: यह लिंक खोलें?
+    warnings:
+      PlainHttp: बिना एन्क्रिप्शन वाला HTTP लिंक।
+      UnusualPort: असामान्य नेटवर्क पोर्ट।
+      RawIp: डोमेन नाम की जगह IP एड्रेस।
+      UserInfo: होस्ट से पहले उपयोगकर्ता की जानकारी मौजूद है।
+      InternationalHost: अंतरराष्ट्रीयकृत या punycode डोमेन।
+      MixedScripts: डोमेन में मिलती-जुलती दिखने वाली लेखन प्रणालियाँ मिली हुई हैं।
+      DeepSubdomains: असामान्य रूप से गहरे सबडोमेन।
+      Shortener: छोटा किया गया लिंक। गंतव्य का विस्तार नहीं किया गया है।
+      DirectDownload: सीधा डाउनलोड लिंक।
+      EmbeddedDestination: इसमें एक और वेब गंतव्य मौजूद है। रीडायरेक्ट का पालन नहीं किया गया।
+      HiddenCharacters: छिपे हुए वर्ण इस एड्रेस को भेस में छिपा सकते हैं।
+      DisguisedDownload: दूसरे एक्सटेंशन से पहले एक एक्ज़ीक्यूटेबल एक्सटेंशन छिपा हुआ है।
+    scanClear: कोई समस्या नहीं मिली
+    scanReview: खोलने से पहले जाँचें
+    scanBlocked: खोलना अवरुद्ध है
+    scanLocal: केवल लोकल जाँच। गंतव्य पर नहीं जाया गया।
+  qr-code-generator:
+    ui:
+      tabText: टेक्स्ट / URL
+      tabWifi: Wi-Fi
+      sectionTextOrUrl: टेक्स्ट या URL
+      placeholderTextOrUrl: आपका लिंक या टेक्स्ट...
+      sectionEncryption: एन्क्रिप्शन
+      encWpa: WPA/WPA2
+      encWep: WEP
+      encNopass: कोई पासवर्ड नहीं
+      encEap: WPA2-EAP
+      sectionSsid: SSID
+      placeholderSsid: नेटवर्क का नाम...
+      sectionPassword: पासवर्ड
+      placeholderPassword: नेटवर्क का पासवर्ड...
+      sectionOptions: विकल्प
+      hiddenSsid: छिपा हुआ SSID
+      anonymousIdentity: अज्ञात पहचान
+      sectionEapMethod: EAP विधि
+      sectionEapPhase2: EAP फ़ेज़ 2
+      sectionEapIdentity: EAP पहचान
+      placeholderEapIdentity: आपकी EAP पहचान...
+      sectionTheme: थीम
+      themeDefault: डिफ़ॉल्ट
+      themeTerminal: टर्मिनल
+      themeClassic: क्लासिक
+      themeInverted: उलटा
+      sectionColors: रंग
+      labelForeground: 'अग्रभूमि:'
+      labelBackground: 'पृष्ठभूमि:'
+      sectionErrorCorrection: त्रुटि सुधार
+      levelLow: निम्न (~7%)
+      levelMedium: मध्यम (~15%)
+      levelQuartile: चतुर्थांश (~25%)
+      levelHigh: उच्च (~30%)
+      emptyHintWifi: Wi-Fi QR बनाने के लिए SSID दर्ज करें
+      emptyHintText: टेक्स्ट या URL दर्ज करें
+      captionJoin: '>_ जुड़ने के लिए स्कैन करें'
+      captionOpen: '>_ खोलने के लिए स्कैन करें'
+      downloadPng: ↓ PNG डाउनलोड करें
+  text-to-unicode:
+    ui:
+      textToUnicodeTitle: टेक्स्ट से Unicode
+      enterTextLabel: unicode में बदलने के लिए टेक्स्ट दर्ज करें
+      unicodeFromTextLabel: आपके टेक्स्ट का Unicode
+      unicodeOutputPlaceholder: आपके टेक्स्ट का unicode रूप यहाँ दिखेगा
+      copyUnicode: unicode को क्लिपबोर्ड पर कॉपी करें
+      unicodeToTextTitle: Unicode से टेक्स्ट
+      inputUnicodePlaceholder: Unicode दर्ज करें
+      enterUnicodeLabel: टेक्स्ट में बदलने के लिए unicode दर्ज करें
+      textFromUnicodeLabel: आपके Unicode का टेक्स्ट
+      textOutputPlaceholder: आपके unicode का टेक्स्ट रूप यहाँ दिखेगा
+      copyText: टेक्स्ट को क्लिपबोर्ड पर कॉपी करें
+  yaml-viewer:
+    ui:
+      invalidYaml: दिया गया YAML मान्य नहीं है।
+      sortKeys: कुंजियाँ क्रमबद्ध करें
+      indentSize: इंडेंट आकार
+      rawLabel: आपका रॉ YAML
+      rawPlaceholder: अपना रॉ YAML यहाँ पेस्ट करें...
+      prettifiedLabel: आपके YAML का प्रेटिफ़ाई किया हुआ रूप
+  killer-modules:
+    title: Killer Modules
+    description: Windows प्रशासन और MSP फ़ील्ड कार्य के लिए PowerShell मॉड्यूल। PowerShell Gallery से इंस्टॉल करें।
+    ui:
+      repo: रिपॉज़िटरी
+      commands: कमांड
+      requires: आवश्यकता
+      copyInstall: इंस्टॉल कमांड कॉपी करें
+      copied: कॉपी हो गया!
+      modules:
+        KillerPivot:
+          description: PowerShell में गलती से ग़लत टेनेंट पर कमांड चलाए बिना Microsoft 365 टेनेंट के बीच स्विच करें। KillerPivot असली साइन-इन प्रॉम्प्ट के लिए auth broker को अक्षम करता है, फिर सेशन से पूछता है कि वह वास्तव में किस टेनेंट में पहुँचा और कुछ भी छूने से पहले उसे सत्यापित करता है। अपने टेनेंट एक बार सहेजें, फिर पहचान सत्यापन के साथ नाम से उनके बीच बदलें।
+          requirements: PowerShell 5.1 & 7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (-Graph के लिए)
+        KillerScripts:
+          description: killer-scripts रिपॉज़िटरी का हर टूल किसी भी PowerShell सेशन में कमांड के रूप में उपलब्ध है। हर स्क्रिप्ट चलाते ही GitHub से ताज़ा खींची जाती है, इसलिए आप हमेशा मौजूदा संस्करण पर रहते हैं, और ऑफ़लाइन होने पर लोकल कैश काम आता है। सभी 19 टूल की अपनी कमांड और एक छोटा उपनाम है, इसलिए urt टाइप करने से Universal Rename Tool चलता है।
+          requirements: PowerShell 5.1 & 7 · मौजूदा स्क्रिप्ट लाने के लिए इंटरनेट एक्सेस (कैश की गई प्रतियाँ ऑफ़लाइन चलती हैं)
+  killer-notes:
+    title: KillerNotes
+    description: टेक्नीशियन के लिए एन्क्रिप्टेड नोटपैड। रिच टेक्स्ट, इनलाइन इमेज, असली टेबल, तुरंत खोज, SQLCipher AES-256 और .knote शेयरिंग।
+  killendar:
+    title: The Killendar
+    description: Windows के लिए एन्क्रिप्टेड डेस्कटॉप कैलेंडर। माह, सप्ताह, दिन और एजेंडा दृश्य, रंग श्रेणियाँ, iCalendar आयात और निर्यात, और ऐसी अपॉइंटमेंट जो आपकी अपनी मशीन पर एक ही फ़ाइल में रहती हैं। कोई अकाउंट नहीं, कोई सिंक नहीं, कोई टेलीमेट्री नहीं।
+components:
+  localeSelector:
+    language: भाषा
+  androidBetaBanner:
+    announcement: Android बीटा की घोषणा
+    title: Killer Tools अब Android पर आ रहा है
+    subtitle: बीटा टेस्टर चाहिए, जुड़ने के लिए टैप करें
+    dismiss: बंद करें
+  formatTransformer:
+    input: इनपुट
+    inputPlaceholder: इनपुट...
+    output: आउटपुट
+  inputCopyable:
+    copied: कॉपी हो गया!
+    copy: क्लिपबोर्ड पर कॉपी करें
+  spanCopyable:
+    copied: कॉपी हो गया!
+    copy: क्लिपबोर्ड पर कॉपी करें
+  textareaCopyable:
+    copy: क्लिपबोर्ड पर कॉपी करें
+    copied: कॉपी हो गया!
+  navbarButtons:
+    androidTooltip: Android के लिए Killer Tools
+    androidAriaLabel: Android के लिए Killer Tools - बीटा में शामिल हों
+  themeDots:
+    themes:
+      dark: गहरा
+      light: हल्का
+      black: काला
+      blood: रक्त
+      greed: लालच
+      cyanotic: नीलाभ
+      ectoplasm: एक्टोप्लाज़्म
+      decay: क्षय
+      malaise: बेचैनी
+      sepulchre: समाधि
+      delirium: प्रलाप
+      mourning: शोक
+      trashpolka: Trash Polka
+    accentColor: एक्सेंट रंग
+    theme: थीम
+    toggleThemeSwatches: थीम स्वैच खोलें या बंद करें
+    accentColorPicker: एक्सेंट रंग चुनने वाला
+    dragToMove: हिलाने के लिए खींचें
+    accentLabel: 'एक्सेंट:'
+    accentNamed: 'एक्सेंट: {name}'
+    closeAccentPicker: एक्सेंट चयनकर्ता बंद करें
+    filmGrain: फ़िल्म ग्रेन
+    accents:
+      red: लाल
+      orange: नारंगी
+      green: हरा
+      teal: टील
+      blue: नीला
+      purple: बैंगनी
+      yellow: पीला
+      magenta: मैजेंटा
+layouts:
+  menuLayout:
+    eggMessage: 80 टूल। शून्य सब्सक्रिप्शन। एक कुढ़ता हुआ फ़ील्ड टेक्नीशियन।
+    clickMe: मुझे क्लिक करें
+    sourceOnGithub: GitHub पर सोर्स
+  base:
+    collapseMenu: मेनू समेटें
+    homeLabel: KillerTools होम
+ui:
+  diffEditor:
+    originalLabel: मूल
+    modifiedLabel: संशोधित
+    originalPlaceholder: मूल टेक्स्ट...
+    modifiedPlaceholder: संशोधित टेक्स्ट...
+  fileUpload:
+    defaultTitle: फ़ाइलें यहाँ खींचकर छोड़ें, या फ़ाइलें चुनने के लिए क्लिक करें
+    or: या
+    browseFiles: फ़ाइलें ब्राउज़ करें
+  inputText:
+    defaultPlaceholder: टेक्स्ट दर्ज करें
+  keyValueListItem:
+    yes: हाँ
+    no: नहीं
+    notAvailable: लागू नहीं
+  modalValue:
+    copied: कॉपी हो गया!
+    copy: कॉपी करें
+  select:
+    searchPlaceholder: खोजें...
+    noResults: कोई परिणाम नहीं मिला
+    defaultPlaceholder: कोई विकल्प चुनें
+  table:
+    defaultDescription: डेटा तालिका
+  textCopyable:
+    copied: कॉपी हो गया!
+    copyToClipboard: क्लिपबोर्ड पर कॉपी करें
+commandPalette:
+  searchAriaLabel: खोजें
+  searchPlaceholder: कोई टूल या कमांड खोजने के लिए टाइप करें...
+pages:
+  notFound:
+    noSuchFile: ऐसी कोई फ़ाइल या डायरेक्टरी नहीं है
+    exitCode: एग्ज़िट कोड
+    backToHome: होम पर वापस जाएँ
+  privacy:
+    heading: गोपनीयता नीति
+    lastUpdated: 'अंतिम अपडेट: 4 अप्रैल 2026'
+    overviewHeading: अवलोकन
+    overviewIntro: Killer Tools
+    overviewBody: IT यूटिलिटी टूल का एक मुफ़्त संग्रह है। आपकी गोपनीयता हमारे लिए महत्वपूर्ण है, और यह नीति बताती है कि हम आपके डेटा को कैसे संभालते हैं।
+    dataCollectionHeading: डेटा संग्रह
+    dataCollectionBody: Killer Tools कोई भी व्यक्तिगत डेटा एकत्र, संग्रहीत या प्रेषित नहीं करता। सभी टूल की प्रोसेसिंग पूरी तरह आपके ब्राउज़र में होती है। किसी भी टूल में आप जो डेटा दर्ज करते हैं, वह किसी सर्वर को नहीं भेजा जाता।
+    cookiesHeading: कुकी
+    cookiesBody: यह साइट ट्रैकिंग के लिए कुकी का उपयोग नहीं करती। आपकी थीम प्राथमिकताएँ और सेटिंग आपके ब्राउज़र में लोकल रूप से सहेजी जाती हैं और कभी प्रेषित नहीं की जातीं।
+    analyticsHeading: एनालिटिक्स
+    analyticsIntro: यह साइट
+    analyticsBody: एक गोपनीयता-केंद्रित एनालिटिक्स टूल का उपयोग करती है, ताकि पेज व्यू और रेफ़रल स्रोत जैसे सामान्य उपयोग पैटर्न समझे जा सकें। Umami कुकी का उपयोग नहीं करता, साइटों के आर-पार उपयोगकर्ताओं को ट्रैक नहीं करता और कोई व्यक्तिगत पहचान योग्य जानकारी एकत्र नहीं करता। सारा डेटा समेकित और गुमनाम है।
+    thirdPartyHeading: तृतीय-पक्ष सेवाएँ
+    thirdPartyBody: कुछ टूल बाहरी संसाधनों या दस्तावेज़ों से लिंक हो सकते हैं। उन बाहरी साइटों की गोपनीयता प्रथाओं के लिए हम ज़िम्मेदार नहीं हैं।
+    androidAppHeading: Android ऐप
+    androidAppBody: Killer Tools का Android ऐप वेब एप्लिकेशन का एक रैपर है। यह बुनियादी इंटरनेट एक्सेस के अलावा डिवाइस की कोई अनुमति नहीं माँगता या उपयोग नहीं करता। कोई डिवाइस डेटा एकत्र या प्रेषित नहीं किया जाता।
+    contactHeading: संपर्क
+    contactBody: इस गोपनीयता नीति के बारे में आपका कोई प्रश्न हो, तो आप हमसे इस पते पर संपर्क कर सकते हैं
+  androidApp:
+    heroAlt: Android के लिए Killer Tools, फ़ील्ड टेक्नीशियन के लिए IT यूटिलिटी टूल
+    robotAttribution: Android रोबोट Google द्वारा बनाए और साझा किए गए कार्य से पुनरुत्पादित या संशोधित है और Creative Commons 3.0 Attribution License में बताई गई शर्तों के अनुसार उपयोग किया गया है।
+    heading: Android के लिए Killer Tools
+    introBody1: 'पूरा killertools.net टूलबॉक्स एक नेटिव Android ऐप के रूप में: हर टूल, Killer Scripts लाइब्रेरी और आपके सभी पसंदीदा, आपकी होम स्क्रीन से बस एक टैप दूर।'
+    introBody2: साइट वाले ही नियम। सब कुछ आपके डिवाइस पर चलता है। कोई अकाउंट नहीं, कोई टेलीमेट्री नहीं, कोई फ़ोन-होम नहीं। अगर यह फ़ील्ड में आपका एक टिकट चक्र बचा दे, तो इसने अपना काम कर दिया।
+    betaStatusPrefix: यह ऐप फ़िलहाल
+    betaStatusStrong: Google Play पर क्लोज़्ड बीटा
+    betaStatusSuffix: ' में है, और यहीं आपकी भूमिका आती है।'
+    joinBetaHeading: बीटा में शामिल हों
+    joinBetaIntroPrefix: किसी स्वतंत्र डेवलपर के ऐप को सार्वजनिक करने से पहले Google को चाहिए
+    joinBetaIntroStrong: 12 टेस्टर, जिनके पास ऐप लगातार 14 दिन इंस्टॉल रहा हो
+    joinBetaIntroSuffix: 'तीन चरण, लगभग दो मिनट, और आप उन बारह में से एक हैं:'
+    step1LinkText: टेस्टर ग्रुप से जुड़ें
+    step1Suffix: Google Groups पर ("Join group" दबाएँ)।
+    step2LinkText: टेस्टर बनें
+    step2Suffix: Google Play ऑप्ट-इन पेज पर।
+    step3LinkText: ऐप इंस्टॉल करें
+    step3Suffix: Google Play से, और उसे दो सप्ताह तक इंस्टॉल रखें।
+    sameAccountStrong: तीनों चरणों के लिए एक ही Google अकाउंट इस्तेमाल करें
+    sameAccountSuffix: ' - अगर आप ग्रुप वाला चरण छोड़ते हैं या अकाउंट बदलते हैं, तो ऑप्ट-इन पेज "not available for this account" दिखाता है।'
+    feedbackPrefix: 'कुछ टूटा हुआ या कम है? मुझे बताएँ:'
+  home:
+    sortPopular: लोकप्रिय
+    sortAZ: A से Z
+    sortZA: Z से A
+  about:
+    heading: Killer Tools के बारे में
+    intro: फ़ील्ड टेक्नीशियन के पास फ़ालतू बोझ के लिए समय नहीं होता। यहाँ का हर टूल इसलिए है कि मुझे काम के दौरान उसकी ज़रूरत पड़ी और मुझे ऐसा कुछ नहीं मिला जो बिना अकाउंट, बिना इंस्टॉल और बिना टेलीमेट्री के सीधे काम करे।
+    originPrefix: अब मैं एक MSP की आंतरिक AI इंजीनियरिंग टीम में टूल बनाता हूँ, इससे पहले छह साल फ़ुल-स्टैक डेवलपमेंट और कई कंपनियों में आठ साल फ़ील्ड टेक्नीशियन के रूप में काम कर चुका हूँ। KillerTools.net की शुरुआत शानदार
+    originMid: प्रोजेक्ट के फ़ोर्क के रूप में हुई, जिसके रचयिता
+    originSuffix: हैं, और अब यह उस तरह के काम के लिए बना है जो मैं वास्तव में करता हूँ। मैंने इसे इसलिए बनाया कि टिकट पर काम करते हुए Group Policy सेटिंग देख सकूँ, किसी क्लाइंट का सबनेट स्कैन कर सकूँ और ब्राउज़र छोड़े बिना पोर्ट संदर्भ निकाल सकूँ।
+    scriptsLibrary: Killer Scripts लाइब्रेरी उन कामों को कवर करती है जो हर टिकट चक्र में आते हैं। हर स्क्रिप्ट बिना किसी निर्भरता के PS 5.1, PS 7 और Kaseya LiveConnect में चलती है।
+    privacyBody: सब कुछ आपके ब्राउज़र में चलता है। कुछ भी ट्रैक नहीं किया जाता। अकाउंट की ज़रूरत कभी नहीं पड़ती। डिपेंडेंसी-चेन हमलों को रोकने के लिए साइट सख़्त Content Security Policy लागू करती है। अगर कभी कोई समझौता किया हुआ npm पैकेज बंडल में पहुँच भी जाए, तो आपके पेस्ट किए हुए डेटा के साथ वह बाहर संपर्क नहीं कर सकता।
+    maintainedByPrefix: 'निर्माता और रखरखावकर्ता:'
+    maintainedByMid: अगर इससे आपका काम का समय बचता है, तो
+    buyMeCoffee: मुझे एक कॉफ़ी पिलाना
+    maintainedBySuffix: सराहनीय है, पर कभी अपेक्षित नहीं।
+    missingToolHeading: कोई टूल कम है? कोई बग मिला?
+    issuesPrefix: GitHub पर
+    issuesLinkText: issues सेक्शन
+    issuesSuffix: में फ़ीचर रिक्वेस्ट या बग रिपोर्ट खोलें। मैं उन्हें पढ़ता हूँ।
+    alsoTryHeading: ये भी आज़माएँ...
+    tagKillerScan: Windows के लिए ओपन-सोर्स नेटवर्क स्कैनर
+    tagKillerPdf: Windows के लिए ओपन-सोर्स PDF एडिटर
+    tagKillerShell: पावर यूज़र के लिए ओपन-सोर्स Windows शेल
+    tagKillerNotes: Windows के लिए ओपन-सोर्स एन्क्रिप्टेड नोटपैड
+    tagKillendar: Windows के लिए ओपन-सोर्स एन्क्रिप्टेड कैलेंडर
+    tagKillerBench: Windows के लिए ओपन-सोर्स निदान और मरम्मत वर्कबेंच
+    tagKillerShot: Windows के लिए ओपन-सोर्स एन्क्रिप्टेड स्क्रीनशॉट एल्बम
+    linksHeading: लिंक
+    linkLabelSite: साइट
+    linkLabelSource: सोर्स
+    linkLabelIssues: समस्याएँ
+    reportBug: बग की रिपोर्ट करें
+    requestFeature: फ़ीचर का अनुरोध करें
+    linkLabelSupport: सहयोग
+    linkLabelBuiltOn: इस पर आधारित
+    itToolsFork: IT-Tools (फ़ोर्क)
+  mcp:
+    copy:
+      copying: कॉपी हो रहा है...
+      copied: '{label} कॉपी हो गया'
+      failed: 'कॉपी नहीं हो सका। इसके बजाय इसे कॉपी करें: {value}'
+      popups: सर्वर URL कॉपी हो गया। Claude खोलने के लिए पॉप-अप की अनुमति दें।
+    labels:
+      serverUrl: सर्वर URL
+      codex: Codex कमांड
+      claudeCode: Claude Code कमांड
+    description: KillerMCP AI एजेंट को KillerTools यूटिलिटी और समर्थित Killer ऐप से जोड़ता है। होस्टेड Cloudflare सर्वर या इंस्टॉल किया गया Windows संस्करण चुनें।
+    github: GitHub पर KillerMCP
+    eyebrow:
+      agents: एक नाम / जुड़ने के दो तरीके
+      oneInstaller: Windows पर इंस्टॉल
+      hosted: CLOUDFLARE पर होस्टेड
+      after: जुड़ने के बाद
+    lead: अपने एजेंट को काम की KillerTools कमांड दें। वेब-सुरक्षित यूटिलिटी के लिए सार्वजनिक Cloudflare सर्वर से जुड़ें, या लोकल टूल और समर्थित Killer ऐप के लिए Windows पर KillerMCP इंस्टॉल करें।
+    status: वह कनेक्शन चुनें जो आपके डेटा और इस्तेमाल किए जाने वाले ऐप से मेल खाता हो।
+    install: इंस्टॉल करें
+    intro: Windows इंस्टॉलर आपके एजेंट को सभी 81 KillerTools यूटिलिटी और इस कंप्यूटर पर इंस्टॉल किए गए समर्थित Killer ऐप द्वारा बताई गई कमांड के लिए एक लोकल कनेक्शन देता है। ऐप कमांड ऐप के संस्करण और उपलब्धता पर निर्भर करती हैं। अलग Node या सोर्स चेकआउट की ज़रूरत नहीं है।
+    download: Windows के लिए डाउनलोड करें
+    meta:
+      version: संस्करण {version}
+      signed: डिजिटल रूप से हस्ताक्षरित
+      hosted: GitHub Releases पर होस्टेड
+    steps:
+      s1Title: KillerMCP Setup डाउनलोड करें और चलाएँ।
+      s1Body: Setup .NET 10 रनटाइम की जाँच करता है और वह न मिलने पर Microsoft का डाउनलोड पेज खोलता है। इंस्टॉलर पर Open Source Developer Stephen Riley के हस्ताक्षर हैं और यह GitHub Releases के ज़रिए प्रकाशित है।
+      s2Title: Setup को अपना एजेंट जोड़ने दें।
+      s2Body: यह साझा रनटाइम इंस्टॉल करता है और Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI और Windsurf मिलने पर उनमें KillerMCP रजिस्टर करता है।
+      s3Title: नई एजेंट चैट खोलें और पूछें।
+      s3Body: KillerMCP एक ही कनेक्शन से उपलब्ध KillerTools और इंस्टॉल किए गए ऐप की कमांड खोज लेता है।
+    hostedTitle: बिना इंस्टॉल किए जुड़ें
+    hostedBody: सार्वजनिक Cloudflare सर्वर HTTP कनेक्शन के ज़रिए 64 वेब-सुरक्षित KillerTools यूटिलिटी देता है। यह आपकी Windows फ़ाइलें या इंस्टॉल किए गए Killer ऐप नहीं देख सकता। बाकी 17 KillerTools यूटिलिटी और हर डेस्कटॉप ऐप कमांड के लिए इंस्टॉल किया हुआ KillerMCP चाहिए।
+    actions:
+      cursor: Cursor में जोड़ें
+      vscode: VS Code में जोड़ें
+      claude: URL कॉपी करें और Claude खोलें
+      codex: Codex सेटअप कमांड कॉपी करें
+      claudeCode: Claude Code सेटअप कमांड कॉपी करें
+      copyUrl: URL कॉपी करें
+      copyCommand: कमांड कॉपी करें
+    otherClient: कोई दूसरा MCP क्लाइंट इस्तेमाल कर रहे हैं? सर्वर URL कॉपी करें।
+    shortest: 'सबसे छोटा काम का प्रॉम्प्ट {prompt} है। उदाहरण के लिए: {example}।'
+    infer: आपका एजेंट काम और उपलब्ध संदर्भ से सही KillerTools या Killer ऐप टूल का अनुमान लगा सकता है। {a}, {b}, {c} या किसी दूसरे ऐप का नाम तभी इस्तेमाल करें जब आप लक्ष्य को साफ़ बताना चाहते हों। अंडरस्कोर, ऑपरेशन का नाम या स्लैश कमांड की ज़रूरत नहीं है।
+    worker:
+      title: Cloudflare Worker कैसे काम करता है
+      p1: सार्वजनिक एंडपॉइंट एक ओपन-सोर्स स्ट्रीम करने योग्य HTTP MCP सर्वर है, जो वेबसाइट से अलग तैनात किया गया है। आपका MCP क्लाइंट {url} को टूल का नाम और सीमित आर्गुमेंट भेजता है। Worker अनुरोध को सत्यापित करता है, चुनी गई यूटिलिटी चलाता है और परिणाम लौटाता है।
+      p2: अधिकतर गणनाएँ और रूपांतरण सीधे Worker में चलते हैं। DNS क्वेरी Cloudflare DNS over HTTPS का उपयोग करती हैं। डोमेन पंजीकरण IANA RDAP डायरेक्टरी के अनुसार होता है। CVE, GIF और कैटलॉग खोजें अपने सार्वजनिक प्रदाताओं से संपर्क करती हैं और उन प्रदाताओं के अनुपलब्ध होने या रेट लिमिट होने पर विफल हो सकती हैं।
+    examples:
+      title: ये पूछकर देखें
+      intro: '{killer} से शुरू करें और बताएँ कि आपको क्या परिणाम चाहिए। काम साफ़ होने पर ऐप या टूल का नाम देना वैकल्पिक है।'
+      e1: thekiller.net के लिए domain search करें
+      e2: 192.168.10.0/24 की गणना करें
+      e3: Windows इवेंट 4625 देखें
+      e4: CVE-2025-53770 पर शोध करें
+      e5: इन ईमेल हेडर को पार्स करें
+      e6: रुकी हुई सेवाओं की सूची के लिए PowerShell कमांड बनाएँ
+      e7: इस JSON को CSV में बदलें
+      e8: इन दोनों JSON दस्तावेज़ों की तुलना करें
+      e9: example.com के लिए SPF रिकॉर्ड बनाएँ
+      e10: इस Base64 टेक्स्ट को डिकोड करें
+      e11: इस M365 SKU की पहचान करें
+      e12: इस ND फ़िल्टर के साथ 30 सेकंड के एक्सपोज़र की गणना करें
+    apps:
+      title: Killer ऐप इंटीग्रेशन
+      intro: इन उदाहरणों में आपके Windows कंप्यूटर पर इंस्टॉल किया हुआ KillerMCP और समर्थित Killer ऐप इस्तेमाल होता है। सरल भाषा में पूछें; आपका एजेंट उपलब्ध कमांड चुन लेता है।
+      killendarNote: अपॉइंटमेंट बनाने के लिए Killendar का खुला और अनलॉक होना ज़रूरी है।
+      shortcut: इनमें से किसी भी प्रॉम्प्ट को आप ऐप के नाम की जगह {killer} से शुरू कर सकते हैं। ऐप का नाम तभी दें जब आप उसे साफ़ तौर पर लक्ष्य बनाना चाहते हों।
+      pdf1: killerpdf इन PDF को इसी क्रम में मर्ज करें
+      pdf2: killerpdf इस PDF में invoice number खोजें
+      pdf3: killer इस PDF में खोजने योग्य OCR लेयर जोड़ें
+      pdf4: killer इस KillerNotes नोट को PDF में बदलें
+      notes1: killernotes ऑफ़िस नेटवर्क के बारे में मेरे नोट खोजें
+      notes2: killernotes इस मीटिंग सारांश के साथ एक नोट बनाएँ
+      notes3: killer projects टैग वाले मेरे नोट दिखाएँ
+      notes4: killer इस KillerScan रिपोर्ट को नोट के रूप में सहेजें
+      scan1: killerscan मेरे लोकल नेटवर्क का विवरण दिखाएँ
+      scan2: killerscan डिवाइस के लिए 192.168.1.0/24 स्कैन करें
+      scan3: killer example.com को ping करें और पैकेट लॉस दिखाएँ
+      scan4: killer इस नेटवर्क स्कैन से PDF रिपोर्ट बनाएँ
+      shell1: killershell इस कंप्यूटर पर चल रही सेवाओं की सूची दिखाएँ
+      shell2: killershell C:\Docs में invoice नाम वाली फ़ाइलें खोजें
+      shell3: killer Application लॉग की नवीनतम प्रविष्टियाँ दिखाएँ
+      shell4: killer इस डायरेक्टरी सूची को PDF के रूप में सहेजें
+      calendar1: killendar कल के लिए मेरी अपॉइंटमेंट दिखाएँ
+      calendar2: killendar कल सुबह 9 बजे Morning standup नाम की अपॉइंटमेंट बनाएँ
+      calendar3: killer अगले सात दिनों का मेरा एजेंडा दिखाएँ
+      calendar4: killer अगले सप्ताह का एजेंडा नोट के रूप में सहेजें
+      bench1: killerbench Windows एरर कोड 5 देखें
+      bench2: killerbench बिना कुछ बदले इस कंप्यूटर की सेहत जाँचें
+      bench3: killerbench केवल-पढ़ने वाला डायग्नोस्टिक स्कैन चलाएँ
+      bench4: killerbench मेरे डायग्नोस्टिक जॉब का परिणाम दिखाएँ
+      shot1: killershot मेरे मॉनिटर की सूची दिखाएँ
+      shot2: killershot मेरे मौजूदा मॉनिटर का स्क्रीनशॉट लें
+      shot3: killershot मेरे हाल के कैप्चर दिखाएँ
+      shot4: killershot इस इमेज में लिखा टेक्स्ट पढ़ें
+    twice:
+      title: '{km} दो बार क्यों चलता है'
+      body: Claude Desktop हर लोकल MCP सर्वर को दो बार शुरू करता है। एक प्रति ऐप की अपनी चैट को सेवा देती है, और दूसरी उन Claude सेशन को जो इस कंप्यूटर का रिमोट रूप से उपयोग करते हैं। Task Manager में Claude के अंतर्गत दो KillerMCP.exe प्रोसेस दिखना सामान्य है। KillerMCP दो बार इंस्टॉल नहीं है, और कुछ भी ठीक करने की ज़रूरत नहीं है।
+    can:
+      title: यह क्या कर सकता है?
+      intro: 'सरल भाषा में पूछें। आपका एजेंट उपलब्ध टूल और उनके इनपुट खोज लेता है, फिर जिनकी ज़रूरत हो उन्हें कॉल करता है। उदाहरण के लिए, यह कर सकता है:'
+      i1: IPv4 सबनेट की गणना, एड्रेस रेंज का विस्तार, IPv6 ULA प्रीफ़िक्स बनाना और MAC विक्रेता खोजना।
+      i2: DNS रिकॉर्ड और डोमेन पंजीकरण जाँचना, CVE खोजना और पोर्ट व प्रोटोकॉल पहचानना।
+      i3: ईमेल हेडर पार्स करना, SPF या DMARC रिकॉर्ड बनाना और Exchange NDR संदेश खोजना।
+      i4: Windows एरर और इवेंट ID, Group Policy सेटिंग और M365 लाइसेंस SKU खोजना।
+      i5: PowerShell cmdlet खोजना और चलाने से पहले आपकी समीक्षा के लिए कमांड तैयार करना।
+      i6: JSON और XML फ़ॉर्मैट करना, JSON को CSV में या JSON, YAML और TOML के बीच बदलना, Base64 डिकोड करना, दस्तावेज़ों की तुलना करना और रेगुलर एक्सप्रेशन जाँचना।
+      i7: QR कोड, UUID, मेटा टैग और प्लेसहोल्डर बनाना, या फ़ोटो एक्सपोज़र और फ़िल्म की गणनाएँ करना।
+      i8: केस, दिनांक, समय, तापमान, रंग, संख्या आधार, रोमन अंक, बाइनरी टेक्स्ट, NATO वर्तनी और फ़ोन फ़ॉर्मैट बदलना।
+      i9: SQL, YAML, TOML, Markdown, HTML एंटिटी और संरचित डेटा फ़ॉर्मैट करना, या प्रतिशत, cron शेड्यूल और chmod मान निकालना।
+      i10: इमोजी, GIF, KillerScripts और Killer मॉड्यूल खोजना, या URL, user agent, HTTP स्टेटस कोड और टेक्स्ट आँकड़े जाँचना।
+    cov:
+      title: कौन-सा कनेक्शन क्या करता है?
+      hostedTitle: Cloudflare सर्वर
+      hostedBody: 74 ऑपरेशन वाली 64 वेब-सुरक्षित यूटिलिटी। HTTP के ज़रिए रिमोट रूप से चलता है और इंस्टॉलेशन की ज़रूरत नहीं है। लोकल ऐप या फ़ाइलों तक नहीं पहुँच सकता।
+      installedTitle: Windows इंस्टॉलेशन
+      installedBody: 94 ऑपरेशन वाली सभी 81 KillerTools यूटिलिटी, साथ में समर्थित इंस्टॉल किए गए Killer ऐप की कमांड। लोकल MCP कनेक्शन के रूप में चलता है।
+      browserTitle: ब्राउज़र कम्पैनियन
+      browserBody: कैमरा, डिवाइस, एडिटर और हस्ताक्षर टूल एक निजी localhost पेज खोलते हैं।
+    data:
+      title: डेटा कहाँ जाता है?
+      p1: इंस्टॉल किया गया KillerMCP रनटाइम आपके कंप्यूटर पर चलता है। कुछ नेटवर्क और संदर्भ लुकअप फिर भी अपने सार्वजनिक डेटा स्रोतों से संपर्क करते हैं। आपके एजेंट को अनुरोध पूरा करने के लिए ज़रूरी इनपुट और परिणाम मिलते हैं।
+      p2: वैकल्पिक होस्टेड कनेक्शन टूल इनपुट KillerTools Cloudflare Worker को भेजता है। इसमें कोई साइन-इन नहीं है, अनुरोध बॉडी 64 KiB तक सीमित है, सीमित स्कीमा लागू होते हैं और जुड़ने वाले हर IP पर रेट लिमिट लगती है। होस्टेड कनेक्शन से पासवर्ड, निजी फ़ाइलें, टोकन या क्लाइंट डेटा न भेजें।
+      p3: लोकल फ़ाइल, ब्राउज़र, पासवर्ड, टोकन, एन्क्रिप्शन, हैशिंग, OTP, BIP39 और कुंजी निर्माण टूल सार्वजनिक Worker से दूर रहते हैं। वे इंस्टॉल किए गए KillerMCP से चलते हैं, लेकिन MCP क्लाइंट और मॉडल प्रदाता को फिर भी इनपुट और परिणाम मिल सकते हैं।
+    oss:
+      title: ओपन सोर्स और मौजूदा सीमाएँ
+      p1: '{kt} में सार्वजनिक Worker, लोकल KillerTools बंडल, ऑपरेशन मैप, सत्यापन स्कीमा और कवरेज जाँचें हैं। {km} में साझा लोकल होस्ट, डेस्कटॉप ऐप एडेप्टर, इंस्टॉलर और इंटीग्रेशन जाँचें हैं।'
+      ktLink: KillerTools सोर्स
+      kmLink: KillerMCP सोर्स
+      p2: बाहरी लुकअप परिणाम उनके स्रोतों पर निर्भर करते हैं। लोकल टूल को केवल वही पाथ या मान मिलते हैं जो टूल कॉल में दिए जाते हैं। Base64 फ़ाइल डिकोडिंग नई फ़ाइल बनाती है और मौजूदा फ़ाइल को ओवरराइट करने से मना कर देती है। कैमरा कैप्चर के लिए अब भी मैन्युअल ब्राउज़र अनुमति और हार्डवेयर सत्यापन ज़रूरी है। मौजूदा KillerMCP इंस्टॉलर पर हस्ताक्षर और टाइमस्टैम्प हैं और यह GitHub Releases के ज़रिए प्रकाशित है।

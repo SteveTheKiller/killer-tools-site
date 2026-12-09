@@ -1,0 +1,2064 @@
+metadata:
+  homeTitle: Killer Tools - Alat online praktis untuk developer dan profesional IT
+  homeDescription: Kumpulan alat online praktis yang gratis dan open source untuk developer, sysadmin, dan profesional IT. Konverter, generator, utilitas jaringan, dan banyak lagi. Tanpa iklan, tanpa pelacakan.
+  aboutTitle: Tentang - Killer Tools
+  aboutDescription: 'Tentang Killer Tools: kumpulan alat online praktis yang gratis dan open source untuk developer, sysadmin, dan profesional IT.'
+  androidTitle: Aplikasi Android - Killer Tools
+  androidDescription: 'Killer Tools untuk Android: seluruh kotak peralatan killertools.net sebagai aplikasi native. Saat ini dalam beta tertutup di Google Play dan masih membutuhkan penguji.'
+  privacyTitle: Kebijakan Privasi - Killer Tools
+  privacyDescription: Kebijakan privasi Killer Tools. Tanpa pelacakan, tanpa cookie, tanpa pengumpulan data. Seluruh pemrosesan alat berlangsung di browser Anda.
+home:
+  categories:
+    newestTools: Alat terbaru
+    favoriteTools: Alat favorit Anda
+    allTools: Semua alat
+    favoritesDndToolTip: Seret dan lepas untuk mengatur ulang urutan favorit
+  subtitle: Alat praktis untuk developer
+  toggleMenu: Buka/tutup menu
+  home: Beranda
+  uiLib: Pustaka UI
+  support: Dukung pengembangan killer-tools
+  buyMeACoffee: Traktir saya kopi
+  follow:
+    title: Suka dengan killer-tools?
+    p1: Beri saya bintang di
+    githubRepository: Repositori GitHub StevetheKiller
+    thankYou: Terima kasih!
+  nav:
+    github: Repositori GitHub
+    githubRepository: Repositori GitHub killer-tools
+    about: Tentang  killer-tools
+    aboutLabel: Tentang
+    darkMode: Mode gelap
+    lightMode: Mode terang
+    mode: Beralih mode gelap/terang
+about:
+  content: |
+    # killer-tools
+
+    Teknisi lapangan tidak punya waktu untuk perangkat lunak yang membengkak. Setiap alat di sini ada karena saya membutuhkannya di lapangan dan tidak menemukan yang langsung berfungsi tanpa akun, instalasi, atau telemetri.
+
+    Saya teknisi lapangan di sebuah MSP yang menangani jaringan, administrasi sistem, dan dukungan endpoint. killer-tools bermula sebagai fork dari proyek [IT-Tools](https://github.com/CorentinTh/it-tools) yang luar biasa, lalu berkembang menjadi sesuatu yang dibuat untuk jenis pekerjaan yang benar-benar saya lakukan. Saya membuatnya untuk mencari kode NDR di tengah tiket, memindai subnet klien, dan mendekode SafeLink sebelum mengkliknya.
+
+    Semuanya berjalan di browser Anda. Tidak ada yang dilacak. Tidak perlu akun, selamanya.
+
+    Dibuat dan dikelola oleh [Steve the Killer](https://thekiller.net). Jika ini menghemat waktu Anda di lapangan, [traktiran kopi](https://www.buymeacoffee.com/StevetheKiller) sangat dihargai, tetapi tidak pernah diharuskan.
+
+    ## Kurang satu alat? Menemukan bug?
+
+    Buka permintaan fitur atau laporan bug di [bagian issues](https://github.com/SteveTheKiller/killer-tools-site/issues/new/choose) di GitHub. Saya membaca semuanya.
+404:
+  notFound: 404 Tidak Ditemukan
+  sorry: Maaf, halaman ini tampaknya tidak ada
+  maybe: Mungkin cache sedang bermasalah, coba muat ulang paksa?
+  backHome: Kembali ke beranda
+favoriteButton:
+  remove: Hapus dari favorit
+  add: Tambahkan ke favorit
+toolCard:
+  new: Baru
+search:
+  label: Cari
+tools:
+  categories:
+    favorite-tools: Alat favorit Anda
+    crypto: Kripto
+    conversion: Konversi
+    web: Web
+    images and videos: Gambar & Video
+    development: Pengembangan
+    network: Jaringan
+    math: Matematika
+    measurement: Pengukuran
+    text: Teks
+    data: Data
+    windows: Windows
+    killer apps: Aplikasi Killer
+    photography: Fotografi
+  password-strength-analyser:
+    title: Penganalisis kekuatan kata sandi
+    description: Ketahui kekuatan kata sandi Anda dengan penganalisis kekuatan kata sandi dan estimasi waktu peretasan yang berjalan sepenuhnya di sisi klien.
+  password-generator:
+    title: Generator kata sandi
+    description: Buat kata sandi yang kuat, frasa sandi diceware, string yang mudah diucapkan, serta token hex/base64/UUID. Dilengkapi preset MSP (admin lokal, akun layanan, PSK Wi-Fi, PIN), pengecualian karakter yang membingungkan, pengukur entropi, kode QR, dan pembacaan fonetik NATO.
+    ui:
+      terminal:
+        passwordTitle: KATA SANDI
+        optionsTitle: OPSI
+      meta:
+        entropyLabel: 'Entropi:'
+        bits: bit
+        crackLabel: 'Peretasan:'
+      actions:
+        copy: Salin
+        refresh: Segarkan
+      section:
+        preset: Preset
+        mode: Mode
+        format: Format
+        length: Panjang ({length})
+        wordCount: Jumlah kata ({count})
+        separator: Pemisah
+        characterClasses: Kelas karakter
+        options: Opsi
+      charClass:
+        uppercase: Huruf besar
+        lowercase: Huruf kecil
+        numbers: Angka
+        symbols: Simbol
+      option:
+        excludeAmbiguous: Kecualikan karakter yang membingungkan
+        requireOneOfEach: Wajibkan satu dari setiap jenis
+        capitalizeWords: Huruf kapital di awal kata
+        appendNumber: Tambahkan 2 digit
+      mode:
+        random: Acak
+        passphrase: Frasa sandi
+        pronounceable: Mudah diucapkan
+        format: Format
+      format:
+        plain: Biasa
+        hex: Hex
+        base64: Base64
+        base64url: Base64-URL
+        uuid: UUID v4
+      separator:
+        none: tanpa
+      qr:
+        caption: pindai untuk menyalin
+      phonetic:
+        title: FONETIK
+      bulk:
+        generateLabel: Buat
+        single: tunggal
+        atOnce: '{n} sekaligus'
+        passwordsTitle: '{count} KATA SANDI'
+        copyAll: Salin semua
+      toast:
+        passwordCopied: Kata sandi disalin ke papan klip
+        passwordsCopied: Kata sandi disalin ke papan klip
+        phoneticCopied: Ejaan fonetik disalin
+  percentage-calculator:
+    title: Kalkulator persentase
+    description: Hitung persentase dari satu nilai ke nilai lain, atau dari persentase ke nilai, dengan mudah.
+    ui:
+      whatIsXPercentOfYTitle: BERAPA X% DARI Y
+      whatIsLabel: Berapa
+      percentOfLabel: '% dari'
+      resultPlaceholder: Hasil
+      xIsWhatPercentOfYTitle: X ADALAH BERAPA PERSEN DARI Y
+      isWhatPercentOfLabel: adalah berapa % dari
+      percentageChangeTitle: KENAIKAN / PENURUNAN PERSENTASE
+      fromLabel: Dari
+      toLabel: ke
+  svg-placeholder-generator:
+    title: Generator placeholder SVG
+    description: Buat gambar svg untuk dipakai sebagai placeholder di aplikasi Anda.
+    ui:
+      widthLabel: LEBAR (px)
+      backgroundLabel: LATAR BELAKANG
+      heightLabel: TINGGI (px)
+      textColorLabel: WARNA TEKS
+      fontSizeLabel: UKURAN FONT
+      customTextLabel: TEKS KUSTOM
+      customTextPlaceholder: Defaultnya {size}
+      useExactSizeToggle: Gunakan ukuran persis
+      svgHtmlElementLabel: ELEMEN HTML SVG
+      svgBase64Label: SVG DALAM BASE64
+      copySvgButton: Salin svg
+      copyBase64Button: Salin base64
+      downloadSvgButton: Unduh svg
+      previewLabel: PRATINJAU
+      svgPreviewAlt: Pratinjau SVG
+  json-to-csv:
+    title: JSON ke CSV
+    description: Ubah JSON menjadi CSV dengan deteksi header otomatis.
+    ui:
+      invalidJson: JSON yang diberikan tidak valid.
+      yourRawJson: JSON mentah Anda
+      pasteRawJsonPlaceholder: Tempel JSON mentah Anda di sini...
+      csvOutputLabel: Versi CSV dari JSON Anda
+  camera-recorder:
+    title: Perekam kamera
+    description: Ambil foto atau rekam video dari webcam atau kamera Anda.
+    ui:
+      selectCamera: Pilih kamera
+      selectMicrophone: Pilih mikrofon
+      notSupported: Browser Anda tidak mendukung perekaman kamera.
+      accessRequired: Akses kamera dan mikrofon diperlukan.
+      permissionBlocked: Izin diblokir. Berikan akses secara manual melalui ikon gembok di bilah alamat browser Anda.
+      grantPermission: Berikan izin
+      video: VIDEO
+      audio: AUDIO
+      startWebcam: Mulai webcam
+      paused: DIJEDA
+      rec: REC
+      screenshot: Tangkapan layar
+      record: Rekam
+      pause: Jeda
+      resume: Lanjutkan
+      stop: Berhenti
+      recordingNotSupported: Perekaman tidak didukung di browser ini
+      captures: TANGKAPAN ({count})
+      clearAll: Hapus semua
+      screenshotAlt: tangkapan layar
+      download: Unduh
+      delete: Hapus
+  reciprocity-calculator:
+    title: Kalkulator kegagalan resiprositas
+    description: Hitung eksposur panjang yang terkoreksi untuk lebih dari 40 jenis film analog menggunakan hukum pangkat Schwarzschild. Mencakup film hitam putih, negatif warna, dan slide.
+    ui:
+      barReciprocity: KALKULATOR RESIPROSITAS
+      barCorrected: EKSPOSUR TERKOREKSI
+      fieldFilmStock: Jenis film
+      typeBw: Hitam putih
+      typeColorNeg: Negatif warna
+      typeSlide: Slide / E6
+      noFailureUpTo: Tidak ada kegagalan hingga {seconds}s
+      sourceManufacturer: Data produsen
+      sourceCommunity: Data komunitas
+      fieldMeteredExposure: Eksposur terukur
+      unitSeconds: detik
+      noFailureMessage: Tidak perlu koreksi. Film ini tidak mengalami kegagalan resiprositas pada durasi eksposur ini.
+      copyDone: ✓ tersalin
+      copySeconds: salin detik
+      devReduce10: Pertimbangkan untuk mengurangi pengembangan sekitar 10% guna mengimbangi kerapatan bayangan yang meningkat.
+      devReduce1015: Disarankan mengurangi pengembangan 10 hingga 15%.
+      devReduce1520: Disarankan mengurangi pengembangan 15 hingga 20%.
+      devReduce2030: Disarankan mengurangi pengembangan 20 hingga 30% untuk eksposur yang sangat panjang.
+      colorShiftWarning: 'Film warna: perkirakan terjadi pergeseran warna pada durasi eksposur ini.'
+      colorShiftSlide: Film slide sulit dikoreksi saat pascaproduksi, sehingga filtrasi CC di dalam kamera disarankan.
+      colorShiftNeg: Negatif warna memiliki latitude yang lebih luas; koreksi dapat dilakukan saat pencetakan atau pemindaian.
+  nd-filter-calculator:
+    title: Kalkulator filter ND
+    description: Hitung kecepatan rana terkoreksi untuk filter neutral density. Mendukung semua kekuatan ND umum dan nilai stop kustom.
+    ui:
+      titleInputs: KALKULATOR FILTER ND
+      baseShutterSpeed: Kecepatan rana dasar (tanpa filter)
+      dragOrClick: seret atau klik
+      custom: Kustom
+      secPlaceholder: dtk
+      ndFilter: Filter ND
+      stopOne: '{count} stop'
+      stopMany: '{count} stop'
+      enterStops: masukkan stop
+      stopsPlaceholder: stop
+      titleResult: EKSPOSUR TERKOREKSI
+      copied: tersalin
+      copySeconds: salin detik
+      longExposureAlert: Eksposur panjang - pertimbangkan menggunakan mode Bulb.
+      stackingFilters: 'menumpuk filter: jumlahkan stop-nya'
+      legendT1: kecepatan rana dasar (tanpa filter)
+      legendT2: kecepatan rana terkoreksi
+      legendStops: kekuatan filter ND
+  depth-of-field-calculator:
+    title: Kalkulator kedalaman bidang
+    description: Hitung batas dekat, batas jauh, dan total kedalaman bidang untuk kombinasi lensa dan sensor apa pun. Termasuk keluaran jarak hiperfokal.
+    ui:
+      sensorMedFormat: Format Menengah
+      sensorCustom: Kustom
+      sensorEnterCoc: masukkan CoC
+      infinity: tak terhingga
+      title: KALKULATOR KEDALAMAN BIDANG
+      sensorFormat: Format sensor
+      cocPlaceholder: CoC dalam mm (mis. 0.029)
+      focalLength: Panjang fokus (mm)
+      aperture: Apertur
+      dragOrClick: seret atau klik
+      focusDistance: Jarak fokus
+      distancePlaceholder: jarak
+      results: HASIL
+      hyperfocalDistance: Jarak hiperfokal
+      hyperfocalHint: Fokus di sini untuk ketajaman maksimum dari setengah jarak ini hingga tak terhingga
+      nearLimit: Batas dekat
+      farLimit: Batas jauh
+      totalDof: Total kedalaman bidang
+      beyondHyperfocal: Jarak fokus berada pada atau melewati jarak hiperfokal - batas jauh meluas hingga tak terhingga.
+      legendHyperfocal: jarak hiperfokal
+      legendFocalLength: panjang fokus
+      legendFNumber: bilangan-f (apertur)
+      legendCoc: lingkaran kebingungan
+      legendFocusDistance: jarak fokus
+  exposure-equivalence:
+    title: Ekuivalensi eksposur
+    description: Temukan kecepatan rana yang setara untuk semua apertur dengan eksposur yang sama. Pilih rana dan apertur dasar Anda untuk melihat yang dibutuhkan pada setiap f-stop lainnya.
+    ui:
+      titleInputs: EKUIVALENSI EKSPOSUR
+      shutterSpeed: Kecepatan rana
+      dragOrClick: seret atau klik
+      custom: Kustom
+      secPlaceholder: dtk
+      aperture: Apertur
+      titleResults: EKSPOSUR EKUIVALEN
+      isoIndependent: Independen terhadap ISO pada ISO tetap apa pun
+      highlightedBase: baris yang disorot adalah dasar Anda
+      legendT1: kecepatan rana dasar
+      legendT2: kecepatan rana ekuivalen
+      legendN1: apertur dasar (bilangan-f)
+      legendN2: apertur target (bilangan-f)
+  dev-calculator:
+    title: Kalkulator pengembangan film
+    description: Hitung waktu pengembangan yang disesuaikan dengan kompensasi suhu, pemrosesan push/pull, dan pencampuran pengenceran. Termasuk basis data developer hitam putih dan jenis film yang umum.
+    ui:
+      hasData: Ada data
+      noDataGroup: Tidak ada data, masukkan waktu dasar secara manual
+      colorBelow: '{process} di bawah 36°C: kemungkinan terjadi pergeseran warna dan pengembangan tidak sempurna'
+      colorAbove: '{process} di atas 40°C: risiko kabut dan crossover warna'
+      bwBelow: 'Di bawah 18°C: pengembangan akan sangat lambat'
+      bwAbove: 'Di atas 24°C: risiko retikulasi dan kabut'
+      start: Mulai
+      pause: Jeda
+      resume: Lanjutkan
+      calculatorTitle: KALKULATOR PENGEMBANGAN FILM
+      developer: Larutan developer
+      dilution: Pengenceran
+      filmStock: Jenis film
+      baseTimeAt: Waktu dasar pada {temp}°C
+      noData: tidak ada data
+      overridePlaceholder: timpa (dtk)
+      customBaseActive: Waktu dasar kustom aktif
+      temperature: 'Suhu:'
+      pushPull: Push / Pull
+      tankVolume: Volume tangki
+      customMlPlaceholder: ml kustom
+      adjustedTime: WAKTU TERSESUAIKAN
+      baseTimeTemp: Waktu dasar ({temp}°C)
+      tempAdj: Penyesuaian suhu ({temp})
+      pushStop: Push {n} stop
+      pushStops: Push {n} stop
+      pullStop: Pull {n} stop
+      pullStops: Pull {n} stop
+      mixFor: Campur untuk {volume}ml
+      mixDeveloper: larutan developer
+      mixWater: air
+      noDataWarning: Tidak ada data untuk {film} + {developer}. Masukkan waktu dasar secara manual.
+      pushPullEstimate: Waktu push/pull hanyalah perkiraan. Disarankan menguji dengan satu rol.
+      sourceNote: Waktu dasar bersumber dari Massive Dev Chart dan lembar data produsen.
+      processTimer: TIMER PROSES
+      devComplete: Pengembangan selesai
+      devCompleteHint: Gantung hingga kering dan nikmati negatif Anda.
+      stageOf: Tahap {current} / {total}
+      agitation: AGITASI
+      reset: Atur ulang
+      skip: Lewati
+      stDeveloper: Pengembangan
+      stBleach: Pemutih
+      stWash: Bilas
+      stFixer: Fiksasi
+      stWash2: Bilas 2
+      stStabilizer: Stabilisasi
+      stFirstDeveloper: Developer Pertama
+      stReversalBath: Bak Pembalik
+      stColorDeveloper: Developer Warna
+      stPreBleach: Pra-pemutih
+      stFinalWash: Bilas Akhir
+      stStopBath: Bak Penghenti
+      agC30s10: Terus-menerus 30 dtk pertama, lalu 10 dtk setiap 30 dtk
+      agRun3Full: Air mengalir atau 3 kali ganti penuh
+      agGentle: Putar perlahan saja, jangan dibilas sesudahnya
+      agC30s5: Terus-menerus 30 dtk pertama, lalu 5 dtk setiap 30 dtk
+      agRun3: Air mengalir atau 3 kali ganti
+      agContinuous: Terus-menerus
+      ag10per30: 10 dtk setiap 30 dtk
+      agRun5: Air mengalir atau 5 kali ganti
+      agC60s10: Terus-menerus 30 dtk pertama, lalu 10 dtk setiap 60 dtk
+      agCont60: Terus-menerus selama 60 dtk
+      ag10per60: 10 dtk setiap 60 dtk
+      agRun5Full: Air mengalir atau 5 kali ganti penuh
+  keycode-info:
+    title: Info keycode
+    description: Temukan keycode javascript, code, lokasi, dan modifier dari tombol apa pun yang ditekan.
+    ui:
+      pressAnyKey: Tekan tombol apa saja untuk melihat infonya
+      key: Key
+      keycode: Keycode
+      code: Code
+      location: Lokasi
+      modifiers: Modifier
+  emoji-picker:
+    title: Pemilih emoji
+    description: Salin dan tempel emoji dengan mudah, serta dapatkan nilai unicode dan code point dari setiap emoji.
+    ui:
+      emojiCopied: Emoji {emoji} disalin ke papan klip
+      codePointsCopied: Code point '{codePoints}' disalin ke papan klip
+      unicodeCopied: Unicode '{unicode}' disalin ke papan klip
+      searchPlaceholder: Cari emoji (mis. 'smile')...
+      noResults: Tidak ada hasil
+      searchResult: Hasil pencarian
+  color-converter:
+    title: Konverter warna
+    description: Ubah warna antar berbagai format (hex, rgb, hsl, dan nama css)
+    ui:
+      color: Warna
+      formats: FORMAT
+  bcrypt:
+    title: Bcrypt
+    description: Hash dan bandingkan string teks menggunakan bcrypt. Bcrypt adalah fungsi hashing kata sandi yang berbasis pada cipher Blowfish.
+    ui:
+      copiedToClipboard: String hash disalin ke papan klip
+      hashTitle: HASH
+      compareTitle: BANDINGKAN
+      stringLabel: String
+      stringPlaceholder: String Anda untuk di-bcrypt...
+      saltRoundsLabel: Salt round
+      outputLabel: KELUARAN
+      copyHash: Salin hash
+      compareStringPlaceholder: String Anda untuk dibandingkan...
+      hashLabel: Hash
+      compareHashPlaceholder: Hash Anda untuk dibandingkan...
+      matchLabel: Cocok
+      yes: Ya
+      no: Tidak
+  crontab-generator:
+    title: Generator crontab
+    description: Validasi dan buat crontab, serta dapatkan deskripsi jadwal cron yang mudah dibaca manusia.
+    ui:
+      symbolAnyValue: Nilai apa pun
+      symbolEveryMinute: Setiap menit
+      symbolRange: Rentang nilai
+      symbolRangeEquivalent: Menit 1 sampai 10
+      symbolList: Daftar nilai
+      symbolListEquivalent: Pada menit 1 dan 10
+      symbolStep: Nilai langkah
+      symbolStepEquivalent: Setiap 10 menit
+      aliasYearly: Setahun sekali (1 Jan, tengah malam)
+      aliasMonthly: Tanggal satu setiap bulan, tengah malam
+      aliasWeekly: Hari Minggu, tengah malam
+      aliasDaily: Setiap hari pada tengah malam
+      aliasHourly: Setiap jam, tepat pada jamnya
+      aliasReboot: Jalankan sekali saat startup
+      aliasRebootEquivalent: (saat startup)
+      invalidCron: Cron ini tidak valid
+      use24HourTime: Format 24 jam
+      daysStartAtZero: Hari dimulai dari 0
+      labelSymbol: 'Simbol:'
+      labelMeaning: 'Arti:'
+      labelExample: 'Contoh:'
+      labelEquivalent: 'Setara:'
+      symbols: Simbol
+      aliases: Alias
+      fieldDiagram: |-
+        ┌──────────── [opsional] detik (0 - 59)
+        │ ┌────────── menit (0 - 59)
+        │ │ ┌──────── jam (0 - 23)
+        │ │ │ ┌────── tanggal dalam bulan (1 - 31)
+        │ │ │ │ ┌──── bulan (1 - 12) ATAU jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── hari dalam minggu (0 - 6, minggu=0) ATAU sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * perintah
+  http-status-codes:
+    title: Kode status HTTP
+    description: Daftar semua kode status HTTP, nama, dan artinya.
+    ui:
+      searchResults: Hasil pencarian
+      searchPlaceholder: Cari status http...
+      copiedTooltip: Tersalin!
+      clickToCopy: Klik untuk menyalin kode status
+      copiedLabel: tersalin
+  sql-prettify:
+    title: Perapi dan pemformat SQL
+    description: Format dan rapikan kueri SQL Anda secara online (mendukung berbagai dialek SQL).
+    ui:
+      dialectLabel: DIALEK
+      keywordCaseLabel: HURUF KATA KUNCI
+      indentStyleLabel: GAYA INDENTASI
+      yourSqlQueryLabel: Kueri SQL Anda
+      sqlQueryPlaceholder: Taruh kueri SQL Anda di sini...
+      prettifiedQueryLabel: Versi kueri Anda yang sudah dirapikan
+      keywordCaseUpper: HURUF BESAR
+      keywordCaseLower: huruf kecil
+      keywordCasePreserve: Pertahankan
+      indentStyleStandard: Standar
+      indentStyleTabularLeft: Tabular kiri
+      indentStyleTabularRight: Tabular kanan
+  git-memo:
+    title: Contekan Git
+    description: Referensi cepat untuk perintah dan alur kerja Git yang paling umum.
+  encryption:
+    title: Enkripsi / dekripsi teks
+    description: Enkripsi teks biasa dan dekripsi ciphertext menggunakan algoritma kripto seperti AES, TripleDES, Rabbit, atau RC4.
+    ui:
+      decryptError: Teks Anda tidak dapat didekripsi
+      encryptTitle: ENKRIPSI
+      decryptTitle: DEKRIPSI
+      yourText: TEKS ANDA
+      yourSecretKey: KUNCI RAHASIA ANDA
+      algorithm: ALGORITMA
+      encryptedOutput: KELUARAN TERENKRIPSI
+      yourEncryptedText: TEKS TERENKRIPSI ANDA
+      decryptedOutput: KELUARAN TERDEKRIPSI
+      encryptPlaceholder: String yang akan dienkripsi
+      decryptPlaceholder: Ciphertext yang akan didekripsi
+      secretKeyPlaceholder: Kunci rahasia...
+  yaml-prettify:
+    title: Perapi dan pemformat YAML
+    description: Rapikan string YAML Anda menjadi format yang ramah dan mudah dibaca manusia.
+  roman-numeral-converter:
+    title: Konverter angka Romawi
+    description: Ubah angka Romawi menjadi angka biasa dan ubah angka biasa menjadi angka Romawi.
+    ui:
+      converterTitle: KONVERTER
+      arabicSideLabel: ARAB
+      romanSideLabel: ANGKA ROMAWI
+      arabicRangeError: Harus {min} sampai {max}
+      invalidRoman: Bukan angka Romawi yang valid
+      copied: Tersalin
+      copy: Salin
+      romanCopiedToast: Angka Romawi disalin
+      arabicCopiedToast: Angka Arab disalin
+  hmac-generator:
+    title: Generator Hmac
+    description: Menghitung kode autentikasi pesan berbasis hash (HMAC) menggunakan kunci rahasia dan fungsi hashing favorit Anda.
+    ui:
+      encodingBinary: Biner (basis 2)
+      encodingHex: Heksadesimal (basis 16)
+      copied: HMAC disalin ke papan klip
+      plainText: TEKS BIASA
+      secretKey: KUNCI RAHASIA
+      hashingFunction: FUNGSI HASHING
+      outputEncoding: ENKODE KELUARAN
+      hmacOutput: KELUARAN HMAC
+      plainTextPlaceholder: Teks biasa untuk menghitung hash...
+      secretKeyPlaceholder: Masukkan kunci rahasia...
+      clear: Bersihkan
+      copyHmac: Salin HMAC
+  bip39-generator:
+    title: Generator frasa sandi BIP39
+    description: Buat frasa sandi BIP39 dari mnemonik yang ada atau acak, atau dapatkan mnemonik dari frasa sandi.
+    ui:
+      languageEnglish: Inggris
+      languageChineseSimplified: Mandarin sederhana
+      languageChineseTraditional: Mandarin tradisional
+      languageCzech: Ceko
+      languageFrench: Prancis
+      languageItalian: Italia
+      languageJapanese: Jepang
+      languageKorean: Korea
+      languagePortuguese: Portugis
+      languageSpanish: Spanyol
+      entropyLengthError: Panjang entropi harus >= 16, <= 32, dan kelipatan 4
+      entropyHexError: Entropi harus berupa string heksadesimal
+      invalidMnemonic: Mnemonik tidak valid
+      entropyCopied: Entropi disalin ke papan klip
+      passphraseCopied: Frasa sandi disalin ke papan klip
+      languageLabel: Bahasa
+      entropyHeading: ENTROPI (SEED)
+      entropyPlaceholder: Entropi hex...
+      regenerate: Buat ulang
+      copyEntropy: Salin entropi
+      passphraseHeading: FRASA SANDI (MNEMONIK)
+      passphrasePlaceholder: Kata mnemonik...
+      copyPassphrase: Salin frasa sandi
+  base64-file-converter:
+    title: Konverter file Base64
+    description: Ubah string, file, atau gambar menjadi representasi base64-nya.
+    ui:
+      copiedToClipboard: String base64 disalin ke papan klip
+      base64ToFileTitle: BASE64 KE FILE
+      fileNameLabel: NAMA FILE
+      fileNamePlaceholder: Nama file unduhan
+      extensionLabel: EKSTENSI
+      extensionPlaceholder: ekst
+      base64StringLabel: STRING BASE64
+      base64InputPlaceholder: Taruh string file base64 Anda di sini...
+      invalidBase64: String base64 tidak valid
+      previewImage: Pratinjau gambar
+      downloadFile: Unduh file
+      fileToBase64Title: FILE KE BASE64
+      dropHint: Seret dan lepas file di sini, atau klik untuk memilih
+      fileInBase64Label: FILE DALAM BASE64
+      fileOutputPlaceholder: File dalam base64 akan muncul di sini
+      copied: Tersalin!
+      copyBase64: Salin base64
+  base64-string-converter:
+    title: Enkoder/dekoder string Base64
+    description: Enkode dan dekode string menjadi representasi base64-nya dengan mudah.
+    ui:
+      base64CopiedToClipboard: String base64 disalin ke papan klip
+      stringCopiedToClipboard: String disalin ke papan klip
+      stringToBase64Title: STRING KE BASE64
+      encodingLabel: ENKODE
+      standard: Standar
+      urlSafe: Aman untuk URL
+      stringToEncodeLabel: STRING YANG DIENKODE
+      stringInputPlaceholder: Taruh string Anda di sini...
+      base64OutputLabel: KELUARAN BASE64
+      base64OutputPlaceholder: Hasil enkode base64 dari string Anda akan muncul di sini
+      copied: Tersalin!
+      copyBase64: Salin base64
+      base64ToStringTitle: BASE64 KE STRING
+      base64ToDecodeLabel: STRING BASE64 YANG DIDEKODE
+      base64InputPlaceholder: String base64 Anda...
+      invalidBase64: String base64 tidak valid
+      decodedStringLabel: STRING HASIL DEKODE
+      decodedOutputPlaceholder: String hasil dekode akan muncul di sini
+      copyDecodedString: Salin string hasil dekode
+  math-evaluator:
+    title: Evaluator matematika
+    description: Kalkulator untuk mengevaluasi ekspresi matematika. Anda dapat memakai fungsi seperti sqrt, cos, sin, abs, dan lainnya.
+    ui:
+      placeholder: 'Ekspresi matematika Anda (contoh: 2*sqrt(6) )...'
+      result: Hasil
+  url-parser:
+    title: Parser URL
+    description: Uraikan URL menjadi bagian-bagian penyusunnya (protokol, origin, parameter, port, username-password, ...)
+    ui:
+      sectionHost: Host
+      protocol: Protokol
+      hostname: Nama host
+      port: Port
+      sectionAuthentication: Autentikasi
+      username: Nama pengguna
+      password: Kata sandi
+      sectionPath: Path
+      pathname: Nama path
+      search: Pencarian
+      hash: Hash
+      urlTitle: URL
+      invalidUrl: URL tidak valid
+      params: PARAMETER
+      emptyHint: Masukkan URL di atas untuk diuraikan
+  phone-parser-and-formatter:
+    title: Parser nomor telepon
+    description: Uraikan dan format nomor telepon. Deteksi negara, validasi, dan tampilkan format internasional, nasional, E.164, dan RFC3966.
+    ui:
+      invalidPhoneNumber: Nomor telepon tidak valid
+      sectionLocation: Lokasi
+      countryCode: Kode negara
+      country: Negara
+      callingCode: Kode panggilan
+      sectionValidation: Validasi
+      isValid: Valid?
+      yes: Ya
+      no: Tidak
+      isPossible: Mungkin?
+      type: Jenis
+      unknown: Tidak diketahui
+      sectionFormats: Format
+      international: Internasional
+      national: Nasional
+      defaultCountry: Negara default
+      phoneNumber: Nomor telepon
+      emptyStatePrompt: Masukkan nomor telepon di atas untuk diuraikan
+  user-agent-parser:
+    title: Parser user-agent
+    description: Deteksi dan uraikan Browser, Engine, OS, CPU, serta jenis/model Perangkat dari string user-agent.
+    ui:
+      sectionBrowser: Peramban
+      sectionEngine: Mesin
+      sectionOs: OS
+      sectionDevice: Perangkat
+      sectionCpu: CPU
+      name: Nama
+      version: Versi
+      model: Model
+      type: Jenis
+      vendor: Vendor
+      architecture: Arsitektur
+      userAgentString: STRING USER AGENT
+      placeholder: Taruh user-agent Anda di sini...
+      unknown: Tidak diketahui
+      error: KESALAHAN
+      parseError: String user agent tidak dapat diuraikan
+  case-converter:
+    title: Konverter huruf besar/kecil
+    description: Ubah kapitalisasi sebuah string dan pilih di antara berbagai format
+    ui:
+      inputPlaceholder: String Anda...
+      output: KELUARAN
+  html-entities:
+    title: Escape entitas HTML
+    description: Escape atau unescape entitas HTML (ganti karakter seperti <,>, &, " dan \' dengan versi HTML-nya)
+    ui:
+      yourString: STRING ANDA
+      escapePlaceholder: String yang akan di-escape...
+      escapedOutput: KELUARAN ESCAPE
+      copied: Tersalin
+      copy: Salin
+      yourEscapedString: STRING ESCAPE ANDA
+      unescapePlaceholder: String yang akan di-unescape...
+      unescapedOutput: KELUARAN UNESCAPE
+  json-prettify:
+    title: Perapi dan pemformat JSON
+    description: Rapikan string JSON Anda menjadi format yang ramah dan mudah dibaca manusia.
+  docker-run-to-docker-compose-converter:
+    title: Konverter Docker run ke Docker compose
+    description: Mengubah perintah "docker run" menjadi file docker-compose!
+  mac-address-lookup:
+    title: Pencarian alamat MAC
+    description: Temukan vendor dan produsen sebuah perangkat dari alamat MAC-nya.
+    ui:
+      macAddressLabel: Alamat MAC
+      copiedTooltip: Tersalin!
+      copyTooltip: Klik untuk menyalin info vendor
+      copiedTitle: ✓ tersalin
+      vendorInfoTitle: Info Vendor
+      unknownVendor: Vendor tidak dikenal untuk alamat ini
+  lorem-ipsum-generator:
+    title: Generator lorem ipsum
+    description: Buat teks placeholder lorem ipsum untuk mockup dan pekerjaan desain.
+    ui:
+      copiedMessage: Lorem ipsum disalin ke papan klip
+      paragraphs: Paragraf
+      sentencesPerParagraph: Kalimat / paragraf
+      wordsPerSentence: Kata / kalimat
+      startWithLoremIpsum: Mulai dengan lorem ipsum
+      asHtml: Sebagai HTML
+      output: KELUARAN
+      wordCount: '{count} kata'
+      charCount: '{count} karakter'
+      copy: Salin
+      refresh: Segarkan
+  qrcode-generator:
+    title: Generator Kode QR
+    description: Buat dan unduh kode QR untuk URL, teks biasa, atau kredensial jaringan Wi-Fi. Tema terminal, klasik, dan warna kustom dengan koreksi kesalahan yang dapat diatur.
+  signature-creator:
+    title: Pembuat tanda tangan
+    description: Gambar tanda tangan tulisan tangan di kanvas dan ekspor sebagai PNG transparan. Atau unggah gambar apa pun dan hapus latar belakangnya dengan satu klik menggunakan AI di perangkat.
+    ui:
+      drawSignatureTab: Gambar Tanda Tangan
+      removeBackgroundTab: Hapus Latar Belakang
+      inkColorLabel: Warna tinta
+      strokeWeightLabel: Ketebalan goresan
+      actionsLabel: Tindakan
+      undoButton: ↩ Urungkan
+      clearButton: ✕ Bersihkan
+      downloadTransparentPng: ↓ Unduh PNG transparan
+      uploadImageLabel: Unggah gambar
+      dropzoneText: Jatuhkan gambar di sini atau klik untuk menelusuri
+      dropzoneHint: PNG, JPG, WEBP
+      imageLoadedLabel: Gambar dimuat
+      removeButton: ✕ Hapus
+      removeBackgroundButton: ⚡ Hapus latar belakang
+      exportLabel: Ekspor
+      downloadNoBgPng: ↓ Unduh PNG (tanpa latar belakang)
+      originalLabel: Asli
+      resultLabel: Hasil
+      uploadPrompt: Unggah gambar untuk memulai
+      originalAlt: asli
+      resultAlt: hasil dengan latar belakang dihapus
+      loadingModelStatus: Memuat model AI...
+      removingBackgroundStatus: Menghapus latar belakang...
+      processingPercentStatus: Memproses... {pct}%
+      downloadingModelPercentStatus: Mengunduh model... {pct}%
+      removeBackgroundFailedStatus: Gagal menghapus latar belakang. Coba gambar lain.
+  xml-formatter:
+    title: Pemformat XML
+    description: Rapikan string XML Anda menjadi format yang ramah dan mudah dibaca manusia.
+    ui:
+      invalidXml: XML yang diberikan tidak valid.
+      collapse: Ciutkan
+      indentSize: Ukuran indentasi
+      inputLabel: XML Anda
+      inputPlaceholder: Tempel XML Anda di sini...
+      outputLabel: XML terformat dari XML Anda
+  temperature-converter:
+    title: Konverter suhu
+    description: Konversi suhu derajat untuk Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, dan Rømer.
+    ui:
+      kelvin: Kelvin
+      celsius: Celsius
+      fahrenheit: Fahrenheit
+      rankine: Rankine
+      delisle: Delisle
+      newton: Newton
+      reaumur: Réaumur
+      romer: Rømer
+  chmod-calculator:
+    title: Kalkulator chmod
+    description: Hitung izin dan perintah chmod Anda dengan kalkulator chmod online ini.
+    ui:
+      read: Baca
+      write: Tulis
+      execute: Eksekusi
+      owner: Pemilik
+      group: Grup
+      public: Publik
+      commandCopied: Perintah chmod disalin
+      copyCommand: Salin perintah
+  rsa-key-pair-generator:
+    title: Generator pasangan kunci RSA
+    description: Buat pasangan kunci sertifikat pem RSA privat dan publik yang baru dan acak.
+    ui:
+      bitsRangeError: Bit harus 256 sampai 16384 dan kelipatan 8
+      bitsLabel: Bit
+      refreshButton: Segarkan pasangan kunci
+      publicKeyTitle: Kunci Publik
+      copyPublicKeyTitle: Salin kunci publik
+      copy: Salin
+      generating: Membuat...
+      privateKeyTitle: Kunci Privat
+      copyPrivateKeyTitle: Salin kunci privat
+      publicKeyCopiedToast: Kunci publik disalin
+      privateKeyCopiedToast: Kunci privat disalin
+  html-wysiwyg-editor:
+    title: Editor HTML WYSIWYG
+    description: Editor HTML WYSIWYG online yang kaya fitur dan langsung menghasilkan kode sumber dari konten.
+    ui:
+      bold: Tebal
+      italic: Miring
+      strike: Coret
+      inlineCode: Kode inline
+      heading1: Judul 1
+      heading2: Judul 2
+      heading3: Judul 3
+      heading4: Judul 4
+      bulletList: Daftar berpoin
+      orderedList: Daftar bernomor
+      codeBlock: Blok kode
+      blockquote: Kutipan blok
+      hardBreak: Pemisah baris
+      clearFormat: Hapus format
+      undo: Urungkan
+      redo: Ulangi
+  json-diff:
+    title: Diff JSON
+    description: Bandingkan dua objek JSON dan lihat perbedaan di antara keduanya.
+    ui:
+      onlyShowDifferences: Tampilkan perbedaan saja
+      jsonsAreTheSame: JSON yang diberikan sama
+      firstJsonTitle: JSON PERTAMA ANDA
+      firstJsonPlaceholder: Tempel JSON pertama Anda di sini...
+      invalidJson: Format JSON tidak valid
+      secondJsonTitle: JSON ANDA UNTUK DIBANDINGKAN
+      secondJsonPlaceholder: Tempel JSON Anda untuk dibandingkan di sini...
+  jwt-parser:
+    title: Parser JWT
+    description: Uraikan dan dekode JSON Web Token (jwt) Anda dan tampilkan isinya.
+    ui:
+      header: Header
+      payload: Payload
+      jwtToDecodeTitle: JWT YANG DIDEKODE
+      tokenPlaceholder: Taruh token Anda di sini...
+      invalidJwt: JWT tidak valid
+  date-converter:
+    title: Konverter tanggal-waktu
+    description: Ubah tanggal dan waktu ke berbagai format
+  ipv4-subnet-calculator:
+    title: Kalkulator subnet IPv4
+    description: Uraikan blok CIDR IPv4 Anda dan dapatkan semua info yang Anda butuhkan tentang subnet Anda.
+    ui:
+      invalidAddress: Kami tidak dapat menguraikan alamat ini, periksa formatnya
+      netmask: Netmask
+      networkAddress: Alamat jaringan
+      networkMask: Mask jaringan
+      networkMaskBinary: Mask jaringan dalam biner
+      cidrNotation: Notasi CIDR
+      wildcardMask: Wildcard mask
+      networkSize: Ukuran jaringan
+      firstAddress: Alamat pertama
+      lastAddress: Alamat terakhir
+      broadcastAddress: Alamat broadcast
+      noBroadcast: Tidak ada alamat broadcast dengan mask ini
+      ipClass: Kelas IP
+      unknownClassType: Jenis kelas tidak diketahui
+      decimal: Desimal
+      hexadecimal: Heksadesimal
+      binary: Biner
+      ipv6Short: IPv6 (singkat)
+      inputLabel: Alamat IPv4 dengan atau tanpa mask
+      bitMap: PETA BIT
+      network: Jaringan
+      host: Host
+      setPrefix: Atur prefiks ke /{prefix}
+      networkTag: jaringan
+      broadcastTag: broadcast
+      hostsCount: '{count} host'
+      privateIp: IP Privat
+      publicIp: IP Publik
+      subnetDetail: DETAIL SUBNET
+      subnetInfo: INFO SUBNET
+      addressRepresentations: REPRESENTASI ALAMAT
+      copy: Salin
+      enterValidIpv4: Masukkan alamat IPv4 yang valid untuk melihat representasinya
+      previousBlock: Blok sebelumnya
+      nextBlock: Blok berikutnya
+      collapseCheatSheet: Ciutkan Contekan
+      subnetCheatSheet: Contekan Subnet
+  og-meta-generator:
+    title: Generator meta Open Graph
+    description: Buat tag meta HTML open-graph dan media sosial untuk situs web Anda.
+  ipv6-ula-generator:
+    title: Generator ULA IPv6
+    description: Buat alamat IP lokal Anda sendiri yang tidak dapat dirutekan untuk jaringan Anda sesuai RFC4193.
+    ui:
+      ipv6Ula: ULA IPv6
+      firstRoutable: Pertama yang dapat dirutekan
+      lastRoutable: Terakhir yang dapat dirutekan
+      infoAlert: Menggunakan stempel waktu saat ini + alamat MAC, di-hash dengan SHA1. 40 bit bawah membentuk ID global menurut RFC 4193.
+      macAddress: Alamat MAC
+      output: Keluaran
+      copied: Tersalin!
+      copy: Salin
+  hash-text:
+    title: Hash teks
+    description: Hash teks menggunakan MD5, SHA1, SHA256, SHA512, SHA3, RIPEMD160, dan lainnya.
+    ui:
+      encodingBinary: Biner (basis 2)
+      encodingHex: Heksadesimal (basis 16)
+      encodingBase64: Base64 (basis 64)
+      encodingBase64url: Base64url (basis 64 aman untuk url)
+      inputPlaceholder: String Anda untuk di-hash...
+      encoding: Enkode
+      output: KELUARAN
+  json-to-toml:
+    title: JSON ke TOML
+    description: Uraikan dan ubah JSON menjadi TOML.
+  device-information:
+    title: Informasi perangkat
+    description: Dapatkan informasi tentang perangkat Anda saat ini (ukuran layar, pixel-ratio, user agent, ...)
+    ui:
+      screen: Layar
+      hardware: Perangkat keras
+      network: Jaringan
+      browser: Peramban
+      screenSize: Ukuran layar
+      windowSize: Ukuran jendela
+      pixelRatio: Rasio piksel
+      colorDepth: Kedalaman warna
+      orientation: Orientasi
+      orientationAngle: Sudut orientasi
+      touchPoints: Titik sentuh
+      cpuCores: Core CPU
+      deviceMemory: Memori perangkat
+      platform: Platform
+      online: Online
+      connectionType: Jenis koneksi
+      downlinkSpeed: Kecepatan downlink
+      roundTripTime: Waktu pulang-pergi
+      dataSaver: Penghemat data
+      vendor: Vendor
+      languages: Bahasa
+      cookiesEnabled: Cookie diaktifkan
+      pdfViewer: Penampil PDF
+      doNotTrack: Do Not Track
+      userAgent: User agent
+      maxTouchPoints: '{count} maks'
+      none: Tidak ada
+      logicalCores: '{count} core logis'
+      yes: Ya
+      no: Tidak
+      enabled: Diaktifkan
+      disabled: Dinonaktifkan
+      supported: Didukung
+      notSupported: Tidak didukung
+      notSet: Belum diatur
+  pdf-signature-checker:
+    title: Pemeriksa tanda tangan PDF
+    description: Verifikasi tanda tangan pada file PDF. File PDF yang ditandatangani berisi satu atau beberapa tanda tangan yang dapat dipakai untuk menentukan apakah isi file telah diubah sejak file ditandatangani.
+    ui:
+      tableHeaderValidityPeriod: Masa berlaku
+      tableHeaderIssuedBy: Diterbitkan oleh
+      tableHeaderIssuedTo: Diterbitkan untuk
+      tableHeaderPemCertificate: Sertifikat PEM
+      notBefore: Tidak sebelum
+      notAfter: Tidak setelah
+      commonName: Nama umum
+      organizationName: Nama organisasi
+      countryName: Nama negara
+      localityName: Nama lokalitas
+      organizationalUnitName: Nama unit organisasi
+      stateOrProvinceName: Nama negara bagian atau provinsi
+      viewPemCert: Lihat sertifikat PEM
+      uploadPrompt: Seret dan lepas file PDF di sini, atau klik untuk memilih file
+      noSignaturesFound: Tidak ada tanda tangan yang ditemukan pada file yang diberikan.
+      signatureCertificatesLabel: 'Sertifikat tanda tangan {number} :'
+  json-minify:
+    title: Minify JSON
+    description: Minify dan kompres JSON Anda dengan menghapus spasi kosong yang tidak perlu.
+    ui:
+      invalidJson: JSON yang diberikan tidak valid.
+      inputLabel: JSON mentah Anda
+      inputPlaceholder: Tempel JSON mentah Anda di sini...
+      outputLabel: Versi minify dari JSON Anda
+  ulid-generator:
+    title: Generator ULID
+    description: Buat Universally Unique Lexicographically Sortable Identifier (ULID) acak.
+    ui:
+      copiedMessage: ULID disalin ke papan klip
+      quantity: JUMLAH
+      format: FORMAT
+      formatRaw: Mentah
+      formatJson: JSON
+      output: KELUARAN
+      copy: Salin
+      refresh: Segarkan
+  base-converter:
+    title: Konverter basis bilangan bulat
+    description: Ubah sebuah angka antar berbagai basis (desimal, heksadesimal, biner, oktal, base64, ...)
+  uuid-generator:
+    title: Generator UUID
+    description: Buat UUID acak (v1 dan v4) dan periksa strukturnya.
+    ui:
+      copiedMessage: UUID disalin ke papan klip
+      version: VERSI
+      quantity: JUMLAH
+      namespacePreset: PRESET NAMESPACE
+      namespaceUuid: UUID NAMESPACE
+      invalidUuid: UUID tidak valid
+      name: NAMA
+      namePlaceholder: Nama untuk di-hash...
+      output: KELUARAN
+      copy: Salin
+      refresh: Segarkan
+  ipv4-address-converter:
+    title: Konverter alamat IPv4
+    description: Ubah alamat IP menjadi desimal, biner, heksadesimal, atau bahkan representasi IPv6-nya.
+    ui:
+      decimal: Desimal
+      hexadecimal: Heksadesimal
+      binary: Biner
+      ipv6Short: IPv6 (singkat)
+      invalidIpv4: Alamat ipv4 tidak valid
+      ipv4Address: Alamat IPv4
+      output: Keluaran
+      copied: Tersalin!
+      copy: Salin
+  text-statistics:
+    title: Statistik teks
+    description: Dapatkan informasi tentang sebuah teks, jumlah karakter, jumlah kata, ukurannya dalam byte, ...
+    ui:
+      textPlaceholder: Teks Anda...
+      characterCount: JUMLAH KARAKTER
+      wordCount: JUMLAH KATA
+      lineCount: JUMLAH BARIS
+      byteSize: UKURAN BYTE
+  text-to-nato-alphabet:
+    title: Teks ke alfabet NATO
+    description: Ubah teks menjadi alfabet fonetik NATO untuk penyampaian secara lisan.
+    ui:
+      yourText: TEKS ANDA
+      inputPlaceholder: mis. Halo dunia
+      natoPhonetic: FONETIK NATO
+      copied: Tersalin
+      copyAll: Salin semua
+      natoStringCopied: String NATO disalin.
+  ipv4-range-expander:
+    title: Pengurai rentang IPv4
+    description: Dengan alamat IPv4 awal dan akhir, alat ini menghitung subnet IPv4 yang valid beserta notasi CIDR-nya.
+    ui:
+      startAddress: Alamat awal
+      endAddress: Alamat akhir
+      addressesInRange: Alamat dalam rentang
+      invalidIpv4: Alamat ipv4 tidak valid
+      invalidCombinationTitle: Kombinasi alamat IPv4 awal dan akhir tidak valid
+      invalidCombinationDescription: Alamat IPv4 akhir lebih rendah daripada alamat IPv4 awal. Ini tidak valid dan tidak ada hasil yang dapat dihitung.
+      switchStartEnd: Tukar alamat IPv4 awal dan akhir
+      result: Hasil
+      copied: Tersalin!
+      copyResult: Salin hasil
+  text-diff:
+    title: Diff teks
+    description: Bandingkan dua teks dan lihat perbedaan di antara keduanya.
+  otp-generator:
+    title: Generator kode OTP
+    description: Buat dan validasi OTP (kata sandi sekali pakai) berbasis waktu untuk autentikasi multi-faktor.
+  text-to-binary:
+    title: Teks ke biner ASCII
+    description: Ubah teks menjadi representasi biner ASCII-nya dan sebaliknya.
+    ui:
+      textCopied: Teks disalin
+      binaryCopied: Biner disalin
+      panelTitle: TEKS ↔ BINER ASCII
+      textLabel: TEKS
+      binaryLabel: BINER
+      copied: Tersalin
+      copy: Salin
+      textPlaceholder: mis. Halo dunia
+      invalidBinary: Harus berupa biner ASCII yang valid (kelipatan 8 bit)
+  ascii-word-art:
+    title: Generator Seni Kata ASCII
+    description: Buat teks seni kata ASCII dengan beragam font dan gaya.
+  killer-scripts:
+    title: Killer Scripts
+    description: Skrip PowerShell untuk administrasi Windows dan pekerjaan lapangan MSP.
+    ui:
+      loadError: Gagal memuat skrip dari GitHub. Periksa koneksi Anda atau coba lagi.
+      retry: Coba lagi
+      copyCommand: Salin Perintah
+      copied: Tersalin!
+      copy: Salin
+      infoCopySuffix: menyalin satu baris perintah ke papan klip Anda yang mengunduh dan menjalankan skrip langsung di PowerShell.
+      infoDownloadPrefix: Tombol
+      infoDownloadMiddle: menyimpan file
+      infoDownloadSuffix: ke komputer Anda untuk dipakai secara manual.
+      license: Skrip ini gratis dan open source di bawah Lisensi MIT.
+  powershell-builder:
+    title: Pembangun PowerShell
+    description: Pilih cmdlet, isi parameternya, lalu salin perintah PowerShell yang sudah jadi.
+  group-policy-reference:
+    title: Referensi Group Policy
+    description: Cari pengaturan Group Policy Windows yang umum berdasarkan nama, path GPO, kunci registri, atau deskripsi.
+    ui:
+      searchPlaceholder: Cari kebijakan, path, kunci registri...
+      copied: Tersalin!
+      clickToCopyRegistry: Klik untuk menyalin kunci registri
+      copiedShort: tersalin
+      default: Bawaan
+      recommended: Direkomendasikan
+  windows-event-lookup:
+    title: Pencarian Event Windows
+    description: Cari Event ID Windows beserta deskripsi, tingkat keparahan, dan penyebab umumnya.
+    ui:
+      searchResults: Hasil pencarian
+      searchPlaceholder: Cari berdasarkan event ID, nama, atau deskripsi...
+      copied: Tersalin!
+      clickToCopyEventId: Klik untuk menyalin event ID
+      copiedShort: tersalin
+  m365-sku-decoder:
+    title: Dekoder SKU Lisensi M365
+    description: Dekode string SKU lisensi Microsoft 365 dan GUID menjadi nama produknya.
+    ui:
+      searchPlaceholder: Cari berdasarkan nama SKU, ID string, atau deskripsi...
+      copied: Tersalin!
+      clickToCopy: Klik untuk menyalin ID string
+      copiedMark: ✓ tersalin
+  windows-error-codes:
+    title: Pencarian Kode Error Windows
+    description: Cari kode error Windows berdasarkan hex atau desimal, termasuk error sistem, kode stop BSOD, WMI, RPC, error penginstal MSI, dan lainnya.
+    ui:
+      searchResults: Hasil pencarian
+      searchPlaceholder: Cari berdasarkan kode hex, nama error, atau deskripsi...
+      copied: Tersalin!
+      clickToCopy: Klik untuk menyalin kode hex
+      copiedShort: tersalin
+      decimal: desimal {decimal}
+  exchange-ndr-lookup:
+    title: Pencarian NDR Exchange
+    description: Cari kode bounce Exchange dan M365 beserta panduan penyebab dan perbaikan dalam bahasa yang mudah dipahami.
+    ui:
+      searchResults: Hasil pencarian
+      searchPlaceholder: Cari berdasarkan kode NDR, nama error, penyebab, atau perbaikan...
+      copied: Tersalin!
+      clickToCopy: Klik untuk menyalin kode NDR
+      copiedShort: tersalin
+      cause: Penyebab
+      fix: Perbaikan
+  safelink-decoder:
+    title: Dekoder Safelink Outlook
+    description: Buka bungkus Microsoft Defender SafeLinks untuk menampilkan URL tujuan aslinya.
+  port-protocol-reference:
+    title: Referensi Port & Protokol
+    description: Port dan protokol jaringan yang umum beserta catatan keamanan dan penanda port berbahaya.
+  cve-lookup:
+    title: Pencarian CVE
+    description: Cari CVE di NIST NVD berdasarkan ID atau kata kunci. Data langsung dari NVD API.
+    ui:
+      chainedWith: Dirangkai dengan
+      searchThisCve: Cari CVE ini
+      range6m: 6 bulan
+      range1y: 1 tahun
+      range2y: 2 tahun
+      range5y: 5 tahun
+      rangeAll: Sepanjang waktu
+      noDescription: Tidak ada deskripsi.
+      fetchError: Gagal menghubungi NVD API. Periksa koneksi Anda.
+      sortNewest: Terbaru dahulu
+      sortOldest: Terlama dahulu
+      sortSeverity: Keparahan tertinggi
+      severityCritical: Kritis
+      severityHigh: Tinggi
+      severityMedium: Sedang
+      severityLow: Rendah
+      placeholder: ID CVE atau kata kunci (mis. CVE-2021-44228, log4j)
+      searching: Mencari...
+      search: Cari
+      hint: Cari berdasarkan ID CVE, nomor parsial (mis. 43284), nama umum (mis. log4shell, dirty frag), atau kata kunci. Data langsung dari NVD dan GitHub Advisory Database.
+      noResults: Tidak ada CVE yang ditemukan untuk "{query}".
+      noResultsInRange: Tidak ada CVE yang ditemukan untuk "{query}" pada rentang tanggal yang dipilih.
+      noExactMatch: Tidak ada frasa yang cocok persis pada rentang tanggal yang dipilih. Nama kerentanan yang umum (seperti "dirty frag") mungkin tidak muncul apa adanya di deskripsi NVD. Coba gunakan sebagian nomor CVE (mis. "43284" menemukan CVE-2026-43284).
+      searchAllTime: Cari sepanjang waktu
+      showingResults: Menampilkan {shown} dari {total} hasil
+      allSeverities: Semua tingkat keparahan
+      allYears: Semua tahun
+      copied: Tersalin!
+      clickToCopyId: Klik untuk menyalin ID CVE
+      copiedShort: tersalin
+      cveDetail: DETAIL CVE
+      published: Dipublikasikan
+      modified: Diubah
+      clickToCopy: Klik untuk menyalin
+      references: Referensi
+      kevActionDue: 'Tenggat tindakan CISA KEV:'
+      cvssMetrics: Metrik CVSS
+      metricAttackVector: Vektor Serangan
+      metricAttackComplexity: Kompleksitas Serangan
+      metricPrivilegesRequired: Hak Istimewa Diperlukan
+      metricUserInteraction: Interaksi Pengguna
+      metricScope: Cakupan
+      metricConfidentiality: Kerahasiaan
+      metricIntegrity: Integritas
+      metricAvailability: Ketersediaan
+  email-dns-checker:
+    title: Pemeriksa DNS Email
+    description: Periksa catatan MX, SPF, DKIM, dan DMARC untuk domain apa pun. Memvalidasi konfigurasi autentikasi email dan menandai kesalahan konfigurasi yang umum.
+  email-header-parser:
+    title: Parser Header Email
+    description: Tempel header email mentah untuk mengekstrak info pengirim, menelusuri rantai hop pengiriman, dan melihat hasil autentikasi SPF, DKIM, dan DMARC.
+    ui:
+      pasteHint: Tempel header email mentah di bawah.
+      parseButton: Uraikan Header
+      parseAnother: Uraikan Lainnya
+      messageDetails: Detail Pesan
+      senderMismatch: Domain pengirim berbeda dari domain From. Ini bisa menandakan spoofing atau pengiriman terdelegasi.
+      deliveryHops: Hop Pengiriman
+      oldestFirst: terlama dahulu
+      authResults: Hasil Autentikasi
+      spamAnalysis: Analisis Spam
+      spamScore: Skor Spam
+      spamStatus: Status Spam
+  whois-checker:
+    title: Pencarian WHOIS
+    description: Cari detail registrasi untuk domain apa pun, termasuk registrar, tanggal pembuatan dan kedaluwarsa, nameserver, dan penanda status.
+  ascii-text-drawer:
+    title: Generator Seni Kata ASCII
+    description: Buat teks seni kata ASCII dengan beragam font dan gaya.
+    ui:
+      yourText: TEKS ANDA
+      textPlaceholder: Teks Anda untuk digambar
+      options: OPSI
+      font: FONT
+      searchFonts: Cari font...
+      noFontsMatch: Tidak ada font yang cocok
+      width: LEBAR
+      output: KELUARAN SENI ASCII
+      loadingFont: Memuat font...
+      error: Pengaturan saat ini menyebabkan error.
+      copied: Tersalin!
+      copy: Salin
+  regex-tester:
+    title: Penguji Regex
+    description: Uji ekspresi reguler Anda dengan teks contoh.
+    ui:
+      regexLabel: 'Regex yang diuji:'
+      regexPlaceholder: Masukkan regex yang akan diuji
+      globalLabel: Global
+      globalTitle: Pencarian global
+      ignoreCaseLabel: Abaikan huruf besar/kecil
+      ignoreCaseTitle: Pencarian tanpa membedakan huruf besar/kecil
+      multilineLabel: Multibaris
+      singlelineLabel: Satu baris
+      singlelineTitle: Memungkinkan . mencocokkan karakter baris baru.
+      unicodeLabel: Unicode
+      unicodeTitle: Unicode; perlakukan pola sebagai urutan code point Unicode.
+      unicodeSetsLabel: Set Unicode
+      unicodeSetsTitle: Peningkatan dari mode u dengan lebih banyak fitur Unicode.
+      textLabel: 'Teks yang dicocokkan:'
+      textPlaceholder: Masukkan teks yang akan dicocokkan
+      regexBarTitle: REGEX
+      matchesBarTitle: KECOCOKAN
+      matchIndex: Indeks
+      matchValue: Nilai
+      matchCaptures: Capture
+      matchGroups: Grup
+      noMatch: Tidak ada yang cocok
+      sampleBarTitle: CONTOH
+      diagramBarTitle: DIAGRAM
+      quickReference: Referensi Cepat
+  yaml-converter:
+    title: Konverter YAML
+    description: Ubah YAML menjadi JSON atau TOML.
+    ui:
+      convertTo: 'Ubah ke:'
+      inputLabel: YAML Anda
+      inputPlaceholder: Tempel YAML Anda di sini...
+      invalidYaml: YAML yang diberikan tidak valid.
+      outputLabel: 'Keluaran {format}'
+  json-converter:
+    title: Konverter JSON
+    description: Ubah JSON menjadi YAML atau TOML.
+    ui:
+      convertTo: Ubah ke
+      yourJson: JSON Anda
+      pasteJsonPlaceholder: Tempel JSON Anda di sini...
+      invalidJson: Format JSON tidak valid
+      formatOutput: 'Keluaran {format}'
+  toml-converter:
+    title: Konverter TOML
+    description: Ubah TOML menjadi JSON atau YAML.
+    ui:
+      convertTo: 'Ubah ke:'
+      yourToml: TOML Anda
+      pastePlaceholder: Tempel TOML Anda di sini...
+      invalidToml: TOML yang diberikan tidak valid.
+      outputLabel: 'Keluaran {format}'
+  xml-json-converter:
+    title: Konverter XML ↔ JSON
+    description: Konverter XML dan JSON dua arah. Ubah salah satu sisi dan sisi lainnya diperbarui secara otomatis.
+    ui:
+      invalidXml: XML tidak valid.
+      invalidJson: JSON tidak valid.
+      xmlLabel: XML
+      xmlPlaceholder: Tempel XML Anda di sini...
+      jsonLabel: JSON
+      jsonPlaceholder: Tempel JSON Anda di sini...
+  markdown-to-html:
+    title: Markdown ke HTML
+    description: Ubah Markdown menjadi HTML dan ekspor atau cetak sebagai PDF.
+    ui:
+      copiedSuccess: HTML disalin ke papan klip!
+      copyFailed: Gagal menyalin teks.
+      inputLabel: 'Markdown Anda yang akan diubah:'
+      inputPlaceholder: Konten Markdown Anda...
+      outputLabel: 'HTML keluaran:'
+      copyHtmlButton: Salin HTML
+      printAsPdfButton: Cetak sebagai PDF
+  killer-pdf:
+    title: KillerPDF
+    description: Editor PDF open source untuk Windows. Lihat, anotasi, gabung, pisah, ratakan, buka PDF yang dilindungi kata sandi, edit teks, gambar, sorot, tanda tangani, dan cetak.
+  killer-bench:
+    title: KillerBench
+    description: "Workbench diagnosis dan perbaikan open source untuk Windows"
+  killer-scan:
+    title: KillerScan
+    description: Pemindai jaringan cepat untuk teknisi lapangan. Penemuan ARP + ping, pemeriksaan port, pencarian vendor, dan klasifikasi perangkat otomatis.
+  killer-shot:
+    title: KillerShot
+    description: 'Album tangkapan layar terenkripsi dan alat perekam layar. Tangkap suatu area, sebuah jendela, atau setiap monitor dengan Print Screen, beri tanda dan sensor, lalu temukan kembali lewat teks di dalam gambar. Jika gambar saja tidak cukup, rekam layar ke MP4 atau GIF.'
+  gif-search:
+    title: Pencarian GIF
+    description: Cari GIF reaksi di Giphy. Klik hasil apa pun untuk menyalin URL.
+    ui:
+      errorStatus: Kesalahan {status}
+      fetchFailed: Gagal mengambil GIF.
+      searchPlaceholder: Cari GIF (mis. facepalm, nice work, this is fine)
+      searching: Mencari...
+      search: Cari
+      noResults: Tidak ada GIF yang ditemukan untuk "{query}".
+      copied: Tersalin!
+      copyUrl: Salin URL
+      resultsHint: '{count} hasil. Klik untuk menyalin URL, lalu tempel di Teams, Telegram, atau Slack.'
+  killer-shell:
+    title: KillerShell
+    description: Shell gratis untuk pengguna mahir. Penjelajah file, terminal, dan editor teks berbagi satu jendela, satu deret tab, dan satu set tombol pintasan.
+  domain-lookup:
+    title: Pencarian Domain
+    description: Detail registrasi WHOIS dan pemeriksaan DNS email (MX, SPF, DKIM, DMARC) untuk domain apa pun dalam satu tampilan.
+    ui:
+      statusDesc:
+        active: Domain aktif dan beroperasi.
+        inactive: Domain tidak aktif.
+        clientDeleteProhibited: Registrar telah mengunci domain agar tidak dapat dihapus.
+        clientTransferProhibited: Registrar telah mengunci domain agar tidak dapat ditransfer ke registrar lain.
+        clientUpdateProhibited: Registrar telah mengunci domain agar tidak dapat diperbarui.
+        clientHold: Registrar telah menahan domain, sehingga DNS mungkin tidak dapat diresolusi.
+        serverDeleteProhibited: Registry telah mengunci domain agar tidak dapat dihapus.
+        serverTransferProhibited: Registry telah mengunci domain agar tidak dapat ditransfer.
+        serverUpdateProhibited: Registry telah mengunci domain agar tidak dapat diperbarui.
+        serverHold: Registry telah menahan domain, sehingga DNS mungkin tidak dapat diresolusi.
+        pendingCreate: Pembuatan domain sedang menunggu.
+        pendingDelete: Domain menunggu penghapusan dan mungkin segera dilepas.
+        pendingRenew: Perpanjangan domain sedang menunggu.
+        pendingRestore: Pemulihan domain dari penghapusan sedang menunggu.
+        pendingTransfer: Transfer domain ke registrar lain sedang menunggu.
+        pendingUpdate: Pembaruan domain sedang menunggu.
+        redemptionPeriod: Domain telah kedaluwarsa dan berada dalam masa penebusan. Pemegang registrasi masih dapat memulihkannya.
+        renewPeriod: Domain berada dalam masa tenggang perpanjangan setelah registrasi.
+        autoRenewPeriod: Domain berada dalam masa tenggang perpanjangan otomatis.
+        transferPeriod: Domain berada dalam masa tenggang transfer.
+      expiredAlert: Domain ini kedaluwarsa {days} hari yang lalu dan mungkin tersedia untuk didaftarkan.
+      expiresAlert: Domain ini kedaluwarsa dalam {days} hari. Perpanjangan sebaiknya segera diurus.
+      expiredTag: Kedaluwarsa {days}h lalu
+      remainingTag: '{days}h tersisa'
+      registrar: Registrar
+      registrarIanaId: ID IANA Registrar
+      created: Dibuat
+      updated: Diperbarui
+      expires: Kedaluwarsa
+      noMx: Tidak ada catatan MX yang ditemukan.
+      dnsFailed: Pencarian DNS gagal.
+      noSpf: Tidak ada catatan SPF yang ditemukan.
+      noDkim: Tidak ada catatan DKIM yang ditemukan untuk selector umum. Selector kustom mungkin masih ada.
+      noDmarc: Tidak ada catatan DMARC yang ditemukan. Domain tidak terlindungi dari spoofing.
+      spfPlusAll: 'Peringatan: +all berbahaya karena mengizinkan server mana pun mengirim email atas nama domain ini.'
+      spfNeutralAll: 'Peringatan: ?all bersifat netral dan tidak memberikan perlindungan.'
+      dmarcPNone: 'Peringatan: p=none hanya memantau, tanpa penegakan. Email tidak akan ditolak.'
+      dmarcNoRua: 'Peringatan: Tidak ada alamat laporan agregat (rua=). Anda tidak akan menerima laporan DMARC.'
+      pass: Lulus
+      fail: Gagal
+      warning: Peringatan
+      checking: Memeriksa...
+      overallPass: Semua pemeriksaan email lulus. Domain ini dikonfigurasi dengan baik untuk email.
+      overallFail: Satu atau beberapa catatan penting tidak ada. Domain ini mungkin rentan terhadap spoofing.
+      overallWarn: Beberapa catatan ada tetapi memiliki masalah konfigurasi yang perlu ditinjau.
+      rdapHttpError: 'HTTP {status}: domain mungkin tidak ada atau TLD tidak didukung.'
+      lookupFailed: Pencarian gagal.
+      domainPlaceholder: Masukkan domain (mis. killertools.net)
+      searching: Mencari...
+      search: Cari
+      signed: Bertanda tangan
+      unsigned: Tidak bertanda tangan
+      delegationSigned: Delegasi bertanda tangan.
+      dsRecord: '{count} catatan DS.'
+      dsRecords: '{count} catatan DS.'
+      keyRecord: '{count} catatan kunci.'
+      keyRecords: '{count} catatan kunci.'
+      dnssecUnsigned: Domain ini tidak dilindungi oleh DNSSEC. Respons DNS tidak dapat diverifikasi secara kriptografis.
+      status: Status
+      contacts: Kontak
+      remarks: Catatan
+      nameservers: Nameserver
+      mxRecords: Catatan MX
+      spfRecord: Catatan SPF
+      dkimRecords: Catatan DKIM
+      dmarcRecord: Catatan DMARC
+      role:
+        registrant: registran
+        administrative: administratif
+        technical: teknis
+        abuse: penyalahgunaan
+      name: Nama
+      organization: Organisasi
+      email: Email
+      phone: Telepon
+  email-record-generator:
+    title: Generator Catatan Email
+    description: Buat catatan DNS TXT SPF dan DMARC. Pilih penyedia email dan kebijakan Anda, lalu salin keluarannya langsung ke DNS Anda.
+    ui:
+      hardFailRecommended: hard fail, direkomendasikan
+      softFail: gagal lunak
+      neutralNotRecommended: netral, tidak direkomendasikan
+      blockFailingMail: blokir email yang gagal
+      sendToSpam: kirim ke spam
+      monitorOnly: hanya pantau
+      relaxedDefault: Longgar (default)
+      strict: Ketat
+      sameAsMainPolicy: Sama dengan kebijakan utama
+      spfRecordTitle: CATATAN SPF
+      dmarcRecordTitle: CATATAN DMARC
+      spfRecordLocation: Catatan TXT pada domain root Anda
+      dmarcRecordLocation: Catatan TXT pada
+      copied: tersalin
+      clickToCopy: klik untuk menyalin
+      lookupWarning: '{count} pencarian DNS dipilih; SPF memiliki batas 10 pencarian'
+      mailProviders: PENYEDIA EMAIL
+      customIps: IP ATAU RENTANG KUSTOM (OPSIONAL)
+      examplePrefix: mis.
+      enforcement: PENEGAKAN
+      policy: KEBIJAKAN
+      subdomainPolicy: KEBIJAKAN SUBDOMAIN (OPSIONAL)
+      policyCoverage: 'CAKUPAN KEBIJAKAN: {percent}%'
+      coverageHint: '{percent}% email yang gagal akan ditindak. Gunakan kurang dari 100% untuk peluncuran bertahap.'
+      aggregateReportEmail: EMAIL LAPORAN AGREGAT (rua)
+      forensicReportEmail: EMAIL LAPORAN FORENSIK (ruf, opsional)
+      dkimAlignment: PENYELARASAN DKIM
+      spfAlignment: PENYELARASAN SPF
+  basic-auth-generator:
+    ui:
+      copied: Header disalin ke papan klip
+      username: Nama pengguna
+      usernamePlaceholder: Username Anda...
+      password: Kata sandi
+      passwordPlaceholder: Kata sandi Anda...
+      headerLabel: 'Header Authorization:'
+      copyHeader: Salin header
+  date-time-converter:
+    ui:
+      formatJsLocaleDateString: String tanggal locale JS
+      formatUnixTimestamp: Stempel waktu Unix
+      formatTimestamp: Stempel waktu
+      formatUtc: Format UTC
+      formatExcelDateTime: Tanggal/waktu Excel
+      invalidDateRule: Tanggal ini tidak valid untuk format ini
+      inputPlaceholder: Tempel string tanggal atau biarkan kosong untuk jam langsung...
+      invalidDate: Tanggal tidak valid untuk format ini
+      output: KELUARAN
+      live: LANGSUNG
+  integer-base-converter:
+    ui:
+      binary: Biner
+      octal: Oktal
+      decimal: Desimal
+      hexadecimal: Heksadesimal
+      base: basis
+      output: KELUARAN
+      custom: Kustom
+  json-viewer:
+    ui:
+      invalidJson: JSON yang diberikan tidak valid.
+      sortKeys: Urutkan kunci
+      indentSize: Ukuran indentasi
+      yourRawJson: JSON mentah Anda
+      pasteRawJsonPlaceholder: Tempel JSON mentah Anda di sini...
+      prettifiedVersion: Versi JSON Anda yang sudah dirapikan
+  meta-tag-generator:
+    ui:
+      copiedSuccess: Tag meta disalin!
+      copiedLabel: ✓ Tersalin
+      copyButton: Salin
+      outputTitle: TAG META ANDA
+  mime-types:
+    ui:
+      mimeToExtensionTitle: Tipe mime ke ekstensi
+      mimeToExtensionDescription: Ketahui ekstensi file apa saja yang terkait dengan sebuah tipe mime
+      mimeTypeSelectPlaceholder: 'Pilih tipe mime Anda di sini... (contoh: application/pdf)'
+      extensionsFoundPrefix: Ekstensi file dengan
+      extensionsFoundSuffix: 'tipe mime:'
+      extensionToMimeTitle: Ekstensi file ke tipe mime
+      extensionToMimeDescription: Ketahui tipe mime apa yang terkait dengan sebuah ekstensi file
+      mimeFoundPrefix: Tipe mime yang terkait dengan ekstensi
+      mimeFoundSuffix: 'file:'
+      tableMimeTypesHeader: Tipe mime
+      tableExtensionsHeader: Ekstensi
+  otpCodeGeneratorAndValidator:
+    ui:
+      secretHexLabel: Rahasia (hex)
+      epochLabel: Epoch
+      countLabel: Hitungan
+      paddedHexLabel: Hex berpadding
+      secretLabel: RAHASIA
+      secretPlaceholder: Tempel rahasia TOTP Anda...
+      generateNewSecret: Buat rahasia baru
+      tokenLabel: TOKEN
+      copied: ✓ tersalin
+      clickToCopy: klik untuk menyalin
+      nextIn: '>_ berikutnya dalam {seconds}dtk'
+      adjacentTokensLabel: TOKEN BERDEKATAN
+      prevLabel: Sebelumnya
+      nextLabel: Berikutnya
+      detailsLabel: DETAIL
+      scanToAuthenticate: '>_ pindai untuk autentikasi'
+      openKeyUriInNewTab: Buka URI Kunci di tab baru
+      tokenDisplayPreviousLabel: Sebelumnya
+      tokenDisplayCurrentLabel: OTP Saat Ini
+      tokenDisplayNextLabel: Berikutnya
+      copiedExclaim: Tersalin !
+      copyPreviousOtp: Salin OTP sebelumnya
+      copyCurrentOtp: Salin OTP saat ini
+      copyNextOtp: Salin OTP berikutnya
+  passwordStrengthAnalyser:
+    ui:
+      strongLabel: Kuat
+      moderateLabel: Sedang
+      weakLabel: Lemah
+      veryWeakLabel: Sangat lemah
+      lengthLabel: Panjang
+      entropyLabel: Entropi
+      charsetSizeLabel: Ukuran charset
+      scoreDetailLabel: Skor
+      passwordPlaceholder: Masukkan kata sandi...
+      hideLabel: Sembunyikan
+      showLabel: Tampilkan
+      clearLabel: Bersihkan
+      crackTimeSublabel: WAKTU PERETASAN BRUTE FORCE
+      crackTimeNote: Kekuatan diperkirakan menggunakan waktu brute force pada 1 miliar tebakan/detik. Serangan kamus tidak dimodelkan.
+  portProtocolReference:
+    ui:
+      searchPlaceholder: Cari berdasarkan port, layanan, protokol, atau deskripsi...
+      allProtocols: Semua
+      dangerousOnly: Hanya yang berbahaya
+      showingPorts: Menampilkan {count} port
+      copied: Tersalin!
+      clickToCopy: Klik untuk menyalin nomor port
+      copiedCheck: ✓ tersalin
+      dangerousPill: Berbahaya
+  powershellBuilder:
+    ui:
+      cmdletBrowser: Penjelajah Cmdlet
+      adminBadge: Admin
+      cmdletSearchPlaceholder: Cari berdasarkan nama, deskripsi, atau modul...
+      noCmdletsMatch: Tidak ada cmdlet yang cocok dengan "{query}"
+      generatedCommand: Perintah yang Dihasilkan
+      copiedCheck: ✓ Tersalin!
+      copyCommand: Salin Perintah
+      commonExamples: Contoh Umum
+      selectCmdletPrompt: Pilih cmdlet di sebelah kiri untuk mulai menyusun perintah Anda.
+      parameters: Parameter
+      noParametersNeeded: Tidak memerlukan parameter - cmdlet ini berjalan apa adanya.
+      required: wajib
+      separateMultipleValues: pisahkan beberapa nilai dengan koma
+      showFewerParameters: Tampilkan lebih sedikit parameter
+      showMoreParameters: '{count} parameter lagi'
+      collapseQuickReference: Ciutkan Referensi Cepat
+      openQuickReference: Buka Referensi Cepat
+      quickReference: Referensi Cepat
+      cheatsheetComparisonOperators: Operator Perbandingan
+      cheatsheetEqualTo: Sama dengan
+      cheatsheetNotEqualTo: Tidak sama dengan
+      cheatsheetGreaterLessThan: Lebih besar dari / Lebih kecil dari
+      cheatsheetGreaterLessEqual: Lebih besar atau sama dengan / Lebih kecil atau sama dengan
+      cheatsheetStringOperators: Operator String
+      cheatsheetWildcardMatch: Cocok dengan wildcard  (* dan ?)
+      cheatsheetWildcardNonMatch: Tidak cocok dengan wildcard
+      cheatsheetRegexMatch: Cocok dengan regex
+      cheatsheetRegexNonMatch: Tidak cocok dengan regex
+      cheatsheetCollectionContains: Koleksi berisi nilai
+      cheatsheetValueInCollection: Nilai ada dalam koleksi
+      cheatsheetLogicalOperators: Operator Logika
+      cheatsheetBothTrue: Kedua kondisi harus benar
+      cheatsheetEitherTrue: Salah satu kondisi benar
+      cheatsheetNegateCondition: Negasikan kondisi
+      cheatsheetAutomaticVariables: Variabel Otomatis
+      cheatsheetCurrentPipelineObject: Objek pipeline saat ini
+      cheatsheetNullEmptyValue: Nilai null / kosong
+      cheatsheetBooleanTrueFalse: Boolean benar / salah
+      cheatsheetLocalComputerName: Nama komputer lokal
+      cheatsheetCurrentUser: Pengguna yang sedang masuk
+      cheatsheetPsVersionInfo: Info versi PS
+      cheatsheetDateHelpers: Pembantu Tanggal
+      cheatsheetCurrentDateTime: Tanggal dan waktu saat ini
+      cheatsheetThirtyDaysAgo: 30 hari yang lalu
+      cheatsheetThreeMonthsAgo: 3 bulan yang lalu
+      cheatsheetParseDateString: Uraikan string tanggal
+      cheatsheetPipelineTricks: Trik Pipeline
+      cheatsheetLimitFirst10: Batasi ke 10 hasil pertama
+      cheatsheetCountSumMinMax: Hitung / jumlah / min / maks
+      cheatsheetInteractiveGuiViewer: Penampil GUI interaktif (lokal)
+      cheatsheetConvertToJson: Ubah keluaran menjadi JSON
+      cheatsheetOutputScreenAndFile: Keluarkan ke layar DAN file
+      cheatsheetSuppressErrors: Sembunyikan error tidak fatal
+      cheatsheetRemoteExecution: Eksekusi Jarak Jauh
+      cheatsheetCmdletsSupportDirectly: Banyak cmdlet mendukung ini secara langsung
+      cheatsheetRunViaRemoting: Jalankan lewat PS Remoting (WinRM)
+      cheatsheetInteractiveRemoteSession: Sesi PS jarak jauh interaktif
+      categories:
+        all: Semua
+        activeDirectory: Active Directory
+        m365Exchange: M365 / Exchange
+        networking: Jaringan
+        system: Sistem
+        services: Layanan
+        filesRegistry: File & Registri
+        pipeline: Pipeline
+        bitlocker: BitLocker
+        securityDefender: Keamanan & Defender
+        windowsUpdate: Windows Update
+        certificates: Sertifikat
+        printManagement: Manajemen Cetak
+        diskStorage: Disk & Penyimpanan
+        fileSharing: Berbagi File
+        groupPolicy: Kebijakan Grup
+        dnsServer: Server DNS
+        dhcpServer: Server DHCP
+        hyperV: Hyper-V
+        iis: IIS
+        windowsServer: Windows Server
+      wrappedInScriptBlock: akan dibungkus dalam blok skrip
+  qrcode-reader:
+    title: Pembaca kode QR
+    description: Baca kode QR dari gambar secara lokal, dengan peringatan tautan dan penyalinan kata sandi Wi-Fi.
+    privacy: Gambar dan konten yang didekode tetap berada di browser Anda. Tautan hanya dibuka saat Anda memilih Buka.
+    pick: Pilih atau jatuhkan gambar kode QR
+    reading: Membaca kode QR secara lokal...
+    error: Gambar ini tidak dapat dibaca. Gunakan PNG, JPEG, WebP, BMP, atau GIF di bawah 40 MB dan 16 juta piksel.
+    none: Tidak ada kode QR yang ditemukan.
+    preview: Gambar dengan kontur kode QR
+    copy: Salin
+    copyPassword: Salin kata sandi
+    copied: Tersalin.
+    copyFailed: Tidak dapat menyalin. Pilih teksnya lalu salin secara manual.
+    open: Buka
+    cancel: Batal
+    confirmTitle: Buka tautan ini?
+    warnings:
+      PlainHttp: Tautan HTTP tanpa enkripsi.
+      UnusualPort: Port jaringan tidak umum.
+      RawIp: Alamat IP, bukan nama domain.
+      UserInfo: Berisi informasi pengguna sebelum host.
+      InternationalHost: Domain internasionalisasi atau punycode.
+      MixedScripts: Domain mencampur sistem tulisan yang tampak mirip.
+      DeepSubdomains: Subdomain yang tidak lazim dalamnya.
+      Shortener: Tautan yang dipersingkat. Tujuannya tidak diperluas.
+      DirectDownload: Tautan unduhan langsung.
+      EmbeddedDestination: "Berisi tujuan web lain. Pengalihan tidak diikuti."
+      HiddenCharacters: "Karakter tersembunyi dapat menyamarkan alamat ini."
+      DisguisedDownload: "Ekstensi yang dapat dieksekusi disembunyikan sebelum ekstensi lain."
+    scanClear: "Tidak ada masalah ditemukan"
+    scanReview: "Tinjau sebelum membuka"
+    scanBlocked: "Pembukaan diblokir"
+    scanLocal: "Hanya pemeriksaan lokal. Tujuan tidak dikunjungi."
+  qr-code-generator:
+    ui:
+      tabText: Teks / URL
+      tabWifi: Wi-Fi
+      sectionTextOrUrl: Teks atau URL
+      placeholderTextOrUrl: Tautan atau teks Anda...
+      sectionEncryption: Enkripsi
+      encWpa: WPA/WPA2
+      encWep: WEP
+      encNopass: Tanpa kata sandi
+      encEap: WPA2-EAP
+      sectionSsid: SSID
+      placeholderSsid: Nama jaringan...
+      sectionPassword: Kata sandi
+      placeholderPassword: Kata sandi jaringan...
+      sectionOptions: Opsi
+      hiddenSsid: SSID tersembunyi
+      anonymousIdentity: Identitas anonim
+      sectionEapMethod: Metode EAP
+      sectionEapPhase2: EAP fase 2
+      sectionEapIdentity: Identitas EAP
+      placeholderEapIdentity: Identitas EAP Anda...
+      sectionTheme: Tema
+      themeDefault: Bawaan
+      themeTerminal: Terminal
+      themeClassic: Klasik
+      themeInverted: Terbalik
+      sectionColors: Warna
+      labelForeground: 'Latar depan:'
+      labelBackground: 'Latar belakang:'
+      sectionErrorCorrection: Koreksi kesalahan
+      levelLow: Rendah (~7%)
+      levelMedium: Sedang (~15%)
+      levelQuartile: Kuartil (~25%)
+      levelHigh: Tinggi (~30%)
+      emptyHintWifi: Masukkan SSID untuk membuat QR Wi-Fi
+      emptyHintText: Masukkan teks atau URL
+      captionJoin: '>_ pindai untuk bergabung'
+      captionOpen: '>_ pindai untuk membuka'
+      downloadPng: ↓ Unduh PNG
+  text-to-unicode:
+    ui:
+      textToUnicodeTitle: Teks ke Unicode
+      enterTextLabel: Masukkan teks untuk diubah ke unicode
+      unicodeFromTextLabel: Unicode dari teks Anda
+      unicodeOutputPlaceholder: Representasi unicode dari teks Anda akan muncul di sini
+      copyUnicode: Salin unicode ke papan klip
+      unicodeToTextTitle: Unicode ke Teks
+      inputUnicodePlaceholder: Masukkan Unicode
+      enterUnicodeLabel: Masukkan unicode untuk diubah ke teks
+      textFromUnicodeLabel: Teks dari Unicode Anda
+      textOutputPlaceholder: Representasi teks dari unicode Anda akan muncul di sini
+      copyText: Salin teks ke papan klip
+  yaml-viewer:
+    ui:
+      invalidYaml: YAML yang diberikan tidak valid.
+      sortKeys: Urutkan kunci
+      indentSize: Ukuran indentasi
+      rawLabel: YAML mentah Anda
+      rawPlaceholder: Tempel YAML mentah Anda di sini...
+      prettifiedLabel: Versi YAML Anda yang sudah dirapikan
+  killer-modules:
+    title: Killer Modules
+    description: Modul PowerShell untuk administrasi Windows dan pekerjaan lapangan MSP. Instal dari PowerShell Gallery.
+    ui:
+      repo: Repo
+      commands: Perintah
+      requires: Membutuhkan
+      copyInstall: Salin Perintah Instal
+      copied: Tersalin!
+      modules:
+        KillerPivot:
+          description: Beralih antar tenant Microsoft 365 di PowerShell tanpa mengirim perintah ke tenant yang salah. KillerPivot menonaktifkan auth broker untuk memaksa munculnya prompt masuk yang sebenarnya, lalu menanyakan kepada sesi tenant mana yang sebenarnya dimasuki dan memverifikasinya sebelum Anda menyentuh apa pun. Simpan tenant Anda sekali, lalu berpindah di antaranya berdasarkan nama dengan verifikasi identitas bawaan.
+          requirements: PowerShell 5.1 & 7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (untuk -Graph)
+        KillerScripts:
+          description: Setiap alat di repositori killer-scripts, tersedia sebagai perintah di sesi PowerShell mana pun. Setiap skrip diambil baru dari GitHub saat Anda menjalankannya, sehingga Anda selalu memakai versi terkini, dengan cache lokal sebagai cadangan offline. Seluruh 19 alat mendapat perintah sendiri dan alias singkat, sehingga mengetik urt menjalankan Universal Rename Tool.
+          requirements: PowerShell 5.1 & 7 · Akses internet untuk mengambil skrip terkini (salinan cache berjalan secara offline)
+  killer-notes:
+    title: KillerNotes
+    description: Buku catatan terenkripsi untuk teknisi. Teks kaya, gambar sebaris, tabel sungguhan, pencarian instan, SQLCipher AES-256, dan berbagi .knote.
+  killendar:
+    title: The Killendar
+    description: Kalender desktop terenkripsi untuk Windows. Tampilan bulan, minggu, hari, dan agenda, kategori warna, impor dan ekspor iCalendar, serta janji temu yang tersimpan dalam satu file di komputer Anda sendiri. Tanpa akun, tanpa sinkronisasi, tanpa telemetri.
+components:
+  localeSelector:
+    language: Bahasa
+  androidBetaBanner:
+    announcement: Pengumuman beta Android
+    title: Killer Tools hadir di Android
+    subtitle: Penguji beta dibutuhkan - ketuk untuk bergabung
+    dismiss: Tutup
+  formatTransformer:
+    input: Masukan
+    inputPlaceholder: Masukan...
+    output: Keluaran
+  inputCopyable:
+    copied: Tersalin!
+    copy: Salin ke papan klip
+  spanCopyable:
+    copied: Tersalin!
+    copy: Salin ke papan klip
+  textareaCopyable:
+    copy: Salin ke papan klip
+    copied: Tersalin!
+  navbarButtons:
+    androidTooltip: Killer Tools untuk Android
+    androidAriaLabel: Killer Tools untuk Android - bergabung ke beta
+  themeDots:
+    themes:
+      dark: Gelap
+      light: Terang
+      black: Hitam
+      blood: Darah
+      greed: Keserakahan
+      cyanotic: Sianotik
+      ectoplasm: Ektoplasma
+      decay: Pembusukan
+      malaise: Malaise
+      sepulchre: Makam
+      delirium: Delirium
+      mourning: Berkabung
+      trashpolka: Trash Polka
+    accentColor: Warna aksen
+    theme: Tema
+    toggleThemeSwatches: Buka/tutup contoh tema
+    accentColorPicker: Pemilih warna aksen
+    dragToMove: Seret untuk memindahkan
+    accentLabel: 'aksen:'
+    accentNamed: 'Aksen: {name}'
+    closeAccentPicker: Tutup pemilih aksen
+    filmGrain: Butiran Film
+    accents:
+      red: Merah
+      orange: Jingga
+      green: Hijau
+      teal: Hijau kebiruan
+      blue: Biru
+      purple: Ungu
+      yellow: Kuning
+      magenta: Magenta
+layouts:
+  menuLayout:
+    eggMessage: 80 alat. Nol langganan. Satu teknisi lapangan yang pendendam.
+    clickMe: klik saya
+    sourceOnGithub: Sumber di Github
+  base:
+    collapseMenu: Ciutkan menu
+    homeLabel: Beranda KillerTools
+ui:
+  diffEditor:
+    originalLabel: ASLI
+    modifiedLabel: DIUBAH
+    originalPlaceholder: Teks asli...
+    modifiedPlaceholder: Teks yang diubah...
+  fileUpload:
+    defaultTitle: Seret dan lepas file di sini, atau klik untuk memilih file
+    or: atau
+    browseFiles: Telusuri file
+  inputText:
+    defaultPlaceholder: Masukkan teks
+  keyValueListItem:
+    yes: Ya
+    no: Tidak
+    notAvailable: T/A
+  modalValue:
+    copied: Tersalin!
+    copy: Salin
+  select:
+    searchPlaceholder: Cari...
+    noResults: Tidak ada hasil
+    defaultPlaceholder: Pilih salah satu opsi
+  table:
+    defaultDescription: Tabel data
+  textCopyable:
+    copied: Tersalin!
+    copyToClipboard: Salin ke papan klip
+commandPalette:
+  searchAriaLabel: Cari
+  searchPlaceholder: Ketik untuk mencari alat atau perintah...
+pages:
+  notFound:
+    noSuchFile: Tidak ada file atau direktori tersebut
+    exitCode: kode keluar
+    backToHome: kembali ke beranda
+  privacy:
+    heading: Kebijakan Privasi
+    lastUpdated: 'Terakhir diperbarui: 4 April 2026'
+    overviewHeading: Ikhtisar
+    overviewIntro: Killer Tools
+    overviewBody: adalah kumpulan utilitas IT yang gratis. Privasi Anda penting bagi kami, dan kebijakan ini menjelaskan cara kami menangani data Anda.
+    dataCollectionHeading: Pengumpulan Data
+    dataCollectionBody: Killer Tools tidak mengumpulkan, menyimpan, atau mengirimkan data pribadi apa pun. Seluruh pemrosesan alat berlangsung sepenuhnya di browser Anda. Tidak ada data yang Anda masukkan ke alat mana pun yang dikirim ke server mana pun.
+    cookiesHeading: Cookie
+    cookiesBody: Situs ini tidak menggunakan cookie untuk pelacakan. Preferensi tema dan pengaturan Anda disimpan secara lokal di browser Anda dan tidak pernah dikirimkan.
+    analyticsHeading: Analitik
+    analyticsIntro: Situs ini menggunakan
+    analyticsBody: alat analitik yang mengutamakan privasi, untuk memahami pola penggunaan secara umum seperti tampilan halaman dan sumber rujukan. Umami tidak menggunakan cookie, tidak melacak pengguna lintas situs, dan tidak mengumpulkan informasi apa pun yang dapat mengidentifikasi pribadi. Seluruh data bersifat agregat dan anonim.
+    thirdPartyHeading: Layanan Pihak Ketiga
+    thirdPartyBody: Beberapa alat mungkin menautkan ke sumber daya atau dokumentasi eksternal. Kami tidak bertanggung jawab atas praktik privasi situs-situs eksternal tersebut.
+    androidAppHeading: Aplikasi Android
+    androidAppBody: Aplikasi Android Killer Tools adalah pembungkus dari aplikasi web. Aplikasi ini tidak meminta atau mengakses izin perangkat apa pun di luar akses internet dasar. Tidak ada data perangkat yang dikumpulkan atau dikirimkan.
+    contactHeading: Kontak
+    contactBody: Jika Anda memiliki pertanyaan tentang kebijakan privasi ini, Anda dapat menghubungi kami di
+  androidApp:
+    heroAlt: Killer Tools untuk Android, utilitas IT untuk teknisi lapangan
+    robotAttribution: Robot Android direproduksi atau dimodifikasi dari karya yang dibuat dan dibagikan oleh Google dan digunakan sesuai ketentuan yang dijelaskan dalam Lisensi Atribusi Creative Commons 3.0.
+    heading: Killer Tools untuk Android
+    introBody1: 'Seluruh kotak peralatan killertools.net sebagai aplikasi Android native: setiap alat, pustaka Killer Scripts, dan semua favorit Anda, hanya satu ketukan dari layar utama.'
+    introBody2: Aturannya sama dengan situs. Semuanya berjalan di perangkat Anda. Tanpa akun, tanpa telemetri, tanpa mengirim data ke luar. Jika ini menghemat satu siklus tiket di lapangan, berarti tugasnya selesai.
+    betaStatusPrefix: Aplikasi ini saat ini dalam
+    betaStatusStrong: beta tertutup di Google Play
+    betaStatusSuffix: ', dan di sinilah Anda berperan.'
+    joinBetaHeading: Bergabung ke beta
+    joinBetaIntroPrefix: Google mewajibkan
+    joinBetaIntroStrong: 12 penguji dengan aplikasi terinstal selama 14 hari berturut-turut
+    joinBetaIntroSuffix: 'sebelum aplikasi dari pengembang independen dapat dipublikasikan. Tiga langkah, sekitar dua menit, dan Anda menjadi salah satu dari dua belas:'
+    step1LinkText: Bergabunglah ke grup penguji
+    step1Suffix: di Google Groups (klik "Join group").
+    step2LinkText: Jadilah penguji
+    step2Suffix: di halaman opt-in Google Play.
+    step3LinkText: Instal aplikasinya
+    step3Suffix: dari Google Play, dan biarkan tetap terinstal selama dua minggu.
+    sameAccountStrong: Gunakan akun Google yang sama untuk ketiga langkah
+    sameAccountSuffix: ' - halaman opt-in akan menampilkan "not available for this account" jika Anda melewatkan grup atau berganti akun.'
+    feedbackPrefix: 'Ada yang rusak atau kurang? Beri tahu saya:'
+  home:
+    sortPopular: Populer
+    sortAZ: A ke Z
+    sortZA: Z ke A
+  about:
+    heading: Tentang Killer Tools
+    intro: Teknisi lapangan tidak punya waktu untuk perangkat lunak yang membengkak. Setiap alat di sini ada karena saya membutuhkannya di lapangan dan tidak menemukan yang langsung berfungsi tanpa akun, instalasi, atau telemetri.
+    originPrefix: Kini saya membuat alat di tim rekayasa AI internal sebuah MSP, setelah enam tahun pengembangan full-stack dan delapan tahun sebagai teknisi lapangan di beberapa perusahaan. KillerTools.net bermula sebagai fork dari proyek
+    originMid: yang luar biasa, karya
+    originSuffix: lalu berkembang menjadi sesuatu yang dibuat untuk jenis pekerjaan yang benar-benar saya lakukan. Saya membuatnya untuk mencari pengaturan Group Policy di tengah tiket, memindai subnet klien, dan melihat referensi port tanpa meninggalkan browser.
+    scriptsLibrary: Pustaka Killer Scripts mencakup pekerjaan yang muncul di setiap siklus tiket. Setiap skrip berjalan di PS 5.1, PS 7, dan Kaseya LiveConnect tanpa dependensi.
+    privacyBody: Semuanya berjalan di browser Anda. Tidak ada yang dilacak. Tidak perlu akun, selamanya. Situs ini menerapkan Content Security Policy yang ketat untuk memblokir serangan rantai dependensi. Jika paket npm yang telah disusupi pernah masuk ke dalam bundle, paket itu tidak dapat mengirim apa yang Anda tempel ke luar.
+    maintainedByPrefix: Dibuat dan dikelola oleh
+    maintainedByMid: Jika ini menghemat waktu Anda di lapangan,
+    buyMeCoffee: traktiran kopi
+    maintainedBySuffix: sangat dihargai, tetapi tidak pernah diharuskan.
+    missingToolHeading: Kurang satu alat? Menemukan bug?
+    issuesPrefix: Buka permintaan fitur atau laporan bug di
+    issuesLinkText: bagian issues
+    issuesSuffix: di GitHub. Saya membaca semuanya.
+    alsoTryHeading: Coba juga...
+    tagKillerScan: Pemindai jaringan open source untuk Windows
+    tagKillerPdf: Editor PDF open source untuk Windows
+    tagKillerShell: Shell Windows open source untuk pengguna mahir
+    tagKillerNotes: Buku catatan terenkripsi open source untuk Windows
+    tagKillendar: Kalender terenkripsi open source untuk Windows
+    tagKillerBench: Workbench diagnosis dan perbaikan open source untuk Windows
+    tagKillerShot: Album tangkapan layar terenkripsi open source untuk Windows
+    linksHeading: Tautan
+    linkLabelSite: Situs
+    linkLabelSource: Sumber
+    linkLabelIssues: Isu
+    reportBug: Laporkan bug
+    requestFeature: Minta fitur
+    linkLabelSupport: Dukungan
+    linkLabelBuiltOn: Dibangun di atas
+    itToolsFork: IT-Tools (fork)
+  mcp:
+    copy:
+      copying: Menyalin...
+      copied: '{label} disalin'
+      failed: 'Penyalinan gagal. Salin ini sebagai gantinya: {value}'
+      popups: URL server disalin. Izinkan pop-up untuk membuka Claude.
+    labels:
+      serverUrl: URL Server
+      codex: Perintah Codex
+      claudeCode: Perintah Claude Code
+    description: KillerMCP menghubungkan agen AI ke utilitas KillerTools dan aplikasi Killer yang didukung. Pilih server Cloudflare yang di-hosting atau versi Windows yang terinstal.
+    github: KillerMCP di GitHub
+    eyebrow:
+      agents: SATU NAMA / DUA CARA TERHUBUNG
+      oneInstaller: TERINSTAL DI WINDOWS
+      hosted: DI-HOSTING DI CLOUDFLARE
+      after: SETELAH TERHUBUNG
+    lead: Berikan agen Anda perintah KillerTools yang berguna. Hubungkan ke server Cloudflare publik untuk utilitas yang aman untuk web, atau instal KillerMCP di Windows untuk alat lokal dan aplikasi Killer yang didukung.
+    status: Pilih koneksi yang sesuai dengan data dan aplikasi yang ingin Anda gunakan.
+    install: Instal
+    intro: Penginstal Windows memberi agen Anda satu koneksi lokal untuk semua 81 utilitas KillerTools dan perintah yang diiklankan oleh aplikasi Killer yang didukung dan terinstal di komputer ini. Perintah aplikasi bergantung pada versi dan ketersediaan aplikasi. Tidak diperlukan Node terpisah atau checkout sumber.
+    download: Unduh untuk Windows
+    meta:
+      version: Versi {version}
+      signed: Bertanda tangan digital
+      hosted: Di-hosting di GitHub Releases
+    steps:
+      s1Title: Unduh dan jalankan KillerMCP Setup.
+      s1Body: Setup memeriksa runtime .NET 10 dan membuka halaman unduhan Microsoft jika runtime tersebut tidak ada. Penginstal ditandatangani oleh Open Source Developer Stephen Riley dan dipublikasikan melalui GitHub Releases.
+      s2Title: Biarkan setup menghubungkan agen Anda.
+      s2Body: Setup menginstal runtime bersama dan mendaftarkan KillerMCP ke Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, dan Windsurf jika ditemukan.
+      s3Title: Buka obrolan agen baru dan mulai bertanya.
+      s3Body: KillerMCP menemukan KillerTools yang tersedia dan perintah aplikasi terinstal melalui satu koneksi.
+    hostedTitle: Terhubung tanpa menginstal
+    hostedBody: Server Cloudflare publik menawarkan 64 utilitas KillerTools yang aman untuk web melalui koneksi HTTP. Server ini tidak dapat melihat file Windows Anda atau aplikasi Killer yang terinstal. 17 utilitas KillerTools lainnya dan setiap perintah aplikasi desktop memerlukan KillerMCP yang terinstal.
+    actions:
+      cursor: Tambahkan ke Cursor
+      vscode: Tambahkan ke VS Code
+      claude: Salin URL dan buka Claude
+      codex: Salin perintah setup Codex
+      claudeCode: Salin perintah setup Claude Code
+      copyUrl: Salin URL
+      copyCommand: Salin perintah
+    otherClient: Menggunakan klien MCP lain? Salin URL server.
+    shortest: 'Prompt berguna yang paling singkat adalah {prompt}. Contohnya: {example}.'
+    infer: Agen Anda dapat menyimpulkan alat KillerTools atau aplikasi Killer yang sesuai dari tugas dan konteks yang tersedia. Gunakan {a}, {b}, {c}, atau nama aplikasi lain hanya jika Anda ingin menentukan targetnya secara eksplisit. Anda tidak memerlukan garis bawah, nama operasi, atau perintah slash.
+    worker:
+      title: Cara kerja Cloudflare Worker
+      p1: Endpoint publik adalah server MCP HTTP streamable open source yang di-deploy terpisah dari situs web. Klien MCP Anda mengirim nama alat dan argumen terbatas ke {url}. Worker memvalidasi permintaan, menjalankan utilitas yang dipilih, dan mengembalikan hasilnya.
+      p2: Sebagian besar perhitungan dan konversi berjalan langsung di Worker. Kueri DNS menggunakan Cloudflare DNS over HTTPS. Registrasi domain mengikuti direktori IANA RDAP. Pencarian CVE, GIF, dan katalog menghubungi penyedia publiknya dan dapat gagal saat penyedia tersebut tidak tersedia atau dibatasi lajunya.
+    examples:
+      title: Coba tanyakan
+      intro: Mulailah dengan {killer} dan jelaskan hasil yang Anda inginkan. Nama aplikasi atau alat bersifat opsional jika tugasnya sudah jelas.
+      e1: cari domain thekiller.net
+      e2: hitung 192.168.10.0/24
+      e3: cari event Windows 4625
+      e4: teliti CVE-2025-53770
+      e5: uraikan header email ini
+      e6: buat perintah PowerShell untuk menampilkan layanan yang berhenti
+      e7: ubah JSON ini menjadi CSV
+      e8: bandingkan kedua dokumen JSON ini
+      e9: buat catatan SPF untuk example.com
+      e10: dekode teks Base64 ini
+      e11: identifikasi SKU M365 ini
+      e12: hitung eksposur 30 detik dengan filter ND ini
+    apps:
+      title: 'Integrasi aplikasi Killer'
+      intro: 'Contoh-contoh ini memakai KillerMCP yang terinstal dan aplikasi Killer yang didukung di komputer Windows Anda. Bertanyalah dalam bahasa sehari-hari; agen Anda memilih perintah yang tersedia.'
+      killendarNote: 'Membuat janji temu memerlukan Killendar dalam keadaan terbuka dan tidak terkunci.'
+      shortcut: 'Anda dapat memulai prompt mana pun di bawah ini dengan {killer} sebagai pengganti nama aplikasi. Sebutkan nama aplikasi hanya jika Anda ingin menentukannya secara eksplisit.'
+      pdf1: killerpdf gabungkan PDF ini sesuai urutan ini
+      pdf2: killerpdf cari nomor faktur di PDF ini
+      pdf3: killer tambahkan lapisan OCR yang dapat dicari ke PDF ini
+      pdf4: killer ubah catatan KillerNotes ini menjadi PDF
+      notes1: killernotes temukan catatan saya tentang jaringan kantor
+      notes2: killernotes buat catatan dengan ringkasan rapat ini
+      notes3: killer tampilkan catatan saya yang bertag projects
+      notes4: killer simpan laporan KillerScan ini sebagai catatan
+      scan1: killerscan tampilkan detail jaringan lokal saya
+      scan2: killerscan pindai 192.168.1.0/24 untuk mencari perangkat
+      scan3: killer ping example.com dan tampilkan packet loss
+      scan4: killer buat laporan PDF dari pemindaian jaringan ini
+      shell1: killershell tampilkan layanan yang berjalan di komputer ini
+      shell2: killershell cari file bernama invoice di C:\Docs
+      shell3: killer tampilkan entri log Application terbaru
+      shell4: killer simpan daftar direktori ini sebagai PDF
+      calendar1: killendar tampilkan janji temu saya untuk besok
+      calendar2: killendar buat janji temu besok pukul 9 pagi bernama Morning standup
+      calendar3: killer tampilkan agenda saya untuk tujuh hari ke depan
+      calendar4: killer simpan agenda minggu depan sebagai catatan
+      bench1: killerbench cari kode error Windows 5
+      bench2: killerbench periksa kondisi komputer ini tanpa mengubah apa pun
+      bench3: killerbench jalankan pemindaian diagnostik hanya-baca
+      bench4: killerbench tampilkan hasil pekerjaan diagnostik saya
+      shot1: killershot tampilkan daftar monitor saya
+      shot2: killershot ambil tangkapan layar monitor saya saat ini
+      shot3: killershot tampilkan tangkapan terbaru saya
+      shot4: killershot baca teks di gambar ini
+    twice:
+      title: Mengapa {km} berjalan dua kali
+      body: Claude Desktop memulai setiap server MCP lokal dua kali. Satu salinan melayani obrolan aplikasi itu sendiri, dan yang lain melayani sesi Claude yang memakai komputer ini dari jarak jauh. Melihat dua proses KillerMCP.exe di bawah Claude di Task Manager adalah hal yang normal. KillerMCP tidak terinstal dua kali, dan tidak ada yang perlu diperbaiki.
+    can:
+      title: Apa yang bisa dilakukannya?
+      intro: 'Bertanyalah dalam bahasa sehari-hari. Agen Anda menemukan alat yang tersedia beserta inputnya, lalu memanggil yang diperlukan. Misalnya, agen dapat:'
+      i1: Menghitung subnet IPv4, memperluas rentang alamat, membuat prefiks ULA IPv6, dan mencari vendor MAC.
+      i2: Memeriksa catatan DNS dan registrasi domain, mencari CVE, serta mengidentifikasi port dan protokol.
+      i3: Menguraikan header email, membuat catatan SPF atau DMARC, dan mencari pesan NDR Exchange.
+      i4: Menemukan ID error dan event Windows, pengaturan Group Policy, dan SKU lisensi M365.
+      i5: Mencari cmdlet PowerShell dan menyusun perintah untuk Anda tinjau sebelum dijalankan.
+      i6: Memformat JSON dan XML, mengubah JSON menjadi CSV atau antara JSON, YAML, dan TOML, mendekode Base64, membandingkan dokumen, dan menguji ekspresi reguler.
+      i7: Membuat kode QR, UUID, tag meta, dan placeholder, atau mengerjakan perhitungan eksposur foto dan film.
+      i8: Mengonversi huruf besar/kecil, tanggal, waktu, suhu, warna, basis bilangan, angka Romawi, teks biner, ejaan NATO, dan format telepon.
+      i9: Memformat SQL, YAML, TOML, Markdown, entitas HTML, dan data terstruktur, atau menghitung persentase, jadwal cron, dan nilai chmod.
+      i10: Mencari emoji, GIF, KillerScripts, dan Killer modules, atau memeriksa URL, user agent, kode status HTTP, dan statistik teks.
+    cov:
+      title: Koneksi mana yang melakukan apa?
+      hostedTitle: Server Cloudflare
+      hostedBody: 64 utilitas yang aman untuk web dengan 74 operasi. Berjalan dari jarak jauh melalui HTTP dan tidak perlu instalasi. Tidak dapat mengakses aplikasi atau file lokal.
+      installedTitle: Instalasi Windows
+      installedBody: Semua 81 utilitas KillerTools dengan 94 operasi, ditambah perintah dari aplikasi Killer terinstal yang didukung. Berjalan sebagai koneksi MCP lokal.
+      browserTitle: Pendamping browser
+      browserBody: Alat kamera, perangkat, editor, dan tanda tangan membuka halaman localhost privat.
+    data:
+      title: Ke mana data pergi?
+      p1: Runtime KillerMCP yang terinstal berjalan di komputer Anda. Beberapa pencarian jaringan dan referensi tetap menghubungi sumber data publiknya. Agen Anda menerima input dan hasil yang diperlukan untuk menyelesaikan permintaan.
+      p2: Koneksi hosting opsional mengirim input alat ke Cloudflare Worker KillerTools. Tidak ada proses masuk, isi permintaan dibatasi 64 KiB, skema terbatas diterapkan, dan laju permintaan dibatasi untuk setiap IP yang terhubung. Jangan mengirim kata sandi, file privat, token, atau data klien melalui koneksi hosting.
+      p3: Alat file lokal, browser, kata sandi, token, enkripsi, hashing, OTP, BIP39, dan pembuatan kunci tidak berjalan di Worker publik. Alat-alat itu berjalan melalui KillerMCP yang terinstal, tetapi klien MCP dan penyedia model tetap dapat menerima input dan hasilnya.
+    oss:
+      title: Open source dan batasan saat ini
+      p1: '{kt} berisi Worker publik, bundle KillerTools lokal, peta operasi, skema validasi, dan pemeriksaan cakupan. {km} berisi host lokal bersama, adaptor aplikasi desktop, penginstal, dan pemeriksaan integrasi.'
+      ktLink: Sumber KillerTools
+      kmLink: Sumber KillerMCP
+      p2: Hasil pencarian eksternal bergantung pada sumbernya. Alat lokal hanya menerima path atau nilai yang diberikan dalam panggilan alat. Dekode file Base64 membuat file baru dan menolak menimpa file yang sudah ada. Pengambilan gambar kamera tetap memerlukan izin browser manual dan verifikasi perangkat keras. Penginstal KillerMCP saat ini ditandatangani, diberi stempel waktu, dan dipublikasikan melalui GitHub Releases.

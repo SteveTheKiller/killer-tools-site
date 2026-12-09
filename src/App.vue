@@ -1,5 +1,43 @@
 <script setup lang="ts">
-import { darkTheme, dateSlSI, NGlobalStyle, NMessageProvider, NNotificationProvider, slSI } from 'naive-ui';
+import {
+  darkTheme,
+  dateSlSI,
+  NGlobalStyle,
+  NMessageProvider,
+  NNotificationProvider,
+  slSI,
+  unstableAlertRtl,
+  unstableBadgeRtl,
+  unstableButtonGroupRtl,
+  unstableButtonRtl,
+  unstableCardRtl,
+  unstableCheckboxRtl,
+  unstableCollapseRtl,
+  unstableCollapseTransitionRtl,
+  unstableDataTableRtl,
+  unstableDialogRtl,
+  unstableDrawerRtl,
+  unstableDynamicInputRtl,
+  unstableFlexRtl,
+  unstableInputNumberRtl,
+  unstableInputRtl,
+  unstableListRtl,
+  unstableMessageRtl,
+  unstableNotificationRtl,
+  unstablePaginationRtl,
+  unstablePopoverRtl,
+  unstableRadioRtl,
+  unstableRowRtl,
+  unstableScrollbarRtl,
+  unstableSelectRtl,
+  unstableSpaceRtl,
+  unstableStatisticRtl,
+  unstableTableRtl,
+  unstableTabsRtl,
+  unstableTagRtl,
+  unstableThingRtl,
+  unstableUploadsRtl,
+} from 'naive-ui';
 import { RouterView, useRoute } from 'vue-router';
 import { layouts } from './layouts';
 import { useStyleStore } from './stores/style.store';
@@ -19,9 +57,84 @@ const storedLocale = useStorage('locale', 'en');
 if (availableLocales.includes(storedLocale.value)) {
   locale.value = storedLocale.value;
 }
+// Arabic, Hebrew, Persian and Urdu read right to left. The page mirrors through
+// dir="rtl" on <html>, and Naive UI components get their own RTL styles so their
+// internals (input suffixes, select arrows, tab bars) mirror too.
+const rtlLocales = ['ar', 'he', 'fa', 'ur'];
+const isRtl = computed(() => rtlLocales.includes(locale.value));
+const rtlStyles = [
+  unstableAlertRtl,
+  unstableBadgeRtl,
+  unstableButtonGroupRtl,
+  unstableButtonRtl,
+  unstableCardRtl,
+  unstableCheckboxRtl,
+  unstableCollapseRtl,
+  unstableCollapseTransitionRtl,
+  unstableDataTableRtl,
+  unstableDialogRtl,
+  unstableDrawerRtl,
+  unstableDynamicInputRtl,
+  unstableFlexRtl,
+  unstableInputNumberRtl,
+  unstableInputRtl,
+  unstableListRtl,
+  unstableMessageRtl,
+  unstableNotificationRtl,
+  unstablePaginationRtl,
+  unstablePopoverRtl,
+  unstableRadioRtl,
+  unstableRowRtl,
+  unstableScrollbarRtl,
+  unstableSelectRtl,
+  unstableSpaceRtl,
+  unstableStatisticRtl,
+  unstableTableRtl,
+  unstableTabsRtl,
+  unstableTagRtl,
+  unstableThingRtl,
+  unstableUploadsRtl,
+];
+// The terminal look sets 'Cascadia Code' on hundreds of rules, and Cascadia
+// carries Arabic and Hebrew letters stretched to fixed monospace widths. For the
+// script languages a small @font-face override keeps Cascadia for Latin and
+// sends the script's own letters to a proportional face. English never gets it.
+const scriptRanges = {
+  arabic: 'U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF',
+  hebrew: 'U+0590-05FF, U+FB1D-FB4F',
+  devanagari: 'U+0900-097F, U+A8E0-A8FF, U+1CD0-1CFF',
+};
+const scriptFaces = {
+  arabic: ['Segoe UI', 'SegoeUI', 'Noto Sans Arabic', 'Noto Naskh Arabic', 'Tahoma'],
+  hebrew: ['Segoe UI', 'SegoeUI', 'Noto Sans Hebrew', 'Arial'],
+  devanagari: ['Nirmala UI', 'NirmalaUI', 'Noto Sans Devanagari', 'Mangal'],
+};
+const scriptByLocale: Record<string, keyof typeof scriptRanges> = { ar: 'arabic', fa: 'arabic', ur: 'arabic', he: 'hebrew', hi: 'devanagari' };
+const monoFamilies = ['Cascadia Code', 'Cascadia Mono', 'Fira Code'];
+function scriptMonoCss(script: keyof typeof scriptRanges) {
+  const local = (names: string[]) => names.map(n => `local('${n}')`).join(', ');
+  return monoFamilies.map(family => [
+    `@font-face { font-family: '${family}'; src: ${local([family, family.replace(' ', '')])}; font-weight: 100 900; unicode-range: U+0000-058F, U+1E00-206F, U+20A0-2BFF, U+E000-F8FF; }`,
+    `@font-face { font-family: '${family}'; src: ${local(scriptFaces[script])}; font-weight: 100 900; unicode-range: ${scriptRanges[script]}; }`,
+  ].join('\n')).join('\n');
+}
 watch(locale, (value) => {
   storedLocale.value = value;
   document.documentElement.lang = value;
+  if (rtlLocales.includes(value)) {
+    document.documentElement.setAttribute('dir', 'rtl');
+  }
+  else {
+    document.documentElement.removeAttribute('dir');
+  }
+  document.getElementById('kt-script-mono')?.remove();
+  const script = scriptByLocale[value];
+  if (script) {
+    const style = document.createElement('style');
+    style.id = 'kt-script-mono';
+    style.textContent = scriptMonoCss(script);
+    document.head.appendChild(style);
+  }
 }, { immediate: true });
 
 // Native title tooltips are unstylable OS chrome (they read as a stray black
@@ -65,7 +178,7 @@ onMounted(watchDpr);
 </script>
 
 <template>
-  <n-config-provider :theme="theme" :theme-overrides="themeOverrides" :locale="componentLocale" :date-locale="componentDateLocale">
+  <n-config-provider :theme="theme" :theme-overrides="themeOverrides" :locale="componentLocale" :date-locale="componentDateLocale" :rtl="isRtl ? rtlStyles : undefined">
     <NGlobalStyle />
     <NMessageProvider placement="bottom">
       <NNotificationProvider placement="bottom-right">
@@ -153,6 +266,47 @@ html.dark body {
   --kt-font-code: var(--kt-font-killer);         /* large ids: error hex, ports, event ids, NDR codes, acronyms */
   --kt-font-ui: var(--kt-font-killer);           /* small chrome such as the titlebar KillerMCP button */
 }
+
+/* Arabic, Hebrew, Persian, Urdu and Hindi, as on the landing pages. The brand
+   faces carry Latin only, and their Courier New fallback has Arabic and Hebrew
+   letters, so without this those scripts come out in monospace. Each stack keeps
+   the brand face first for any Latin in a string, then a proper face for the
+   script. Hindi needs no mirroring, only a Devanagari face ahead of the fallback. */
+html:lang(ar), html:lang(fa), html:lang(ur) {
+  --kt-script: 'Segoe UI', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+}
+html:lang(he) { --kt-script: 'Segoe UI', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, sans-serif; }
+html:lang(hi) { --kt-script: 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', Mangal, sans-serif; }
+html:lang(ar), html:lang(fa), html:lang(ur), html:lang(he), html:lang(hi) {
+  --kt-font-killer: 'KtKiller', var(--kt-script);
+  --kt-font-wordmark: 'KtPunk', 'KtKiller', var(--kt-script);
+  --kt-font-accent: 'KtAccent', 'KtKiller', var(--kt-script);
+}
+html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(he) body, html:lang(hi) body {
+  font-family: var(--kt-script);
+}
+/* Arabic-script and Devanagari marks sit above and below the Latin line box. */
+html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(hi) body { line-height: 1.75; }
+/* Letter-spacing pulls joined Arabic letters apart and breaks Devanagari
+   clusters, so those scripts set it to normal everywhere but the KillerMCP
+   wordmark. */
+:is(html:lang(ar), html:lang(fa), html:lang(ur), html:lang(hi)) body :not(.tb-mcp-wordmark, .tb-mcp-wordmark *) {
+  letter-spacing: normal !important;
+}
+/* Right to left: App.vue sets dir="rtl" on <html>, and flex and grid rows mirror
+   on their own. Wordmarks, code and locale tags stay left to right, or the bidi
+   algorithm reorders them. */
+html[dir='rtl'] :is(.tb-mcp-wordmark, code, pre, kbd, samp, .locale-code) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+html[dir='rtl'] pre { text-align: left; }
+/* Sign for horizontal nudges (hover slides) so they move toward the reading end. */
+html[dir='rtl'] { --kt-dir: -1; }
+/* Naive UI's popover layer (vueuc) positions with a transform from an unset
+   left, which in RTL starts at the right edge and throws every dropdown, select
+   and tooltip off screen. Pin it to the left like LTR. */
+html[dir='rtl'] .v-binder-follower-content { left: 0; }
 
 /* ── Theme engine CSS variables (six families, ported from the landing pages).
    The chrome vars drive the frame rails (titlebar, sidebar, statusbar); bg

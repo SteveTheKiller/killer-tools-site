@@ -138,11 +138,11 @@ const tools = computed<ToolCategory[]>(() => [
 }
 
 .tb-row > .keep-circle:first-child {
-  margin-left: -42px;
+  margin-inline-start: -42px;
 }
 
 .tb-row.sider-collapsed > .keep-circle:first-child {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .tb-mcp {
@@ -224,7 +224,7 @@ const tools = computed<ToolCategory[]>(() => [
 }
 
 .tb-row > .chrome-pickers {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .tb-about {
@@ -390,7 +390,7 @@ const tools = computed<ToolCategory[]>(() => [
 .sider-collapse {
   position: absolute;
   top: 8px;
-  left: 8px;
+  inset-inline-start: 8px;
   z-index: 2;
   background: none;
   border: none;

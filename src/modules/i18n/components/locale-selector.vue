@@ -4,15 +4,23 @@ import { h } from 'vue';
 
 const { availableLocales, locale, t } = useI18n({ useScope: 'global' });
 // English pinned on top; the rest alphabetical by ISO locale code.
-const localeOrder = ['en', 'bn', 'cs', 'de', 'es', 'fr', 'hu', 'it', 'ja', 'kk', 'ko', 'no', 'pl', 'pt', 'ru', 'sl', 'sv', 'tr', 'uk', 'vi', 'zh', 'zh-TW'];
+const localeOrder = ['en', 'ar', 'bn', 'cs', 'de', 'es', 'fa', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'kk', 'ko', 'no', 'pl', 'pt', 'ru', 'sl', 'sv', 'tr', 'uk', 'ur', 'vi', 'zh', 'zh-TW'];
+// Arabic, Hebrew, Persian and Urdu mirror the page, so the menu opens from the
+// flag's other side to stay on screen.
+const rtlLocales = ['ar', 'he', 'fa', 'ur'];
 const localeCodes: Record<string, string> = {
   'en': 'en-US',
+  'ar': 'ar',
   'bn': 'bn-BD',
   'cs': 'cs-CZ',
   'de': 'de-DE',
   'es': 'es-ES',
+  'fa': 'fa-IR',
   'fr': 'fr-FR',
+  'he': 'he-IL',
+  'hi': 'hi-IN',
   'hu': 'hu-HU',
+  'id': 'id-ID',
   'it': 'it-IT',
   'ja': 'ja-JP',
   'kk': 'kk-KZ',
@@ -25,6 +33,7 @@ const localeCodes: Record<string, string> = {
   'sv': 'sv-SE',
   'tr': 'tr-TR',
   'uk': 'uk-UA',
+  'ur': 'ur-PK',
   'vi': 'vi-VN',
   'zh': 'zh-CN',
   'zh-TW': 'zh-TW',
@@ -52,6 +61,12 @@ const localesLong: Record<string, string> = {
   no: 'Norsk',
   pt: 'Português',
   uk: 'Українська',
+  ar: 'العربية',
+  he: 'עברית',
+  fa: 'فارسی',
+  ur: 'اردو',
+  hi: 'हिन्दी',
+  id: 'Bahasa Indonesia',
 };
 
 const flags: Record<string, string> = {
@@ -77,6 +92,12 @@ const flags: Record<string, string> = {
   no: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#ba0c2f"/><path d="M7 0v24M0 11h24" stroke="#fff" stroke-width="6"/><path d="M7 0v24M0 11h24" stroke="#00205b" stroke-width="3"/></svg>',
   pt: '<svg viewBox="0 0 24 24"><rect width="10" height="24" fill="#006600"/><rect x="10" width="14" height="24" fill="#ff0000"/><circle cx="10" cy="12" r="5" fill="#ffcc00"/><circle cx="10" cy="12" r="3" fill="#fff"/></svg>',
   uk: '<svg viewBox="0 0 24 24"><rect width="24" height="12" fill="#0057b7"/><rect y="12" width="24" height="12" fill="#ffd700"/></svg>',
+  ar: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#007a3d"/><text x="12" y="12.5" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Tahoma, sans-serif" font-size="16" fill="#fff">ع</text></svg>',
+  he: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#fff"/><rect y="3.5" width="24" height="3" fill="#0038b8"/><rect y="17.5" width="24" height="3" fill="#0038b8"/><path d="M12 8.2 15.3 13.9 8.7 13.9Z M12 15.8 8.7 10.1 15.3 10.1Z" fill="none" stroke="#0038b8" stroke-width="1"/></svg>',
+  fa: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#239f40"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="16" width="24" height="8" fill="#da0000"/><path d="M12 9.2v5.6M10.4 9.8a2.4 2.4 0 0 0 0 4.4M13.6 9.8a2.4 2.4 0 0 1 0 4.4" fill="none" stroke="#da0000" stroke-width=".9"/></svg>',
+  ur: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#01411c"/><rect width="6" height="24" fill="#fff"/><circle cx="14.6" cy="12.4" r="5" fill="#fff"/><circle cx="16" cy="11.2" r="4.3" fill="#01411c"/><polygon points="18,7.9 18.38,8.97 19.52,9.01 18.62,9.7 18.94,10.79 18,10.15 17.06,10.79 17.38,9.7 16.48,9.01 17.62,8.97" fill="#fff"/></svg>',
+  hi: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#ff9933"/><rect y="8" width="24" height="8" fill="#fff"/><rect y="16" width="24" height="8" fill="#138808"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="#000080" stroke-width=".7"/><path d="M12 9.2v5.6M9.2 12h5.6M10 10l4 4M14 10l-4 4" stroke="#000080" stroke-width=".4"/></svg>',
+  id: '<svg viewBox="0 0 24 24"><rect width="24" height="12" fill="#ce1126"/><rect y="12" width="24" height="12" fill="#fff"/></svg>',
 };
 
 function displayKey(code: string) {
@@ -92,7 +113,7 @@ const localeOptions = computed(() =>
   [...availableLocales].sort((a, b) => localeRank(a) - localeRank(b)).map(code => ({
     label: () => h('span', { style: 'display: flex; justify-content: space-between; gap: 12px; min-width: 138px;' }, [
       h('span', `${localesLong[displayKey(code)] ?? code}${code === locale.value ? ' ✓' : ''}`),
-      h('span', { style: 'opacity: 0.6;' }, localeCodes[code] ?? code),
+      h('span', { class: 'locale-code', style: 'opacity: 0.6;' }, localeCodes[code] ?? code),
     ]),
     icon: () => h('span', {
       'class': 'locale-menu-flag',
@@ -113,7 +134,7 @@ function selectLocale(code: string) {
   <NDropdown
     trigger="click"
     class="locale-menu"
-    placement="bottom-end"
+    :placement="rtlLocales.includes(locale) ? 'bottom-start' : 'bottom-end'"
     :options="localeOptions"
     @select="selectLocale"
   >
@@ -146,8 +167,10 @@ function selectLocale(code: string) {
 <style>
 /* The menu is teleported to body, so these rules cannot be scoped. It never runs
    past the bottom of the window: it scrolls on its own without dragging the page.
-   One column of 22 rows is about 760px tall, so any window shorter than 860px
-   (phones and short desktop windows alike) gets two columns at half the height. */
+   One column of 28 rows is about 970px tall, so any window shorter than 1080px
+   (phones and most desktop windows alike) gets two columns at half the height.
+   Sides use logical properties so the divider and insets mirror in right to left
+   languages. */
 .locale-menu.n-dropdown-menu {
   max-width: calc(100vw - 16px);
   max-height: calc(100dvh - 80px);
@@ -155,7 +178,7 @@ function selectLocale(code: string) {
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
-@media (max-height: 860px) {
+@media (max-height: 1080px) {
   .locale-menu.n-dropdown-menu {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -168,11 +191,11 @@ function selectLocale(code: string) {
      of air on each side (8px to the highlight), fading out at the first and last rows. */
   .locale-menu.n-dropdown-menu > .n-dropdown-option:nth-child(odd) {
     --kt-locale-divider: var(--kt-menu-border, rgba(255, 255, 255, 0.12));
-    padding-right: 4px;
-    border-right: 1px solid var(--kt-locale-divider);
+    padding-inline-end: 4px;
+    border-inline-end: 1px solid var(--kt-locale-divider);
   }
   .locale-menu.n-dropdown-menu > .n-dropdown-option:nth-child(even) {
-    margin-left: 4px;
+    margin-inline-start: 4px;
   }
   .locale-menu.n-dropdown-menu > .n-dropdown-option:first-child {
     border-image: linear-gradient(to bottom, transparent, var(--kt-locale-divider)) 1;
@@ -182,25 +205,27 @@ function selectLocale(code: string) {
   }
   .locale-menu.n-dropdown-menu .n-dropdown-option-body__label > span {
     min-width: 0 !important;
-    gap: 4px !important;
+    /* 12px like the one-column menu, so Bahasa Indonesia never touches id-ID */
+    gap: 12px !important;
   }
   .locale-menu.n-dropdown-menu .n-dropdown-option-body__prefix {
     /* Flag 8px inside the highlight, 8px before the name */
     width: 38px !important;
-    padding-left: 12px;
+    padding-inline-start: 12px;
     justify-content: flex-start !important;
   }
   .locale-menu.n-dropdown-menu .n-dropdown-option-body__suffix {
     min-width: 0 !important;
     /* Code column ends 8px inside the highlight (4px inset + 8px) */
-    padding: 0 12px 0 0 !important;
+    padding: 0 !important;
+    padding-inline-end: 12px !important;
   }
 }
-/* On a phone the flag button sits about 52px in from the right edge, so the
-   right-anchored menu would run off the left. Slide it into that spare room. */
-@media (max-height: 860px) and (max-width: 420px) {
+/* On a phone the flag button sits about 52px in from the window's end edge, so
+   the end-anchored menu would run off the far side. Slide it into that spare room. */
+@media (max-height: 1080px) and (max-width: 420px) {
   .locale-menu.n-dropdown-menu {
-    margin-right: -40px;
+    margin-inline-end: -40px;
   }
 }
 </style>

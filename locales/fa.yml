@@ -1,0 +1,2064 @@
+metadata:
+  homeTitle: Killer Tools - ابزارهای کاربردی آنلاین برای توسعه‌دهندگان و متخصصان IT
+  homeDescription: مجموعه‌ای رایگان و متن‌باز از ابزارهای کاربردی آنلاین برای توسعه‌دهندگان، مدیران سیستم و متخصصان IT. مبدل‌ها، تولیدکننده‌ها، ابزارهای شبکه و بیشتر. بدون تبلیغات و بدون ردیابی.
+  aboutTitle: درباره - Killer Tools
+  aboutDescription: 'درباره Killer Tools: مجموعه‌ای رایگان و متن‌باز از ابزارهای کاربردی آنلاین برای توسعه‌دهندگان، مدیران سیستم و متخصصان IT.'
+  androidTitle: برنامه Android - Killer Tools
+  androidDescription: 'Killer Tools برای Android: کل جعبه‌ابزار killertools.net به‌صورت یک برنامه بومی. در حال حاضر در مرحله بتای بسته در Google Play است و به آزمایشگر نیاز دارد.'
+  privacyTitle: سیاست حفظ حریم خصوصی - Killer Tools
+  privacyDescription: سیاست حفظ حریم خصوصی Killer Tools. بدون ردیابی، بدون کوکی و بدون جمع‌آوری داده. تمام پردازش ابزارها در مرورگر شما انجام می‌شود.
+home:
+  categories:
+    newestTools: تازه‌ترین ابزارها
+    favoriteTools: ابزارهای مورد علاقه شما
+    allTools: همه ابزارها
+    favoritesDndToolTip: برای مرتب‌سازی مجدد موارد دلخواه، آن‌ها را بکشید و رها کنید
+  subtitle: ابزارهای کاربردی برای توسعه‌دهندگان
+  toggleMenu: تغییر وضعیت منو
+  home: خانه
+  uiLib: کتابخانه UI
+  support: از توسعه killer-tools حمایت کنید
+  buyMeACoffee: یک قهوه برایم بخرید
+  follow:
+    title: killer-tools را دوست دارید؟
+    p1: یک ستاره بدهید به
+    githubRepository: مخزن GitHub مربوط به StevetheKiller
+    thankYou: سپاسگزارم!
+  nav:
+    github: مخزن GitHub
+    githubRepository: مخزن GitHub مربوط به killer-tools
+    about: درباره  killer-tools
+    aboutLabel: درباره
+    darkMode: حالت تیره
+    lightMode: حالت روشن
+    mode: تغییر بین حالت تیره و روشن
+about:
+  content: |
+    # killer-tools
+
+    تکنسین‌های میدانی وقت اضافه برای نرم‌افزارهای پرحجم و بی‌مصرف ندارند. هر ابزار اینجا وجود دارد چون من سر کار به آن نیاز داشتم و چیزی پیدا نکردم که بدون حساب کاربری، بدون نصب و بدون تله‌متری درست کار کند.
+
+    من یک تکنسین میدانی در یک MSP هستم و با شبکه، مدیریت سیستم و پشتیبانی از ایستگاه‌های کاری سروکار دارم. killer-tools به‌عنوان انشعابی از پروژه عالی [IT-Tools](https://github.com/CorentinTh/it-tools) شروع شد و به چیزی تبدیل شد که برای همان نوع کاری ساخته شده که واقعاً انجام می‌دهم. آن را ساختم تا وسط رسیدگی به یک تیکت کدهای NDR را جستجو کنم، زیرشبکه مشتری را اسکن کنم و یک SafeLink را پیش از کلیک کردن رمزگشایی کنم.
+
+    همه‌چیز در مرورگر شما اجرا می‌شود. هیچ چیزی ردیابی نمی‌شود. هرگز به حساب کاربری نیاز نیست.
+
+    ساخته و نگهداری‌شده توسط [Steve the Killer](https://thekiller.net). اگر این ابزارها در کارتان وقتتان را صرفه‌جویی می‌کنند، [خریدن یک قهوه برای من](https://www.buymeacoffee.com/StevetheKiller) مایه خوشحالی است اما هرگز انتظارش را ندارم.
+
+    ## ابزاری کم است؟ باگی پیدا کرده‌اید؟
+
+    در [بخش issues](https://github.com/SteveTheKiller/killer-tools-site/issues/new/choose) در GitHub یک درخواست قابلیت یا گزارش باگ ثبت کنید. همه را می‌خوانم.
+404:
+  notFound: 404 یافت نشد
+  sorry: متأسفیم، به نظر می‌رسد این صفحه وجود ندارد
+  maybe: شاید کش دچار مشکل شده است، صفحه را با بازخوانی اجباری امتحان کنید.
+  backHome: بازگشت به خانه
+favoriteButton:
+  remove: حذف از موارد دلخواه
+  add: افزودن به موارد دلخواه
+toolCard:
+  new: جدید
+search:
+  label: جستجو
+tools:
+  categories:
+    favorite-tools: ابزارهای مورد علاقه شما
+    crypto: رمزنگاری
+    conversion: تبدیل
+    web: وب
+    images and videos: تصاویر و ویدیوها
+    development: توسعه
+    network: شبکه
+    math: ریاضی
+    measurement: اندازه‌گیری
+    text: متن
+    data: داده
+    windows: Windows
+    killer apps: برنامه‌های Killer
+    photography: عکاسی
+  password-strength-analyser:
+    title: تحلیلگر قدرت رمز عبور
+    description: قدرت رمز عبور خود را با این ابزار تحلیل قدرت رمز عبور و تخمین زمان شکستن که فقط سمت کاربر کار می‌کند، بسنجید.
+  password-generator:
+    title: تولیدکننده رمز عبور
+    description: رمزهای عبور قوی، عبارت‌های عبور diceware، رشته‌های قابل تلفظ و توکن‌های hex/base64/UUID تولید کنید. شامل پیش‌تنظیم‌های MSP (مدیر محلی، حساب سرویس، Wi-Fi PSK، پین)، حذف نویسه‌های مبهم، نمایشگر آنتروپی، کد QR و املای واجی NATO.
+    ui:
+      terminal:
+        passwordTitle: رمز عبور
+        optionsTitle: گزینه‌ها
+      meta:
+        entropyLabel: 'آنتروپی:'
+        bits: بیت
+        crackLabel: 'شکستن:'
+      actions:
+        copy: کپی
+        refresh: تازه‌سازی
+      section:
+        preset: پیش‌تنظیم
+        mode: حالت
+        format: قالب
+        length: طول ({length})
+        wordCount: تعداد کلمات ({count})
+        separator: جداکننده
+        characterClasses: دسته‌های نویسه
+        options: گزینه‌ها
+      charClass:
+        uppercase: حروف بزرگ
+        lowercase: حروف کوچک
+        numbers: اعداد
+        symbols: نمادها
+      option:
+        excludeAmbiguous: حذف نویسه‌های مبهم
+        requireOneOfEach: حداقل یکی از هر دسته
+        capitalizeWords: بزرگ کردن حرف اول کلمات
+        appendNumber: افزودن 2 رقم
+      mode:
+        random: تصادفی
+        passphrase: عبارت عبور
+        pronounceable: قابل تلفظ
+        format: قالب
+      format:
+        plain: ساده
+        hex: Hex
+        base64: Base64
+        base64url: Base64-URL
+        uuid: UUID v4
+      separator:
+        none: هیچ
+      qr:
+        caption: برای کپی اسکن کنید
+      phonetic:
+        title: واجی
+      bulk:
+        generateLabel: تولید
+        single: تکی
+        atOnce: '{n} مورد یکجا'
+        passwordsTitle: '{count} رمز عبور'
+        copyAll: کپی همه
+      toast:
+        passwordCopied: رمز عبور در کلیپ‌بورد کپی شد
+        passwordsCopied: رمزهای عبور در کلیپ‌بورد کپی شدند
+        phoneticCopied: املای واجی کپی شد
+  percentage-calculator:
+    title: ماشین‌حساب درصد
+    description: درصد را به‌سادگی از یک مقدار به مقدار دیگر یا از یک درصد به یک مقدار محاسبه کنید.
+    ui:
+      whatIsXPercentOfYTitle: X% از Y چقدر است
+      whatIsLabel: چقدر است
+      percentOfLabel: '% از'
+      resultPlaceholder: نتیجه
+      xIsWhatPercentOfYTitle: X چند درصد Y است
+      isWhatPercentOfLabel: چند درصد از
+      percentageChangeTitle: افزایش / کاهش درصدی
+      fromLabel: از
+      toLabel: به
+  svg-placeholder-generator:
+    title: تولیدکننده تصویر جایگزین SVG
+    description: تصاویر svg را برای استفاده به‌عنوان جایگزین موقت در برنامه‌های خود تولید کنید.
+    ui:
+      widthLabel: عرض (px)
+      backgroundLabel: پس‌زمینه
+      heightLabel: ارتفاع (px)
+      textColorLabel: رنگ متن
+      fontSizeLabel: اندازه قلم
+      customTextLabel: متن دلخواه
+      customTextPlaceholder: پیش‌فرض {size} است
+      useExactSizeToggle: استفاده از اندازه دقیق
+      svgHtmlElementLabel: عنصر HTML از SVG
+      svgBase64Label: SVG به‌صورت BASE64
+      copySvgButton: کپی svg
+      copyBase64Button: کپی base64
+      downloadSvgButton: دانلود svg
+      previewLabel: پیش‌نمایش
+      svgPreviewAlt: پیش‌نمایش SVG
+  json-to-csv:
+    title: JSON به CSV
+    description: JSON را با تشخیص خودکار سرستون‌ها به CSV تبدیل کنید.
+    ui:
+      invalidJson: JSON ارائه‌شده معتبر نیست.
+      yourRawJson: JSON خام شما
+      pasteRawJsonPlaceholder: JSON خام خود را اینجا جای‌گذاری کنید...
+      csvOutputLabel: نسخه CSV از JSON شما
+  camera-recorder:
+    title: ضبط دوربین
+    description: با وب‌کم یا دوربین خود عکس بگیرید یا ویدیو ضبط کنید.
+    ui:
+      selectCamera: انتخاب دوربین
+      selectMicrophone: انتخاب میکروفون
+      notSupported: مرورگر شما از ضبط دوربین پشتیبانی نمی‌کند.
+      accessRequired: دسترسی به دوربین و میکروفون لازم است.
+      permissionBlocked: مجوز مسدود شد. دسترسی را به‌صورت دستی از طریق نماد قفل در نوار آدرس مرورگر بدهید.
+      grantPermission: دادن مجوز
+      video: ویدیو
+      audio: صدا
+      startWebcam: روشن کردن وب‌کم
+      paused: متوقف‌شده
+      rec: REC
+      screenshot: عکس صفحه
+      record: ضبط
+      pause: توقف موقت
+      resume: ادامه
+      stop: توقف
+      recordingNotSupported: ضبط در این مرورگر پشتیبانی نمی‌شود
+      captures: ضبط‌شده‌ها ({count})
+      clearAll: پاک کردن همه
+      screenshotAlt: عکس صفحه
+      download: دانلود
+      delete: حذف
+  reciprocity-calculator:
+    title: ماشین‌حساب خطای تقابل
+    description: نوردهی‌های طولانی اصلاح‌شده را برای بیش از 40 نوع فیلم آنالوگ با استفاده از قانون توانی Schwarzschild محاسبه کنید. فیلم‌های سیاه‌وسفید، نگاتیو رنگی و اسلاید را پوشش می‌دهد.
+    ui:
+      barReciprocity: ماشین‌حساب خطای تقابل
+      barCorrected: نوردهی اصلاح‌شده
+      fieldFilmStock: نوع فیلم
+      typeBw: سیاه‌وسفید
+      typeColorNeg: نگاتیو رنگی
+      typeSlide: اسلاید / E6
+      noFailureUpTo: بدون خطا تا {seconds} ثانیه
+      sourceManufacturer: داده سازنده
+      sourceCommunity: داده جامعه کاربری
+      fieldMeteredExposure: نوردهی اندازه‌گیری‌شده
+      unitSeconds: ثانیه
+      noFailureMessage: اصلاحی لازم نیست. این فیلم در این طول نوردهی خطای تقابل ندارد.
+      copyDone: ✓ کپی شد
+      copySeconds: کپی ثانیه
+      devReduce10: برای جبران چگالی افزایش‌یافته سایه‌ها، کاهش حدود 10% در ظهور را در نظر بگیرید.
+      devReduce1015: کاهش 10 تا 15% در ظهور توصیه می‌شود.
+      devReduce1520: کاهش 15 تا 20% در ظهور توصیه می‌شود.
+      devReduce2030: برای نوردهی‌های بسیار طولانی، کاهش 20 تا 30% در ظهور توصیه می‌شود.
+      colorShiftWarning: 'فیلم رنگی: در این طول نوردهی انتظار انحراف رنگ را داشته باشید.'
+      colorShiftSlide: اصلاح فیلم اسلاید در پس‌پردازش دشوار است، بنابراین فیلتر CC داخل دوربین توصیه می‌شود.
+      colorShiftNeg: نگاتیو رنگی گستره پذیرش بیشتری دارد؛ اصلاح در چاپ یا اسکن ممکن است.
+  nd-filter-calculator:
+    title: ماشین‌حساب فیلتر ND
+    description: سرعت‌های شاتر اصلاح‌شده را برای فیلترهای چگالی خنثی محاسبه کنید. از همه قدرت‌های رایج ND و مقادیر استاپ دلخواه پشتیبانی می‌کند.
+    ui:
+      titleInputs: ماشین‌حساب فیلتر ND
+      baseShutterSpeed: سرعت شاتر پایه (بدون فیلتر)
+      dragOrClick: بکشید یا کلیک کنید
+      custom: دلخواه
+      secPlaceholder: ثانیه
+      ndFilter: فیلتر ND
+      stopOne: '{count} استاپ'
+      stopMany: '{count} استاپ'
+      enterStops: استاپ را وارد کنید
+      stopsPlaceholder: استاپ
+      titleResult: نوردهی اصلاح‌شده
+      copied: کپی شد
+      copySeconds: کپی ثانیه
+      longExposureAlert: نوردهی طولانی - استفاده از حالت Bulb را در نظر بگیرید.
+      stackingFilters: 'ترکیب فیلترها: استاپ‌هایشان را جمع کنید'
+      legendT1: سرعت شاتر پایه (بدون فیلتر)
+      legendT2: سرعت شاتر اصلاح‌شده
+      legendStops: قدرت فیلتر ND
+  depth-of-field-calculator:
+    title: ماشین‌حساب عمق میدان
+    description: حد نزدیک، حد دور و عمق میدان کل را برای هر ترکیب لنز و حسگر محاسبه کنید. شامل خروجی فاصله هایپرفوکال است.
+    ui:
+      sensorMedFormat: فرمت متوسط
+      sensorCustom: دلخواه
+      sensorEnterCoc: CoC را وارد کنید
+      infinity: بی‌نهایت
+      title: ماشین‌حساب عمق میدان
+      sensorFormat: فرمت حسگر
+      cocPlaceholder: CoC به میلی‌متر (مثلاً 0.029)
+      focalLength: فاصله کانونی (mm)
+      aperture: دیافراگم
+      dragOrClick: بکشید یا کلیک کنید
+      focusDistance: فاصله فوکوس
+      distancePlaceholder: فاصله
+      results: نتایج
+      hyperfocalDistance: فاصله هایپرفوکال
+      hyperfocalHint: برای بیشترین وضوح از نصف این فاصله تا بی‌نهایت، اینجا فوکوس کنید
+      nearLimit: حد نزدیک
+      farLimit: حد دور
+      totalDof: عمق میدان کل
+      beyondHyperfocal: فاصله فوکوس در فاصله هایپرفوکال یا فراتر از آن است - حد دور تا بی‌نهایت امتداد می‌یابد.
+      legendHyperfocal: فاصله هایپرفوکال
+      legendFocalLength: فاصله کانونی
+      legendFNumber: عدد f (دیافراگم)
+      legendCoc: دایره سردرگمی
+      legendFocusDistance: فاصله فوکوس
+  exposure-equivalence:
+    title: هم‌ارزی نوردهی
+    description: سرعت‌های شاتر هم‌ارز را در همه دیافراگم‌ها برای نوردهی یکسان پیدا کنید. شاتر و دیافراگم پایه را انتخاب کنید تا ببینید در هر f-stop دیگر به چه مقداری نیاز دارید.
+    ui:
+      titleInputs: هم‌ارزی نوردهی
+      shutterSpeed: سرعت شاتر
+      dragOrClick: بکشید یا کلیک کنید
+      custom: دلخواه
+      secPlaceholder: ثانیه
+      aperture: دیافراگم
+      titleResults: نوردهی‌های هم‌ارز
+      isoIndependent: مستقل از ISO در هر ISO ثابت
+      highlightedBase: ردیف پررنگ‌شده مقدار پایه شماست
+      legendT1: سرعت شاتر پایه
+      legendT2: سرعت شاتر هم‌ارز
+      legendN1: دیافراگم پایه (عدد f)
+      legendN2: دیافراگم هدف (عدد f)
+  dev-calculator:
+    title: ماشین‌حساب ظهور فیلم
+    description: زمان‌های ظهور تنظیم‌شده را با جبران دما، پردازش پوش/پول و اختلاط رقیق‌سازی محاسبه کنید. شامل پایگاه‌داده‌ای از ظهورکننده‌ها و فیلم‌های رایج سیاه‌وسفید است.
+    ui:
+      hasData: دارای داده
+      noDataGroup: بدون داده، زمان پایه را دستی وارد کنید
+      colorBelow: '{process} زیر 36°C: تغییر رنگ و ظهور ناقص محتمل است'
+      colorAbove: '{process} بالای 40°C: خطر مه‌گرفتگی و تداخل رنگ'
+      bwBelow: 'زیر 18°C: ظهور بسیار کند خواهد بود'
+      bwAbove: 'بالای 24°C: خطر شبکه‌ای شدن و مه‌گرفتگی'
+      start: شروع
+      pause: توقف موقت
+      resume: ادامه
+      calculatorTitle: ماشین‌حساب ظهور فیلم
+      developer: ظهورکننده
+      dilution: رقیق‌سازی
+      filmStock: نوع فیلم
+      baseTimeAt: زمان پایه در {temp}°C
+      noData: بدون داده
+      overridePlaceholder: جایگزین (ثانیه)
+      customBaseActive: زمان پایه دلخواه فعال است
+      temperature: 'دما:'
+      pushPull: پوش / پول
+      tankVolume: حجم تانک
+      customMlPlaceholder: ml دلخواه
+      adjustedTime: زمان تنظیم‌شده
+      baseTimeTemp: زمان پایه ({temp}°C)
+      tempAdj: تنظیم دما ({temp})
+      pushStop: پوش {n} استاپ
+      pushStops: پوش {n} استاپ
+      pullStop: پول {n} استاپ
+      pullStops: پول {n} استاپ
+      mixFor: مخلوط برای {volume}ml
+      mixDeveloper: ظهورکننده
+      mixWater: آب
+      noDataWarning: برای {film} + {developer} داده‌ای وجود ندارد. زمان پایه را دستی وارد کنید.
+      pushPullEstimate: زمان‌های پوش/پول تخمینی هستند. یک رول آزمایشی توصیه می‌شود.
+      sourceNote: زمان‌های پایه از Massive Dev Chart و برگه‌های داده سازندگان گرفته شده‌اند.
+      processTimer: زمان‌سنج فرایند
+      devComplete: ظهور کامل شد
+      devCompleteHint: برای خشک شدن آویزان کنید و از نگاتیوهایتان لذت ببرید.
+      stageOf: مرحله {current} / {total}
+      agitation: تکان دادن
+      reset: بازنشانی
+      skip: رد کردن
+      stDeveloper: ظهورکننده
+      stBleach: بلیچ
+      stWash: شست‌وشو
+      stFixer: ثابت‌کننده
+      stWash2: شست‌وشوی 2
+      stStabilizer: پایدارکننده
+      stFirstDeveloper: ظهورکننده اول
+      stReversalBath: حمام معکوس‌سازی
+      stColorDeveloper: ظهورکننده رنگ
+      stPreBleach: پیش‌بلیچ
+      stFinalWash: شست‌وشوی نهایی
+      stStopBath: حمام توقف
+      agC30s10: پیوسته در 30 ثانیه اول، سپس 10 ثانیه در هر 30 ثانیه
+      agRun3Full: آب جاری یا 3 بار تعویض کامل
+      agGentle: فقط چرخاندن ملایم، پس از آن آبکشی نکنید
+      agC30s5: پیوسته در 30 ثانیه اول، سپس 5 ثانیه در هر 30 ثانیه
+      agRun3: آب جاری یا 3 بار تعویض
+      agContinuous: پیوسته
+      ag10per30: 10 ثانیه در هر 30 ثانیه
+      agRun5: آب جاری یا 5 بار تعویض
+      agC60s10: پیوسته در 30 ثانیه اول، سپس 10 ثانیه در هر 60 ثانیه
+      agCont60: پیوسته به مدت 60 ثانیه
+      ag10per60: 10 ثانیه در هر 60 ثانیه
+      agRun5Full: آب جاری یا 5 بار تعویض کامل
+  keycode-info:
+    title: اطلاعات کد کلید
+    description: کد کلید (keycode)، code، موقعیت و کلیدهای تغییردهنده جاوااسکریپت را برای هر کلید فشرده‌شده پیدا کنید.
+    ui:
+      pressAnyKey: برای دریافت اطلاعات، یک کلید را فشار دهید
+      key: کلید
+      keycode: کد کلید
+      code: کد
+      location: موقعیت
+      modifiers: کلیدهای تغییردهنده
+  emoji-picker:
+    title: انتخابگر اموجی
+    description: اموجی‌ها را به‌سادگی کپی و جای‌گذاری کنید و مقدار یونیکد و نقاط کد هر اموجی را بگیرید.
+    ui:
+      emojiCopied: اموجی {emoji} در کلیپ‌بورد کپی شد
+      codePointsCopied: نقاط کد '{codePoints}' در کلیپ‌بورد کپی شد
+      unicodeCopied: یونیکد '{unicode}' در کلیپ‌بورد کپی شد
+      searchPlaceholder: "جستجوی اموجی (مثلاً 'smile')..."
+      noResults: نتیجه‌ای یافت نشد
+      searchResult: نتیجه جستجو
+  color-converter:
+    title: مبدل رنگ
+    description: رنگ را بین قالب‌های مختلف (hex، rgb، hsl و نام css) تبدیل کنید
+    ui:
+      color: رنگ
+      formats: قالب‌ها
+  bcrypt:
+    title: Bcrypt
+    description: رشته متنی را با bcrypt هش و مقایسه کنید. Bcrypt یک تابع هش رمز عبور مبتنی بر رمز Blowfish است.
+    ui:
+      copiedToClipboard: رشته هش‌شده در کلیپ‌بورد کپی شد
+      hashTitle: هش
+      compareTitle: مقایسه
+      stringLabel: رشته
+      stringPlaceholder: رشته شما برای bcrypt...
+      saltRoundsLabel: دورهای salt
+      outputLabel: خروجی
+      copyHash: کپی هش
+      compareStringPlaceholder: رشته شما برای مقایسه...
+      hashLabel: هش
+      compareHashPlaceholder: هش شما برای مقایسه...
+      matchLabel: تطابق
+      yes: بله
+      no: خیر
+  crontab-generator:
+    title: تولیدکننده crontab
+    description: crontab را اعتبارسنجی و تولید کنید و توضیح قابل‌فهم زمان‌بندی cron را دریافت کنید.
+    ui:
+      symbolAnyValue: هر مقدار
+      symbolEveryMinute: هر دقیقه
+      symbolRange: بازه مقادیر
+      symbolRangeEquivalent: دقیقه 1 تا 10
+      symbolList: فهرست مقادیر
+      symbolListEquivalent: در دقیقه‌های 1 و 10
+      symbolStep: مقادیر گام‌دار
+      symbolStepEquivalent: هر 10 دقیقه
+      aliasYearly: سالی یک بار (1 ژانویه، نیمه‌شب)
+      aliasMonthly: اول هر ماه، نیمه‌شب
+      aliasWeekly: یکشنبه، نیمه‌شب
+      aliasDaily: هر روز در نیمه‌شب
+      aliasHourly: هر ساعت، سر ساعت
+      aliasReboot: یک بار هنگام راه‌اندازی اجرا شود
+      aliasRebootEquivalent: (هنگام راه‌اندازی)
+      invalidCron: این cron نامعتبر است
+      use24HourTime: زمان 24 ساعته
+      daysStartAtZero: روزها از 0 شروع می‌شوند
+      labelSymbol: 'نماد:'
+      labelMeaning: 'معنی:'
+      labelExample: 'مثال:'
+      labelEquivalent: 'معادل:'
+      symbols: نمادها
+      aliases: نام‌های مستعار
+      fieldDiagram: |-
+        ┌──────────── [اختیاری] ثانیه (0 - 59)
+        │ ┌────────── دقیقه (0 - 59)
+        │ │ ┌──────── ساعت (0 - 23)
+        │ │ │ ┌────── روز ماه (1 - 31)
+        │ │ │ │ ┌──── ماه (1 - 12) یا jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── روز هفته (0 - 6، sunday=0) یا sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * command
+  http-status-codes:
+    title: کدهای وضعیت HTTP
+    description: فهرست همه کدهای وضعیت HTTP، نام و معنی آن‌ها.
+    ui:
+      searchResults: نتایج جستجو
+      searchPlaceholder: جستجوی وضعیت http...
+      copiedTooltip: کپی شد!
+      clickToCopy: برای کپی کد وضعیت کلیک کنید
+      copiedLabel: کپی شد
+  sql-prettify:
+    title: زیباسازی و قالب‌بندی SQL
+    description: پرس‌وجوهای SQL خود را آنلاین قالب‌بندی و زیباسازی کنید (از گویش‌های مختلف SQL پشتیبانی می‌کند).
+    ui:
+      dialectLabel: گویش
+      keywordCaseLabel: حالت حروف کلیدواژه
+      indentStyleLabel: سبک تورفتگی
+      yourSqlQueryLabel: پرس‌وجوی SQL شما
+      sqlQueryPlaceholder: پرس‌وجوی SQL خود را اینجا بگذارید...
+      prettifiedQueryLabel: نسخه زیباسازی‌شده پرس‌وجوی شما
+      keywordCaseUpper: حروف بزرگ
+      keywordCaseLower: حروف کوچک
+      keywordCasePreserve: حفظ
+      indentStyleStandard: استاندارد
+      indentStyleTabularLeft: جدولی چپ
+      indentStyleTabularRight: جدولی راست
+  git-memo:
+    title: برگه تقلب Git
+    description: مرجع سریع رایج‌ترین دستورها و گردش‌کارهای Git.
+  encryption:
+    title: رمزنگاری / رمزگشایی متن
+    description: متن ساده را رمزنگاری و متن رمزشده را با الگوریتم‌های رمزنگاری مانند AES، TripleDES، Rabbit یا RC4 رمزگشایی کنید.
+    ui:
+      decryptError: رمزگشایی متن شما ممکن نیست
+      encryptTitle: رمزنگاری
+      decryptTitle: رمزگشایی
+      yourText: متن شما
+      yourSecretKey: کلید مخفی شما
+      algorithm: الگوریتم
+      encryptedOutput: خروجی رمزشده
+      yourEncryptedText: متن رمزشده شما
+      decryptedOutput: خروجی رمزگشایی‌شده
+      encryptPlaceholder: رشته‌ای که باید رمزنگاری شود
+      decryptPlaceholder: متن رمزشده‌ای که باید رمزگشایی شود
+      secretKeyPlaceholder: کلید مخفی...
+  yaml-prettify:
+    title: زیباسازی و قالب‌بندی YAML
+    description: رشته YAML خود را به قالبی خوانا و دوستانه زیباسازی کنید.
+  roman-numeral-converter:
+    title: مبدل اعداد رومی
+    description: اعداد رومی را به عدد و اعداد را به اعداد رومی تبدیل کنید.
+    ui:
+      converterTitle: مبدل
+      arabicSideLabel: عربی
+      romanSideLabel: عدد رومی
+      arabicRangeError: باید از {min} تا {max} باشد
+      invalidRoman: عدد رومی معتبر نیست
+      copied: کپی شد
+      copy: کپی
+      romanCopiedToast: عدد رومی کپی شد
+      arabicCopiedToast: عدد عربی کپی شد
+  hmac-generator:
+    title: تولیدکننده Hmac
+    description: کد احراز اصالت پیام مبتنی بر هش (HMAC) را با یک کلید مخفی و تابع هش دلخواه خود محاسبه می‌کند.
+    ui:
+      encodingBinary: دودویی (مبنای 2)
+      encodingHex: شانزده‌دهی (مبنای 16)
+      copied: HMAC در کلیپ‌بورد کپی شد
+      plainText: متن ساده
+      secretKey: کلید مخفی
+      hashingFunction: تابع هش
+      outputEncoding: کدگذاری خروجی
+      hmacOutput: خروجی HMAC
+      plainTextPlaceholder: متن ساده برای محاسبه هش...
+      secretKeyPlaceholder: کلید مخفی را وارد کنید...
+      clear: پاک کردن
+      copyHmac: کپی HMAC
+  bip39-generator:
+    title: تولیدکننده عبارت عبور BIP39
+    description: یک عبارت عبور BIP39 را از یک عبارت یادآور موجود یا تصادفی تولید کنید یا عبارت یادآور را از عبارت عبور بگیرید.
+    ui:
+      languageEnglish: انگلیسی
+      languageChineseSimplified: چینی ساده‌شده
+      languageChineseTraditional: چینی سنتی
+      languageCzech: چکی
+      languageFrench: فرانسوی
+      languageItalian: ایتالیایی
+      languageJapanese: ژاپنی
+      languageKorean: کره‌ای
+      languagePortuguese: پرتغالی
+      languageSpanish: اسپانیایی
+      entropyLengthError: طول آنتروپی باید >= 16 و <= 32 و مضرب 4 باشد
+      entropyHexError: آنتروپی باید یک رشته شانزده‌دهی باشد
+      invalidMnemonic: عبارت یادآور نامعتبر
+      entropyCopied: آنتروپی در کلیپ‌بورد کپی شد
+      passphraseCopied: عبارت عبور در کلیپ‌بورد کپی شد
+      languageLabel: زبان
+      entropyHeading: آنتروپی (SEED)
+      entropyPlaceholder: آنتروپی Hex...
+      regenerate: تولید دوباره
+      copyEntropy: کپی آنتروپی
+      passphraseHeading: عبارت عبور (MNEMONIC)
+      passphrasePlaceholder: کلمات عبارت یادآور...
+      copyPassphrase: کپی عبارت عبور
+  base64-file-converter:
+    title: مبدل فایل Base64
+    description: یک رشته، فایل یا تصویر را به نمایش base64 آن تبدیل کنید.
+    ui:
+      copiedToClipboard: رشته Base64 در کلیپ‌بورد کپی شد
+      base64ToFileTitle: BASE64 به فایل
+      fileNameLabel: نام فایل
+      fileNamePlaceholder: نام فایل دانلودی
+      extensionLabel: پسوند
+      extensionPlaceholder: پسوند
+      base64StringLabel: رشته BASE64
+      base64InputPlaceholder: رشته فایل base64 خود را اینجا بگذارید...
+      invalidBase64: رشته base64 نامعتبر
+      previewImage: پیش‌نمایش تصویر
+      downloadFile: دانلود فایل
+      fileToBase64Title: فایل به BASE64
+      dropHint: فایلی را اینجا بکشید و رها کنید یا برای انتخاب کلیک کنید
+      fileInBase64Label: فایل به‌صورت BASE64
+      fileOutputPlaceholder: فایل به‌صورت base64 اینجا خواهد بود
+      copied: کپی شد!
+      copyBase64: کپی base64
+  base64-string-converter:
+    title: رمزگذار/رمزگشای رشته Base64
+    description: رشته‌ها را به‌سادگی به نمایش base64 آن‌ها رمزگذاری و از آن رمزگشایی کنید.
+    ui:
+      base64CopiedToClipboard: رشته Base64 در کلیپ‌بورد کپی شد
+      stringCopiedToClipboard: رشته در کلیپ‌بورد کپی شد
+      stringToBase64Title: رشته به BASE64
+      encodingLabel: کدگذاری
+      standard: استاندارد
+      urlSafe: ایمن برای URL
+      stringToEncodeLabel: رشته برای رمزگذاری
+      stringInputPlaceholder: رشته خود را اینجا بگذارید...
+      base64OutputLabel: خروجی BASE64
+      base64OutputPlaceholder: رمزگذاری base64 رشته شما اینجا خواهد بود
+      copied: کپی شد!
+      copyBase64: کپی base64
+      base64ToStringTitle: BASE64 به رشته
+      base64ToDecodeLabel: رشته BASE64 برای رمزگشایی
+      base64InputPlaceholder: رشته base64 شما...
+      invalidBase64: رشته base64 نامعتبر
+      decodedStringLabel: رشته رمزگشایی‌شده
+      decodedOutputPlaceholder: رشته رمزگشایی‌شده اینجا خواهد بود
+      copyDecodedString: کپی رشته رمزگشایی‌شده
+  math-evaluator:
+    title: ارزیاب ریاضی
+    description: ماشین‌حسابی برای ارزیابی عبارت‌های ریاضی. می‌توانید از توابعی مانند sqrt، cos، sin، abs و غیره استفاده کنید.
+    ui:
+      placeholder: 'عبارت ریاضی شما (مثال: 2*sqrt(6) )...'
+      result: نتیجه
+  url-parser:
+    title: تجزیه‌گر URL
+    description: یک URL را به اجزای تشکیل‌دهنده جداگانه آن (پروتکل، مبدأ، پارامترها، پورت، نام کاربری و رمز عبور و ...) تجزیه کنید
+    ui:
+      sectionHost: میزبان
+      protocol: پروتکل
+      hostname: نام میزبان
+      port: پورت
+      sectionAuthentication: احراز هویت
+      username: نام کاربری
+      password: رمز عبور
+      sectionPath: مسیر
+      pathname: نام مسیر
+      search: جستجو
+      hash: هش
+      urlTitle: URL
+      invalidUrl: URL نامعتبر
+      params: پارامترها
+      emptyHint: برای تجزیه، یک URL را در بالا وارد کنید
+  phone-parser-and-formatter:
+    title: تجزیه‌گر شماره تلفن
+    description: شماره تلفن‌ها را تجزیه و قالب‌بندی کنید. کشور را تشخیص دهید، اعتبارسنجی کنید و قالب‌های بین‌المللی، ملی، E.164 و RFC3966 را نمایش دهید.
+    ui:
+      invalidPhoneNumber: شماره تلفن نامعتبر
+      sectionLocation: موقعیت
+      countryCode: کد کشور
+      country: کشور
+      callingCode: کد تماس
+      sectionValidation: اعتبارسنجی
+      isValid: معتبر است؟
+      yes: بله
+      no: خیر
+      isPossible: ممکن است؟
+      type: نوع
+      unknown: ناشناخته
+      sectionFormats: قالب‌ها
+      international: بین‌المللی
+      national: ملی
+      defaultCountry: کشور پیش‌فرض
+      phoneNumber: شماره تلفن
+      emptyStatePrompt: برای تجزیه، یک شماره تلفن را در بالا وارد کنید
+  user-agent-parser:
+    title: تجزیه‌گر user-agent
+    description: مرورگر، موتور، سیستم‌عامل، CPU و نوع/مدل دستگاه را از یک رشته user-agent تشخیص و تجزیه کنید.
+    ui:
+      sectionBrowser: مرورگر
+      sectionEngine: موتور
+      sectionOs: سیستم‌عامل
+      sectionDevice: دستگاه
+      sectionCpu: CPU
+      name: نام
+      version: نسخه
+      model: مدل
+      type: نوع
+      vendor: فروشنده
+      architecture: معماری
+      userAgentString: رشته USER AGENT
+      placeholder: user-agent خود را اینجا بگذارید...
+      unknown: ناشناخته
+      error: خطا
+      parseError: رشته user agent تجزیه نشد
+  case-converter:
+    title: مبدل حالت حروف
+    description: حالت حروف یک رشته را تغییر دهید و بین قالب‌های مختلف انتخاب کنید
+    ui:
+      inputPlaceholder: رشته شما...
+      output: خروجی
+  html-entities:
+    title: گریز موجودیت‌های HTML
+    description: موجودیت‌های HTML را گریز یا از گریز خارج کنید (نویسه‌هایی مانند <,>, &, " و \' را با نسخه HTML آن‌ها جایگزین کنید)
+    ui:
+      yourString: رشته شما
+      escapePlaceholder: رشته‌ای که باید گریز داده شود...
+      escapedOutput: خروجی گریزداده‌شده
+      copied: کپی شد
+      copy: کپی
+      yourEscapedString: رشته گریزداده‌شده شما
+      unescapePlaceholder: رشته‌ای که باید از گریز خارج شود...
+      unescapedOutput: خروجی خارج‌شده از گریز
+  json-prettify:
+    title: زیباسازی و قالب‌بندی JSON
+    description: رشته JSON خود را به قالبی خوانا و دوستانه زیباسازی کنید.
+  docker-run-to-docker-compose-converter:
+    title: مبدل Docker run به Docker compose
+    description: دستورهای "docker run" را به فایل‌های docker-compose تبدیل می‌کند!
+  mac-address-lookup:
+    title: جستجوی آدرس MAC
+    description: فروشنده و سازنده یک دستگاه را از روی آدرس MAC آن پیدا کنید.
+    ui:
+      macAddressLabel: آدرس MAC
+      copiedTooltip: کپی شد!
+      copyTooltip: برای کپی اطلاعات فروشنده کلیک کنید
+      copiedTitle: ✓ کپی شد
+      vendorInfoTitle: اطلاعات فروشنده
+      unknownVendor: فروشنده این آدرس ناشناخته است
+  lorem-ipsum-generator:
+    title: تولیدکننده lorem ipsum
+    description: متن جایگزین lorem ipsum را برای طرح‌های اولیه و کارهای طراحی تولید کنید.
+    ui:
+      copiedMessage: Lorem ipsum در کلیپ‌بورد کپی شد
+      paragraphs: بندها
+      sentencesPerParagraph: جمله / بند
+      wordsPerSentence: کلمه / جمله
+      startWithLoremIpsum: شروع با lorem ipsum
+      asHtml: به‌صورت HTML
+      output: خروجی
+      wordCount: '{count} کلمه'
+      charCount: '{count} نویسه'
+      copy: کپی
+      refresh: تازه‌سازی
+  qrcode-generator:
+    title: تولیدکننده کد QR
+    description: کدهای QR را برای URL، متن ساده یا اطلاعات ورود شبکه Wi-Fi تولید و دانلود کنید. تم‌های ترمینال، کلاسیک و رنگ دلخواه با تصحیح خطای قابل تنظیم.
+  signature-creator:
+    title: ایجادکننده امضا
+    description: یک امضای دست‌نویس را روی بوم بکشید و به‌صورت PNG شفاف خروجی بگیرید. یا هر تصویری را بارگذاری کنید و پس‌زمینه‌اش را با یک کلیک و با هوش مصنوعی روی دستگاه حذف کنید.
+    ui:
+      drawSignatureTab: کشیدن امضا
+      removeBackgroundTab: حذف پس‌زمینه
+      inkColorLabel: رنگ جوهر
+      strokeWeightLabel: ضخامت خط
+      actionsLabel: اقدام‌ها
+      undoButton: ↩ واگرد
+      clearButton: ✕ پاک کردن
+      downloadTransparentPng: ↓ دانلود PNG شفاف
+      uploadImageLabel: بارگذاری تصویر
+      dropzoneText: تصویری را اینجا رها کنید یا برای مرور کلیک کنید
+      dropzoneHint: PNG، JPG، WEBP
+      imageLoadedLabel: تصویر بارگذاری شد
+      removeButton: ✕ حذف
+      removeBackgroundButton: ⚡ حذف پس‌زمینه
+      exportLabel: خروجی گرفتن
+      downloadNoBgPng: ↓ دانلود PNG (بدون پس‌زمینه)
+      originalLabel: اصلی
+      resultLabel: نتیجه
+      uploadPrompt: برای شروع یک تصویر بارگذاری کنید
+      originalAlt: اصلی
+      resultAlt: نتیجه با پس‌زمینه حذف‌شده
+      loadingModelStatus: در حال بارگذاری مدل هوش مصنوعی...
+      removingBackgroundStatus: در حال حذف پس‌زمینه...
+      processingPercentStatus: در حال پردازش... {pct}%
+      downloadingModelPercentStatus: در حال دانلود مدل... {pct}%
+      removeBackgroundFailedStatus: حذف پس‌زمینه ناموفق بود. تصویر دیگری را امتحان کنید.
+  xml-formatter:
+    title: قالب‌بند XML
+    description: رشته XML خود را به قالبی خوانا و دوستانه زیباسازی کنید.
+    ui:
+      invalidXml: XML ارائه‌شده معتبر نیست.
+      collapse: جمع کردن
+      indentSize: اندازه تورفتگی
+      inputLabel: XML شما
+      inputPlaceholder: XML خود را اینجا جای‌گذاری کنید...
+      outputLabel: XML قالب‌بندی‌شده از XML شما
+  temperature-converter:
+    title: مبدل دما
+    description: تبدیل دما بر حسب درجه برای کلوین، سلسیوس، فارنهایت، رانکین، دلیسل، نیوتن، رومور و رومر.
+    ui:
+      kelvin: کلوین
+      celsius: سلسیوس
+      fahrenheit: فارنهایت
+      rankine: رانکین
+      delisle: دلیسل
+      newton: نیوتن
+      reaumur: رومور
+      romer: رومر
+  chmod-calculator:
+    title: ماشین‌حساب chmod
+    description: مجوزها و دستورهای chmod خود را با این ماشین‌حساب آنلاین chmod محاسبه کنید.
+    ui:
+      read: خواندن
+      write: نوشتن
+      execute: اجرا
+      owner: مالک
+      group: گروه
+      public: عمومی
+      commandCopied: دستور chmod کپی شد
+      copyCommand: کپی دستور
+  rsa-key-pair-generator:
+    title: تولیدکننده جفت کلید RSA
+    description: یک جفت کلید گواهی pem خصوصی و عمومی RSA جدید و تصادفی تولید کنید.
+    ui:
+      bitsRangeError: تعداد بیت باید از 256 تا 16384 و مضرب 8 باشد
+      bitsLabel: بیت
+      refreshButton: تازه‌سازی جفت کلید
+      publicKeyTitle: کلید عمومی
+      copyPublicKeyTitle: کپی کلید عمومی
+      copy: کپی
+      generating: در حال تولید...
+      privateKeyTitle: کلید خصوصی
+      copyPrivateKeyTitle: کپی کلید خصوصی
+      publicKeyCopiedToast: کلید عمومی کپی شد
+      privateKeyCopiedToast: کلید خصوصی کپی شد
+  html-wysiwyg-editor:
+    title: ویرایشگر HTML به‌صورت WYSIWYG
+    description: ویرایشگر آنلاین و پرامکانات HTML به‌صورت WYSIWYG که بلافاصله کد منبع محتوا را تولید می‌کند.
+    ui:
+      bold: ضخیم
+      italic: کج
+      strike: خط‌خورده
+      inlineCode: کد درون‌خطی
+      heading1: سرتیتر 1
+      heading2: سرتیتر 2
+      heading3: سرتیتر 3
+      heading4: سرتیتر 4
+      bulletList: فهرست گلوله‌ای
+      orderedList: فهرست شماره‌دار
+      codeBlock: بلوک کد
+      blockquote: نقل‌قول بلوکی
+      hardBreak: شکست سخت خط
+      clearFormat: پاک کردن قالب‌بندی
+      undo: واگرد
+      redo: ازنو
+  json-diff:
+    title: تفاوت JSON
+    description: دو شیء JSON را مقایسه کنید و تفاوت‌های بین آن‌ها را بگیرید.
+    ui:
+      onlyShowDifferences: فقط نمایش تفاوت‌ها
+      jsonsAreTheSame: JSONهای ارائه‌شده یکسان هستند
+      firstJsonTitle: JSON اول شما
+      firstJsonPlaceholder: JSON اول خود را اینجا جای‌گذاری کنید...
+      invalidJson: قالب JSON نامعتبر
+      secondJsonTitle: JSON شما برای مقایسه
+      secondJsonPlaceholder: JSON خود را برای مقایسه اینجا جای‌گذاری کنید...
+  jwt-parser:
+    title: تجزیه‌گر JWT
+    description: توکن وب JSON (jwt) خود را تجزیه و رمزگشایی کنید و محتوای آن را نمایش دهید.
+    ui:
+      header: سرآیند
+      payload: بار داده
+      jwtToDecodeTitle: JWT برای رمزگشایی
+      tokenPlaceholder: توکن خود را اینجا بگذارید...
+      invalidJwt: JWT نامعتبر
+  date-converter:
+    title: مبدل تاریخ و زمان
+    description: تاریخ و زمان را به قالب‌های مختلف تبدیل کنید
+  ipv4-subnet-calculator:
+    title: ماشین‌حساب زیرشبکه IPv4
+    description: بلوک‌های CIDR مربوط به IPv4 خود را تجزیه کنید و همه اطلاعات مورد نیاز درباره زیرشبکه‌تان را بگیرید.
+    ui:
+      invalidAddress: این آدرس تجزیه نمی‌شود، قالب را بررسی کنید
+      netmask: ماسک شبکه
+      networkAddress: آدرس شبکه
+      networkMask: ماسک شبکه
+      networkMaskBinary: ماسک شبکه به‌صورت دودویی
+      cidrNotation: نمادگذاری CIDR
+      wildcardMask: ماسک wildcard
+      networkSize: اندازه شبکه
+      firstAddress: اولین آدرس
+      lastAddress: آخرین آدرس
+      broadcastAddress: آدرس broadcast
+      noBroadcast: با این ماسک آدرس broadcast وجود ندارد
+      ipClass: کلاس IP
+      unknownClassType: نوع کلاس ناشناخته
+      decimal: دهدهی
+      hexadecimal: شانزده‌دهی
+      binary: دودویی
+      ipv6Short: IPv6 (کوتاه)
+      inputLabel: یک آدرس IPv4 با ماسک یا بدون ماسک
+      bitMap: نقشه بیت
+      network: شبکه
+      host: میزبان
+      setPrefix: تنظیم پیشوند روی /{prefix}
+      networkTag: شبکه
+      broadcastTag: broadcast
+      hostsCount: '{count} میزبان'
+      privateIp: IP خصوصی
+      publicIp: IP عمومی
+      subnetDetail: جزئیات زیرشبکه
+      subnetInfo: اطلاعات زیرشبکه
+      addressRepresentations: نمایش‌های آدرس
+      copy: کپی
+      enterValidIpv4: برای دیدن نمایش‌ها، یک آدرس IPv4 معتبر وارد کنید
+      previousBlock: بلوک قبلی
+      nextBlock: بلوک بعدی
+      collapseCheatSheet: جمع کردن برگه تقلب
+      subnetCheatSheet: برگه تقلب زیرشبکه
+  og-meta-generator:
+    title: تولیدکننده متای Open Graph
+    description: تگ‌های متای HTML مربوط به open-graph و شبکه‌های اجتماعی را برای وب‌سایت خود تولید کنید.
+  ipv6-ula-generator:
+    title: تولیدکننده IPv6 ULA
+    description: آدرس‌های IP محلی و غیرقابل‌مسیریابی خود را برای شبکه‌تان طبق RFC4193 تولید کنید.
+    ui:
+      ipv6Ula: IPv6 ULA
+      firstRoutable: اولین قابل‌مسیریابی
+      lastRoutable: آخرین قابل‌مسیریابی
+      infoAlert: از مهر زمانی فعلی + آدرس MAC استفاده می‌کند و با SHA1 هش می‌شود. 40 بیت پایین طبق RFC 4193 شناسه سراسری را می‌سازند.
+      macAddress: آدرس MAC
+      output: خروجی
+      copied: کپی شد!
+      copy: کپی
+  hash-text:
+    title: هش متن
+    description: متن را با MD5، SHA1، SHA256، SHA512، SHA3، RIPEMD160 و موارد دیگر هش کنید.
+    ui:
+      encodingBinary: دودویی (مبنای 2)
+      encodingHex: شانزده‌دهی (مبنای 16)
+      encodingBase64: Base64 (مبنای 64)
+      encodingBase64url: Base64url (مبنای 64 ایمن برای url)
+      inputPlaceholder: رشته شما برای هش...
+      encoding: کدگذاری
+      output: خروجی
+  json-to-toml:
+    title: JSON به TOML
+    description: JSON را تجزیه و به TOML تبدیل کنید.
+  device-information:
+    title: اطلاعات دستگاه
+    description: اطلاعاتی درباره دستگاه فعلی خود (اندازه صفحه، نسبت پیکسل، user agent و ...) دریافت کنید
+    ui:
+      screen: صفحه نمایش
+      hardware: سخت‌افزار
+      network: شبکه
+      browser: مرورگر
+      screenSize: اندازه صفحه نمایش
+      windowSize: اندازه پنجره
+      pixelRatio: نسبت پیکسل
+      colorDepth: عمق رنگ
+      orientation: جهت‌گیری
+      orientationAngle: زاویه جهت‌گیری
+      touchPoints: نقاط لمس
+      cpuCores: هسته‌های CPU
+      deviceMemory: حافظه دستگاه
+      platform: پلتفرم
+      online: آنلاین
+      connectionType: نوع اتصال
+      downlinkSpeed: سرعت دریافت
+      roundTripTime: زمان رفت و برگشت
+      dataSaver: صرفه‌جویی در داده
+      vendor: فروشنده
+      languages: زبان‌ها
+      cookiesEnabled: کوکی‌ها فعال است
+      pdfViewer: نمایشگر PDF
+      doNotTrack: Do Not Track
+      userAgent: User agent
+      maxTouchPoints: حداکثر {count}
+      none: هیچ
+      logicalCores: '{count} هسته منطقی'
+      yes: بله
+      no: خیر
+      enabled: فعال
+      disabled: غیرفعال
+      supported: پشتیبانی می‌شود
+      notSupported: پشتیبانی نمی‌شود
+      notSet: تنظیم نشده
+  pdf-signature-checker:
+    title: بررسی‌کننده امضای PDF
+    description: امضاهای یک فایل PDF را تأیید کنید. یک فایل PDF امضاشده شامل یک یا چند امضاست که می‌توان با آن‌ها تشخیص داد محتوای فایل پس از امضا تغییر کرده است یا نه.
+    ui:
+      tableHeaderValidityPeriod: دوره اعتبار
+      tableHeaderIssuedBy: صادرکننده
+      tableHeaderIssuedTo: صادرشده برای
+      tableHeaderPemCertificate: گواهی PEM
+      notBefore: نه پیش از
+      notAfter: نه پس از
+      commonName: نام متداول
+      organizationName: نام سازمان
+      countryName: نام کشور
+      localityName: نام محل
+      organizationalUnitName: نام واحد سازمانی
+      stateOrProvinceName: نام ایالت یا استان
+      viewPemCert: مشاهده گواهی PEM
+      uploadPrompt: فایل PDF را اینجا بکشید و رها کنید یا برای انتخاب فایل کلیک کنید
+      noSignaturesFound: هیچ امضایی در فایل ارائه‌شده یافت نشد.
+      signatureCertificatesLabel: 'گواهی‌های امضای {number} :'
+  json-minify:
+    title: فشرده‌سازی JSON
+    description: JSON خود را با حذف فاصله‌های غیرضروری فشرده و کوچک کنید.
+    ui:
+      invalidJson: JSON ارائه‌شده معتبر نیست.
+      inputLabel: JSON خام شما
+      inputPlaceholder: JSON خام خود را اینجا جای‌گذاری کنید...
+      outputLabel: نسخه فشرده JSON شما
+  ulid-generator:
+    title: تولیدکننده ULID
+    description: شناسه‌های تصادفی ULID (شناسه یکتای جهانی قابل‌مرتب‌سازی واژه‌نامه‌ای) تولید کنید.
+    ui:
+      copiedMessage: ULIDها در کلیپ‌بورد کپی شدند
+      quantity: تعداد
+      format: قالب
+      formatRaw: خام
+      formatJson: JSON
+      output: خروجی
+      copy: کپی
+      refresh: تازه‌سازی
+  base-converter:
+    title: مبدل مبنای اعداد صحیح
+    description: یک عدد را بین مبناهای مختلف (دهدهی، شانزده‌دهی، دودویی، هشت‌هشتی، base64 و ...) تبدیل کنید
+  uuid-generator:
+    title: تولیدکننده UUID
+    description: UUIDهای تصادفی (v1 و v4) تولید کنید و ساختار آن‌ها را بررسی کنید.
+    ui:
+      copiedMessage: UUIDها در کلیپ‌بورد کپی شدند
+      version: نسخه
+      quantity: تعداد
+      namespacePreset: پیش‌تنظیم فضای نام
+      namespaceUuid: UUID فضای نام
+      invalidUuid: UUID نامعتبر
+      name: نام
+      namePlaceholder: نامی که باید هش شود...
+      output: خروجی
+      copy: کپی
+      refresh: تازه‌سازی
+  ipv4-address-converter:
+    title: مبدل آدرس IPv4
+    description: یک آدرس IP را به دهدهی، دودویی، شانزده‌دهی یا حتی نمایش IPv6 آن تبدیل کنید.
+    ui:
+      decimal: دهدهی
+      hexadecimal: شانزده‌دهی
+      binary: دودویی
+      ipv6Short: IPv6 (کوتاه)
+      invalidIpv4: آدرس ipv4 نامعتبر
+      ipv4Address: آدرس IPv4
+      output: خروجی
+      copied: کپی شد!
+      copy: کپی
+  text-statistics:
+    title: آمار متن
+    description: اطلاعاتی درباره یک متن، مانند تعداد نویسه‌ها، تعداد کلمات، اندازه آن به بایت و ... بگیرید.
+    ui:
+      textPlaceholder: متن شما...
+      characterCount: تعداد نویسه
+      wordCount: تعداد کلمه
+      lineCount: تعداد خط
+      byteSize: اندازه بایت
+  text-to-nato-alphabet:
+    title: متن به الفبای NATO
+    description: متن را برای انتقال شفاهی به الفبای واجی NATO تبدیل کنید.
+    ui:
+      yourText: متن شما
+      inputPlaceholder: مثلاً Hello world
+      natoPhonetic: واجی NATO
+      copied: کپی شد
+      copyAll: کپی همه
+      natoStringCopied: رشته NATO کپی شد.
+  ipv4-range-expander:
+    title: گسترش‌دهنده بازه IPv4
+    description: با دادن آدرس IPv4 شروع و پایان، این ابزار یک زیرشبکه IPv4 معتبر را همراه با نمادگذاری CIDR آن محاسبه می‌کند.
+    ui:
+      startAddress: آدرس شروع
+      endAddress: آدرس پایان
+      addressesInRange: آدرس‌های داخل بازه
+      invalidIpv4: آدرس ipv4 نامعتبر
+      invalidCombinationTitle: ترکیب نامعتبر آدرس IPv4 شروع و پایان
+      invalidCombinationDescription: آدرس IPv4 پایان کوچک‌تر از آدرس IPv4 شروع است. این معتبر نیست و نتیجه‌ای محاسبه نشد.
+      switchStartEnd: جابه‌جایی آدرس IPv4 شروع و پایان
+      result: نتیجه
+      copied: کپی شد!
+      copyResult: کپی نتیجه
+  text-diff:
+    title: تفاوت متن
+    description: دو متن را مقایسه کنید و تفاوت‌های بین آن‌ها را ببینید.
+  otp-generator:
+    title: تولیدکننده کد OTP
+    description: OTP زمان‌محور (رمز یک‌بارمصرف) را برای احراز هویت چندعاملی تولید و اعتبارسنجی کنید.
+  text-to-binary:
+    title: متن به دودویی ASCII
+    description: متن را به نمایش دودویی ASCII آن و بالعکس تبدیل کنید.
+    ui:
+      textCopied: متن کپی شد
+      binaryCopied: دودویی کپی شد
+      panelTitle: متن ↔ دودویی ASCII
+      textLabel: متن
+      binaryLabel: دودویی
+      copied: کپی شد
+      copy: کپی
+      textPlaceholder: مثلاً Hello world
+      invalidBinary: باید دودویی ASCII معتبر باشد (مضرب 8 بیت)
+  ascii-word-art:
+    title: تولیدکننده هنر کلمه ASCII
+    description: متن هنر کلمه ASCII را با قلم‌ها و سبک‌های متعدد بسازید.
+  killer-scripts:
+    title: Killer Scripts
+    description: اسکریپت‌های PowerShell برای مدیریت Windows و کار میدانی MSP.
+    ui:
+      loadError: بارگیری اسکریپت‌ها از GitHub ناموفق بود. اتصال خود را بررسی کنید یا دوباره تلاش کنید.
+      retry: تلاش دوباره
+      copyCommand: کپی دستور
+      copied: کپی شد!
+      copy: کپی
+      infoCopySuffix: یک دستور تک‌خطی در کلیپ‌بورد شما کپی می‌کند که اسکریپت را مستقیماً در PowerShell دانلود و اجرا می‌کند.
+      infoDownloadPrefix: دکمه
+      infoDownloadMiddle: فایل
+      infoDownloadSuffix: را برای استفاده دستی روی دستگاه شما ذخیره می‌کند.
+      license: اسکریپت‌ها رایگان و متن‌باز و تحت مجوز MIT هستند.
+  powershell-builder:
+    title: سازنده PowerShell
+    description: یک cmdlet را انتخاب کنید، پارامترها را پر کنید و دستور PowerShell نهایی خود را کپی کنید.
+  group-policy-reference:
+    title: مرجع Group Policy
+    description: تنظیمات رایج Group Policy در Windows را بر اساس نام، مسیر GPO، کلید رجیستری یا توضیحات جستجو کنید.
+    ui:
+      searchPlaceholder: جستجوی سیاست‌ها، مسیرها، کلیدهای رجیستری...
+      copied: کپی شد!
+      clickToCopyRegistry: برای کپی کلید رجیستری کلیک کنید
+      copiedShort: کپی شد
+      default: پیش‌فرض
+      recommended: توصیه‌شده
+  windows-event-lookup:
+    title: جستجوی رویداد Windows
+    description: شناسه‌های رویداد Windows را همراه با توضیحات، سطوح شدت و علل رایج جستجو کنید.
+    ui:
+      searchResults: نتایج جستجو
+      searchPlaceholder: جستجو بر اساس شناسه رویداد، نام یا توضیحات...
+      copied: کپی شد!
+      clickToCopyEventId: برای کپی شناسه رویداد کلیک کنید
+      copiedShort: کپی شد
+  m365-sku-decoder:
+    title: رمزگشای SKU مجوز M365
+    description: رشته‌های SKU مجوز Microsoft 365 و GUIDها را به نام محصولشان رمزگشایی کنید.
+    ui:
+      searchPlaceholder: جستجو بر اساس نام SKU، شناسه رشته‌ای یا توضیحات...
+      copied: کپی شد!
+      clickToCopy: برای کپی شناسه رشته‌ای کلیک کنید
+      copiedMark: ✓ کپی شد
+  windows-error-codes:
+    title: جستجوی کد خطای Windows
+    description: کدهای خطای Windows را بر اساس مقدار هگزادسیمال یا دهدهی جستجو کنید، شامل خطاهای سیستم، کدهای توقف BSOD، WMI، RPC، خطاهای نصب‌کننده MSI و بیشتر.
+    ui:
+      searchResults: نتایج جستجو
+      searchPlaceholder: جستجو بر اساس کد hex، نام خطا یا توضیحات...
+      copied: کپی شد!
+      clickToCopy: برای کپی کد hex کلیک کنید
+      copiedShort: کپی شد
+      decimal: دهدهی {decimal}
+  exchange-ndr-lookup:
+    title: جستجوی NDR در Exchange
+    description: کدهای بازگشت Exchange و M365 را همراه با راهنمای علت و رفع مشکل به زبان ساده جستجو کنید.
+    ui:
+      searchResults: نتایج جستجو
+      searchPlaceholder: جستجو بر اساس کد NDR، نام خطا، علت یا راه‌حل...
+      copied: کپی شد!
+      clickToCopy: برای کپی کد NDR کلیک کنید
+      copiedShort: کپی شد
+      cause: علت
+      fix: راه‌حل
+  safelink-decoder:
+    title: رمزگشای Safelink در Outlook
+    description: SafeLinkهای Microsoft Defender را باز کنید تا URL مقصد اصلی آشکار شود.
+  port-protocol-reference:
+    title: مرجع پورت و پروتکل
+    description: پورت‌ها و پروتکل‌های شبکه رایج همراه با نکات امنیتی و پرچم‌های پورت‌های خطرناک.
+  cve-lookup:
+    title: جستجوی CVE
+    description: CVEها را بر اساس شناسه یا کلیدواژه در NIST NVD جستجو کنید. داده زنده از NVD API.
+    ui:
+      chainedWith: زنجیره‌شده با
+      searchThisCve: جستجوی این CVE
+      range6m: 6 ماه
+      range1y: 1 سال
+      range2y: 2 سال
+      range5y: 5 سال
+      rangeAll: همه زمان‌ها
+      noDescription: توضیحی در دسترس نیست.
+      fetchError: دسترسی به NVD API ناموفق بود. اتصال خود را بررسی کنید.
+      sortNewest: جدیدترین ابتدا
+      sortOldest: قدیمی‌ترین ابتدا
+      sortSeverity: بالاترین شدت
+      severityCritical: بحرانی
+      severityHigh: بالا
+      severityMedium: متوسط
+      severityLow: پایین
+      placeholder: شناسه CVE یا کلیدواژه (مثلاً CVE-2021-44228, log4j)
+      searching: در حال جستجو...
+      search: جستجو
+      hint: بر اساس شناسه CVE، شماره جزئی (مثلاً 43284)، نام رایج (مثلاً log4shell, dirty frag) یا کلیدواژه جستجو کنید. داده زنده از NVD و GitHub Advisory Database.
+      noResults: هیچ CVE ای برای "{query}" یافت نشد.
+      noResultsInRange: هیچ CVE ای برای "{query}" در بازه تاریخی انتخاب‌شده یافت نشد.
+      noExactMatch: در بازه تاریخی انتخاب‌شده هیچ تطابق دقیق عبارتی یافت نشد. نام‌های رایج آسیب‌پذیری‌ها (مانند "dirty frag") ممکن است عیناً در توضیحات NVD نباشند. به‌جای آن یک شماره جزئی CVE را امتحان کنید (مثلاً "43284" شناسه CVE-2026-43284 را پیدا می‌کند).
+      searchAllTime: جستجو در همه زمان‌ها
+      showingResults: نمایش {shown} از {total} نتیجه کل
+      allSeverities: همه شدت‌ها
+      allYears: همه سال‌ها
+      copied: کپی شد!
+      clickToCopyId: برای کپی شناسه CVE کلیک کنید
+      copiedShort: کپی شد
+      cveDetail: جزئیات CVE
+      published: منتشرشده
+      modified: ویرایش‌شده
+      clickToCopy: برای کپی کلیک کنید
+      references: مراجع
+      kevActionDue: 'مهلت اقدام CISA KEV:'
+      cvssMetrics: معیارهای CVSS
+      metricAttackVector: بردار حمله
+      metricAttackComplexity: پیچیدگی حمله
+      metricPrivilegesRequired: امتیازهای موردنیاز
+      metricUserInteraction: تعامل کاربر
+      metricScope: دامنه
+      metricConfidentiality: محرمانگی
+      metricIntegrity: یکپارچگی
+      metricAvailability: دسترس‌پذیری
+  email-dns-checker:
+    title: بررسی‌کننده DNS ایمیل
+    description: رکوردهای MX، SPF، DKIM و DMARC را برای هر دامنه بررسی کنید. پیکربندی احراز هویت ایمیل را اعتبارسنجی و پیکربندی‌های نادرست رایج را علامت‌گذاری می‌کند.
+  email-header-parser:
+    title: تجزیه‌گر سرآیند ایمیل
+    description: سرآیندهای خام ایمیل را جای‌گذاری کنید تا اطلاعات فرستنده استخراج شود، زنجیره گام‌های تحویل ردیابی شود و نتایج احراز هویت SPF، DKIM و DMARC نمایش داده شود.
+    ui:
+      pasteHint: سرآیندهای خام ایمیل را در زیر جای‌گذاری کنید.
+      parseButton: تجزیه سرآیندها
+      parseAnother: تجزیه مورد دیگر
+      messageDetails: جزئیات پیام
+      senderMismatch: دامنه فرستنده با دامنه From متفاوت است. این ممکن است نشانه جعل یا ارسال نمایندگی‌شده باشد.
+      deliveryHops: گام‌های تحویل
+      oldestFirst: قدیمی‌ترین ابتدا
+      authResults: نتایج احراز هویت
+      spamAnalysis: تحلیل اسپم
+      spamScore: امتیاز اسپم
+      spamStatus: وضعیت اسپم
+  whois-checker:
+    title: جستجوی WHOIS
+    description: جزئیات ثبت هر دامنه شامل ثبت‌کننده، تاریخ‌های ایجاد و انقضا، نام‌سرورها و پرچم‌های وضعیت را جستجو کنید.
+  ascii-text-drawer:
+    title: تولیدکننده هنر کلمه ASCII
+    description: متن هنر کلمه ASCII را با قلم‌ها و سبک‌های متعدد بسازید.
+    ui:
+      yourText: متن شما
+      textPlaceholder: متنی که باید کشیده شود
+      options: گزینه‌ها
+      font: قلم
+      searchFonts: جستجوی قلم‌ها...
+      noFontsMatch: هیچ قلمی مطابقت ندارد
+      width: عرض
+      output: خروجی هنر ASCII
+      loadingFont: در حال بارگذاری قلم...
+      error: تنظیمات فعلی به خطا انجامید.
+      copied: کپی شد!
+      copy: کپی
+  regex-tester:
+    title: آزمایشگر Regex
+    description: عبارات باقاعده خود را با متن نمونه آزمایش کنید.
+    ui:
+      regexLabel: 'Regex برای آزمایش:'
+      regexPlaceholder: regex مورد آزمایش را بگذارید
+      globalLabel: سراسری
+      globalTitle: جستجوی سراسری
+      ignoreCaseLabel: نادیده گرفتن حالت حروف
+      ignoreCaseTitle: جستجوی بدون حساسیت به حالت حروف
+      multilineLabel: چندخطی
+      singlelineLabel: تک‌خطی
+      singlelineTitle: اجازه می‌دهد . با نویسه‌های خط جدید مطابقت کند.
+      unicodeLabel: Unicode
+      unicodeTitle: Unicode؛ الگو را به‌عنوان دنباله‌ای از نقاط کد Unicode در نظر می‌گیرد.
+      unicodeSetsLabel: مجموعه‌های Unicode
+      unicodeSetsTitle: ارتقایی برای حالت u با قابلیت‌های Unicode بیشتر.
+      textLabel: 'متن برای تطابق:'
+      textPlaceholder: متن مورد تطابق را بگذارید
+      regexBarTitle: REGEX
+      matchesBarTitle: تطابق‌ها
+      matchIndex: نمایه
+      matchValue: مقدار
+      matchCaptures: گروه‌های گرفته‌شده
+      matchGroups: گروه‌ها
+      noMatch: تطابقی یافت نشد
+      sampleBarTitle: نمونه
+      diagramBarTitle: نمودار
+      quickReference: مرجع سریع
+  yaml-converter:
+    title: مبدل YAML
+    description: YAML را به JSON یا TOML تبدیل کنید.
+    ui:
+      convertTo: 'تبدیل به:'
+      inputLabel: YAML شما
+      inputPlaceholder: YAML خود را اینجا جای‌گذاری کنید...
+      invalidYaml: YAML ارائه‌شده معتبر نیست.
+      outputLabel: خروجی {format}
+  json-converter:
+    title: مبدل JSON
+    description: JSON را به YAML یا TOML تبدیل کنید.
+    ui:
+      convertTo: تبدیل به
+      yourJson: JSON شما
+      pasteJsonPlaceholder: JSON خود را اینجا جای‌گذاری کنید...
+      invalidJson: قالب JSON نامعتبر
+      formatOutput: خروجی {format}
+  toml-converter:
+    title: مبدل TOML
+    description: TOML را به JSON یا YAML تبدیل کنید.
+    ui:
+      convertTo: 'تبدیل به:'
+      yourToml: TOML شما
+      pastePlaceholder: TOML خود را اینجا جای‌گذاری کنید...
+      invalidToml: TOML ارائه‌شده معتبر نیست.
+      outputLabel: خروجی {format}
+  xml-json-converter:
+    title: مبدل XML ↔ JSON
+    description: مبدل دوطرفه XML و JSON. هر یک از دو طرف را ویرایش کنید، طرف دیگر خودکار به‌روز می‌شود.
+    ui:
+      invalidXml: XML نامعتبر.
+      invalidJson: JSON نامعتبر.
+      xmlLabel: XML
+      xmlPlaceholder: XML خود را اینجا جای‌گذاری کنید...
+      jsonLabel: JSON
+      jsonPlaceholder: JSON خود را اینجا جای‌گذاری کنید...
+  markdown-to-html:
+    title: Markdown به HTML
+    description: Markdown را به HTML تبدیل کنید و به‌صورت PDF خروجی بگیرید یا چاپ کنید.
+    ui:
+      copiedSuccess: HTML در کلیپ‌بورد کپی شد!
+      copyFailed: کپی متن ناموفق بود.
+      inputLabel: 'Markdown شما برای تبدیل:'
+      inputPlaceholder: محتوای Markdown شما...
+      outputLabel: 'HTML خروجی:'
+      copyHtmlButton: کپی HTML
+      printAsPdfButton: چاپ به‌صورت PDF
+  killer-pdf:
+    title: KillerPDF
+    description: ویرایشگر PDF متن‌باز برای Windows. مشاهده، حاشیه‌نویسی، ادغام، تقسیم، تخت‌سازی، باز کردن PDFهای دارای رمز عبور، ویرایش متن، طراحی، هایلایت، امضا و چاپ.
+  killer-bench:
+    title: KillerBench
+    description: "میز کار متن‌باز عیب‌یابی و تعمیر برای Windows"
+  killer-scan:
+    title: KillerScan
+    description: اسکنر سریع شبکه برای تکنسین‌های میدانی. کشف با ARP و ping، بررسی پورت، جستجوی فروشنده و طبقه‌بندی خودکار دستگاه.
+  killer-shot:
+    title: KillerShot
+    description: 'آلبوم رمزنگاری‌شده اسکرین‌شات و ابزار ضبط صفحه. با Print Screen یک ناحیه، یک پنجره یا همه مانیتورها را ضبط کنید، روی آن علامت‌گذاری و بخش‌هایی را سانسور کنید و بر اساس متن داخل تصویر دوباره پیدایش کنید. وقتی تصویر کافی نیست، صفحه را به MP4 یا GIF ضبط کنید.'
+  gif-search:
+    title: جستجوی GIF
+    description: در Giphy به‌دنبال GIFهای واکنشی بگردید. روی هر نتیجه کلیک کنید تا URL کپی شود.
+    ui:
+      errorStatus: خطای {status}
+      fetchFailed: دریافت GIFها ناموفق بود.
+      searchPlaceholder: جستجوی GIF (مثلاً facepalm, nice work, this is fine)
+      searching: در حال جستجو...
+      search: جستجو
+      noResults: هیچ GIF ای برای "{query}" یافت نشد.
+      copied: کپی شد!
+      copyUrl: کپی URL
+      resultsHint: '{count} نتیجه. برای کپی URL کلیک کنید، سپس آن را در Teams، Telegram یا Slack جای‌گذاری کنید.'
+  killer-shell:
+    title: KillerShell
+    description: شل رایگان برای کاربران حرفه‌ای. یک مرورگر فایل، یک ترمینال و یک ویرایشگر متن در یک پنجره، با یک نوار زبانه و یک مجموعه کلید مشترک.
+  domain-lookup:
+    title: جستجوی دامنه
+    description: جزئیات ثبت WHOIS و بررسی‌های DNS ایمیل (MX، SPF، DKIM، DMARC) برای هر دامنه در یک نمای واحد.
+    ui:
+      statusDesc:
+        active: دامنه فعال و عملیاتی است.
+        inactive: دامنه غیرفعال است.
+        clientDeleteProhibited: ثبت‌کننده دامنه را در برابر حذف قفل کرده است.
+        clientTransferProhibited: ثبت‌کننده دامنه را در برابر انتقال به ثبت‌کننده دیگر قفل کرده است.
+        clientUpdateProhibited: ثبت‌کننده دامنه را در برابر به‌روزرسانی قفل کرده است.
+        clientHold: ثبت‌کننده دامنه را در حالت تعلیق قرار داده است، بنابراین ممکن است DNS حل نشود.
+        serverDeleteProhibited: رجیستری دامنه را در برابر حذف قفل کرده است.
+        serverTransferProhibited: رجیستری دامنه را در برابر انتقال قفل کرده است.
+        serverUpdateProhibited: رجیستری دامنه را در برابر به‌روزرسانی قفل کرده است.
+        serverHold: رجیستری دامنه را در حالت تعلیق قرار داده است، بنابراین ممکن است DNS حل نشود.
+        pendingCreate: ایجاد دامنه در انتظار است.
+        pendingDelete: دامنه در انتظار حذف است و ممکن است به‌زودی آزاد شود.
+        pendingRenew: تمدید دامنه در انتظار است.
+        pendingRestore: بازیابی دامنه از حذف در انتظار است.
+        pendingTransfer: انتقال دامنه به ثبت‌کننده دیگر در انتظار است.
+        pendingUpdate: به‌روزرسانی دامنه در انتظار است.
+        redemptionPeriod: دامنه منقضی شده و در دوره بازخرید است. ثبت‌کننده اصلی هنوز می‌تواند آن را بازیابی کند.
+        renewPeriod: دامنه پس از ثبت در دوره مهلت تمدید است.
+        autoRenewPeriod: دامنه در دوره مهلت تمدید خودکار است.
+        transferPeriod: دامنه در دوره مهلت انتقال است.
+      expiredAlert: این دامنه {days} روز پیش منقضی شده و ممکن است برای ثبت در دسترس باشد.
+      expiresAlert: این دامنه {days} روز دیگر منقضی می‌شود. تمدید باید به‌زودی انجام شود.
+      expiredTag: '{days} روز پیش منقضی شد'
+      remainingTag: '{days} روز مانده'
+      registrar: ثبت‌کننده
+      registrarIanaId: شناسه IANA ثبت‌کننده
+      created: ایجاد شد
+      updated: به‌روزرسانی شد
+      expires: منقضی می‌شود
+      noMx: هیچ رکورد MX یافت نشد.
+      dnsFailed: جستجوی DNS ناموفق بود.
+      noSpf: هیچ رکورد SPF یافت نشد.
+      noDkim: برای سلکتورهای رایج هیچ رکورد DKIM یافت نشد. ممکن است سلکتورهای سفارشی همچنان وجود داشته باشند.
+      noDmarc: هیچ رکورد DMARC یافت نشد. دامنه در برابر جعل محافظت نشده است.
+      spfPlusAll: 'هشدار: +all خطرناک است زیرا به هر سروری اجازه می‌دهد به نام این دامنه ایمیل بفرستد.'
+      spfNeutralAll: 'هشدار: ?all خنثی است و هیچ محافظتی ارائه نمی‌دهد.'
+      dmarcPNone: 'هشدار: p=none فقط پایش است و اعمال سیاست ندارد. ایمیل‌ها رد نخواهند شد.'
+      dmarcNoRua: 'هشدار: آدرس گزارش تجمیعی (rua=) وجود ندارد. گزارش‌های DMARC را دریافت نخواهید کرد.'
+      pass: قبول
+      fail: رد
+      warning: هشدار
+      checking: در حال بررسی...
+      overallPass: همه بررسی‌های ایمیل قبول شدند. این دامنه برای ایمیل به‌خوبی پیکربندی شده است.
+      overallFail: یک یا چند رکورد حیاتی وجود ندارد. این دامنه ممکن است در برابر جعل آسیب‌پذیر باشد.
+      overallWarn: برخی رکوردها وجود دارند اما مشکلات پیکربندی دارند که ارزش بررسی دارد.
+      rdapHttpError: 'HTTP {status}: ممکن است دامنه وجود نداشته باشد یا TLD پشتیبانی نشود.'
+      lookupFailed: جستجو ناموفق بود.
+      domainPlaceholder: یک دامنه وارد کنید (مثلاً killertools.net)
+      searching: در حال جستجو...
+      search: جستجو
+      signed: امضاشده
+      unsigned: امضا نشده
+      delegationSigned: واگذاری امضا شده است.
+      dsRecord: '{count} رکورد DS.'
+      dsRecords: '{count} رکورد DS.'
+      keyRecord: '{count} رکورد کلید.'
+      keyRecords: '{count} رکورد کلید.'
+      dnssecUnsigned: این دامنه با DNSSEC محافظت نمی‌شود. پاسخ‌های DNS را نمی‌توان به‌صورت رمزنگاشتی تأیید کرد.
+      status: وضعیت
+      contacts: مخاطبان
+      remarks: توضیحات
+      nameservers: نام‌سرورها
+      mxRecords: رکوردهای MX
+      spfRecord: رکورد SPF
+      dkimRecords: رکوردهای DKIM
+      dmarcRecord: رکورد DMARC
+      role:
+        registrant: ثبت‌کننده اصلی
+        administrative: اداری
+        technical: فنی
+        abuse: سوءاستفاده
+      name: نام
+      organization: سازمان
+      email: ایمیل
+      phone: تلفن
+  email-record-generator:
+    title: تولیدکننده رکورد ایمیل
+    description: رکوردهای DNS TXT مربوط به SPF و DMARC را تولید کنید. ارائه‌دهندگان ایمیل و سیاست‌های خود را انتخاب کنید و خروجی را مستقیم در DNS خود کپی کنید.
+    ui:
+      hardFailRecommended: رد قطعی، توصیه‌شده
+      softFail: رد نرم
+      neutralNotRecommended: خنثی، توصیه نمی‌شود
+      blockFailingMail: مسدود کردن ایمیل ناموفق
+      sendToSpam: ارسال به اسپم
+      monitorOnly: فقط پایش
+      relaxedDefault: آسان‌گیرانه (پیش‌فرض)
+      strict: سخت‌گیرانه
+      sameAsMainPolicy: مانند سیاست اصلی
+      spfRecordTitle: رکورد SPF
+      dmarcRecordTitle: رکورد DMARC
+      spfRecordLocation: رکورد TXT روی دامنه ریشه شما
+      dmarcRecordLocation: رکورد TXT روی
+      copied: کپی شد
+      clickToCopy: برای کپی کلیک کنید
+      lookupWarning: '{count} جستجوی DNS انتخاب شده است؛ SPF محدودیت 10 جستجو دارد'
+      mailProviders: ارائه‌دهندگان ایمیل
+      customIps: IPها یا بازه‌های دلخواه (اختیاری)
+      examplePrefix: مثلاً
+      enforcement: اعمال
+      policy: سیاست
+      subdomainPolicy: سیاست زیردامنه (اختیاری)
+      policyCoverage: 'پوشش سیاست: {percent}%'
+      coverageHint: 'روی {percent}% از ایمیل‌های ناموفق اقدام می‌شود. برای اجرای تدریجی از کمتر از 100% استفاده کنید.'
+      aggregateReportEmail: ایمیل گزارش تجمیعی (rua)
+      forensicReportEmail: ایمیل گزارش پزشکی قانونی (ruf، اختیاری)
+      dkimAlignment: هم‌ترازی DKIM
+      spfAlignment: هم‌ترازی SPF
+  basic-auth-generator:
+    ui:
+      copied: سرآیند در کلیپ‌بورد کپی شد
+      username: نام کاربری
+      usernamePlaceholder: نام کاربری شما...
+      password: رمز عبور
+      passwordPlaceholder: رمز عبور شما...
+      headerLabel: 'سرآیند Authorization:'
+      copyHeader: کپی سرآیند
+  date-time-converter:
+    ui:
+      formatJsLocaleDateString: رشته تاریخ محلی JS
+      formatUnixTimestamp: مهر زمانی Unix
+      formatTimestamp: مهر زمانی
+      formatUtc: قالب UTC
+      formatExcelDateTime: تاریخ/زمان Excel
+      invalidDateRule: این تاریخ برای این قالب نامعتبر است
+      inputPlaceholder: یک رشته تاریخ جای‌گذاری کنید یا برای ساعت زنده خالی بگذارید...
+      invalidDate: تاریخ برای این قالب نامعتبر است
+      output: خروجی
+      live: زنده
+  integer-base-converter:
+    ui:
+      binary: دودویی
+      octal: هشت‌هشتی
+      decimal: دهدهی
+      hexadecimal: شانزده‌دهی
+      base: مبنا
+      output: خروجی
+      custom: دلخواه
+  json-viewer:
+    ui:
+      invalidJson: JSON ارائه‌شده معتبر نیست.
+      sortKeys: مرتب‌سازی کلیدها
+      indentSize: اندازه تورفتگی
+      yourRawJson: JSON خام شما
+      pasteRawJsonPlaceholder: JSON خام خود را اینجا جای‌گذاری کنید...
+      prettifiedVersion: نسخه زیباسازی‌شده JSON شما
+  meta-tag-generator:
+    ui:
+      copiedSuccess: تگ‌های متا کپی شدند!
+      copiedLabel: ✓ کپی شد
+      copyButton: کپی
+      outputTitle: تگ‌های متای شما
+  mime-types:
+    ui:
+      mimeToExtensionTitle: نوع mime به پسوند
+      mimeToExtensionDescription: بدانید چه پسوندهای فایلی با یک نوع mime مرتبط هستند
+      mimeTypeSelectPlaceholder: 'نوع mime خود را اینجا انتخاب کنید... (مثال: application/pdf)'
+      extensionsFoundPrefix: پسوندهای فایل‌هایی با نوع mime
+      extensionsFoundSuffix: ':'
+      extensionToMimeTitle: پسوند فایل به نوع mime
+      extensionToMimeDescription: بدانید چه نوع mime ای با یک پسوند فایل مرتبط است
+      mimeFoundPrefix: نوع mime مرتبط با پسوند فایل
+      mimeFoundSuffix: ':'
+      tableMimeTypesHeader: انواع mime
+      tableExtensionsHeader: پسوندها
+  otpCodeGeneratorAndValidator:
+    ui:
+      secretHexLabel: راز (hex)
+      epochLabel: Epoch
+      countLabel: شمارنده
+      paddedHexLabel: hex با پدینگ
+      secretLabel: راز
+      secretPlaceholder: راز TOTP خود را جای‌گذاری کنید...
+      generateNewSecret: تولید راز جدید
+      tokenLabel: توکن
+      copied: ✓ کپی شد
+      clickToCopy: برای کپی کلیک کنید
+      nextIn: '>_ بعدی تا {seconds} ثانیه'
+      adjacentTokensLabel: توکن‌های مجاور
+      prevLabel: قبلی
+      nextLabel: بعدی
+      detailsLabel: جزئیات
+      scanToAuthenticate: '>_ برای احراز هویت اسکن کنید'
+      openKeyUriInNewTab: باز کردن URI کلید در زبانه جدید
+      tokenDisplayPreviousLabel: قبلی
+      tokenDisplayCurrentLabel: OTP فعلی
+      tokenDisplayNextLabel: بعدی
+      copiedExclaim: کپی شد !
+      copyPreviousOtp: کپی OTP قبلی
+      copyCurrentOtp: کپی OTP فعلی
+      copyNextOtp: کپی OTP بعدی
+  passwordStrengthAnalyser:
+    ui:
+      strongLabel: قوی
+      moderateLabel: متوسط
+      weakLabel: ضعیف
+      veryWeakLabel: بسیار ضعیف
+      lengthLabel: طول
+      entropyLabel: آنتروپی
+      charsetSizeLabel: اندازه مجموعه نویسه
+      scoreDetailLabel: امتیاز
+      passwordPlaceholder: یک رمز عبور وارد کنید...
+      hideLabel: پنهان کردن
+      showLabel: نمایش
+      clearLabel: پاک کردن
+      crackTimeSublabel: زمان شکستن با جستجوی فراگیر
+      crackTimeNote: قدرت با زمان جستجوی فراگیر و 1B حدس در ثانیه تخمین زده می‌شود. حمله‌های دیکشنری مدل‌سازی نشده‌اند.
+  portProtocolReference:
+    ui:
+      searchPlaceholder: جستجو بر اساس پورت، سرویس، پروتکل یا توضیحات...
+      allProtocols: همه
+      dangerousOnly: فقط خطرناک
+      showingPorts: نمایش {count} پورت
+      copied: کپی شد!
+      clickToCopy: برای کپی شماره پورت کلیک کنید
+      copiedCheck: ✓ کپی شد
+      dangerousPill: خطرناک
+  powershellBuilder:
+    ui:
+      cmdletBrowser: مرورگر cmdlet
+      adminBadge: مدیر
+      cmdletSearchPlaceholder: جستجو بر اساس نام، توضیحات یا ماژول...
+      noCmdletsMatch: هیچ cmdlet ای با "{query}" مطابقت ندارد
+      generatedCommand: دستور تولیدشده
+      copiedCheck: ✓ کپی شد!
+      copyCommand: کپی دستور
+      commonExamples: مثال‌های رایج
+      selectCmdletPrompt: برای شروع ساخت دستور، یک cmdlet را از سمت چپ انتخاب کنید.
+      parameters: پارامترها
+      noParametersNeeded: به هیچ پارامتری نیاز نیست - این cmdlet همان‌طور که هست اجرا می‌شود.
+      required: الزامی
+      separateMultipleValues: مقادیر متعدد را با ویرگول جدا کنید
+      showFewerParameters: نمایش پارامترهای کمتر
+      showMoreParameters: '{count} پارامتر دیگر'
+      collapseQuickReference: جمع کردن مرجع سریع
+      openQuickReference: باز کردن مرجع سریع
+      quickReference: مرجع سریع
+      cheatsheetComparisonOperators: عملگرهای مقایسه
+      cheatsheetEqualTo: برابر با
+      cheatsheetNotEqualTo: نابرابر با
+      cheatsheetGreaterLessThan: بزرگ‌تر از / کوچک‌تر از
+      cheatsheetGreaterLessEqual: بزرگ‌تر یا مساوی / کوچک‌تر یا مساوی
+      cheatsheetStringOperators: عملگرهای رشته
+      cheatsheetWildcardMatch: تطابق wildcard  (* و ?)
+      cheatsheetWildcardNonMatch: عدم تطابق wildcard
+      cheatsheetRegexMatch: تطابق regex
+      cheatsheetRegexNonMatch: عدم تطابق regex
+      cheatsheetCollectionContains: مجموعه شامل مقدار است
+      cheatsheetValueInCollection: مقدار در یک مجموعه است
+      cheatsheetLogicalOperators: عملگرهای منطقی
+      cheatsheetBothTrue: هر دو شرط باید درست باشند
+      cheatsheetEitherTrue: یکی از دو شرط درست است
+      cheatsheetNegateCondition: نقیض یک شرط
+      cheatsheetAutomaticVariables: متغیرهای خودکار
+      cheatsheetCurrentPipelineObject: شیء فعلی خط لوله
+      cheatsheetNullEmptyValue: مقدار null / خالی
+      cheatsheetBooleanTrueFalse: بولی درست / نادرست
+      cheatsheetLocalComputerName: نام رایانه محلی
+      cheatsheetCurrentUser: کاربر واردشده فعلی
+      cheatsheetPsVersionInfo: اطلاعات نسخه PS
+      cheatsheetDateHelpers: کمک‌های تاریخ
+      cheatsheetCurrentDateTime: تاریخ و زمان فعلی
+      cheatsheetThirtyDaysAgo: 30 روز پیش
+      cheatsheetThreeMonthsAgo: 3 ماه پیش
+      cheatsheetParseDateString: تجزیه یک رشته تاریخ
+      cheatsheetPipelineTricks: ترفندهای خط لوله
+      cheatsheetLimitFirst10: محدود کردن به 10 نتیجه اول
+      cheatsheetCountSumMinMax: شمارش / جمع / کمینه / بیشینه
+      cheatsheetInteractiveGuiViewer: نمایشگر GUI تعاملی (محلی)
+      cheatsheetConvertToJson: تبدیل خروجی به JSON
+      cheatsheetOutputScreenAndFile: خروجی روی صفحه و فایل
+      cheatsheetSuppressErrors: سرکوب خطاهای غیرمهلک
+      cheatsheetRemoteExecution: اجرای راه‌دور
+      cheatsheetCmdletsSupportDirectly: بسیاری از cmdletها مستقیماً از این پشتیبانی می‌کنند
+      cheatsheetRunViaRemoting: اجرا از طریق PS Remoting (WinRM)
+      cheatsheetInteractiveRemoteSession: نشست PS راه‌دور تعاملی
+      categories:
+        all: همه
+        activeDirectory: Active Directory
+        m365Exchange: M365 / Exchange
+        networking: شبکه
+        system: سیستم
+        services: سرویس‌ها
+        filesRegistry: فایل‌ها و رجیستری
+        pipeline: خط لوله
+        bitlocker: BitLocker
+        securityDefender: امنیت و Defender
+        windowsUpdate: Windows Update
+        certificates: گواهی‌ها
+        printManagement: مدیریت چاپ
+        diskStorage: دیسک و ذخیره‌سازی
+        fileSharing: اشتراک فایل
+        groupPolicy: خط‌مشی گروهی
+        dnsServer: سرور DNS
+        dhcpServer: سرور DHCP
+        hyperV: Hyper-V
+        iis: IIS
+        windowsServer: Windows Server
+      wrappedInScriptBlock: در یک بلوک اسکریپت قرار می‌گیرد
+  qrcode-reader:
+    title: خواننده کد QR
+    description: کدهای QR را به‌صورت محلی از یک تصویر بخوانید، با هشدار پیوندها و کپی رمز عبور Wi-Fi.
+    privacy: تصاویر و محتوای رمزگشایی‌شده در مرورگر شما می‌مانند. پیوندها فقط وقتی «باز کردن» را انتخاب کنید باز می‌شوند.
+    pick: یک تصویر کد QR را انتخاب کنید یا رها کنید
+    reading: در حال خواندن کدهای QR به‌صورت محلی...
+    error: این تصویر خوانده نشد. از PNG، JPEG، WebP، BMP یا GIF با حجم کمتر از 40 MB و کمتر از 16 میلیون پیکسل استفاده کنید.
+    none: هیچ کد QR ای یافت نشد.
+    preview: تصویر با خطوط دور کدهای QR
+    copy: کپی
+    copyPassword: کپی رمز عبور
+    copied: کپی شد.
+    copyFailed: کپی ممکن نشد. متن را انتخاب و دستی کپی کنید.
+    open: باز کردن
+    cancel: انصراف
+    confirmTitle: این پیوند باز شود؟
+    warnings:
+      PlainHttp: پیوند HTTP رمزنگاری‌نشده.
+      UnusualPort: پورت شبکه غیرمعمول.
+      RawIp: آدرس IP به‌جای نام دامنه.
+      UserInfo: پیش از میزبان شامل اطلاعات کاربر است.
+      InternationalHost: دامنه بین‌المللی‌شده یا punycode.
+      MixedScripts: دامنه نظام‌های نوشتاری شبیه‌هم را ترکیب می‌کند.
+      DeepSubdomains: زیردامنه‌های غیرمعمول عمیق.
+      Shortener: پیوند کوتاه‌شده. مقصد باز نشده است.
+      DirectDownload: پیوند دانلود مستقیم.
+      EmbeddedDestination: "مقصد وب دیگری را شامل می‌شود. تغییر مسیرها دنبال نشدند."
+      HiddenCharacters: "نویسه‌های پنهان می‌توانند ماهیت واقعی این آدرس را پنهان کنند."
+      DisguisedDownload: "یک پسوند اجرایی پیش از پسوند دیگر پنهان شده است."
+    scanClear: "مشکلی یافت نشد"
+    scanReview: "پیش از باز کردن بررسی کنید"
+    scanBlocked: "باز کردن مسدود شد"
+    scanLocal: "فقط بررسی‌های محلی. مقصد بازدید نشد."
+  qr-code-generator:
+    ui:
+      tabText: متن / URL
+      tabWifi: Wi-Fi
+      sectionTextOrUrl: متن یا URL
+      placeholderTextOrUrl: پیوند یا متن شما...
+      sectionEncryption: رمزنگاری
+      encWpa: WPA/WPA2
+      encWep: WEP
+      encNopass: بدون رمز عبور
+      encEap: WPA2-EAP
+      sectionSsid: SSID
+      placeholderSsid: نام شبکه...
+      sectionPassword: رمز عبور
+      placeholderPassword: رمز عبور شبکه...
+      sectionOptions: گزینه‌ها
+      hiddenSsid: SSID پنهان
+      anonymousIdentity: هویت ناشناس
+      sectionEapMethod: روش EAP
+      sectionEapPhase2: فاز 2 EAP
+      sectionEapIdentity: هویت EAP
+      placeholderEapIdentity: هویت EAP شما...
+      sectionTheme: طرح زمینه
+      themeDefault: پیش‌فرض
+      themeTerminal: ترمینال
+      themeClassic: کلاسیک
+      themeInverted: وارونه
+      sectionColors: رنگ‌ها
+      labelForeground: 'پیش‌زمینه:'
+      labelBackground: 'پس‌زمینه:'
+      sectionErrorCorrection: تصحیح خطا
+      levelLow: کم (~7%)
+      levelMedium: متوسط (~15%)
+      levelQuartile: چارک (~25%)
+      levelHigh: زیاد (~30%)
+      emptyHintWifi: برای تولید QR مربوط به Wi-Fi یک SSID وارد کنید
+      emptyHintText: یک متن یا URL وارد کنید
+      captionJoin: '>_ برای اتصال اسکن کنید'
+      captionOpen: '>_ برای باز کردن اسکن کنید'
+      downloadPng: ↓ دانلود PNG
+  text-to-unicode:
+    ui:
+      textToUnicodeTitle: متن به Unicode
+      enterTextLabel: متنی را برای تبدیل به unicode وارد کنید
+      unicodeFromTextLabel: Unicode متن شما
+      unicodeOutputPlaceholder: نمایش unicode متن شما اینجا خواهد بود
+      copyUnicode: کپی unicode در کلیپ‌بورد
+      unicodeToTextTitle: Unicode به متن
+      inputUnicodePlaceholder: Unicode ورودی
+      enterUnicodeLabel: unicode را برای تبدیل به متن وارد کنید
+      textFromUnicodeLabel: متن از Unicode شما
+      textOutputPlaceholder: نمایش متنی unicode شما اینجا خواهد بود
+      copyText: کپی متن در کلیپ‌بورد
+  yaml-viewer:
+    ui:
+      invalidYaml: YAML ارائه‌شده معتبر نیست.
+      sortKeys: مرتب‌سازی کلیدها
+      indentSize: اندازه تورفتگی
+      rawLabel: YAML خام شما
+      rawPlaceholder: YAML خام خود را اینجا جای‌گذاری کنید...
+      prettifiedLabel: نسخه زیباسازی‌شده YAML شما
+  killer-modules:
+    title: Killer Modules
+    description: ماژول‌های PowerShell برای مدیریت Windows و کار میدانی MSP. از PowerShell Gallery نصب کنید.
+    ui:
+      repo: مخزن
+      commands: دستورها
+      requires: نیازمندی‌ها
+      copyInstall: کپی دستور نصب
+      copied: کپی شد!
+      modules:
+        KillerPivot:
+          description: بین tenantهای Microsoft 365 در PowerShell جابه‌جا شوید، بی‌آنکه دستورها را روی tenant اشتباه اجرا کنید. KillerPivot واسط احراز هویت (auth broker) را غیرفعال می‌کند تا یک درخواست ورود واقعی را اجبار کند، سپس از نشست می‌پرسد واقعاً در کدام tenant قرار گرفته و پیش از آنکه به چیزی دست بزنید آن را تأیید می‌کند. tenantهای خود را یک بار ذخیره کنید، سپس با نام و تأیید هویت داخلی بین آن‌ها جابه‌جا شوید.
+          requirements: PowerShell 5.1 & 7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (برای -Graph)
+        KillerScripts:
+          description: همه ابزارهای مخزن killer-scripts، به‌صورت یک دستور در هر نشست PowerShell در دسترس هستند. هر اسکریپت لحظه اجرا از GitHub تازه دریافت می‌شود، بنابراین همیشه روی نسخه فعلی هستید و یک کش محلی به‌عنوان جایگزین آفلاین وجود دارد. هر 19 ابزار یک دستور مخصوص و یک نام مستعار کوتاه دارند، بنابراین تایپ urt ابزار Universal Rename Tool را اجرا می‌کند.
+          requirements: PowerShell 5.1 & 7 · دسترسی به اینترنت برای دریافت اسکریپت فعلی (نسخه‌های کش‌شده آفلاین اجرا می‌شوند)
+  killer-notes:
+    title: KillerNotes
+    description: دفترچه یادداشت رمزنگاری‌شده برای تکنسین‌ها. متن غنی، تصاویر درون‌خطی، جدول‌های واقعی، جستجوی فوری، SQLCipher AES-256 و اشتراک‌گذاری .knote.
+  killendar:
+    title: The Killendar
+    description: تقویم رومیزی رمزنگاری‌شده برای Windows. نماهای ماه، هفته، روز و دستور کار، دسته‌های رنگی، درون‌ریزی و برون‌بری iCalendar و قرارهایی که در یک فایل روی دستگاه خودتان می‌مانند. بدون حساب کاربری، بدون همگام‌سازی و بدون تله‌متری.
+components:
+  localeSelector:
+    language: زبان
+  androidBetaBanner:
+    announcement: اعلان بتای Android
+    title: Killer Tools به Android می‌آید
+    subtitle: آزمایشگر بتا لازم است - برای پیوستن ضربه بزنید
+    dismiss: بستن
+  formatTransformer:
+    input: ورودی
+    inputPlaceholder: ورودی...
+    output: خروجی
+  inputCopyable:
+    copied: کپی شد!
+    copy: کپی در کلیپ‌بورد
+  spanCopyable:
+    copied: کپی شد!
+    copy: کپی در کلیپ‌بورد
+  textareaCopyable:
+    copy: کپی در کلیپ‌بورد
+    copied: کپی شد!
+  navbarButtons:
+    androidTooltip: Killer Tools برای Android
+    androidAriaLabel: Killer Tools برای Android - پیوستن به بتا
+  themeDots:
+    themes:
+      dark: تیره
+      light: روشن
+      black: سیاه
+      blood: Blood
+      greed: Greed
+      cyanotic: Cyanotic
+      ectoplasm: Ectoplasm
+      decay: Decay
+      malaise: Malaise
+      sepulchre: Sepulchre
+      delirium: Delirium
+      mourning: Mourning
+      trashpolka: Trash Polka
+    accentColor: رنگ تأکید
+    theme: طرح زمینه
+    toggleThemeSwatches: تغییر وضعیت نمونه‌رنگ‌های طرح زمینه
+    accentColorPicker: انتخابگر رنگ تأکید
+    dragToMove: برای جابه‌جایی بکشید
+    accentLabel: 'تأکید:'
+    accentNamed: 'تأکید: {name}'
+    closeAccentPicker: بستن انتخابگر رنگ تأکید
+    filmGrain: دانه فیلم
+    accents:
+      red: قرمز
+      orange: نارنجی
+      green: سبز
+      teal: سبزآبی
+      blue: آبی
+      purple: بنفش
+      yellow: زرد
+      magenta: ارغوانی
+layouts:
+  menuLayout:
+    eggMessage: 80 ابزار. صفر اشتراک. یک تکنسین میدانی کینه‌ای.
+    clickMe: مرا کلیک کن
+    sourceOnGithub: کد منبع در Github
+  base:
+    collapseMenu: جمع کردن منو
+    homeLabel: صفحه اصلی KillerTools
+ui:
+  diffEditor:
+    originalLabel: اصلی
+    modifiedLabel: ویرایش‌شده
+    originalPlaceholder: متن اصلی...
+    modifiedPlaceholder: متن ویرایش‌شده...
+  fileUpload:
+    defaultTitle: فایل‌ها را اینجا بکشید و رها کنید یا برای انتخاب فایل‌ها کلیک کنید
+    or: یا
+    browseFiles: مرور فایل‌ها
+  inputText:
+    defaultPlaceholder: متن ورودی
+  keyValueListItem:
+    yes: بله
+    no: خیر
+    notAvailable: در دسترس نیست
+  modalValue:
+    copied: کپی شد!
+    copy: کپی
+  select:
+    searchPlaceholder: جستجو...
+    noResults: نتیجه‌ای یافت نشد
+    defaultPlaceholder: یک گزینه را انتخاب کنید
+  table:
+    defaultDescription: جدول داده
+  textCopyable:
+    copied: کپی شد!
+    copyToClipboard: کپی در کلیپ‌بورد
+commandPalette:
+  searchAriaLabel: جستجو
+  searchPlaceholder: برای جستجوی یک ابزار یا دستور تایپ کنید...
+pages:
+  notFound:
+    noSuchFile: چنین فایل یا پوشه‌ای وجود ندارد
+    exitCode: کد خروج
+    backToHome: بازگشت به خانه
+  privacy:
+    heading: سیاست حفظ حریم خصوصی
+    lastUpdated: 'آخرین به‌روزرسانی: 4 آوریل 2026'
+    overviewHeading: نمای کلی
+    overviewIntro: Killer Tools
+    overviewBody: مجموعه‌ای رایگان از ابزارهای کاربردی IT است. حریم خصوصی شما برای ما مهم است و این سیاست توضیح می‌دهد با داده‌های شما چگونه رفتار می‌کنیم.
+    dataCollectionHeading: جمع‌آوری داده
+    dataCollectionBody: Killer Tools هیچ داده شخصی‌ای را جمع‌آوری، ذخیره یا ارسال نمی‌کند. تمام پردازش ابزارها کاملاً در مرورگر شما انجام می‌شود. هیچ داده‌ای که در ابزارها وارد کنید به هیچ سروری ارسال نمی‌شود.
+    cookiesHeading: کوکی‌ها
+    cookiesBody: این سایت از کوکی برای ردیابی استفاده نمی‌کند. ترجیحات طرح زمینه و تنظیمات شما به‌صورت محلی در مرورگرتان ذخیره می‌شوند و هرگز ارسال نمی‌شوند.
+    analyticsHeading: تحلیل‌ها
+    analyticsIntro: این سایت از
+    analyticsBody: '، ابزاری تحلیلی با تمرکز بر حریم خصوصی، برای درک الگوهای کلی استفاده مانند بازدید صفحه و منابع ارجاع استفاده می‌کند. Umami از کوکی استفاده نمی‌کند، کاربران را بین سایت‌ها ردیابی نمی‌کند و هیچ اطلاعات قابل‌شناسایی شخصی‌ای جمع‌آوری نمی‌کند. همه داده‌ها تجمیعی و ناشناس هستند.'
+    thirdPartyHeading: خدمات شخص ثالث
+    thirdPartyBody: برخی ابزارها ممکن است به منابع یا مستندات خارجی پیوند بدهند. ما مسئول رویه‌های حریم خصوصی آن سایت‌های خارجی نیستیم.
+    androidAppHeading: برنامه Android
+    androidAppBody: برنامه Android مربوط به Killer Tools پوششی پیرامون برنامه وب است. هیچ مجوز دستگاهی فراتر از دسترسی ساده به اینترنت درخواست نمی‌کند یا به آن دسترسی ندارد. هیچ داده دستگاهی جمع‌آوری یا ارسال نمی‌شود.
+    contactHeading: تماس
+    contactBody: اگر درباره این سیاست حفظ حریم خصوصی پرسشی دارید، می‌توانید از طریق این نشانی با ما تماس بگیرید
+  androidApp:
+    heroAlt: Killer Tools برای Android، ابزارهای کاربردی IT برای تکنسین‌های میدانی
+    robotAttribution: ربات Android از اثری که Google ساخته و به اشتراک گذاشته بازتولید یا اصلاح شده و طبق شرایط مجوز Creative Commons 3.0 Attribution استفاده شده است.
+    heading: Killer Tools برای Android
+    introBody1: 'کل جعبه‌ابزار killertools.net به‌صورت یک برنامه بومی Android: هر ابزار، کتابخانه Killer Scripts و همه موارد دلخواه شما، با یک ضربه از صفحه اصلی.'
+    introBody2: قوانین همان قوانین سایت است. همه‌چیز روی دستگاه شما اجرا می‌شود. بدون حساب کاربری، بدون تله‌متری و بدون ارسال اطلاعات به بیرون. اگر در میدان یک چرخه تیکت را برایتان کوتاه کند، کارش را انجام داده است.
+    betaStatusPrefix: این برنامه در حال حاضر در
+    betaStatusStrong: بتای بسته در Google Play
+    betaStatusSuffix: ' است و اینجاست که شما وارد می‌شوید.'
+    joinBetaHeading: به بتا بپیوندید
+    joinBetaIntroPrefix: Google لازم می‌داند که
+    joinBetaIntroStrong: 12 آزمایشگر برنامه را به مدت 14 روز پیاپی نصب داشته باشند
+    joinBetaIntroSuffix: 'تا برنامه‌ای از یک توسعه‌دهنده مستقل بتواند عمومی شود. سه گام، حدود دو دقیقه، و شما یکی از آن دوازده نفر می‌شوید:'
+    step1LinkText: به گروه آزمایشگران بپیوندید
+    step1Suffix: در Google Groups (روی "Join group" بزنید).
+    step2LinkText: آزمایشگر شوید
+    step2Suffix: در صفحه opt-in مربوط به Google Play.
+    step3LinkText: برنامه را نصب کنید
+    step3Suffix: از Google Play و آن را دو هفته نصب نگه دارید.
+    sameAccountStrong: در هر سه گام از یک حساب Google استفاده کنید
+    sameAccountSuffix: ' - اگر گروه را رد کنید یا حساب را عوض کنید، صفحه opt-in می‌گوید "not available for this account".'
+    feedbackPrefix: 'چیزی خراب است یا کم دارد؟ به من بگویید:'
+  home:
+    sortPopular: محبوب
+    sortAZ: از A تا Z
+    sortZA: از Z تا A
+  about:
+    heading: درباره Killer Tools
+    intro: تکنسین‌های میدانی وقت اضافه برای نرم‌افزارهای پرحجم و بی‌مصرف ندارند. هر ابزار اینجا وجود دارد چون من سر کار به آن نیاز داشتم و چیزی پیدا نکردم که بدون حساب کاربری، بدون نصب و بدون تله‌متری درست کار کند.
+    originPrefix: من اکنون در تیم داخلی مهندسی هوش مصنوعی یک MSP ابزار می‌سازم، پس از شش سال توسعه فول‌استک و هشت سال کار به‌عنوان تکنسین میدانی در چند شرکت. KillerTools.net به‌عنوان انشعابی از پروژه عالی
+    originMid: اثر
+    originSuffix: آغاز شد و به چیزی تبدیل شد که برای همان نوع کاری ساخته شده که واقعاً انجام می‌دهم. آن را ساختم تا بدون ترک مرورگر، وسط رسیدگی به یک تیکت تنظیمات Group Policy را جستجو کنم، زیرشبکه مشتری را اسکن کنم و مراجع پورت را بیرون بکشم.
+    scriptsLibrary: کتابخانه Killer Scripts کارهایی را پوشش می‌دهد که در هر چرخه تیکت پیش می‌آیند. هر اسکریپت در PS 5.1، PS 7 و Kaseya LiveConnect بدون هیچ وابستگی اجرا می‌شود.
+    privacyBody: همه‌چیز در مرورگر شما اجرا می‌شود. هیچ چیزی ردیابی نمی‌شود. هرگز به حساب کاربری نیاز نیست. این سایت یک Content Security Policy سخت‌گیرانه را اعمال می‌کند تا حمله‌های زنجیره وابستگی را مسدود کند. اگر روزی یک بسته npm آلوده وارد باندل شود، نمی‌تواند آنچه را جای‌گذاری کرده‌اید به بیرون ارسال کند.
+    maintainedByPrefix: ساخته و نگهداری‌شده توسط
+    maintainedByMid: اگر این ابزارها در کارتان وقتتان را صرفه‌جویی می‌کنند،
+    buyMeCoffee: خریدن یک قهوه برای من
+    maintainedBySuffix: مایه خوشحالی است اما هرگز انتظارش را ندارم.
+    missingToolHeading: ابزاری کم است؟ باگی پیدا کرده‌اید؟
+    issuesPrefix: یک درخواست قابلیت یا گزارش باگ ثبت کنید در
+    issuesLinkText: بخش issues
+    issuesSuffix: در GitHub. همه را می‌خوانم.
+    alsoTryHeading: اینها را هم امتحان کنید...
+    tagKillerScan: اسکنر شبکه متن‌باز برای Windows
+    tagKillerPdf: ویرایشگر PDF متن‌باز برای Windows
+    tagKillerShell: شل Windows متن‌باز برای کاربران حرفه‌ای
+    tagKillerNotes: دفترچه یادداشت رمزنگاری‌شده متن‌باز برای Windows
+    tagKillendar: تقویم رمزنگاری‌شده متن‌باز برای Windows
+    tagKillerBench: میز کار متن‌باز عیب‌یابی و تعمیر برای Windows
+    tagKillerShot: آلبوم اسکرین‌شات رمزنگاری‌شده متن‌باز برای Windows
+    linksHeading: پیوندها
+    linkLabelSite: سایت
+    linkLabelSource: کد منبع
+    linkLabelIssues: مشکلات
+    reportBug: گزارش باگ
+    requestFeature: درخواست قابلیت
+    linkLabelSupport: حمایت
+    linkLabelBuiltOn: ساخته‌شده بر پایه
+    itToolsFork: IT-Tools (انشعاب)
+  mcp:
+    copy:
+      copying: در حال کپی...
+      copied: '{label} کپی شد'
+      failed: 'کپی ناموفق بود. به‌جای آن این را کپی کنید: {value}'
+      popups: URL سرور کپی شد. برای باز شدن Claude پنجره‌های بازشو را مجاز کنید.
+    labels:
+      serverUrl: URL سرور
+      codex: دستور Codex
+      claudeCode: دستور Claude Code
+    description: KillerMCP عامل‌های هوش مصنوعی را به ابزارهای KillerTools و برنامه‌های Killer پشتیبانی‌شده متصل می‌کند. سرور میزبانی‌شده Cloudflare یا نسخه نصب‌شده Windows را انتخاب کنید.
+    github: KillerMCP در GitHub
+    eyebrow:
+      agents: یک نام / دو راه اتصال
+      oneInstaller: نصب‌شده روی Windows
+      hosted: میزبانی‌شده روی Cloudflare
+      after: پس از اتصال
+    lead: دستورهای مفید KillerTools را به عامل خود بدهید. برای ابزارهای ایمن برای وب به سرور عمومی Cloudflare متصل شوید، یا برای ابزارهای محلی و برنامه‌های Killer پشتیبانی‌شده KillerMCP را روی Windows نصب کنید.
+    status: اتصالی را انتخاب کنید که با داده‌ها و برنامه‌هایی که می‌خواهید استفاده کنید مطابقت دارد.
+    install: نصب
+    intro: نصب‌کننده Windows یک اتصال محلی واحد برای همه 81 ابزار KillerTools و دستورهایی که برنامه‌های Killer پشتیبانی‌شده نصب‌شده روی این رایانه اعلام می‌کنند، به عامل شما می‌دهد. دستورهای برنامه به نسخه و در دسترس بودن برنامه بستگی دارند. به Node جداگانه یا checkout کد منبع نیازی نیست.
+    download: دانلود برای Windows
+    meta:
+      version: نسخه {version}
+      signed: دارای امضای دیجیتال
+      hosted: میزبانی‌شده در GitHub Releases
+    steps:
+      s1Title: KillerMCP Setup را دانلود و اجرا کنید.
+      s1Body: Setup وجود محیط اجرایی .NET 10 را بررسی می‌کند و در صورت نبودن، صفحه دانلود Microsoft را باز می‌کند. نصب‌کننده توسط Open Source Developer Stephen Riley امضا شده و از طریق GitHub Releases منتشر می‌شود.
+      s2Title: بگذارید setup عامل شما را متصل کند.
+      s2Body: محیط اجرایی مشترک را نصب می‌کند و در صورت یافتن، KillerMCP را در Codex، Claude Code، Claude Desktop، Cursor، GitHub Copilot، Gemini CLI و Windsurf ثبت می‌کند.
+      s3Title: یک گفت‌وگوی تازه با عامل باز کنید و بپرسید.
+      s3Body: KillerMCP ابزارهای KillerTools و دستورهای برنامه‌های نصب‌شده در دسترس را از طریق یک اتصال کشف می‌کند.
+    hostedTitle: بدون نصب متصل شوید
+    hostedBody: سرور عمومی Cloudflare 64 ابزار KillerTools ایمن برای وب را از طریق یک اتصال HTTP ارائه می‌دهد. نمی‌تواند فایل‌های Windows یا برنامه‌های Killer نصب‌شده شما را ببیند. 17 ابزار دیگر KillerTools و هر دستور برنامه رومیزی به KillerMCP نصب‌شده نیاز دارند.
+    actions:
+      cursor: افزودن به Cursor
+      vscode: افزودن به VS Code
+      claude: کپی URL و باز کردن Claude
+      codex: کپی دستور راه‌اندازی Codex
+      claudeCode: کپی دستور راه‌اندازی Claude Code
+      copyUrl: کپی URL
+      copyCommand: کپی دستور
+    otherClient: از کلاینت MCP دیگری استفاده می‌کنید؟ URL سرور را کپی کنید.
+    shortest: 'کوتاه‌ترین پرامپت مفید {prompt} است. برای مثال: {example}.'
+    infer: عامل شما می‌تواند ابزار KillerTools یا برنامه Killer متناسب را از روی کار و زمینه موجود حدس بزند. فقط وقتی می‌خواهید هدف را صریح کنید از {a}، {b}، {c} یا نام برنامه دیگری استفاده کنید. به زیرخط، نام عملیات یا دستور اسلش نیازی نیست.
+    worker:
+      title: Cloudflare Worker چگونه کار می‌کند
+      p1: نقطه پایانی عمومی یک سرور MCP متن‌باز از نوع HTTP جریانی است که جدا از وب‌سایت مستقر شده است. کلاینت MCP شما نام یک ابزار و آرگومان‌های محدود را به {url} می‌فرستد. Worker درخواست را اعتبارسنجی می‌کند، ابزار انتخاب‌شده را اجرا می‌کند و نتیجه را برمی‌گرداند.
+      p2: بیشتر محاسبات و تبدیل‌ها مستقیماً در Worker اجرا می‌شوند. پرس‌وجوهای DNS از Cloudflare DNS over HTTPS استفاده می‌کنند. ثبت دامنه از فهرست IANA RDAP پیروی می‌کند. جستجوهای CVE، GIF و کاتالوگ با ارائه‌دهندگان عمومی‌شان تماس می‌گیرند و وقتی آن ارائه‌دهندگان در دسترس نباشند یا محدودیت نرخ داشته باشند می‌توانند ناموفق شوند.
+    examples:
+      title: این‌ها را بپرسید
+      intro: با {killer} شروع کنید و نتیجه دلخواه را توصیف کنید. وقتی کار روشن است، نام برنامه یا ابزار اختیاری است.
+      e1: domain search thekiller.net
+      e2: محاسبه 192.168.10.0/24
+      e3: جستجوی رویداد Windows شماره 4625
+      e4: بررسی CVE-2025-53770
+      e5: تجزیه این سرآیندهای ایمیل
+      e6: ساخت یک دستور PowerShell برای فهرست کردن سرویس‌های متوقف‌شده
+      e7: تبدیل این JSON به CSV
+      e8: مقایسه این دو سند JSON
+      e9: ساخت یک رکورد SPF برای example.com
+      e10: رمزگشایی این متن Base64
+      e11: شناسایی این M365 SKU
+      e12: محاسبه نوردهی 30 ثانیه‌ای با این فیلتر ND
+    apps:
+      title: 'یکپارچگی‌های برنامه Killer'
+      intro: 'این مثال‌ها از KillerMCP نصب‌شده و برنامه Killer پشتیبانی‌شده روی رایانه Windows شما استفاده می‌کنند. به زبان ساده بپرسید؛ عامل شما دستور موجود را انتخاب می‌کند.'
+      killendarNote: 'ایجاد قرار ملاقات نیازمند آن است که Killendar باز و قفل‌گشوده باشد.'
+      shortcut: 'می‌توانید هر یک از این پرامپت‌ها را به‌جای نام برنامه با {killer} شروع کنید. فقط وقتی می‌خواهید هدف را صریح مشخص کنید نام برنامه را بیاورید.'
+      pdf1: killerpdf این فایل‌های PDF را به این ترتیب ادغام کن
+      pdf2: killerpdf در این PDF دنبال شماره فاکتور بگرد
+      pdf3: killer یک لایه OCR قابل جستجو به این PDF اضافه کن
+      pdf4: killer این یادداشت KillerNotes را به PDF تبدیل کن
+      notes1: killernotes یادداشت‌های من درباره شبکه دفتر را پیدا کن
+      notes2: killernotes یک یادداشت با این خلاصه جلسه بساز
+      notes3: killer یادداشت‌های من با برچسب projects را فهرست کن
+      notes4: killer این گزارش KillerScan را به‌عنوان یادداشت ذخیره کن
+      scan1: killerscan جزئیات شبکه محلی من را نشان بده
+      scan2: killerscan محدوده 192.168.1.0/24 را برای یافتن دستگاه‌ها اسکن کن
+      scan3: killer example.com را پینگ کن و افت بسته را نشان بده
+      scan4: killer از این اسکن شبکه یک گزارش PDF بساز
+      shell1: killershell سرویس‌هایی را که روی این رایانه اجرا می‌شوند فهرست کن
+      shell2: killershell در C:\Docs دنبال فایل‌هایی به نام invoice بگرد
+      shell3: killer آخرین ورودی‌های گزارش Application را نشان بده
+      shell4: killer این فهرست پوشه را به‌صورت PDF ذخیره کن
+      calendar1: killendar قرارهای فردای من را نشان بده
+      calendar2: killendar برای فردا ساعت 9 صبح قراری به نام Morning standup بساز
+      calendar3: killer برنامه هفت روز آینده من را نشان بده
+      calendar4: killer برنامه هفته آینده را به‌عنوان یادداشت ذخیره کن
+      bench1: killerbench کد خطای Windows شماره 5 را جستجو کن
+      bench2: killerbench سلامت این رایانه را بدون تغییر دادن چیزی بررسی کن
+      bench3: killerbench یک اسکن تشخیصی فقط‌خواندنی اجرا کن
+      bench4: killerbench نتیجه کار تشخیصی من را نشان بده
+      shot1: killershot نمایشگرهای من را فهرست کن
+      shot2: killershot از نمایشگر فعلی من عکس بگیر
+      shot3: killershot تصاویر اخیر من را نشان بده
+      shot4: killershot متن این تصویر را بخوان
+    twice:
+      title: چرا {km} دو بار اجرا می‌شود
+      body: Claude Desktop هر سرور MCP محلی را دو بار شروع می‌کند. یک نسخه به گفت‌وگوهای خود برنامه سرویس می‌دهد و دیگری به نشست‌های Claude که از راه دور از این رایانه استفاده می‌کنند. دیدن دو فرایند KillerMCP.exe زیر Claude در Task Manager عادی است. KillerMCP دو بار نصب نشده است و چیزی نیاز به رفع ندارد.
+    can:
+      title: چه کارهایی می‌تواند بکند؟
+      intro: 'به زبان ساده بپرسید. عامل شما ابزارهای در دسترس و ورودی‌هایشان را کشف می‌کند و هر کدام را که لازم دارد فراخوانی می‌کند. برای مثال می‌تواند:'
+      i1: زیرشبکه‌های IPv4 را محاسبه کند، بازه‌های آدرس را گسترش دهد، پیشوندهای IPv6 ULA تولید کند و فروشندگان MAC را جستجو کند.
+      i2: رکوردهای DNS و ثبت دامنه را بررسی کند، CVEها را جستجو کند و پورت‌ها و پروتکل‌ها را شناسایی کند.
+      i3: سرآیندهای ایمیل را تجزیه کند، رکوردهای SPF یا DMARC تولید کند و پیام‌های NDR در Exchange را جستجو کند.
+      i4: شناسه‌های خطا و رویداد Windows، تنظیمات Group Policy و SKUهای مجوز M365 را پیدا کند.
+      i5: cmdletهای PowerShell را جستجو کند و دستورها را برای بررسی شما پیش از اجرا بسازد.
+      i6: JSON و XML را قالب‌بندی کند، JSON را به CSV یا بین JSON، YAML و TOML تبدیل کند، Base64 را رمزگشایی کند، سندها را مقایسه کند و عبارات باقاعده را آزمایش کند.
+      i7: کدهای QR، UUID، تگ‌های متا و جایگزین‌ها تولید کند، یا محاسبات نوردهی عکس و فیلم را انجام دهد.
+      i8: حالت حروف، تاریخ، زمان، دما، رنگ، مبنای اعداد، اعداد رومی، متن دودویی، املای NATO و قالب‌های تلفن را تبدیل کند.
+      i9: SQL، YAML، TOML، Markdown، موجودیت‌های HTML و داده ساخت‌یافته را قالب‌بندی کند، یا درصدها، زمان‌بندی‌های cron و مقادیر chmod را محاسبه کند.
+      i10: اموجی، GIF، KillerScripts و ماژول‌های Killer را جستجو کند، یا URLها، user agentها، کدهای وضعیت HTTP و آمار متن را بررسی کند.
+    cov:
+      title: کدام اتصال چه کاری می‌کند؟
+      hostedTitle: سرور Cloudflare
+      hostedBody: 64 ابزار ایمن برای وب با 74 عملیات. از راه دور روی HTTP اجرا می‌شود و به نصب نیازی ندارد. به برنامه‌ها یا فایل‌های محلی دسترسی ندارد.
+      installedTitle: نصب روی Windows
+      installedBody: همه 81 ابزار KillerTools با 94 عملیات، به‌علاوه دستورهای برنامه‌های Killer پشتیبانی‌شده نصب‌شده. به‌صورت یک اتصال MCP محلی اجرا می‌شود.
+      browserTitle: همراهان مرورگر
+      browserBody: ابزارهای دوربین، دستگاه، ویرایشگر و امضا یک صفحه خصوصی localhost را باز می‌کنند.
+    data:
+      title: داده‌ها به کجا می‌روند؟
+      p1: محیط اجرایی KillerMCP نصب‌شده روی رایانه شما اجرا می‌شود. برخی جستجوهای شبکه و مرجع همچنان با منابع داده عمومی‌شان تماس می‌گیرند. عامل شما ورودی‌ها و نتایج موردنیاز برای تکمیل درخواست را دریافت می‌کند.
+      p2: اتصال میزبانی‌شده اختیاری ورودی‌های ابزار را به Cloudflare Worker مربوط به KillerTools می‌فرستد. ورود ندارد، بدنه درخواست‌ها را به 64 KiB محدود می‌کند، طرح‌واره‌های محدود اعمال می‌کند و نرخ هر IP متصل را محدود می‌کند. رمز عبور، فایل‌های خصوصی، توکن یا داده مشتری را از طریق اتصال میزبانی‌شده نفرستید.
+      p3: ابزارهای فایل محلی، مرورگر، رمز عبور، توکن، رمزنگاری، هش، OTP، BIP39 و تولید کلید روی Worker عمومی نمی‌آیند. آن‌ها از طریق KillerMCP نصب‌شده اجرا می‌شوند، اما کلاینت MCP و ارائه‌دهنده مدل همچنان ممکن است ورودی‌ها و نتایج را دریافت کنند.
+    oss:
+      title: متن‌باز و محدودیت‌های فعلی
+      p1: '{kt} شامل Worker عمومی، بسته محلی KillerTools، نقشه عملیات، طرح‌واره‌های اعتبارسنجی و بررسی‌های پوشش است. {km} شامل میزبان محلی مشترک، آداپتورهای برنامه رومیزی، نصب‌کننده و بررسی‌های یکپارچگی است.'
+      ktLink: کد منبع KillerTools
+      kmLink: کد منبع KillerMCP
+      p2: نتایج جستجوهای خارجی به منابع آن‌ها بستگی دارد. ابزارهای محلی فقط مسیرها یا مقادیری را دریافت می‌کنند که در فراخوانی ابزار داده شده باشد. رمزگشایی فایل Base64 یک فایل جدید می‌سازد و از بازنویسی فایل موجود خودداری می‌کند. ضبط دوربین همچنان به مجوز دستی مرورگر و تأیید سخت‌افزار نیاز دارد. نصب‌کننده فعلی KillerMCP امضا شده، مهر زمانی دارد و از طریق GitHub Releases منتشر می‌شود.

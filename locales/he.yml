@@ -1,0 +1,2064 @@
+metadata:
+  homeTitle: Killer Tools - כלים מועילים ברשת למפתחים ולאנשי IT
+  homeDescription: אוסף חינמי בקוד פתוח של כלים מועילים ברשת למפתחים, למנהלי מערכות ולאנשי IT. ממירים, מחוללים, כלי רשת ועוד. בלי פרסומות ובלי מעקב.
+  aboutTitle: אודות - Killer Tools
+  aboutDescription: 'אודות Killer Tools: אוסף חינמי בקוד פתוח של כלים מועילים ברשת למפתחים, למנהלי מערכות ולאנשי IT.'
+  androidTitle: יישום Android - Killer Tools
+  androidDescription: 'Killer Tools ל-Android: כל ארגז הכלים של killertools.net כיישום מקורי. כרגע בבטא סגורה ב-Google Play, ומחפשים בודקים.'
+  privacyTitle: מדיניות פרטיות - Killer Tools
+  privacyDescription: מדיניות הפרטיות של Killer Tools. בלי מעקב, בלי עוגיות ובלי איסוף נתונים. כל עיבוד הנתונים בכלים מתבצע בדפדפן שלכם.
+home:
+  categories:
+    newestTools: הכלים החדשים ביותר
+    favoriteTools: הכלים המועדפים עליכם
+    allTools: כל הכלים
+    favoritesDndToolTip: גררו ושחררו כדי לסדר מחדש את המועדפים
+  subtitle: כלים מועילים למפתחים
+  toggleMenu: החלפת מצב התפריט
+  home: דף הבית
+  uiLib: ספריית ממשק
+  support: תמיכה בפיתוח killer-tools
+  buyMeACoffee: קנו לי קפה
+  follow:
+    title: אוהבים את killer-tools?
+    p1: תנו לי כוכב ב-
+    githubRepository: מאגר GitHub של StevetheKiller
+    thankYou: תודה!
+  nav:
+    github: מאגר GitHub
+    githubRepository: מאגר GitHub של killer-tools
+    about: אודות  killer-tools
+    aboutLabel: אודות
+    darkMode: מצב כהה
+    lightMode: מצב בהיר
+    mode: מעבר בין מצב כהה למצב בהיר
+about:
+  content: |
+    # killer-tools
+
+    טכנאי שטח לא יכולים להרשות לעצמם תוכנות נפוחות. כל כלי כאן קיים כי הייתי צריך אותו בעבודה ולא מצאתי משהו שפשוט עובד, בלי חשבון, בלי התקנה ובלי טלמטריה.
+
+    אני טכנאי שטח בחברת MSP ועוסק ברשתות, בניהול מערכות ובתמיכה בעמדות קצה. killer-tools התחיל כפיצול (fork) של הפרויקט המצוין [IT-Tools](https://github.com/CorentinTh/it-tools) והתפתח למשהו שנבנה בשביל העבודה שאני באמת עושה. בניתי אותו כדי לחפש קודי NDR באמצע טיקט, לסרוק תת-רשת של לקוח ולפענח SafeLink לפני שלוחצים עליו.
+
+    הכול רץ בדפדפן שלכם. שום דבר לא נעקב. אין צורך בחשבון, אף פעם.
+
+    נבנה ומתוחזק על ידי [Steve the Killer](https://thekiller.net). אם הכלי חוסך לכם זמן בעבודה, [קנייה של קפה](https://www.buymeacoffee.com/StevetheKiller) תתקבל בהערכה, אבל היא לעולם לא נדרשת.
+
+    ## חסר כלי? מצאתם באג?
+
+    פתחו בקשת תכונה או דיווח על באג ב[אזור ה-issues](https://github.com/SteveTheKiller/killer-tools-site/issues/new/choose) ב-GitHub. אני קורא את הכול.
+404:
+  notFound: 404 לא נמצא
+  sorry: מצטערים, נראה שהדף הזה לא קיים
+  maybe: אולי המטמון עושה תעלולים, נסו לרענן בכוח?
+  backHome: חזרה לדף הבית
+favoriteButton:
+  remove: הסרה מהמועדפים
+  add: הוספה למועדפים
+toolCard:
+  new: חדש
+search:
+  label: חיפוש
+tools:
+  categories:
+    favorite-tools: הכלים המועדפים עליכם
+    crypto: הצפנה
+    conversion: המרה
+    web: רשת
+    images and videos: תמונות ווידאו
+    development: פיתוח
+    network: רשתות
+    math: מתמטיקה
+    measurement: מדידה
+    text: טקסט
+    data: נתונים
+    windows: Windows
+    killer apps: יישומי Killer
+    photography: צילום
+  password-strength-analyser:
+    title: מנתח חוזק סיסמאות
+    description: בדקו את חוזק הסיסמה שלכם בעזרת מנתח חוזק סיסמאות ואומדן זמן פיצוח הפועלים בצד הלקוח בלבד.
+  password-generator:
+    title: מחולל סיסמאות
+    description: יצירת סיסמאות חזקות, ביטויי סיסמה בשיטת diceware, מחרוזות הניתנות להגייה ואסימוני hex/base64/UUID. כולל תבניות מוכנות ל-MSP (מנהל מקומי, חשבון שירות, מפתח Wi-Fi משותף, PIN), אי הכללת תווים דומים, מד אנטרופיה, קוד QR והקראה בא"ב פונטי של NATO.
+    ui:
+      terminal:
+        passwordTitle: סיסמה
+        optionsTitle: אפשרויות
+      meta:
+        entropyLabel: 'אנטרופיה:'
+        bits: ביטים
+        crackLabel: 'פיצוח:'
+      actions:
+        copy: העתקה
+        refresh: רענון
+      section:
+        preset: תבנית
+        mode: מצב
+        format: תבנית פלט
+        length: אורך ({length})
+        wordCount: מספר מילים ({count})
+        separator: מפריד
+        characterClasses: סוגי תווים
+        options: אפשרויות
+      charClass:
+        uppercase: אותיות רישיות
+        lowercase: אותיות קטנות
+        numbers: ספרות
+        symbols: סימנים
+      option:
+        excludeAmbiguous: אי הכללת תווים דומים
+        requireOneOfEach: חובה תו אחד מכל סוג
+        capitalizeWords: אות ראשונה רישית בכל מילה
+        appendNumber: הוספת 2 ספרות
+      mode:
+        random: אקראי
+        passphrase: ביטוי סיסמה
+        pronounceable: ניתן להגייה
+        format: תבנית
+      format:
+        plain: רגיל
+        hex: Hex
+        base64: Base64
+        base64url: Base64-URL
+        uuid: UUID v4
+      separator:
+        none: ללא
+      qr:
+        caption: סרקו כדי להעתיק
+      phonetic:
+        title: פונטי
+      bulk:
+        generateLabel: יצירה
+        single: יחידה
+        atOnce: '{n} בבת אחת'
+        passwordsTitle: '{count} סיסמאות'
+        copyAll: העתקת הכול
+      toast:
+        passwordCopied: הסיסמה הועתקה ללוח
+        passwordsCopied: הסיסמאות הועתקו ללוח
+        phoneticCopied: האיות הפונטי הועתק
+  percentage-calculator:
+    title: מחשבון אחוזים
+    description: חישוב אחוזים בקלות, מערך אחד לאחר או מאחוז לערך.
+    ui:
+      whatIsXPercentOfYTitle: כמה הם X% מ-Y
+      whatIsLabel: כמה הם
+      percentOfLabel: '% מ-'
+      resultPlaceholder: תוצאה
+      xIsWhatPercentOfYTitle: X הם כמה אחוזים מ-Y
+      isWhatPercentOfLabel: הם כמה % מ-
+      percentageChangeTitle: אחוז עלייה / ירידה
+      fromLabel: מ-
+      toLabel: ל-
+  svg-placeholder-generator:
+    title: מחולל מציני מקום SVG
+    description: יצירת תמונות svg לשימוש כמציני מקום ביישומים שלכם.
+    ui:
+      widthLabel: רוחב (px)
+      backgroundLabel: רקע
+      heightLabel: גובה (px)
+      textColorLabel: צבע טקסט
+      fontSizeLabel: גודל גופן
+      customTextLabel: טקסט מותאם אישית
+      customTextPlaceholder: ברירת המחדל היא {size}
+      useExactSizeToggle: שימוש בגודל מדויק
+      svgHtmlElementLabel: רכיב HTML של SVG
+      svgBase64Label: SVG ב-BASE64
+      copySvgButton: העתקת svg
+      copyBase64Button: העתקת base64
+      downloadSvgButton: הורדת svg
+      previewLabel: תצוגה מקדימה
+      svgPreviewAlt: תצוגה מקדימה של SVG
+  json-to-csv:
+    title: JSON ל-CSV
+    description: המרת JSON ל-CSV עם זיהוי אוטומטי של שורת הכותרות.
+    ui:
+      invalidJson: ה-JSON שסופק אינו תקין.
+      yourRawJson: ה-JSON הגולמי שלכם
+      pasteRawJsonPlaceholder: הדביקו כאן את ה-JSON הגולמי...
+      csvOutputLabel: גרסת CSV של ה-JSON שלכם
+  camera-recorder:
+    title: מקליט מצלמה
+    description: צילום תמונה או הקלטת וידאו מרשת המצלמה או מהמצלמה שלכם.
+    ui:
+      selectCamera: בחירת מצלמה
+      selectMicrophone: בחירת מיקרופון
+      notSupported: הדפדפן שלכם אינו תומך בהקלטה במצלמה.
+      accessRequired: נדרשת גישה למצלמה ולמיקרופון.
+      permissionBlocked: ההרשאה נחסמה. אפשרו גישה ידנית דרך סמל המנעול בשורת הכתובת של הדפדפן.
+      grantPermission: מתן הרשאה
+      video: וידאו
+      audio: שמע
+      startWebcam: הפעלת מצלמת הרשת
+      paused: מושהה
+      rec: REC
+      screenshot: צילום מסך
+      record: הקלטה
+      pause: השהיה
+      resume: המשך
+      stop: עצירה
+      recordingNotSupported: ההקלטה אינה נתמכת בדפדפן הזה
+      captures: צילומים ({count})
+      clearAll: ניקוי הכול
+      screenshotAlt: צילום מסך
+      download: הורדה
+      delete: מחיקה
+  reciprocity-calculator:
+    title: מחשבון כשל הדדיות
+    description: חישוב חשיפות ארוכות מתוקנות ליותר מ-40 סוגי פילם אנלוגי בעזרת חוק החזקה של שוורצשילד. כולל פילם שחור-לבן, פילם צבע שלילי ושקופיות.
+    ui:
+      barReciprocity: מחשבון כשל הדדיות
+      barCorrected: חשיפה מתוקנת
+      fieldFilmStock: סוג פילם
+      typeBw: שחור-לבן
+      typeColorNeg: צבע שלילי
+      typeSlide: שקופית / E6
+      noFailureUpTo: אין כשל עד {seconds} שניות
+      sourceManufacturer: נתוני היצרן
+      sourceCommunity: נתוני הקהילה
+      fieldMeteredExposure: חשיפה נמדדת
+      unitSeconds: שניות
+      noFailureMessage: אין צורך בתיקון. לסוג הפילם הזה אין כשל הדדיות באורך חשיפה זה.
+      copyDone: ✓ הועתק
+      copySeconds: העתקת שניות
+      devReduce10: כדאי לשקול קיצור של הפיתוח בכ-10% כדי לפצות על הצפיפות המוגברת בצללים.
+      devReduce1015: מומלץ לקצר את הפיתוח ב-10 עד 15%.
+      devReduce1520: מומלץ לקצר את הפיתוח ב-15 עד 20%.
+      devReduce2030: מומלץ לקצר את הפיתוח ב-20 עד 30% בחשיפות ארוכות מאוד.
+      colorShiftWarning: 'פילם צבע: צפויה הטיית צבע באורך חשיפה זה.'
+      colorShiftSlide: קשה לתקן שקופיות בעיבוד מאוחר, ולכן מומלץ להשתמש במסנני CC במצלמה.
+      colorShiftNeg: לפילם צבע שלילי יש טווח חשיפה רחב יותר, וניתן לתקן את הצבע בהדפסה או בסריקה.
+  nd-filter-calculator:
+    title: מחשבון מסנני ND
+    description: חישוב מהירויות תריס מתוקנות למסנני צפיפות ניטרלית. תומך בכל עוצמות ה-ND הנפוצות ובערכי עצירות מותאמים אישית.
+    ui:
+      titleInputs: מחשבון מסנני ND
+      baseShutterSpeed: מהירות תריס בסיסית (ללא מסנן)
+      dragOrClick: גררו או לחצו
+      custom: מותאם אישית
+      secPlaceholder: שנ'
+      ndFilter: מסנן ND
+      stopOne: '{count} עצירה'
+      stopMany: '{count} עצירות'
+      enterStops: הזינו עצירות
+      stopsPlaceholder: עצירות
+      titleResult: חשיפה מתוקנת
+      copied: הועתק
+      copySeconds: העתקת שניות
+      longExposureAlert: חשיפה ארוכה - כדאי לשקול מצב Bulb.
+      stackingFilters: 'שילוב מסננים: מחברים את העצירות שלהם'
+      legendT1: מהירות תריס בסיסית (ללא מסנן)
+      legendT2: מהירות תריס מתוקנת
+      legendStops: עוצמת מסנן ND
+  depth-of-field-calculator:
+    title: מחשבון עומק שדה
+    description: חישוב גבול קרוב, גבול רחוק ועומק שדה כולל לכל שילוב של עדשה וחיישן. כולל פלט של מרחק היפרפוקלי.
+    ui:
+      sensorMedFormat: פורמט בינוני
+      sensorCustom: מותאם אישית
+      sensorEnterCoc: הזינו CoC
+      infinity: אינסוף
+      title: מחשבון עומק שדה
+      sensorFormat: פורמט חיישן
+      cocPlaceholder: CoC במ"מ (למשל 0.029)
+      focalLength: אורך מוקד (מ"מ)
+      aperture: צמצם
+      dragOrClick: גררו או לחצו
+      focusDistance: מרחק מיקוד
+      distancePlaceholder: מרחק
+      results: תוצאות
+      hyperfocalDistance: מרחק היפרפוקלי
+      hyperfocalHint: מקדו כאן לקבלת חדות מרבית מחצי המרחק הזה ועד אינסוף
+      nearLimit: גבול קרוב
+      farLimit: גבול רחוק
+      totalDof: עומק שדה כולל
+      beyondHyperfocal: מרחק המיקוד שווה למרחק ההיפרפוקלי או גדול ממנו - הגבול הרחוק מתרחב עד אינסוף.
+      legendHyperfocal: מרחק היפרפוקלי
+      legendFocalLength: אורך מוקד
+      legendFNumber: מספר f (צמצם)
+      legendCoc: עיגול הבלבול
+      legendFocusDistance: מרחק מיקוד
+  exposure-equivalence:
+    title: שקילות חשיפה
+    description: מציאת מהירויות תריס שקולות בכל הצמצמים לאותה חשיפה. בחרו תריס וצמצם בסיסיים וראו מה נדרש בכל עצירת f אחרת.
+    ui:
+      titleInputs: שקילות חשיפה
+      shutterSpeed: מהירות תריס
+      dragOrClick: גררו או לחצו
+      custom: מותאם אישית
+      secPlaceholder: שנ'
+      aperture: צמצם
+      titleResults: חשיפות שקולות
+      isoIndependent: בלתי תלוי ב-ISO בכל ISO קבוע
+      highlightedBase: השורה המסומנת היא הבסיס שלכם
+      legendT1: מהירות תריס בסיסית
+      legendT2: מהירות תריס שקולה
+      legendN1: צמצם בסיסי (מספר f)
+      legendN2: צמצם יעד (מספר f)
+  dev-calculator:
+    title: מחשבון פיתוח פילם
+    description: חישוב זמני פיתוח מותאמים עם פיצוי טמפרטורה, עיבוד push/pull ועירוב מהילים. כולל מאגר של מפתחים נפוצים לשחור-לבן וסוגי פילם.
+    ui:
+      hasData: יש נתונים
+      noDataGroup: אין נתונים, הזינו זמן בסיס ידנית
+      colorBelow: '{process} מתחת ל-36°C: סביר שיהיו הטיות צבע ופיתוח חלקי'
+      colorAbove: '{process} מעל 40°C: סיכון לעיבוי (fogging) ולהצלבת צבעים'
+      bwBelow: 'מתחת ל-18°C: הפיתוח יהיה איטי מאוד'
+      bwAbove: 'מעל 24°C: סיכון לרטיקולציה ולעיבוי (fogging)'
+      start: התחלה
+      pause: השהיה
+      resume: המשך
+      calculatorTitle: מחשבון פיתוח פילם
+      developer: מפתח
+      dilution: מהילה
+      filmStock: סוג פילם
+      baseTimeAt: זמן בסיס ב-{temp}°C
+      noData: אין נתונים
+      overridePlaceholder: עקיפה (שנ')
+      customBaseActive: זמן בסיס מותאם אישית פעיל
+      temperature: 'טמפרטורה:'
+      pushPull: Push / Pull
+      tankVolume: נפח מיכל
+      customMlPlaceholder: מ"ל מותאם
+      adjustedTime: זמן מותאם
+      baseTimeTemp: זמן בסיס ({temp}°C)
+      tempAdj: התאמת טמפרטורה ({temp})
+      pushStop: Push {n} עצירה
+      pushStops: Push {n} עצירות
+      pullStop: Pull {n} עצירה
+      pullStops: Pull {n} עצירות
+      mixFor: ערבוב ל-{volume} מ"ל
+      mixDeveloper: מפתח
+      mixWater: מים
+      noDataWarning: אין נתונים עבור {film} + {developer}. הזינו זמן בסיס ידנית.
+      pushPullEstimate: זמני push/pull הם הערכות. מומלץ לבצע גליל ניסיון.
+      sourceNote: זמני הבסיס נלקחו מ-Massive Dev Chart ומגיליונות הנתונים של היצרנים.
+      processTimer: טיימר תהליך
+      devComplete: הפיתוח הסתיים
+      devCompleteHint: תלו לייבוש ותיהנו מהנגטיבים שלכם.
+      stageOf: שלב {current} / {total}
+      agitation: ניעור
+      reset: איפוס
+      skip: דילוג
+      stDeveloper: מפתח
+      stBleach: הלבנה
+      stWash: שטיפה
+      stFixer: מקבע
+      stWash2: שטיפה 2
+      stStabilizer: מייצב
+      stFirstDeveloper: מפתח ראשון
+      stReversalBath: אמבט היפוך
+      stColorDeveloper: מפתח צבע
+      stPreBleach: טרום הלבנה
+      stFinalWash: שטיפה סופית
+      stStopBath: אמבט עצירה
+      agC30s10: רצוף ב-30 השניות הראשונות, ואז 10 שניות כל 30 שניות
+      agRun3Full: מים זורמים או 3 החלפות מלאות
+      agGentle: סיבוב עדין בלבד, לא לשטוף אחרי
+      agC30s5: רצוף ב-30 השניות הראשונות, ואז 5 שניות כל 30 שניות
+      agRun3: מים זורמים או 3 החלפות
+      agContinuous: רצוף
+      ag10per30: 10 שניות כל 30 שניות
+      agRun5: מים זורמים או 5 החלפות
+      agC60s10: רצוף ב-30 השניות הראשונות, ואז 10 שניות כל 60 שניות
+      agCont60: רצוף למשך 60 שניות
+      ag10per60: 10 שניות כל 60 שניות
+      agRun5Full: מים זורמים או 5 החלפות מלאות
+  keycode-info:
+    title: מידע על קודי מקשים
+    description: מציאת ה-keycode, ה-code, המיקום והמקשים המשנים של כל מקש שנלחץ, ב-javascript.
+    ui:
+      pressAnyKey: לחצו על מקש כלשהו כדי לקבל מידע
+      key: מקש
+      keycode: Keycode
+      code: Code
+      location: מיקום
+      modifiers: מקשים משנים
+  emoji-picker:
+    title: בורר אמוג'י
+    description: העתקה והדבקה של אמוג'י בקלות וקבלת ערכי היוניקוד ונקודות הקוד של כל אמוג'י.
+    ui:
+      emojiCopied: האמוג'י {emoji} הועתק ללוח
+      codePointsCopied: נקודות הקוד '{codePoints}' הועתקו ללוח
+      unicodeCopied: היוניקוד '{unicode}' הועתק ללוח
+      searchPlaceholder: "חיפוש אמוג'י (למשל 'smile')..."
+      noResults: אין תוצאות
+      searchResult: תוצאת חיפוש
+  color-converter:
+    title: ממיר צבעים
+    description: המרת צבע בין הפורמטים השונים (hex, rgb, hsl ושם css)
+    ui:
+      color: צבע
+      formats: פורמטים
+  bcrypt:
+    title: Bcrypt
+    description: גיבוב והשוואה של מחרוזות טקסט באמצעות bcrypt. Bcrypt היא פונקציית גיבוב לסיסמאות המבוססת על צופן Blowfish.
+    ui:
+      copiedToClipboard: המחרוזת המגובבת הועתקה ללוח
+      hashTitle: גיבוב
+      compareTitle: השוואה
+      stringLabel: מחרוזת
+      stringPlaceholder: המחרוזת שלכם ל-bcrypt...
+      saltRoundsLabel: סבבי מלח
+      outputLabel: פלט
+      copyHash: העתקת גיבוב
+      compareStringPlaceholder: המחרוזת שלכם להשוואה...
+      hashLabel: גיבוב
+      compareHashPlaceholder: הגיבוב שלכם להשוואה...
+      matchLabel: התאמה
+      yes: כן
+      no: לא
+  crontab-generator:
+    title: מחולל crontab
+    description: אימות ויצירה של crontab וקבלת תיאור קריא של לוח הזמנים של cron.
+    ui:
+      symbolAnyValue: כל ערך
+      symbolEveryMinute: בכל דקה
+      symbolRange: טווח ערכים
+      symbolRangeEquivalent: דקות 1 עד 10
+      symbolList: רשימת ערכים
+      symbolListEquivalent: בדקות 1 ו-10
+      symbolStep: ערכי צעד
+      symbolStepEquivalent: כל 10 דקות
+      aliasYearly: פעם בשנה (1 בינואר, חצות)
+      aliasMonthly: ב-1 בכל חודש, חצות
+      aliasWeekly: יום ראשון, חצות
+      aliasDaily: כל יום בחצות
+      aliasHourly: כל שעה עגולה
+      aliasReboot: הרצה חד-פעמית בהפעלה
+      aliasRebootEquivalent: (בהפעלה)
+      invalidCron: ה-cron הזה אינו תקין
+      use24HourTime: שעון 24 שעות
+      daysStartAtZero: הימים מתחילים ב-0
+      labelSymbol: 'סימן:'
+      labelMeaning: 'משמעות:'
+      labelExample: 'דוגמה:'
+      labelEquivalent: 'שקול ל:'
+      symbols: סימנים
+      aliases: כינויים
+      fieldDiagram: |-
+        ┌──────────── [אופציונלי] שניות (0 - 59)
+        │ ┌────────── דקה (0 - 59)
+        │ │ ┌──────── שעה (0 - 23)
+        │ │ │ ┌────── יום בחודש (1 - 31)
+        │ │ │ │ ┌──── חודש (1 - 12) או jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── יום בשבוע (0 - 6, ראשון=0) או sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * command
+  http-status-codes:
+    title: קודי מצב HTTP
+    description: רשימת כל קודי המצב של HTTP, שמם ומשמעותם.
+    ui:
+      searchResults: תוצאות חיפוש
+      searchPlaceholder: חיפוש מצב http...
+      copiedTooltip: הועתק!
+      clickToCopy: לחצו להעתקת קוד המצב
+      copiedLabel: הועתק
+  sql-prettify:
+    title: עיצוב ושיפור קריאות של SQL
+    description: עיצוב ושיפור קריאות של שאילתות SQL ברשת (תומך בדיאלקטים שונים של SQL).
+    ui:
+      dialectLabel: דיאלקט
+      keywordCaseLabel: רישיות מילות מפתח
+      indentStyleLabel: סגנון הזחה
+      yourSqlQueryLabel: שאילתת ה-SQL שלכם
+      sqlQueryPlaceholder: הדביקו כאן את שאילתת ה-SQL...
+      prettifiedQueryLabel: גרסה מעוצבת של השאילתה שלכם
+      keywordCaseUpper: אותיות רישיות
+      keywordCaseLower: אותיות קטנות
+      keywordCasePreserve: שימור
+      indentStyleStandard: רגיל
+      indentStyleTabularLeft: טבלאי משמאל
+      indentStyleTabularRight: טבלאי מימין
+  git-memo:
+    title: דף עזר ל-Git
+    description: עזר מהיר לפקודות ולתהליכי העבודה הנפוצים ביותר ב-Git.
+  encryption:
+    title: הצפנה / פענוח טקסט
+    description: הצפנת טקסט גלוי ופענוח טקסט מוצפן באמצעות אלגוריתמי הצפנה כמו AES, TripleDES, Rabbit או RC4.
+    ui:
+      decryptError: לא ניתן לפענח את הטקסט שלכם
+      encryptTitle: הצפנה
+      decryptTitle: פענוח
+      yourText: הטקסט שלכם
+      yourSecretKey: המפתח הסודי שלכם
+      algorithm: אלגוריתם
+      encryptedOutput: פלט מוצפן
+      yourEncryptedText: הטקסט המוצפן שלכם
+      decryptedOutput: פלט מפוענח
+      encryptPlaceholder: המחרוזת להצפנה
+      decryptPlaceholder: הטקסט המוצפן לפענוח
+      secretKeyPlaceholder: מפתח סודי...
+  yaml-prettify:
+    title: עיצוב ושיפור קריאות של YAML
+    description: שיפור קריאות של מחרוזת YAML לפורמט ידידותי וקריא לאדם.
+  roman-numeral-converter:
+    title: ממיר ספרות רומיות
+    description: המרת ספרות רומיות למספרים והמרת מספרים לספרות רומיות.
+    ui:
+      converterTitle: ממיר
+      arabicSideLabel: ערבית
+      romanSideLabel: ספרה רומית
+      arabicRangeError: חייב להיות בין {min} ל-{max}
+      invalidRoman: ספרה רומית לא תקינה
+      copied: הועתק
+      copy: העתקה
+      romanCopiedToast: הספרה הרומית הועתקה
+      arabicCopiedToast: המספר הערבי הועתק
+  hmac-generator:
+    title: מחולל Hmac
+    description: חישוב קוד אימות הודעה מבוסס גיבוב (HMAC) באמצעות מפתח סודי ופונקציית הגיבוב המועדפת עליכם.
+    ui:
+      encodingBinary: בינארי (בסיס 2)
+      encodingHex: הקסדצימלי (בסיס 16)
+      copied: ה-HMAC הועתק ללוח
+      plainText: טקסט גלוי
+      secretKey: מפתח סודי
+      hashingFunction: פונקציית גיבוב
+      outputEncoding: קידוד הפלט
+      hmacOutput: פלט HMAC
+      plainTextPlaceholder: טקסט גלוי לחישוב הגיבוב...
+      secretKeyPlaceholder: הזינו את המפתח הסודי...
+      clear: ניקוי
+      copyHmac: העתקת HMAC
+  bip39-generator:
+    title: מחולל ביטויי סיסמה BIP39
+    description: יצירת ביטוי סיסמה BIP39 ממנמוניקה קיימת או אקראית, או קבלת המנמוניקה מתוך ביטוי הסיסמה.
+    ui:
+      languageEnglish: אנגלית
+      languageChineseSimplified: סינית פשוטה
+      languageChineseTraditional: סינית מסורתית
+      languageCzech: צ'כית
+      languageFrench: צרפתית
+      languageItalian: איטלקית
+      languageJapanese: יפנית
+      languageKorean: קוריאנית
+      languagePortuguese: פורטוגזית
+      languageSpanish: ספרדית
+      entropyLengthError: אורך האנטרופיה חייב להיות >= 16, <= 32 ומכפלה של 4
+      entropyHexError: האנטרופיה חייבת להיות מחרוזת הקסדצימלית
+      invalidMnemonic: מנמוניקה לא תקינה
+      entropyCopied: האנטרופיה הועתקה ללוח
+      passphraseCopied: ביטוי הסיסמה הועתק ללוח
+      languageLabel: שפה
+      entropyHeading: אנטרופיה (SEED)
+      entropyPlaceholder: אנטרופיה ב-hex...
+      regenerate: יצירה מחדש
+      copyEntropy: העתקת אנטרופיה
+      passphraseHeading: ביטוי סיסמה (מנמוניקה)
+      passphrasePlaceholder: מילות המנמוניקה...
+      copyPassphrase: העתקת ביטוי הסיסמה
+  base64-file-converter:
+    title: ממיר קבצים ל-Base64
+    description: המרת מחרוזת, קובץ או תמונה לייצוג base64 שלהם.
+    ui:
+      copiedToClipboard: מחרוזת ה-Base64 הועתקה ללוח
+      base64ToFileTitle: BASE64 לקובץ
+      fileNameLabel: שם קובץ
+      fileNamePlaceholder: שם קובץ להורדה
+      extensionLabel: סיומת
+      extensionPlaceholder: סיומת
+      base64StringLabel: מחרוזת BASE64
+      base64InputPlaceholder: הדביקו כאן את מחרוזת ה-base64 של הקובץ...
+      invalidBase64: מחרוזת base64 לא תקינה
+      previewImage: תצוגה מקדימה של התמונה
+      downloadFile: הורדת קובץ
+      fileToBase64Title: קובץ ל-BASE64
+      dropHint: גררו ושחררו קובץ כאן, או לחצו כדי לבחור
+      fileInBase64Label: הקובץ ב-BASE64
+      fileOutputPlaceholder: הקובץ ב-base64 יופיע כאן
+      copied: הועתק!
+      copyBase64: העתקת base64
+  base64-string-converter:
+    title: מקודד/מפענח מחרוזות Base64
+    description: קידוד ופענוח פשוטים של מחרוזות לייצוג base64 שלהן.
+    ui:
+      base64CopiedToClipboard: מחרוזת ה-Base64 הועתקה ללוח
+      stringCopiedToClipboard: המחרוזת הועתקה ללוח
+      stringToBase64Title: מחרוזת ל-BASE64
+      encodingLabel: קידוד
+      standard: רגיל
+      urlSafe: בטוח ל-URL
+      stringToEncodeLabel: מחרוזת לקידוד
+      stringInputPlaceholder: הדביקו כאן את המחרוזת...
+      base64OutputLabel: פלט BASE64
+      base64OutputPlaceholder: קידוד ה-base64 של המחרוזת יופיע כאן
+      copied: הועתק!
+      copyBase64: העתקת base64
+      base64ToStringTitle: BASE64 למחרוזת
+      base64ToDecodeLabel: מחרוזת BASE64 לפענוח
+      base64InputPlaceholder: מחרוזת ה-base64 שלכם...
+      invalidBase64: מחרוזת base64 לא תקינה
+      decodedStringLabel: מחרוזת מפוענחת
+      decodedOutputPlaceholder: המחרוזת המפוענחת תופיע כאן
+      copyDecodedString: העתקת המחרוזת המפוענחת
+  math-evaluator:
+    title: מחשבון ביטויים מתמטיים
+    description: מחשבון להערכת ביטויים מתמטיים. אפשר להשתמש בפונקציות כמו sqrt, cos, sin, abs ועוד.
+    ui:
+      placeholder: 'הביטוי המתמטי שלכם (לדוגמה: 2*sqrt(6) )...'
+      result: תוצאה
+  url-parser:
+    title: מפרק כתובות URL
+    description: פירוק כתובת URL לחלקיה (פרוטוקול, מקור, פרמטרים, יציאה, שם משתמש וסיסמה, ...)
+    ui:
+      sectionHost: מארח
+      protocol: פרוטוקול
+      hostname: שם מארח
+      port: יציאה
+      sectionAuthentication: אימות
+      username: שם משתמש
+      password: סיסמה
+      sectionPath: נתיב
+      pathname: שם נתיב
+      search: חיפוש
+      hash: Hash
+      urlTitle: URL
+      invalidUrl: URL לא תקין
+      params: פרמטרים
+      emptyHint: הזינו URL למעלה כדי לפרק אותו
+  phone-parser-and-formatter:
+    title: מפרק מספרי טלפון
+    description: פירוק ועיצוב של מספרי טלפון. זיהוי מדינה, אימות והצגה בפורמטים בינלאומי, מקומי, E.164 ו-RFC3966.
+    ui:
+      invalidPhoneNumber: מספר טלפון לא תקין
+      sectionLocation: מיקום
+      countryCode: קוד מדינה
+      country: מדינה
+      callingCode: קידומת חיוג
+      sectionValidation: אימות
+      isValid: האם תקין?
+      yes: כן
+      no: לא
+      isPossible: האם אפשרי?
+      type: סוג
+      unknown: לא ידוע
+      sectionFormats: פורמטים
+      international: בינלאומי
+      national: מקומי
+      defaultCountry: מדינת ברירת מחדל
+      phoneNumber: מספר טלפון
+      emptyStatePrompt: הזינו מספר טלפון למעלה כדי לפרק אותו
+  user-agent-parser:
+    title: מפרק User-agent
+    description: זיהוי ופירוק של הדפדפן, המנוע, מערכת ההפעלה, המעבד וסוג/דגם המכשיר ממחרוזת user-agent.
+    ui:
+      sectionBrowser: דפדפן
+      sectionEngine: מנוע
+      sectionOs: מערכת הפעלה
+      sectionDevice: מכשיר
+      sectionCpu: מעבד
+      name: שם
+      version: גרסה
+      model: דגם
+      type: סוג
+      vendor: יצרן
+      architecture: ארכיטקטורה
+      userAgentString: מחרוזת USER AGENT
+      placeholder: הדביקו כאן את ה-user-agent שלכם...
+      unknown: לא ידוע
+      error: שגיאה
+      parseError: לא ניתן לפרק את מחרוזת ה-user agent
+  case-converter:
+    title: ממיר רישיות
+    description: שינוי רישיות האותיות של מחרוזת ובחירה בין פורמטים שונים
+    ui:
+      inputPlaceholder: המחרוזת שלכם...
+      output: פלט
+  html-entities:
+    title: מילוט ישויות HTML
+    description: מילוט או ביטול מילוט של ישויות HTML (החלפת תווים כמו <,>, &, " ו-\' בגרסת ה-HTML שלהם)
+    ui:
+      yourString: המחרוזת שלכם
+      escapePlaceholder: המחרוזת למילוט...
+      escapedOutput: פלט ממולט
+      copied: הועתק
+      copy: העתקה
+      yourEscapedString: המחרוזת הממולטת שלכם
+      unescapePlaceholder: המחרוזת לביטול מילוט...
+      unescapedOutput: פלט לאחר ביטול מילוט
+  json-prettify:
+    title: עיצוב ושיפור קריאות של JSON
+    description: שיפור קריאות של מחרוזת JSON לפורמט ידידותי וקריא לאדם.
+  docker-run-to-docker-compose-converter:
+    title: ממיר Docker run ל-Docker compose
+    description: הופך פקודות "docker run" לקובצי docker-compose!
+  mac-address-lookup:
+    title: חיפוש כתובת MAC
+    description: מציאת היצרן של מכשיר לפי כתובת ה-MAC שלו.
+    ui:
+      macAddressLabel: כתובת MAC
+      copiedTooltip: הועתק!
+      copyTooltip: לחצו להעתקת פרטי היצרן
+      copiedTitle: ✓ הועתק
+      vendorInfoTitle: פרטי יצרן
+      unknownVendor: יצרן לא ידוע לכתובת הזו
+  lorem-ipsum-generator:
+    title: מחולל Lorem ipsum
+    description: יצירת טקסט מציין מקום מסוג lorem ipsum לדוגמאות ולעבודות עיצוב.
+    ui:
+      copiedMessage: טקסט ה-Lorem ipsum הועתק ללוח
+      paragraphs: פסקאות
+      sentencesPerParagraph: משפטים / פסקה
+      wordsPerSentence: מילים / משפט
+      startWithLoremIpsum: התחלה ב-lorem ipsum
+      asHtml: כ-HTML
+      output: פלט
+      wordCount: '{count} מילים'
+      charCount: '{count} תווים'
+      copy: העתקה
+      refresh: רענון
+  qrcode-generator:
+    title: מחולל קודי QR
+    description: יצירה והורדה של קודי QR עבור כתובות URL, טקסט רגיל או פרטי התחברות לרשת Wi-Fi. ערכות נושא של מסוף, קלאסית וצבעים מותאמים אישית, עם תיקון שגיאות הניתן להגדרה.
+  signature-creator:
+    title: יוצר חתימות
+    description: ציירו חתימה בכתב יד על הקנבס וייצאו אותה כ-PNG שקוף. או העלו כל תמונה והסירו את הרקע שלה בלחיצה אחת באמצעות בינה מלאכותית במכשיר.
+    ui:
+      drawSignatureTab: ציור חתימה
+      removeBackgroundTab: הסרת רקע
+      inkColorLabel: צבע דיו
+      strokeWeightLabel: עובי קו
+      actionsLabel: פעולות
+      undoButton: ↩ ביטול
+      clearButton: ✕ ניקוי
+      downloadTransparentPng: ↓ הורדת PNG שקוף
+      uploadImageLabel: העלאת תמונה
+      dropzoneText: שחררו תמונה כאן או לחצו כדי לעיין
+      dropzoneHint: PNG, JPG, WEBP
+      imageLoadedLabel: התמונה נטענה
+      removeButton: ✕ הסרה
+      removeBackgroundButton: ⚡ הסרת רקע
+      exportLabel: ייצוא
+      downloadNoBgPng: ↓ הורדת PNG (ללא רקע)
+      originalLabel: מקור
+      resultLabel: תוצאה
+      uploadPrompt: העלו תמונה כדי להתחיל
+      originalAlt: מקור
+      resultAlt: תוצאה לאחר הסרת הרקע
+      loadingModelStatus: טוען את מודל הבינה המלאכותית...
+      removingBackgroundStatus: מסיר רקע...
+      processingPercentStatus: מעבד... {pct}%
+      downloadingModelPercentStatus: מוריד את המודל... {pct}%
+      removeBackgroundFailedStatus: הסרת הרקע נכשלה. נסו תמונה אחרת.
+  xml-formatter:
+    title: מעצב XML
+    description: שיפור קריאות של מחרוזת XML לפורמט ידידותי וקריא לאדם.
+    ui:
+      invalidXml: ה-XML שסופק אינו תקין.
+      collapse: כיווץ
+      indentSize: גודל הזחה
+      inputLabel: ה-XML שלכם
+      inputPlaceholder: הדביקו כאן את ה-XML...
+      outputLabel: XML מעוצב מה-XML שלכם
+  temperature-converter:
+    title: ממיר טמפרטורות
+    description: המרות טמפרטורה במעלות עבור קלווין, צלזיוס, פרנהייט, רנקין, דליל, ניוטון, רֵאוֹמיר ורמר.
+    ui:
+      kelvin: קלווין
+      celsius: צלזיוס
+      fahrenheit: פרנהייט
+      rankine: רנקין
+      delisle: דליל
+      newton: ניוטון
+      reaumur: רֵאוֹמיר
+      romer: רמר
+  chmod-calculator:
+    title: מחשבון Chmod
+    description: חישוב הרשאות ופקודות chmod באמצעות מחשבון chmod ברשת.
+    ui:
+      read: קריאה
+      write: כתיבה
+      execute: הרצה
+      owner: בעלים
+      group: קבוצה
+      public: ציבור
+      commandCopied: פקודת chmod הועתקה
+      copyCommand: העתקת הפקודה
+  rsa-key-pair-generator:
+    title: מחולל זוגות מפתחות RSA
+    description: יצירת זוג מפתחות RSA אקראי חדש, פרטי וציבורי, בפורמט אישור pem.
+    ui:
+      bitsRangeError: מספר הביטים חייב להיות בין 256 ל-16384 ומכפלה של 8
+      bitsLabel: ביטים
+      refreshButton: רענון זוג המפתחות
+      publicKeyTitle: מפתח ציבורי
+      copyPublicKeyTitle: העתקת המפתח הציבורי
+      copy: העתקה
+      generating: יוצר...
+      privateKeyTitle: מפתח פרטי
+      copyPrivateKeyTitle: העתקת המפתח הפרטי
+      publicKeyCopiedToast: המפתח הציבורי הועתק
+      privateKeyCopiedToast: המפתח הפרטי הועתק
+  html-wysiwyg-editor:
+    title: עורך HTML בשיטת WYSIWYG
+    description: עורך HTML עשיר בתכונות בשיטת WYSIWYG ברשת, שיוצר מיד את קוד המקור של התוכן.
+    ui:
+      bold: מודגש
+      italic: נטוי
+      strike: קו חוצה
+      inlineCode: קוד בתוך השורה
+      heading1: כותרת 1
+      heading2: כותרת 2
+      heading3: כותרת 3
+      heading4: כותרת 4
+      bulletList: רשימת תבליטים
+      orderedList: רשימה ממוספרת
+      codeBlock: בלוק קוד
+      blockquote: ציטוט
+      hardBreak: מעבר שורה קשיח
+      clearFormat: ניקוי עיצוב
+      undo: ביטול
+      redo: ביצוע חוזר
+  json-diff:
+    title: השוואת JSON
+    description: השוואה בין שני אובייקטי JSON וקבלת ההבדלים ביניהם.
+    ui:
+      onlyShowDifferences: הצגת הבדלים בלבד
+      jsonsAreTheSame: ה-JSON-ים שסופקו זהים
+      firstJsonTitle: ה-JSON הראשון שלכם
+      firstJsonPlaceholder: הדביקו כאן את ה-JSON הראשון...
+      invalidJson: פורמט JSON לא תקין
+      secondJsonTitle: ה-JSON להשוואה
+      secondJsonPlaceholder: הדביקו כאן את ה-JSON להשוואה...
+  jwt-parser:
+    title: מפרק JWT
+    description: פירוק ופענוח של JSON Web Token (jwt) והצגת התוכן שלו.
+    ui:
+      header: כותרת
+      payload: מטען
+      jwtToDecodeTitle: JWT לפענוח
+      tokenPlaceholder: הדביקו כאן את האסימון...
+      invalidJwt: JWT לא תקין
+  date-converter:
+    title: ממיר תאריך ושעה
+    description: המרת תאריך ושעה לפורמטים השונים
+  ipv4-subnet-calculator:
+    title: מחשבון תת-רשתות IPv4
+    description: פירוק בלוקי CIDR של IPv4 וקבלת כל המידע שצריך על תת-הרשת שלכם.
+    ui:
+      invalidAddress: לא ניתן לפרק את הכתובת הזו, בדקו את הפורמט
+      netmask: מסכת רשת
+      networkAddress: כתובת רשת
+      networkMask: מסכת רשת
+      networkMaskBinary: מסכת רשת בבינארי
+      cidrNotation: סימון CIDR
+      wildcardMask: מסכת Wildcard
+      networkSize: גודל הרשת
+      firstAddress: כתובת ראשונה
+      lastAddress: כתובת אחרונה
+      broadcastAddress: כתובת שידור (Broadcast)
+      noBroadcast: אין כתובת שידור עם המסכה הזו
+      ipClass: מחלקת IP
+      unknownClassType: סוג מחלקה לא ידוע
+      decimal: עשרוני
+      hexadecimal: הקסדצימלי
+      binary: בינארי
+      ipv6Short: IPv6 (קצר)
+      inputLabel: כתובת IPv4 עם מסכה או בלעדיה
+      bitMap: מפת ביטים
+      network: רשת
+      host: מארח
+      setPrefix: הגדרת תחילית ל-/{prefix}
+      networkTag: רשת
+      broadcastTag: שידור
+      hostsCount: '{count} מארחים'
+      privateIp: IP פרטי
+      publicIp: IP ציבורי
+      subnetDetail: פרטי תת-רשת
+      subnetInfo: מידע על תת-הרשת
+      addressRepresentations: ייצוגי כתובת
+      copy: העתקה
+      enterValidIpv4: הזינו כתובת IPv4 תקינה כדי לראות ייצוגים
+      previousBlock: הבלוק הקודם
+      nextBlock: הבלוק הבא
+      collapseCheatSheet: כיווץ דף העזר
+      subnetCheatSheet: דף עזר לתת-רשתות
+  og-meta-generator:
+    title: מחולל מטא Open graph
+    description: יצירת תגי מטא של open-graph ורשתות חברתיות ב-HTML לאתר שלכם.
+  ipv6-ula-generator:
+    title: מחולל IPv6 ULA
+    description: יצירת כתובות IP מקומיות ולא ניתנות לניתוב משלכם עבור הרשת שלכם, בהתאם ל-RFC4193.
+    ui:
+      ipv6Ula: IPv6 ULA
+      firstRoutable: הראשונה הניתנת לניתוב
+      lastRoutable: האחרונה הניתנת לניתוב
+      infoAlert: משתמש בחותמת הזמן הנוכחית + כתובת MAC, מגובבים ב-SHA1. 40 הביטים הנמוכים יוצרים את ה-global ID לפי RFC 4193.
+      macAddress: כתובת MAC
+      output: פלט
+      copied: הועתק!
+      copy: העתקה
+  hash-text:
+    title: גיבוב טקסט
+    description: גיבוב טקסט באמצעות MD5, SHA1, SHA256, SHA512, SHA3, RIPEMD160 ועוד.
+    ui:
+      encodingBinary: בינארי (בסיס 2)
+      encodingHex: הקסדצימלי (בסיס 16)
+      encodingBase64: Base64 (בסיס 64)
+      encodingBase64url: Base64url (בסיס 64 בטוח ל-URL)
+      inputPlaceholder: המחרוזת שלכם לגיבוב...
+      encoding: קידוד
+      output: פלט
+  json-to-toml:
+    title: JSON ל-TOML
+    description: פירוק והמרה של JSON ל-TOML.
+  device-information:
+    title: מידע על המכשיר
+    description: קבלת מידע על המכשיר הנוכחי שלכם (גודל מסך, pixel-ratio, user agent, ...)
+    ui:
+      screen: מסך
+      hardware: חומרה
+      network: רשת
+      browser: דפדפן
+      screenSize: גודל מסך
+      windowSize: גודל חלון
+      pixelRatio: יחס פיקסלים
+      colorDepth: עומק צבע
+      orientation: כיוון
+      orientationAngle: זווית כיוון
+      touchPoints: נקודות מגע
+      cpuCores: ליבות מעבד
+      deviceMemory: זיכרון המכשיר
+      platform: פלטפורמה
+      online: מחובר
+      connectionType: סוג חיבור
+      downlinkSpeed: מהירות הורדה
+      roundTripTime: זמן הלוך ושוב
+      dataSaver: חיסכון בנתונים
+      vendor: יצרן
+      languages: שפות
+      cookiesEnabled: עוגיות מופעלות
+      pdfViewer: מציג PDF
+      doNotTrack: Do Not Track
+      userAgent: User agent
+      maxTouchPoints: '{count} לכל היותר'
+      none: אין
+      logicalCores: '{count} ליבות לוגיות'
+      yes: כן
+      no: לא
+      enabled: מופעל
+      disabled: מושבת
+      supported: נתמך
+      notSupported: לא נתמך
+      notSet: לא הוגדר
+  pdf-signature-checker:
+    title: בודק חתימות PDF
+    description: אימות החתימות של קובץ PDF. קובץ PDF חתום מכיל חתימה אחת או יותר שבעזרתן אפשר לקבוע אם תוכן הקובץ שונה מאז החתימה.
+    ui:
+      tableHeaderValidityPeriod: תקופת תוקף
+      tableHeaderIssuedBy: הונפק על ידי
+      tableHeaderIssuedTo: הונפק עבור
+      tableHeaderPemCertificate: אישור PEM
+      notBefore: לא לפני
+      notAfter: לא אחרי
+      commonName: שם נפוץ
+      organizationName: שם הארגון
+      countryName: שם המדינה
+      localityName: שם היישוב
+      organizationalUnitName: שם היחידה הארגונית
+      stateOrProvinceName: שם המדינה או המחוז
+      viewPemCert: הצגת אישור PEM
+      uploadPrompt: גררו ושחררו כאן קובץ PDF, או לחצו כדי לבחור קובץ
+      noSignaturesFound: לא נמצאו חתימות בקובץ שסופק.
+      signatureCertificatesLabel: 'אישורי חתימה {number} :'
+  json-minify:
+    title: כיווץ JSON
+    description: כיווץ ודחיסה של ה-JSON שלכם באמצעות הסרת רווחים מיותרים.
+    ui:
+      invalidJson: ה-JSON שסופק אינו תקין.
+      inputLabel: ה-JSON הגולמי שלכם
+      inputPlaceholder: הדביקו כאן את ה-JSON הגולמי...
+      outputLabel: גרסה מכווצת של ה-JSON שלכם
+  ulid-generator:
+    title: מחולל ULID
+    description: יצירת מזהים אקראיים ייחודיים גלובלית וניתנים למיון לקסיקוגרפי (ULID).
+    ui:
+      copiedMessage: ה-ULID-ים הועתקו ללוח
+      quantity: כמות
+      format: פורמט
+      formatRaw: גולמי
+      formatJson: JSON
+      output: פלט
+      copy: העתקה
+      refresh: רענון
+  base-converter:
+    title: ממיר בסיסים למספרים שלמים
+    description: המרת מספר בין בסיסים שונים (עשרוני, הקסדצימלי, בינארי, אוקטלי, base64, ...)
+  uuid-generator:
+    title: מחולל UUID
+    description: יצירת UUID אקראיים (v1 ו-v4) ובדיקת המבנה שלהם.
+    ui:
+      copiedMessage: ה-UUID-ים הועתקו ללוח
+      version: גרסה
+      quantity: כמות
+      namespacePreset: מרחב שמות מוכן
+      namespaceUuid: UUID של מרחב השמות
+      invalidUuid: UUID לא תקין
+      name: שם
+      namePlaceholder: שם לגיבוב...
+      output: פלט
+      copy: העתקה
+      refresh: רענון
+  ipv4-address-converter:
+    title: ממיר כתובות IPv4
+    description: המרת כתובת IP לייצוג עשרוני, בינארי, הקסדצימלי ואפילו לייצוג IPv6 שלה.
+    ui:
+      decimal: עשרוני
+      hexadecimal: הקסדצימלי
+      binary: בינארי
+      ipv6Short: IPv6 (קצר)
+      invalidIpv4: כתובת ipv4 לא תקינה
+      ipv4Address: כתובת IPv4
+      output: פלט
+      copied: הועתק!
+      copy: העתקה
+  text-statistics:
+    title: סטטיסטיקות טקסט
+    description: 'קבלת מידע על טקסט: מספר התווים, מספר המילים, הגודל בבתים, ...'
+    ui:
+      textPlaceholder: הטקסט שלכם...
+      characterCount: מספר תווים
+      wordCount: מספר מילים
+      lineCount: מספר שורות
+      byteSize: גודל בבתים
+  text-to-nato-alphabet:
+    title: טקסט לא"ב הפונטי של NATO
+    description: המרת טקסט לא"ב הפונטי של NATO לצורך העברה בעל פה.
+    ui:
+      yourText: הטקסט שלכם
+      inputPlaceholder: למשל Hello world
+      natoPhonetic: NATO פונטי
+      copied: הועתק
+      copyAll: העתקת הכול
+      natoStringCopied: מחרוזת NATO הועתקה.
+  ipv4-range-expander:
+    title: מרחיב טווחי IPv4
+    description: בהינתן כתובת IPv4 ראשונה ואחרונה, הכלי הזה מחשב תת-רשת IPv4 תקינה יחד עם סימון ה-CIDR שלה.
+    ui:
+      startAddress: כתובת התחלה
+      endAddress: כתובת סיום
+      addressesInRange: כתובות בטווח
+      invalidIpv4: כתובת ipv4 לא תקינה
+      invalidCombinationTitle: שילוב לא תקין של כתובות IPv4 להתחלה ולסיום
+      invalidCombinationDescription: כתובת ה-IPv4 של הסיום נמוכה מכתובת ה-IPv4 של ההתחלה. זה לא תקין ולא ניתן היה לחשב תוצאה.
+      switchStartEnd: החלפה בין כתובת ההתחלה לכתובת הסיום של IPv4
+      result: תוצאה
+      copied: הועתק!
+      copyResult: העתקת התוצאה
+  text-diff:
+    title: השוואת טקסטים
+    description: השוואה בין שני טקסטים וראיית ההבדלים ביניהם.
+  otp-generator:
+    title: מחולל קודי OTP
+    description: יצירה ואימות של OTP מבוסס זמן (סיסמה חד-פעמית) לאימות רב-גורמי.
+  text-to-binary:
+    title: טקסט לבינארי של ASCII
+    description: המרת טקסט לייצוג הבינארי שלו ב-ASCII ולהפך.
+    ui:
+      textCopied: הטקסט הועתק
+      binaryCopied: הבינארי הועתק
+      panelTitle: טקסט ↔ בינארי של ASCII
+      textLabel: טקסט
+      binaryLabel: בינארי
+      copied: הועתק
+      copy: העתקה
+      textPlaceholder: למשל Hello world
+      invalidBinary: חייב להיות בינארי תקין של ASCII (מכפלות של 8 ביטים)
+  ascii-word-art:
+    title: מחולל אמנות מילים ב-ASCII
+    description: יצירת טקסט אמנותי ב-ASCII בעזרת גופנים וסגנונות רבים.
+  killer-scripts:
+    title: Killer Scripts
+    description: סקריפטים של PowerShell לניהול Windows ולעבודת שטח ב-MSP.
+    ui:
+      loadError: טעינת הסקריפטים מ-GitHub נכשלה. בדקו את החיבור או נסו שוב.
+      retry: ניסיון חוזר
+      copyCommand: העתקת הפקודה
+      copied: הועתק!
+      copy: העתקה
+      infoCopySuffix: מעתיק ללוח שורת פקודה אחת שמורידה ומריצה את הסקריפט ישירות ב-PowerShell.
+      infoDownloadPrefix: הכפתור
+      infoDownloadMiddle: שומר את הקובץ
+      infoDownloadSuffix: במחשב שלכם לשימוש ידני.
+      license: הסקריפטים חינמיים ובקוד פתוח ברישיון MIT.
+  powershell-builder:
+    title: בונה פקודות PowerShell
+    description: בחרו cmdlet, מלאו את הפרמטרים והעתיקו את פקודת ה-PowerShell המוכנה.
+  group-policy-reference:
+    title: מדריך Group Policy
+    description: חיפוש הגדרות Group Policy נפוצות של Windows לפי שם, נתיב GPO, מפתח רישום או תיאור.
+    ui:
+      searchPlaceholder: חיפוש מדיניות, נתיבים, מפתחות רישום...
+      copied: הועתק!
+      clickToCopyRegistry: לחצו להעתקת מפתח הרישום
+      copiedShort: הועתק
+      default: ברירת מחדל
+      recommended: מומלץ
+  windows-event-lookup:
+    title: חיפוש אירועי Windows
+    description: חיפוש מזהי אירועים של Windows עם תיאורים, רמות חומרה וגורמים נפוצים.
+    ui:
+      searchResults: תוצאות חיפוש
+      searchPlaceholder: חיפוש לפי מזהה אירוע, שם או תיאור...
+      copied: הועתק!
+      clickToCopyEventId: לחצו להעתקת מזהה האירוע
+      copiedShort: הועתק
+  m365-sku-decoder:
+    title: מפענח SKU של רישיונות M365
+    description: פענוח מחרוזות SKU ו-GUID של רישיונות Microsoft 365 לשמות המוצרים שלהם.
+    ui:
+      searchPlaceholder: חיפוש לפי שם SKU, מזהה מחרוזת או תיאור...
+      copied: הועתק!
+      clickToCopy: לחצו להעתקת מזהה המחרוזת
+      copiedMark: ✓ הועתק
+  windows-error-codes:
+    title: חיפוש קודי שגיאה של Windows
+    description: חיפוש קודי שגיאה של Windows לפי הקסדצימלי או עשרוני, כולל שגיאות מערכת, קודי עצירה של BSOD, WMI, RPC, שגיאות מתקין MSI ועוד.
+    ui:
+      searchResults: תוצאות חיפוש
+      searchPlaceholder: חיפוש לפי קוד הקסדצימלי, שם שגיאה או תיאור...
+      copied: הועתק!
+      clickToCopy: לחצו להעתקת הקוד ההקסדצימלי
+      copiedShort: הועתק
+      decimal: עשרוני {decimal}
+  exchange-ndr-lookup:
+    title: חיפוש NDR של Exchange
+    description: חיפוש קודי החזרה של Exchange ו-M365 עם הסבר בשפה פשוטה על הסיבה והפתרון.
+    ui:
+      searchResults: תוצאות חיפוש
+      searchPlaceholder: חיפוש לפי קוד NDR, שם שגיאה, סיבה או פתרון...
+      copied: הועתק!
+      clickToCopy: לחצו להעתקת קוד ה-NDR
+      copiedShort: הועתק
+      cause: סיבה
+      fix: פתרון
+  safelink-decoder:
+    title: מפענח Safelink של Outlook
+    description: פריסת קישורי SafeLinks של Microsoft Defender כדי לחשוף את כתובת היעד המקורית.
+  port-protocol-reference:
+    title: מדריך יציאות ופרוטוקולים
+    description: יציאות ופרוטוקולי רשת נפוצים עם הערות אבטחה וסימון יציאות מסוכנות.
+  cve-lookup:
+    title: חיפוש CVE
+    description: חיפוש CVE ב-NIST NVD לפי מזהה או מילת מפתח. נתונים חיים מ-NVD API.
+    ui:
+      chainedWith: משורשר עם
+      searchThisCve: חיפוש ה-CVE הזה
+      range6m: 6 חודשים
+      range1y: שנה
+      range2y: שנתיים
+      range5y: 5 שנים
+      rangeAll: כל הזמנים
+      noDescription: אין תיאור זמין.
+      fetchError: ההתחברות ל-NVD API נכשלה. בדקו את החיבור.
+      sortNewest: החדשים תחילה
+      sortOldest: הישנים תחילה
+      sortSeverity: החומרה הגבוהה ביותר
+      severityCritical: קריטית
+      severityHigh: גבוהה
+      severityMedium: בינונית
+      severityLow: נמוכה
+      placeholder: מזהה CVE או מילת מפתח (למשל CVE-2021-44228, log4j)
+      searching: מחפש...
+      search: חיפוש
+      hint: חיפוש לפי מזהה CVE, מספר חלקי (למשל 43284), שם נפוץ (למשל log4shell, dirty frag) או מילת מפתח. נתונים חיים מ-NVD ומ-GitHub Advisory Database.
+      noResults: 'לא נמצאו CVE עבור "{query}".'
+      noResultsInRange: 'לא נמצאו CVE עבור "{query}" בטווח התאריכים שנבחר.'
+      noExactMatch: 'לא נמצאה התאמה מדויקת לביטוי בטווח התאריכים שנבחר. שמות נפוצים של פגיעויות (כמו "dirty frag") עשויים שלא להופיע בדיוק כך בתיאורי NVD. נסו במקום זאת מספר CVE חלקי (למשל "43284" מוצא את CVE-2026-43284).'
+      searchAllTime: חיפוש בכל הזמנים
+      showingResults: מוצגות {shown} מתוך {total} תוצאות בסך הכול
+      allSeverities: כל רמות החומרה
+      allYears: כל השנים
+      copied: הועתק!
+      clickToCopyId: לחצו להעתקת מזהה ה-CVE
+      copiedShort: הועתק
+      cveDetail: פרטי CVE
+      published: פורסם
+      modified: עודכן
+      clickToCopy: לחצו להעתקה
+      references: הפניות
+      kevActionDue: 'מועד הפעולה ב-CISA KEV:'
+      cvssMetrics: מדדי CVSS
+      metricAttackVector: וקטור תקיפה
+      metricAttackComplexity: מורכבות התקיפה
+      metricPrivilegesRequired: הרשאות נדרשות
+      metricUserInteraction: אינטראקציית משתמש
+      metricScope: היקף
+      metricConfidentiality: סודיות
+      metricIntegrity: שלמות
+      metricAvailability: זמינות
+  email-dns-checker:
+    title: בודק DNS לדוא"ל
+    description: בדיקת רשומות MX, SPF, DKIM ו-DMARC לכל דומיין. מאמת את הגדרות אימות הדוא"ל ומסמן שגיאות תצורה נפוצות.
+  email-header-parser:
+    title: מפרק כותרות דוא"ל
+    description: הדביקו כותרות דוא"ל גולמיות כדי לחלץ את פרטי השולח, לעקוב אחר שרשרת קפיצות המסירה ולראות את תוצאות האימות של SPF, DKIM ו-DMARC.
+    ui:
+      pasteHint: הדביקו למטה כותרות דוא"ל גולמיות.
+      parseButton: פירוק הכותרות
+      parseAnother: פירוק נוסף
+      messageDetails: פרטי ההודעה
+      senderMismatch: דומיין השולח שונה מדומיין ה-From. ייתכן שזו התחזות או שליחה בהרשאה.
+      deliveryHops: קפיצות מסירה
+      oldestFirst: הישנות ביותר תחילה
+      authResults: תוצאות אימות
+      spamAnalysis: ניתוח ספאם
+      spamScore: ציון ספאם
+      spamStatus: סטטוס ספאם
+  whois-checker:
+    title: חיפוש WHOIS
+    description: חיפוש פרטי הרישום של כל דומיין, כולל הרשם, תאריכי יצירה ופקיעה, שרתי שמות ודגלי סטטוס.
+  ascii-text-drawer:
+    title: מחולל אמנות מילים ב-ASCII
+    description: יצירת טקסט אמנותי ב-ASCII בעזרת גופנים וסגנונות רבים.
+    ui:
+      yourText: הטקסט שלכם
+      textPlaceholder: הטקסט שלכם לציור
+      options: אפשרויות
+      font: גופן
+      searchFonts: חיפוש גופנים...
+      noFontsMatch: אין גופנים תואמים
+      width: רוחב
+      output: פלט אמנות ASCII
+      loadingFont: טוען גופן...
+      error: ההגדרות הנוכחיות גרמו לשגיאה.
+      copied: הועתק!
+      copy: העתקה
+  regex-tester:
+    title: בודק ביטויים רגולריים
+    description: בדיקת הביטויים הרגולריים שלכם על טקסט לדוגמה.
+    ui:
+      regexLabel: 'ביטוי רגולרי לבדיקה:'
+      regexPlaceholder: הזינו את הביטוי הרגולרי לבדיקה
+      globalLabel: גלובלי
+      globalTitle: חיפוש גלובלי
+      ignoreCaseLabel: התעלמות מרישיות
+      ignoreCaseTitle: חיפוש ללא תלות ברישיות
+      multilineLabel: רב-שורות
+      singlelineLabel: שורה אחת
+      singlelineTitle: מאפשר ל-. להתאים גם לתווי שורה חדשה.
+      unicodeLabel: Unicode
+      unicodeTitle: 'Unicode: מתייחס לתבנית כרצף של נקודות קוד Unicode.'
+      unicodeSetsLabel: קבוצות Unicode
+      unicodeSetsTitle: שדרוג של מצב u עם יותר יכולות Unicode.
+      textLabel: 'טקסט להתאמה:'
+      textPlaceholder: הזינו את הטקסט להתאמה
+      regexBarTitle: REGEX
+      matchesBarTitle: התאמות
+      matchIndex: אינדקס
+      matchValue: ערך
+      matchCaptures: לכידות
+      matchGroups: קבוצות
+      noMatch: אין התאמה
+      sampleBarTitle: דוגמה
+      diagramBarTitle: דיאגרמה
+      quickReference: עזר מהיר
+  yaml-converter:
+    title: ממיר YAML
+    description: המרת YAML ל-JSON או ל-TOML.
+    ui:
+      convertTo: 'המרה ל:'
+      inputLabel: ה-YAML שלכם
+      inputPlaceholder: הדביקו כאן את ה-YAML...
+      invalidYaml: ה-YAML שסופק אינו תקין.
+      outputLabel: 'פלט {format}'
+  json-converter:
+    title: ממיר JSON
+    description: המרת JSON ל-YAML או ל-TOML.
+    ui:
+      convertTo: המרה ל
+      yourJson: ה-JSON שלכם
+      pasteJsonPlaceholder: הדביקו כאן את ה-JSON...
+      invalidJson: פורמט JSON לא תקין
+      formatOutput: 'פלט {format}'
+  toml-converter:
+    title: ממיר TOML
+    description: המרת TOML ל-JSON או ל-YAML.
+    ui:
+      convertTo: 'המרה ל:'
+      yourToml: ה-TOML שלכם
+      pastePlaceholder: הדביקו כאן את ה-TOML...
+      invalidToml: ה-TOML שסופק אינו תקין.
+      outputLabel: 'פלט {format}'
+  xml-json-converter:
+    title: ממיר XML ↔ JSON
+    description: ממיר דו-כיווני בין XML ל-JSON. ערכו כל צד והצד השני יתעדכן אוטומטית.
+    ui:
+      invalidXml: XML לא תקין.
+      invalidJson: JSON לא תקין.
+      xmlLabel: XML
+      xmlPlaceholder: הדביקו כאן את ה-XML...
+      jsonLabel: JSON
+      jsonPlaceholder: הדביקו כאן את ה-JSON...
+  markdown-to-html:
+    title: Markdown ל-HTML
+    description: המרת Markdown ל-HTML וייצוא או הדפסה כ-PDF.
+    ui:
+      copiedSuccess: ה-HTML הועתק ללוח!
+      copyFailed: העתקת הטקסט נכשלה.
+      inputLabel: 'ה-Markdown להמרה:'
+      inputPlaceholder: תוכן ה-Markdown שלכם...
+      outputLabel: 'פלט HTML:'
+      copyHtmlButton: העתקת HTML
+      printAsPdfButton: הדפסה כ-PDF
+  killer-pdf:
+    title: KillerPDF
+    description: עורך PDF בקוד פתוח ל-Windows. צפייה, הערות, מיזוג, פיצול, שיטוח, פתיחת קובצי PDF מוגנים בסיסמה, עריכת טקסט, ציור, הדגשה, חתימה והדפסה.
+  killer-bench:
+    title: KillerBench
+    description: "ארגז כלים בקוד פתוח לאבחון ותיקון עבור Windows"
+  killer-scan:
+    title: KillerScan
+    description: סורק רשת מהיר לטכנאי שטח. גילוי באמצעות ARP ו-ping, בדיקת יציאות, חיפוש יצרן וסיווג אוטומטי של מכשירים.
+  killer-shot:
+    title: KillerShot
+    description: 'אלבום צילומי מסך מוצפן וכלי ללכידת מסך. לכדו אזור, חלון או את כל המסכים באמצעות Print Screen, סמנו והסתירו מידע רגיש, ומצאו אותם שוב לפי הטקסט שבתוך התמונה. כשתמונה לא מספיקה, הקליטו את המסך ל-MP4 או ל-GIF.'
+  gif-search:
+    title: חיפוש GIF
+    description: חיפוש ב-Giphy אחר קובצי GIF של תגובות. לחצו על כל תוצאה כדי להעתיק את ה-URL.
+    ui:
+      errorStatus: שגיאה {status}
+      fetchFailed: אחזור ה-GIF-ים נכשל.
+      searchPlaceholder: חיפוש GIF (למשל facepalm, nice work, this is fine)
+      searching: מחפש...
+      search: חיפוש
+      noResults: 'לא נמצאו GIF-ים עבור "{query}".'
+      copied: הועתק!
+      copyUrl: העתקת URL
+      resultsHint: '{count} תוצאות. לחצו להעתקת ה-URL, ואז הדביקו אותו ב-Teams, ב-Telegram או ב-Slack.'
+  killer-shell:
+    title: KillerShell
+    description: מעטפת חינמית למשתמשי קצה מתקדמים. דפדפן קבצים, מסוף ועורך טקסט חולקים חלון אחד, פס לשוניות אחד וערכת מקשים אחת.
+  domain-lookup:
+    title: חיפוש דומיין
+    description: פרטי רישום WHOIS ובדיקות DNS לדוא"ל (MX, SPF, DKIM, DMARC) לכל דומיין בתצוגה אחת.
+    ui:
+      statusDesc:
+        active: הדומיין פעיל ותקין.
+        inactive: הדומיין אינו פעיל.
+        clientDeleteProhibited: הרשם נעל את הדומיין מפני מחיקה.
+        clientTransferProhibited: הרשם נעל את הדומיין מפני העברה לרשם אחר.
+        clientUpdateProhibited: הרשם נעל את הדומיין מפני עדכונים.
+        clientHold: הרשם הקפיא את הדומיין, ולכן ייתכן שה-DNS לא יתפענח.
+        serverDeleteProhibited: הרישום (registry) נעל את הדומיין מפני מחיקה.
+        serverTransferProhibited: הרישום (registry) נעל את הדומיין מפני העברה.
+        serverUpdateProhibited: הרישום (registry) נעל את הדומיין מפני עדכונים.
+        serverHold: הרישום (registry) הקפיא את הדומיין, ולכן ייתכן שה-DNS לא יתפענח.
+        pendingCreate: יצירת הדומיין ממתינה.
+        pendingDelete: הדומיין ממתין למחיקה וייתכן שישוחרר בקרוב.
+        pendingRenew: חידוש הדומיין ממתין.
+        pendingRestore: שחזור הדומיין ממחיקה ממתין.
+        pendingTransfer: העברת הדומיין לרשם אחר ממתינה.
+        pendingUpdate: עדכון הדומיין ממתין.
+        redemptionPeriod: תוקף הדומיין פג והוא בתקופת פדיון. בעל הדומיין עדיין יכול לשחזר אותו.
+        renewPeriod: הדומיין נמצא בתקופת החסד לחידוש לאחר הרישום.
+        autoRenewPeriod: הדומיין נמצא בתקופת החסד לחידוש אוטומטי.
+        transferPeriod: הדומיין נמצא בתקופת החסד להעברה.
+      expiredAlert: תוקף הדומיין הזה פג לפני {days} ימים וייתכן שהוא זמין לרישום.
+      expiresAlert: תוקף הדומיין הזה יפוג בעוד {days} ימים. כדאי לסדר את החידוש בהקדם.
+      expiredTag: פג לפני {days} ימים
+      remainingTag: 'נותרו {days} ימים'
+      registrar: רשם
+      registrarIanaId: מזהה IANA של הרשם
+      created: נוצר
+      updated: עודכן
+      expires: פג תוקף
+      noMx: לא נמצאו רשומות MX.
+      dnsFailed: חיפוש ה-DNS נכשל.
+      noSpf: לא נמצאה רשומת SPF.
+      noDkim: לא נמצאו רשומות DKIM עבור selectors נפוצים. ייתכן שקיימים selectors מותאמים אישית.
+      noDmarc: לא נמצאה רשומת DMARC. הדומיין לא מוגן מפני התחזות.
+      spfPlusAll: 'אזהרה: +all מסוכן כי הוא מאפשר לכל שרת לשלוח דואר בשם הדומיין הזה.'
+      spfNeutralAll: 'אזהרה: ?all הוא ניטרלי ואינו מספק הגנה.'
+      dmarcPNone: 'אזהרה: p=none הוא ניטור בלבד, ללא אכיפה. הודעות דוא"ל לא יידחו.'
+      dmarcNoRua: 'אזהרה: אין כתובת לדוחות מצטברים (rua=). לא תקבלו דוחות DMARC.'
+      pass: עבר
+      fail: נכשל
+      warning: אזהרה
+      checking: בודק...
+      overallPass: כל בדיקות הדוא"ל עברו. הדומיין הזה מוגדר היטב לדוא"ל.
+      overallFail: רשומה קריטית אחת או יותר חסרות. הדומיין הזה עלול להיות חשוף להתחזות.
+      overallWarn: חלק מהרשומות קיימות אך יש בהן בעיות תצורה ששווה לבדוק.
+      rdapHttpError: 'HTTP {status}: ייתכן שהדומיין אינו קיים או שה-TLD אינו נתמך.'
+      lookupFailed: החיפוש נכשל.
+      domainPlaceholder: הזינו דומיין (למשל killertools.net)
+      searching: מחפש...
+      search: חיפוש
+      signed: חתום
+      unsigned: לא חתום
+      delegationSigned: ההאצלה חתומה.
+      dsRecord: '{count} רשומת DS.'
+      dsRecords: '{count} רשומות DS.'
+      keyRecord: '{count} רשומת מפתח.'
+      keyRecords: '{count} רשומות מפתח.'
+      dnssecUnsigned: הדומיין הזה אינו מוגן באמצעות DNSSEC. לא ניתן לאמת קריפטוגרפית את תשובות ה-DNS.
+      status: סטטוס
+      contacts: אנשי קשר
+      remarks: הערות
+      nameservers: שרתי שמות
+      mxRecords: רשומות MX
+      spfRecord: רשומת SPF
+      dkimRecords: רשומות DKIM
+      dmarcRecord: רשומת DMARC
+      role:
+        registrant: בעל הדומיין
+        administrative: מנהלי
+        technical: טכני
+        abuse: ניצול לרעה
+      name: שם
+      organization: ארגון
+      email: דוא"ל
+      phone: טלפון
+  email-record-generator:
+    title: מחולל רשומות דוא"ל
+    description: יצירת רשומות DNS מסוג TXT עבור SPF ו-DMARC. בחרו את ספקי הדואר והמדיניות, והעתיקו את הפלט ישר ל-DNS שלכם.
+    ui:
+      hardFailRecommended: כישלון קשיח, מומלץ
+      softFail: כישלון רך
+      neutralNotRecommended: ניטרלי, לא מומלץ
+      blockFailingMail: חסימת דואר שנכשל
+      sendToSpam: שליחה לספאם
+      monitorOnly: ניטור בלבד
+      relaxedDefault: מקל (ברירת מחדל)
+      strict: מחמיר
+      sameAsMainPolicy: זהה למדיניות הראשית
+      spfRecordTitle: רשומת SPF
+      dmarcRecordTitle: רשומת DMARC
+      spfRecordLocation: רשומת TXT בדומיין השורש שלכם
+      dmarcRecordLocation: רשומת TXT ב-
+      copied: הועתק
+      clickToCopy: לחצו להעתקה
+      lookupWarning: '{count} חיפושי DNS נבחרו; ל-SPF יש מגבלה של 10 חיפושים'
+      mailProviders: ספקי דואר
+      customIps: כתובות IP או טווחים מותאמים (אופציונלי)
+      examplePrefix: למשל
+      enforcement: אכיפה
+      policy: מדיניות
+      subdomainPolicy: מדיניות תת-דומיינים (אופציונלי)
+      policyCoverage: 'כיסוי המדיניות: {percent}%'
+      coverageHint: 'על {percent}% מהדואר שנכשל ייעשה שימוש במדיניות. השתמשו בפחות מ-100% להטמעה הדרגתית.'
+      aggregateReportEmail: דוא"ל לדוח מצטבר (rua)
+      forensicReportEmail: דוא"ל לדוח פורנזי (ruf, אופציונלי)
+      dkimAlignment: יישור DKIM
+      spfAlignment: יישור SPF
+  basic-auth-generator:
+    ui:
+      copied: הכותרת הועתקה ללוח
+      username: שם משתמש
+      usernamePlaceholder: שם המשתמש שלכם...
+      password: סיסמה
+      passwordPlaceholder: הסיסמה שלכם...
+      headerLabel: 'כותרת Authorization:'
+      copyHeader: העתקת הכותרת
+  date-time-converter:
+    ui:
+      formatJsLocaleDateString: מחרוזת תאריך מקומית של JS
+      formatUnixTimestamp: חותמת זמן של Unix
+      formatTimestamp: חותמת זמן
+      formatUtc: פורמט UTC
+      formatExcelDateTime: תאריך/שעה של Excel
+      invalidDateRule: התאריך הזה אינו תקין עבור הפורמט הזה
+      inputPlaceholder: הדביקו מחרוזת תאריך או השאירו ריק לשעון חי...
+      invalidDate: תאריך לא תקין עבור הפורמט הזה
+      output: פלט
+      live: חי
+  integer-base-converter:
+    ui:
+      binary: בינארי
+      octal: אוקטלי
+      decimal: עשרוני
+      hexadecimal: הקסדצימלי
+      base: בסיס
+      output: פלט
+      custom: מותאם אישית
+  json-viewer:
+    ui:
+      invalidJson: ה-JSON שסופק אינו תקין.
+      sortKeys: מיון מפתחות
+      indentSize: גודל הזחה
+      yourRawJson: ה-JSON הגולמי שלכם
+      pasteRawJsonPlaceholder: הדביקו כאן את ה-JSON הגולמי...
+      prettifiedVersion: גרסה מעוצבת של ה-JSON שלכם
+  meta-tag-generator:
+    ui:
+      copiedSuccess: תגי המטא הועתקו!
+      copiedLabel: ✓ הועתק
+      copyButton: העתקה
+      outputTitle: תגי המטא שלכם
+  mime-types:
+    ui:
+      mimeToExtensionTitle: סוג Mime לסיומת
+      mimeToExtensionDescription: גלו אילו סיומות קבצים משויכות לסוג mime
+      mimeTypeSelectPlaceholder: 'בחרו כאן את סוג ה-mime שלכם... (לדוגמה: application/pdf)'
+      extensionsFoundPrefix: סיומות של קבצים עם סוג ה-mime
+      extensionsFoundSuffix: ':'
+      extensionToMimeTitle: סיומת קובץ לסוג Mime
+      extensionToMimeDescription: גלו איזה סוג mime משויך לסיומת קובץ
+      mimeFoundPrefix: סוג mime המשויך לסיומת
+      mimeFoundSuffix: ':'
+      tableMimeTypesHeader: סוגי Mime
+      tableExtensionsHeader: סיומות
+  otpCodeGeneratorAndValidator:
+    ui:
+      secretHexLabel: סוד (hex)
+      epochLabel: Epoch
+      countLabel: מונה
+      paddedHexLabel: Hex מרופד
+      secretLabel: סוד
+      secretPlaceholder: הדביקו את סוד ה-TOTP שלכם...
+      generateNewSecret: יצירת סוד חדש
+      tokenLabel: אסימון
+      copied: ✓ הועתק
+      clickToCopy: לחצו להעתקה
+      nextIn: '>_ הבא בעוד {seconds} שנ'''
+      adjacentTokensLabel: אסימונים סמוכים
+      prevLabel: הקודם
+      nextLabel: הבא
+      detailsLabel: פרטים
+      scanToAuthenticate: '>_ סרקו כדי להזדהות'
+      openKeyUriInNewTab: פתיחת Key URI בלשונית חדשה
+      tokenDisplayPreviousLabel: הקודם
+      tokenDisplayCurrentLabel: OTP נוכחי
+      tokenDisplayNextLabel: הבא
+      copiedExclaim: הועתק !
+      copyPreviousOtp: העתקת ה-OTP הקודם
+      copyCurrentOtp: העתקת ה-OTP הנוכחי
+      copyNextOtp: העתקת ה-OTP הבא
+  passwordStrengthAnalyser:
+    ui:
+      strongLabel: חזקה
+      moderateLabel: בינונית
+      weakLabel: חלשה
+      veryWeakLabel: חלשה מאוד
+      lengthLabel: אורך
+      entropyLabel: אנטרופיה
+      charsetSizeLabel: גודל ערכת התווים
+      scoreDetailLabel: ציון
+      passwordPlaceholder: הזינו סיסמה...
+      hideLabel: הסתרה
+      showLabel: הצגה
+      clearLabel: ניקוי
+      crackTimeSublabel: זמן פיצוח בכוח גס
+      crackTimeNote: החוזק מוערך לפי זמן כוח גס בקצב של מיליארד ניחושים בשנייה. התקפות מילון אינן מודלות.
+  portProtocolReference:
+    ui:
+      searchPlaceholder: חיפוש לפי יציאה, שירות, פרוטוקול או תיאור...
+      allProtocols: הכול
+      dangerousOnly: מסוכנות בלבד
+      showingPorts: מוצגות {count} יציאות
+      copied: הועתק!
+      clickToCopy: לחצו להעתקת מספר היציאה
+      copiedCheck: ✓ הועתק
+      dangerousPill: מסוכנת
+  powershellBuilder:
+    ui:
+      cmdletBrowser: דפדפן cmdlet-ים
+      adminBadge: מנהל
+      cmdletSearchPlaceholder: חיפוש לפי שם, תיאור או מודול...
+      noCmdletsMatch: 'אין cmdlet-ים התואמים ל-"{query}"'
+      generatedCommand: הפקודה שנוצרה
+      copiedCheck: ✓ הועתק!
+      copyCommand: העתקת הפקודה
+      commonExamples: דוגמאות נפוצות
+      selectCmdletPrompt: בחרו cmdlet בצד שמאל כדי להתחיל לבנות את הפקודה.
+      parameters: פרמטרים
+      noParametersNeeded: אין צורך בפרמטרים - ה-cmdlet הזה פועל כפי שהוא.
+      required: חובה
+      separateMultipleValues: הפרידו בין כמה ערכים בפסיקים
+      showFewerParameters: הצגת פחות פרמטרים
+      showMoreParameters: '{count} פרמטרים נוספים'
+      collapseQuickReference: כיווץ העזר המהיר
+      openQuickReference: פתיחת העזר המהיר
+      quickReference: עזר מהיר
+      cheatsheetComparisonOperators: אופרטורי השוואה
+      cheatsheetEqualTo: שווה ל-
+      cheatsheetNotEqualTo: שונה מ-
+      cheatsheetGreaterLessThan: גדול מ- / קטן מ-
+      cheatsheetGreaterLessEqual: גדול או שווה / קטן או שווה
+      cheatsheetStringOperators: אופרטורי מחרוזות
+      cheatsheetWildcardMatch: התאמת תווים כלליים  (* ו-?)
+      cheatsheetWildcardNonMatch: אי-התאמת תווים כלליים
+      cheatsheetRegexMatch: התאמת ביטוי רגולרי
+      cheatsheetRegexNonMatch: אי-התאמת ביטוי רגולרי
+      cheatsheetCollectionContains: האוסף מכיל ערך
+      cheatsheetValueInCollection: הערך נמצא באוסף
+      cheatsheetLogicalOperators: אופרטורים לוגיים
+      cheatsheetBothTrue: שני התנאים חייבים להתקיים
+      cheatsheetEitherTrue: אחד התנאים מתקיים
+      cheatsheetNegateCondition: שלילת תנאי
+      cheatsheetAutomaticVariables: משתנים אוטומטיים
+      cheatsheetCurrentPipelineObject: אובייקט ה-pipeline הנוכחי
+      cheatsheetNullEmptyValue: ערך null / ריק
+      cheatsheetBooleanTrueFalse: בוליאני אמת / שקר
+      cheatsheetLocalComputerName: שם המחשב המקומי
+      cheatsheetCurrentUser: המשתמש המחובר כעת
+      cheatsheetPsVersionInfo: מידע על גרסת PS
+      cheatsheetDateHelpers: עזרי תאריך
+      cheatsheetCurrentDateTime: התאריך והשעה הנוכחיים
+      cheatsheetThirtyDaysAgo: לפני 30 יום
+      cheatsheetThreeMonthsAgo: לפני 3 חודשים
+      cheatsheetParseDateString: פירוק מחרוזת תאריך
+      cheatsheetPipelineTricks: טריקים ב-pipeline
+      cheatsheetLimitFirst10: הגבלה ל-10 התוצאות הראשונות
+      cheatsheetCountSumMinMax: ספירה / סכום / מינימום / מקסימום
+      cheatsheetInteractiveGuiViewer: מציג GUI אינטראקטיבי (מקומי)
+      cheatsheetConvertToJson: המרת הפלט ל-JSON
+      cheatsheetOutputScreenAndFile: פלט למסך וגם לקובץ
+      cheatsheetSuppressErrors: הסתרת שגיאות לא קריטיות
+      cheatsheetRemoteExecution: הרצה מרחוק
+      cheatsheetCmdletsSupportDirectly: cmdlet-ים רבים תומכים בזה ישירות
+      cheatsheetRunViaRemoting: הרצה באמצעות PS Remoting (WinRM)
+      cheatsheetInteractiveRemoteSession: סשן PS מרוחק אינטראקטיבי
+      categories:
+        all: הכול
+        activeDirectory: Active Directory
+        m365Exchange: M365 / Exchange
+        networking: רשתות
+        system: מערכת
+        services: שירותים
+        filesRegistry: קבצים ורישום
+        pipeline: Pipeline
+        bitlocker: BitLocker
+        securityDefender: אבטחה ו-Defender
+        windowsUpdate: Windows Update
+        certificates: אישורים
+        printManagement: ניהול הדפסה
+        diskStorage: דיסק ואחסון
+        fileSharing: שיתוף קבצים
+        groupPolicy: מדיניות קבוצתית
+        dnsServer: שרת DNS
+        dhcpServer: שרת DHCP
+        hyperV: Hyper-V
+        iis: IIS
+        windowsServer: Windows Server
+      wrappedInScriptBlock: ייעטף בבלוק סקריפט
+  qrcode-reader:
+    title: קורא קודי QR
+    description: קריאת קודי QR מתמונה באופן מקומי, עם אזהרות על קישורים והעתקת סיסמאות Wi-Fi.
+    privacy: התמונות והתוכן המפוענח נשארים בדפדפן שלכם. קישורים נפתחים רק כשאתם בוחרים בפתיחה.
+    pick: בחרו או שחררו תמונה של קוד QR
+    reading: קורא קודי QR באופן מקומי...
+    error: לא ניתן לקרוא את התמונה הזו. השתמשו ב-PNG, JPEG, WebP, BMP או GIF עד 40 MB ו-16 מיליון פיקסלים.
+    none: לא נמצאו קודי QR.
+    preview: תמונה עם קווי מתאר של קודי QR
+    copy: העתקה
+    copyPassword: העתקת סיסמה
+    copied: הועתק.
+    copyFailed: ההעתקה נכשלה. בחרו את הטקסט והעתיקו אותו ידנית.
+    open: פתיחה
+    cancel: ביטול
+    confirmTitle: לפתוח את הקישור הזה?
+    warnings:
+      PlainHttp: קישור HTTP לא מוצפן.
+      UnusualPort: יציאת רשת חריגה.
+      RawIp: כתובת IP במקום שם דומיין.
+      UserInfo: מכיל פרטי משתמש לפני המארח.
+      InternationalHost: דומיין מוכלל בינלאומית או בפורמט punycode.
+      MixedScripts: הדומיין מערבב מערכות כתיב דומות למראה.
+      DeepSubdomains: תת-דומיינים עמוקים באופן חריג.
+      Shortener: קישור מקוצר. היעד לא הורחב.
+      DirectDownload: קישור הורדה ישירה.
+      EmbeddedDestination: "מכיל יעד רשת נוסף. הפניות מחדש לא נבדקו."
+      HiddenCharacters: "תווים נסתרים יכולים להסוות את הכתובת הזו."
+      DisguisedDownload: "סיומת הרצה מוסתרת לפני סיומת אחרת."
+    scanClear: "לא נמצאו בעיות"
+    scanReview: "כדאי לבדוק לפני הפתיחה"
+    scanBlocked: "הפתיחה נחסמה"
+    scanLocal: "בדיקות מקומיות בלבד. היעד לא נבדק בפועל."
+  qr-code-generator:
+    ui:
+      tabText: טקסט / URL
+      tabWifi: Wi-Fi
+      sectionTextOrUrl: טקסט או URL
+      placeholderTextOrUrl: הקישור או הטקסט שלכם...
+      sectionEncryption: הצפנה
+      encWpa: WPA/WPA2
+      encWep: WEP
+      encNopass: ללא סיסמה
+      encEap: WPA2-EAP
+      sectionSsid: SSID
+      placeholderSsid: שם הרשת...
+      sectionPassword: סיסמה
+      placeholderPassword: סיסמת הרשת...
+      sectionOptions: אפשרויות
+      hiddenSsid: SSID מוסתר
+      anonymousIdentity: זהות אנונימית
+      sectionEapMethod: שיטת EAP
+      sectionEapPhase2: שלב 2 של EAP
+      sectionEapIdentity: זהות EAP
+      placeholderEapIdentity: זהות ה-EAP שלכם...
+      sectionTheme: ערכת נושא
+      themeDefault: ברירת מחדל
+      themeTerminal: מסוף
+      themeClassic: קלאסית
+      themeInverted: הפוכה
+      sectionColors: צבעים
+      labelForeground: 'חזית:'
+      labelBackground: 'רקע:'
+      sectionErrorCorrection: תיקון שגיאות
+      levelLow: נמוך (~7%)
+      levelMedium: בינוני (~15%)
+      levelQuartile: רבעון (~25%)
+      levelHigh: גבוה (~30%)
+      emptyHintWifi: הזינו SSID כדי ליצור קוד QR ל-Wi-Fi
+      emptyHintText: הזינו טקסט או URL
+      captionJoin: '>_ סרקו כדי להתחבר'
+      captionOpen: '>_ סרקו כדי לפתוח'
+      downloadPng: ↓ הורדת PNG
+  text-to-unicode:
+    ui:
+      textToUnicodeTitle: טקסט ל-Unicode
+      enterTextLabel: הזינו טקסט להמרה ל-unicode
+      unicodeFromTextLabel: Unicode מהטקסט שלכם
+      unicodeOutputPlaceholder: ייצוג ה-unicode של הטקסט שלכם יופיע כאן
+      copyUnicode: העתקת unicode ללוח
+      unicodeToTextTitle: Unicode לטקסט
+      inputUnicodePlaceholder: הזינו Unicode
+      enterUnicodeLabel: הזינו unicode להמרה לטקסט
+      textFromUnicodeLabel: טקסט מה-Unicode שלכם
+      textOutputPlaceholder: ייצוג הטקסט של ה-unicode שלכם יופיע כאן
+      copyText: העתקת הטקסט ללוח
+  yaml-viewer:
+    ui:
+      invalidYaml: ה-YAML שסופק אינו תקין.
+      sortKeys: מיון מפתחות
+      indentSize: גודל הזחה
+      rawLabel: ה-YAML הגולמי שלכם
+      rawPlaceholder: הדביקו כאן את ה-YAML הגולמי...
+      prettifiedLabel: גרסה מעוצבת של ה-YAML שלכם
+  killer-modules:
+    title: Killer Modules
+    description: מודולי PowerShell לניהול Windows ולעבודת שטח ב-MSP. התקנה מ-PowerShell Gallery.
+    ui:
+      repo: מאגר
+      commands: פקודות
+      requires: דרישות
+      copyInstall: העתקת פקודת התקנה
+      copied: הועתק!
+      modules:
+        KillerPivot:
+          description: מעבר בין דיירים (tenants) של Microsoft 365 ב-PowerShell בלי לשלוח פקודות לדייר הלא נכון. KillerPivot משבית את ה-auth broker כדי לאלץ בקשת התחברות אמיתית, ואז שואל את הסשן באיזה דייר הוא נחת בפועל ומאמת זאת לפני שנוגעים בכל דבר. שמרו את הדיירים פעם אחת, ואז עברו ביניהם לפי שם עם אימות זהות מובנה.
+          requirements: PowerShell 5.1 ו-7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (עבור -Graph)
+        KillerScripts:
+          description: כל כלי במאגר killer-scripts, זמין כפקודה בכל סשן PowerShell. כל סקריפט נמשך טרי מ-GitHub ברגע שמריצים אותו, כך שתמיד יש לכם את הגרסה העדכנית, עם מטמון מקומי כגיבוי לעבודה לא מקוונת. כל 19 הכלים מקבלים פקודה משלהם וכינוי קצר, כך שהקלדת urt מריצה את Universal Rename Tool.
+          requirements: PowerShell 5.1 ו-7 · גישה לאינטרנט לשליפת הסקריפט הנוכחי (עותקים במטמון רצים גם לא מקוונים)
+  killer-notes:
+    title: KillerNotes
+    description: פנקס הערות מוצפן לטכנאים. טקסט עשיר, תמונות בשורה, טבלאות אמיתיות, חיפוש מיידי, SQLCipher AES-256 ושיתוף קובצי knote.
+  killendar:
+    title: The Killendar
+    description: לוח שנה מוצפן לשולחן העבודה של Windows. תצוגות חודש, שבוע, יום וסדר יום, קטגוריות צבע, ייבוא וייצוא iCalendar ופגישות שנשארות בקובץ אחד במחשב שלכם. בלי חשבון, בלי סנכרון ובלי טלמטריה.
+components:
+  localeSelector:
+    language: שפה
+  androidBetaBanner:
+    announcement: הודעה על בטא ל-Android
+    title: Killer Tools מגיע ל-Android
+    subtitle: מחפשים בודקי בטא - הקישו כדי להצטרף
+    dismiss: סגירה
+  formatTransformer:
+    input: קלט
+    inputPlaceholder: קלט...
+    output: פלט
+  inputCopyable:
+    copied: הועתק!
+    copy: העתקה ללוח
+  spanCopyable:
+    copied: הועתק!
+    copy: העתקה ללוח
+  textareaCopyable:
+    copy: העתקה ללוח
+    copied: הועתק!
+  navbarButtons:
+    androidTooltip: Killer Tools ל-Android
+    androidAriaLabel: Killer Tools ל-Android - הצטרפות לבטא
+  themeDots:
+    themes:
+      dark: כהה
+      light: בהיר
+      black: שחור
+      blood: דם
+      greed: חמדנות
+      cyanotic: כחלון
+      ectoplasm: אקטופלזמה
+      decay: ריקבון
+      malaise: חוסר נוחות
+      sepulchre: קבר
+      delirium: הזיה
+      mourning: אבל
+      trashpolka: Trash Polka
+    accentColor: צבע הדגשה
+    theme: ערכת נושא
+    toggleThemeSwatches: הצגה או הסתרה של דוגמיות ערכות הנושא
+    accentColorPicker: בורר צבע הדגשה
+    dragToMove: גררו כדי להזיז
+    accentLabel: 'הדגשה:'
+    accentNamed: 'הדגשה: {name}'
+    closeAccentPicker: סגירת בורר צבע ההדגשה
+    filmGrain: גרגר פילם
+    accents:
+      red: אדום
+      orange: כתום
+      green: ירוק
+      teal: טורקיז
+      blue: כחול
+      purple: סגול
+      yellow: צהוב
+      magenta: מג'נטה
+layouts:
+  menuLayout:
+    eggMessage: 80 כלים. אפס מנויים. טכנאי שטח אחד ונקמני.
+    clickMe: לחצו עליי
+    sourceOnGithub: קוד המקור ב-Github
+  base:
+    collapseMenu: כיווץ התפריט
+    homeLabel: דף הבית של KillerTools
+ui:
+  diffEditor:
+    originalLabel: מקור
+    modifiedLabel: ששונה
+    originalPlaceholder: הטקסט המקורי...
+    modifiedPlaceholder: הטקסט ששונה...
+  fileUpload:
+    defaultTitle: גררו ושחררו קבצים כאן, או לחצו כדי לבחור קבצים
+    or: או
+    browseFiles: עיון בקבצים
+  inputText:
+    defaultPlaceholder: הזינו טקסט
+  keyValueListItem:
+    yes: כן
+    no: לא
+    notAvailable: לא זמין
+  modalValue:
+    copied: הועתק!
+    copy: העתקה
+  select:
+    searchPlaceholder: חיפוש...
+    noResults: לא נמצאו תוצאות
+    defaultPlaceholder: בחרו אפשרות
+  table:
+    defaultDescription: טבלת נתונים
+  textCopyable:
+    copied: הועתק!
+    copyToClipboard: העתקה ללוח
+commandPalette:
+  searchAriaLabel: חיפוש
+  searchPlaceholder: הקלידו כדי לחפש כלי או פקודה...
+pages:
+  notFound:
+    noSuchFile: אין קובץ או ספרייה כאלה
+    exitCode: קוד יציאה
+    backToHome: חזרה לדף הבית
+  privacy:
+    heading: מדיניות פרטיות
+    lastUpdated: 'עודכן לאחרונה: 4 באפריל 2026'
+    overviewHeading: סקירה כללית
+    overviewIntro: Killer Tools
+    overviewBody: הוא אוסף חינמי של כלי עזר ל-IT. הפרטיות שלכם חשובה לנו, והמדיניות הזו מסבירה איך אנחנו מטפלים בנתונים שלכם.
+    dataCollectionHeading: איסוף נתונים
+    dataCollectionBody: Killer Tools אינו אוסף, שומר או מעביר שום מידע אישי. כל עיבוד הנתונים בכלים מתבצע כולו בדפדפן שלכם. שום נתון שאתם מזינים לכלי כלשהו אינו נשלח לשום שרת.
+    cookiesHeading: עוגיות
+    cookiesBody: האתר הזה אינו משתמש בעוגיות למעקב. העדפות ערכת הנושא וההגדרות שלכם נשמרות מקומית בדפדפן ולעולם אינן מועברות.
+    analyticsHeading: ניתוח נתונים
+    analyticsIntro: האתר הזה משתמש ב-
+    analyticsBody: כלי ניתוח המתמקד בפרטיות, כדי להבין דפוסי שימוש כלליים כמו צפיות בדפים ומקורות הפניה. Umami אינו משתמש בעוגיות, אינו עוקב אחר משתמשים בין אתרים ואינו אוסף מידע מזהה אישית. כל הנתונים מצטברים ואנונימיים.
+    thirdPartyHeading: שירותי צד שלישי
+    thirdPartyBody: חלק מהכלים עשויים לקשר למשאבים חיצוניים או לתיעוד. איננו אחראים לנוהלי הפרטיות של אתרים חיצוניים אלה.
+    androidAppHeading: יישום Android
+    androidAppBody: יישום Killer Tools ל-Android הוא עטיפה של יישום הרשת. הוא אינו מבקש או ניגש להרשאות מכשיר מעבר לגישה בסיסית לאינטרנט. שום נתוני מכשיר אינם נאספים או מועברים.
+    contactHeading: יצירת קשר
+    contactBody: אם יש לכם שאלות על מדיניות הפרטיות הזו, אפשר ליצור איתנו קשר ב-
+  androidApp:
+    heroAlt: Killer Tools ל-Android, כלי עזר ל-IT לטכנאי שטח
+    robotAttribution: רובוט ה-Android משוחזר או משונה מיצירה שנוצרה ושותפה על ידי Google ונעשה בו שימוש בהתאם לתנאים המתוארים ברישיון Creative Commons 3.0 Attribution.
+    heading: Killer Tools ל-Android
+    introBody1: 'כל ארגז הכלים של killertools.net כיישום Android מקורי: כל הכלים, ספריית Killer Scripts וכל המועדפים שלכם, במרחק הקשה אחת ממסך הבית.'
+    introBody2: אותם כללים כמו באתר. הכול רץ במכשיר שלכם. בלי חשבון, בלי טלמטריה, בלי התקשרות לבסיס. אם זה חוסך לכם מחזור טיקט בשטח, הוא עשה את שלו.
+    betaStatusPrefix: היישום נמצא כרגע ב-
+    betaStatusStrong: בטא סגורה ב-Google Play
+    betaStatusSuffix: ', ופה אתם נכנסים לתמונה.'
+    joinBetaHeading: הצטרפות לבטא
+    joinBetaIntroPrefix: Google דורשת
+    joinBetaIntroStrong: 12 בודקים עם היישום מותקן במשך 14 ימים רצופים
+    joinBetaIntroSuffix: 'לפני שיישום של מפתח עצמאי יכול לצאת לציבור. שלושה צעדים, בערך שתי דקות, ואתם אחד מהשנים עשר:'
+    step1LinkText: הצטרפו לקבוצת הבודקים
+    step1Suffix: ב-Google Groups (לחצו על "Join group").
+    step2LinkText: הפכו לבודקים
+    step2Suffix: בדף ההצטרפות של Google Play.
+    step3LinkText: התקינו את היישום
+    step3Suffix: מ-Google Play, והשאירו אותו מותקן במשך שבועיים.
+    sameAccountStrong: השתמשו באותו חשבון Google בשלושת הצעדים
+    sameAccountSuffix: ' - דף ההצטרפות יציג "not available for this account" אם תדלגו על הקבוצה או תחליפו חשבון.'
+    feedbackPrefix: 'משהו שבור או חסר? ספרו לי:'
+  home:
+    sortPopular: פופולריים
+    sortAZ: א עד ת
+    sortZA: ת עד א
+  about:
+    heading: אודות Killer Tools
+    intro: טכנאי שטח לא יכולים להרשות לעצמם תוכנות נפוחות. כל כלי כאן קיים כי הייתי צריך אותו בעבודה ולא מצאתי משהו שפשוט עובד, בלי חשבון, בלי התקנה ובלי טלמטריה.
+    originPrefix: היום אני בונה כלים בצוות הנדסת הבינה המלאכותית הפנימי של MSP, אחרי שש שנים של פיתוח full-stack ושמונה שנים כטכנאי שטח בכמה חברות. KillerTools.net התחיל כפיצול (fork) של הפרויקט המצוין
+    originMid: מאת
+    originSuffix: והתפתח למשהו שנבנה בשביל העבודה שאני באמת עושה. בניתי אותו כדי לחפש הגדרות Group Policy באמצע טיקט, לסרוק תת-רשת של לקוח ולשלוף מידע על יציאות בלי לצאת מהדפדפן.
+    scriptsLibrary: ספריית Killer Scripts מכסה את המשימות שחוזרות בכל מחזור טיקט. כל סקריפט רץ ב-PS 5.1, ב-PS 7 וב-Kaseya LiveConnect בלי תלויות.
+    privacyBody: הכול רץ בדפדפן שלכם. שום דבר לא נעקב. אין צורך בחשבון, אף פעם. האתר אוכף מדיניות אבטחת תוכן (Content Security Policy) קפדנית כדי לחסום התקפות על שרשרת התלויות. אם חבילת npm שנפרצה תגיע אי פעם לחבילה, היא לא תוכל להתקשר לבסיס עם מה שהדבקתם.
+    maintainedByPrefix: נבנה ומתוחזק על ידי
+    maintainedByMid: אם זה חוסך לכם זמן בעבודה,
+    buyMeCoffee: קנייה של קפה
+    maintainedBySuffix: תתקבל בהערכה, אבל היא לעולם לא נדרשת.
+    missingToolHeading: חסר כלי? מצאתם באג?
+    issuesPrefix: פתחו בקשת תכונה או דיווח על באג ב
+    issuesLinkText: אזור ה-issues
+    issuesSuffix: ב-GitHub. אני קורא את הכול.
+    alsoTryHeading: נסו גם...
+    tagKillerScan: סורק רשת בקוד פתוח ל-Windows
+    tagKillerPdf: עורך PDF בקוד פתוח ל-Windows
+    tagKillerShell: מעטפת Windows בקוד פתוח למשתמשים מתקדמים
+    tagKillerNotes: פנקס הערות מוצפן בקוד פתוח ל-Windows
+    tagKillendar: לוח שנה מוצפן בקוד פתוח ל-Windows
+    tagKillerBench: ארגז כלים בקוד פתוח לאבחון ותיקון עבור Windows
+    tagKillerShot: אלבום צילומי מסך מוצפן בקוד פתוח ל-Windows
+    linksHeading: קישורים
+    linkLabelSite: אתר
+    linkLabelSource: מקור
+    linkLabelIssues: בעיות
+    reportBug: דיווח על באג
+    requestFeature: בקשת תכונה
+    linkLabelSupport: תמיכה
+    linkLabelBuiltOn: נבנה על בסיס
+    itToolsFork: IT-Tools (פיצול)
+  mcp:
+    copy:
+      copying: מעתיק...
+      copied: '{label} הועתק'
+      failed: 'ההעתקה נכשלה. העתיקו את זה במקום: {value}'
+      popups: כתובת השרת הועתקה. אפשרו חלונות קופצים כדי לפתוח את Claude.
+    labels:
+      serverUrl: כתובת השרת
+      codex: פקודת Codex
+      claudeCode: פקודת Claude Code
+    description: KillerMCP מחבר סוכני בינה מלאכותית לכלי KillerTools וליישומי Killer נתמכים. בחרו בשרת המתארח ב-Cloudflare או בגרסת Windows המותקנת.
+    github: KillerMCP ב-GitHub
+    eyebrow:
+      agents: שם אחד / שתי דרכים להתחבר
+      oneInstaller: מותקן ב-WINDOWS
+      hosted: מתארח ב-CLOUDFLARE
+      after: אחרי החיבור
+    lead: תנו לסוכן שלכם פקודות שימושיות של KillerTools. התחברו לשרת הציבורי של Cloudflare לכלים בטוחים לרשת, או התקינו את KillerMCP ב-Windows לכלים מקומיים וליישומי Killer נתמכים.
+    status: בחרו את החיבור שמתאים לנתונים וליישומים שאתם רוצים להשתמש בהם.
+    install: התקנה
+    intro: מתקין Windows נותן לסוכן שלכם חיבור מקומי אחד לכל 81 כלי KillerTools ולפקודות שמפרסמים יישומי Killer נתמכים המותקנים במחשב הזה. פקודות היישומים תלויות בגרסת היישום ובזמינותו. אין צורך ב-Node נפרד או בשכפול קוד מקור.
+    download: הורדה ל-Windows
+    meta:
+      version: גרסה {version}
+      signed: חתום דיגיטלית
+      hosted: מתארח ב-GitHub Releases
+    steps:
+      s1Title: הורידו והריצו את KillerMCP Setup.
+      s1Body: ההתקנה בודקת אם קיים סביבת הריצה של .NET 10 ופותחת את דף ההורדה של Microsoft אם היא חסרה. המתקין חתום על ידי Open Source Developer Stephen Riley ומתפרסם דרך GitHub Releases.
+      s2Title: תנו להתקנה לחבר את הסוכן שלכם.
+      s2Body: היא מתקינה את סביבת הריצה המשותפת ורושמת את KillerMCP ב-Codex, ב-Claude Code, ב-Claude Desktop, ב-Cursor, ב-GitHub Copilot, ב-Gemini CLI וב-Windsurf כשהם נמצאים.
+      s3Title: פתחו צ'אט חדש עם הסוכן ושאלו.
+      s3Body: KillerMCP מגלה את כלי KillerTools הזמינים ואת פקודות היישומים המותקנים דרך חיבור אחד.
+    hostedTitle: התחברות בלי התקנה
+    hostedBody: שרת Cloudflare הציבורי מציע 64 כלי KillerTools בטוחים לרשת דרך חיבור HTTP. הוא אינו יכול לראות את קובצי Windows שלכם או את יישומי Killer המותקנים. 17 כלי KillerTools האחרים וכל פקודות יישומי שולחן העבודה דורשים KillerMCP מותקן.
+    actions:
+      cursor: הוספה ל-Cursor
+      vscode: הוספה ל-VS Code
+      claude: העתקת URL ופתיחת Claude
+      codex: העתקת פקודת ההגדרה של Codex
+      claudeCode: העתקת פקודת ההגדרה של Claude Code
+      copyUrl: העתקת URL
+      copyCommand: העתקת הפקודה
+    otherClient: משתמשים בלקוח MCP אחר? העתיקו את כתובת השרת.
+    shortest: 'ההנחיה השימושית הקצרה ביותר היא {prompt}. לדוגמה: {example}.'
+    infer: הסוכן שלכם יכול להסיק מהמשימה ומההקשר הזמין איזה כלי KillerTools או יישום Killer מתאים. השתמשו ב-{a}, ב-{b}, ב-{c} או בשם יישום אחר רק כשאתם רוצים לציין את היעד במפורש. אין צורך בקווים תחתונים, בשם פעולה או בפקודת סלאש.
+    worker:
+      title: איך פועל ה-Worker של Cloudflare
+      p1: נקודת הקצה הציבורית היא שרת MCP בקוד פתוח מסוג streamable HTTP שנפרס בנפרד מהאתר. לקוח ה-MCP שלכם שולח שם כלי וארגומנטים מוגבלים אל {url}. ה-Worker מאמת את הבקשה, מריץ את הכלי שנבחר ומחזיר את התוצאה.
+      p2: רוב החישובים וההמרות רצים ישירות ב-Worker. שאילתות DNS משתמשות ב-Cloudflare DNS over HTTPS. רישום דומיינים נשען על ספריית IANA RDAP. חיפושי CVE, GIF וקטלוגים פונים לספקים הציבוריים שלהם ועלולים להיכשל כשהספקים האלה אינם זמינים או מוגבלים בקצב.
+    examples:
+      title: נסו לשאול
+      intro: התחילו ב-{killer} ותארו את התוצאה שאתם רוצים. שם היישום או הכלי הוא אופציונלי כשהמשימה ברורה.
+      e1: חיפוש דומיין thekiller.net
+      e2: חשב 192.168.10.0/24
+      e3: חפש את אירוע Windows 4625
+      e4: חקור את CVE-2025-53770
+      e5: פרק את כותרות הדוא"ל האלה
+      e6: בנה פקודת PowerShell שמציגה שירותים שנעצרו
+      e7: המר את ה-JSON הזה ל-CSV
+      e8: השווה בין שני מסמכי ה-JSON האלה
+      e9: צור רשומת SPF עבור example.com
+      e10: פענח את טקסט ה-Base64 הזה
+      e11: זהה את ה-SKU הזה של M365
+      e12: חשב חשיפה של 30 שניות עם מסנן ND הזה
+    apps:
+      title: 'שילובים עם יישומי Killer'
+      intro: 'הדוגמאות האלה משתמשות ב-KillerMCP המותקן וביישום Killer הנתמך במחשב ה-Windows שלכם. בקשו בשפה פשוטה; הסוכן שלכם יבחר את הפקודה הזמינה.'
+      killendarNote: 'יצירת פגישות דורשת ש-Killendar יהיה פתוח ולא נעול.'
+      shortcut: 'אפשר להתחיל כל אחת מההנחיות האלה ב-{killer} במקום בשם היישום. ציינו את שם היישום רק כשאתם רוצים לכוון אליו במפורש.'
+      pdf1: killerpdf מזג את קובצי ה-PDF האלה בסדר הזה
+      pdf2: killerpdf חפש ב-PDF הזה את מספר החשבונית
+      pdf3: killer הוסף ל-PDF הזה שכבת OCR הניתנת לחיפוש
+      pdf4: killer הפוך את ההערה הזו מ-KillerNotes ל-PDF
+      notes1: killernotes מצא את ההערות שלי על רשת המשרד
+      notes2: killernotes צור הערה עם סיכום הפגישה הזה
+      notes3: killer הצג את ההערות שלי עם התגית projects
+      notes4: killer שמור את דוח KillerScan הזה כהערה
+      scan1: killerscan הצג את פרטי הרשת המקומית שלי
+      scan2: killerscan סרוק את 192.168.1.0/24 לאיתור מכשירים
+      scan3: killer שלח ping אל example.com והצג אובדן חבילות
+      scan4: killer צור דוח PDF מסריקת הרשת הזו
+      shell1: killershell הצג את השירותים שרצים במחשב הזה
+      shell2: killershell חפש ב-C:Docs קבצים ששמם invoice
+      shell3: killer הצג את רשומות יומן Application האחרונות
+      shell4: killer שמור את רשימת התיקייה הזו כ-PDF
+      calendar1: killendar הצג את הפגישות שלי למחר
+      calendar2: killendar צור פגישה מחר ב-9 בבוקר בשם Morning standup
+      calendar3: killer הצג את סדר היום שלי לשבעת הימים הקרובים
+      calendar4: killer שמור את סדר היום של השבוע הבא כהערה
+      bench1: killerbench חפש את קוד השגיאה 5 של Windows
+      bench2: killerbench בדוק את תקינות המחשב הזה בלי לשנות שום דבר
+      bench3: killerbench הרץ סריקת אבחון לקריאה בלבד
+      bench4: killerbench הצג את תוצאת משימת האבחון שלי
+      shot1: killershot הצג את המסכים שלי
+      shot2: killershot צלם את המסך הנוכחי שלי
+      shot3: killershot הצג את הלכידות האחרונות שלי
+      shot4: killershot קרא את הטקסט בתמונה הזו
+    twice:
+      title: למה {km} רץ פעמיים
+      body: Claude Desktop מפעיל כל שרת MCP מקומי פעמיים. עותק אחד משרת את הצ'אטים של היישום עצמו, והשני משרת סשנים של Claude שמשתמשים במחשב הזה מרחוק. זה תקין לראות שני תהליכי KillerMCP.exe תחת Claude במנהל המשימות. KillerMCP לא מותקן פעמיים, ואין צורך לתקן שום דבר.
+    can:
+      title: מה אפשר לעשות איתו?
+      intro: 'בקשו בשפה פשוטה. הסוכן שלכם מגלה את הכלים הזמינים ואת הקלטים שלהם, ואז קורא לאלה שהוא צריך. לדוגמה, הוא יכול:'
+      i1: לחשב תת-רשתות IPv4, להרחיב טווחי כתובות, ליצור תחיליות IPv6 ULA ולחפש יצרני MAC.
+      i2: לבדוק רשומות DNS ורישום דומיינים, לחפש CVE ולזהות יציאות ופרוטוקולים.
+      i3: לפרק כותרות דוא"ל, ליצור רשומות SPF או DMARC ולחפש הודעות NDR של Exchange.
+      i4: למצוא מזהי שגיאות ואירועים של Windows, הגדרות Group Policy ורישיונות SKU של M365.
+      i5: לחפש cmdlet-ים של PowerShell ולהרכיב פקודות שתבדקו לפני ההרצה.
+      i6: לעצב JSON ו-XML, להמיר JSON ל-CSV או בין JSON, YAML ו-TOML, לפענח Base64, להשוות מסמכים ולבדוק ביטויים רגולריים.
+      i7: ליצור קודי QR, UUID, תגי מטא ומציני מקום, או לבצע חישובי חשיפה ופילם בצילום.
+      i8: להמיר רישיות, תאריכים, שעות, טמפרטורות, צבעים, בסיסי מספרים, ספרות רומיות, טקסט בינארי, איות NATO ופורמטים של טלפון.
+      i9: לעצב SQL, YAML, TOML, Markdown, ישויות HTML ונתונים מובנים, או לחשב אחוזים, לוחות זמנים של cron וערכי chmod.
+      i10: לחפש אמוג'י, GIF, KillerScripts ומודולי Killer, או לבדוק כתובות URL, user agents, קודי מצב HTTP וסטטיסטיקות טקסט.
+    cov:
+      title: איזה חיבור עושה מה?
+      hostedTitle: שרת Cloudflare
+      hostedBody: 64 כלים בטוחים לרשת עם 74 פעולות. רץ מרחוק דרך HTTP ואינו דורש התקנה. אינו יכול לגשת ליישומים או לקבצים מקומיים.
+      installedTitle: התקנת Windows
+      installedBody: כל 81 כלי KillerTools עם 94 פעולות, בתוספת פקודות מיישומי Killer נתמכים שמותקנים. רץ כחיבור MCP מקומי.
+      browserTitle: מלווי דפדפן
+      browserBody: כלי המצלמה, המכשיר, העורך והחתימה פותחים דף פרטי ב-localhost.
+    data:
+      title: לאן הנתונים הולכים?
+      p1: סביבת הריצה המותקנת של KillerMCP רצה במחשב שלכם. חלק מחיפושי הרשת והעזר עדיין פונים למקורות הנתונים הציבוריים שלהם. הסוכן שלכם מקבל את הקלטים והתוצאות הדרושים להשלמת הבקשה.
+      p2: החיבור המתארח האופציונלי שולח קלטי כלים אל ה-Worker של KillerTools ב-Cloudflare. אין בו התחברות, הוא מגביל גופי בקשה ל-64 KiB, מחיל סכמות מוגבלות ומגביל קצב לכל כתובת IP מתחברת. אל תשלחו סיסמאות, קבצים פרטיים, אסימונים או נתוני לקוחות דרך החיבור המתארח.
+      p3: כלים מקומיים לקבצים, לדפדפן, לסיסמאות, לאסימונים, להצפנה, לגיבוב, ל-OTP, ל-BIP39 וליצירת מפתחות נשארים מחוץ ל-Worker הציבורי. הם רצים דרך KillerMCP המותקן, אבל לקוח ה-MCP וספק המודל עדיין עשויים לקבל את הקלטים והתוצאות.
+    oss:
+      title: קוד פתוח ומגבלות נוכחיות
+      p1: ה-{kt} מכיל את ה-Worker הציבורי, את חבילת KillerTools המקומית, את מפת הפעולות, את סכמות האימות ואת בדיקות הכיסוי. ה-{km} מכיל את המארח המקומי המשותף, את מתאמי יישומי שולחן העבודה, את המתקין ואת בדיקות השילוב.
+      ktLink: קוד המקור של KillerTools
+      kmLink: קוד המקור של KillerMCP
+      p2: תוצאות חיפושים חיצוניים תלויות במקורות שלהן. כלים מקומיים מקבלים רק נתיבים או ערכים שסופקו בקריאה לכלי. פענוח קובץ Base64 יוצר קובץ חדש ומסרב לדרוס קובץ קיים. לכידת מצלמה עדיין דורשת הרשאת דפדפן ידנית ואימות חומרה. מתקין KillerMCP הנוכחי חתום, מסומן בחותמת זמן ומתפרסם דרך GitHub Releases.

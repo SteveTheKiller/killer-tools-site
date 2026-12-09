@@ -1,0 +1,2065 @@
+metadata:
+  homeTitle: Killer Tools - أدوات عملية عبر الإنترنت للمطورين ومحترفي تقنية المعلومات
+  homeDescription: مجموعة مجانية ومفتوحة المصدر من الأدوات العملية عبر الإنترنت للمطورين ومسؤولي الأنظمة ومحترفي تقنية المعلومات. محولات ومولدات وأدوات شبكات وغيرها. بلا إعلانات وبلا تتبع.
+  aboutTitle: حول - Killer Tools
+  aboutDescription: 'حول Killer Tools: مجموعة مجانية ومفتوحة المصدر من الأدوات العملية للمطورين ومسؤولي الأنظمة ومحترفي تقنية المعلومات.'
+  androidTitle: تطبيق Android - Killer Tools
+  androidDescription: 'Killer Tools لنظام Android: صندوق أدوات killertools.net بالكامل كتطبيق أصلي. التطبيق حاليًا في نسخة تجريبية مغلقة على Google Play ونحتاج إلى مختبرين.'
+  privacyTitle: سياسة الخصوصية - Killer Tools
+  privacyDescription: سياسة الخصوصية في Killer Tools. بلا تتبع وبلا ملفات تعريف ارتباط وبلا جمع للبيانات. تتم معالجة جميع الأدوات داخل متصفحك.
+home:
+  categories:
+    newestTools: أحدث الأدوات
+    favoriteTools: أدواتك المفضلة
+    allTools: كل الأدوات
+    favoritesDndToolTip: اسحب وأفلت لإعادة ترتيب المفضلة
+  subtitle: أدوات عملية للمطورين
+  toggleMenu: تبديل القائمة
+  home: الرئيسية
+  uiLib: مكتبة الواجهة
+  support: ادعم تطوير killer-tools
+  buyMeACoffee: اشترِ لي قهوة
+  follow:
+    title: هل أعجبتك killer-tools؟
+    p1: امنحني نجمة على
+    githubRepository: مستودع StevetheKiller على GitHub
+    thankYou: شكرًا لك!
+  nav:
+    github: مستودع GitHub
+    githubRepository: مستودع killer-tools على GitHub
+    about: حول  killer-tools
+    aboutLabel: حول
+    darkMode: الوضع الداكن
+    lightMode: الوضع الفاتح
+    mode: تبديل الوضع الداكن/الفاتح
+about:
+  content: |
+    # killer-tools
+
+    فنيو الميدان لا وقت لديهم للأدوات المتضخمة. كل أداة هنا موجودة لأنني احتجت إليها في العمل ولم أجد ما يعمل ببساطة دون حساب أو تثبيت أو قياس عن بُعد.
+
+    أعمل فنيًا ميدانيًا في شركة خدمات مُدارة (MSP) أتولى فيها الشبكات وإدارة الأنظمة ودعم الأجهزة الطرفية. بدأت killer-tools كنسخة متفرعة من مشروع [IT-Tools](https://github.com/CorentinTh/it-tools) الممتاز، ثم تطورت إلى شيء مصمم لنوع العمل الذي أقوم به فعلًا. بنيتها لأبحث عن رموز NDR أثناء معالجة التذاكر، وأفحص شبكة فرعية لدى العميل، وأفك ترميز SafeLink قبل النقر عليه.
+
+    كل شيء يعمل داخل متصفحك. لا يتم تتبع أي شيء. ولا حاجة إلى حساب إطلاقًا.
+
+    صممها وأتولى صيانتها [Steve the Killer](https://thekiller.net). إذا وفرت عليك هذه الأدوات وقتًا في عملك، فإن [شراء قهوة لي](https://www.buymeacoffee.com/StevetheKiller) أمر أقدّره لكنه ليس متوقعًا أبدًا.
+
+    ## هل تفتقد أداة؟ هل وجدت خطأ؟
+
+    افتح طلب ميزة أو بلاغ خطأ في [قسم المشكلات](https://github.com/SteveTheKiller/killer-tools-site/issues/new/choose) على GitHub. أنا أقرأها جميعًا.
+
+404:
+  notFound: 404 غير موجود
+  sorry: عذرًا، يبدو أن هذه الصفحة غير موجودة
+  maybe: ربما تتصرف ذاكرة التخزين المؤقت بشكل غريب، جرّب فرض التحديث؟
+  backHome: العودة إلى الرئيسية
+favoriteButton:
+  remove: إزالة من المفضلة
+  add: إضافة إلى المفضلة
+toolCard:
+  new: جديد
+search:
+  label: بحث
+tools:
+  categories:
+    favorite-tools: أدواتك المفضلة
+    crypto: التشفير
+    conversion: التحويل
+    web: الويب
+    images and videos: الصور والفيديو
+    development: التطوير
+    network: الشبكات
+    math: الرياضيات
+    measurement: القياس
+    text: النصوص
+    data: البيانات
+    windows: Windows
+    killer apps: تطبيقات Killer
+    photography: التصوير الفوتوغرافي
+  password-strength-analyser:
+    title: محلل قوة كلمة المرور
+    description: اكتشف قوة كلمة المرور الخاصة بك باستخدام أداة تحليل القوة وتقدير زمن الاختراق التي تعمل بالكامل على جهازك.
+  password-generator:
+    title: مولد كلمات المرور
+    description: أنشئ كلمات مرور قوية وعبارات مرور بنمط diceware وسلاسل قابلة للنطق ورموزًا بصيغة hex/base64/UUID. يتضمن إعدادات مسبقة لمزودي الخدمات المُدارة (مسؤول محلي وحساب خدمة ومفتاح Wi-Fi المشترك مسبقًا ورقم PIN) واستبعاد الأحرف الملتبسة ومقياس الإنتروبيا ورمز QR والنطق الصوتي بأبجدية NATO.
+    ui:
+      terminal:
+        passwordTitle: كلمة المرور
+        optionsTitle: الخيارات
+      meta:
+        entropyLabel: 'الإنتروبيا:'
+        bits: بت
+        crackLabel: 'الاختراق:'
+      actions:
+        copy: نسخ
+        refresh: تحديث
+      section:
+        preset: إعداد مسبق
+        mode: الوضع
+        format: الصيغة
+        length: الطول ({length})
+        wordCount: عدد الكلمات ({count})
+        separator: الفاصل
+        characterClasses: فئات الأحرف
+        options: الخيارات
+      charClass:
+        uppercase: أحرف كبيرة
+        lowercase: أحرف صغيرة
+        numbers: أرقام
+        symbols: رموز
+      option:
+        excludeAmbiguous: استبعاد الأحرف الملتبسة
+        requireOneOfEach: اشتراط حرف من كل فئة
+        capitalizeWords: كتابة الكلمات بأحرف كبيرة في أولها
+        appendNumber: إلحاق رقمين
+      mode:
+        random: عشوائي
+        passphrase: عبارة مرور
+        pronounceable: قابل للنطق
+        format: الصيغة
+      format:
+        plain: نص عادي
+        hex: Hex
+        base64: Base64
+        base64url: Base64-URL
+        uuid: UUID v4
+      separator:
+        none: بلا
+      qr:
+        caption: امسح للنسخ
+      phonetic:
+        title: النطق الصوتي
+      bulk:
+        generateLabel: إنشاء
+        single: واحدة
+        atOnce: '{n} دفعة واحدة'
+        passwordsTitle: '{count} كلمة مرور'
+        copyAll: نسخ الكل
+      toast:
+        passwordCopied: تم نسخ كلمة المرور إلى الحافظة
+        passwordsCopied: تم نسخ كلمات المرور إلى الحافظة
+        phoneticCopied: تم نسخ التهجئة الصوتية
+  percentage-calculator:
+    title: حاسبة النسبة المئوية
+    description: احسب النسب المئوية بسهولة من قيمة إلى أخرى، أو من نسبة مئوية إلى قيمة.
+    ui:
+      whatIsXPercentOfYTitle: كم تساوي X% من Y
+      whatIsLabel: كم تساوي
+      percentOfLabel: '% من'
+      resultPlaceholder: النتيجة
+      xIsWhatPercentOfYTitle: X تمثل كم بالمئة من Y
+      isWhatPercentOfLabel: تمثل كم % من
+      percentageChangeTitle: نسبة الزيادة / النقصان
+      fromLabel: من
+      toLabel: إلى
+  svg-placeholder-generator:
+    title: مولد صور SVG البديلة
+    description: أنشئ صور svg لاستخدامها كعناصر نائبة في تطبيقاتك.
+    ui:
+      widthLabel: العرض (px)
+      backgroundLabel: الخلفية
+      heightLabel: الارتفاع (px)
+      textColorLabel: لون النص
+      fontSizeLabel: حجم الخط
+      customTextLabel: نص مخصص
+      customTextPlaceholder: الافتراضي هو {size}
+      useExactSizeToggle: استخدام الحجم الدقيق
+      svgHtmlElementLabel: عنصر SVG بصيغة HTML
+      svgBase64Label: SVG بصيغة BASE64
+      copySvgButton: نسخ svg
+      copyBase64Button: نسخ base64
+      downloadSvgButton: تنزيل svg
+      previewLabel: معاينة
+      svgPreviewAlt: معاينة SVG
+  json-to-csv:
+    title: JSON إلى CSV
+    description: حوّل JSON إلى CSV مع اكتشاف تلقائي للعناوين.
+    ui:
+      invalidJson: ملف JSON المقدم غير صالح.
+      yourRawJson: JSON الخام الخاص بك
+      pasteRawJsonPlaceholder: الصق JSON الخام هنا...
+      csvOutputLabel: نسخة CSV من JSON الخاص بك
+  camera-recorder:
+    title: مسجل الكاميرا
+    description: التقط صورة أو سجل مقطع فيديو من كاميرا الويب أو الكاميرا لديك.
+    ui:
+      selectCamera: اختر الكاميرا
+      selectMicrophone: اختر الميكروفون
+      notSupported: متصفحك لا يدعم تسجيل الكاميرا.
+      accessRequired: الوصول إلى الكاميرا والميكروفون مطلوب.
+      permissionBlocked: تم حظر الإذن. امنح الوصول يدويًا عبر أيقونة القفل في شريط عنوان المتصفح.
+      grantPermission: منح الإذن
+      video: فيديو
+      audio: صوت
+      startWebcam: تشغيل كاميرا الويب
+      paused: متوقف مؤقتًا
+      rec: تسجيل
+      screenshot: لقطة شاشة
+      record: تسجيل
+      pause: إيقاف مؤقت
+      resume: استئناف
+      stop: إيقاف
+      recordingNotSupported: التسجيل غير مدعوم في هذا المتصفح
+      captures: اللقطات ({count})
+      clearAll: مسح الكل
+      screenshotAlt: لقطة شاشة
+      download: تنزيل
+      delete: حذف
+  reciprocity-calculator:
+    title: حاسبة فشل التبادلية
+    description: احسب التعريضات الطويلة المصححة لأكثر من 40 نوعًا من أفلام التصوير التناظري باستخدام قانون القوة لشوارزشيلد. يشمل الأفلام بالأبيض والأسود والنيجاتيف الملون وأفلام الشرائح.
+    ui:
+      barReciprocity: حاسبة التبادلية
+      barCorrected: التعريض المصحح
+      fieldFilmStock: نوع الفيلم
+      typeBw: أبيض وأسود
+      typeColorNeg: نيجاتيف ملون
+      typeSlide: شرائح / E6
+      noFailureUpTo: لا يوجد فشل حتى {seconds} ثانية
+      sourceManufacturer: بيانات الشركة المصنعة
+      sourceCommunity: بيانات المجتمع
+      fieldMeteredExposure: التعريض المقاس
+      unitSeconds: ثانية
+      noFailureMessage: لا حاجة إلى تصحيح. لا يعاني هذا النوع من الأفلام من فشل التبادلية عند مدة التعريض هذه.
+      copyDone: ✓ تم النسخ
+      copySeconds: نسخ الثواني
+      devReduce10: فكّر في تقليل زمن التحميض بنحو 10% للتعويض عن زيادة كثافة الظلال.
+      devReduce1015: يوصى بتقليل زمن التحميض بنسبة 10 إلى 15%.
+      devReduce1520: يوصى بتقليل زمن التحميض بنسبة 15 إلى 20%.
+      devReduce2030: يوصى بتقليل زمن التحميض بنسبة 20 إلى 30% في حالة التعريضات الطويلة جدًا.
+      colorShiftWarning: 'الأفلام الملونة: توقع حدوث انزياح لوني عند مدة التعريض هذه.'
+      colorShiftSlide: يصعب تصحيح أفلام الشرائح بعد التصوير، لذا يوصى باستخدام مرشحات CC داخل الكاميرا.
+      colorShiftNeg: يتمتع النيجاتيف الملون بمدى أوسع، ويمكن التصحيح أثناء الطباعة أو المسح الضوئي.
+  nd-filter-calculator:
+    title: حاسبة مرشح ND
+    description: احسب سرعات الغالق المصححة لمرشحات الكثافة المحايدة. يدعم جميع قوى ND الشائعة وقيم ستوب مخصصة.
+    ui:
+      titleInputs: حاسبة مرشح ND
+      baseShutterSpeed: سرعة الغالق الأساسية (دون مرشح)
+      dragOrClick: اسحب أو انقر
+      custom: مخصص
+      secPlaceholder: ثانية
+      ndFilter: مرشح ND
+      stopOne: '{count} ستوب'
+      stopMany: '{count} ستوبات'
+      enterStops: أدخل الستوبات
+      stopsPlaceholder: ستوب
+      titleResult: التعريض المصحح
+      copied: تم النسخ
+      copySeconds: نسخ الثواني
+      longExposureAlert: تعريض طويل - فكّر في استخدام وضع Bulb.
+      stackingFilters: 'تكديس المرشحات: اجمع قيم الستوب لها'
+      legendT1: سرعة الغالق الأساسية (دون مرشح)
+      legendT2: سرعة الغالق المصححة
+      legendStops: قوة مرشح ND
+  depth-of-field-calculator:
+    title: حاسبة عمق الميدان
+    description: احسب الحد القريب والحد البعيد وإجمالي عمق الميدان لأي توليفة من العدسة والمستشعر. يتضمن ناتج المسافة فرط البؤرية.
+    ui:
+      sensorMedFormat: متوسط الحجم
+      sensorCustom: مخصص
+      sensorEnterCoc: أدخل CoC
+      infinity: ما لا نهاية
+      title: حاسبة عمق الميدان
+      sensorFormat: حجم المستشعر
+      cocPlaceholder: CoC بالمليمتر (مثل 0.029)
+      focalLength: البعد البؤري (mm)
+      aperture: فتحة العدسة
+      dragOrClick: اسحب أو انقر
+      focusDistance: مسافة التركيز
+      distancePlaceholder: المسافة
+      results: النتائج
+      hyperfocalDistance: المسافة فرط البؤرية
+      hyperfocalHint: ركّز هنا للحصول على أقصى حدة من نصف هذه المسافة إلى ما لا نهاية
+      nearLimit: الحد القريب
+      farLimit: الحد البعيد
+      totalDof: إجمالي عمق الميدان
+      beyondHyperfocal: مسافة التركيز عند المسافة فرط البؤرية أو أبعد منها - يمتد الحد البعيد إلى ما لا نهاية.
+      legendHyperfocal: المسافة فرط البؤرية
+      legendFocalLength: البعد البؤري
+      legendFNumber: الرقم البؤري (فتحة العدسة)
+      legendCoc: دائرة التشوش
+      legendFocusDistance: مسافة التركيز
+  exposure-equivalence:
+    title: تكافؤ التعريض
+    description: اعثر على سرعات الغالق المكافئة عبر جميع فتحات العدسة للحصول على التعريض نفسه. اختر سرعة الغالق والفتحة الأساسيتين لترى ما تحتاج إليه عند كل قيمة f أخرى.
+    ui:
+      titleInputs: تكافؤ التعريض
+      shutterSpeed: سرعة الغالق
+      dragOrClick: اسحب أو انقر
+      custom: مخصص
+      secPlaceholder: ثانية
+      aperture: فتحة العدسة
+      titleResults: التعريضات المكافئة
+      isoIndependent: مستقل عن ISO عند أي قيمة ISO ثابتة
+      highlightedBase: الصف المميز هو الأساس لديك
+      legendT1: سرعة الغالق الأساسية
+      legendT2: سرعة الغالق المكافئة
+      legendN1: الفتحة الأساسية (الرقم f)
+      legendN2: الفتحة المستهدفة (الرقم f)
+  dev-calculator:
+    title: حاسبة تحميض الأفلام
+    description: احسب أزمنة التحميض المعدلة مع تعويض درجة الحرارة ومعالجة الرفع والخفض (push/pull) وخلط التخفيف. يتضمن قاعدة بيانات لمحمّضات الأبيض والأسود الشائعة وأنواع الأفلام.
+    ui:
+      hasData: تتوفر بيانات
+      noDataGroup: لا توجد بيانات، أدخل الزمن الأساسي يدويًا
+      colorBelow: '{process} دون 36°C: يُرجح حدوث انزياحات لونية وتحميض غير مكتمل'
+      colorAbove: '{process} فوق 40°C: خطر حدوث ضبابية وتداخل ألوان'
+      bwBelow: 'دون 18°C: سيكون التحميض بطيئًا جدًا'
+      bwAbove: 'فوق 24°C: خطر حدوث تشبك سطحي وضبابية'
+      start: ابدأ
+      pause: إيقاف مؤقت
+      resume: استئناف
+      calculatorTitle: حاسبة تحميض الأفلام
+      developer: المحمّض
+      dilution: التخفيف
+      filmStock: نوع الفيلم
+      baseTimeAt: الزمن الأساسي عند {temp}°C
+      noData: لا توجد بيانات
+      overridePlaceholder: تجاوز (ث)
+      customBaseActive: الزمن الأساسي المخصص مفعّل
+      temperature: 'درجة الحرارة:'
+      pushPull: رفع / خفض
+      tankVolume: حجم الخزان
+      customMlPlaceholder: مل مخصص
+      adjustedTime: الزمن المعدل
+      baseTimeTemp: الزمن الأساسي ({temp}°C)
+      tempAdj: تعديل الحرارة ({temp})
+      pushStop: رفع {n} ستوب
+      pushStops: رفع {n} ستوب
+      pullStop: خفض {n} ستوب
+      pullStops: خفض {n} ستوب
+      mixFor: اخلط لحجم {volume}ml
+      mixDeveloper: محمّض
+      mixWater: ماء
+      noDataWarning: لا توجد بيانات لـ {film} + {developer}. أدخل الزمن الأساسي يدويًا.
+      pushPullEstimate: أزمنة الرفع والخفض تقديرية. يوصى بتجربة لفة اختبار.
+      sourceNote: الأزمنة الأساسية مأخوذة من Massive Dev Chart وصحائف بيانات الشركات المصنعة.
+      processTimer: مؤقت المعالجة
+      devComplete: اكتمل التحميض
+      devCompleteHint: علّق الفيلم ليجف واستمتع بالنيجاتيف الخاص بك.
+      stageOf: المرحلة {current} / {total}
+      agitation: التحريك
+      reset: إعادة ضبط
+      skip: تخطٍّ
+      stDeveloper: المحمّض
+      stBleach: المبيّض
+      stWash: الغسيل
+      stFixer: المثبّت
+      stWash2: الغسيل 2
+      stStabilizer: المستقر
+      stFirstDeveloper: المحمّض الأول
+      stReversalBath: حمام العكس
+      stColorDeveloper: المحمّض الملون
+      stPreBleach: ما قبل التبييض
+      stFinalWash: الغسيل النهائي
+      stStopBath: حمام الإيقاف
+      agC30s10: تحريك مستمر في أول 30 ثانية، ثم 10 ثوانٍ كل 30 ثانية
+      agRun3Full: ماء جارٍ أو 3 تغييرات كاملة
+      agGentle: رجّ لطيف فقط، لا تشطف بعده
+      agC30s5: تحريك مستمر في أول 30 ثانية، ثم 5 ثوانٍ كل 30 ثانية
+      agRun3: ماء جارٍ أو 3 تغييرات
+      agContinuous: مستمر
+      ag10per30: 10 ثوانٍ كل 30 ثانية
+      agRun5: ماء جارٍ أو 5 تغييرات
+      agC60s10: تحريك مستمر في أول 30 ثانية، ثم 10 ثوانٍ كل 60 ثانية
+      agCont60: مستمر لمدة 60 ثانية
+      ag10per60: 10 ثوانٍ كل 60 ثانية
+      agRun5Full: ماء جارٍ أو 5 تغييرات كاملة
+  keycode-info:
+    title: معلومات رمز المفتاح
+    description: اعثر على keycode وcode وlocation وmodifiers في جافا سكريبت لأي مفتاح يتم الضغط عليه.
+    ui:
+      pressAnyKey: اضغط أي مفتاح للحصول على المعلومات
+      key: المفتاح
+      keycode: رمز المفتاح
+      code: الرمز
+      location: الموضع
+      modifiers: المعدّلات
+  emoji-picker:
+    title: منتقي الرموز التعبيرية
+    description: انسخ الرموز التعبيرية والصقها بسهولة واحصل على قيمة يونيكود ونقاط الرمز لكل رمز تعبيري.
+    ui:
+      emojiCopied: تم نسخ الرمز التعبيري {emoji} إلى الحافظة
+      codePointsCopied: تم نسخ نقاط الرمز '{codePoints}' إلى الحافظة
+      unicodeCopied: تم نسخ يونيكود '{unicode}' إلى الحافظة
+      searchPlaceholder: ابحث عن الرموز التعبيرية (مثل 'smile')...
+      noResults: لا توجد نتائج
+      searchResult: نتيجة البحث
+  color-converter:
+    title: محول الألوان
+    description: حوّل اللون بين الصيغ المختلفة (hex وrgb وhsl واسم css)
+    ui:
+      color: اللون
+      formats: الصيغ
+  bcrypt:
+    title: Bcrypt
+    description: قم بتجزئة النصوص ومقارنتها باستخدام bcrypt. تُعد bcrypt دالة تجزئة لكلمات المرور مبنية على تشفير Blowfish.
+    ui:
+      copiedToClipboard: تم نسخ النص المجزأ إلى الحافظة
+      hashTitle: التجزئة
+      compareTitle: المقارنة
+      stringLabel: النص
+      stringPlaceholder: النص الذي تريد تطبيق bcrypt عليه...
+      saltRoundsLabel: جولات الملح
+      outputLabel: المخرجات
+      copyHash: نسخ التجزئة
+      compareStringPlaceholder: النص الذي تريد مقارنته...
+      hashLabel: التجزئة
+      compareHashPlaceholder: التجزئة التي تريد مقارنتها...
+      matchLabel: تطابق
+      yes: نعم
+      no: لا
+  crontab-generator:
+    title: مولد Crontab
+    description: تحقق من crontab وأنشئه واحصل على الوصف المقروء لجدول cron.
+    ui:
+      symbolAnyValue: أي قيمة
+      symbolEveryMinute: كل دقيقة
+      symbolRange: نطاق من القيم
+      symbolRangeEquivalent: من الدقيقة 1 إلى 10
+      symbolList: قائمة من القيم
+      symbolListEquivalent: عند الدقيقتين 1 و10
+      symbolStep: قيم متدرجة
+      symbolStepEquivalent: كل 10 دقائق
+      aliasYearly: مرة في السنة (1 يناير، منتصف الليل)
+      aliasMonthly: أول كل شهر، منتصف الليل
+      aliasWeekly: الأحد، منتصف الليل
+      aliasDaily: كل يوم عند منتصف الليل
+      aliasHourly: كل ساعة، عند بدايتها
+      aliasReboot: التشغيل مرة واحدة عند بدء التشغيل
+      aliasRebootEquivalent: (عند بدء التشغيل)
+      invalidCron: تعبير cron هذا غير صالح
+      use24HourTime: نظام 24 ساعة
+      daysStartAtZero: تبدأ الأيام من 0
+      labelSymbol: 'الرمز:'
+      labelMeaning: 'المعنى:'
+      labelExample: 'مثال:'
+      labelEquivalent: 'المكافئ:'
+      symbols: الرموز
+      aliases: الأسماء المستعارة
+      fieldDiagram: |-
+        ┌──────────── [اختياري] الثواني (0 - 59)
+        │ ┌────────── الدقيقة (0 - 59)
+        │ │ ┌──────── الساعة (0 - 23)
+        │ │ │ ┌────── يوم الشهر (1 - 31)
+        │ │ │ │ ┌──── الشهر (1 - 12) أو jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── يوم الأسبوع (0 - 6، الأحد=0) أو sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * الأمر
+  http-status-codes:
+    title: رموز حالة HTTP
+    description: قائمة بجميع رموز حالة HTTP وأسمائها ومعانيها.
+    ui:
+      searchResults: نتائج البحث
+      searchPlaceholder: ابحث عن حالة http...
+      copiedTooltip: تم النسخ!
+      clickToCopy: انقر لنسخ رمز الحالة
+      copiedLabel: تم النسخ
+  sql-prettify:
+    title: تنسيق SQL وتجميله
+    description: نسّق استعلامات SQL وجمّلها عبر الإنترنت (يدعم لهجات SQL المختلفة).
+    ui:
+      dialectLabel: اللهجة
+      keywordCaseLabel: حالة الكلمات المفتاحية
+      indentStyleLabel: نمط المسافة البادئة
+      yourSqlQueryLabel: استعلام SQL الخاص بك
+      sqlQueryPlaceholder: ضع استعلام SQL هنا...
+      prettifiedQueryLabel: النسخة المنسقة من استعلامك
+      keywordCaseUpper: أحرف كبيرة
+      keywordCaseLower: أحرف صغيرة
+      keywordCasePreserve: الإبقاء كما هي
+      indentStyleStandard: قياسي
+      indentStyleTabularLeft: جدولي يسار
+      indentStyleTabularRight: جدولي يمين
+  git-memo:
+    title: ورقة مرجعية لـ Git
+    description: مرجع سريع لأكثر أوامر Git وسير العمل شيوعًا.
+  encryption:
+    title: تشفير النص / فك تشفيره
+    description: شفّر النص الواضح وفك تشفير النص المشفر باستخدام خوارزميات تشفير مثل AES وTripleDES وRabbit وRC4.
+    ui:
+      decryptError: تعذر فك تشفير النص
+      encryptTitle: التشفير
+      decryptTitle: فك التشفير
+      yourText: النص الخاص بك
+      yourSecretKey: مفتاحك السري
+      algorithm: الخوارزمية
+      encryptedOutput: المخرجات المشفرة
+      yourEncryptedText: النص المشفر الخاص بك
+      decryptedOutput: المخرجات بعد فك التشفير
+      encryptPlaceholder: النص الذي تريد تشفيره
+      decryptPlaceholder: النص المشفر الذي تريد فك تشفيره
+      secretKeyPlaceholder: المفتاح السري...
+  yaml-prettify:
+    title: تنسيق YAML وتجميله
+    description: نسّق نص YAML الخاص بك في صيغة واضحة ومقروءة.
+  roman-numeral-converter:
+    title: محول الأرقام الرومانية
+    description: حوّل الأرقام الرومانية إلى أرقام عادية وحوّل الأرقام إلى أرقام رومانية.
+    ui:
+      converterTitle: المحول
+      arabicSideLabel: عربي
+      romanSideLabel: رقم روماني
+      arabicRangeError: يجب أن يكون بين {min} و{max}
+      invalidRoman: ليس رقمًا رومانيًا صالحًا
+      copied: تم النسخ
+      copy: نسخ
+      romanCopiedToast: تم نسخ الرقم الروماني
+      arabicCopiedToast: تم نسخ الرقم العربي
+  hmac-generator:
+    title: مولد Hmac
+    description: يحسب رمز مصادقة الرسالة المعتمد على التجزئة (HMAC) باستخدام مفتاح سري ودالة التجزئة المفضلة لديك.
+    ui:
+      encodingBinary: ثنائي (الأساس 2)
+      encodingHex: سداسي عشري (الأساس 16)
+      copied: تم نسخ HMAC إلى الحافظة
+      plainText: النص العادي
+      secretKey: المفتاح السري
+      hashingFunction: دالة التجزئة
+      outputEncoding: ترميز المخرجات
+      hmacOutput: مخرجات HMAC
+      plainTextPlaceholder: النص العادي لحساب التجزئة...
+      secretKeyPlaceholder: أدخل المفتاح السري...
+      clear: مسح
+      copyHmac: نسخ HMAC
+  bip39-generator:
+    title: مولد عبارات BIP39
+    description: أنشئ عبارة BIP39 من عبارة تذكيرية موجودة أو عشوائية، أو احصل على العبارة التذكيرية من العبارة.
+    ui:
+      languageEnglish: الإنجليزية
+      languageChineseSimplified: الصينية المبسطة
+      languageChineseTraditional: الصينية التقليدية
+      languageCzech: التشيكية
+      languageFrench: الفرنسية
+      languageItalian: الإيطالية
+      languageJapanese: اليابانية
+      languageKorean: الكورية
+      languagePortuguese: البرتغالية
+      languageSpanish: الإسبانية
+      entropyLengthError: يجب أن يكون طول الإنتروبيا 16 أو أكثر و32 أو أقل ومضاعفًا للعدد 4
+      entropyHexError: يجب أن تكون الإنتروبيا نصًا سداسيًا عشريًا
+      invalidMnemonic: عبارة تذكيرية غير صالحة
+      entropyCopied: تم نسخ الإنتروبيا إلى الحافظة
+      passphraseCopied: تم نسخ العبارة إلى الحافظة
+      languageLabel: اللغة
+      entropyHeading: الإنتروبيا (البذرة)
+      entropyPlaceholder: إنتروبيا سداسية عشرية...
+      regenerate: إعادة الإنشاء
+      copyEntropy: نسخ الإنتروبيا
+      passphraseHeading: العبارة (التذكيرية)
+      passphrasePlaceholder: كلمات العبارة التذكيرية...
+      copyPassphrase: نسخ العبارة
+  base64-file-converter:
+    title: محول ملفات Base64
+    description: حوّل نصًا أو ملفًا أو صورة إلى تمثيله بصيغة base64.
+    ui:
+      copiedToClipboard: تم نسخ نص base64 إلى الحافظة
+      base64ToFileTitle: BASE64 إلى ملف
+      fileNameLabel: اسم الملف
+      fileNamePlaceholder: اسم ملف التنزيل
+      extensionLabel: الامتداد
+      extensionPlaceholder: الامتداد
+      base64StringLabel: نص BASE64
+      base64InputPlaceholder: ضع نص ملف base64 هنا...
+      invalidBase64: نص base64 غير صالح
+      previewImage: معاينة الصورة
+      downloadFile: تنزيل الملف
+      fileToBase64Title: ملف إلى BASE64
+      dropHint: اسحب ملفًا وأفلته هنا، أو انقر للاختيار
+      fileInBase64Label: الملف بصيغة BASE64
+      fileOutputPlaceholder: سيظهر الملف بصيغة base64 هنا
+      copied: تم النسخ!
+      copyBase64: نسخ base64
+  base64-string-converter:
+    title: مشفّر / فاك ترميز نصوص Base64
+    description: شفّر النصوص وفك ترميزها بسهولة من وإلى تمثيل base64.
+    ui:
+      base64CopiedToClipboard: تم نسخ نص base64 إلى الحافظة
+      stringCopiedToClipboard: تم نسخ النص إلى الحافظة
+      stringToBase64Title: نص إلى BASE64
+      encodingLabel: الترميز
+      standard: قياسي
+      urlSafe: آمن لعناوين URL
+      stringToEncodeLabel: النص المراد ترميزه
+      stringInputPlaceholder: ضع النص هنا...
+      base64OutputLabel: مخرجات BASE64
+      base64OutputPlaceholder: سيظهر ترميز base64 لنصك هنا
+      copied: تم النسخ!
+      copyBase64: نسخ base64
+      base64ToStringTitle: BASE64 إلى نص
+      base64ToDecodeLabel: نص BASE64 المراد فك ترميزه
+      base64InputPlaceholder: نص base64 الخاص بك...
+      invalidBase64: نص base64 غير صالح
+      decodedStringLabel: النص بعد فك الترميز
+      decodedOutputPlaceholder: سيظهر النص بعد فك الترميز هنا
+      copyDecodedString: نسخ النص بعد فك الترميز
+  math-evaluator:
+    title: مقيّم العمليات الرياضية
+    description: آلة حاسبة لتقييم التعبيرات الرياضية. يمكنك استخدام دوال مثل sqrt وcos وsin وabs وغيرها.
+    ui:
+      placeholder: 'تعبيرك الرياضي (مثال: 2*sqrt(6) )...'
+      result: النتيجة
+  url-parser:
+    title: محلل عناوين URL
+    description: حلّل عنوان URL إلى أجزائه المكونة (البروتوكول والأصل والمعاملات والمنفذ واسم المستخدم وكلمة المرور، ...)
+    ui:
+      sectionHost: المضيف
+      protocol: البروتوكول
+      hostname: اسم المضيف
+      port: المنفذ
+      sectionAuthentication: المصادقة
+      username: اسم المستخدم
+      password: كلمة المرور
+      sectionPath: المسار
+      pathname: اسم المسار
+      search: الاستعلام
+      hash: التجزئة
+      urlTitle: URL
+      invalidUrl: عنوان URL غير صالح
+      params: المعاملات
+      emptyHint: أدخل عنوان URL أعلاه لتحليله
+  phone-parser-and-formatter:
+    title: محلل أرقام الهاتف
+    description: حلّل أرقام الهاتف ونسّقها. اكتشف الدولة وتحقق من الصحة واعرض الصيغ الدولية والوطنية وE.164 وRFC3966.
+    ui:
+      invalidPhoneNumber: رقم هاتف غير صالح
+      sectionLocation: الموقع
+      countryCode: رمز الدولة
+      country: الدولة
+      callingCode: رمز الاتصال
+      sectionValidation: التحقق
+      isValid: هل هو صالح؟
+      yes: نعم
+      no: لا
+      isPossible: هل هو ممكن؟
+      type: النوع
+      unknown: غير معروف
+      sectionFormats: الصيغ
+      international: دولي
+      national: وطني
+      defaultCountry: الدولة الافتراضية
+      phoneNumber: رقم الهاتف
+      emptyStatePrompt: أدخل رقم هاتف أعلاه لتحليله
+  user-agent-parser:
+    title: محلل User-agent
+    description: اكتشف وحلّل المتصفح والمحرك ونظام التشغيل والمعالج ونوع الجهاز وطرازه من سلسلة user-agent.
+    ui:
+      sectionBrowser: المتصفح
+      sectionEngine: المحرك
+      sectionOs: نظام التشغيل
+      sectionDevice: الجهاز
+      sectionCpu: المعالج
+      name: الاسم
+      version: الإصدار
+      model: الطراز
+      type: النوع
+      vendor: المورّد
+      architecture: البنية
+      userAgentString: سلسلة USER AGENT
+      placeholder: ضع user-agent الخاص بك هنا...
+      unknown: غير معروف
+      error: خطأ
+      parseError: تعذر تحليل سلسلة user agent
+  case-converter:
+    title: محول حالة الأحرف
+    description: غيّر حالة أحرف النص واختر بين الصيغ المختلفة
+    ui:
+      inputPlaceholder: النص الخاص بك...
+      output: المخرجات
+  html-entities:
+    title: تهريب كيانات HTML
+    description: هرّب كيانات HTML أو ألغِ تهريبها (استبدل أحرفًا مثل <,>, &, " و \' بما يقابلها في HTML)
+    ui:
+      yourString: النص الخاص بك
+      escapePlaceholder: النص المراد تهريبه...
+      escapedOutput: المخرجات بعد التهريب
+      copied: تم النسخ
+      copy: نسخ
+      yourEscapedString: النص المهرّب الخاص بك
+      unescapePlaceholder: النص المراد إلغاء تهريبه...
+      unescapedOutput: المخرجات بعد إلغاء التهريب
+  json-prettify:
+    title: تنسيق JSON وتجميله
+    description: نسّق نص JSON الخاص بك في صيغة واضحة ومقروءة.
+  docker-run-to-docker-compose-converter:
+    title: محول Docker run إلى Docker compose
+    description: يحوّل أوامر "docker run" إلى ملفات docker-compose!
+  mac-address-lookup:
+    title: البحث عن عنوان MAC
+    description: اعثر على المورّد والشركة المصنعة للجهاز من خلال عنوان MAC الخاص به.
+    ui:
+      macAddressLabel: عنوان MAC
+      copiedTooltip: تم النسخ!
+      copyTooltip: انقر لنسخ معلومات المورّد
+      copiedTitle: ✓ تم النسخ
+      vendorInfoTitle: معلومات المورّد
+      unknownVendor: مورّد غير معروف لهذا العنوان
+  lorem-ipsum-generator:
+    title: مولد Lorem ipsum
+    description: أنشئ نص lorem ipsum النائب للنماذج الأولية وأعمال التصميم.
+    ui:
+      copiedMessage: تم نسخ Lorem ipsum إلى الحافظة
+      paragraphs: الفقرات
+      sentencesPerParagraph: الجمل / الفقرة
+      wordsPerSentence: الكلمات / الجملة
+      startWithLoremIpsum: البدء بـ lorem ipsum
+      asHtml: بصيغة HTML
+      output: المخرجات
+      wordCount: '{count} كلمة'
+      charCount: '{count} حرف'
+      copy: نسخ
+      refresh: تحديث
+  qrcode-generator:
+    title: مولد رمز QR
+    description: أنشئ رموز QR ونزّلها لعناوين URL والنصوص العادية أو بيانات اعتماد شبكات Wi-Fi. سمات طرفية وكلاسيكية وألوان مخصصة مع تصحيح أخطاء قابل للضبط.
+  signature-creator:
+    title: منشئ التوقيع
+    description: ارسم توقيعًا بخط اليد على اللوحة وصدّره بصيغة PNG شفافة. أو ارفع أي صورة وأزل خلفيتها بنقرة واحدة باستخدام ذكاء اصطناعي يعمل على جهازك.
+    ui:
+      drawSignatureTab: رسم التوقيع
+      removeBackgroundTab: إزالة الخلفية
+      inkColorLabel: لون الحبر
+      strokeWeightLabel: سماكة الخط
+      actionsLabel: الإجراءات
+      undoButton: ↩ تراجع
+      clearButton: ✕ مسح
+      downloadTransparentPng: ↓ تنزيل PNG شفاف
+      uploadImageLabel: رفع صورة
+      dropzoneText: أفلت صورة هنا أو انقر للتصفح
+      dropzoneHint: PNG, JPG, WEBP
+      imageLoadedLabel: تم تحميل الصورة
+      removeButton: ✕ إزالة
+      removeBackgroundButton: ⚡ إزالة الخلفية
+      exportLabel: تصدير
+      downloadNoBgPng: ↓ تنزيل PNG (بلا خلفية)
+      originalLabel: الأصلية
+      resultLabel: النتيجة
+      uploadPrompt: ارفع صورة للبدء
+      originalAlt: الأصلية
+      resultAlt: النتيجة بعد إزالة الخلفية
+      loadingModelStatus: جارٍ تحميل نموذج الذكاء الاصطناعي...
+      removingBackgroundStatus: جارٍ إزالة الخلفية...
+      processingPercentStatus: جارٍ المعالجة... {pct}%
+      downloadingModelPercentStatus: جارٍ تنزيل النموذج... {pct}%
+      removeBackgroundFailedStatus: فشلت إزالة الخلفية. جرّب صورة مختلفة.
+  xml-formatter:
+    title: منسق XML
+    description: نسّق نص XML الخاص بك في صيغة واضحة ومقروءة.
+    ui:
+      invalidXml: ملف XML المقدم غير صالح.
+      collapse: طي
+      indentSize: حجم المسافة البادئة
+      inputLabel: XML الخاص بك
+      inputPlaceholder: الصق XML الخاص بك هنا...
+      outputLabel: XML المنسق من XML الخاص بك
+  temperature-converter:
+    title: محول درجات الحرارة
+    description: تحويلات درجات الحرارة بين كلفن وسيلسيوس وفهرنهايت ورانكين وديليل ونيوتن ورومير وريومور.
+    ui:
+      kelvin: كلفن
+      celsius: سيلسيوس
+      fahrenheit: فهرنهايت
+      rankine: رانكين
+      delisle: ديليل
+      newton: نيوتن
+      reaumur: ريومور
+      romer: رومير
+  chmod-calculator:
+    title: حاسبة Chmod
+    description: احسب أذونات chmod وأوامرها باستخدام حاسبة chmod هذه عبر الإنترنت.
+    ui:
+      read: قراءة
+      write: كتابة
+      execute: تنفيذ
+      owner: المالك
+      group: المجموعة
+      public: العامة
+      commandCopied: تم نسخ أمر chmod
+      copyCommand: نسخ الأمر
+  rsa-key-pair-generator:
+    title: مولد زوج مفاتيح RSA
+    description: أنشئ زوجًا جديدًا عشوائيًا من مفتاح RSA الخاص والعام بصيغة شهادة pem.
+    ui:
+      bitsRangeError: يجب أن تكون البتات بين 256 و16384 ومضاعفًا للعدد 8
+      bitsLabel: البتات
+      refreshButton: تحديث زوج المفاتيح
+      publicKeyTitle: المفتاح العام
+      copyPublicKeyTitle: نسخ المفتاح العام
+      copy: نسخ
+      generating: جارٍ الإنشاء...
+      privateKeyTitle: المفتاح الخاص
+      copyPrivateKeyTitle: نسخ المفتاح الخاص
+      publicKeyCopiedToast: تم نسخ المفتاح العام
+      privateKeyCopiedToast: تم نسخ المفتاح الخاص
+  html-wysiwyg-editor:
+    title: محرر HTML المرئي (WYSIWYG)
+    description: محرر HTML مرئي (WYSIWYG) غني بالميزات عبر الإنترنت يولد الشيفرة المصدرية للمحتوى فورًا.
+    ui:
+      bold: غامق
+      italic: مائل
+      strike: يتوسطه خط
+      inlineCode: شيفرة ضمن السطر
+      heading1: عنوان 1
+      heading2: عنوان 2
+      heading3: عنوان 3
+      heading4: عنوان 4
+      bulletList: قائمة نقطية
+      orderedList: قائمة مرقمة
+      codeBlock: كتلة شيفرة
+      blockquote: اقتباس
+      hardBreak: فاصل سطر إجباري
+      clearFormat: مسح التنسيق
+      undo: تراجع
+      redo: إعادة
+  json-diff:
+    title: مقارنة JSON
+    description: قارن بين كائنَي JSON واحصل على الفروق بينهما.
+    ui:
+      onlyShowDifferences: إظهار الفروق فقط
+      jsonsAreTheSame: ملفا JSON المقدمان متطابقان
+      firstJsonTitle: JSON الأول الخاص بك
+      firstJsonPlaceholder: الصق JSON الأول هنا...
+      invalidJson: صيغة JSON غير صالحة
+      secondJsonTitle: JSON الذي تريد مقارنته
+      secondJsonPlaceholder: الصق JSON الذي تريد مقارنته هنا...
+  jwt-parser:
+    title: محلل JWT
+    description: حلّل رمز JSON Web Token (jwt) وفك ترميزه واعرض محتواه.
+    ui:
+      header: الترويسة
+      payload: الحمولة
+      jwtToDecodeTitle: JWT المراد فك ترميزه
+      tokenPlaceholder: ضع الرمز المميز هنا...
+      invalidJwt: JWT غير صالح
+  date-converter:
+    title: محول التاريخ والوقت
+    description: حوّل التاريخ والوقت إلى صيغ مختلفة متعددة
+  ipv4-subnet-calculator:
+    title: حاسبة الشبكة الفرعية IPv4
+    description: حلّل كتل CIDR الخاصة بـ IPv4 واحصل على كل المعلومات التي تحتاج إليها عن شبكتك الفرعية.
+    ui:
+      invalidAddress: لا يمكننا تحليل هذا العنوان، تحقق من الصيغة
+      netmask: قناع الشبكة
+      networkAddress: عنوان الشبكة
+      networkMask: قناع الشبكة
+      networkMaskBinary: قناع الشبكة بالنظام الثنائي
+      cidrNotation: تدوين CIDR
+      wildcardMask: القناع العام (wildcard)
+      networkSize: حجم الشبكة
+      firstAddress: العنوان الأول
+      lastAddress: العنوان الأخير
+      broadcastAddress: عنوان البث
+      noBroadcast: لا يوجد عنوان بث مع هذا القناع
+      ipClass: فئة IP
+      unknownClassType: نوع فئة غير معروف
+      decimal: عشري
+      hexadecimal: سداسي عشري
+      binary: ثنائي
+      ipv6Short: IPv6 (مختصر)
+      inputLabel: عنوان IPv4 مع قناع أو بدونه
+      bitMap: خريطة البتات
+      network: الشبكة
+      host: المضيف
+      setPrefix: تعيين البادئة إلى /{prefix}
+      networkTag: الشبكة
+      broadcastTag: البث
+      hostsCount: '{count} مضيف'
+      privateIp: IP خاص
+      publicIp: IP عام
+      subnetDetail: تفاصيل الشبكة الفرعية
+      subnetInfo: معلومات الشبكة الفرعية
+      addressRepresentations: تمثيلات العنوان
+      copy: نسخ
+      enterValidIpv4: أدخل عنوان IPv4 صالحًا لعرض التمثيلات
+      previousBlock: الكتلة السابقة
+      nextBlock: الكتلة التالية
+      collapseCheatSheet: طي الورقة المرجعية
+      subnetCheatSheet: ورقة مرجعية للشبكات الفرعية
+  og-meta-generator:
+    title: مولد وسوم Open Graph الوصفية
+    description: أنشئ وسوم HTML الوصفية لـ Open Graph والشبكات الاجتماعية لموقعك.
+  ipv6-ula-generator:
+    title: مولد IPv6 ULA
+    description: أنشئ عناوين IP محلية خاصة بك وغير قابلة للتوجيه لشبكتك وفق RFC4193.
+    ui:
+      ipv6Ula: IPv6 ULA
+      firstRoutable: أول عنوان قابل للتوجيه
+      lastRoutable: آخر عنوان قابل للتوجيه
+      infoAlert: يستخدم الطابع الزمني الحالي + عنوان MAC بعد تجزئته بـ SHA1. تشكّل البتات الأربعون الدنيا المعرّف العام وفق RFC 4193.
+      macAddress: عنوان MAC
+      output: المخرجات
+      copied: تم النسخ!
+      copy: نسخ
+  hash-text:
+    title: تجزئة النص
+    description: قم بتجزئة النص باستخدام MD5 وSHA1 وSHA256 وSHA512 وSHA3 وRIPEMD160 وغيرها.
+    ui:
+      encodingBinary: ثنائي (الأساس 2)
+      encodingHex: سداسي عشري (الأساس 16)
+      encodingBase64: Base64 (الأساس 64)
+      encodingBase64url: Base64url (الأساس 64 الآمن لعناوين URL)
+      inputPlaceholder: النص الذي تريد تجزئته...
+      encoding: الترميز
+      output: المخرجات
+  json-to-toml:
+    title: JSON إلى TOML
+    description: حلّل JSON وحوّله إلى TOML.
+  device-information:
+    title: معلومات الجهاز
+    description: احصل على معلومات عن جهازك الحالي (حجم الشاشة ونسبة البكسل وuser agent، ...)
+    ui:
+      screen: الشاشة
+      hardware: العتاد
+      network: الشبكة
+      browser: المتصفح
+      screenSize: حجم الشاشة
+      windowSize: حجم النافذة
+      pixelRatio: نسبة البكسل
+      colorDepth: عمق الألوان
+      orientation: الاتجاه
+      orientationAngle: زاوية الاتجاه
+      touchPoints: نقاط اللمس
+      cpuCores: أنوية المعالج
+      deviceMemory: ذاكرة الجهاز
+      platform: المنصة
+      online: متصل
+      connectionType: نوع الاتصال
+      downlinkSpeed: سرعة التنزيل
+      roundTripTime: زمن الذهاب والإياب
+      dataSaver: موفّر البيانات
+      vendor: المورّد
+      languages: اللغات
+      cookiesEnabled: ملفات تعريف الارتباط مفعّلة
+      pdfViewer: عارض PDF
+      doNotTrack: عدم التتبع (Do Not Track)
+      userAgent: User agent
+      maxTouchPoints: '{count} كحد أقصى'
+      none: لا شيء
+      logicalCores: '{count} نواة منطقية'
+      yes: نعم
+      no: لا
+      enabled: مفعّل
+      disabled: معطّل
+      supported: مدعوم
+      notSupported: غير مدعوم
+      notSet: غير معيّن
+  pdf-signature-checker:
+    title: مدقق توقيعات PDF
+    description: تحقق من توقيعات ملف PDF. يحتوي ملف PDF الموقّع على توقيع واحد أو أكثر يمكن استخدامها لتحديد ما إذا كان محتوى الملف قد تغيّر منذ توقيعه.
+    ui:
+      tableHeaderValidityPeriod: فترة الصلاحية
+      tableHeaderIssuedBy: صادرة عن
+      tableHeaderIssuedTo: صادرة إلى
+      tableHeaderPemCertificate: شهادة PEM
+      notBefore: ليست قبل
+      notAfter: ليست بعد
+      commonName: الاسم الشائع
+      organizationName: اسم المؤسسة
+      countryName: اسم الدولة
+      localityName: اسم المنطقة
+      organizationalUnitName: اسم الوحدة التنظيمية
+      stateOrProvinceName: اسم الولاية أو المقاطعة
+      viewPemCert: عرض شهادة PEM
+      uploadPrompt: اسحب ملف PDF وأفلته هنا، أو انقر لاختيار ملف
+      noSignaturesFound: لم يتم العثور على توقيعات في الملف المقدم.
+      signatureCertificatesLabel: 'شهادات التوقيع {number} :'
+  json-minify:
+    title: تصغير JSON
+    description: صغّر JSON واضغطه بإزالة المسافات البيضاء غير الضرورية.
+    ui:
+      invalidJson: ملف JSON المقدم غير صالح.
+      inputLabel: JSON الخام الخاص بك
+      inputPlaceholder: الصق JSON الخام هنا...
+      outputLabel: النسخة المصغرة من JSON الخاص بك
+  ulid-generator:
+    title: مولد ULID
+    description: أنشئ معرّفات ULID عشوائية (معرّف فريد عالميًا قابل للفرز معجميًا).
+    ui:
+      copiedMessage: تم نسخ معرّفات ULID إلى الحافظة
+      quantity: الكمية
+      format: الصيغة
+      formatRaw: خام
+      formatJson: JSON
+      output: المخرجات
+      copy: نسخ
+      refresh: تحديث
+  base-converter:
+    title: محول أنظمة العد للأعداد الصحيحة
+    description: حوّل عددًا بين أنظمة العد المختلفة (عشري وسداسي عشري وثنائي وثماني وbase64، ...)
+  uuid-generator:
+    title: مولد UUID
+    description: أنشئ معرّفات UUID عشوائية (الإصداران v1 وv4) وافحص بنيتها.
+    ui:
+      copiedMessage: تم نسخ معرّفات UUID إلى الحافظة
+      version: الإصدار
+      quantity: الكمية
+      namespacePreset: إعداد مسبق لمساحة الأسماء
+      namespaceUuid: UUID لمساحة الأسماء
+      invalidUuid: UUID غير صالح
+      name: الاسم
+      namePlaceholder: الاسم المراد تجزئته...
+      output: المخرجات
+      copy: نسخ
+      refresh: تحديث
+  ipv4-address-converter:
+    title: محول عناوين IPv4
+    description: حوّل عنوان IP إلى الصيغة العشرية أو الثنائية أو السداسية العشرية، أو حتى إلى تمثيله بصيغة IPv6.
+    ui:
+      decimal: عشري
+      hexadecimal: سداسي عشري
+      binary: ثنائي
+      ipv6Short: IPv6 (مختصر)
+      invalidIpv4: عنوان ipv4 غير صالح
+      ipv4Address: عنوان IPv4
+      output: المخرجات
+      copied: تم النسخ!
+      copy: نسخ
+  text-statistics:
+    title: إحصائيات النص
+    description: احصل على معلومات عن نص، مثل عدد الأحرف وعدد الكلمات وحجمه بالبايت، ...
+    ui:
+      textPlaceholder: النص الخاص بك...
+      characterCount: عدد الأحرف
+      wordCount: عدد الكلمات
+      lineCount: عدد الأسطر
+      byteSize: الحجم بالبايت
+  text-to-nato-alphabet:
+    title: النص إلى أبجدية NATO
+    description: حوّل النص إلى أبجدية NATO الصوتية للإرسال الشفهي.
+    ui:
+      yourText: النص الخاص بك
+      inputPlaceholder: مثل Hello world
+      natoPhonetic: أبجدية NATO الصوتية
+      copied: تم النسخ
+      copyAll: نسخ الكل
+      natoStringCopied: تم نسخ نص NATO.
+  ipv4-range-expander:
+    title: موسّع نطاقات IPv4
+    description: عند إدخال عنوان IPv4 للبداية وآخر للنهاية، تحسب هذه الأداة شبكة IPv4 فرعية صالحة مع تدوين CIDR الخاص بها.
+    ui:
+      startAddress: عنوان البداية
+      endAddress: عنوان النهاية
+      addressesInRange: العناوين في النطاق
+      invalidIpv4: عنوان ipv4 غير صالح
+      invalidCombinationTitle: توليفة غير صالحة من عنواني IPv4 للبداية والنهاية
+      invalidCombinationDescription: عنوان IPv4 للنهاية أقل من عنوان IPv4 للبداية. هذا غير صالح وتعذر حساب أي نتيجة.
+      switchStartEnd: تبديل عنواني IPv4 للبداية والنهاية
+      result: النتيجة
+      copied: تم النسخ!
+      copyResult: نسخ النتيجة
+  text-diff:
+    title: مقارنة النصوص
+    description: قارن بين نصين وشاهد الفروق بينهما.
+  otp-generator:
+    title: مولد رموز OTP
+    description: أنشئ كلمات مرور لمرة واحدة (OTP) قائمة على الوقت وتحقق منها للمصادقة متعددة العوامل.
+  text-to-binary:
+    title: النص إلى ASCII ثنائي
+    description: حوّل النص إلى تمثيله الثنائي بترميز ASCII والعكس.
+    ui:
+      textCopied: تم نسخ النص
+      binaryCopied: تم نسخ النظام الثنائي
+      panelTitle: النص ↔ ASCII ثنائي
+      textLabel: النص
+      binaryLabel: ثنائي
+      copied: تم النسخ
+      copy: نسخ
+      textPlaceholder: مثل Hello world
+      invalidBinary: يجب أن يكون ASCII ثنائيًا صالحًا (من مضاعفات 8 بتات)
+  ascii-word-art:
+    title: مولد فن الكلمات بـ ASCII
+    description: أنشئ نصًا فنيًا بـ ASCII بخطوط وأنماط متعددة.
+  killer-scripts:
+    title: Killer Scripts
+    description: سكربتات PowerShell لإدارة Windows وأعمال الدعم الميداني لمزودي الخدمات المُدارة.
+    ui:
+      loadError: فشل تحميل السكربتات من GitHub. تحقق من اتصالك أو حاول مرة أخرى.
+      retry: إعادة المحاولة
+      copyCommand: نسخ الأمر
+      copied: تم النسخ!
+      copy: نسخ
+      infoCopySuffix: ينسخ أمرًا من سطر واحد إلى الحافظة يقوم بتنزيل السكربت وتشغيله مباشرة في PowerShell.
+      infoDownloadPrefix: الزر
+      infoDownloadMiddle: يحفظ الملف
+      infoDownloadSuffix: على جهازك للاستخدام اليدوي.
+      license: السكربتات مجانية ومفتوحة المصدر بموجب رخصة MIT.
+  powershell-builder:
+    title: منشئ PowerShell
+    description: اختر cmdlet واملأ المعاملات وانسخ أمر PowerShell الجاهز.
+  group-policy-reference:
+    title: مرجع نهج المجموعة
+    description: ابحث في إعدادات نهج مجموعة Windows الشائعة بالاسم أو مسار GPO أو مفتاح التسجيل أو الوصف.
+    ui:
+      searchPlaceholder: ابحث في النهج والمسارات ومفاتيح التسجيل...
+      copied: تم النسخ!
+      clickToCopyRegistry: انقر لنسخ مفتاح التسجيل
+      copiedShort: تم النسخ
+      default: الافتراضي
+      recommended: الموصى به
+  windows-event-lookup:
+    title: البحث عن أحداث Windows
+    description: ابحث عن معرّفات أحداث Windows مع الأوصاف ومستويات الخطورة والأسباب الشائعة.
+    ui:
+      searchResults: نتائج البحث
+      searchPlaceholder: ابحث بمعرّف الحدث أو الاسم أو الوصف...
+      copied: تم النسخ!
+      clickToCopyEventId: انقر لنسخ معرّف الحدث
+      copiedShort: تم النسخ
+  m365-sku-decoder:
+    title: فاك ترميز SKU لتراخيص M365
+    description: فك ترميز سلاسل SKU ومعرّفات GUID لتراخيص Microsoft 365 إلى أسماء منتجاتها.
+    ui:
+      searchPlaceholder: ابحث باسم SKU أو معرّف السلسلة أو الوصف...
+      copied: تم النسخ!
+      clickToCopy: انقر لنسخ معرّف السلسلة
+      copiedMark: ✓ تم النسخ
+  windows-error-codes:
+    title: البحث عن رموز أخطاء Windows
+    description: ابحث عن رموز أخطاء Windows بالصيغة السداسية العشرية أو العشرية، بما في ذلك أخطاء النظام ورموز إيقاف الشاشة الزرقاء (BSOD) وأخطاء WMI وRPC وأخطاء مثبّت MSI وغيرها.
+    ui:
+      searchResults: نتائج البحث
+      searchPlaceholder: ابحث بالرمز السداسي العشري أو اسم الخطأ أو الوصف...
+      copied: تم النسخ!
+      clickToCopy: انقر لنسخ الرمز السداسي العشري
+      copiedShort: تم النسخ
+      decimal: عشري {decimal}
+  exchange-ndr-lookup:
+    title: البحث عن NDR في Exchange
+    description: ابحث عن رموز الارتداد في Exchange وM365 مع إرشادات بلغة واضحة عن السبب والحل.
+    ui:
+      searchResults: نتائج البحث
+      searchPlaceholder: ابحث برمز NDR أو اسم الخطأ أو السبب أو الحل...
+      copied: تم النسخ!
+      clickToCopy: انقر لنسخ رمز NDR
+      copiedShort: تم النسخ
+      cause: السبب
+      fix: الحل
+  safelink-decoder:
+    title: فاك ترميز Safelink في Outlook
+    description: افتح روابط Microsoft Defender SafeLinks لكشف عنوان URL الوجهة الأصلي.
+  port-protocol-reference:
+    title: مرجع المنافذ والبروتوكولات
+    description: منافذ وبروتوكولات الشبكة الشائعة مع ملاحظات أمنية وعلامات للمنافذ الخطرة.
+  cve-lookup:
+    title: البحث عن CVE
+    description: ابحث في NIST NVD عن ثغرات CVE بالمعرّف أو الكلمة المفتاحية. بيانات مباشرة من واجهة NVD API.
+    ui:
+      chainedWith: مرتبطة بـ
+      searchThisCve: ابحث عن هذه الثغرة CVE
+      range6m: 6 أشهر
+      range1y: سنة واحدة
+      range2y: سنتان
+      range5y: 5 سنوات
+      rangeAll: كل الأوقات
+      noDescription: لا يتوفر وصف.
+      fetchError: تعذر الوصول إلى NVD API. تحقق من اتصالك.
+      sortNewest: الأحدث أولًا
+      sortOldest: الأقدم أولًا
+      sortSeverity: الأعلى خطورة
+      severityCritical: حرجة
+      severityHigh: عالية
+      severityMedium: متوسطة
+      severityLow: منخفضة
+      placeholder: معرّف CVE أو كلمة مفتاحية (مثل CVE-2021-44228, log4j)
+      searching: جارٍ البحث...
+      search: بحث
+      hint: ابحث بمعرّف CVE أو برقم جزئي (مثل 43284) أو باسم شائع (مثل log4shell, dirty frag) أو بكلمة مفتاحية. بيانات مباشرة من NVD وقاعدة بيانات GitHub Advisory.
+      noResults: لم يتم العثور على ثغرات CVE لعبارة "{query}".
+      noResultsInRange: لم يتم العثور على ثغرات CVE لعبارة "{query}" في النطاق الزمني المحدد.
+      noExactMatch: لم يتم العثور على تطابق تام للعبارة في النطاق الزمني المحدد. قد لا تظهر أسماء الثغرات الشائعة (مثل "dirty frag") حرفيًا في أوصاف NVD. جرّب رقم CVE جزئيًا بدلًا من ذلك (مثل "43284" للعثور على CVE-2026-43284).
+      searchAllTime: البحث في كل الأوقات
+      showingResults: عرض {shown} من إجمالي {total} نتيجة
+      allSeverities: كل مستويات الخطورة
+      allYears: كل السنوات
+      copied: تم النسخ!
+      clickToCopyId: انقر لنسخ معرّف CVE
+      copiedShort: تم النسخ
+      cveDetail: تفاصيل CVE
+      published: تاريخ النشر
+      modified: تاريخ التعديل
+      clickToCopy: انقر للنسخ
+      references: المراجع
+      kevActionDue: 'موعد إجراء CISA KEV:'
+      cvssMetrics: مقاييس CVSS
+      metricAttackVector: متجه الهجوم
+      metricAttackComplexity: تعقيد الهجوم
+      metricPrivilegesRequired: الامتيازات المطلوبة
+      metricUserInteraction: تفاعل المستخدم
+      metricScope: النطاق
+      metricConfidentiality: السرية
+      metricIntegrity: السلامة
+      metricAvailability: التوافر
+  email-dns-checker:
+    title: فاحص DNS للبريد الإلكتروني
+    description: افحص سجلات MX وSPF وDKIM وDMARC لأي نطاق. يتحقق من إعدادات مصادقة البريد الإلكتروني وينبه إلى أخطاء الإعداد الشائعة.
+  email-header-parser:
+    title: محلل ترويسات البريد الإلكتروني
+    description: الصق ترويسات البريد الإلكتروني الخام لاستخراج معلومات المرسل وتتبع سلسلة قفزات التسليم وعرض نتائج مصادقة SPF وDKIM وDMARC.
+    ui:
+      pasteHint: الصق ترويسات البريد الإلكتروني الخام أدناه.
+      parseButton: تحليل الترويسات
+      parseAnother: تحليل ترويسات أخرى
+      messageDetails: تفاصيل الرسالة
+      senderMismatch: نطاق المرسل (Sender) يختلف عن نطاق From. قد يشير هذا إلى انتحال أو إلى إرسال مفوَّض.
+      deliveryHops: قفزات التسليم
+      oldestFirst: الأقدم أولًا
+      authResults: نتائج المصادقة
+      spamAnalysis: تحليل البريد غير الهام
+      spamScore: درجة البريد غير الهام
+      spamStatus: حالة البريد غير الهام
+  whois-checker:
+    title: البحث في WHOIS
+    description: ابحث عن تفاصيل تسجيل أي نطاق بما في ذلك جهة التسجيل وتواريخ الإنشاء والانتهاء وخوادم الأسماء وعلامات الحالة.
+  ascii-text-drawer:
+    title: مولد فن الكلمات بـ ASCII
+    description: أنشئ نصًا فنيًا بـ ASCII بخطوط وأنماط متعددة.
+    ui:
+      yourText: النص الخاص بك
+      textPlaceholder: النص الذي تريد رسمه
+      options: الخيارات
+      font: الخط
+      searchFonts: ابحث عن الخطوط...
+      noFontsMatch: لا توجد خطوط مطابقة
+      width: العرض
+      output: مخرجات فن ASCII
+      loadingFont: جارٍ تحميل الخط...
+      error: أدت الإعدادات الحالية إلى حدوث خطأ.
+      copied: تم النسخ!
+      copy: نسخ
+  regex-tester:
+    title: مختبر Regex
+    description: اختبر تعبيراتك النمطية على نص تجريبي.
+    ui:
+      regexLabel: 'تعبير regex المراد اختباره:'
+      regexPlaceholder: ضع تعبير regex المراد اختباره
+      globalLabel: عام
+      globalTitle: بحث عام
+      ignoreCaseLabel: تجاهل حالة الأحرف
+      ignoreCaseTitle: بحث غير حساس لحالة الأحرف
+      multilineLabel: متعدد الأسطر
+      singlelineLabel: سطر واحد
+      singlelineTitle: يسمح للنقطة . بمطابقة أحرف السطر الجديد.
+      unicodeLabel: يونيكود
+      unicodeTitle: يونيكود؛ يعامل النمط كسلسلة من نقاط رموز يونيكود.
+      unicodeSetsLabel: مجموعات يونيكود
+      unicodeSetsTitle: ترقية للوضع u مع ميزات يونيكود إضافية.
+      textLabel: 'النص المراد مطابقته:'
+      textPlaceholder: ضع النص المراد مطابقته
+      regexBarTitle: REGEX
+      matchesBarTitle: المطابقات
+      matchIndex: الفهرس
+      matchValue: القيمة
+      matchCaptures: الالتقاطات
+      matchGroups: المجموعات
+      noMatch: لا توجد مطابقة
+      sampleBarTitle: عينة
+      diagramBarTitle: مخطط
+      quickReference: مرجع سريع
+  yaml-converter:
+    title: محول YAML
+    description: حوّل YAML إلى JSON أو TOML.
+    ui:
+      convertTo: 'التحويل إلى:'
+      inputLabel: YAML الخاص بك
+      inputPlaceholder: الصق YAML الخاص بك هنا...
+      invalidYaml: ملف YAML المقدم غير صالح.
+      outputLabel: 'مخرجات {format}'
+  json-converter:
+    title: محول JSON
+    description: حوّل JSON إلى YAML أو TOML.
+    ui:
+      convertTo: التحويل إلى
+      yourJson: JSON الخاص بك
+      pasteJsonPlaceholder: الصق JSON الخاص بك هنا...
+      invalidJson: صيغة JSON غير صالحة
+      formatOutput: 'مخرجات {format}'
+  toml-converter:
+    title: محول TOML
+    description: حوّل TOML إلى JSON أو YAML.
+    ui:
+      convertTo: 'التحويل إلى:'
+      yourToml: TOML الخاص بك
+      pastePlaceholder: الصق TOML الخاص بك هنا...
+      invalidToml: ملف TOML المقدم غير صالح.
+      outputLabel: 'مخرجات {format}'
+  xml-json-converter:
+    title: محول XML ↔ JSON
+    description: محول ثنائي الاتجاه بين XML وJSON. عدّل أي جانب ويتحدث الجانب الآخر تلقائيًا.
+    ui:
+      invalidXml: XML غير صالح.
+      invalidJson: JSON غير صالح.
+      xmlLabel: XML
+      xmlPlaceholder: الصق XML الخاص بك هنا...
+      jsonLabel: JSON
+      jsonPlaceholder: الصق JSON الخاص بك هنا...
+  markdown-to-html:
+    title: Markdown إلى HTML
+    description: حوّل Markdown إلى HTML وصدّره أو اطبعه بصيغة PDF.
+    ui:
+      copiedSuccess: تم نسخ HTML إلى الحافظة!
+      copyFailed: فشل نسخ النص.
+      inputLabel: 'Markdown المراد تحويله:'
+      inputPlaceholder: محتوى Markdown الخاص بك...
+      outputLabel: 'مخرجات HTML:'
+      copyHtmlButton: نسخ HTML
+      printAsPdfButton: طباعة بصيغة PDF
+  killer-pdf:
+    title: KillerPDF
+    description: محرر PDF مفتوح المصدر لنظام Windows. اعرض ملفات PDF وأضف إليها التعليقات ودمجها وقسّمها وسطّحها وافتح الملفات المحمية بكلمة مرور وعدّل النصوص وارسم وأبرز ووقّع واطبع.
+  killer-bench:
+    title: KillerBench
+    description: "منصة عمل مفتوحة المصدر للتشخيص والإصلاح في نظام Windows"
+  killer-scan:
+    title: KillerScan
+    description: ماسح شبكات سريع للفنيين الميدانيين. اكتشاف عبر ARP والاختبار بـ ping وفحص المنافذ والبحث عن المورّد والتصنيف التلقائي للأجهزة.
+  killer-shot:
+    title: KillerShot
+    description: 'ألبوم لقطات شاشة مشفّر وأداة التقاط الشاشة. التقط منطقة أو نافذة أو كل الشاشات بزر Print Screen، ثم علّم عليها واحجب أجزاءها، وابحث عنها مجددًا بالنص الموجود داخل الصورة. وحين لا تكفي الصورة، سجّل الشاشة بصيغة MP4 أو GIF.'
+  gif-search:
+    title: البحث عن GIF
+    description: ابحث في Giphy عن صور GIF للتعبير عن ردود الفعل. انقر على أي نتيجة لنسخ عنوان URL.
+    ui:
+      errorStatus: خطأ {status}
+      fetchFailed: فشل جلب صور GIF.
+      searchPlaceholder: ابحث عن صور GIF (مثل facepalm, nice work, this is fine)
+      searching: جارٍ البحث...
+      search: بحث
+      noResults: لم يتم العثور على صور GIF لعبارة "{query}".
+      copied: تم النسخ!
+      copyUrl: نسخ URL
+      resultsHint: '{count} نتيجة. انقر لنسخ عنوان URL ثم الصقه في Teams أو Telegram أو Slack.'
+  killer-shell:
+    title: KillerShell
+    description: صدفة مجانية للمستخدمين المتقدمين. متصفح ملفات وطرفية ومحرر نصوص تشترك في نافذة واحدة وشريط تبويبات واحد ومجموعة مفاتيح واحدة.
+  domain-lookup:
+    title: البحث عن النطاقات
+    description: تفاصيل تسجيل WHOIS وفحوصات DNS للبريد الإلكتروني (MX وSPF وDKIM وDMARC) لأي نطاق في عرض واحد.
+    ui:
+      statusDesc:
+        active: النطاق نشط ويعمل.
+        inactive: النطاق غير نشط.
+        clientDeleteProhibited: قفلت جهة التسجيل النطاق ضد الحذف.
+        clientTransferProhibited: قفلت جهة التسجيل النطاق ضد النقل إلى جهة تسجيل أخرى.
+        clientUpdateProhibited: قفلت جهة التسجيل النطاق ضد التحديثات.
+        clientHold: وضعت جهة التسجيل النطاق قيد الإيقاف، لذا قد لا يُحل DNS.
+        serverDeleteProhibited: قفل السجل النطاق ضد الحذف.
+        serverTransferProhibited: قفل السجل النطاق ضد النقل.
+        serverUpdateProhibited: قفل السجل النطاق ضد التحديثات.
+        serverHold: وضع السجل النطاق قيد الإيقاف، لذا قد لا يُحل DNS.
+        pendingCreate: إنشاء النطاق قيد الانتظار.
+        pendingDelete: النطاق قيد انتظار الحذف وقد يُفرج عنه قريبًا.
+        pendingRenew: تجديد النطاق قيد الانتظار.
+        pendingRestore: استعادة النطاق من الحذف قيد الانتظار.
+        pendingTransfer: نقل النطاق إلى جهة تسجيل أخرى قيد الانتظار.
+        pendingUpdate: تحديث النطاق قيد الانتظار.
+        redemptionPeriod: انتهت صلاحية النطاق وهو في فترة الاسترداد. لا يزال بإمكان المسجِّل استرداده.
+        renewPeriod: النطاق في فترة السماح للتجديد بعد التسجيل.
+        autoRenewPeriod: النطاق في فترة السماح للتجديد التلقائي.
+        transferPeriod: النطاق في فترة السماح للنقل.
+      expiredAlert: انتهت صلاحية هذا النطاق منذ {days} يومًا وقد يكون متاحًا للتسجيل.
+      expiresAlert: تنتهي صلاحية هذا النطاق خلال {days} يومًا. ينبغي ترتيب التجديد بسرعة.
+      expiredTag: انتهى منذ {days} يومًا
+      remainingTag: 'متبقٍ {days} يومًا'
+      registrar: جهة التسجيل
+      registrarIanaId: معرّف IANA لجهة التسجيل
+      created: تاريخ الإنشاء
+      updated: تاريخ التحديث
+      expires: تاريخ الانتهاء
+      noMx: لم يتم العثور على سجلات MX.
+      dnsFailed: فشل بحث DNS.
+      noSpf: لم يتم العثور على سجل SPF.
+      noDkim: لم يتم العثور على سجلات DKIM للمحددات الشائعة. قد توجد محددات مخصصة.
+      noDmarc: لم يتم العثور على سجل DMARC. النطاق غير محمي من الانتحال.
+      spfPlusAll: 'تحذير: +all خطير لأنه يسمح لأي خادم بإرسال البريد باسم هذا النطاق.'
+      spfNeutralAll: 'تحذير: ?all محايد ولا يوفر أي حماية.'
+      dmarcPNone: 'تحذير: p=none للمراقبة فقط دون فرض. لن يتم رفض أي رسائل.'
+      dmarcNoRua: 'تحذير: لا يوجد عنوان لتقارير التجميع (rua=). لن تتلقى تقارير DMARC.'
+      pass: نجح
+      fail: فشل
+      warning: تحذير
+      checking: جارٍ الفحص...
+      overallPass: اجتازت جميع فحوصات البريد الإلكتروني. هذا النطاق مُعدّ جيدًا للبريد الإلكتروني.
+      overallFail: سجل واحد أو أكثر من السجلات الحرجة مفقود. قد يكون هذا النطاق عرضة للانتحال.
+      overallWarn: بعض السجلات موجودة لكن فيها مشكلات في الإعداد تستحق المراجعة.
+      rdapHttpError: 'HTTP {status}: قد لا يكون النطاق موجودًا أو أن امتداد النطاق (TLD) غير مدعوم.'
+      lookupFailed: فشل البحث.
+      domainPlaceholder: أدخل نطاقًا (مثل killertools.net)
+      searching: جارٍ البحث...
+      search: بحث
+      signed: موقّع
+      unsigned: غير موقّع
+      delegationSigned: التفويض موقّع.
+      dsRecord: '{count} سجل DS.'
+      dsRecords: '{count} سجلات DS.'
+      keyRecord: '{count} سجل مفتاح.'
+      keyRecords: '{count} سجلات مفاتيح.'
+      dnssecUnsigned: هذا النطاق غير محمي بـ DNSSEC. لا يمكن التحقق من استجابات DNS تشفيريًا.
+      status: الحالة
+      contacts: جهات الاتصال
+      remarks: ملاحظات
+      nameservers: خوادم الأسماء
+      mxRecords: سجلات MX
+      spfRecord: سجل SPF
+      dkimRecords: سجلات DKIM
+      dmarcRecord: سجل DMARC
+      role:
+        registrant: المسجِّل
+        administrative: الإداري
+        technical: التقني
+        abuse: إساءة الاستخدام
+      name: الاسم
+      organization: المؤسسة
+      email: البريد الإلكتروني
+      phone: الهاتف
+  email-record-generator:
+    title: مولد سجلات البريد الإلكتروني
+    description: أنشئ سجلات SPF وDMARC من نوع DNS TXT. اختر مزودي البريد والسياسات وانسخ المخرجات مباشرة إلى DNS لديك.
+    ui:
+      hardFailRecommended: فشل صارم، موصى به
+      softFail: فشل مرن
+      neutralNotRecommended: محايد، غير موصى به
+      blockFailingMail: حظر الرسائل الفاشلة
+      sendToSpam: إرسال إلى البريد غير الهام
+      monitorOnly: للمراقبة فقط
+      relaxedDefault: متساهل (الافتراضي)
+      strict: صارم
+      sameAsMainPolicy: مثل السياسة الرئيسية
+      spfRecordTitle: سجل SPF
+      dmarcRecordTitle: سجل DMARC
+      spfRecordLocation: سجل TXT على نطاقك الجذري
+      dmarcRecordLocation: سجل TXT على
+      copied: تم النسخ
+      clickToCopy: انقر للنسخ
+      lookupWarning: '{count} من عمليات بحث DNS محددة؛ يسمح SPF بحد أقصى 10 عمليات بحث'
+      mailProviders: مزودو البريد
+      customIps: عناوين IP أو نطاقات مخصصة (اختياري)
+      examplePrefix: مثل
+      enforcement: الفرض
+      policy: السياسة
+      subdomainPolicy: سياسة النطاقات الفرعية (اختياري)
+      policyCoverage: 'تغطية السياسة: {percent}%'
+      coverageHint: 'سيتم اتخاذ إجراء بشأن {percent}% من الرسائل الفاشلة. استخدم أقل من 100% للتطبيق التدريجي.'
+      aggregateReportEmail: بريد تقارير التجميع (rua)
+      forensicReportEmail: بريد التقارير الجنائية (ruf، اختياري)
+      dkimAlignment: محاذاة DKIM
+      spfAlignment: محاذاة SPF
+  basic-auth-generator:
+    ui:
+      copied: تم نسخ الترويسة إلى الحافظة
+      username: اسم المستخدم
+      usernamePlaceholder: اسم المستخدم الخاص بك...
+      password: كلمة المرور
+      passwordPlaceholder: كلمة المرور الخاصة بك...
+      headerLabel: 'ترويسة Authorization:'
+      copyHeader: نسخ الترويسة
+  date-time-converter:
+    ui:
+      formatJsLocaleDateString: نص التاريخ المحلي في JS
+      formatUnixTimestamp: طابع زمني Unix
+      formatTimestamp: الطابع الزمني
+      formatUtc: صيغة UTC
+      formatExcelDateTime: تاريخ/وقت Excel
+      invalidDateRule: هذا التاريخ غير صالح لهذه الصيغة
+      inputPlaceholder: الصق نص تاريخ أو اتركه فارغًا لعرض الساعة الحية...
+      invalidDate: تاريخ غير صالح لهذه الصيغة
+      output: المخرجات
+      live: مباشر
+  integer-base-converter:
+    ui:
+      binary: ثنائي
+      octal: ثماني
+      decimal: عشري
+      hexadecimal: سداسي عشري
+      base: الأساس
+      output: المخرجات
+      custom: مخصص
+  json-viewer:
+    ui:
+      invalidJson: ملف JSON المقدم غير صالح.
+      sortKeys: ترتيب المفاتيح
+      indentSize: حجم المسافة البادئة
+      yourRawJson: JSON الخام الخاص بك
+      pasteRawJsonPlaceholder: الصق JSON الخام هنا...
+      prettifiedVersion: النسخة المنسقة من JSON الخاص بك
+  meta-tag-generator:
+    ui:
+      copiedSuccess: تم نسخ الوسوم الوصفية!
+      copiedLabel: ✓ تم النسخ
+      copyButton: نسخ
+      outputTitle: وسومك الوصفية
+  mime-types:
+    ui:
+      mimeToExtensionTitle: من نوع Mime إلى الامتداد
+      mimeToExtensionDescription: اعرف امتدادات الملفات المرتبطة بنوع mime
+      mimeTypeSelectPlaceholder: 'اختر نوع mime هنا... (مثال: application/pdf)'
+      extensionsFoundPrefix: امتدادات الملفات من نوع
+      extensionsFoundSuffix: '(mime):'
+      extensionToMimeTitle: من امتداد الملف إلى نوع Mime
+      extensionToMimeDescription: اعرف نوع mime المرتبط بامتداد ملف
+      mimeFoundPrefix: نوع mime المرتبط بالامتداد
+      mimeFoundSuffix: '(امتداد الملف):'
+      tableMimeTypesHeader: أنواع Mime
+      tableExtensionsHeader: الامتدادات
+  otpCodeGeneratorAndValidator:
+    ui:
+      secretHexLabel: السر (hex)
+      epochLabel: Epoch
+      countLabel: العدّاد
+      paddedHexLabel: Hex مع حشو
+      secretLabel: السر
+      secretPlaceholder: الصق سر TOTP الخاص بك...
+      generateNewSecret: إنشاء سر جديد
+      tokenLabel: الرمز
+      copied: ✓ تم النسخ
+      clickToCopy: انقر للنسخ
+      nextIn: '>_ التالي خلال {seconds} ث'
+      adjacentTokensLabel: الرموز المجاورة
+      prevLabel: السابق
+      nextLabel: التالي
+      detailsLabel: التفاصيل
+      scanToAuthenticate: '>_ امسح للمصادقة'
+      openKeyUriInNewTab: فتح Key URI في علامة تبويب جديدة
+      tokenDisplayPreviousLabel: السابق
+      tokenDisplayCurrentLabel: OTP الحالي
+      tokenDisplayNextLabel: التالي
+      copiedExclaim: تم النسخ !
+      copyPreviousOtp: نسخ OTP السابق
+      copyCurrentOtp: نسخ OTP الحالي
+      copyNextOtp: نسخ OTP التالي
+  passwordStrengthAnalyser:
+    ui:
+      strongLabel: قوية
+      moderateLabel: متوسطة
+      weakLabel: ضعيفة
+      veryWeakLabel: ضعيفة جدًا
+      lengthLabel: الطول
+      entropyLabel: الإنتروبيا
+      charsetSizeLabel: حجم مجموعة الأحرف
+      scoreDetailLabel: الدرجة
+      passwordPlaceholder: أدخل كلمة مرور...
+      hideLabel: إخفاء
+      showLabel: إظهار
+      clearLabel: مسح
+      crackTimeSublabel: زمن الاختراق بالقوة الغاشمة
+      crackTimeNote: تُقدَّر القوة باستخدام زمن القوة الغاشمة بمعدل مليار تخمين في الثانية. لا تتم محاكاة هجمات القاموس.
+  portProtocolReference:
+    ui:
+      searchPlaceholder: ابحث بالمنفذ أو الخدمة أو البروتوكول أو الوصف...
+      allProtocols: الكل
+      dangerousOnly: الخطرة فقط
+      showingPorts: عرض {count} منفذ
+      copied: تم النسخ!
+      clickToCopy: انقر لنسخ رقم المنفذ
+      copiedCheck: ✓ تم النسخ
+      dangerousPill: خطر
+  powershellBuilder:
+    ui:
+      cmdletBrowser: متصفح Cmdlet
+      adminBadge: مسؤول
+      cmdletSearchPlaceholder: ابحث بالاسم أو الوصف أو الوحدة...
+      noCmdletsMatch: لا توجد cmdlets مطابقة لعبارة "{query}"
+      generatedCommand: الأمر الناتج
+      copiedCheck: ✓ تم النسخ!
+      copyCommand: نسخ الأمر
+      commonExamples: أمثلة شائعة
+      selectCmdletPrompt: اختر cmdlet من اليسار لبدء بناء أمرك.
+      parameters: المعاملات
+      noParametersNeeded: لا حاجة إلى معاملات - يعمل هذا الـ cmdlet كما هو.
+      required: مطلوب
+      separateMultipleValues: افصل بين القيم المتعددة بفواصل
+      showFewerParameters: إظهار معاملات أقل
+      showMoreParameters: '{count} معاملات إضافية'
+      collapseQuickReference: طي المرجع السريع
+      openQuickReference: فتح المرجع السريع
+      quickReference: مرجع سريع
+      cheatsheetComparisonOperators: معاملات المقارنة
+      cheatsheetEqualTo: يساوي
+      cheatsheetNotEqualTo: لا يساوي
+      cheatsheetGreaterLessThan: أكبر من / أصغر من
+      cheatsheetGreaterLessEqual: أكبر من أو يساوي / أصغر من أو يساوي
+      cheatsheetStringOperators: معاملات النصوص
+      cheatsheetWildcardMatch: مطابقة بحرف بدل  (* و ?)
+      cheatsheetWildcardNonMatch: عدم مطابقة بحرف بدل
+      cheatsheetRegexMatch: مطابقة Regex
+      cheatsheetRegexNonMatch: عدم مطابقة Regex
+      cheatsheetCollectionContains: المجموعة تحتوي على القيمة
+      cheatsheetValueInCollection: القيمة موجودة في مجموعة
+      cheatsheetLogicalOperators: المعاملات المنطقية
+      cheatsheetBothTrue: يجب أن يتحقق الشرطان معًا
+      cheatsheetEitherTrue: يتحقق أحد الشرطين
+      cheatsheetNegateCondition: نفي شرط
+      cheatsheetAutomaticVariables: المتغيرات التلقائية
+      cheatsheetCurrentPipelineObject: كائن خط المعالجة الحالي
+      cheatsheetNullEmptyValue: قيمة Null / فارغة
+      cheatsheetBooleanTrueFalse: قيمة منطقية صحيح / خطأ
+      cheatsheetLocalComputerName: اسم الكمبيوتر المحلي
+      cheatsheetCurrentUser: المستخدم الذي سجّل الدخول حاليًا
+      cheatsheetPsVersionInfo: معلومات إصدار PS
+      cheatsheetDateHelpers: مساعدات التاريخ
+      cheatsheetCurrentDateTime: التاريخ والوقت الحاليان
+      cheatsheetThirtyDaysAgo: قبل 30 يومًا
+      cheatsheetThreeMonthsAgo: قبل 3 أشهر
+      cheatsheetParseDateString: تحليل نص تاريخ
+      cheatsheetPipelineTricks: حيل خط المعالجة
+      cheatsheetLimitFirst10: الاقتصار على أول 10 نتائج
+      cheatsheetCountSumMinMax: العدد / المجموع / الأدنى / الأعلى
+      cheatsheetInteractiveGuiViewer: عارض رسومي تفاعلي (محلي)
+      cheatsheetConvertToJson: تحويل المخرجات إلى JSON
+      cheatsheetOutputScreenAndFile: المخرجات إلى الشاشة والملف معًا
+      cheatsheetSuppressErrors: كتم الأخطاء غير القاتلة
+      cheatsheetRemoteExecution: التنفيذ عن بُعد
+      cheatsheetCmdletsSupportDirectly: كثير من cmdlets تدعم هذا مباشرة
+      cheatsheetRunViaRemoting: التشغيل عبر PS Remoting (WinRM)
+      cheatsheetInteractiveRemoteSession: جلسة PS تفاعلية عن بُعد
+      categories:
+        all: الكل
+        activeDirectory: Active Directory
+        m365Exchange: M365 / Exchange
+        networking: الشبكات
+        system: النظام
+        services: الخدمات
+        filesRegistry: الملفات والسجل
+        pipeline: خط المعالجة
+        bitlocker: BitLocker
+        securityDefender: الأمان وDefender
+        windowsUpdate: Windows Update
+        certificates: الشهادات
+        printManagement: إدارة الطباعة
+        diskStorage: الأقراص والتخزين
+        fileSharing: مشاركة الملفات
+        groupPolicy: نهج المجموعة
+        dnsServer: خادم DNS
+        dhcpServer: خادم DHCP
+        hyperV: Hyper-V
+        iis: IIS
+        windowsServer: Windows Server
+      wrappedInScriptBlock: سيتم تغليفه في كتلة سكربت
+  qrcode-reader:
+    title: قارئ رموز QR
+    description: اقرأ رموز QR من صورة محليًا، مع تحذيرات الروابط ونسخ كلمات مرور Wi-Fi.
+    privacy: تبقى الصور والمحتوى المفكوك داخل متصفحك. لا تُفتح الروابط إلا عند اختيارك فتحها.
+    pick: اختر صورة رمز QR أو أفلتها هنا
+    reading: جارٍ قراءة رموز QR محليًا...
+    error: تعذرت قراءة هذه الصورة. استخدم صورة PNG أو JPEG أو WebP أو BMP أو GIF بحجم أقل من 40 MB وأقل من 16 مليون بكسل.
+    none: لم يتم العثور على رموز QR.
+    preview: صورة مع مخططات رموز QR
+    copy: نسخ
+    copyPassword: نسخ كلمة المرور
+    copied: تم النسخ.
+    copyFailed: تعذر النسخ. حدّد النص وانسخه يدويًا.
+    open: فتح
+    cancel: إلغاء
+    confirmTitle: هل تريد فتح هذا الرابط؟
+    warnings:
+      PlainHttp: رابط HTTP غير مشفر.
+      UnusualPort: منفذ شبكة غير معتاد.
+      RawIp: عنوان IP بدلًا من اسم نطاق.
+      UserInfo: يحتوي على معلومات مستخدم قبل المضيف.
+      InternationalHost: نطاق مدوّل أو بترميز punycode.
+      MixedScripts: يخلط النطاق بين أنظمة كتابة متشابهة في الشكل.
+      DeepSubdomains: نطاقات فرعية متداخلة بعمق غير معتاد.
+      Shortener: رابط مختصر. لم يتم توسيع الوجهة.
+      DirectDownload: رابط تنزيل مباشر.
+      EmbeddedDestination: "يحتوي على وجهة ويب أخرى. لم تتم متابعة عمليات إعادة التوجيه."
+      HiddenCharacters: "يمكن لأحرف مخفية أن تموّه هذا العنوان."
+      DisguisedDownload: "امتداد تنفيذي مخفي قبل امتداد آخر."
+    scanClear: "لم يتم العثور على مشكلات"
+    scanReview: "راجع قبل الفتح"
+    scanBlocked: "تم حظر الفتح"
+    scanLocal: "فحوصات محلية فقط. لم تتم زيارة الوجهة."
+  qr-code-generator:
+    ui:
+      tabText: نص / URL
+      tabWifi: Wi-Fi
+      sectionTextOrUrl: نص أو URL
+      placeholderTextOrUrl: الرابط أو النص الخاص بك...
+      sectionEncryption: التشفير
+      encWpa: WPA/WPA2
+      encWep: WEP
+      encNopass: بلا كلمة مرور
+      encEap: WPA2-EAP
+      sectionSsid: SSID
+      placeholderSsid: اسم الشبكة...
+      sectionPassword: كلمة المرور
+      placeholderPassword: كلمة مرور الشبكة...
+      sectionOptions: الخيارات
+      hiddenSsid: SSID مخفي
+      anonymousIdentity: هوية مجهولة
+      sectionEapMethod: طريقة EAP
+      sectionEapPhase2: المرحلة 2 من EAP
+      sectionEapIdentity: هوية EAP
+      placeholderEapIdentity: هوية EAP الخاصة بك...
+      sectionTheme: السمة
+      themeDefault: الافتراضية
+      themeTerminal: الطرفية
+      themeClassic: الكلاسيكية
+      themeInverted: المعكوسة
+      sectionColors: الألوان
+      labelForeground: 'المقدمة:'
+      labelBackground: 'الخلفية:'
+      sectionErrorCorrection: تصحيح الأخطاء
+      levelLow: منخفض (~7%)
+      levelMedium: متوسط (~15%)
+      levelQuartile: ربعي (~25%)
+      levelHigh: مرتفع (~30%)
+      emptyHintWifi: أدخل SSID لإنشاء رمز QR لشبكة Wi-Fi
+      emptyHintText: أدخل نصًا أو عنوان URL
+      captionJoin: '>_ امسح للانضمام'
+      captionOpen: '>_ امسح للفتح'
+      downloadPng: ↓ تنزيل PNG
+  text-to-unicode:
+    ui:
+      textToUnicodeTitle: النص إلى يونيكود
+      enterTextLabel: أدخل نصًا لتحويله إلى يونيكود
+      unicodeFromTextLabel: يونيكود من نصك
+      unicodeOutputPlaceholder: سيظهر تمثيل يونيكود لنصك هنا
+      copyUnicode: نسخ يونيكود إلى الحافظة
+      unicodeToTextTitle: يونيكود إلى نص
+      inputUnicodePlaceholder: أدخل يونيكود
+      enterUnicodeLabel: أدخل يونيكود لتحويله إلى نص
+      textFromUnicodeLabel: النص من يونيكود الخاص بك
+      textOutputPlaceholder: سيظهر التمثيل النصي ليونيكود هنا
+      copyText: نسخ النص إلى الحافظة
+  yaml-viewer:
+    ui:
+      invalidYaml: ملف YAML المقدم غير صالح.
+      sortKeys: ترتيب المفاتيح
+      indentSize: حجم المسافة البادئة
+      rawLabel: YAML الخام الخاص بك
+      rawPlaceholder: الصق YAML الخام هنا...
+      prettifiedLabel: النسخة المنسقة من YAML الخاص بك
+  killer-modules:
+    title: Killer Modules
+    description: وحدات PowerShell لإدارة Windows وأعمال الدعم الميداني لمزودي الخدمات المُدارة. ثبّتها من PowerShell Gallery.
+    ui:
+      repo: المستودع
+      commands: الأوامر
+      requires: المتطلبات
+      copyInstall: نسخ أمر التثبيت
+      copied: تم النسخ!
+      modules:
+        KillerPivot:
+          description: بدّل بين مستأجري Microsoft 365 في PowerShell دون إرسال الأوامر إلى المستأجر الخطأ. يعطّل KillerPivot وسيط المصادقة ليفرض ظهور مطالبة تسجيل دخول حقيقية، ثم يسأل الجلسة عن المستأجر الذي دخلت إليه فعلًا ويتحقق منه قبل أن تلمس أي شيء. احفظ مستأجريك مرة واحدة، ثم انتقل بينهم بالاسم مع تحقق مدمج من الهوية.
+          requirements: PowerShell 5.1 & 7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (لـ -Graph)
+        KillerScripts:
+          description: كل أداة في مستودع killer-scripts، متاحة كأمر في أي جلسة PowerShell. يُسحب كل سكربت حديثًا من GitHub لحظة تشغيله، فتكون دائمًا على الإصدار الحالي، مع نسخة محلية مخزنة مؤقتًا للعمل دون اتصال. تحصل جميع الأدوات التسع عشرة على أمر خاص بها واسم مستعار قصير، فكتابة urt تشغّل Universal Rename Tool.
+          requirements: PowerShell 5.1 & 7 · وصول إلى الإنترنت لجلب السكربت الحالي (تعمل النسخ المخزنة مؤقتًا دون اتصال)
+  killer-notes:
+    title: KillerNotes
+    description: دفتر ملاحظات مشفّر للفنيين. نص منسق وصور مضمنة وجداول حقيقية وبحث فوري وتشفير SQLCipher AES-256 ومشاركة بصيغة .knote.
+  killendar:
+    title: The Killendar
+    description: تقويم مكتبي مشفّر لنظام Windows. عروض الشهر والأسبوع واليوم وجدول الأعمال، وفئات لونية، واستيراد iCalendar وتصديره، ومواعيد تبقى في ملف واحد على جهازك. بلا حساب وبلا مزامنة وبلا قياس عن بُعد.
+components:
+  localeSelector:
+    language: اللغة
+  androidBetaBanner:
+    announcement: إعلان النسخة التجريبية لنظام Android
+    title: Killer Tools قادمة إلى Android
+    subtitle: نحتاج إلى مختبرين للنسخة التجريبية - انقر للانضمام
+    dismiss: إغلاق
+  formatTransformer:
+    input: الإدخال
+    inputPlaceholder: الإدخال...
+    output: المخرجات
+  inputCopyable:
+    copied: تم النسخ!
+    copy: نسخ إلى الحافظة
+  spanCopyable:
+    copied: تم النسخ!
+    copy: نسخ إلى الحافظة
+  textareaCopyable:
+    copy: نسخ إلى الحافظة
+    copied: تم النسخ!
+  navbarButtons:
+    androidTooltip: Killer Tools لنظام Android
+    androidAriaLabel: Killer Tools لنظام Android - انضم إلى النسخة التجريبية
+  themeDots:
+    themes:
+      dark: داكن
+      light: فاتح
+      black: أسود
+      blood: الدم
+      greed: الجشع
+      cyanotic: الزرقة
+      ectoplasm: الإكتوبلازم
+      decay: التعفن
+      malaise: الوعكة
+      sepulchre: الضريح
+      delirium: الهذيان
+      mourning: الحداد
+      trashpolka: Trash Polka
+    accentColor: اللون المميز
+    theme: السمة
+    toggleThemeSwatches: تبديل عينات السمات
+    accentColorPicker: منتقي اللون المميز
+    dragToMove: اسحب للتحريك
+    accentLabel: 'اللون المميز:'
+    accentNamed: 'اللون المميز: {name}'
+    closeAccentPicker: إغلاق منتقي اللون المميز
+    filmGrain: حبيبات الفيلم
+    accents:
+      red: أحمر
+      orange: برتقالي
+      green: أخضر
+      teal: أزرق مخضر
+      blue: أزرق
+      purple: بنفسجي
+      yellow: أصفر
+      magenta: أرجواني
+layouts:
+  menuLayout:
+    eggMessage: 80 أداة. صفر اشتراكات. فني ميداني واحد ناقم.
+    clickMe: انقر هنا
+    sourceOnGithub: المصدر على GitHub
+  base:
+    collapseMenu: طي القائمة
+    homeLabel: الصفحة الرئيسية لـ KillerTools
+ui:
+  diffEditor:
+    originalLabel: الأصلي
+    modifiedLabel: المعدّل
+    originalPlaceholder: النص الأصلي...
+    modifiedPlaceholder: النص المعدّل...
+  fileUpload:
+    defaultTitle: اسحب الملفات وأفلتها هنا، أو انقر لاختيار الملفات
+    or: أو
+    browseFiles: استعراض الملفات
+  inputText:
+    defaultPlaceholder: أدخل نصًا
+  keyValueListItem:
+    yes: نعم
+    no: لا
+    notAvailable: غير متاح
+  modalValue:
+    copied: تم النسخ!
+    copy: نسخ
+  select:
+    searchPlaceholder: بحث...
+    noResults: لم يتم العثور على نتائج
+    defaultPlaceholder: اختر خيارًا
+  table:
+    defaultDescription: جدول بيانات
+  textCopyable:
+    copied: تم النسخ!
+    copyToClipboard: نسخ إلى الحافظة
+commandPalette:
+  searchAriaLabel: بحث
+  searchPlaceholder: اكتب للبحث عن أداة أو أمر...
+pages:
+  notFound:
+    noSuchFile: لا يوجد ملف أو مجلد بهذا الاسم
+    exitCode: رمز الخروج
+    backToHome: العودة إلى الرئيسية
+  privacy:
+    heading: سياسة الخصوصية
+    lastUpdated: 'آخر تحديث: 4 أبريل 2026'
+    overviewHeading: نظرة عامة
+    overviewIntro: Killer Tools
+    overviewBody: هي مجموعة مجانية من أدوات تقنية المعلومات. خصوصيتك مهمة لنا، وتشرح هذه السياسة كيفية تعاملنا مع بياناتك.
+    dataCollectionHeading: جمع البيانات
+    dataCollectionBody: لا تجمع Killer Tools أي بيانات شخصية ولا تخزنها ولا ترسلها. تتم معالجة جميع الأدوات بالكامل داخل متصفحك. لا يتم إرسال أي بيانات تدخلها في أي أداة إلى أي خادم.
+    cookiesHeading: ملفات تعريف الارتباط
+    cookiesBody: لا يستخدم هذا الموقع ملفات تعريف الارتباط للتتبع. تُخزَّن تفضيلات السمة والإعدادات محليًا في متصفحك ولا يتم إرسالها أبدًا.
+    analyticsHeading: التحليلات
+    analyticsIntro: يستخدم هذا الموقع
+    analyticsBody: وهي أداة تحليلات تركز على الخصوصية، لفهم أنماط الاستخدام العامة مثل مشاهدات الصفحات ومصادر الإحالة. لا تستخدم Umami ملفات تعريف الارتباط، ولا تتتبع المستخدمين عبر المواقع، ولا تجمع أي معلومات تعرّف بالهوية الشخصية. جميع البيانات مجمّعة ومجهولة المصدر.
+    thirdPartyHeading: خدمات الجهات الخارجية
+    thirdPartyBody: قد ترتبط بعض الأدوات بموارد أو وثائق خارجية. لسنا مسؤولين عن ممارسات الخصوصية في تلك المواقع الخارجية.
+    androidAppHeading: تطبيق Android
+    androidAppBody: تطبيق Killer Tools لنظام Android هو غلاف حول تطبيق الويب. لا يطلب أي أذونات للجهاز ولا يصل إليها بخلاف الوصول الأساسي إلى الإنترنت. لا يتم جمع أي بيانات من الجهاز ولا إرسالها.
+    contactHeading: التواصل
+    contactBody: إذا كانت لديك أسئلة حول سياسة الخصوصية هذه، يمكنك التواصل معنا على
+  androidApp:
+    heroAlt: Killer Tools لنظام Android، أدوات تقنية المعلومات للفنيين الميدانيين
+    robotAttribution: روبوت Android مستنسخ أو معدّل من عمل أنشأته Google وشاركته، ويُستخدم وفق الشروط الموضحة في رخصة Creative Commons 3.0 Attribution.
+    heading: Killer Tools لنظام Android
+    introBody1: 'صندوق أدوات killertools.net بالكامل كتطبيق Android أصلي: كل أداة ومكتبة Killer Scripts وكل مفضلاتك، على بُعد نقرة واحدة من شاشتك الرئيسية.'
+    introBody2: القواعد نفسها كما في الموقع. كل شيء يعمل على جهازك. بلا حساب وبلا قياس عن بُعد وبلا اتصال بالخادم. وإذا وفّر عليك دورة تذكرة في الميدان، فقد أدى مهمته.
+    betaStatusPrefix: التطبيق حاليًا في
+    betaStatusStrong: نسخة تجريبية مغلقة على Google Play
+    betaStatusSuffix: '، وهنا يأتي دورك.'
+    joinBetaHeading: انضم إلى النسخة التجريبية
+    joinBetaIntroPrefix: تشترط Google وجود
+    joinBetaIntroStrong: 12 مختبرًا مثبّتين للتطبيق لمدة 14 يومًا متواصلة
+    joinBetaIntroSuffix: 'قبل أن يتمكن تطبيق من مطور مستقل من الإتاحة للعموم. ثلاث خطوات في نحو دقيقتين، وتصبح واحدًا من الاثني عشر:'
+    step1LinkText: انضم إلى مجموعة المختبرين
+    step1Suffix: على مجموعات Google (اضغط "Join group").
+    step2LinkText: كن مختبرًا
+    step2Suffix: في صفحة الاشتراك على Google Play.
+    step3LinkText: ثبّت التطبيق
+    step3Suffix: من Google Play، وأبقِه مثبتًا لمدة أسبوعين.
+    sameAccountStrong: استخدم حساب Google نفسه في الخطوات الثلاث
+    sameAccountSuffix: ' - تعرض صفحة الاشتراك عبارة "not available for this account" إذا تخطيت المجموعة أو بدّلت الحساب.'
+    feedbackPrefix: 'هل هناك شيء معطل أو مفقود؟ أخبرني:'
+  home:
+    sortPopular: الأكثر شيوعًا
+    sortAZ: من A إلى Z
+    sortZA: من Z إلى A
+  about:
+    heading: حول Killer Tools
+    intro: فنيو الميدان لا وقت لديهم للأدوات المتضخمة. كل أداة هنا موجودة لأنني احتجت إليها في العمل ولم أجد ما يعمل ببساطة دون حساب أو تثبيت أو قياس عن بُعد.
+    originPrefix: أبني الآن أدوات ضمن فريق هندسة الذكاء الاصطناعي الداخلي في شركة خدمات مُدارة، بعد ست سنوات من التطوير الشامل وثماني سنوات فنيًا ميدانيًا في عدة شركات. بدأ KillerTools.net كنسخة متفرعة من مشروع
+    originMid: الممتاز من تطوير
+    originSuffix: ثم تطور إلى شيء مصمم لنوع العمل الذي أقوم به فعلًا. بنيته لأبحث عن إعدادات نهج المجموعة أثناء معالجة التذاكر، وأفحص الشبكة الفرعية لدى العميل، وأطلع على مراجع المنافذ دون مغادرة المتصفح.
+    scriptsLibrary: تغطي مكتبة Killer Scripts المهام التي تتكرر في كل دورة تذاكر. يعمل كل سكربت في PS 5.1 وPS 7 وKaseya LiveConnect دون أي تبعيات.
+    privacyBody: كل شيء يعمل داخل متصفحك. لا يتم تتبع أي شيء. ولا حاجة إلى حساب إطلاقًا. يطبّق الموقع سياسة أمان محتوى (Content Security Policy) صارمة لمنع هجمات سلسلة التبعيات. وإذا وصلت حزمة npm مخترقة يومًا إلى الحزمة المجمّعة، فلن تستطيع إرسال ما لصقته إلى أي جهة.
+    maintainedByPrefix: بُني ويُصان بواسطة
+    maintainedByMid: إذا وفرت عليك هذه الأدوات وقتًا في عملك،
+    buyMeCoffee: شراء قهوة لي
+    maintainedBySuffix: أمر أقدّره لكنه ليس متوقعًا أبدًا.
+    missingToolHeading: هل تفتقد أداة؟ هل وجدت خطأ؟
+    issuesPrefix: افتح طلب ميزة أو بلاغ خطأ في
+    issuesLinkText: قسم المشكلات
+    issuesSuffix: على GitHub. أنا أقرأها جميعًا.
+    alsoTryHeading: جرّب أيضًا...
+    tagKillerScan: ماسح شبكات مفتوح المصدر لنظام Windows
+    tagKillerPdf: محرر PDF مفتوح المصدر لنظام Windows
+    tagKillerShell: صدفة Windows مفتوحة المصدر للمستخدمين المتقدمين
+    tagKillerNotes: دفتر ملاحظات مشفّر مفتوح المصدر لنظام Windows
+    tagKillendar: تقويم مشفّر مفتوح المصدر لنظام Windows
+    tagKillerBench: منصة عمل مفتوحة المصدر للتشخيص والإصلاح في نظام Windows
+    tagKillerShot: ألبوم لقطات شاشة مشفّر مفتوح المصدر لنظام Windows
+    linksHeading: الروابط
+    linkLabelSite: الموقع
+    linkLabelSource: المصدر
+    linkLabelIssues: المشكلات
+    reportBug: الإبلاغ عن خطأ
+    requestFeature: طلب ميزة
+    linkLabelSupport: الدعم
+    linkLabelBuiltOn: مبني على
+    itToolsFork: IT-Tools (نسخة متفرعة)
+  mcp:
+    copy:
+      copying: جارٍ النسخ...
+      copied: 'تم نسخ {label}'
+      failed: 'فشل النسخ. انسخ هذا بدلًا من ذلك: {value}'
+      popups: تم نسخ عنوان الخادم. اسمح بالنوافذ المنبثقة لفتح Claude.
+    labels:
+      serverUrl: عنوان URL للخادم
+      codex: أمر Codex
+      claudeCode: أمر Claude Code
+    description: يربط KillerMCP وكلاء الذكاء الاصطناعي بأدوات KillerTools وبتطبيقات Killer المدعومة. اختر الخادم المستضاف على Cloudflare أو إصدار Windows المثبّت.
+    github: KillerMCP على GitHub
+    eyebrow:
+      agents: اسم واحد / طريقتان للاتصال
+      oneInstaller: مثبّت على Windows
+      hosted: مستضاف على Cloudflare
+      after: بعد الاتصال
+    lead: امنح وكيلك أوامر KillerTools مفيدة. اتصل بخادم Cloudflare العام للحصول على أدوات آمنة للويب، أو ثبّت KillerMCP على Windows للحصول على أدوات محلية وتطبيقات Killer المدعومة.
+    status: اختر الاتصال الذي يناسب البيانات والتطبيقات التي تريد استخدامها.
+    install: تثبيت
+    intro: يمنح مثبّت Windows وكيلك اتصالًا محليًا واحدًا بجميع أدوات KillerTools الـ 81 والأوامر التي تعلن عنها تطبيقات Killer المدعومة المثبّتة على هذا الكمبيوتر. تعتمد أوامر التطبيقات على إصدار التطبيق وتوافره. لا حاجة إلى Node منفصل ولا إلى نسخة مصدرية.
+    download: تنزيل لنظام Windows
+    meta:
+      version: الإصدار {version}
+      signed: موقّع رقميًا
+      hosted: مستضاف على GitHub Releases
+    steps:
+      s1Title: نزّل KillerMCP Setup وشغّله.
+      s1Body: يتحقق المثبّت من وجود بيئة تشغيل .NET 10 ويفتح صفحة التنزيل من Microsoft إذا كانت مفقودة. المثبّت موقّع من Open Source Developer Stephen Riley ومنشور عبر GitHub Releases.
+      s2Title: دع المثبّت يربط وكيلك.
+      s2Body: يثبّت بيئة التشغيل المشتركة ويسجّل KillerMCP في Codex وClaude Code وClaude Desktop وCursor وGitHub Copilot وGemini CLI وWindsurf عند العثور عليها.
+      s3Title: افتح محادثة وكيل جديدة واسأل.
+      s3Body: يكتشف KillerMCP أدوات KillerTools المتاحة وأوامر التطبيقات المثبّتة عبر اتصال واحد.
+    hostedTitle: اتصل دون تثبيت
+    hostedBody: يقدم خادم Cloudflare العام 64 أداة آمنة للويب من أدوات KillerTools عبر اتصال HTTP. لا يستطيع رؤية ملفات Windows لديك ولا تطبيقات Killer المثبّتة. أدوات KillerTools الـ 17 الأخرى وكل أوامر تطبيقات سطح المكتب تتطلب تثبيت KillerMCP.
+    actions:
+      cursor: إضافة إلى Cursor
+      vscode: إضافة إلى VS Code
+      claude: نسخ URL وفتح Claude
+      codex: نسخ أمر إعداد Codex
+      claudeCode: نسخ أمر إعداد Claude Code
+      copyUrl: نسخ URL
+      copyCommand: نسخ الأمر
+    otherClient: هل تستخدم عميل MCP آخر؟ انسخ عنوان URL للخادم.
+    shortest: 'أقصر مطالبة مفيدة هي {prompt}. على سبيل المثال: {example}.'
+    infer: يستطيع وكيلك استنتاج أداة KillerTools أو تطبيق Killer المناسبة من المهمة والسياق المتاح. استخدم {a} أو {b} أو {c} أو اسم تطبيق آخر فقط عندما تريد تحديد الهدف صراحةً. لا تحتاج إلى شرطات سفلية ولا اسم عملية ولا أمر شرطة مائلة.
+    worker:
+      title: كيف يعمل Cloudflare Worker
+      p1: نقطة النهاية العامة هي خادم MCP مفتوح المصدر بنمط HTTP المتدفق ويُنشر بشكل منفصل عن الموقع. يرسل عميل MCP اسم الأداة ومعاملات محدودة إلى {url}. يتحقق الـ Worker من الطلب ويشغّل الأداة المحددة ويعيد النتيجة.
+      p2: تعمل معظم العمليات الحسابية والتحويلات مباشرة في الـ Worker. تستخدم استعلامات DNS خدمة Cloudflare DNS عبر HTTPS. يتبع تسجيل النطاقات دليل IANA RDAP. تتصل عمليات البحث في CVE وGIF والفهارس بمزوديها العامين وقد تفشل عندما لا يتوفر هؤلاء المزودون أو تُقيَّد الطلبات.
+    examples:
+      title: جرّب أن تسأل
+      intro: ابدأ بـ {killer} ثم صف النتيجة التي تريدها. اسم التطبيق أو الأداة اختياري عندما تكون المهمة واضحة.
+      e1: ابحث عن النطاق thekiller.net
+      e2: احسب 192.168.10.0/24
+      e3: ابحث عن حدث Windows رقم 4625
+      e4: ابحث في CVE-2025-53770
+      e5: حلل ترويسات البريد الإلكتروني هذه
+      e6: ابنِ أمر PowerShell لعرض الخدمات المتوقفة
+      e7: حوّل JSON هذا إلى CSV
+      e8: قارن بين مستندي JSON هذين
+      e9: أنشئ سجل SPF للنطاق example.com
+      e10: فك ترميز نص Base64 هذا
+      e11: حدد SKU الخاص بـ M365 هذا
+      e12: احسب تعريضًا مدته 30 ثانية مع مرشح ND هذا
+    apps:
+      title: 'تكاملات تطبيقات Killer'
+      intro: 'تستخدم هذه الأمثلة KillerMCP المثبّت وتطبيق Killer المدعوم على كمبيوتر Windows لديك. اسأل بلغة بسيطة؛ يختار وكيلك الأمر المتاح.'
+      killendarNote: 'يتطلب إنشاء المواعيد أن يكون Killendar مفتوحًا وغير مقفل.'
+      shortcut: 'يمكنك بدء أي من هذه المطالبات بـ {killer} بدلًا من اسم التطبيق. اذكر اسم التطبيق فقط عندما تريد استهدافه صراحةً.'
+      pdf1: killerpdf ادمج ملفات PDF هذه بهذا الترتيب
+      pdf2: killerpdf ابحث في ملف PDF هذا عن رقم الفاتورة
+      pdf3: killer أضف طبقة OCR قابلة للبحث إلى ملف PDF هذا
+      pdf4: killer حوّل ملاحظة KillerNotes هذه إلى PDF
+      notes1: killernotes اعثر على ملاحظاتي عن شبكة المكتب
+      notes2: killernotes أنشئ ملاحظة بملخص هذا الاجتماع
+      notes3: killer اعرض ملاحظاتي الموسومة بـ projects
+      notes4: killer احفظ تقرير KillerScan هذا كملاحظة
+      scan1: killerscan اعرض تفاصيل شبكتي المحلية
+      scan2: killerscan افحص 192.168.1.0/24 بحثًا عن الأجهزة
+      scan3: killer نفّذ ping إلى example.com واعرض فقد الحزم
+      scan4: killer أنشئ تقرير PDF من فحص الشبكة هذا
+      shell1: killershell اعرض الخدمات التي تعمل على هذا الكمبيوتر
+      shell2: killershell ابحث في C:\Docs عن ملفات اسمها invoice
+      shell3: killer اعرض أحدث إدخالات سجل Application
+      shell4: killer احفظ قائمة محتويات هذا المجلد كملف PDF
+      calendar1: killendar اعرض مواعيدي لغد
+      calendar2: killendar أنشئ موعدًا غدًا الساعة 9 صباحًا بعنوان Morning standup
+      calendar3: killer اعرض جدول أعمالي للأيام السبعة القادمة
+      calendar4: killer احفظ جدول أعمال الأسبوع القادم كملاحظة
+      bench1: killerbench ابحث عن رمز خطأ Windows رقم 5
+      bench2: killerbench افحص سلامة هذا الكمبيوتر دون تغيير أي شيء
+      bench3: killerbench شغّل فحصًا تشخيصيًا للقراءة فقط
+      bench4: killerbench اعرض نتيجة مهمة التشخيص الخاصة بي
+      shot1: killershot اعرض شاشاتي
+      shot2: killershot التقط لقطة شاشة لشاشتي الحالية
+      shot3: killershot اعرض لقطاتي الأخيرة
+      shot4: killershot اقرأ النص في هذه الصورة
+    twice:
+      title: لماذا يعمل {km} مرتين
+      body: يبدأ Claude Desktop كل خادم MCP محلي مرتين. تخدم إحدى النسختين محادثات التطبيق نفسه، وتخدم الأخرى جلسات Claude التي تستخدم هذا الكمبيوتر عن بُعد. رؤية عمليتين من KillerMCP.exe تحت Claude في مدير المهام أمر طبيعي. لم يتم تثبيت KillerMCP مرتين، ولا شيء يحتاج إلى إصلاح.
+    can:
+      title: ماذا يمكنه أن يفعل؟
+      intro: 'اسأل بلغة بسيطة. يكتشف وكيلك الأدوات المتاحة ومدخلاتها، ثم يستدعي ما يحتاج إليه. على سبيل المثال، يمكنه:'
+      i1: حساب الشبكات الفرعية IPv4 وتوسيع نطاقات العناوين وإنشاء بادئات IPv6 ULA والبحث عن موردي MAC.
+      i2: فحص سجلات DNS وتسجيل النطاقات والبحث في CVE وتحديد المنافذ والبروتوكولات.
+      i3: تحليل ترويسات البريد الإلكتروني وإنشاء سجلات SPF أو DMARC والبحث عن رسائل Exchange NDR.
+      i4: العثور على معرّفات أخطاء Windows وأحداثه وإعدادات نهج المجموعة وتراخيص M365 (SKU).
+      i5: البحث في cmdlets الخاصة بـ PowerShell وتجميع الأوامر لتراجعها قبل التشغيل.
+      i6: تنسيق JSON وXML وتحويل JSON إلى CSV أو بين JSON وYAML وTOML وفك ترميز Base64 ومقارنة المستندات واختبار التعبيرات النمطية.
+      i7: إنشاء رموز QR ومعرّفات UUID ووسوم وصفية وعناصر نائبة، أو إجراء حسابات التعريض الفوتوغرافي والأفلام.
+      i8: تحويل حالة الأحرف والتواريخ والأوقات ودرجات الحرارة والألوان وأنظمة العد والأرقام الرومانية والنص الثنائي وأبجدية NATO وصيغ الهاتف.
+      i9: تنسيق SQL وYAML وTOML وMarkdown وكيانات HTML والبيانات المنظمة، أو حساب النسب المئوية وجداول cron وقيم chmod.
+      i10: البحث عن الرموز التعبيرية وصور GIF وKillerScripts ووحدات Killer، أو فحص عناوين URL وuser agents ورموز حالة HTTP وإحصائيات النصوص.
+    cov:
+      title: أي اتصال يفعل ماذا؟
+      hostedTitle: خادم Cloudflare
+      hostedBody: 64 أداة آمنة للويب بـ 74 عملية. يعمل عن بُعد عبر HTTP ولا يحتاج إلى تثبيت. لا يستطيع الوصول إلى التطبيقات أو الملفات المحلية.
+      installedTitle: تثبيت Windows
+      installedBody: جميع أدوات KillerTools الـ 81 بـ 94 عملية، إضافة إلى أوامر تطبيقات Killer المدعومة المثبّتة. يعمل كاتصال MCP محلي.
+      browserTitle: مرافقات المتصفح
+      browserBody: تفتح أدوات الكاميرا والجهاز والمحرر والتوقيع صفحة localhost خاصة.
+    data:
+      title: أين تذهب البيانات؟
+      p1: تعمل بيئة تشغيل KillerMCP المثبّتة على جهازك. لا تزال بعض عمليات البحث عن الشبكة والمراجع تتصل بمصادر بياناتها العامة. يتلقى وكيلك المدخلات والنتائج اللازمة لإكمال الطلب.
+      p2: يرسل الاتصال المستضاف الاختياري مدخلات الأدوات إلى KillerTools Cloudflare Worker. لا يتطلب تسجيل دخول، ويحدّ أجسام الطلبات بـ 64 KiB، ويطبق مخططات محدودة، ويقيّد معدل الطلبات لكل عنوان IP متصل. لا ترسل كلمات مرور أو ملفات خاصة أو رموزًا مميزة أو بيانات عملاء عبر الاتصال المستضاف.
+      p3: أدوات الملفات المحلية والمتصفح وكلمات المرور والرموز المميزة والتشفير والتجزئة وOTP وBIP39 وتوليد المفاتيح تبقى خارج الـ Worker العام. تعمل عبر KillerMCP المثبّت، لكن عميل MCP ومزود النموذج قد يتلقيان المدخلات والنتائج مع ذلك.
+    oss:
+      title: المصدر المفتوح والحدود الحالية
+      p1: يحتوي {kt} على الـ Worker العام وحزمة KillerTools المحلية وخريطة العمليات ومخططات التحقق وفحوصات التغطية. ويحتوي {km} على المضيف المحلي المشترك ومحولات تطبيقات سطح المكتب والمثبّت وفحوصات التكامل.
+      ktLink: مصدر KillerTools
+      kmLink: مصدر KillerMCP
+      p2: تعتمد نتائج البحث الخارجية على مصادرها. لا تتلقى الأدوات المحلية إلا المسارات أو القيم المقدمة في استدعاء الأداة. يُنشئ فك ترميز ملفات Base64 ملفًا جديدًا ويرفض الكتابة فوق ملف موجود. لا يزال التقاط الكاميرا يتطلب إذنًا يدويًا من المتصفح وتحققًا من العتاد. مثبّت KillerMCP الحالي موقّع ومختوم زمنيًا ومنشور عبر GitHub Releases.
