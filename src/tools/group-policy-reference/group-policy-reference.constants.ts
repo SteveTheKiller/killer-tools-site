@@ -3692,7 +3692,7 @@ export const policyCategories: {
     ],
   },
   {
-    category: 'VPN & Always On VPNPOL',
+    category: 'VPN & Always On VPN',
     policies: [
       {
         name: 'Force device tunnel for Always On VPN',
@@ -5142,7 +5142,7 @@ export const policyCategories: {
         severity: 'Critical',
       },
       {
-        name: 'Allow only SDI applications',
+        name: 'Allow or disallow use of the Offline Files feature',
         path: 'Computer Configuration > Policies > Administrative Templates > Network > Offline Files',
         registry: 'HKLM\\System\\CurrentControlSet\\Services\\Csc\\Parameters',
         defaultValue: '0',
@@ -5961,7 +5961,7 @@ export const policyCategories: {
     ],
   },
   {
-    category: 'File Explorer & ShellPOL',
+    category: 'File Explorer & Shell',
     policies: [
       {
         name: 'Prevent access to drives via My Computer',
