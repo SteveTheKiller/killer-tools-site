@@ -28,6 +28,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Replaced the top bar search field with a compact icon.
 - Replaced the typewriter heading font with Killer Sans and Freckle Face, set per heading type from one list of font roles.
 - Redrew the KillerTools and app wordmarks in the new fonts, including the yellow and magenta accents.
+- Phones keep the KillerTools wordmark in the top bar and drop the icon instead, as the app landing pages do. Below 360px the icon returns.
 
 ### MCP
 
@@ -35,6 +36,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Named the hosted OpenAI listing Killer Tools, retained Steve the Killer as publisher, and separated its version from the installable KillerMCP plugin.
 - Added the MCP page and logo, top bar link, and first local server tools.
 - Added a Microsoft Store button under the KillerMCP download button.
+- The KillerMCP install card runs across the page above the other cards, with the download on the left and the setup steps on the right. On phones the GitHub link sits above the heading instead of over it.
 
 ### Localization
 
@@ -46,7 +48,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Completed Vietnamese coverage for current tool categories and descriptions. (Thanks @vuanhvu11982)
 - Filled the strings the older languages were missing: page titles and descriptions, theme names, the KillerMCP example prompts and the newer app cards.
 - Added Arabic, Hebrew, Persian, Urdu, Hindi and Indonesian, bringing the site to 28 languages across pages, tool reference catalogs, the language menu and the KillerMCP directory descriptions.
-- Arabic, Hebrew, Persian and Urdu read right to left. The sidebar, top bar, footer, menus and form controls mirror, and dropdowns open under their buttons.
+- Arabic, Hebrew, Persian and Urdu read right to left. The sidebar, top bar, footer, menus and form controls mirror, dropdowns open under their buttons, and the KillerMCP name still reads left to right.
 - Arabic, Hebrew and Hindi text uses a proper face for its script instead of the stretched terminal monospace, while Latin words keep the terminal font.
 - The language menu keeps space between long names and their codes, and the home page sort buttons wrap under the heading instead of breaking it.
 

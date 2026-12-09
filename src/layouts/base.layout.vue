@@ -150,6 +150,8 @@ const tools = computed<ToolCategory[]>(() => [
   align-items: center;
   justify-content: center;
   gap: 3px;
+  /* A brand lockup: mark then KillerMCP, even on right-to-left pages */
+  direction: ltr;
   /* Whole-pixel box: a fractional width or height blurs one side of the 1px border */
   width: 146px;
   height: 36px;
@@ -254,8 +256,9 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 
-/* Step 5 (smallest phones): every gap in the row tightens */
-@media (max-width: 360px) {
+/* Step 5 (smallest phones): every gap in the row tightens, from 380px so the
+   wordmark still fits on 375px phones */
+@media (max-width: 380px) {
   .tb-row {
     gap: 4px;
   }
@@ -308,14 +311,27 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 
-/* Step 4: the brand WORDMARK collapses next. The brand icon and the
-   search/About icons always stay */
+/* Step 4: phones keep the wordmark and drop the brand icon, the same as the
+   landing pages. The wordmark shrinks with the screen so the bar still fits. */
 @media (max-width: 470px) {
+  .tb-row.sider-collapsed .tb-brand-icon {
+    display: none;
+  }
+
+  .tb-row.sider-collapsed .tb-brand-wm {
+    height: min(28px, 5.6vw);
+  }
+}
+
+/* Under 360px the wordmark no longer fits beside the buttons, so the icon
+   comes back in its place. */
+@media (max-width: 359px) {
   .tb-row.sider-collapsed .tb-brand-wm {
     display: none;
   }
 
   .tb-row.sider-collapsed .tb-brand-icon {
+    display: block;
     width: 24px;
     height: 24px;
   }
