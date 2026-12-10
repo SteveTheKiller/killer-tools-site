@@ -5,10 +5,12 @@ import { drawTrashPolkaInk, inkLayerUrl, TP_BACKGROUND_SEED, TP_OPACITY, TP_SPLI
 // popups a faint background piece. Each layer is the full piece at that
 // surface's opacity, sized to the screen and pinned to the viewport in CSS,
 // so a resize shows more or less of the same picture instead of redrawing it.
+// Cards hold dense text, so the site draws their ink at the apps' cell strength
+// instead of the page strength.
 const LAYERS = [
   { css: '--kt-tp-page', seed: TP_WINDOW_SEED, opacity: TP_OPACITY.pane },
   { css: '--kt-tp-chrome', seed: TP_BACKGROUND_SEED, opacity: TP_OPACITY.background },
-  { css: '--kt-tp-card', seed: TP_SPLIT_SEED, opacity: TP_OPACITY.page },
+  { css: '--kt-tp-card', seed: TP_SPLIT_SEED, opacity: TP_OPACITY.cell },
   { css: '--kt-tp-popup', seed: TP_BACKGROUND_SEED, opacity: TP_OPACITY.popup },
 ] as const;
 
