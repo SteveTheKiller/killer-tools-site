@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Ошибка тайм-аута чтения сети (прокси)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Используется некоторыми HTTP-прокси для сигнализации тайм-аута чтения при связи с вышестоящим сервером.",
   "Network Connect Timeout Error (Proxies)": "Ошибка тайм-аута подключения сети (прокси)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Используется некоторыми HTTP-прокси, когда не удалось вовремя подключиться к вышестоящему серверу."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Используется некоторыми HTTP-прокси, когда не удалось вовремя подключиться к вышестоящему серверу.",
+  "Client Closed Connection (AWS ELB)": "Клиент закрыл соединение (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Клиент закрыл соединение с балансировщиком нагрузки до истечения времени простоя.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Слишком много IP-адресов в X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Балансировщик нагрузки получил заголовок X-Forwarded-For более чем с 30 IP-адресами.",
+  "Incompatible Protocol Versions (AWS ELB)": "Несовместимые версии протокола (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Протокол запроса несовместим с версией протокола целевой группы.",
+  "Unauthorized (AWS ELB)": "Не авторизовано (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Поставщик удостоверений вернул ошибку, когда балансировщик нагрузки пытался проверить подлинность пользователя.",
+  "JWKS Request Failed (AWS ELB)": "Сбой запроса JWKS (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Балансировщик нагрузки не получил успешный и допустимый ответ от конечной точки JWKS."
 }

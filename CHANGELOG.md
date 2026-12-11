@@ -19,6 +19,13 @@ All notable changes to this project will be documented in this file. See [standa
 - Added a local QR image reader with the shared KillerTools decoder and private link scanner, explanations for hidden destinations and disguised downloads, confirmation before opening flagged links, and Wi-Fi password copying. Images and decoded content stay in the browser; destinations are never visited during scanning.
 - Group Policy Reference drops a stray "POL" from the VPN and File Explorer category names, and lists the Offline Files policy under its real name instead of "Allow only SDI applications".
 - CVE Lookup finds NemesIIS, IIS2Bleed, Ruby2Shell, NGINX2Root and NFS2ROOT by name.
+- Windows Error Code Lookup adds 42 codes, including common Windows Update, DISM, Intune enrollment, Entra join, Teams sign-in and stop codes.
+- Windows Event Lookup adds 38 events, with new Schannel, Netlogon and time sync categories, and fixes the names of universal group events 4758 and 4762.
+- Port Reference adds 30 ports, including WSUS, Delivery Optimization, Windows Admin Center, Hyper-V, Configuration Manager, RustDesk and media servers.
+- Exchange NDR Lookup adds 45 codes, including tenant sending limits, MTA-STS and DANE failures, and High Volume Email.
+- HTTP Status Codes adds the AWS load balancer codes 460, 463, 464, 561 and 562.
+- M365 SKU Decoder adds 55 licenses, including the no-Teams suites, Teams Premium, calling plans, Copilot Studio and Power Automate.
+- MAC Address Lookup uses the current IEEE registry.
 
 ### Interface
 

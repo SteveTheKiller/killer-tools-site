@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "ネットワーク読み取りタイムアウトエラー（プロキシ）",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "上流サーバーとの通信時にネットワーク読み取りタイムアウトを通知するために一部のHTTPプロキシが使用します。",
   "Network Connect Timeout Error (Proxies)": "ネットワーク接続タイムアウトエラー（プロキシ）",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "プロキシが上流サーバーに時間内に接続できなかったことを示すために一部のHTTPプロキシが使用します。"
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "プロキシが上流サーバーに時間内に接続できなかったことを示すために一部のHTTPプロキシが使用します。",
+  "Client Closed Connection (AWS ELB)": "クライアントが接続を閉じた(AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "アイドルタイムアウトが経過する前に、クライアントがロードバランサーとの接続を閉じました。",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "X-Forwarded-For の IP が多すぎる(AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "ロードバランサーが、30 個を超える IP アドレスを含む X-Forwarded-For ヘッダーを受信しました。",
+  "Incompatible Protocol Versions (AWS ELB)": "互換性のないプロトコルバージョン(AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "リクエストのプロトコルが、ターゲットグループのプロトコルバージョンと互換性がありません。",
+  "Unauthorized (AWS ELB)": "未承認(AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "ロードバランサーがユーザーを認証しようとした際に、IDプロバイダーがエラーを返しました。",
+  "JWKS Request Failed (AWS ELB)": "JWKS リクエストの失敗(AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "ロードバランサーが JWKS エンドポイントから成功した有効な応答を取得できませんでした。"
 }

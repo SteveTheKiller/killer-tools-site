@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Tidsavbrudd ved nettverkslesing (proxyer)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Brukes av enkelte HTTP-proxyer for å signalisere tidsavbrudd ved lesing bak proxyen når den kommuniserer med den overordnede serveren.",
   "Network Connect Timeout Error (Proxies)": "Tidsavbrudd ved nettverkstilkobling (proxyer)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Brukes av enkelte HTTP-proxyer når de ikke klarte å koble til den overordnede serveren i tide."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Brukes av enkelte HTTP-proxyer når de ikke klarte å koble til den overordnede serveren i tide.",
+  "Client Closed Connection (AWS ELB)": "Klienten lukket tilkoblingen (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Klienten lukket tilkoblingen til lastbalansereren før tidsavbruddet for inaktivitet var utløpt.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "For mange IP-adresser i X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Lastbalansereren mottok en X-Forwarded-For-header med mer enn 30 IP-adresser.",
+  "Incompatible Protocol Versions (AWS ELB)": "Inkompatible protokollversjoner (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Forespørselens protokoll er ikke kompatibel med protokollversjonen til målgruppen.",
+  "Unauthorized (AWS ELB)": "Uautorisert (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Identitetsleverandøren returnerte en feil da lastbalansereren prøvde å autentisere brukeren.",
+  "JWKS Request Failed (AWS ELB)": "JWKS-forespørsel feilet (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Lastbalansereren fikk ikke et vellykket og gyldig svar fra JWKS-endepunktet."
 }

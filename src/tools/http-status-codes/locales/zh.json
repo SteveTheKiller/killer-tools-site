@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "网络读取超时错误（代理）",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "部分HTTP代理用于表示在与上游服务器通信时发生网络读取超时。",
   "Network Connect Timeout Error (Proxies)": "网络连接超时错误（代理）",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "部分HTTP代理用于表示未能及时连接到上游服务器。"
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "部分HTTP代理用于表示未能及时连接到上游服务器。",
+  "Client Closed Connection (AWS ELB)": "客户端关闭了连接 (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "客户端在空闲超时到期之前关闭了与负载均衡器的连接。",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "X-Forwarded-For 中的 IP 过多 (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "负载均衡器收到的 X-Forwarded-For 标头包含超过 30 个 IP 地址。",
+  "Incompatible Protocol Versions (AWS ELB)": "协议版本不兼容 (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "请求协议与目标组的协议版本不兼容。",
+  "Unauthorized (AWS ELB)": "未授权 (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "负载均衡器尝试对用户进行身份验证时，身份提供商返回了错误。",
+  "JWKS Request Failed (AWS ELB)": "JWKS 请求失败 (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "负载均衡器没有从 JWKS 终结点获得成功且有效的响应。"
 }

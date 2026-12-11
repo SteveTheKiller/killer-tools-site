@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "نیٹ ورک ریڈ ٹائم آؤٹ کی خرابی (پراکسیز)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "کچھ HTTP پراکسیز اپ اسٹریم سرور سے رابطے کے دوران پراکسی کے پیچھے نیٹ ورک ریڈ ٹائم آؤٹ کی نشاندہی کے لیے استعمال کرتی ہیں۔",
   "Network Connect Timeout Error (Proxies)": "نیٹ ورک کنیکٹ ٹائم آؤٹ کی خرابی (پراکسیز)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "کچھ HTTP پراکسیز نیٹ ورک کنیکٹ ٹائم آؤٹ کی نشاندہی کے لیے استعمال کرتی ہیں: پراکسی بروقت اپ اسٹریم سرور سے نہیں جڑ سکی۔"
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "کچھ HTTP پراکسیز نیٹ ورک کنیکٹ ٹائم آؤٹ کی نشاندہی کے لیے استعمال کرتی ہیں: پراکسی بروقت اپ اسٹریم سرور سے نہیں جڑ سکی۔",
+  "Client Closed Connection (AWS ELB)": "کلائنٹ نے کنکشن بند کر دیا (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "کلائنٹ نے آئیڈل ٹائم آؤٹ ختم ہونے سے پہلے لوڈ بیلنسر کے ساتھ کنکشن بند کر دیا۔",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "بہت زیادہ X-Forwarded-For IPs (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "لوڈ بیلنسر کو ایسا X-Forwarded-For ہیڈر ملا جس میں 30 سے زیادہ IP ایڈریس تھے۔",
+  "Incompatible Protocol Versions (AWS ELB)": "غیر ہم آہنگ پروٹوکول ورژنز (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "درخواست کا پروٹوکول ٹارگٹ گروپ کے پروٹوکول ورژن سے ہم آہنگ نہیں۔",
+  "Unauthorized (AWS ELB)": "غیر مجاز (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "لوڈ بیلنسر نے صارف کی تصدیق کی کوشش کی تو آئیڈینٹٹی پرووائیڈر نے خرابی لوٹائی۔",
+  "JWKS Request Failed (AWS ELB)": "JWKS درخواست ناکام (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "لوڈ بیلنسر کو JWKS اینڈ پوائنٹ سے کامیاب اور درست جواب نہیں ملا۔"
 }

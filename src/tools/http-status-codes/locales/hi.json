@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Network Read Timeout Error (Proxies) (नेटवर्क रीड टाइमआउट त्रुटि)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "कुछ HTTP प्रॉक्सी इसका उपयोग यह बताने के लिए करते हैं कि अपस्ट्रीम सर्वर से संवाद करते समय प्रॉक्सी के पीछे नेटवर्क रीड टाइमआउट हुआ।",
   "Network Connect Timeout Error (Proxies)": "Network Connect Timeout Error (Proxies) (नेटवर्क कनेक्ट टाइमआउट त्रुटि)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "कुछ HTTP प्रॉक्सी इसका उपयोग नेटवर्क कनेक्ट टाइमआउट बताने के लिए करते हैं: प्रॉक्सी समय पर अपस्ट्रीम सर्वर से कनेक्ट नहीं हो सका।"
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "कुछ HTTP प्रॉक्सी इसका उपयोग नेटवर्क कनेक्ट टाइमआउट बताने के लिए करते हैं: प्रॉक्सी समय पर अपस्ट्रीम सर्वर से कनेक्ट नहीं हो सका।",
+  "Client Closed Connection (AWS ELB)": "Client Closed Connection (AWS ELB) (क्लाइंट ने कनेक्शन बंद किया)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "क्लाइंट ने idle टाइमआउट बीतने से पहले लोड बैलेंसर के साथ कनेक्शन बंद कर दिया।",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Too Many X-Forwarded-For IPs (AWS ELB) (बहुत अधिक X-Forwarded-For IP)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "लोड बैलेंसर को ऐसा X-Forwarded-For हेडर मिला जिसमें 30 से अधिक IP पते थे।",
+  "Incompatible Protocol Versions (AWS ELB)": "Incompatible Protocol Versions (AWS ELB) (असंगत प्रोटोकॉल संस्करण)",
+  "The request protocol is not compatible with the protocol version of the target group.": "अनुरोध का प्रोटोकॉल टारगेट ग्रुप के प्रोटोकॉल संस्करण के साथ संगत नहीं है।",
+  "Unauthorized (AWS ELB)": "Unauthorized (AWS ELB) (अनधिकृत)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "जब लोड बैलेंसर ने उपयोगकर्ता को प्रमाणित करना चाहा तो आइडेंटिटी प्रोवाइडर ने त्रुटि लौटाई।",
+  "JWKS Request Failed (AWS ELB)": "JWKS Request Failed (AWS ELB) (JWKS अनुरोध विफल)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "लोड बैलेंसर को JWKS एंडपॉइंट से सफल और मान्य प्रतिक्रिया नहीं मिली।"
 }

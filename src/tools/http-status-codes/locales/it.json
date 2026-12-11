@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Errore di timeout di lettura di rete (proxy)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Usato da alcuni proxy HTTP per segnalare un timeout di lettura durante la comunicazione con il server a monte.",
   "Network Connect Timeout Error (Proxies)": "Errore di timeout di connessione di rete (proxy)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Usato da alcuni proxy HTTP per segnalare che non sono riusciti a connettersi in tempo al server a monte."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Usato da alcuni proxy HTTP per segnalare che non sono riusciti a connettersi in tempo al server a monte.",
+  "Client Closed Connection (AWS ELB)": "Connessione chiusa dal client (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Il client ha chiuso la connessione con il load balancer prima della scadenza dell'idle timeout.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Troppi IP in X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Il load balancer ha ricevuto un'intestazione X-Forwarded-For con più di 30 indirizzi IP.",
+  "Incompatible Protocol Versions (AWS ELB)": "Versioni di protocollo incompatibili (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Il protocollo della richiesta non è compatibile con la versione del protocollo del target group.",
+  "Unauthorized (AWS ELB)": "Non autorizzato (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "L'identity provider ha restituito un errore quando il load balancer ha tentato di autenticare l'utente.",
+  "JWKS Request Failed (AWS ELB)": "Richiesta JWKS non riuscita (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Il load balancer non ha ottenuto una risposta valida e andata a buon fine dall'endpoint JWKS."
 }

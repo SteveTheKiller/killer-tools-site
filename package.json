@@ -86,7 +86,7 @@
     "naive-ui": "^2.45.3",
     "netmask": "^2.1.2",
     "node-forge": "^1.4.4",
-    "oui-data": "^2.1.65",
+    "oui-data": "^2.1.76",
     "pdf-signature-reader": "^1.4.3",
     "pinia": "^4.1.0",
     "qrcode": "^1.5.4",

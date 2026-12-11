@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Chyba časového limitu čtení sítě (proxy)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Používají někteří HTTP proxy servery k signalizaci vypršení časového limitu čtení při komunikaci s nadřazeným serverem.",
   "Network Connect Timeout Error (Proxies)": "Chyba časového limitu připojení sítě (proxy)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Používají někteří HTTP proxy servery k signalizaci, že se nepodařilo včas připojit k nadřazenému serveru."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Používají někteří HTTP proxy servery k signalizaci, že se nepodařilo včas připojit k nadřazenému serveru.",
+  "Client Closed Connection (AWS ELB)": "Klient zavřel připojení (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Klient zavřel připojení k load balanceru dříve, než uplynul časový limit nečinnosti.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Příliš mnoho IP adres v X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Load balancer přijal hlavičku X-Forwarded-For s více než 30 IP adresami.",
+  "Incompatible Protocol Versions (AWS ELB)": "Nekompatibilní verze protokolů (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Protokol požadavku není kompatibilní s verzí protokolu cílové skupiny.",
+  "Unauthorized (AWS ELB)": "Neautorizováno (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Poskytovatel identity vrátil chybu, když se load balancer pokusil uživatele ověřit.",
+  "JWKS Request Failed (AWS ELB)": "Požadavek JWKS selhal (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Load balancer nezískal úspěšnou a platnou odpověď od koncového bodu JWKS."
 }

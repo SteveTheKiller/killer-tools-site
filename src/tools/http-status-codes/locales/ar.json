@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "خطأ انتهاء مهلة قراءة الشبكة (الوكلاء)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "تستخدمه بعض وكلاء HTTP للإشارة إلى انتهاء مهلة قراءة الشبكة خلف الوكيل أثناء التواصل مع الخادم الأعلى.",
   "Network Connect Timeout Error (Proxies)": "خطأ انتهاء مهلة اتصال الشبكة (الوكلاء)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "تستخدمه بعض وكلاء HTTP للإشارة إلى انتهاء مهلة اتصال الشبكة: تعذر على الوكيل الاتصال بالخادم الأعلى في الوقت المناسب."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "تستخدمه بعض وكلاء HTTP للإشارة إلى انتهاء مهلة اتصال الشبكة: تعذر على الوكيل الاتصال بالخادم الأعلى في الوقت المناسب.",
+  "Client Closed Connection (AWS ELB)": "أغلق العميل الاتصال (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "أغلق العميل الاتصال بموازن الحمل قبل انقضاء مهلة الخمول.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "عناوين IP كثيرة جدًا في X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "تلقى موازن الحمل ترويسة X-Forwarded-For تحتوي على أكثر من 30 عنوان IP.",
+  "Incompatible Protocol Versions (AWS ELB)": "إصدارات بروتوكول غير متوافقة (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "بروتوكول الطلب غير متوافق مع إصدار بروتوكول مجموعة الأهداف.",
+  "Unauthorized (AWS ELB)": "غير مصرّح (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "أعاد موفر الهوية خطأ عندما حاول موازن الحمل مصادقة المستخدم.",
+  "JWKS Request Failed (AWS ELB)": "فشل طلب JWKS (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "لم يتلقَّ موازن الحمل استجابة ناجحة وصالحة من نقطة نهاية JWKS."
 }

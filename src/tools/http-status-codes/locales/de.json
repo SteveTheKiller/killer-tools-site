@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Network Read Timeout Error (Proxies)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Wird von manchen HTTP-Proxys verwendet, um einen Netzwerk-Lese-Timeout bei der Kommunikation mit dem vorgelagerten Server anzuzeigen.",
   "Network Connect Timeout Error (Proxies)": "Network Connect Timeout Error (Proxies)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Wird von manchen HTTP-Proxys verwendet, um einen Netzwerk-Verbindungs-Timeout anzuzeigen, wenn der Proxy den vorgelagerten Server nicht rechtzeitig erreichen konnte."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Wird von manchen HTTP-Proxys verwendet, um einen Netzwerk-Verbindungs-Timeout anzuzeigen, wenn der Proxy den vorgelagerten Server nicht rechtzeitig erreichen konnte.",
+  "Client Closed Connection (AWS ELB)": "Client hat Verbindung geschlossen (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Der Client hat die Verbindung zum Load Balancer geschlossen, bevor das Leerlauf-Timeout abgelaufen war.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Zu viele X-Forwarded-For-IPs (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Der Load Balancer hat einen X-Forwarded-For-Header mit mehr als 30 IP-Adressen erhalten.",
+  "Incompatible Protocol Versions (AWS ELB)": "Inkompatible Protokollversionen (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Das Anfrageprotokoll ist nicht mit der Protokollversion der Zielgruppe kompatibel.",
+  "Unauthorized (AWS ELB)": "Nicht autorisiert (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Der Identitätsanbieter hat einen Fehler zurückgegeben, als der Load Balancer versuchte, den Benutzer zu authentifizieren.",
+  "JWKS Request Failed (AWS ELB)": "JWKS-Anfrage fehlgeschlagen (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Der Load Balancer hat vom JWKS-Endpunkt keine erfolgreiche und gültige Antwort erhalten."
 }

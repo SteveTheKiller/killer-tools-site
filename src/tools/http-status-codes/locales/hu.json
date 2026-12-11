@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Hálózati olvasási időtúllépési hiba (proxyk)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Egyes HTTP proxyk használják hálózati olvasási időtúllépés jelzésére a felsőbb szerverrel folytatott kommunikáció közben.",
   "Network Connect Timeout Error (Proxies)": "Hálózati kapcsolódási időtúllépési hiba (proxyk)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Egyes HTTP proxyk használják annak jelzésére, hogy nem tudtak időben kapcsolódni a felsőbb szerverhez."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Egyes HTTP proxyk használják annak jelzésére, hogy nem tudtak időben kapcsolódni a felsőbb szerverhez.",
+  "Client Closed Connection (AWS ELB)": "Az ügyfél lezárta a kapcsolatot (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Az ügyfél az üresjárati időtúllépés lejárta előtt lezárta a kapcsolatot a terheléselosztóval.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Túl sok X-Forwarded-For IP-cím (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "A terheléselosztó olyan X-Forwarded-For fejlécet kapott, amelyben több mint 30 IP-cím van.",
+  "Incompatible Protocol Versions (AWS ELB)": "Nem kompatibilis protokollverziók (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "A kérés protokollja nem kompatibilis a célcsoport protokollverziójával.",
+  "Unauthorized (AWS ELB)": "Jogosulatlan (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Az identitásszolgáltató hibát adott vissza, amikor a terheléselosztó megpróbálta hitelesíteni a felhasználót.",
+  "JWKS Request Failed (AWS ELB)": "A JWKS-kérés sikertelen (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "A terheléselosztó nem kapott sikeres és érvényes választ a JWKS-végponttól."
 }

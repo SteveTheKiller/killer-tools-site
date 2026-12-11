@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Kesalahan Timeout Pembacaan Jaringan (Proxy)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Digunakan oleh beberapa proxy HTTP untuk menandakan timeout pembacaan jaringan di balik proxy saat berkomunikasi dengan server upstream.",
   "Network Connect Timeout Error (Proxies)": "Kesalahan Timeout Koneksi Jaringan (Proxy)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Digunakan oleh beberapa proxy HTTP untuk menandakan timeout koneksi jaringan: proxy tidak dapat terhubung ke server upstream tepat waktu."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Digunakan oleh beberapa proxy HTTP untuk menandakan timeout koneksi jaringan: proxy tidak dapat terhubung ke server upstream tepat waktu.",
+  "Client Closed Connection (AWS ELB)": "Klien Menutup Koneksi (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Klien menutup koneksi dengan load balancer sebelum idle timeout berakhir.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Terlalu Banyak IP X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Load balancer menerima header X-Forwarded-For dengan lebih dari 30 alamat IP.",
+  "Incompatible Protocol Versions (AWS ELB)": "Versi Protokol Tidak Kompatibel (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Protokol permintaan tidak kompatibel dengan versi protokol target group.",
+  "Unauthorized (AWS ELB)": "Tidak Diotorisasi (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Identity provider mengembalikan error saat load balancer mencoba mengautentikasi pengguna.",
+  "JWKS Request Failed (AWS ELB)": "Permintaan JWKS Gagal (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Load balancer tidak mendapat respons yang berhasil dan valid dari endpoint JWKS."
 }

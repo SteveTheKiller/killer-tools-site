@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Časovna omejitev omrežnega branja (posredniki)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Nekateri posredniški strežniki HTTP s tem označujejo potek časa za omrežno branje pri komunikaciji z nadrejenim strežnikom.",
   "Network Connect Timeout Error (Proxies)": "Časovna omejitev omrežne povezave (posredniki)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Nekateri posredniški strežniki HTTP s tem označujejo potek časa za omrežno povezavo. Posrednik se ni mogel pravočasno povezati z nadrejenim strežnikom."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Nekateri posredniški strežniki HTTP s tem označujejo potek časa za omrežno povezavo. Posrednik se ni mogel pravočasno povezati z nadrejenim strežnikom.",
+  "Client Closed Connection (AWS ELB)": "Odjemalec je zaprl povezavo (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Odjemalec je zaprl povezavo z izravnalnikom obremenitve, preden je potekla časovna omejitev mirovanja.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Preveč naslovov IP v X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Izravnalnik obremenitve je prejel glavo X-Forwarded-For z več kot 30 naslovi IP.",
+  "Incompatible Protocol Versions (AWS ELB)": "Nezdružljive različice protokola (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Protokol zahteve ni združljiv z različico protokola ciljne skupine.",
+  "Unauthorized (AWS ELB)": "Ni pooblaščeno (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Ponudnik identitete je vrnil napako, ko je izravnalnik obremenitve poskušal overiti uporabnika.",
+  "JWKS Request Failed (AWS ELB)": "Zahteva JWKS ni uspela (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Izravnalnik obremenitve ni prejel uspešnega in veljavnega odgovora od končne točke JWKS."
 }

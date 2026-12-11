@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Błąd limitu czasu odczytu sieci (proxy)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Używane przez niektóre proxy HTTP do sygnalizowania przekroczenia czasu odczytu podczas komunikacji z serwerem nadrzędnym.",
   "Network Connect Timeout Error (Proxies)": "Błąd limitu czasu połączenia sieci (proxy)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Używane przez niektóre proxy HTTP, gdy nie zdołały na czas połączyć się z serwerem nadrzędnym."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Używane przez niektóre proxy HTTP, gdy nie zdołały na czas połączyć się z serwerem nadrzędnym.",
+  "Client Closed Connection (AWS ELB)": "Klient zamknął połączenie (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Klient zamknął połączenie z modułem równoważenia obciążenia, zanim upłynął limit czasu bezczynności.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Zbyt wiele adresów IP w X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Moduł równoważenia obciążenia odebrał nagłówek X-Forwarded-For zawierający ponad 30 adresów IP.",
+  "Incompatible Protocol Versions (AWS ELB)": "Niezgodne wersje protokołu (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Protokół żądania jest niezgodny z wersją protokołu grupy docelowej.",
+  "Unauthorized (AWS ELB)": "Brak autoryzacji (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Dostawca tożsamości zwrócił błąd, gdy moduł równoważenia obciążenia próbował uwierzytelnić użytkownika.",
+  "JWKS Request Failed (AWS ELB)": "Żądanie JWKS nie powiodło się (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Moduł równoważenia obciążenia nie otrzymał poprawnej odpowiedzi z punktu końcowego JWKS."
 }

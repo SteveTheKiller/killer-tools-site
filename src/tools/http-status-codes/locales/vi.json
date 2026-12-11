@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Lỗi hết thời gian chờ đọc mạng (Proxy)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Được một số proxy HTTP sử dụng để báo hiệu hết thời gian chờ đọc khi giao tiếp với máy chủ nguồn.",
   "Network Connect Timeout Error (Proxies)": "Lỗi hết thời gian chờ kết nối mạng (Proxy)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Được một số proxy HTTP sử dụng khi không thể kết nối kịp thời đến máy chủ nguồn."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Được một số proxy HTTP sử dụng khi không thể kết nối kịp thời đến máy chủ nguồn.",
+  "Client Closed Connection (AWS ELB)": "Máy khách đóng kết nối (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Máy khách đã đóng kết nối với load balancer trước khi hết thời gian chờ nhàn rỗi.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Quá nhiều IP trong X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Load balancer nhận được header X-Forwarded-For có hơn 30 địa chỉ IP.",
+  "Incompatible Protocol Versions (AWS ELB)": "Phiên bản giao thức không tương thích (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Giao thức của yêu cầu không tương thích với phiên bản giao thức của target group.",
+  "Unauthorized (AWS ELB)": "Không được ủy quyền (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Nhà cung cấp danh tính trả về lỗi khi load balancer cố xác thực người dùng.",
+  "JWKS Request Failed (AWS ELB)": "Yêu cầu JWKS thất bại (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Load balancer không nhận được phản hồi thành công và hợp lệ từ điểm cuối JWKS."
 }

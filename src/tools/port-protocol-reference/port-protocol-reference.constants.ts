@@ -89,6 +89,12 @@ export const portCategories: {
       { port: 4001, protocol: 'TCP', service: 'NinjaRMM / LogMeIn Alt', description: 'LogMeIn alternate communication port.', dangerous: false },
       { port: 8900, protocol: 'TCP', service: 'Splashtop', description: 'Splashtop remote access software relay port.', dangerous: false },
       { port: 631, protocol: 'TCP', service: 'IPP / CUPS', description: 'Internet Printing Protocol. Used by CUPS on Linux/Mac and Windows print services.', dangerous: false },
+      { port: 47001, protocol: 'TCP', service: 'WinRM Service', description: 'Registered to the Windows Remote Management service. Most WinRM traffic uses 5985 and 5986.', dangerous: false, notes: 'Do not expose to the internet.' },
+      { port: 3391, protocol: 'UDP', service: 'RD Gateway UDP', description: 'Remote Desktop Gateway UDP transport for RDP over UDP.', dangerous: false, notes: 'Needed along with TCP 443 if clients should use UDP through the gateway.' },
+      { port: 21115, protocol: 'TCP', service: 'RustDesk NAT Test', description: 'RustDesk self-hosted server (hbbs) NAT type test.', dangerous: false, notes: 'Needed with 21116 and 21117 for a self-hosted RustDesk server.' },
+      { port: 21116, protocol: 'TCP/UDP', service: 'RustDesk ID Server', description: 'RustDesk self-hosted server (hbbs) device registration and NAT hole punching.', dangerous: false, notes: 'Needed with 21115 and 21117. Often seen on scans of unmanaged remote tools.' },
+      { port: 21117, protocol: 'TCP', service: 'RustDesk Relay', description: 'RustDesk self-hosted relay server (hbbr) traffic.', dangerous: false, notes: 'Needed with 21115 and 21116.' },
+      { port: 3283, protocol: 'UDP', service: 'Apple Remote Desktop', description: 'Apple Remote Desktop and Net Assistant. VNC-style screen sharing uses TCP 5900.', dangerous: false, notes: 'Restrict to management networks.' },
     ],
   },
   {
@@ -129,6 +135,17 @@ export const portCategories: {
       { port: 49152, protocol: 'TCP', service: 'RPC Dynamic Ports', description: 'Start of Windows RPC dynamic port range (49152 to 65535). AD replication, WMI, and DCOM negotiate ports here.', dangerous: false, notes: 'Can be restricted to a smaller range via registry for firewall management.' },
       { port: 3702, protocol: 'UDP', service: 'WS-Discovery', description: 'Web Services Dynamic Discovery used by Active Directory and various Windows services.', dangerous: false },
       { port: 2535, protocol: 'UDP', service: 'MADCAP', description: 'Multicast Address Dynamic Client Allocation Protocol. Used for multicast address management.', dangerous: false },
+      { port: 7680, protocol: 'TCP', service: 'Delivery Optimization', description: 'Peer-to-peer sharing of Windows updates and app downloads between devices.', dangerous: false, notes: 'Blocking it only turns off peer sharing. Downloads still work over ports 80 and 443. It should stay internal.' },
+      { port: 8530, protocol: 'TCP', service: 'WSUS HTTP', description: 'Default HTTP port for Windows Server Update Services clients.', dangerous: false, notes: 'Allow from client networks only.' },
+      { port: 8531, protocol: 'TCP', service: 'WSUS HTTPS', description: 'Default HTTPS port for Windows Server Update Services clients.', dangerous: false, notes: 'Allow from client networks only. WSUS needs the HTTP port open too.' },
+      { port: 6516, protocol: 'TCP', service: 'Windows Admin Center', description: 'Default port for Windows Admin Center when installed in desktop mode or on an Azure VM. Gateway installs on a server commonly use 443.', dangerous: false, notes: 'Limit to admin workstations. Do not publish to the internet.' },
+      { port: 1688, protocol: 'TCP', service: 'KMS Activation', description: 'Key Management Service host. Windows and Office volume licensing clients connect here to activate.', dangerous: false, notes: 'Allow only from internal clients.' },
+      { port: 3343, protocol: 'UDP', service: 'Failover Cluster Service', description: 'Windows Failover Cluster node heartbeat and communication. TCP 3343 is also used when a node joins.', dangerous: false, notes: 'Keep between cluster nodes only.' },
+      { port: 2701, protocol: 'TCP', service: 'ConfigMgr Remote Control', description: 'Configuration Manager remote control from the console to the client.', dangerous: false, notes: 'Allow from admin workstations only.' },
+      { port: 10123, protocol: 'TCP', service: 'ConfigMgr Client Notification', description: 'Configuration Manager client notification from the management point. Clients fall back to HTTP or HTTPS if it is blocked.', dangerous: false },
+      { port: 4011, protocol: 'UDP', service: 'PXE Boot (BINL)', description: 'Boot Information Negotiation Layer used by PXE-enabled Configuration Manager distribution points.', dangerous: false, notes: 'Allow with DHCP (67, 68) and TFTP (69) on the imaging VLAN.' },
+      { port: 5723, protocol: 'TCP', service: 'SCOM Health Service', description: 'System Center Operations Manager agent and health service communication.', dangerous: false, notes: 'Allow from monitored servers to management servers.' },
+      { port: 1801, protocol: 'TCP', service: 'MSMQ', description: 'Microsoft Message Queuing.', dangerous: false, notes: 'Keep internal.' },
     ],
   },
   {
@@ -160,6 +177,7 @@ export const portCategories: {
       { port: 9000, protocol: 'TCP', service: 'ClickHouse Native', description: 'ClickHouse native protocol port.', dangerous: true, notes: 'Restrict to application servers.' },
       { port: 28015, protocol: 'TCP', service: 'RethinkDB', description: 'RethinkDB client driver port.', dangerous: true, notes: 'Restrict to application servers.' },
       { port: 29015, protocol: 'TCP', service: 'RethinkDB Cluster', description: 'RethinkDB cluster communication port.', dangerous: true, notes: 'Restrict to cluster nodes only.' },
+      { port: 2383, protocol: 'TCP', service: 'SQL Server Analysis Services', description: 'Default port for the default instance of SQL Server Analysis Services.', dangerous: false, notes: 'Restrict to BI and application servers.' },
     ],
   },
   {
@@ -203,6 +221,7 @@ export const portCategories: {
       { port: 2000, protocol: 'TCP', service: 'Cisco SCCP', description: 'Cisco Skinny Client Control Protocol (SCCP). Used by Cisco IP phones.', dangerous: false },
       { port: 2443, protocol: 'TCP', service: 'Webex', description: 'Cisco Webex HTTPS alternate port for meeting connectivity.', dangerous: false },
       { port: 5004, protocol: 'UDP', service: 'SRTP', description: 'Secure Real-time Transport Protocol. Encrypted media transport for VoIP.', dangerous: false },
+      { port: 4569, protocol: 'UDP', service: 'IAX2', description: 'Inter-Asterisk eXchange v2, used by Asterisk and FreePBX trunks and phones.', dangerous: false, notes: 'Allow only from known provider addresses.' },
     ],
   },
   {
@@ -285,6 +304,7 @@ export const portCategories: {
       { port: 7070, protocol: 'TCP', service: 'Duo Security', description: 'Duo Security MFA proxy communication port.', dangerous: false },
       { port: 8080, protocol: 'TCP', service: 'Duo Auth Proxy', description: 'Duo Authentication Proxy RADIUS/LDAP interface for on-premises MFA integration.', dangerous: false },
       { port: 4568, protocol: 'TCP', service: 'Duo Proxy Alt', description: 'Duo Authentication Proxy alternate port.', dangerous: false },
+      { port: 49443, protocol: 'TCP', service: 'AD FS Certificate Authentication', description: 'Inbound port for AD FS client user certificate authentication through the Web Application Proxy.', dangerous: false, notes: 'Only needed for user certificate authentication on the AD FS host name. The certauth host name on 443 avoids it.' },
     ],
   },
   {
@@ -350,6 +370,8 @@ export const portCategories: {
       { port: '30000-32767', protocol: 'TCP', service: 'Kubernetes NodePort', description: 'Kubernetes NodePort service range. External traffic enters the cluster through these ports.', dangerous: false },
       { port: 9099, protocol: 'TCP', service: 'Calico / CNI Health', description: 'Calico Kubernetes CNI health check port.', dangerous: false },
       { port: 4240, protocol: 'TCP', service: 'Cilium Health', description: 'Cilium Kubernetes CNI health check port.', dangerous: false },
+      { port: 2179, protocol: 'TCP', service: 'Hyper-V VM Connect', description: 'Hyper-V Virtual Machine Connection and VM management service (vmrdp).', dangerous: false, notes: 'Allow only from management hosts.' },
+      { port: 6600, protocol: 'TCP', service: 'Hyper-V Live Migration', description: 'Hyper-V live migration traffic between hosts.', dangerous: false, notes: 'Keep on the host management or migration network.' },
     ],
   },
   {
@@ -423,6 +445,9 @@ export const portCategories: {
       { port: '50000-65535', protocol: 'UDP', service: 'Discord Voice', description: 'Discord voice and video media UDP range.', dangerous: false },
       { port: 7000, protocol: 'TCP', service: 'AirPlay', description: 'Apple AirPlay streaming protocol. Used for screen mirroring and audio.', dangerous: false },
       { port: 7001, protocol: 'TCP', service: 'AirPlay Alt', description: 'Apple AirPlay alternate port.', dangerous: false },
+      { port: 5222, protocol: 'TCP', service: 'XMPP Client', description: 'Extensible Messaging and Presence Protocol client connections. Used by Jabber, Openfire, and similar chat servers.', dangerous: false, notes: 'Use STARTTLS. Only expose it if you host your own XMPP server.' },
+      { port: 5269, protocol: 'TCP', service: 'XMPP Server', description: 'XMPP server-to-server connections for federation between chat servers.', dangerous: false, notes: 'Only open if you federate with other XMPP domains.' },
+      { port: 5223, protocol: 'TCP', service: 'Apple Push Notification Service', description: 'Apple devices use this port to talk to the Apple Push Notification service. Needed for MDM and iOS notifications.', dangerous: false, notes: 'Apple says to allow it outbound from Apple devices. Port 443 is the fallback.' },
     ],
   },
   {
@@ -582,6 +607,16 @@ export const portCategories: {
       { port: 20561, protocol: 'UDP', service: 'MikroTik MAC WinBox', description: 'Layer-2 MAC-based WinBox management.', dangerous: true, notes: 'Local network scope; not routed IP management.' },
       { port: 443, protocol: 'TCP', service: 'Netgate pfSense WebGUI', description: 'pfSense HTTPS administration.', dangerous: true, notes: 'Configurable; do not assume 8443 is the default.' },
       { port: 51820, protocol: 'UDP', service: 'Netgate pfSense WireGuard', description: 'Default first WireGuard tunnel listener.', dangerous: false, notes: 'Additional tunnels require distinct configured ports.' },
+    ],
+  },
+  {
+    category: 'Media & Gaming',
+    ports: [
+      { port: 25565, protocol: 'TCP', service: 'Minecraft Java Server', description: 'Default port for Minecraft Java Edition servers.', dangerous: false, notes: 'Often seen on scans of home or lab networks. Block it unless you host a game server.' },
+      { port: 32400, protocol: 'TCP', service: 'Plex Media Server', description: 'Plex Media Server web interface and remote streaming.', dangerous: false, notes: 'Restrict to the local network unless you use remote access.' },
+      { port: 8096, protocol: 'TCP', service: 'Jellyfin HTTP', description: 'Default HTTP port for the Jellyfin media server.', dangerous: false, notes: 'Use a reverse proxy with HTTPS if you publish it.' },
+      { port: 8920, protocol: 'TCP', service: 'Jellyfin HTTPS', description: 'Default HTTPS port for Jellyfin. It is not used unless HTTPS is turned on.', dangerous: false },
+      { port: 7359, protocol: 'UDP', service: 'Jellyfin Discovery', description: 'Jellyfin client auto-discovery on the local network.', dangerous: false, notes: 'Keep on the local network.' },
     ],
   },
 ];

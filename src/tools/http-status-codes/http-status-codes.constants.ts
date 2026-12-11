@@ -551,6 +551,11 @@ export const codesByCategories: {
         description: 'Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.',
         type: 'HTTP',
       },
+      { code: 460, name: 'Client Closed Connection (AWS ELB)', description: 'The client closed the connection with the load balancer before the idle timeout elapsed.', type: 'HTTP' },
+      { code: 463, name: 'Too Many X-Forwarded-For IPs (AWS ELB)', description: 'The load balancer received an X-Forwarded-For header with more than 30 IP addresses.', type: 'HTTP' },
+      { code: 464, name: 'Incompatible Protocol Versions (AWS ELB)', description: 'The request protocol is not compatible with the protocol version of the target group.', type: 'HTTP' },
+      { code: 561, name: 'Unauthorized (AWS ELB)', description: 'The identity provider returned an error when the load balancer tried to authenticate the user.', type: 'HTTP' },
+      { code: 562, name: 'JWKS Request Failed (AWS ELB)', description: 'The load balancer did not get a successful and valid response from the JWKS endpoint.', type: 'HTTP' },
     ],
   },
 ];

@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "নেটওয়ার্ক পঠন সময়সীমা ত্রুটি (প্রক্সি)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "আপস্ট্রিম সার্ভারের সাথে যোগাযোগের সময় প্রক্সির পেছনে নেটওয়ার্ক পঠন সময়সীমা সংকেত দিতে কিছু HTTP প্রক্সি দ্বারা ব্যবহৃত হয়।",
   "Network Connect Timeout Error (Proxies)": "নেটওয়ার্ক সংযোগ সময়সীমা ত্রুটি (প্রক্সি)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "প্রক্সি সময়মতো আপস্ট্রিম সার্ভারের সাথে সংযোগ করতে না পারলে কিছু HTTP প্রক্সি দ্বারা ব্যবহৃত হয়।"
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "প্রক্সি সময়মতো আপস্ট্রিম সার্ভারের সাথে সংযোগ করতে না পারলে কিছু HTTP প্রক্সি দ্বারা ব্যবহৃত হয়।",
+  "Client Closed Connection (AWS ELB)": "ক্লায়েন্ট সংযোগ বন্ধ করেছে (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "আইডল টাইমআউট শেষ হওয়ার আগেই ক্লায়েন্ট লোড ব্যালেন্সারের সাথে সংযোগ বন্ধ করেছে।",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "অনেক বেশি X-Forwarded-For IP (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "লোড ব্যালেন্সার 30টির বেশি IP ঠিকানাসহ একটি X-Forwarded-For হেডার পেয়েছে।",
+  "Incompatible Protocol Versions (AWS ELB)": "বেমানান প্রোটোকল সংস্করণ (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "রিকোয়েস্টের প্রোটোকল টার্গেট গ্রুপের প্রোটোকল সংস্করণের সাথে সামঞ্জস্যপূর্ণ নয়।",
+  "Unauthorized (AWS ELB)": "অননুমোদিত (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "লোড ব্যালেন্সার ব্যবহারকারীকে অথেনটিকেট করার চেষ্টা করলে আইডেন্টিটি প্রোভাইডার একটি ত্রুটি ফেরত দিয়েছে।",
+  "JWKS Request Failed (AWS ELB)": "JWKS অনুরোধ ব্যর্থ (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "লোড ব্যালেন্সার JWKS এন্ডপয়েন্ট থেকে সফল ও বৈধ প্রতিক্রিয়া পায়নি।"
 }

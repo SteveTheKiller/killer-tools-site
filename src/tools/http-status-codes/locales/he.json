@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "שגיאת חריגת זמן בקריאת רשת (Proxies)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "בשימוש שרתי proxy מסוימים של HTTP כדי לאותת על חריגת זמן בקריאת רשת מאחורי ה-proxy בעת התקשורת עם שרת ה-upstream.",
   "Network Connect Timeout Error (Proxies)": "שגיאת חריגת זמן בחיבור רשת (Proxies)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "בשימוש שרתי proxy מסוימים של HTTP כדי לאותת על חריגת זמן בחיבור רשת: ה-proxy לא הצליח להתחבר לשרת ה-upstream בזמן."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "בשימוש שרתי proxy מסוימים של HTTP כדי לאותת על חריגת זמן בחיבור רשת: ה-proxy לא הצליח להתחבר לשרת ה-upstream בזמן.",
+  "Client Closed Connection (AWS ELB)": "הלקוח סגר את החיבור (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "הלקוח סגר את החיבור עם מאזן העומסים לפני שחלף זמן ההמתנה במצב סרק.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "יותר מדי כתובות IP ב-X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "מאזן העומסים קיבל כותרת X-Forwarded-For עם יותר מ-30 כתובות IP.",
+  "Incompatible Protocol Versions (AWS ELB)": "גרסאות פרוטוקול לא תואמות (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "פרוטוקול הבקשה אינו תואם לגרסת הפרוטוקול של קבוצת היעד.",
+  "Unauthorized (AWS ELB)": "לא מורשה (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "ספק הזהויות החזיר שגיאה כשמאזן העומסים ניסה לאמת את המשתמש.",
+  "JWKS Request Failed (AWS ELB)": "בקשת JWKS נכשלה (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "מאזן העומסים לא קיבל תגובה תקינה ומוצלחת מנקודת הקצה של JWKS."
 }

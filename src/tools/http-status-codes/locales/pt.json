@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Erro de tempo limite de leitura de rede (proxies)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Usado por alguns proxies HTTP para sinalizar um tempo limite de leitura ao se comunicar com o servidor upstream.",
   "Network Connect Timeout Error (Proxies)": "Erro de tempo limite de conexão de rede (proxies)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Usado por alguns proxies HTTP para sinalizar que não conseguiram se conectar a tempo ao servidor upstream."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Usado por alguns proxies HTTP para sinalizar que não conseguiram se conectar a tempo ao servidor upstream.",
+  "Client Closed Connection (AWS ELB)": "Cliente encerrou a conexão (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "O cliente encerrou a conexão com o balanceador de carga antes de o tempo limite de inatividade expirar.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Excesso de IPs em X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "O balanceador de carga recebeu um cabeçalho X-Forwarded-For com mais de 30 endereços IP.",
+  "Incompatible Protocol Versions (AWS ELB)": "Versões de protocolo incompatíveis (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "O protocolo da solicitação não é compatível com a versão de protocolo do grupo de destino.",
+  "Unauthorized (AWS ELB)": "Não autorizado (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "O provedor de identidade retornou um erro quando o balanceador de carga tentou autenticar o usuário.",
+  "JWKS Request Failed (AWS ELB)": "Falha na solicitação JWKS (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "O balanceador de carga não recebeu uma resposta válida e bem-sucedida do endpoint JWKS."
 }

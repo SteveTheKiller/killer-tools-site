@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Помилка тайм-ауту читання мережі (проксі)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Використовується деякими HTTP-проксі для сигналізації тайм-ауту читання під час зв'язку з вищим сервером.",
   "Network Connect Timeout Error (Proxies)": "Помилка тайм-ауту підключення мережі (проксі)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Використовується деякими HTTP-проксі, коли не вдалося вчасно підключитися до вищого сервера."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Використовується деякими HTTP-проксі, коли не вдалося вчасно підключитися до вищого сервера.",
+  "Client Closed Connection (AWS ELB)": "Клієнт закрив з'єднання (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Клієнт закрив з'єднання з балансувальником навантаження до завершення тайм-ауту простою.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Забагато IP-адрес у X-Forwarded-For (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Балансувальник навантаження отримав заголовок X-Forwarded-For із понад 30 IP-адресами.",
+  "Incompatible Protocol Versions (AWS ELB)": "Несумісні версії протоколів (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Протокол запиту несумісний із версією протоколу цільової групи.",
+  "Unauthorized (AWS ELB)": "Неавторизовано (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Постачальник ідентифікації повернув помилку, коли балансувальник навантаження намагався автентифікувати користувача.",
+  "JWKS Request Failed (AWS ELB)": "Запит JWKS не вдався (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Балансувальник навантаження не отримав успішної та дійсної відповіді від кінцевої точки JWKS."
 }

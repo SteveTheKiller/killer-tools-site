@@ -61,17 +61,23 @@ export const eventsByCategory: {
       { id: 4743, name: 'Computer Account Deleted', description: 'A computer account was deleted from AD.', severity: 'Warning' },
       { id: 4756, name: 'Member Added to Universal Group', description: 'A member was added to a security-enabled universal group.', severity: 'Info' },
       { id: 4757, name: 'Member Removed from Universal Group', description: 'A member was removed from a security-enabled universal group.', severity: 'Warning' },
-      { id: 4758, name: 'Universal Group Created', description: 'A security-enabled universal group was created.', severity: 'Info' },
+      { id: 4758, name: 'Universal Group Deleted', description: 'A security-enabled universal group was deleted.', severity: 'Warning' },
       { id: 4759, name: 'Distribution Group Created', description: 'A security-disabled universal (distribution) group was created.', severity: 'Info' },
       { id: 4760, name: 'Distribution Group Changed', description: 'A security-disabled universal group was changed.', severity: 'Info' },
       { id: 4761, name: 'Member Added to Distribution Group', description: 'A member was added to a security-disabled universal group.', severity: 'Info' },
-      { id: 4762, name: 'Universal Group Changed', description: 'A security-enabled universal group was changed.', severity: 'Info' },
+      { id: 4762, name: 'Member Removed from Distribution Group', description: 'A member was removed from a security-disabled universal group.', severity: 'Info' },
       { id: 4781, name: 'Account Name Changed', description: 'The name of an account was changed. Renaming built-in accounts (Administrator, Guest) generates this event.', severity: 'Warning' },
       { id: 4782, name: 'Password Hash Accessed', description: 'The password hash of an account was accessed. Seen during DCSync attacks (Mimikatz lsadump::dcsync). Critical indicator of compromise.', severity: 'Critical' },
       { id: 4793, name: 'Password Policy Checking API Called', description: 'The Password Policy Checking API was called. Can indicate password auditing tools or pre-attack enumeration.', severity: 'Info' },
       { id: 4794, name: 'DSRM Password Set Attempt', description: 'An attempt was made to set the Directory Services Restore Mode administrator password. Attackers set this to maintain persistence on DCs.', severity: 'Critical' },
       { id: 4798, name: 'User\'s Local Group Membership Enumerated', description: 'A user\'s local group membership was enumerated. Common during post-exploitation reconnaissance. Check calling process.', severity: 'Warning' },
       { id: 4799, name: 'Security-Enabled Local Group Membership Enumerated', description: 'A security-enabled local group membership was enumerated. Often part of lateral movement reconnaissance.', severity: 'Warning' },
+      { id: 4735, name: 'Local Group Changed', description: 'A security-enabled local group was changed. Check which group and what changed.', severity: 'Info' },
+      { id: 4737, name: 'Global Group Changed', description: 'A security-enabled global group was changed.', severity: 'Info' },
+      { id: 4754, name: 'Universal Group Created', description: 'A security-enabled universal group was created.', severity: 'Info' },
+      { id: 4755, name: 'Universal Group Changed', description: 'A security-enabled universal group was changed.', severity: 'Info' },
+      { id: 4765, name: 'SID History Added', description: 'SID History was added to an account. Rarely legitimate outside migrations, and a known privilege escalation technique. Investigate every occurrence.', severity: 'Critical' },
+      { id: 4780, name: 'ACL Set on Admin Group Members', description: 'The ACL was set on accounts that are members of administrator groups. This is the normal AdminSDHolder refresh, so unexpected frequency or source is worth a look.', severity: 'Warning' },
     ],
   },
   {
@@ -84,6 +90,7 @@ export const eventsByCategory: {
       { id: 4704, name: 'User Right Assigned', description: 'A user right was assigned to an account. Changes to SeDebugPrivilege, SeImpersonatePrivilege, or SeTcbPrivilege are high priority.', severity: 'Warning' },
       { id: 4705, name: 'User Right Removed', description: 'A user right was removed from an account.', severity: 'Info' },
       { id: 4985, name: 'Transaction State Changed', description: 'The state of a transaction has changed. Part of the Kernel Transaction Manager; relevant to transacted file operations.', severity: 'Info' },
+      { id: 4616, name: 'System Time Changed', description: 'The system time was changed. Normal when the account is LOCAL SERVICE (Windows Time). Changes by any other account or process can skew log timestamps or break Kerberos.', severity: 'Warning' },
     ],
   },
   {
@@ -98,6 +105,7 @@ export const eventsByCategory: {
       { id: 4700, name: 'Scheduled Task Enabled', description: 'A scheduled task was enabled.', severity: 'Warning' },
       { id: 4701, name: 'Scheduled Task Disabled', description: 'A scheduled task was disabled.', severity: 'Info' },
       { id: 4702, name: 'Scheduled Task Updated', description: 'A scheduled task was updated. Check for changes to task actions or triggers that may indicate backdooring.', severity: 'Warning' },
+      { id: 4697, name: 'Service Installed', description: 'A service was installed on the system. Common persistence vector. Check the service file name, type, start type, and account. Unexpected services outside Windows or Program Files are suspicious.', severity: 'Warning' },
     ],
   },
   {
@@ -179,6 +187,8 @@ export const eventsByCategory: {
       { id: 4906, name: 'CrashOnAuditFail Value Changed', description: 'The CrashOnAuditFail value was changed. If set to 1 the system will crash if the security log is full.', severity: 'Warning' },
       { id: 4907, name: 'Auditing Settings Changed on Object', description: 'Auditing settings on an object were changed. Could indicate disabling audit trail on a specific resource.', severity: 'Warning' },
       { id: 4912, name: 'Per-User Audit Policy Changed', description: 'Per-user audit policy was changed.', severity: 'Warning' },
+      { id: 5038, name: 'Code Integrity Image Hash Invalid', description: 'Code integrity determined that a file image hash is not valid. The file may be corrupt or tampered with, or a disk may be failing. Third-party AMSI DLLs can also trigger it.', severity: 'Warning' },
+      { id: 6145, name: 'Security Policy Processing Errors', description: 'One or more errors occurred while processing security policy in Group Policy objects. Review the error code in the event and the GPO it names.', severity: 'Warning' },
     ],
   },
   {
@@ -207,6 +217,10 @@ export const eventsByCategory: {
       { id: 5158, name: 'WFP Permitted Bind', description: 'Windows Filtering Platform permitted a bind to a local port.', severity: 'Info' },
       { id: 5159, name: 'WFP Blocked Bind', description: 'Windows Filtering Platform blocked a bind to a local port.', severity: 'Warning' },
       { id: 5447, name: 'WFP Filter Changed', description: 'A Windows Filtering Platform filter was changed. May indicate firewall rule tampering.', severity: 'Warning' },
+      { id: 4946, name: 'Firewall Exception Added', description: 'A rule was added to the Windows Firewall exception list. Check who added it and whether it opens an inbound port. Requires MPSSVC Rule-Level Policy Change auditing.', severity: 'Warning' },
+      { id: 4947, name: 'Firewall Exception Modified', description: 'A rule in the Windows Firewall exception list was modified. Compare the rule against its baseline for newly opened ports or addresses.', severity: 'Warning' },
+      { id: 4948, name: 'Firewall Exception Deleted', description: 'A rule was deleted from the Windows Firewall exception list. Verify this was an authorized change.', severity: 'Warning' },
+      { id: 4950, name: 'Firewall Setting Changed', description: 'A local Windows Firewall setting changed, such as a profile state or default action. Not generated when the change comes from Group Policy.', severity: 'Warning' },
     ],
   },
   {
@@ -244,6 +258,10 @@ export const eventsByCategory: {
       { id: 5007, name: 'Antimalware Platform Configuration Changed', description: 'Windows Defender antimalware platform configuration changed. Monitor for exclusion additions which attackers use to bypass scanning.', severity: 'Warning' },
       { id: 5010, name: 'Antimalware Scanning for Malware Disabled', description: 'Scanning for malware and other potentially unwanted software was disabled.', severity: 'Critical' },
       { id: 5012, name: 'Scanning for Viruses Disabled', description: 'Scanning for viruses was disabled. System may be unprotected.', severity: 'Critical' },
+      { id: 1121, name: 'Attack Surface Reduction Rule Blocked', description: 'An attack surface reduction rule fired in block mode. Check the path and rule to decide whether it is a real threat or a needed exclusion.', severity: 'Warning' },
+      { id: 2001, name: 'Definition Update Failed', description: 'The security intelligence update failed. Check connectivity, proxy settings, and update source so the device does not fall behind on definitions.', severity: 'Warning' },
+      { id: 5008, name: 'Antimalware Engine Failed', description: 'The antimalware engine encountered an error and failed, by crash or hang. Restart the service and look up the exception code if it repeats.', severity: 'Error' },
+      { id: 5013, name: 'Tamper Protection Blocked Change', description: 'Tamper protection blocked a change to Microsoft Defender Antivirus settings. Find out what tried to change them, since malware often tries to disable protection.', severity: 'Warning' },
     ],
   },
   {
@@ -314,6 +332,7 @@ export const eventsByCategory: {
       { id: 6422, name: 'Removable Device Allowed', description: 'Removable storage was allowed by policy.', severity: 'Info' },
       { id: 6423, name: 'Removable Device Blocked', description: 'Installation of a removable device was blocked by policy.', severity: 'Warning' },
       { id: 6424, name: 'Removable Device Installation Allowed After Block', description: 'Installation of a removable device that was previously blocked was allowed by an administrator.', severity: 'Warning' },
+      { id: 219, name: 'Kernel-PnP: Driver Failed to Load', description: 'A driver failed to load for a device (for example \\Driver\\WudfRd). At startup it is often a harmless timing event. If it persists, the device or its driver is faulty.', severity: 'Warning' },
     ],
   },
   {
@@ -327,6 +346,7 @@ export const eventsByCategory: {
       { id: 6006, name: 'Event Log Service Stopped', description: 'The event log service was stopped. Indicates a clean shutdown.', severity: 'Info' },
       { id: 6008, name: 'Unexpected Shutdown', description: 'The previous system shutdown was unexpected. Typically precedes event 41. Check for pattern of unexpected shutdowns.', severity: 'Error' },
       { id: 6013, name: 'System Uptime', description: 'Logged daily, it shows system uptime in seconds. Useful for detecting hidden reboots between logs.', severity: 'Info' },
+      { id: 1001, name: 'Bugcheck Reboot (BSOD)', description: 'The computer rebooted from a bugcheck. The message lists the stop code and dump path. Pair with event 41 and analyze the dump for the faulting driver.', severity: 'Error' },
     ],
   },
   {
@@ -346,6 +366,7 @@ export const eventsByCategory: {
       { id: 7036, name: 'Service State Change', description: 'A service entered a running or stopped state. Monitor for security-related services (Defender, EventLog, Firewall) stopping unexpectedly.', severity: 'Info' },
       { id: 7040, name: 'Service Start Type Changed', description: 'The start type of a service was changed. Watch for security services being set to Disabled, a common malware defense evasion technique.', severity: 'Warning' },
       { id: 7045, name: 'New Service Installed', description: 'A new service was installed on the system. Common malware persistence vector. Check service binary path for temp directories or encoded commands.', severity: 'Warning' },
+      { id: 10016, name: 'DCOM Permission Error', description: 'A DCOM server did not grant Local Activation permission to the caller. Microsoft says this is by design and safe to ignore unless an app is actually failing.', severity: 'Info' },
     ],
   },
   {
@@ -356,6 +377,7 @@ export const eventsByCategory: {
       { id: 1001, name: 'Application Fault (WER)', description: 'Windows Error Reporting logged a fault. Correlates with event 1000. Contains bucket ID for Microsoft crash lookup.', severity: 'Error' },
       { id: 1002, name: 'Application Hang', description: 'An application stopped responding for more than 5 seconds and was terminated.', severity: 'Warning' },
       { id: 1026, name: '.NET Runtime Error', description: 'A .NET application encountered an unhandled exception. Check description for exception type and stack trace.', severity: 'Error' },
+      { id: 11708, name: 'MSI Installation Failed', description: 'A Windows Installer product installation failed. Review the MSI log for the return value and the failing action.', severity: 'Error' },
     ],
   },
   {
@@ -396,6 +418,8 @@ export const eventsByCategory: {
       { id: 1125, name: 'GP Processing Slow Link', description: 'Windows is applying Group Policy over a slow network link. Certain CSEs (scripts, folder redirection) may be skipped.', severity: 'Warning' },
       { id: 1126, name: 'GP Processing Slow Link (Fast)', description: 'Windows detected a fast network link during Group Policy processing.', severity: 'Info' },
       { id: 1129, name: 'GP Processing Skipped (Connectivity)', description: 'Group Policy processing was skipped because of connectivity issues. Check network and DC availability.', severity: 'Warning' },
+      { id: 1058, name: 'GP Cannot Read gpt.ini', description: 'Windows could not read gpt.ini for a GPO in SYSVOL, so Group Policy processing aborted. Check DNS, SYSVOL share and permissions, and DFS client state.', severity: 'Error' },
+      { id: 1030, name: 'GP Cannot Query GPO List', description: 'Windows could not query the list of Group Policy objects. Usually follows another Group Policy error such as 1058. Check domain controller reachability and LDAP.', severity: 'Error' },
     ],
   },
   {
@@ -450,6 +474,8 @@ export const eventsByCategory: {
       { id: 98, name: 'NTFS Volume Dirty', description: 'The volume is dirty and requires CHKDSK to be run. May indicate improper shutdown or disk errors.', severity: 'Warning' },
       { id: 157, name: 'Disk Surprise Removed', description: 'A disk was surprise removed without safe ejection. Potential data loss.', severity: 'Warning' },
       { id: 129, name: 'Hard Reset Issued to Disk', description: 'A reset to the device was issued. Often indicates the disk stopped responding, an early failure warning.', severity: 'Error' },
+      { id: 153, name: 'Disk IO Retried', description: 'An IO operation to a disk was retried after the storage miniport driver timed out the request. Points to an overloaded or failing storage path. Check controllers, cables, and iSCSI or MPIO paths.', severity: 'Warning' },
+      { id: 154, name: 'Disk IO Hardware Error', description: 'An IO operation failed due to a hardware error. Can indicate a dropped Fibre Channel frame or a failing disk path. Review the disk timeout value and hardware.', severity: 'Error' },
     ],
   },
   {
@@ -478,6 +504,36 @@ export const eventsByCategory: {
       { id: 11004, name: 'Wireless Roaming Started', description: 'Wireless LAN adapter started roaming to a new access point.', severity: 'Info' },
       { id: 11005, name: 'Wireless Roaming Succeeded', description: 'Wireless LAN adapter successfully roamed to a new access point.', severity: 'Info' },
       { id: 11006, name: 'Wireless Roaming Failed', description: 'Wireless LAN adapter failed to roam. Connection may drop.', severity: 'Warning' },
+    ],
+  },
+  {
+    category: 'Schannel & TLS',
+    log: 'System',
+    events: [
+      { id: 36874, name: 'TLS Cipher Suite Mismatch', description: 'A TLS connection request was received but none of the client cipher suites are supported by the server. Common after legacy protocols or ciphers are disabled.', severity: 'Warning' },
+      { id: 36887, name: 'TLS Fatal Alert Received', description: 'Schannel received a fatal TLS alert from the remote side. The alert number in the message (for example 46, 47, 48) points to the cause, such as a certificate or trust problem.', severity: 'Warning' },
+      { id: 36888, name: 'TLS Fatal Alert Generated', description: 'Schannel generated a fatal TLS alert and ended the connection. Often seen with failed handshakes after TLS version or cipher changes. Check the alert code in the message.', severity: 'Warning' },
+      { id: 36870, name: 'TLS Credential Private Key Inaccessible', description: 'A fatal error occurred when accessing the TLS server credential private key. On RDP hosts this usually means bad MachineKeys folder permissions or a corrupt key.', severity: 'Error' },
+      { id: 36871, name: 'TLS Credential Creation Failed', description: 'A fatal error occurred while creating a TLS server credential. Can happen when the older TLS version an app needs has been disabled by policy.', severity: 'Error' },
+    ],
+  },
+  {
+    category: 'Netlogon & Secure Channel',
+    log: 'System',
+    events: [
+      { id: 5719, name: 'Netlogon: No Domain Controller for Secure Session', description: 'This computer could not set up a secure session with a domain controller. Often a boot-time network delay and harmless. If it recurs, check DNS, connectivity, and the secure channel.', severity: 'Error' },
+      { id: 3210, name: 'Netlogon: Failed to Authenticate with DC', description: 'The computer could not authenticate with a domain controller. Points to a broken secure channel (stale computer password) or a duplicate computer name. Users may see a trust relationship error.', severity: 'Error' },
+      { id: 5722, name: 'Netlogon: Session Setup Failed to Authenticate', description: 'Logged on a domain controller when a computer account failed to authenticate. Check for a reset or duplicate computer account and test with nltest /sc_query.', severity: 'Error' },
+      { id: 5721, name: 'Netlogon: DC Has No Account for Computer', description: 'The domain controller did not have the computer account needed to set up the session. Check that the computer account exists and has replicated.', severity: 'Error' },
+    ],
+  },
+  {
+    category: 'Time Synchronization',
+    log: 'System',
+    events: [
+      { id: 1, name: 'System Time Changed (Kernel-General)', description: 'The system clock changed. Logged each time Windows Time or a Hyper-V time sync adjusts the clock. Look at the old and new times for large jumps.', severity: 'Info' },
+      { id: 134, name: 'Time Service: Manual Peer Unreachable', description: 'The Windows Time service could not use a manually configured NTP peer, often because of DNS resolution failure. It retries and backs off. Check the peer name and DNS.', severity: 'Warning' },
+      { id: 142, name: 'Time Service Stopped Advertising', description: 'The Windows Time service stopped advertising as a time source. On a domain controller this can cause clock drift and Kerberos failures. Check the time provider and upstream source.', severity: 'Warning' },
     ],
   },
 ];

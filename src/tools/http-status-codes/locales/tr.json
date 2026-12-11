@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Ağ Okuma Zaman Aşımı Hatası (Proxy'ler)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Üst akış sunucusuyla iletişim kurarken bir ağ okuma zaman aşımını bildirmek için bazı HTTP proxy'leri tarafından kullanılır.",
   "Network Connect Timeout Error (Proxies)": "Ağ Bağlantı Zaman Aşımı Hatası (Proxy'ler)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Bazı HTTP proxy'leri, üst akış sunucusuna zamanında bağlanamadıklarında bunu bildirmek için kullanılır."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Bazı HTTP proxy'leri, üst akış sunucusuna zamanında bağlanamadıklarında bunu bildirmek için kullanılır.",
+  "Client Closed Connection (AWS ELB)": "İstemci Bağlantıyı Kapattı (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "İstemci, boşta kalma zaman aşımı dolmadan bağlantıyı yük dengeleyiciyle kapattı.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "Çok Fazla X-Forwarded-For IP'si (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Yük dengeleyici, 30'dan fazla IP adresi içeren bir X-Forwarded-For üst bilgisi aldı.",
+  "Incompatible Protocol Versions (AWS ELB)": "Uyumsuz Protokol Sürümleri (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "İstek protokolü, hedef grubun protokol sürümüyle uyumlu değil.",
+  "Unauthorized (AWS ELB)": "Yetkisiz (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Yük dengeleyici kullanıcının kimliğini doğrulamaya çalışırken kimlik sağlayıcısı bir hata döndürdü.",
+  "JWKS Request Failed (AWS ELB)": "JWKS İsteği Başarısız (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Yük dengeleyici JWKS uç noktasından başarılı ve geçerli bir yanıt alamadı."
 }

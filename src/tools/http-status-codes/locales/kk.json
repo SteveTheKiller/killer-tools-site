@@ -176,5 +176,15 @@
   "Network Read Timeout Error (Proxies)": "Желіден оқу уақыты бітті қатесі (проксилер)",
   "Used by some HTTP proxies to signal a network read timeout behind the proxy when communicating with the upstream server.": "Жоғарғы ағын серверімен байланыс кезінде оқу уақытының бітуін білдіру үшін кейбір HTTP проксилері қолданады.",
   "Network Connect Timeout Error (Proxies)": "Желіге қосылу уақыты бітті қатесі (проксилер)",
-  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Прокси жоғарғы ағын серверіне уақытында қосыла алмағанда кейбір HTTP проксилері қолданады."
+  "Used by some HTTP proxies to signal a network connect timeout: the proxy could not connect to the upstream server in time.": "Прокси жоғарғы ағын серверіне уақытында қосыла алмағанда кейбір HTTP проксилері қолданады.",
+  "Client Closed Connection (AWS ELB)": "Клиент қосылымды жапты (AWS ELB)",
+  "The client closed the connection with the load balancer before the idle timeout elapsed.": "Бос тұру күту уақыты өткенге дейін клиент жүктемені тарату құралымен қосылымды жапты.",
+  "Too Many X-Forwarded-For IPs (AWS ELB)": "X-Forwarded-For IP мекенжайлары тым көп (AWS ELB)",
+  "The load balancer received an X-Forwarded-For header with more than 30 IP addresses.": "Жүктемені тарату құралы 30-дан астам IP мекенжайы бар X-Forwarded-For тақырыбын алды.",
+  "Incompatible Protocol Versions (AWS ELB)": "Үйлеспейтін хаттама нұсқалары (AWS ELB)",
+  "The request protocol is not compatible with the protocol version of the target group.": "Сұраныс хаттамасы мақсатты топтың хаттама нұсқасымен үйлеспейді.",
+  "Unauthorized (AWS ELB)": "Рұқсатсыз (AWS ELB)",
+  "The identity provider returned an error when the load balancer tried to authenticate the user.": "Жүктемені тарату құралы пайдаланушыны аутентификациялауға тырысқанда, сәйкестендіру провайдері қате қайтарды.",
+  "JWKS Request Failed (AWS ELB)": "JWKS сұранысы сәтсіз аяқталды (AWS ELB)",
+  "The load balancer did not get a successful and valid response from the JWKS endpoint.": "Жүктемені тарату құралы JWKS соңғы нүктесінен сәтті әрі жарамды жауап алмады."
 }
