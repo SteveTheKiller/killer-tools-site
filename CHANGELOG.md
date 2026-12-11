@@ -9,6 +9,8 @@ All notable changes to this project will be documented in this file. See [standa
 - Updated monaco-editor and vite-plugin-pwa, and replaced the abandoned @vueuse/head with @unhead/vue for page titles and metadata.
 - Updated tiptap, slugify, jsdom, randexp, country-code-lookup and vite-plugin-sitemap, and removed three type stubs whose packages now ship their own types.
 - Updated the ESLint config to version 10.
+- Updated Vue, Vue Router, Vite, tiptap, marked, cronstrue, Tabler icons and the other site packages within their current ranges, moved Monaco's copy of DOMPurify to 3.5.1 and the build's tsx to a release with a patched esbuild, and removed the netmask type stub.
+- The hosted MCP server moves to MCP server 2.5.0, agents 0.36.0, zod 4.6.7, re2js 2.10.0 and node-forge 1.4.4, which clears the advisories in its dependencies.
 - Removed the unused composerize-ts package, which carried ip-address and deepmerge-ts advisories.
 - Regex Tester builds its sample in a background worker with a one second limit, skips patterns whose sample could pass 10,000 characters, and no longer saves a pattern that arrived in a link until you edit it.
 - The Store download Worker now serves the Store build when a Store file name is requested, instead of the regular installer.

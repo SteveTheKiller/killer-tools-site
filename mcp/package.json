@@ -17,19 +17,19 @@
   },
   "dependencies": {
     "@it-tools/bip39": "0.0.4",
-    "@modelcontextprotocol/server": "2.1.0",
-    "agents": "0.24.0",
+    "@modelcontextprotocol/server": "2.5.0",
+    "agents": "0.36.0",
     "bcryptjs": "3.0.3",
     "change-case": "5.4.4",
     "crypto-js": "4.2.0",
-    "js-base64": "3.9.4",
+    "js-base64": "3.9.9",
     "pdf-signature-reader": "1.4.3",
-    "re2js": "2.8.6",
-    "zod": "4.6.5"
+    "re2js": "2.10.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20260926.1",
+    "@cloudflare/workers-types": "5.20261209.1",
     "typescript": "7.0.2",
-    "wrangler": "4.141.0"
+    "wrangler": "4.173.1"
   }
 }
