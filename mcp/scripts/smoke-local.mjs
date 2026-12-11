@@ -128,6 +128,21 @@ try {
   assert.equal(blocked.link.disposition, 'Blocked');
   assert.equal((await call('read_qr_code_local', { path: fixture('wifi') })).codes[0].wifiPassword, 'p@ss;word');
   assert.deepEqual((await call('read_qr_code_local', { path: fixture('blank') })).codes, []);
+  const jpegs = JSON.parse(await readFile(new URL('qr-jpeg-fixtures.json', import.meta.url), 'utf8'));
+  const jpegDirectory = await mkdtemp(join(tmpdir(), 'kt-mcp-jpeg-'));
+  try {
+    for (const [name, base64] of Object.entries(jpegs)) {
+      await writeFile(join(jpegDirectory, `${name}.jpg`), Buffer.from(base64, 'base64'));
+    }
+    assert.equal((await call('read_qr_code_local', { path: join(jpegDirectory, 'plain-progressive.jpg') })).codes[0].text, 'https://killershot.net/qr');
+    assert.equal((await call('read_qr_code_local', { path: join(jpegDirectory, 'wifi-baseline.jpg') })).codes[0].wifiPassword, 'p@ss;word');
+  }
+  finally {
+    for (const name of Object.keys(jpegs)) {
+      await unlink(join(jpegDirectory, `${name}.jpg`));
+    }
+    await rmdir(jpegDirectory);
+  }
   const browser = await call('open_browser_companion_local', {});
   const page = await fetch(browser.url);
   assert.equal(page.status, 200);

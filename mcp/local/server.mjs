@@ -357,8 +357,8 @@ async function createServer() {
 
   server.registerTool('read_qr_code_local', {
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
-    description: 'Read QR codes from a local PNG or BMP image with the KillerTools QR decoder. Each code returns its text, version, error correction, corner points, a local link check (Allowed, Warning, Blocked or DisplayOnly, with warnings) and any Wi-Fi password. Links are never visited.',
-    inputSchema: { path: z.string().min(1).max(1024).describe('Absolute path to a PNG or BMP image, up to 32 MB and 16 million pixels.') },
+    description: 'Read QR codes from a local PNG, JPEG or BMP image with the KillerTools QR decoder. Each code returns its text, version, error correction, corner points, a local link check (Allowed, Warning, Blocked or DisplayOnly, with warnings) and any Wi-Fi password. Links are never visited.',
+    inputSchema: { path: z.string().min(1).max(1024).describe('Absolute path to a PNG, JPEG or BMP image, up to 32 MB and 16 million pixels.') },
   }, async ({ path }) => {
     let bytes;
     try {
@@ -372,7 +372,7 @@ async function createServer() {
     try {
       return result({ codes: await readQrImage(bytes) });
     }
-    catch (reason) { return error(reason instanceof Error && /image|PNG|BMP|pixels/.test(reason.message) ? reason.message : 'Unable to read QR codes from the image'); }
+    catch (reason) { return error(reason instanceof Error && /image|PNG|JPEG|BMP|pixels/.test(reason.message) ? reason.message : 'Unable to read QR codes from the image'); }
   });
 
   return server;
