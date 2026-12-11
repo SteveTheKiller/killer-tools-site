@@ -57,6 +57,7 @@
   "port-protocol-reference": ["lookup_port_protocol"],
   "powershell-builder": ["search_powershell_cmdlets", "get_powershell_cmdlet", "build_powershell_command"],
   "qr-code-generator": ["generate_qr_code"],
+  "qr-code-reader": ["read_qr_code_local"],
   "reciprocity-calculator": ["list_film_stocks", "calculate_reciprocity"],
   "regex-tester": ["test_regex"],
   "roman-numeral-converter": ["arabic_to_roman", "roman_to_arabic"],

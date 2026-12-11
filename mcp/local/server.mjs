@@ -12,6 +12,7 @@ import { effLongWordlist } from '../../src/tools/password-generator/eff-long-wor
 import { getPasswordCrackTimeEstimation } from '../../src/tools/password-strength-analyser/password-strength-analyser.service.ts';
 import { createServer as createPublicServer } from '../src/index.ts';
 import { registerBrowserCompanion } from './browser-companion.mjs';
+import { maxImageBytes, readQrImage } from './qr-reader.mjs';
 
 const result = value => ({ content: [{ type: 'text', text: JSON.stringify(value) }] });
 const error = message => ({ content: [{ type: 'text', text: message }], isError: true });
@@ -352,6 +353,26 @@ async function createServer() {
       return output.length <= 65536 ? result({ signatures: parsed.signatures }) : error('Signature details exceed output limit');
     }
     catch { return error('Unable to inspect PDF signatures'); }
+  });
+
+  server.registerTool('read_qr_code_local', {
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: 'Read QR codes from a local PNG or BMP image with the KillerTools QR decoder. Each code returns its text, version, error correction, corner points, a local link check (Allowed, Warning, Blocked or DisplayOnly, with warnings) and any Wi-Fi password. Links are never visited.',
+    inputSchema: { path: z.string().min(1).max(1024).describe('Absolute path to a PNG or BMP image, up to 32 MB and 16 million pixels.') },
+  }, async ({ path }) => {
+    let bytes;
+    try {
+      const details = await stat(path);
+      if (!details.isFile() || details.size > maxImageBytes) {
+        return error('Image exceeds 32 MB limit');
+      }
+      bytes = await readFile(path);
+    }
+    catch { return error('Unable to read image'); }
+    try {
+      return result({ codes: await readQrImage(bytes) });
+    }
+    catch (reason) { return error(reason instanceof Error && /image|PNG|BMP|pixels/.test(reason.message) ? reason.message : 'Unable to read QR codes from the image'); }
   });
 
   return server;

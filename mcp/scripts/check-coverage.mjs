@@ -9,7 +9,7 @@ const desktopLinks = new Set(['killendar', 'killer-notes', 'killer-pdf', 'killer
 const registered = [...siteIndex.matchAll(/^import \{ tool as [^}]+ \} from '\.\/([^']+)'/gm)].map(match => match[1]);
 const websiteTools = registered.filter(slug => !desktopLinks.has(slug));
 
-assert.equal(registered.length, 89,'Website registration count changed');
+assert.equal(registered.length, 89, 'Website registration count changed');
 assert.equal(new Set(registered).size, registered.length, 'Duplicate website registration');
 assert.deepEqual(Object.keys(coverage).sort(), websiteTools.sort(), 'MCP coverage differs from the site tool registry');
 
@@ -31,5 +31,5 @@ const mapped = Object.values(coverage).flat();
 assert.equal(new Set(mapped).size, mapped.length, 'One operation is mapped to multiple website tools');
 assert.deepEqual(mapped.slice().sort(), declared.filter(name => name !== 'open_browser_companion_local').sort(), 'MCP coverage map does not match registered operations');
 assert.equal(websiteTools.length, 82);
-assert.equal(declared.length, 94);
+assert.equal(declared.length, 95);
 console.log(`${websiteTools.length} website tools mapped to ${declared.length} MCP operations (including browser setup).`);

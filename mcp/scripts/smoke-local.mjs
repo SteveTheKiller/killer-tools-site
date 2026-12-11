@@ -6,6 +6,7 @@ import { mkdtemp, readFile, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import process from 'node:process';
+import { fileURLToPath } from 'node:url';
 
 const child = spawn(process.argv[3] ?? process.execPath, [process.argv[2] ?? 'dist/killermcp.mjs'], { cwd: process.argv[4] ?? new URL('..', import.meta.url), stdio: ['pipe', 'pipe', 'pipe'] });
 let nextId = 1;
@@ -65,7 +66,7 @@ try {
   const coverage = JSON.parse(await readFile(new URL('../coverage.json', import.meta.url), 'utf8'));
   const expected = [...Object.values(coverage).flat(), 'open_browser_companion_local'].sort();
   assert.deepEqual([...names].sort(), expected);
-  for (const name of ['hash_text_private', 'hmac_private', 'crypt_text_private', 'bcrypt_private', 'bip39_private', 'parse_jwt_private', 'otp_private', 'generate_otp_secret_private', 'generate_password_private', 'analyze_password_private', 'generate_rsa_keypair_private', 'encode_file_base64_local', 'decode_file_base64_local', 'check_pdf_signatures_local', 'open_browser_companion_local', 'get_browser_device_information_local', 'get_browser_keycode_local', 'get_browser_html_local', 'get_browser_signature_local', 'get_browser_camera_local']) {
+  for (const name of ['hash_text_private', 'hmac_private', 'crypt_text_private', 'bcrypt_private', 'bip39_private', 'parse_jwt_private', 'otp_private', 'generate_otp_secret_private', 'generate_password_private', 'analyze_password_private', 'generate_rsa_keypair_private', 'encode_file_base64_local', 'decode_file_base64_local', 'check_pdf_signatures_local', 'read_qr_code_local', 'open_browser_companion_local', 'get_browser_device_information_local', 'get_browser_keycode_local', 'get_browser_html_local', 'get_browser_signature_local', 'get_browser_camera_local']) {
     assert.ok(names.has(name), name);
   }
   assert.equal((await call('hash_text_private', { value: 'abc' })).hash, 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
@@ -109,12 +110,24 @@ try {
     const overwrite = await request('tools/call', { name: 'decode_file_base64_local', arguments: { path: decoded, base64: encoded.base64 } });
     assert.equal(overwrite.result.isError, true);
     assert.equal((await request('tools/call', { name: 'check_pdf_signatures_local', arguments: { path: original } })).result.isError, true);
+    assert.equal((await request('tools/call', { name: 'read_qr_code_local', arguments: { path: original } })).result.isError, true);
   }
   finally {
     await unlink(original);
     await unlink(decoded);
     await rmdir(directory);
   }
+  const fixture = name => fileURLToPath(new URL(`../../src/tools/qr-code-reader/fixtures/${name}.png`, import.meta.url));
+  const plain = await call('read_qr_code_local', { path: fixture('plain') });
+  assert.equal(plain.codes.length, 1);
+  assert.equal(plain.codes[0].text, 'https://killershot.net/qr');
+  assert.equal(plain.codes[0].link.disposition, 'Allowed');
+  assert.equal((await call('read_qr_code_local', { path: fixture('warning') })).codes[0].link.disposition, 'Warning');
+  const blocked = (await call('read_qr_code_local', { path: fixture('blocked') })).codes[0];
+  assert.equal(blocked.text, 'javascript:alert(1)');
+  assert.equal(blocked.link.disposition, 'Blocked');
+  assert.equal((await call('read_qr_code_local', { path: fixture('wifi') })).codes[0].wifiPassword, 'p@ss;word');
+  assert.deepEqual((await call('read_qr_code_local', { path: fixture('blank') })).codes, []);
   const browser = await call('open_browser_companion_local', {});
   const page = await fetch(browser.url);
   assert.equal(page.status, 200);
@@ -138,7 +151,7 @@ try {
     })).status, 204);
     assert.equal((await call(name, {})).value, value);
   }
-  console.log('All 94 local MCP operations discovered; shared tools, private operations, and browser transport passed.');
+  console.log('All 95 local MCP operations discovered; shared tools, private operations, and browser transport passed.');
   if (process.env.MCP_BROWSER_PREVIEW === '1') {
     console.log(browser.url);
     await new Promise(resolve => setTimeout(resolve, 120000));

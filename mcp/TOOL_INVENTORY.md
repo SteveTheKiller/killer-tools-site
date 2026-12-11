@@ -1,6 +1,6 @@
 # KillerTools MCP tool inventory
 
-The site registers 86 entries from `src/tools/index.ts`: 81 website tools and five links to desktop apps. All 81 website tools have an MCP interface. The [coverage map](coverage.json) gives the exact operation names, and `pnpm coverage` checks it against the site registry and server source.
+The site registers 89 entries from `src/tools/index.ts`: 82 website tools and seven links to desktop apps. All 82 website tools have an MCP interface. The [coverage map](coverage.json) gives the exact operation names, and `pnpm coverage` checks it against the site registry and server source.
 
 ## Public Worker
 
@@ -8,7 +8,7 @@ The deployed Worker exposes 74 operations across 64 website tools. These cover c
 
 ## Local server
 
-The local stdio server includes all 74 Worker operations and 20 additional operations for the remaining 17 website tools and browser setup. It provides 94 operations in one connection. The local Worker runs on the user's computer. The MCP client and agent may still receive local tool inputs and outputs.
+The local stdio server includes all 74 Worker operations and 21 additional operations for the remaining 18 website tools and browser setup. It provides 95 operations in one connection. The local Worker runs on the user's computer. The MCP client and agent may still receive local tool inputs and outputs.
 
 ## Unregistered directories
 
@@ -24,7 +24,7 @@ The public Worker includes `cve-lookup`, `domain-lookup`, and `gif-search`. Thei
 
 ## Browser, device, file, or interactive surface
 
-The local stdio server covers file conversion from `base64-file-converter` and signature inspection from `pdf-signature-checker`. Their inputs are local paths with size limits. Base64 decoding creates a new file rather than overwriting an existing one. A token-protected page on the user's own computer supplies the five browser interactions: `camera-recorder`, `device-information`, `html-wysiwyg-editor`, `keycode-info`, and `signature-creator`. Call `open_browser_companion_local`, open its URL, provide input in the page, then call the matching `get_browser_*_local` operation. The result includes an update timestamp. Camera permission and actual capture still need a manual browser and hardware check.
+The local stdio server covers file conversion from `base64-file-converter` and signature inspection from `pdf-signature-checker`, and QR reading from `qr-code-reader`. Their inputs are local paths with size limits. `read_qr_code_local` reads PNG and BMP images with the website's KillerTools decoder and link checks, and never visits a decoded link. Base64 decoding creates a new file rather than overwriting an existing one. A token-protected page on the user's own computer supplies the five browser interactions: `camera-recorder`, `device-information`, `html-wysiwyg-editor`, `keycode-info`, and `signature-creator`. Call `open_browser_companion_local`, open its URL, provide input in the page, then call the matching `get_browser_*_local` operation. The result includes an update timestamp. Camera permission and actual capture still need a manual browser and hardware check.
 
 ## Credentials, secrets, or cryptographic material
 
@@ -32,4 +32,4 @@ The local stdio server covers `bcrypt`, `bip39-generator`, `encryption`, `hash-t
 
 ## Coverage and release status
 
-Across the deployed Worker and local stdio server, 94 MCP operations provide interfaces for all 81 website tools. [The coverage map](coverage.json) lists each website tool and its MCP operations. One operation opens the browser companion; the others process or retrieve tool results. Browser interactions require a live page and user action.
+Across the deployed Worker and local stdio server, 95 MCP operations provide interfaces for all 82 website tools. [The coverage map](coverage.json) lists each website tool and its MCP operations. One operation opens the browser companion; the others process or retrieve tool results. Browser interactions require a live page and user action.

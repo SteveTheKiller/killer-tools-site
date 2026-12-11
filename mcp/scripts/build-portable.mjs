@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { copyFile, mkdir, stat, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
@@ -14,7 +14,14 @@ const output = join(root, 'dist', 'portable');
 const files = [
   { source: process.execPath, name: 'node.exe' },
   { source: join(root, 'dist', 'killermcp.mjs'), name: 'killermcp.mjs' },
+  { source: join(root, 'dist', 'qr-reader-runtime', 'manifest.json'), name: 'qr-reader-runtime/manifest.json' },
 ];
+// The QR reader loads the website's .NET runtime from beside killermcp.mjs.
+const qrRuntime = JSON.parse(await readFile(join(root, 'dist', 'qr-reader-runtime', 'manifest.json'), 'utf8'));
+for (const name of Object.keys(qrRuntime.files)) {
+  const path = `qr-reader-runtime/${qrRuntime.bundle}/_framework/${name}`;
+  files.push({ source: join(root, 'dist', ...path.split('/')), name: path });
+}
 
 async function sha256(path) {
   const hash = createHash('sha256');
@@ -27,7 +34,8 @@ async function sha256(path) {
 await mkdir(output, { recursive: true });
 const manifest = { nodeVersion: process.versions.node, platform: process.platform, arch: process.arch, files: {} };
 for (const { source, name } of files) {
-  const destination = join(output, name);
+  const destination = join(output, ...name.split('/'));
+  await mkdir(dirname(destination), { recursive: true });
   const sourceSize = (await stat(source)).size;
   const sourceHash = await sha256(source);
   await copyFile(source, destination);
