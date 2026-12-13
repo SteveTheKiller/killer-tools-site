@@ -311,7 +311,7 @@ html[dir='rtl'] .v-binder-follower-content { left: 0; }
 /* ── Theme engine CSS variables (six families, ported from the landing pages).
    The chrome vars drive the frame rails (titlebar, sidebar, statusbar); bg
    drives the content pane. data-kt-theme is set by the style store. ── */
-html[data-kt-theme='black']    { --kt-bg: #0d0d0d; --kt-chrome: #000000; --kt-chrome-border: #2a2a2a; --kt-panel: #000000; --kt-modal: #121212; --kt-accent: #0AFFE7; --kt-accent-2: #08CCB9; --kt-accent-sel: #003832; --kt-accent-rgb: 10, 255, 231; --kt-rail-text: #888888; --kt-grain-img: url('/grain-a17-highlights.png'); }
+html[data-kt-theme='black']    { --kt-bg: #161616; --kt-chrome: #000000; --kt-chrome-border: #2a2a2a; --kt-panel: #000000; --kt-modal: #202020; --kt-accent: #0AFFE7; --kt-accent-2: #08CCB9; --kt-accent-sel: #003832; --kt-accent-rgb: 10, 255, 231; --kt-rail-text: #888888; --kt-grain-img: url('/grain-a17-highlights.png'); }
 html[data-kt-theme='dark']     { --kt-bg: #333333; --kt-chrome: #1c1c1c; --kt-chrome-border: #2e2e2e; --kt-panel: #3a3a3a; --kt-modal: #141414; --kt-accent: #50AEE8; --kt-accent-2: #3E93C9; --kt-accent-sel: #1C3B5E; --kt-accent-rgb: 80, 174, 232; --kt-rail-text: #9a9a9a; --kt-grain-img: url('/grain-a17.png'); }
 html[data-kt-theme='light']    { --kt-bg: #b8b8b8; --kt-chrome: #c8c8c8; --kt-chrome-border: #b0b0b0; --kt-panel: #d8d8d8; --kt-modal: #ffffff; --kt-accent: #18608E; --kt-accent-2: #124C73; --kt-accent-sel: #18608E; --kt-accent-rgb: 24, 96, 142; --kt-rail-text: #555555; --kt-grain-img: url('/grain-a28.png'); }
 /* Colored themes: accent = the warm family cream (KillerPDF voice), off-white
@@ -337,7 +337,7 @@ html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-
 
 /* Menu and flyout border: the apps' neutral MenuBorderBrush. Menus, flyouts
    and the accent bar never take an accent border. */
-html[data-kt-theme='black']     { --kt-menu-border: #1c1c1c; --kt-menu-hover: #333333; }
+html[data-kt-theme='black']     { --kt-menu-border: #303030; --kt-menu-hover: #333333; }
 html[data-kt-theme='dark']      { --kt-menu-border: #404040; --kt-menu-hover: #404040; }
 html[data-kt-theme='light']     { --kt-menu-border: #a8a8a8; --kt-menu-hover: #b2b2b2; }
 html[data-kt-theme='blood']     { --kt-menu-border: #633030; --kt-menu-hover: #54201f; }
@@ -1209,7 +1209,7 @@ html [class*="-terminal-title"][class]:not([class*="-sub"]) {
 
 /* --- family grain (app recipe + per-theme GrainOpacity): content pane --- */
 html.dark .n-layout {
-  background-color: var(--kt-bg, #0d0d0d) !important;
+  background-color: var(--kt-bg, #161616) !important;
   background-image: var(--kt-grain-img, url('/grain-a12.png')) !important;
   background-repeat: repeat !important;
   background-size: 256px 256px !important;

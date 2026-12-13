@@ -323,7 +323,8 @@ html.dark [class*="-stepper"] {
 }
 
 /* ── Black theme: the #1a1a1a field tone (tuned for Dark's lighter surfaces)
-   reads too gray on Black's pure-black cards: drop fields to near-black.
+   barely shows on Black's #202020 cards: drop fields to near-black.
+   Dropdown menus keep the theme's menu tone from the html.dark rule.
    Same specificity as the html.dark rules; later in the file wins. ── */
 html[data-kt-theme='black'] [class*="-input"]:not(.c-input-text):not([class*="-input-text"]):not([class*="-input-row"]):not([class*="-input-box"]):not([class*="-input-error"]):not([class*="-input-area"]):not([class*="-input-card"]):not([class*="-input-panel"]):not([class*="-input-label"]):not([class*="-input-wrap"]) {
   background: #0e0e0e !important;
@@ -333,9 +334,6 @@ html[data-kt-theme='black'] [class*="-textarea"] {
 }
 html[data-kt-theme='black'] [class*="-dropdown-trigger"] {
   background: #0e0e0e !important;
-}
-html[data-kt-theme='black'] [class*="-dropdown-menu"] {
-  background: #070707 !important;
 }
 html[data-kt-theme='black'] [class*="-stepper"] {
   background: #0e0e0e !important;
