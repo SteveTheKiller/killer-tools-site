@@ -1908,14 +1908,14 @@ pages:
       serverUrl: URL serveru
       codex: Příkaz Codexu
       claudeCode: Příkaz Claude Code
-    description: KillerMCP propojuje AI agenty s nástroji KillerTools a podporovanými aplikacemi Killer. Vyberte si hostovaný server Cloudflare nebo verzi nainstalovanou ve Windows.
+    description: "KillerMCP propojuje AI agenty s nástroji KillerTools a podporovanými aplikacemi Killer. Vyberte hostovaný server Cloudflare, nebo ho nainstalujte ve Windows či Linuxu."
     github: KillerMCP na GitHubu
     eyebrow:
       agents: JEDEN NÁZEV / DVA ZPŮSOBY PŘIPOJENÍ
       oneInstaller: NAINSTALOVÁNO VE WINDOWS
       hosted: HOSTOVÁNO NA CLOUDFLARE
       after: PO PŘIPOJENÍ
-    lead: Dejte svému agentovi užitečné příkazy KillerTools. Připojte se k veřejnému serveru Cloudflare pro nástroje použitelné na webu, nebo nainstalujte KillerMCP ve Windows pro místní nástroje a podporované aplikace Killer.
+    lead: "Dejte svému agentovi užitečné příkazy KillerTools. Připojte se k veřejnému serveru Cloudflare pro webově bezpečné nástroje, nebo nainstalujte KillerMCP ve Windows či Linuxu pro místní nástroje a podporované aplikace Killer."
     status: Vyberte připojení podle dat a aplikací, které chcete používat.
     install: Nainstalovat
     intro: Instalátor pro Windows poskytne agentovi jedno místní připojení ke všem 81 nástrojům KillerTools a příkazům, které nabízejí podporované aplikace Killer nainstalované v tomto počítači. Příkazy aplikací závisejí na jejich verzi a dostupnosti. Není třeba samostatně instalovat Node ani stahovat zdrojový kód.
@@ -1932,7 +1932,7 @@ pages:
       s3Title: Otevřete nový chat s agentem a zeptejte se.
       s3Body: KillerMCP zpřístupní dostupné nástroje KillerTools a příkazy nainstalovaných aplikací přes jedno připojení.
     hostedTitle: Připojte se bez instalace
-    hostedBody: Veřejný server Cloudflare nabízí 64 nástrojů KillerTools použitelných na webu přes připojení HTTP. Nemá přístup k souborům ve Windows ani k nainstalovaným aplikacím Killer. Dalších 17 nástrojů KillerTools a všechny příkazy desktopových aplikací vyžadují nainstalovaný KillerMCP.
+    hostedBody: "Veřejný server Cloudflare nabízí 64 webově bezpečných nástrojů KillerTools přes připojení HTTP. Nevidí vaše soubory ani nainstalované aplikace Killer. Dalších 17 nástrojů KillerTools a všechny příkazy desktopových aplikací vyžadují nainstalovaný KillerMCP."
     actions:
       cursor: Přidat do Cursoru
       vscode: Přidat do VS Code
@@ -1965,7 +1965,7 @@ pages:
       e12: vypočítat 30sekundovou expozici s tímto ND filtrem
     apps:
       title: 'Integrace aplikací Killer'
-      intro: 'Tyto příklady vyžadují nainstalovaný KillerMCP a podporovanou aplikaci Killer v počítači se systémem Windows. Požadavek popište běžným jazykem; agent vybere dostupný příkaz.'
+      intro: "Tyto příklady používají nainstalovaný KillerMCP a podporovanou aplikaci Killer na vašem počítači. Ptejte se běžným jazykem; agent vybere dostupný příkaz."
       killendarNote: 'Při vytváření událostí musí být Killendar otevřený a odemčený.'
       shortcut: 'Kterýkoli z těchto požadavků můžete začít slovem {killer} místo názvu aplikace. Název aplikace uveďte jen tehdy, když ji chcete výslovně vybrat.'
       pdf1: killerpdf spoj tyto PDF v tomto pořadí
@@ -2013,8 +2013,8 @@ pages:
       title: Co umí jednotlivá připojení?
       hostedTitle: Server Cloudflare
       hostedBody: 64 nástrojů použitelných na webu se 74 operacemi. Funguje vzdáleně přes HTTP bez instalace. Nemá přístup k místním aplikacím ani souborům.
-      installedTitle: Instalace pro Windows
-      installedBody: Všech 81 nástrojů KillerTools s 94 operacemi a příkazy podporovaných nainstalovaných aplikací Killer. Funguje jako místní připojení MCP.
+      installedTitle: "Instalace ve Windows a Linuxu"
+      installedBody: "Všech 81 nástrojů KillerTools s 94 operacemi ve Windows a příkazy podporovaných nainstalovaných aplikací Killer. Linux má stejné připojení, jen s několika chybějícími nástroji. Běží jako místní připojení MCP."
       browserTitle: Doplňky prohlížeče
       browserBody: Nástroje pro kameru, zařízení, editor a podpis otevírají soukromou stránku localhost.
     data:
@@ -2022,6 +2022,20 @@ pages:
       p1: Nainstalované běhové prostředí KillerMCP běží na vašem počítači. Některá síťová a referenční vyhledávání přesto kontaktují své veřejné zdroje dat. Váš agent obdrží vstupy a výsledky potřebné k dokončení požadavku.
       p2: Volitelné hostované připojení odesílá vstupy nástrojů na Cloudflare Worker KillerTools. Nevyžaduje přihlášení, omezuje tělo požadavku na 64 KiB, používá omezená schémata a omezuje počet požadavků pro každou připojující se IP adresu. Neposílejte přes hostované připojení hesla, soukromé soubory, tokeny ani data klientů.
       p3: Nástroje pro místní soubory, prohlížeč, hesla, tokeny, šifrování, hashování, OTP, BIP39 a generování klíčů se veřejnému Workeru vyhýbají. Běží přes nainstalovaný KillerMCP, ale MCP klient a poskytovatel modelu mohou přesto obdržet vstupy a výsledky.
+    linux:
+      eyebrow: "NAINSTALOVÁNO V LINUXU"
+      title: "{km} v Linuxu"
+      intro: "Vyberte balíček pro svou distribuci. Balíčky .deb a .rpm se instalují do /opt/KillerMCP a .tar.gz je jedna složka, která běží tam, kam ji rozbalíte. Všechny tři obsahují vlastní běhové prostředí .NET."
+      deb: "Stáhnout pro Ubuntu a Debian (.deb)"
+      rpm: "Stáhnout pro Fedoru a openSUSE (.rpm)"
+      tar: "Stáhnout pro libovolnou distribuci (.tar.gz)"
+      s1Title: "Nainstalujte balíček."
+      s1Body: "Spusťte příkaz pro svůj balíček. Přidá příkazy killermcp a killermcp-configure. Soubor .tar.gz rozbalte a spusťte KillerMCP z této složky."
+      s2Title: "Připojte agenta."
+      s2Body: "Spusťte killermcp-configure register ze svého účtu, bez sudo. Před odebráním balíčku spusťte killermcp-configure unregister."
+      s3Title: "Otevřete nový chat s agentem a ptejte se."
+      s3Body: "KillerMCP najde nástroje KillerTools a aplikace Killer nainstalované v /opt přes jedno připojení."
+      limits: "Nástroje KillerTools, souborové nástroje a příkazový řádek KillerScan fungují v Linuxu. Tvorba PDF a nástroje, které potřebují schvalovací okno Windows, například podepisování PDF, tam zatím nejsou k dispozici."
     twice:
       title: 'Proč {km} běží dvakrát'
       body: 'Claude Desktop spouští každý místní server MCP dvakrát. Jedna kopie obsluhuje chaty samotné aplikace a druhá obsluhuje relace Claude, které tento počítač používají vzdáleně. Dva procesy KillerMCP.exe pod Claude ve Správci úloh jsou proto normální. KillerMCP není nainstalován dvakrát a není potřeba nic opravovat.'

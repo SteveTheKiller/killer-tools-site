@@ -1939,14 +1939,14 @@ pages:
       serverUrl: 伺服器網址
       codex: Codex 命令
       claudeCode: Claude Code 命令
-    description: KillerMCP 讓 AI 代理連接 KillerTools 工具與支援的 Killer 應用程式。你可以選擇 Cloudflare 託管伺服器，或安裝在 Windows 上的版本。
+    description: "KillerMCP 將 AI 代理程式連接到 KillerTools 公用程式和支援的 Killer 應用程式。可選擇代管的 Cloudflare 伺服器，也可安裝到 Windows 或 Linux。"
     github: GitHub 上的 KillerMCP
     eyebrow:
       agents: 一個名稱 / 兩種連線方式
       oneInstaller: 安裝在 WINDOWS 上
       hosted: 由 CLOUDFLARE 託管
       after: 連線之後
-    lead: '為您的代理程式提供實用的 KillerTools 指令。連接公開的 Cloudflare 伺服器，即可使用適合在網頁端執行的工具；在 Windows 上安裝 KillerMCP，則可使用本機工具和支援的 Killer 應用程式。'
+    lead: "為你的代理程式提供實用的 KillerTools 指令。連線公用 Cloudflare 伺服器可使用對網頁安全的公用程式，也可在 Windows 或 Linux 上安裝 KillerMCP，使用本機工具和支援的 Killer 應用程式。"
     status: 依照想使用的資料和應用程式選擇合適的連線方式。
     install: 安裝
     intro: Windows 安裝程式提供單一本機連線，涵蓋全部 81 款 KillerTools 工具，以及這台電腦上已安裝的支援 Killer 應用程式的命令。應用程式命令取決於其版本和可用狀態。無須另外安裝 Node 或取得原始碼。
@@ -1963,7 +1963,7 @@ pages:
       s3Title: 開啟一個新的代理對話並直接提問。
       s3Body: KillerMCP 透過單一連線找出可用的 KillerTools 命令和已安裝應用程式的命令。
     hostedTitle: 無須安裝即可連線
-    hostedBody: 公開的 Cloudflare 伺服器透過 HTTP 提供 64 款適合在網頁端執行的 KillerTools 工具。它無法存取你的 Windows 檔案或已安裝的 Killer 應用程式。其餘 17 款工具和所有桌面應用程式命令都需要安裝 KillerMCP。
+    hostedBody: "公用 Cloudflare 伺服器透過 HTTP 連線提供 64 個對網頁安全的 KillerTools 公用程式。它看不到你的檔案和已安裝的 Killer 應用程式。其餘 17 個 KillerTools 公用程式和所有桌面應用程式指令都需要已安裝的 KillerMCP。"
     actions:
       cursor: 新增到 Cursor
       vscode: 新增到 VS Code
@@ -1996,7 +1996,7 @@ pages:
       e12: 用這個 ND 濾鏡計算 30 秒曝光
     apps:
       title: 'Killer 應用程式整合'
-      intro: '這些範例需要在 Windows 電腦上安裝 KillerMCP 和支援的 Killer 應用程式。用自然語言描述工作，代理會選擇可用指令。'
+      intro: "這些範例使用你電腦上已安裝的 KillerMCP 和支援的 Killer 應用程式。用日常語言提問即可，你的代理程式會選擇可用的指令。"
       killendarNote: '建立行程時，Killendar 必須保持開啟且已解鎖。'
       shortcut: '這些提示詞都可以用 {killer} 開頭，不必寫應用程式名稱。只有想明確指定某個應用程式時，才需要寫出它的名稱。'
       pdf1: killerpdf 依此順序合併這些 PDF
@@ -2044,8 +2044,8 @@ pages:
       title: 兩種連線方式各能做什麼？
       hostedTitle: Cloudflare 伺服器
       hostedBody: 64 款適合在網頁端執行的工具，共 74 項操作。透過 HTTP 遠端執行，無須安裝。無法存取本機應用程式或檔案。
-      installedTitle: Windows 安裝版
-      installedBody: 全部 81 款 KillerTools 工具，共 94 項操作，另有已安裝的支援 Killer 應用程式的命令。以本機 MCP 連線方式執行。
+      installedTitle: "Windows 和 Linux 安裝"
+      installedBody: "在 Windows 上提供全部 81 個 KillerTools 公用程式和 94 項操作，以及支援的已安裝 Killer 應用程式的指令。Linux 使用相同的連線，但少了幾個工具。以本機 MCP 連線執行。"
       browserTitle: '瀏覽器配套工具'
       browserBody: 相機、裝置、編輯器與簽名工具會開啟一個私人的 localhost 頁面。
     data:
@@ -2053,6 +2053,20 @@ pages:
       p1: 已安裝的 KillerMCP 執行環境在你的電腦上執行。部分網路查詢與參考資料查詢仍會連線至其公開資料來源。你的代理會收到完成請求所需的輸入與結果。
       p2: 選用的託管連線會將工具輸入傳送到 KillerTools Cloudflare Worker。它不需要登入,將請求內容限制在 64 KiB 以內,採用受限的結構描述驗證,並針對每個連線的 IP 進行速率限制。請勿透過託管連線傳送密碼、私人檔案、權杖或客戶資料。
       p3: 本機檔案、瀏覽器、密碼、權杖、加密、雜湊、OTP、BIP39 以及金鑰產生相關工具,不會經過公開 Worker。它們透過已安裝的 KillerMCP 執行,但 MCP 用戶端與模型提供者仍可能收到輸入與結果。
+    linux:
+      eyebrow: "已安裝在 LINUX"
+      title: "Linux 版 {km}"
+      intro: "請選擇適合你的發行版的套件。.deb 和 .rpm 安裝到 /opt/KillerMCP，.tar.gz 是一個資料夾，解壓縮到哪裡就在哪裡執行。三者都自帶 .NET 執行階段。"
+      deb: "下載 Ubuntu 和 Debian 版 (.deb)"
+      rpm: "下載 Fedora 和 openSUSE 版 (.rpm)"
+      tar: "下載適用於任何發行版的版本 (.tar.gz)"
+      s1Title: "安裝套件。"
+      s1Body: "執行適合你的套件的指令。它會新增 killermcp 和 killermcp-configure 指令。使用 .tar.gz 時，請解壓縮並在該資料夾中執行 KillerMCP。"
+      s2Title: "連接你的代理程式。"
+      s2Body: "在你自己的帳號下執行 killermcp-configure register，不要使用 sudo。移除套件之前，請執行 killermcp-configure unregister。"
+      s3Title: "開啟新的代理程式對話並提問。"
+      s3Body: "KillerMCP 透過一個連線找到 KillerTools 公用程式和安裝在 /opt 下的 Killer 應用程式。"
+      limits: "KillerTools 公用程式、檔案工具和 KillerScan 的命令列可在 Linux 上使用。建立 PDF 以及需要 Windows 核准視窗的工具（如 PDF 簽署）在 Linux 上暫不可用。"
     twice:
       title: '為什麼 {km} 會執行兩次'
       body: 'Claude Desktop 會將每個本機 MCP 伺服器啟動兩次。一個副本負責應用程式本身的聊天，另一個負責從遠端使用這台電腦的 Claude 工作階段。因此，在工作管理員中看到 Claude 底下有兩個 KillerMCP.exe 處理程序是正常的。KillerMCP 並沒有安裝兩次，也不需要修正任何問題。'

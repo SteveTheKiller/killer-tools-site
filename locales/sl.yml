@@ -1939,14 +1939,14 @@ pages:
       serverUrl: URL strežnika
       codex: Ukaz Codex
       claudeCode: Ukaz Claude Code
-    description: KillerMCP poveže agente umetne inteligence z orodji KillerTools in podprtimi aplikacijami Killer. Izberite gostovani strežnik Cloudflare ali nameščeno različico za Windows.
+    description: "KillerMCP povezuje agente UI z orodji KillerTools in podprtimi aplikacijami Killer. Izberite gostovani strežnik Cloudflare ali ga namestite v sistem Windows ali Linux."
     github: KillerMCP na GitHubu
     eyebrow:
       agents: ENO IME / DVA NAČINA POVEZAVE
       oneInstaller: NAMEŠČENO V SISTEMU WINDOWS
       hosted: GOSTOVANO NA CLOUDFLARE
       after: PO POVEZAVI
-    lead: Svojemu agentu omogočite uporabne ukaze KillerTools. Povežite se z javnim strežnikom Cloudflare za orodja, primerna za spletno uporabo, ali namestite KillerMCP v Windows za lokalna orodja in podprte aplikacije Killer.
+    lead: "Svojemu agentu dajte uporabne ukaze KillerTools. Povežite se z javnim strežnikom Cloudflare za spletno varna orodja ali namestite KillerMCP v sistem Windows ali Linux za lokalna orodja in podprte aplikacije Killer."
     status: Izberite povezavo, ki ustreza podatkom in aplikacijam, ki jih želite uporabljati.
     install: Namestitev
     intro: Namestitveni program za Windows agentu omogoči eno lokalno povezavo za vseh 81 orodij KillerTools in ukaze, ki jih ponujajo podprte aplikacije Killer v tem računalniku. Ukazi aplikacij so odvisni od njihove različice in razpoložljivosti. Ločena namestitev Node ali kopija izvorne kode nista potrebni.
@@ -1963,7 +1963,7 @@ pages:
       s3Title: Odprite nov klepet z agentom in ga prosite za opravilo.
       s3Body: KillerMCP prek ene povezave odkrije razpoložljiva orodja KillerTools in ukaze nameščenih aplikacij.
     hostedTitle: Povežite se brez namestitve
-    hostedBody: Javni strežnik Cloudflare prek povezave HTTP ponuja 64 orodij KillerTools, primernih za spletno uporabo. Nima dostopa do vaših datotek Windows ali nameščenih aplikacij Killer. Preostalih 17 orodij KillerTools in vsi ukazi namiznih aplikacij zahtevajo nameščen KillerMCP.
+    hostedBody: "Javni strežnik Cloudflare ponuja 64 spletno varnih orodij KillerTools prek povezave HTTP. Ne vidi vaših datotek ali nameščenih aplikacij Killer. Preostalih 17 orodij KillerTools in vsi ukazi namiznih aplikacij zahtevajo nameščen KillerMCP."
     actions:
       cursor: Dodaj v Cursor
       vscode: Dodaj v VS Code
@@ -1996,7 +1996,7 @@ pages:
       e12: izračunaj 30-sekundno osvetlitev s tem filtrom ND
     apps:
       title: Povezave z aplikacijami Killer
-      intro: Ti primeri uporabljajo nameščen KillerMCP in podprto aplikacijo Killer v vašem računalniku Windows. Zahtevo napišite z običajnimi besedami; agent izbere razpoložljivi ukaz.
+      intro: "Ti primeri uporabljajo nameščen KillerMCP in podprto aplikacijo Killer v vašem računalniku. Vprašajte v preprostem jeziku; agent izbere razpoložljivi ukaz."
       killendarNote: Za ustvarjanje sestankov mora biti Killendar odprt in odklenjen.
       shortcut: Vsako od teh zahtev lahko začnete z {killer} namesto z imenom aplikacije. Aplikacijo poimenujte le, ko jo želite izrecno izbrati.
       pdf1: killerpdf združi te datoteke PDF v tem vrstnem redu
@@ -2027,6 +2027,20 @@ pages:
       shot2: killershot naredi posnetek zaslona mojega trenutnega monitorja
       shot3: killershot pokaži moje nedavne posnetke
       shot4: killershot preberi besedilo na tej sliki
+    linux:
+      eyebrow: "NAMEŠČENO V LINUXU"
+      title: "{km} v Linuxu"
+      intro: "Izberite paket za svojo distribucijo. Paketa .deb in .rpm se namestita v /opt/KillerMCP, .tar.gz pa je ena mapa, ki deluje tam, kjer jo razpakirate. Vsi trije vsebujejo lastno izvajalno okolje .NET."
+      deb: "Prenesi za Ubuntu in Debian (.deb)"
+      rpm: "Prenesi za Fedoro in openSUSE (.rpm)"
+      tar: "Prenesi za katero koli distribucijo (.tar.gz)"
+      s1Title: "Namestite paket."
+      s1Body: "Zaženite ukaz za svoj paket. Doda ukaza killermcp in killermcp-configure. Datoteko .tar.gz razpakirajte in zaženite KillerMCP iz te mape."
+      s2Title: "Povežite agenta."
+      s2Body: "Zaženite killermcp-configure register iz svojega računa, brez sudo. Pred odstranitvijo paketa zaženite killermcp-configure unregister."
+      s3Title: "Odprite nov klepet z agentom in vprašajte."
+      s3Body: "KillerMCP prek ene povezave najde orodja KillerTools in aplikacije Killer, nameščene v /opt."
+      limits: "Orodja KillerTools, datotečna orodja in ukazna vrstica KillerScan delujejo v sistemu Linux. Ustvarjanje PDF in orodja, ki potrebujejo potrditveno okno sistema Windows, na primer podpisovanje PDF, tam še niso na voljo."
     twice:
       title: Zakaj se {km} izvaja dvakrat
       body: Claude Desktop vsak lokalni strežnik MCP zažene dvakrat. En primerek je namenjen pogovorom v aplikaciji, drugi pa sejam Claude, ki ta računalnik uporabljajo na daljavo. Dva procesa KillerMCP.exe pod aplikacijo Claude v Upravitelju opravil sta običajna. KillerMCP ni nameščen dvakrat in ničesar ni treba popravljati.
@@ -2047,8 +2061,8 @@ pages:
       title: Kaj omogoča posamezna povezava?
       hostedTitle: Strežnik Cloudflare
       hostedBody: 64 orodij, primernih za spletno uporabo, s 74 operacijami. Deluje oddaljeno prek HTTP brez namestitve. Nima dostopa do lokalnih aplikacij ali datotek.
-      installedTitle: Namestitev za Windows
-      installedBody: Vseh 81 orodij KillerTools s 94 operacijami ter ukazi podprtih nameščenih aplikacij Killer. Deluje kot lokalna povezava MCP.
+      installedTitle: "Namestitev v sistemu Windows in Linux"
+      installedBody: "Vseh 81 orodij KillerTools s 94 operacijami v sistemu Windows ter ukazi podprtih nameščenih aplikacij Killer. Linux ima isto povezavo, a brez nekaj orodij. Deluje kot lokalna povezava MCP."
       browserTitle: Spremljevalne strani v brskalniku
       browserBody: Orodja za kamero, napravo, urejanje in podpis odprejo zasebno stran na localhost.
     data:

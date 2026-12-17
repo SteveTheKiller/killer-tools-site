@@ -1912,14 +1912,14 @@ pages:
       serverUrl: Server-URL
       codex: Codex-Befehl
       claudeCode: Claude Code-Befehl
-    description: KillerMCP verbindet KI-Agenten mit KillerTools-Dienstprogrammen und unterstützten Killer-Apps. Wählen Sie den gehosteten Cloudflare-Server oder die installierte Windows-Version.
+    description: "KillerMCP verbindet KI-Agenten mit KillerTools-Dienstprogrammen und unterstützten Killer-Apps. Wählen Sie den gehosteten Cloudflare-Server oder installieren Sie es unter Windows oder Linux."
     github: KillerMCP auf GitHub
     eyebrow:
       agents: EIN NAME / ZWEI VERBINDUNGSWEGE
       oneInstaller: UNTER WINDOWS INSTALLIERT
       hosted: AUF CLOUDFLARE GEHOSTET
       after: NACH DEM VERBINDEN
-    lead: Geben Sie Ihrem Agenten nützliche KillerTools-Befehle. Verbinden Sie ihn mit dem öffentlichen Cloudflare-Server für webtaugliche Dienstprogramme oder installieren Sie KillerMCP unter Windows für lokale Tools und unterstützte Killer-Apps.
+    lead: "Geben Sie Ihrem Agenten nützliche KillerTools-Befehle. Verbinden Sie ihn mit dem öffentlichen Cloudflare-Server für webtaugliche Dienstprogramme oder installieren Sie KillerMCP unter Windows oder Linux für lokale Tools und unterstützte Killer-Apps."
     status: Wählen Sie die Verbindung passend zu den Daten und Apps, die Sie verwenden möchten.
     install: Installieren
     intro: Der Windows-Installer bietet Ihrem Agenten eine lokale Verbindung für alle 81 KillerTools-Dienstprogramme und die Befehle unterstützter Killer-Apps, die auf diesem Computer installiert sind. App-Befehle hängen von Version und Verfügbarkeit der jeweiligen App ab. Eine separate Node-Installation oder ein Quellcode-Checkout ist nicht nötig.
@@ -1936,7 +1936,7 @@ pages:
       s3Title: Öffnen Sie einen neuen Agenten-Chat und fragen Sie einfach.
       s3Body: KillerMCP erkennt die verfügbaren KillerTools-Dienstprogramme und Befehle installierter Apps über eine Verbindung.
     hostedTitle: Ohne Installation verbinden
-    hostedBody: Der öffentliche Cloudflare-Server bietet 64 webtaugliche KillerTools-Dienstprogramme über eine HTTP-Verbindung. Er kann nicht auf Ihre Windows-Dateien oder installierten Killer-Apps zugreifen. Die anderen 17 KillerTools-Dienstprogramme und alle Desktop-App-Befehle erfordern die Installation von KillerMCP.
+    hostedBody: "Der öffentliche Cloudflare-Server bietet 64 webtaugliche KillerTools-Dienstprogramme über eine HTTP-Verbindung. Er kann weder Ihre Dateien noch installierte Killer-Apps sehen. Die anderen 17 KillerTools-Dienstprogramme und alle Desktop-App-Befehle erfordern die Installation von KillerMCP."
     actions:
       cursor: Zu Cursor hinzufügen
       vscode: Zu VS Code hinzufügen
@@ -1969,7 +1969,7 @@ pages:
       e12: eine 30-Sekunden-Belichtung mit diesem ND-Filter berechnen
     apps:
       title: 'Killer-App-Integrationen'
-      intro: 'Diese Beispiele erfordern KillerMCP und die unterstützte Killer-App auf Ihrem Windows-PC. Beschreiben Sie Ihre Aufgabe in Alltagssprache; Ihr Agent wählt den verfügbaren Befehl.'
+      intro: "Diese Beispiele erfordern KillerMCP und die unterstützte Killer-App auf Ihrem Computer. Beschreiben Sie Ihre Aufgabe in Alltagssprache; Ihr Agent wählt den verfügbaren Befehl."
       killendarNote: 'Zum Erstellen von Terminen muss Killendar geöffnet und entsperrt sein.'
       shortcut: 'Du kannst jede dieser Anfragen mit {killer} statt mit dem App-Namen beginnen. Nenne die App nur, wenn du sie ausdrücklich auswählen möchtest.'
       pdf1: killerpdf führe diese PDFs in dieser Reihenfolge zusammen
@@ -2000,6 +2000,20 @@ pages:
       shot2: killershot mache einen Screenshot meines aktuellen Monitors
       shot3: killershot zeige meine letzten Aufnahmen
       shot4: killershot lies den Text in diesem Bild
+    linux:
+      eyebrow: "INSTALLIERT UNTER LINUX"
+      title: "{km} unter Linux"
+      intro: "Wählen Sie das Paket für Ihre Distribution. Das .deb und das .rpm installieren sich in /opt/KillerMCP, das .tar.gz ist ein einzelner Ordner, der dort läuft, wo Sie ihn entpacken. Alle drei bringen ihre eigene .NET-Laufzeit mit."
+      deb: "Für Ubuntu und Debian herunterladen (.deb)"
+      rpm: "Für Fedora und openSUSE herunterladen (.rpm)"
+      tar: "Für jede Distribution herunterladen (.tar.gz)"
+      s1Title: "Installieren Sie das Paket."
+      s1Body: "Führen Sie den Befehl für Ihr Paket aus. Er fügt die Befehle killermcp und killermcp-configure hinzu. Entpacken Sie das .tar.gz und starten Sie KillerMCP aus diesem Ordner."
+      s2Title: "Verbinden Sie Ihren Agenten."
+      s2Body: "Führen Sie killermcp-configure register mit Ihrem eigenen Konto aus, ohne sudo. Führen Sie killermcp-configure unregister aus, bevor Sie das Paket entfernen."
+      s3Title: "Öffnen Sie einen neuen Agenten-Chat und fragen Sie."
+      s3Body: "KillerMCP findet die KillerTools-Dienstprogramme und die unter /opt installierten Killer-Apps über eine Verbindung."
+      limits: "Die KillerTools-Dienstprogramme, die Dateitools und die Kommandozeile von KillerScan funktionieren unter Linux. PDF-Erstellung und Tools, die das Windows-Bestätigungsfenster brauchen, etwa PDF-Signaturen, sind dort noch nicht verfügbar."
     twice:
       title: Warum {km} zweimal läuft
       body: Claude Desktop startet jeden lokalen MCP-Server zweimal. Eine Kopie bedient die Chats der App selbst, die andere bedient Claude-Sitzungen, die diesen Computer aus der Ferne nutzen. Zwei KillerMCP.exe-Prozesse unter Claude im Task-Manager zu sehen ist normal. KillerMCP ist nicht doppelt installiert, und es muss nichts repariert werden.
@@ -2020,8 +2034,8 @@ pages:
       title: Was bietet welche Verbindung?
       hostedTitle: Cloudflare-Server
       hostedBody: 64 webtaugliche Dienstprogramme mit 74 Vorgängen. Läuft ohne Installation über HTTP auf dem Server. Kein Zugriff auf lokale Apps oder Dateien.
-      installedTitle: Windows-Installation
-      installedBody: Alle 81 KillerTools-Dienstprogramme mit 94 Vorgängen sowie Befehle unterstützter installierter Killer-Apps. Läuft als lokale MCP-Verbindung.
+      installedTitle: "Installation unter Windows und Linux"
+      installedBody: "Unter Windows alle 81 KillerTools-Dienstprogramme mit 94 Operationen, dazu Befehle unterstützter installierter Killer-Apps. Linux bietet dieselbe Verbindung, einige Tools fehlen dort. Läuft als lokale MCP-Verbindung."
       browserTitle: Browser-Begleiter
       browserBody: Kamera-, Geräte-, Editor- und Signaturtools öffnen eine private localhost-Seite.
     data:

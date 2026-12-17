@@ -1938,14 +1938,14 @@ pages:
       serverUrl: 服务器网址
       codex: Codex 命令
       claudeCode: Claude Code 命令
-    description: KillerMCP 将 AI 代理连接到 KillerTools 工具和受支持的 Killer 应用。你可以选择 Cloudflare 托管服务器或安装在 Windows 上的版本。
+    description: "KillerMCP 将 AI 代理连接到 KillerTools 实用工具和受支持的 Killer 应用。可选择托管的 Cloudflare 服务器，也可安装到 Windows 或 Linux。"
     github: GitHub 上的 KillerMCP
     eyebrow:
       agents: 一个名称 / 两种连接方式
       oneInstaller: 安装在 WINDOWS 上
       hosted: 由 CLOUDFLARE 托管
       after: 连接之后
-    lead: '为你的代理提供实用的 KillerTools 命令。连接公共 Cloudflare 服务器可使用适合在网页端运行的工具；在 Windows 上安装 KillerMCP，则可使用本地工具和受支持的 Killer 应用。'
+    lead: "为你的代理提供实用的 KillerTools 命令。连接公共 Cloudflare 服务器可使用对网页安全的实用工具，也可在 Windows 或 Linux 上安装 KillerMCP，使用本地工具和受支持的 Killer 应用。"
     status: 根据要使用的数据和应用选择合适的连接方式。
     install: 安装
     intro: Windows 安装程序提供一个本地连接，涵盖全部 81 款 KillerTools 工具，以及这台电脑上已安装的受支持 Killer 应用的命令。应用命令取决于版本和可用状态。无需单独安装 Node 或获取源代码。
@@ -1962,7 +1962,7 @@ pages:
       s3Title: 打开一个新的代理对话并直接提问。
       s3Body: KillerMCP 通过一个连接发现可用的 KillerTools 命令和已安装应用的命令。
     hostedTitle: 无需安装即可连接
-    hostedBody: 公共 Cloudflare 服务器通过 HTTP 提供 64 款适合在网页端运行的 KillerTools 工具。它无法访问你的 Windows 文件或已安装的 Killer 应用。其余 17 款工具和所有桌面应用命令都需要安装 KillerMCP。
+    hostedBody: "公共 Cloudflare 服务器通过 HTTP 连接提供 64 个对网页安全的 KillerTools 实用工具。它看不到你的文件和已安装的 Killer 应用。其余 17 个 KillerTools 实用工具和所有桌面应用命令都需要已安装的 KillerMCP。"
     actions:
       cursor: 添加到 Cursor
       vscode: 添加到 VS Code
@@ -1995,7 +1995,7 @@ pages:
       e12: 用这个 ND 滤镜计算 30 秒曝光
     apps:
       title: 'Killer 应用集成'
-      intro: '这些示例需要在 Windows 电脑上安装 KillerMCP 和受支持的 Killer 应用。用自然语言描述任务，代理会选择可用命令。'
+      intro: "这些示例使用你电脑上已安装的 KillerMCP 和受支持的 Killer 应用。用日常语言提问即可，你的代理会选择可用的命令。"
       killendarNote: '创建日程时，Killendar 必须处于打开且已解锁状态。'
       shortcut: '这些提示词都可以用 {killer} 开头，不必写应用名称。只有想明确指定某个应用时，才需要写出它的名称。'
       pdf1: killerpdf 按此顺序合并这些 PDF
@@ -2026,6 +2026,20 @@ pages:
       shot2: killershot 对我当前的显示器截图
       shot3: killershot 显示我最近的截图
       shot4: killershot 读取这张图片中的文字
+    linux:
+      eyebrow: "已安装在 LINUX"
+      title: "Linux 版 {km}"
+      intro: "请选择适合你的发行版的软件包。.deb 和 .rpm 安装到 /opt/KillerMCP，.tar.gz 是一个文件夹，解压到哪里就在哪里运行。三者都自带 .NET 运行时。"
+      deb: "下载 Ubuntu 和 Debian 版 (.deb)"
+      rpm: "下载 Fedora 和 openSUSE 版 (.rpm)"
+      tar: "下载适用于任何发行版的版本 (.tar.gz)"
+      s1Title: "安装软件包。"
+      s1Body: "运行适合你的软件包的命令。它会添加 killermcp 和 killermcp-configure 命令。使用 .tar.gz 时，请解压并在该文件夹中运行 KillerMCP。"
+      s2Title: "连接你的代理。"
+      s2Body: "在你自己的账户下运行 killermcp-configure register，不要使用 sudo。移除软件包之前，请运行 killermcp-configure unregister。"
+      s3Title: "打开新的代理对话并提问。"
+      s3Body: "KillerMCP 通过一个连接找到 KillerTools 实用工具和安装在 /opt 下的 Killer 应用。"
+      limits: "KillerTools 实用工具、文件工具和 KillerScan 的命令行可在 Linux 上使用。创建 PDF 以及需要 Windows 批准窗口的工具（如 PDF 签名）在 Linux 上暂不可用。"
     twice:
       title: 为什么 {km} 会运行两次
       body: Claude Desktop 会把每个本地 MCP 服务器启动两次。一个副本服务于应用自身的聊天，另一个服务于远程使用这台电脑的 Claude 会话。在任务管理器中的 Claude 下看到两个 KillerMCP.exe 进程是正常的。KillerMCP 并没有被安装两次，也不需要修复任何问题。
@@ -2046,8 +2060,8 @@ pages:
       title: 两种连接方式分别能做什么？
       hostedTitle: Cloudflare 服务器
       hostedBody: 64 款适合在网页端运行的工具，共 74 项操作。通过 HTTP 远程运行，无需安装。无法访问本地应用或文件。
-      installedTitle: Windows 安装版
-      installedBody: 全部 81 款 KillerTools 工具，共 94 项操作，另有已安装的受支持 Killer 应用的命令。作为本地 MCP 连接运行。
+      installedTitle: "Windows 和 Linux 安装"
+      installedBody: "在 Windows 上提供全部 81 个 KillerTools 实用工具和 94 项操作，以及受支持的已安装 Killer 应用的命令。Linux 使用相同的连接，但少了几个工具。作为本地 MCP 连接运行。"
       browserTitle: 浏览器配套功能
       browserBody: 摄像头、设备、编辑器和签名工具会打开一个私有的 localhost 页面。
     data:

@@ -1940,14 +1940,14 @@ pages:
       serverUrl: عنوان URL للخادم
       codex: أمر Codex
       claudeCode: أمر Claude Code
-    description: يربط KillerMCP وكلاء الذكاء الاصطناعي بأدوات KillerTools وبتطبيقات Killer المدعومة. اختر الخادم المستضاف على Cloudflare أو إصدار Windows المثبّت.
+    description: "يربط KillerMCP وكلاء الذكاء الاصطناعي بأدوات KillerTools وتطبيقات Killer المدعومة. اختر خادم Cloudflare المستضاف أو ثبّته على Windows أو Linux."
     github: KillerMCP على GitHub
     eyebrow:
       agents: اسم واحد / طريقتان للاتصال
       oneInstaller: مثبّت على Windows
       hosted: مستضاف على Cloudflare
       after: بعد الاتصال
-    lead: امنح وكيلك أوامر KillerTools مفيدة. اتصل بخادم Cloudflare العام للحصول على أدوات آمنة للويب، أو ثبّت KillerMCP على Windows للحصول على أدوات محلية وتطبيقات Killer المدعومة.
+    lead: "امنح وكيلك أوامر KillerTools مفيدة. اتصل بخادم Cloudflare العام للحصول على أدوات آمنة للويب، أو ثبّت KillerMCP على Windows أو Linux للحصول على أدوات محلية وتطبيقات Killer المدعومة."
     status: اختر الاتصال الذي يناسب البيانات والتطبيقات التي تريد استخدامها.
     install: تثبيت
     intro: يمنح مثبّت Windows وكيلك اتصالًا محليًا واحدًا بجميع أدوات KillerTools الـ 81 والأوامر التي تعلن عنها تطبيقات Killer المدعومة المثبّتة على هذا الكمبيوتر. تعتمد أوامر التطبيقات على إصدار التطبيق وتوافره. لا حاجة إلى Node منفصل ولا إلى نسخة مصدرية.
@@ -1964,7 +1964,7 @@ pages:
       s3Title: افتح محادثة وكيل جديدة واسأل.
       s3Body: يكتشف KillerMCP أدوات KillerTools المتاحة وأوامر التطبيقات المثبّتة عبر اتصال واحد.
     hostedTitle: اتصل دون تثبيت
-    hostedBody: يقدم خادم Cloudflare العام 64 أداة آمنة للويب من أدوات KillerTools عبر اتصال HTTP. لا يستطيع رؤية ملفات Windows لديك ولا تطبيقات Killer المثبّتة. أدوات KillerTools الـ 17 الأخرى وكل أوامر تطبيقات سطح المكتب تتطلب تثبيت KillerMCP.
+    hostedBody: "يوفر خادم Cloudflare العام 64 أداة من KillerTools آمنة للويب عبر اتصال HTTP. لا يستطيع رؤية ملفاتك أو تطبيقات Killer المثبتة. أما أدوات KillerTools السبع عشرة الأخرى وكل أوامر تطبيقات سطح المكتب فتتطلب KillerMCP مثبتًا."
     actions:
       cursor: إضافة إلى Cursor
       vscode: إضافة إلى VS Code
@@ -1997,7 +1997,7 @@ pages:
       e12: احسب تعريضًا مدته 30 ثانية مع مرشح ND هذا
     apps:
       title: 'تكاملات تطبيقات Killer'
-      intro: 'تستخدم هذه الأمثلة KillerMCP المثبّت وتطبيق Killer المدعوم على كمبيوتر Windows لديك. اسأل بلغة بسيطة؛ يختار وكيلك الأمر المتاح.'
+      intro: "تستخدم هذه الأمثلة KillerMCP المثبت وتطبيق Killer المدعوم على جهازك. اطلب بلغة بسيطة، وسيختار وكيلك الأمر المتاح."
       killendarNote: 'يتطلب إنشاء المواعيد أن يكون Killendar مفتوحًا وغير مقفل.'
       shortcut: 'يمكنك بدء أي من هذه المطالبات بـ {killer} بدلًا من اسم التطبيق. اذكر اسم التطبيق فقط عندما تريد استهدافه صراحةً.'
       pdf1: killerpdf ادمج ملفات PDF هذه بهذا الترتيب
@@ -2028,6 +2028,20 @@ pages:
       shot2: killershot التقط لقطة شاشة لشاشتي الحالية
       shot3: killershot اعرض لقطاتي الأخيرة
       shot4: killershot اقرأ النص في هذه الصورة
+    linux:
+      eyebrow: "مثبّت على LINUX"
+      title: "{km} على Linux"
+      intro: "اختر الحزمة المناسبة لتوزيعتك. تُثبَّت حزمتا .deb و.rpm في /opt/KillerMCP، أما .tar.gz فهي مجلد واحد يعمل حيث تفك ضغطه. وتحمل الحزم الثلاث بيئة تشغيل .NET خاصة بها."
+      deb: "تنزيل لـ Ubuntu وDebian (.deb)"
+      rpm: "تنزيل لـ Fedora وopenSUSE (.rpm)"
+      tar: "تنزيل لأي توزيعة (.tar.gz)"
+      s1Title: "ثبّت الحزمة."
+      s1Body: "شغّل الأمر الخاص بحزمتك. يضيف الأمرين killermcp وkillermcp-configure. بالنسبة إلى .tar.gz، فك ضغطه وشغّل KillerMCP من ذلك المجلد."
+      s2Title: "اربط وكيلك."
+      s2Body: "شغّل killermcp-configure register من حسابك الخاص، من دون sudo. شغّل killermcp-configure unregister قبل إزالة الحزمة."
+      s3Title: "افتح محادثة جديدة مع الوكيل واسأل."
+      s3Body: "يعثر KillerMCP على أدوات KillerTools وتطبيقات Killer المثبتة ضمن /opt عبر اتصال واحد."
+      limits: "تعمل أدوات KillerTools وأدوات الملفات وسطر أوامر KillerScan على Linux. أما إنشاء ملفات PDF والأدوات التي تحتاج إلى نافذة الموافقة في Windows، مثل توقيع PDF، فلا تتوفر هناك بعد."
     twice:
       title: لماذا يعمل {km} مرتين
       body: يبدأ Claude Desktop كل خادم MCP محلي مرتين. تخدم إحدى النسختين محادثات التطبيق نفسه، وتخدم الأخرى جلسات Claude التي تستخدم هذا الكمبيوتر عن بُعد. رؤية عمليتين من KillerMCP.exe تحت Claude في مدير المهام أمر طبيعي. لم يتم تثبيت KillerMCP مرتين، ولا شيء يحتاج إلى إصلاح.
@@ -2048,8 +2062,8 @@ pages:
       title: أي اتصال يفعل ماذا؟
       hostedTitle: خادم Cloudflare
       hostedBody: 64 أداة آمنة للويب بـ 74 عملية. يعمل عن بُعد عبر HTTP ولا يحتاج إلى تثبيت. لا يستطيع الوصول إلى التطبيقات أو الملفات المحلية.
-      installedTitle: تثبيت Windows
-      installedBody: جميع أدوات KillerTools الـ 81 بـ 94 عملية، إضافة إلى أوامر تطبيقات Killer المدعومة المثبّتة. يعمل كاتصال MCP محلي.
+      installedTitle: "التثبيت على Windows وLinux"
+      installedBody: "جميع أدوات KillerTools البالغ عددها 81 بعمليات عددها 94 على Windows، إضافة إلى أوامر تطبيقات Killer المدعومة المثبتة. يوفر Linux الاتصال نفسه مع غياب بعض الأدوات. يعمل كاتصال MCP محلي."
       browserTitle: مرافقات المتصفح
       browserBody: تفتح أدوات الكاميرا والجهاز والمحرر والتوقيع صفحة localhost خاصة.
     data:

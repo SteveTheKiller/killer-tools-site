@@ -1939,14 +1939,14 @@ pages:
       serverUrl: URL Server
       codex: Perintah Codex
       claudeCode: Perintah Claude Code
-    description: KillerMCP menghubungkan agen AI ke utilitas KillerTools dan aplikasi Killer yang didukung. Pilih server Cloudflare yang di-hosting atau versi Windows yang terinstal.
+    description: "KillerMCP menghubungkan agen AI ke utilitas KillerTools dan aplikasi Killer yang didukung. Pilih server Cloudflare yang di-host atau instal di Windows atau Linux."
     github: KillerMCP di GitHub
     eyebrow:
       agents: SATU NAMA / DUA CARA TERHUBUNG
       oneInstaller: TERINSTAL DI WINDOWS
       hosted: DI-HOSTING DI CLOUDFLARE
       after: SETELAH TERHUBUNG
-    lead: Berikan agen Anda perintah KillerTools yang berguna. Hubungkan ke server Cloudflare publik untuk utilitas yang aman untuk web, atau instal KillerMCP di Windows untuk alat lokal dan aplikasi Killer yang didukung.
+    lead: "Beri agen Anda perintah KillerTools yang berguna. Hubungkan ke server Cloudflare publik untuk utilitas yang aman untuk web, atau instal KillerMCP di Windows atau Linux untuk alat lokal dan aplikasi Killer yang didukung."
     status: Pilih koneksi yang sesuai dengan data dan aplikasi yang ingin Anda gunakan.
     install: Instal
     intro: Penginstal Windows memberi agen Anda satu koneksi lokal untuk semua 81 utilitas KillerTools dan perintah yang diiklankan oleh aplikasi Killer yang didukung dan terinstal di komputer ini. Perintah aplikasi bergantung pada versi dan ketersediaan aplikasi. Tidak diperlukan Node terpisah atau checkout sumber.
@@ -1963,7 +1963,7 @@ pages:
       s3Title: Buka obrolan agen baru dan mulai bertanya.
       s3Body: KillerMCP menemukan KillerTools yang tersedia dan perintah aplikasi terinstal melalui satu koneksi.
     hostedTitle: Terhubung tanpa menginstal
-    hostedBody: Server Cloudflare publik menawarkan 64 utilitas KillerTools yang aman untuk web melalui koneksi HTTP. Server ini tidak dapat melihat file Windows Anda atau aplikasi Killer yang terinstal. 17 utilitas KillerTools lainnya dan setiap perintah aplikasi desktop memerlukan KillerMCP yang terinstal.
+    hostedBody: "Server Cloudflare publik menawarkan 64 utilitas KillerTools yang aman untuk web melalui koneksi HTTP. Server ini tidak dapat melihat berkas Anda atau aplikasi Killer yang terinstal. 17 utilitas KillerTools lainnya dan semua perintah aplikasi desktop memerlukan KillerMCP yang terinstal."
     actions:
       cursor: Tambahkan ke Cursor
       vscode: Tambahkan ke VS Code
@@ -1996,7 +1996,7 @@ pages:
       e12: hitung eksposur 30 detik dengan filter ND ini
     apps:
       title: 'Integrasi aplikasi Killer'
-      intro: 'Contoh-contoh ini memakai KillerMCP yang terinstal dan aplikasi Killer yang didukung di komputer Windows Anda. Bertanyalah dalam bahasa sehari-hari; agen Anda memilih perintah yang tersedia.'
+      intro: "Contoh ini memakai KillerMCP yang terinstal dan aplikasi Killer yang didukung di komputer Anda. Minta dengan bahasa sehari-hari; agen Anda memilih perintah yang tersedia."
       killendarNote: 'Membuat janji temu memerlukan Killendar dalam keadaan terbuka dan tidak terkunci.'
       shortcut: 'Anda dapat memulai prompt mana pun di bawah ini dengan {killer} sebagai pengganti nama aplikasi. Sebutkan nama aplikasi hanya jika Anda ingin menentukannya secara eksplisit.'
       pdf1: killerpdf gabungkan PDF ini sesuai urutan ini
@@ -2027,6 +2027,20 @@ pages:
       shot2: killershot ambil tangkapan layar monitor saya saat ini
       shot3: killershot tampilkan tangkapan terbaru saya
       shot4: killershot baca teks di gambar ini
+    linux:
+      eyebrow: "TERINSTAL DI LINUX"
+      title: "{km} di Linux"
+      intro: "Pilih paket untuk distribusi Anda. .deb dan .rpm diinstal di /opt/KillerMCP, sedangkan .tar.gz adalah satu folder yang berjalan di tempat Anda mengekstraknya. Ketiganya membawa runtime .NET sendiri."
+      deb: "Unduh untuk Ubuntu dan Debian (.deb)"
+      rpm: "Unduh untuk Fedora dan openSUSE (.rpm)"
+      tar: "Unduh untuk distribusi apa pun (.tar.gz)"
+      s1Title: "Instal paketnya."
+      s1Body: "Jalankan perintah untuk paket Anda. Perintah itu menambahkan perintah killermcp dan killermcp-configure. Untuk .tar.gz, ekstrak lalu jalankan KillerMCP dari folder itu."
+      s2Title: "Hubungkan agen Anda."
+      s2Body: "Jalankan killermcp-configure register dari akun Anda sendiri, tanpa sudo. Jalankan killermcp-configure unregister sebelum menghapus paket."
+      s3Title: "Buka obrolan agen baru dan bertanyalah."
+      s3Body: "KillerMCP menemukan utilitas KillerTools dan aplikasi Killer yang terinstal di /opt melalui satu koneksi."
+      limits: "Utilitas KillerTools, alat berkas, dan baris perintah KillerScan berfungsi di Linux. Pembuatan PDF dan alat yang memerlukan jendela persetujuan Windows, seperti penandatanganan PDF, belum tersedia di sana."
     twice:
       title: Mengapa {km} berjalan dua kali
       body: Claude Desktop memulai setiap server MCP lokal dua kali. Satu salinan melayani obrolan aplikasi itu sendiri, dan yang lain melayani sesi Claude yang memakai komputer ini dari jarak jauh. Melihat dua proses KillerMCP.exe di bawah Claude di Task Manager adalah hal yang normal. KillerMCP tidak terinstal dua kali, dan tidak ada yang perlu diperbaiki.
@@ -2047,8 +2061,8 @@ pages:
       title: Koneksi mana yang melakukan apa?
       hostedTitle: Server Cloudflare
       hostedBody: 64 utilitas yang aman untuk web dengan 74 operasi. Berjalan dari jarak jauh melalui HTTP dan tidak perlu instalasi. Tidak dapat mengakses aplikasi atau file lokal.
-      installedTitle: Instalasi Windows
-      installedBody: Semua 81 utilitas KillerTools dengan 94 operasi, ditambah perintah dari aplikasi Killer terinstal yang didukung. Berjalan sebagai koneksi MCP lokal.
+      installedTitle: "Instalasi Windows dan Linux"
+      installedBody: "Semua 81 utilitas KillerTools dengan 94 operasi di Windows, ditambah perintah dari aplikasi Killer terinstal yang didukung. Linux memiliki koneksi yang sama, dengan beberapa alat yang belum ada. Berjalan sebagai koneksi MCP lokal."
       browserTitle: Pendamping browser
       browserBody: Alat kamera, perangkat, editor, dan tanda tangan membuka halaman localhost privat.
     data:

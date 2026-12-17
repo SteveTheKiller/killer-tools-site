@@ -1939,14 +1939,14 @@ pages:
       serverUrl: サーバーURL
       codex: Codexコマンド
       claudeCode: Claude Codeコマンド
-    description: KillerMCPはAIエージェントをKillerToolsのユーティリティや対応するKillerアプリに接続します。CloudflareサーバーかWindowsにインストールする版を選べます。
+    description: "KillerMCP は AI エージェントを KillerTools のユーティリティと対応する Killer アプリにつなぎます。ホスト型の Cloudflare サーバーを使うか、Windows または Linux にインストールしてください。"
     github: GitHub上のKillerMCP
     eyebrow:
       agents: 1つの名前 / 2つの接続方法
       oneInstaller: WINDOWSにインストール
       hosted: CLOUDFLAREでホスト
       after: 接続した後
-    lead: 'エージェントに役立つ KillerTools のコマンドを提供します。Webで安全に使えるユーティリティには公開Cloudflareサーバーに接続します。ローカルツールや対応するKillerアプリにはWindows版KillerMCPをインストールします。'
+    lead: "エージェントに便利な KillerTools コマンドを渡せます。Web で安全なユーティリティには公開 Cloudflare サーバーに接続し、ローカルツールや対応する Killer アプリには Windows または Linux に KillerMCP をインストールしてください。"
     status: 使いたいデータやアプリに合った接続方法を選んでください。
     install: インストール
     intro: Windowsインストーラーは、81個すべてのKillerToolsユーティリティと、このコンピューターにインストールされた対応Killerアプリのコマンドを1つのローカル接続で提供します。アプリのコマンドはバージョンと利用可能な状態によって異なります。Nodeやソースのチェックアウトは不要です。
@@ -1963,7 +1963,7 @@ pages:
       s3Title: 新しいエージェントのチャットを開いて依頼します。
       s3Body: KillerMCPは1つの接続から利用可能なKillerToolsとインストール済みアプリのコマンドを検出します。
     hostedTitle: インストールせずに接続
-    hostedBody: 公開CloudflareサーバーではHTTP経由で64個のWebで安全に使えるKillerToolsユーティリティを利用できます。Windowsのファイルやインストール済みKillerアプリにはアクセスできません。残りの17個のユーティリティとすべてのデスクトップアプリのコマンドには、インストール済みのKillerMCPが必要です。
+    hostedBody: "公開 Cloudflare サーバーは、HTTP 接続で 64 個の Web で安全な KillerTools ユーティリティを提供します。あなたのファイルやインストール済みの Killer アプリは見えません。残りの 17 個の KillerTools ユーティリティとすべてのデスクトップアプリコマンドには、インストール済みの KillerMCP が必要です。"
     actions:
       cursor: Cursorに追加
       vscode: VS Codeに追加
@@ -1996,7 +1996,7 @@ pages:
       e12: このNDフィルターで30秒露光を計算して
     apps:
       title: 'Killer アプリ連携'
-      intro: 'これらの例を使うには、Windows コンピューターに KillerMCP と対応する Killer アプリをインストールしてください。自然な言葉で依頼すると、エージェントが利用可能なコマンドを選びます。'
+      intro: "これらの例では、お使いのコンピューターにインストールした KillerMCP と対応する Killer アプリを使います。普通の言葉で頼めば、エージェントが使えるコマンドを選びます。"
       killendarNote: '予定を作成するには、Killendar を開いてロックを解除してください。'
       shortcut: 'これらのプロンプトは、アプリ名の代わりに {killer} で始められます。特定のアプリを明示的に指定したい場合だけ、アプリ名を使ってください。'
       pdf1: killerpdf これらのPDFをこの順番で結合して
@@ -2044,8 +2044,8 @@ pages:
       title: 接続方法ごとにできること
       hostedTitle: Cloudflareサーバー
       hostedBody: 74個の操作を持つ64個のWebで安全に使えるユーティリティ。HTTP経由でリモート実行され、インストールは不要です。ローカルのアプリやファイルにはアクセスできません。
-      installedTitle: Windows版
-      installedBody: 94個の操作を持つ81個すべてのKillerToolsユーティリティと、インストールされた対応Killerアプリのコマンド。ローカルMCP接続として動作します。
+      installedTitle: "Windows と Linux へのインストール"
+      installedBody: "Windows では 94 の操作を持つ 81 個すべての KillerTools ユーティリティと、対応するインストール済み Killer アプリのコマンドが使えます。Linux でも同じ接続ですが、一部のツールはありません。ローカル MCP 接続として動作します。"
       browserTitle: ブラウザ連携機能
       browserBody: カメラ、デバイス、エディター、署名の各ツールはプライベートなlocalhostページを開きます。
     data:
@@ -2053,6 +2053,20 @@ pages:
       p1: インストールされたKillerMCPランタイムはお使いのコンピューター上で動作します。一部のネットワークおよびリファレンス検索は、公開されているデータソースに引き続きアクセスします。エージェントはリクエストを完了するために必要な入力と結果を受け取ります。
       p2: 任意のホスト接続は、ツールの入力をKillerToolsのCloudflare Workerに送信します。サインインは不要で、リクエストボディは64 KiBに制限され、制限付きスキーマが適用され、接続するIPごとにレート制限がかかります。ホスト接続を通じてパスワード、プライベートファイル、トークン、クライアントデータを送信しないでください。
       p3: ローカルファイル、ブラウザ、パスワード、トークン、暗号化、ハッシュ化、OTP、BIP39、鍵生成の各ツールは公開Workerを使用しません。これらはインストールされたKillerMCPを通じて実行されますが、MCPクライアントとモデルプロバイダーは引き続き入力と結果を受け取る場合があります。
+    linux:
+      eyebrow: "LINUX にインストール"
+      title: "Linux 版 {km}"
+      intro: "お使いのディストリビューション向けのパッケージを選んでください。.deb と .rpm は /opt/KillerMCP にインストールされ、.tar.gz は展開した場所でそのまま動く 1 つのフォルダーです。3 つとも専用の .NET ランタイムを含みます。"
+      deb: "Ubuntu と Debian 向けにダウンロード (.deb)"
+      rpm: "Fedora と openSUSE 向けにダウンロード (.rpm)"
+      tar: "すべてのディストリビューション向けにダウンロード (.tar.gz)"
+      s1Title: "パッケージをインストールします。"
+      s1Body: "お使いのパッケージ用のコマンドを実行します。killermcp と killermcp-configure のコマンドが追加されます。.tar.gz は展開し、そのフォルダーから KillerMCP を実行します。"
+      s2Title: "エージェントを接続します。"
+      s2Body: "自分のアカウントで sudo を使わずに killermcp-configure register を実行します。パッケージを削除する前に killermcp-configure unregister を実行してください。"
+      s3Title: "新しいエージェントのチャットを開いて質問します。"
+      s3Body: "KillerMCP は、1 つの接続で KillerTools のユーティリティと /opt にインストールされた Killer アプリを見つけます。"
+      limits: "KillerTools のユーティリティ、ファイルツール、KillerScan のコマンドラインは Linux で動作します。PDF の作成や、PDF の署名のように Windows の承認ウィンドウを必要とするツールは、まだ Linux では使えません。"
     twice:
       title: '{km} が 2 つ実行される理由'
       body: 'Claude Desktop は各ローカル MCP サーバーを 2 回起動します。1 つはアプリ自体のチャットを処理し、もう 1 つはこのコンピューターをリモートで使用する Claude セッションを処理します。そのため、タスク マネージャーで Claude の下に KillerMCP.exe のプロセスが 2 つ表示されるのは正常です。KillerMCP が二重にインストールされているわけではなく、修正の必要はありません。'

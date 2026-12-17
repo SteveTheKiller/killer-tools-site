@@ -7,6 +7,9 @@ const codexCommand = `codex mcp add killertools --url ${endpoint}`;
 const claudeCodeCommand = `claude mcp add --transport http killertools ${endpoint}`;
 const wingetCommand = 'winget install killermcp';
 const chocoCommand = 'choco install killermcp';
+const linuxBase = 'https://github.com/SteveTheKiller/KillerMCP/releases/latest/download';
+const aptCommand = 'sudo apt install ./KillerMCP-linux-amd64.deb';
+const dnfCommand = 'sudo dnf install ./KillerMCP-linux-x86_64.rpm';
 const cursorInstallUrl = `cursor://anysphere.cursor-deeplink/mcp/install?name=killertools&config=${encodeURIComponent(btoa(JSON.stringify({ url: endpoint })))}`;
 const vscodeInstallUrl = `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: 'killertools', type: 'http', url: endpoint }))}`;
 const { t, te } = useI18n();
@@ -180,6 +183,56 @@ useHead({
         <li><strong>{{ t('pages.mcp.steps.s1Title') }}</strong> {{ t('pages.mcp.steps.s1Body') }}</li>
         <li><strong>{{ t('pages.mcp.steps.s2Title') }}</strong> {{ t('pages.mcp.steps.s2Body') }}</li>
         <li><strong>{{ t('pages.mcp.steps.s3Title') }}</strong> {{ t('pages.mcp.steps.s3Body') }}</li>
+      </ol>
+    </section>
+
+    <section class="mcp-connect mcp-install-card mcp-surface" aria-labelledby="mcp-linux-title">
+      <div class="mcp-install-main">
+        <p class="mcp-eyebrow">
+          {{ t('pages.mcp.linux.eyebrow') }}
+        </p>
+        <div class="mcp-title-row">
+          <i18n-t keypath="pages.mcp.linux.title" tag="h2" id="mcp-linux-title">
+            <template #km>
+              <span class="killermcp-wordmark">Killer<span>MCP</span></span>
+            </template>
+          </i18n-t>
+        </div>
+        <p>
+          {{ t('pages.mcp.linux.intro') }}
+        </p>
+        <a class="mcp-download" :href="`${linuxBase}/KillerMCP-linux-amd64.deb`">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
+          <span>{{ t('pages.mcp.linux.deb') }}</span>
+        </a>
+        <a class="mcp-store" :href="`${linuxBase}/KillerMCP-linux-x86_64.rpm`">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
+          <span>{{ t('pages.mcp.linux.rpm') }}</span>
+        </a>
+        <a class="mcp-store" :href="`${linuxBase}/KillerMCP-linux-x86_64.tar.gz`">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
+          <span>{{ t('pages.mcp.linux.tar') }}</span>
+        </a>
+        <div class="mcp-package-commands mcp-linux-commands">
+          <div class="mcp-copy-row">
+            <code class="mcp-value">{{ aptCommand }}</code>
+            <button type="button" class="mcp-action" @click="copyText(aptCommand, 'apt')">
+              {{ t('pages.mcp.actions.copyCommand') }}
+            </button>
+          </div>
+          <div class="mcp-copy-row">
+            <code class="mcp-value">{{ dnfCommand }}</code>
+            <button type="button" class="mcp-action" @click="copyText(dnfCommand, 'dnf')">
+              {{ t('pages.mcp.actions.copyCommand') }}
+            </button>
+          </div>
+        </div>
+        <p>{{ t('pages.mcp.linux.limits') }}</p>
+      </div>
+      <ol class="mcp-install-steps">
+        <li><strong>{{ t('pages.mcp.linux.s1Title') }}</strong> {{ t('pages.mcp.linux.s1Body') }}</li>
+        <li><strong>{{ t('pages.mcp.linux.s2Title') }}</strong> {{ t('pages.mcp.linux.s2Body') }}</li>
+        <li><strong>{{ t('pages.mcp.linux.s3Title') }}</strong> {{ t('pages.mcp.linux.s3Body') }}</li>
       </ol>
     </section>
 
@@ -442,6 +495,7 @@ html:not(.dark) .mcp-install-label { color: var(--kt-text, #111); }
 .mcp-install-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
 .mcp-copy-row { display: flex; align-items: stretch; gap: 10px; }
 .mcp-package-commands { display: grid; gap: 10px; margin: 0 0 14px; }
+.mcp-linux-commands { margin-top: 14px; }
 .mcp-value { display: block; overflow-wrap: anywhere; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); padding: 12px 14px; font-size: 13px; }
 .mcp-value { flex: 1; }
 .mcp-action { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 9px 16px; border: 1px solid var(--kt-accent); border-radius: 4px; background: transparent; color: var(--kt-accent); font: inherit; font-size: 13px; cursor: pointer; text-align: center; text-decoration: none; }

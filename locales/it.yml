@@ -1939,14 +1939,14 @@ pages:
       serverUrl: URL del server
       codex: Comando Codex
       claudeCode: Comando Claude Code
-    description: KillerMCP collega gli agenti IA alle utilità di KillerTools e alle app Killer supportate. Scegli il server ospitato su Cloudflare o la versione installata su Windows.
+    description: "KillerMCP collega gli agenti IA alle utilità KillerTools e alle app Killer supportate. Scegli il server Cloudflare ospitato oppure installalo su Windows o Linux."
     github: KillerMCP su GitHub
     eyebrow:
       agents: UN NOME / DUE MODI PER CONNETTERSI
       oneInstaller: INSTALLATO SU WINDOWS
       hosted: OSPITATO SU CLOUDFLARE
       after: DOPO LA CONNESSIONE
-    lead: Dai al tuo agente utili comandi KillerTools. Connettiti al server pubblico Cloudflare per le utilità utilizzabili sul web, oppure installa KillerMCP su Windows per gli strumenti locali e le app Killer supportate.
+    lead: "Dai al tuo agente comandi KillerTools utili. Collegati al server Cloudflare pubblico per utilità adatte al web, oppure installa KillerMCP su Windows o Linux per strumenti locali e app Killer supportate."
     status: Scegli la connessione in base ai dati e alle app che vuoi usare.
     install: Installa
     intro: Il programma di installazione per Windows offre al tuo agente una connessione locale per tutte le 81 utilità di KillerTools e i comandi forniti dalle app Killer supportate installate su questo computer. I comandi delle app dipendono dalla versione e dalla disponibilità dell'app. Non servono un'installazione separata di Node o una copia del codice sorgente.
@@ -1963,7 +1963,7 @@ pages:
       s3Title: Apri una nuova chat dell'agente e chiedi.
       s3Body: KillerMCP rileva le utilità di KillerTools e i comandi delle app installate disponibili tramite un'unica connessione.
     hostedTitle: Connettiti senza installare nulla
-    hostedBody: Il server pubblico Cloudflare offre 64 utilità di KillerTools utilizzabili sul web tramite una connessione HTTP. Non può accedere ai tuoi file Windows o alle app Killer installate. Le altre 17 utilità di KillerTools e tutti i comandi delle app desktop richiedono KillerMCP installato.
+    hostedBody: "Il server Cloudflare pubblico offre 64 utilità KillerTools adatte al web tramite una connessione HTTP. Non può vedere i tuoi file né le app Killer installate. Le altre 17 utilità KillerTools e tutti i comandi delle app desktop richiedono KillerMCP installato."
     actions:
       cursor: Aggiungi a Cursor
       vscode: Aggiungi a VS Code
@@ -1996,7 +1996,7 @@ pages:
       e12: calcola un'esposizione di 30 secondi con questo filtro ND
     apps:
       title: 'Integrazioni delle app Killer'
-      intro: 'Questi esempi richiedono KillerMCP e l''app Killer supportata installati sul computer Windows. Descrivi la richiesta in linguaggio naturale; l''agente sceglierà il comando disponibile.'
+      intro: "Questi esempi usano KillerMCP installato e l'app Killer supportata sul tuo computer. Chiedi in linguaggio naturale; il tuo agente sceglie il comando disponibile."
       killendarNote: 'Per creare appuntamenti, Killendar deve essere aperto e sbloccato.'
       shortcut: 'Puoi iniziare qualsiasi richiesta con {killer} invece del nome dell''app. Indica il nome dell''app solo se vuoi specificarla esplicitamente.'
       pdf1: killerpdf unisci questi PDF in quest'ordine
@@ -2044,8 +2044,8 @@ pages:
       title: Cosa offre ogni connessione?
       hostedTitle: Server Cloudflare
       hostedBody: 64 utilità utilizzabili sul web con 74 operazioni. Funziona da remoto tramite HTTP senza installazione. Non può accedere ad app o file locali.
-      installedTitle: Installazione Windows
-      installedBody: Tutte le 81 utilità di KillerTools con 94 operazioni, più i comandi delle app Killer supportate installate. Funziona come connessione MCP locale.
+      installedTitle: "Installazione su Windows e Linux"
+      installedBody: "Tutte le 81 utilità KillerTools con 94 operazioni su Windows, più i comandi delle app Killer supportate installate. Linux ha la stessa connessione, con alcuni strumenti in meno. Funziona come connessione MCP locale."
       browserTitle: Compagni del browser
       browserBody: Gli strumenti per fotocamera, dispositivo, editor e firma aprono una pagina localhost privata.
     data:
@@ -2053,6 +2053,20 @@ pages:
       p1: Il runtime KillerMCP installato viene eseguito sul tuo computer. Alcune ricerche di rete e di riferimento contattano comunque le loro fonti dati pubbliche. Il tuo agente riceve gli input e i risultati necessari per completare la richiesta.
       p2: La connessione ospitata opzionale invia gli input degli strumenti al Cloudflare Worker di KillerTools. Non richiede accesso, limita i corpi delle richieste a 64 KiB, applica schemi limitati e applica limiti di frequenza per ogni IP connesso. Non inviare password, file privati, token o dati dei clienti tramite la connessione ospitata.
       p3: Gli strumenti per file locali, browser, password, token, crittografia, hashing, OTP, BIP39 e generazione di chiavi restano fuori dal Worker pubblico. Vengono eseguiti tramite KillerMCP installato, ma il client MCP e il provider del modello possono comunque ricevere gli input e i risultati.
+    linux:
+      eyebrow: "INSTALLATO SU LINUX"
+      title: "{km} su Linux"
+      intro: "Scegli il pacchetto per la tua distribuzione. Il .deb e il .rpm si installano in /opt/KillerMCP, mentre il .tar.gz è una sola cartella che funziona dove la decomprimi. Tutti e tre includono il proprio runtime .NET."
+      deb: "Scarica per Ubuntu e Debian (.deb)"
+      rpm: "Scarica per Fedora e openSUSE (.rpm)"
+      tar: "Scarica per qualsiasi distribuzione (.tar.gz)"
+      s1Title: "Installa il pacchetto."
+      s1Body: "Esegui il comando per il tuo pacchetto. Aggiunge i comandi killermcp e killermcp-configure. Per il .tar.gz, decomprimilo ed esegui KillerMCP da quella cartella."
+      s2Title: "Collega il tuo agente."
+      s2Body: "Esegui killermcp-configure register dal tuo account, senza sudo. Esegui killermcp-configure unregister prima di rimuovere il pacchetto."
+      s3Title: "Apri una nuova chat con l'agente e chiedi."
+      s3Body: "KillerMCP trova le utilità KillerTools e le app Killer installate in /opt tramite una sola connessione."
+      limits: "Le utilità KillerTools, gli strumenti per i file e la riga di comando di KillerScan funzionano su Linux. La creazione di PDF e gli strumenti che richiedono la finestra di approvazione di Windows, come la firma dei PDF, non sono ancora disponibili lì."
     twice:
       title: 'Perché {km} viene eseguito due volte'
       body: 'Claude Desktop avvia ogni server MCP locale due volte. Una copia serve le chat dell''app stessa e l''altra serve le sessioni di Claude che usano questo computer da remoto. È quindi normale vedere due processi KillerMCP.exe sotto Claude in Gestione attività. KillerMCP non è installato due volte e non c''è nulla da correggere.'

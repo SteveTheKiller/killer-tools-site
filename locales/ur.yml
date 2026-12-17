@@ -1939,14 +1939,14 @@ pages:
       serverUrl: سرور URL
       codex: Codex کمانڈ
       claudeCode: Claude Code کمانڈ
-    description: KillerMCP AI ایجنٹس کو KillerTools یوٹیلیٹیز اور سپورٹڈ Killer ایپس سے جوڑتا ہے۔ ہوسٹڈ Cloudflare سرور یا انسٹال شدہ Windows ورژن میں سے انتخاب کریں۔
+    description: "KillerMCP اے آئی ایجنٹس کو KillerTools یوٹیلیٹیز اور معاون Killer ایپس سے جوڑتا ہے۔ ہوسٹڈ Cloudflare سرور چنیں یا اسے Windows یا Linux پر انسٹال کریں۔"
     github: GitHub پر KillerMCP
     eyebrow:
       agents: ایک نام / جڑنے کے دو طریقے
       oneInstaller: WINDOWS پر انسٹال شدہ
       hosted: CLOUDFLARE پر ہوسٹڈ
       after: جڑنے کے بعد
-    lead: اپنے ایجنٹ کو کارآمد KillerTools کمانڈز دیں۔ ویب کے لیے محفوظ یوٹیلیٹیز کے لیے پبلک Cloudflare سرور سے جڑیں، یا مقامی ٹولز اور سپورٹڈ Killer ایپس کے لیے Windows پر KillerMCP انسٹال کریں۔
+    lead: "اپنے ایجنٹ کو مفید KillerTools کمانڈز دیں۔ ویب کے لیے محفوظ یوٹیلیٹیز کے لیے عوامی Cloudflare سرور سے جڑیں، یا مقامی ٹولز اور معاون Killer ایپس کے لیے Windows یا Linux پر KillerMCP انسٹال کریں۔"
     status: وہ کنکشن منتخب کریں جو آپ کے مطلوبہ ڈیٹا اور ایپس کے مطابق ہو۔
     install: انسٹال کریں
     intro: Windows انسٹالر آپ کے ایجنٹ کو تمام 81 KillerTools یوٹیلیٹیز اور اس کمپیوٹر پر انسٹال شدہ سپورٹڈ Killer ایپس کی پیش کردہ کمانڈز کے لیے ایک مقامی کنکشن دیتا ہے۔ ایپ کی کمانڈز ایپ کے ورژن اور دستیابی پر منحصر ہیں۔ الگ سے Node یا سورس چیک آؤٹ کی ضرورت نہیں۔
@@ -1963,7 +1963,7 @@ pages:
       s3Title: ایجنٹ کی نئی چیٹ کھولیں اور پوچھیں۔
       s3Body: KillerMCP ایک ہی کنکشن کے ذریعے دستیاب KillerTools اور انسٹال شدہ ایپس کی کمانڈز دریافت کرتا ہے۔
     hostedTitle: انسٹال کیے بغیر جڑیں
-    hostedBody: پبلک Cloudflare سرور HTTP کنکشن کے ذریعے ویب کے لیے محفوظ 64 KillerTools یوٹیلیٹیز فراہم کرتا ہے۔ یہ آپ کی Windows فائلیں یا انسٹال شدہ Killer ایپس نہیں دیکھ سکتا۔ باقی 17 KillerTools یوٹیلیٹیز اور ہر ڈیسک ٹاپ ایپ کمانڈ کے لیے انسٹال شدہ KillerMCP ضروری ہے۔
+    hostedBody: "عوامی Cloudflare سرور HTTP کنکشن کے ذریعے ویب کے لیے محفوظ 64 KillerTools یوٹیلیٹیز پیش کرتا ہے۔ یہ آپ کی فائلیں یا انسٹال شدہ Killer ایپس نہیں دیکھ سکتا۔ باقی 17 KillerTools یوٹیلیٹیز اور ڈیسک ٹاپ ایپ کی تمام کمانڈز کے لیے انسٹال شدہ KillerMCP درکار ہے۔"
     actions:
       cursor: Cursor میں شامل کریں
       vscode: VS Code میں شامل کریں
@@ -1996,7 +1996,7 @@ pages:
       e12: اس ND فلٹر کے ساتھ 30 سیکنڈ کے ایکسپوژر کا حساب لگاؤ
     apps:
       title: 'Killer ایپ انضمام'
-      intro: 'یہ مثالیں انسٹال شدہ KillerMCP اور آپ کے Windows کمپیوٹر پر سپورٹڈ Killer ایپ استعمال کرتی ہیں۔ سادہ زبان میں کہیں؛ آپ کا ایجنٹ دستیاب کمانڈ خود منتخب کرتا ہے۔'
+      intro: "یہ مثالیں آپ کے کمپیوٹر پر انسٹال شدہ KillerMCP اور معاون Killer ایپ استعمال کرتی ہیں۔ سادہ زبان میں کہیں؛ آپ کا ایجنٹ دستیاب کمانڈ چن لے گا۔"
       killendarNote: 'ملاقاتیں بنانے کے لیے Killendar کا کھلا اور ان لاک ہونا ضروری ہے۔'
       shortcut: 'آپ ان میں سے کسی بھی پرامپٹ کو ایپ کے نام کی جگہ {killer} سے شروع کر سکتے ہیں۔ ایپ کا نام صرف تب لیں جب آپ اسے واضح طور پر ہدف بنانا چاہیں۔'
       pdf1: killerpdf ان PDFs کو اسی ترتیب میں ملاؤ
@@ -2027,6 +2027,20 @@ pages:
       shot2: killershot میرے موجودہ مانیٹر کا اسکرین شاٹ لو
       shot3: killershot میرے حالیہ کیپچرز دکھاؤ
       shot4: killershot اس تصویر میں موجود متن پڑھو
+    linux:
+      eyebrow: "LINUX پر انسٹال شدہ"
+      title: "Linux پر {km}"
+      intro: "اپنی ڈسٹری بیوشن کے لیے پیکج چنیں۔ .deb اور .rpm پیکج /opt/KillerMCP میں انسٹال ہوتے ہیں، اور .tar.gz ایک فولڈر ہے جو آپ کے ان پیک کرنے کی جگہ پر چلتا ہے۔ تینوں کے ساتھ اپنا .NET رن ٹائم آتا ہے۔"
+      deb: "Ubuntu اور Debian کے لیے ڈاؤن لوڈ کریں (.deb)"
+      rpm: "Fedora اور openSUSE کے لیے ڈاؤن لوڈ کریں (.rpm)"
+      tar: "کسی بھی ڈسٹری بیوشن کے لیے ڈاؤن لوڈ کریں (.tar.gz)"
+      s1Title: "پیکج انسٹال کریں۔"
+      s1Body: "اپنے پیکج کی کمانڈ چلائیں۔ یہ killermcp اور killermcp-configure کمانڈز شامل کرتی ہے۔ .tar.gz کے لیے اسے ان پیک کریں اور اسی فولڈر سے KillerMCP چلائیں۔"
+      s2Title: "اپنا ایجنٹ جوڑیں۔"
+      s2Body: "اپنے اکاؤنٹ سے sudo کے بغیر killermcp-configure register چلائیں۔ پیکج ہٹانے سے پہلے killermcp-configure unregister چلائیں۔"
+      s3Title: "ایجنٹ کی نئی چیٹ کھولیں اور پوچھیں۔"
+      s3Body: "KillerMCP ایک کنکشن کے ذریعے KillerTools یوٹیلیٹیز اور /opt کے تحت انسٹال شدہ Killer ایپس تلاش کر لیتا ہے۔"
+      limits: "KillerTools یوٹیلیٹیز، فائل ٹولز اور KillerScan کی کمانڈ لائن Linux پر کام کرتی ہیں۔ PDF بنانا اور وہ ٹولز جنہیں Windows کی منظوری کی ونڈو چاہیے، جیسے PDF پر دستخط، وہاں ابھی دستیاب نہیں ہیں۔"
     twice:
       title: '{km} دو بار کیوں چلتا ہے'
       body: Claude Desktop ہر مقامی MCP سرور کو دو بار شروع کرتا ہے۔ ایک کاپی ایپ کی اپنی چیٹس کو سنبھالتی ہے، اور دوسری ان Claude سیشنز کو جو اس کمپیوٹر کو ریموٹ طور پر استعمال کرتے ہیں۔ Task Manager میں Claude کے تحت دو KillerMCP.exe پروسیسز نظر آنا معمول کی بات ہے۔ KillerMCP دو بار انسٹال نہیں ہوا اور کچھ ٹھیک کرنے کی ضرورت نہیں۔
@@ -2047,8 +2061,8 @@ pages:
       title: کون سا کنکشن کیا کرتا ہے؟
       hostedTitle: Cloudflare سرور
       hostedBody: 74 آپریشنز کے ساتھ ویب کے لیے محفوظ 64 یوٹیلیٹیز۔ HTTP پر ریموٹ چلتا ہے اور انسٹالیشن کی ضرورت نہیں۔ مقامی ایپس یا فائلوں تک رسائی نہیں رکھتا۔
-      installedTitle: Windows انسٹالیشن
-      installedBody: 94 آپریشنز کے ساتھ تمام 81 KillerTools یوٹیلیٹیز، اور انسٹال شدہ سپورٹڈ Killer ایپس کی کمانڈز۔ مقامی MCP کنکشن کے طور پر چلتا ہے۔
+      installedTitle: "Windows اور Linux پر انسٹالیشن"
+      installedBody: "Windows پر تمام 81 KillerTools یوٹیلیٹیز 94 آپریشنز کے ساتھ، اور انسٹال شدہ معاون Killer ایپس کی کمانڈز۔ Linux پر یہی کنکشن ہے، مگر چند ٹولز کم ہیں۔ مقامی MCP کنکشن کے طور پر چلتا ہے۔"
       browserTitle: براؤزر ساتھی
       browserBody: کیمرا، ڈیوائس، ایڈیٹر اور دستخط کے ٹولز ایک نجی localhost صفحہ کھولتے ہیں۔
     data:

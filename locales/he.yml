@@ -1939,14 +1939,14 @@ pages:
       serverUrl: כתובת השרת
       codex: פקודת Codex
       claudeCode: פקודת Claude Code
-    description: KillerMCP מחבר סוכני בינה מלאכותית לכלי KillerTools וליישומי Killer נתמכים. בחרו בשרת המתארח ב-Cloudflare או בגרסת Windows המותקנת.
+    description: "KillerMCP מחבר סוכני בינה מלאכותית לכלי KillerTools ולאפליקציות Killer הנתמכות. בחרו בשרת Cloudflare המתארח או התקינו אותו ב-Windows או ב-Linux."
     github: KillerMCP ב-GitHub
     eyebrow:
       agents: שם אחד / שתי דרכים להתחבר
       oneInstaller: מותקן ב-WINDOWS
       hosted: מתארח ב-CLOUDFLARE
       after: אחרי החיבור
-    lead: תנו לסוכן שלכם פקודות שימושיות של KillerTools. התחברו לשרת הציבורי של Cloudflare לכלים בטוחים לרשת, או התקינו את KillerMCP ב-Windows לכלים מקומיים וליישומי Killer נתמכים.
+    lead: "תנו לסוכן שלכם פקודות KillerTools שימושיות. התחברו לשרת Cloudflare הציבורי לכלים בטוחים לאינטרנט, או התקינו את KillerMCP ב-Windows או ב-Linux לכלים מקומיים ולאפליקציות Killer הנתמכות."
     status: בחרו את החיבור שמתאים לנתונים וליישומים שאתם רוצים להשתמש בהם.
     install: התקנה
     intro: מתקין Windows נותן לסוכן שלכם חיבור מקומי אחד לכל 81 כלי KillerTools ולפקודות שמפרסמים יישומי Killer נתמכים המותקנים במחשב הזה. פקודות היישומים תלויות בגרסת היישום ובזמינותו. אין צורך ב-Node נפרד או בשכפול קוד מקור.
@@ -1963,7 +1963,7 @@ pages:
       s3Title: פתחו צ'אט חדש עם הסוכן ושאלו.
       s3Body: KillerMCP מגלה את כלי KillerTools הזמינים ואת פקודות היישומים המותקנים דרך חיבור אחד.
     hostedTitle: התחברות בלי התקנה
-    hostedBody: שרת Cloudflare הציבורי מציע 64 כלי KillerTools בטוחים לרשת דרך חיבור HTTP. הוא אינו יכול לראות את קובצי Windows שלכם או את יישומי Killer המותקנים. 17 כלי KillerTools האחרים וכל פקודות יישומי שולחן העבודה דורשים KillerMCP מותקן.
+    hostedBody: "שרת Cloudflare הציבורי מציע 64 כלי KillerTools בטוחים לאינטרנט דרך חיבור HTTP. הוא אינו רואה את הקבצים שלכם או את אפליקציות Killer המותקנות. 17 כלי KillerTools האחרים וכל פקודות אפליקציות שולחן העבודה דורשים KillerMCP מותקן."
     actions:
       cursor: הוספה ל-Cursor
       vscode: הוספה ל-VS Code
@@ -1996,7 +1996,7 @@ pages:
       e12: חשב חשיפה של 30 שניות עם מסנן ND הזה
     apps:
       title: 'שילובים עם יישומי Killer'
-      intro: 'הדוגמאות האלה משתמשות ב-KillerMCP המותקן וביישום Killer הנתמך במחשב ה-Windows שלכם. בקשו בשפה פשוטה; הסוכן שלכם יבחר את הפקודה הזמינה.'
+      intro: "הדוגמאות האלה משתמשות ב-KillerMCP המותקן ובאפליקציית Killer הנתמכת במחשב שלכם. בקשו בשפה פשוטה, והסוכן יבחר את הפקודה הזמינה."
       killendarNote: 'יצירת פגישות דורשת ש-Killendar יהיה פתוח ולא נעול.'
       shortcut: 'אפשר להתחיל כל אחת מההנחיות האלה ב-{killer} במקום בשם היישום. ציינו את שם היישום רק כשאתם רוצים לכוון אליו במפורש.'
       pdf1: killerpdf מזג את קובצי ה-PDF האלה בסדר הזה
@@ -2027,6 +2027,20 @@ pages:
       shot2: killershot צלם את המסך הנוכחי שלי
       shot3: killershot הצג את הלכידות האחרונות שלי
       shot4: killershot קרא את הטקסט בתמונה הזו
+    linux:
+      eyebrow: "מותקן ב-LINUX"
+      title: "{km} ב-Linux"
+      intro: "בחרו את החבילה המתאימה להפצה שלכם. החבילות .deb ו-.rpm מותקנות ב-/opt/KillerMCP, והקובץ .tar.gz הוא תיקייה אחת שפועלת במקום שבו פותחים אותה. בשלושתן יש סביבת הרצה משלהן של .NET."
+      deb: "הורדה ל-Ubuntu ול-Debian (.deb)"
+      rpm: "הורדה ל-Fedora ול-openSUSE (.rpm)"
+      tar: "הורדה לכל הפצה (.tar.gz)"
+      s1Title: "התקינו את החבילה."
+      s1Body: "הריצו את הפקודה של החבילה שלכם. היא מוסיפה את הפקודות killermcp ו-killermcp-configure. בקובץ .tar.gz, חלצו אותו והריצו את KillerMCP מאותה תיקייה."
+      s2Title: "חברו את הסוכן שלכם."
+      s2Body: "הריצו killermcp-configure register מהחשבון שלכם, בלי sudo. הריצו killermcp-configure unregister לפני הסרת החבילה."
+      s3Title: "פתחו שיחה חדשה עם הסוכן ושאלו."
+      s3Body: "KillerMCP מוצא את כלי KillerTools ואת אפליקציות Killer המותקנות תחת /opt דרך חיבור אחד."
+      limits: "כלי KillerTools, כלי הקבצים ושורת הפקודה של KillerScan פועלים ב-Linux. יצירת PDF וכלים שדורשים את חלון האישור של Windows, כמו חתימה על PDF, עדיין אינם זמינים שם."
     twice:
       title: למה {km} רץ פעמיים
       body: Claude Desktop מפעיל כל שרת MCP מקומי פעמיים. עותק אחד משרת את הצ'אטים של היישום עצמו, והשני משרת סשנים של Claude שמשתמשים במחשב הזה מרחוק. זה תקין לראות שני תהליכי KillerMCP.exe תחת Claude במנהל המשימות. KillerMCP לא מותקן פעמיים, ואין צורך לתקן שום דבר.
@@ -2047,8 +2061,8 @@ pages:
       title: איזה חיבור עושה מה?
       hostedTitle: שרת Cloudflare
       hostedBody: 64 כלים בטוחים לרשת עם 74 פעולות. רץ מרחוק דרך HTTP ואינו דורש התקנה. אינו יכול לגשת ליישומים או לקבצים מקומיים.
-      installedTitle: התקנת Windows
-      installedBody: כל 81 כלי KillerTools עם 94 פעולות, בתוספת פקודות מיישומי Killer נתמכים שמותקנים. רץ כחיבור MCP מקומי.
+      installedTitle: "התקנה ב-Windows וב-Linux"
+      installedBody: "כל 81 כלי KillerTools עם 94 פעולות ב-Windows, וגם פקודות מאפליקציות Killer נתמכות ומותקנות. ב-Linux יש אותו חיבור, עם כמה כלים פחות. פועל כחיבור MCP מקומי."
       browserTitle: מלווי דפדפן
       browserBody: כלי המצלמה, המכשיר, העורך והחתימה פותחים דף פרטי ב-localhost.
     data:

@@ -1908,14 +1908,14 @@ pages:
       serverUrl: Szerver URL
       codex: Codex parancs
       claudeCode: Claude Code parancs
-    description: A KillerMCP összekapcsolja az AI ügynököket a KillerTools segédprogramjaival és a támogatott Killer alkalmazásokkal. Válassza a Cloudflare-en futó kiszolgálót vagy a Windowsra telepített változatot.
+    description: "A KillerMCP a mesterséges intelligencia ügynököket a KillerTools segédprogramokhoz és a támogatott Killer alkalmazásokhoz köti. Válasszon a tárolt Cloudflare-kiszolgáló és a Windowsra vagy Linuxra telepítés között."
     github: KillerMCP a GitHubon
     eyebrow:
       agents: EGY NÉV / KÉT CSATLAKOZÁSI MÓD
       oneInstaller: WINDOWSRA TELEPÍTVE
       hosted: CLOUDFLARE-EN FUT
       after: CSATLAKOZÁS UTÁN
-    lead: Adjon hasznos KillerTools parancsokat az ügynökének. Csatlakozzon a nyilvános Cloudflare-kiszolgálóhoz a weben használható segédprogramokért, vagy telepítse a KillerMCP-t Windowsra a helyi eszközök és a támogatott Killer alkalmazások eléréséhez.
+    lead: "Adjon ügynökének hasznos KillerTools parancsokat. Csatlakozzon a nyilvános Cloudflare-kiszolgálóhoz a webbiztos segédprogramokért, vagy telepítse a KillerMCP-t Windowsra vagy Linuxra a helyi eszközökért és a támogatott Killer alkalmazásokért."
     status: A használni kívánt adatok és alkalmazások alapján válasszon csatlakozási módot.
     install: Telepítés
     intro: A Windows-telepítő egyetlen helyi kapcsolatot biztosít az ügynöknek mind a 81 KillerTools segédprogramhoz, valamint a számítógépre telepített, támogatott Killer alkalmazások parancsaihoz. Az alkalmazásparancsok az alkalmazás verziójától és elérhetőségétől függenek. Nincs szükség külön Node-telepítésre vagy a forráskód letöltésére.
@@ -1932,7 +1932,7 @@ pages:
       s3Title: Nyisson egy új ügynöki csevegést, és kérdezzen.
       s3Body: A KillerMCP egy kapcsolaton keresztül felismeri az elérhető KillerTools segédprogramokat és a telepített alkalmazások parancsait.
     hostedTitle: Csatlakozás telepítés nélkül
-    hostedBody: A nyilvános Cloudflare-kiszolgáló 64 weben használható KillerTools segédprogramot kínál HTTP-kapcsolaton keresztül. Nem fér hozzá a Windows-fájlokhoz vagy a telepített Killer alkalmazásokhoz. A másik 17 KillerTools segédprogramhoz és az asztali alkalmazások minden parancsához telepített KillerMCP szükséges.
+    hostedBody: "A nyilvános Cloudflare-kiszolgáló 64 webbiztos KillerTools segédprogramot kínál HTTP-kapcsolaton át. Nem látja a fájljait és a telepített Killer alkalmazásokat. A másik 17 KillerTools segédprogram és minden asztali alkalmazásparancs telepített KillerMCP-t igényel."
     actions:
       cursor: Hozzáadás a Cursorhoz
       vscode: Hozzáadás a VS Code-hoz
@@ -1965,7 +1965,7 @@ pages:
       e12: számíts ki egy 30 másodperces expozíciót ezzel az ND szűrővel
     apps:
       title: 'Killer alkalmazásintegrációk'
-      intro: 'Ezekhez a példákhoz a KillerMCP és a támogatott Killer alkalmazás telepítése szükséges a Windows számítógépen. Írja le a feladatot természetes nyelven; az ügynök kiválasztja az elérhető parancsot.'
+      intro: "Ezek a példák a telepített KillerMCP-t és a támogatott Killer alkalmazást használják a számítógépén. Kérjen hétköznapi nyelven; az ügynök kiválasztja az elérhető parancsot."
       killendarNote: 'Időpont létrehozásához a Killendarnak nyitva és feloldva kell lennie.'
       shortcut: 'Bármelyik kérést kezdheted a {killer} szóval az alkalmazás neve helyett. Csak akkor nevezd meg az alkalmazást, ha kifejezetten azt szeretnéd használni.'
       pdf1: killerpdf fűzd össze ezeket a PDF-eket ebben a sorrendben
@@ -2013,8 +2013,8 @@ pages:
       title: Melyik kapcsolat mire képes?
       hostedTitle: Cloudflare-kiszolgáló
       hostedBody: 64 weben használható segédprogram 74 művelettel. Távolról, HTTP-n keresztül működik, telepítés nélkül. Nem fér hozzá helyi alkalmazásokhoz vagy fájlokhoz.
-      installedTitle: Windows-telepítés
-      installedBody: Mind a 81 KillerTools segédprogram 94 művelettel, valamint a támogatott, telepített Killer alkalmazások parancsai. Helyi MCP-kapcsolatként működik.
+      installedTitle: "Telepítés Windowsra és Linuxra"
+      installedBody: "Mind a 81 KillerTools segédprogram 94 művelettel Windowson, valamint a támogatott telepített Killer alkalmazások parancsai. Linuxon ugyanez a kapcsolat érhető el, néhány eszköz nélkül. Helyi MCP-kapcsolatként fut."
       browserTitle: Böngészőkiegészítők
       browserBody: A kamera-, eszköz-, szerkesztő- és aláírás-eszközök egy privát localhost oldalt nyitnak meg.
     data:
@@ -2022,6 +2022,20 @@ pages:
       p1: A telepített KillerMCP futtatókörnyezet az Ön számítógépén fut. Egyes hálózati és referencia-lekérdezések továbbra is elérik nyilvános adatforrásaikat. Az ügynöke megkapja a kérés teljesítéséhez szükséges bemeneteket és eredményeket.
       p2: 'Az opcionális üzemeltetett kapcsolat elküldi az eszközbemeneteket a KillerTools Cloudflare Workerének. Nincs bejelentkezés, a kéréstörzseket 64 KiB-ra korlátozza, korlátozott sémákat alkalmaz, és korlátozza az egyes csatlakozó IP-címek kérésszámát. Ne küldjön jelszavakat, privát fájlokat, tokeneket vagy ügyféladatokat az üzemeltetett kapcsolaton keresztül.'
       p3: A helyi fájl-, böngésző-, jelszó-, token-, titkosítási, hash-, OTP-, BIP39- és kulcsgeneráló eszközök nem érintik a nyilvános Workert. A telepített KillerMCP-n keresztül futnak, de az MCP kliens és a modellszolgáltató továbbra is megkaphatja a bemeneteket és eredményeket.
+    linux:
+      eyebrow: "TELEPÍTVE LINUXRA"
+      title: "{km} Linuxon"
+      intro: "Válassza ki a disztribúciójához való csomagot. A .deb és a .rpm a /opt/KillerMCP mappába települ, a .tar.gz pedig egyetlen mappa, amely ott fut, ahol kicsomagolja. Mindhárom saját .NET futtatókörnyezetet tartalmaz."
+      deb: "Letöltés Ubuntuhoz és Debianhoz (.deb)"
+      rpm: "Letöltés Fedorához és openSUSE-hoz (.rpm)"
+      tar: "Letöltés bármely disztribúcióhoz (.tar.gz)"
+      s1Title: "Telepítse a csomagot."
+      s1Body: "Futtassa a csomagjához tartozó parancsot. Hozzáadja a killermcp és a killermcp-configure parancsot. A .tar.gz fájlt csomagolja ki, és abból a mappából indítsa a KillerMCP-t."
+      s2Title: "Csatlakoztassa az ügynököt."
+      s2Body: "Futtassa a killermcp-configure register parancsot a saját fiókjából, sudo nélkül. A csomag eltávolítása előtt futtassa a killermcp-configure unregister parancsot."
+      s3Title: "Nyisson új csevegést az ügynökkel, és kérdezzen."
+      s3Body: "A KillerMCP egyetlen kapcsolaton át megtalálja a KillerTools segédprogramokat és a /opt alá telepített Killer alkalmazásokat."
+      limits: "A KillerTools segédprogramok, a fájleszközök és a KillerScan parancssora működik Linuxon. A PDF-létrehozás és a Windows jóváhagyási ablakát igénylő eszközök, például a PDF-aláírás, ott még nem érhetők el."
     twice:
       title: 'Miért fut kétszer a {km}'
       body: 'A Claude Desktop minden helyi MCP-kiszolgálót kétszer indít el. Az egyik példány az alkalmazás saját csevegéseit szolgálja ki, a másik pedig azokat a Claude-munkameneteket, amelyek távolról használják ezt a számítógépet. Ezért normális, ha a Feladatkezelőben a Claude alatt két KillerMCP.exe folyamat látható. A KillerMCP nincs kétszer telepítve, és semmit sem kell javítani.'

@@ -1943,14 +1943,14 @@ pages:
       serverUrl: Server-URL
       codex: Codex-kommando
       claudeCode: Claude Code-kommando
-    description: KillerMCP kobler AI-agenter til KillerTools-verktøy og støttede Killer-apper. Velg den hostede Cloudflare-serveren eller versjonen som installeres på Windows.
+    description: "KillerMCP kobler AI-agenter til KillerTools-verktøy og støttede Killer-apper. Velg den vertsbaserte Cloudflare-serveren eller installer det på Windows eller Linux."
     github: KillerMCP på GitHub
     eyebrow:
       agents: ETT NAVN / TO MÅTER Å KOBLE TIL
       oneInstaller: INSTALLERT PÅ WINDOWS
       hosted: HOSTET PÅ CLOUDFLARE
       after: ETTER TILKOBLING
-    lead: Gi agenten din nyttige KillerTools-kommandoer. Koble til den offentlige Cloudflare-serveren for nettbaserte verktøy, eller installer KillerMCP på Windows for lokale verktøy og støttede Killer-apper.
+    lead: "Gi agenten din nyttige KillerTools-kommandoer. Koble til den offentlige Cloudflare-serveren for nettsikre verktøy, eller installer KillerMCP på Windows eller Linux for lokale verktøy og støttede Killer-apper."
     status: Velg tilkoblingen som passer dataene og appene du vil bruke.
     install: Installer
     intro: Windows-installasjonen gir agenten din én lokal tilkobling til alle de 81 KillerTools-verktøyene og kommandoene som støttede Killer-apper installert på denne datamaskinen tilbyr. Appkommandoene avhenger av appens versjon og tilgjengelighet. Du trenger ikke installere Node separat eller hente kildekoden.
@@ -1967,7 +1967,7 @@ pages:
       s3Title: Åpne en ny agentsamtale og spør.
       s3Body: KillerMCP finner tilgjengelige KillerTools-verktøy og kommandoer fra installerte apper gjennom én tilkobling.
     hostedTitle: Koble til uten å installere
-    hostedBody: Den offentlige Cloudflare-serveren tilbyr 64 nettbaserte KillerTools-verktøy via en HTTP-tilkobling. Den har ikke tilgang til Windows-filene dine eller installerte Killer-apper. De andre 17 KillerTools-verktøyene og alle skrivebordsappkommandoer krever installert KillerMCP.
+    hostedBody: "Den offentlige Cloudflare-serveren tilbyr 64 nettsikre KillerTools-verktøy over en HTTP-tilkobling. Den kan ikke se filene dine eller installerte Killer-apper. De andre 17 KillerTools-verktøyene og alle kommandoer for skrivebordsapper krever installert KillerMCP."
     actions:
       cursor: Legg til i Cursor
       vscode: Legg til i VS Code
@@ -2000,7 +2000,7 @@ pages:
       e12: beregn en 30 sekunders eksponering med dette ND-filteret
     apps:
       title: 'Integrasjoner med Killer-apper'
-      intro: 'Disse eksemplene krever at KillerMCP og den støttede Killer-appen er installert på Windows-maskinen. Beskriv oppgaven med vanlige ord; agenten velger en tilgjengelig kommando.'
+      intro: "Disse eksemplene bruker installert KillerMCP og den støttede Killer-appen på datamaskinen din. Spør med vanlige ord; agenten velger den tilgjengelige kommandoen."
       killendarNote: 'For å opprette avtaler må Killendar være åpen og låst opp.'
       shortcut: 'Du kan starte hvilken som helst av disse forespørslene med {killer} i stedet for appnavnet. Nevn appen bare når du vil angi den uttrykkelig.'
       pdf1: killerpdf slå sammen disse PDF-ene i denne rekkefølgen
@@ -2031,6 +2031,20 @@ pages:
       shot2: killershot ta et skjermbilde av gjeldende skjerm
       shot3: killershot vis de siste opptakene mine
       shot4: killershot les teksten i dette bildet
+    linux:
+      eyebrow: "INSTALLERT PÅ LINUX"
+      title: "{km} på Linux"
+      intro: "Velg pakken for distribusjonen din. .deb og .rpm installeres i /opt/KillerMCP, og .tar.gz er én mappe som kjører der du pakker den ut. Alle tre har sitt eget .NET-kjøremiljø."
+      deb: "Last ned for Ubuntu og Debian (.deb)"
+      rpm: "Last ned for Fedora og openSUSE (.rpm)"
+      tar: "Last ned for en hvilken som helst distribusjon (.tar.gz)"
+      s1Title: "Installer pakken."
+      s1Body: "Kjør kommandoen for pakken din. Den legger til kommandoene killermcp og killermcp-configure. Pakk ut .tar.gz og kjør KillerMCP fra den mappen."
+      s2Title: "Koble til agenten din."
+      s2Body: "Kjør killermcp-configure register fra din egen konto, uten sudo. Kjør killermcp-configure unregister før du fjerner pakken."
+      s3Title: "Åpne en ny agentchat og spør."
+      s3Body: "KillerMCP finner KillerTools-verktøyene og Killer-appene som er installert under /opt, gjennom én tilkobling."
+      limits: "KillerTools-verktøyene, filverktøyene og KillerScans kommandolinje fungerer på Linux. PDF-oppretting og verktøy som trenger Windows' godkjenningsvindu, som PDF-signering, er ikke tilgjengelige der ennå."
     twice:
       title: Hvorfor {km} kjører to ganger
       body: Claude Desktop starter hver lokale MCP-server to ganger. Én kopi betjener appens egne chatter, og den andre betjener Claude-økter som bruker denne datamaskinen eksternt. Det er helt normalt å se to KillerMCP.exe-prosesser under Claude i Oppgavebehandling. KillerMCP er ikke installert to ganger, og ingenting må rettes.
@@ -2051,8 +2065,8 @@ pages:
       title: Hva kan hver tilkobling gjøre?
       hostedTitle: Cloudflare-server
       hostedBody: 64 nettbaserte verktøy med 74 operasjoner. Kjører eksternt over HTTP uten installasjon. Har ikke tilgang til lokale apper eller filer.
-      installedTitle: Windows-installasjon
-      installedBody: Alle de 81 KillerTools-verktøyene med 94 operasjoner, pluss kommandoer fra støttede installerte Killer-apper. Kjører som en lokal MCP-tilkobling.
+      installedTitle: "Installasjon på Windows og Linux"
+      installedBody: "Alle 81 KillerTools-verktøy med 94 operasjoner på Windows, pluss kommandoer fra installerte, støttede Killer-apper. Linux har den samme tilkoblingen, med noen færre verktøy. Kjører som en lokal MCP-tilkobling."
       browserTitle: Nettleserledsagere
       browserBody: Kamera-, enhets-, editor- og signaturverktøy åpner en privat localhost-side.
     data:

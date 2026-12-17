@@ -1939,14 +1939,14 @@ pages:
       serverUrl: Sunucu URL'si
       codex: Codex komutu
       claudeCode: Claude Code komutu
-    description: KillerMCP, yapay zeka ajanlarını KillerTools araçlarına ve desteklenen Killer uygulamalarına bağlar. Cloudflare sunucusunu veya Windows'a yüklenen sürümü seçin.
+    description: "KillerMCP, yapay zeka aracılarını KillerTools yardımcı programlarına ve desteklenen Killer uygulamalarına bağlar. Barındırılan Cloudflare sunucusunu seçin veya Windows ya da Linux'a kurun."
     github: GitHub'da KillerMCP
     eyebrow:
       agents: TEK AD / İKİ BAĞLANTI YOLU
       oneInstaller: WINDOWS'A YÜKLENİR
       hosted: CLOUDFLARE ÜZERİNDE BARINDIRILIR
       after: BAĞLANDIKTAN SONRA
-    lead: 'Ajanınıza kullanışlı KillerTools komutları verin. Web üzerinde güvenle çalışan araçlar için herkese açık Cloudflare sunucusuna bağlanın veya yerel araçlar ve desteklenen Killer uygulamaları için KillerMCP''yi Windows''a yükleyin.'
+    lead: "Aracınıza yararlı KillerTools komutları verin. Web için güvenli yardımcı programlar için genel Cloudflare sunucusuna bağlanın veya yerel araçlar ve desteklenen Killer uygulamaları için KillerMCP'yi Windows ya da Linux'a kurun."
     status: Verilerinize ve uygulamalarınıza uygun bağlantıyı seçin.
     install: Yükle
     intro: Windows yükleyicisi, 81 KillerTools aracının tamamı ve bu bilgisayarda yüklü desteklenen Killer uygulamalarının komutları için tek bir yerel bağlantı sağlar. Uygulama komutları sürüme ve kullanılabilirliğe bağlıdır. Ayrı bir Node kurulumu veya kaynak kodu kopyası gerekmez.
@@ -1963,7 +1963,7 @@ pages:
       s3Title: Yeni bir ajan sohbeti açın ve isteyin.
       s3Body: KillerMCP, kullanılabilir KillerTools ve yüklü uygulama komutlarını tek bir bağlantı üzerinden keşfeder.
     hostedTitle: Yüklemeden bağlanın
-    hostedBody: Herkese açık Cloudflare sunucusu, HTTP üzerinden web üzerinde güvenle çalışan 64 KillerTools aracı sunar. Windows dosyalarınızı veya yüklü Killer uygulamalarını göremez. Diğer 17 araç ve tüm masaüstü uygulama komutları için KillerMCP'nin yüklü olması gerekir.
+    hostedBody: "Genel Cloudflare sunucusu, HTTP bağlantısıyla 64 web için güvenli KillerTools yardımcı programı sunar. Dosyalarınızı veya kurulu Killer uygulamalarını göremez. Diğer 17 KillerTools yardımcı programı ve tüm masaüstü uygulaması komutları için KillerMCP'nin kurulu olması gerekir."
     actions:
       cursor: Cursor'a ekle
       vscode: VS Code'a ekle
@@ -1996,7 +1996,7 @@ pages:
       e12: bu ND filtresiyle 30 saniyelik pozlamayı hesapla
     apps:
       title: 'Killer uygulama entegrasyonları'
-      intro: 'Bu örnekler için Windows bilgisayarınızda KillerMCP ve desteklenen Killer uygulaması yüklü olmalıdır. İsteğinizi doğal bir dille yazın; ajanınız kullanılabilir komutu seçer.'
+      intro: "Bu örnekler, bilgisayarınızdaki kurulu KillerMCP'yi ve desteklenen Killer uygulamasını kullanır. Sade bir dille isteyin; aracınız kullanılabilir komutu seçer."
       killendarNote: 'Randevu oluşturmak için Killendar açık ve kilidi kaldırılmış olmalıdır.'
       shortcut: 'Bu istemlerden herhangi birine uygulama adı yerine {killer} ile başlayabilirsiniz. Uygulamayı yalnızca özellikle belirtmek istediğinizde adıyla anın.'
       pdf1: killerpdf bu PDF dosyalarını şu sırayla birleştir
@@ -2044,8 +2044,8 @@ pages:
       title: Hangi bağlantı neler sunar?
       hostedTitle: Cloudflare sunucusu
       hostedBody: 74 işlem sunan, web üzerinde güvenle çalışan 64 araç. HTTP üzerinden uzaktan çalışır ve yükleme gerektirmez. Yerel uygulamalara veya dosyalara erişemez.
-      installedTitle: Windows kurulumu
-      installedBody: 94 işlem sunan 81 KillerTools aracının tamamı ve yüklü desteklenen Killer uygulamalarının komutları. Yerel bir MCP bağlantısı olarak çalışır.
+      installedTitle: "Windows ve Linux kurulumu"
+      installedBody: "Windows'ta 94 işlemli 81 KillerTools yardımcı programının tamamı ve desteklenen kurulu Killer uygulamalarının komutları. Linux'ta aynı bağlantı vardır, birkaç araç eksiktir. Yerel MCP bağlantısı olarak çalışır."
       browserTitle: Tarayıcı yardımcıları
       browserBody: Kamera, cihaz, düzenleyici ve imza araçları özel bir localhost sayfası açar.
     data:
@@ -2053,6 +2053,20 @@ pages:
       p1: Yüklenmiş KillerMCP çalışma zamanı bilgisayarınızda çalışır. Bazı ağ ve referans sorguları yine de genel veri kaynaklarına bağlanır. Ajanınız isteği tamamlamak için gereken girdileri ve sonuçları alır.
       p2: İsteğe bağlı barındırılan bağlantı, araç girdilerini KillerTools Cloudflare Worker'a gönderir. Oturum açma gerektirmez, istek gövdelerini 64 KiB ile sınırlar, sınırlı şemalar uygular ve bağlanan her IP için hız sınırı koyar. Barındırılan bağlantı üzerinden parola, özel dosya, jeton veya müşteri verisi göndermeyin.
       p3: Yerel dosya, tarayıcı, parola, jeton, şifreleme, karma (hash), OTP, BIP39 ve anahtar oluşturma araçları genel Worker üzerinden çalışmaz. Bunlar yüklenmiş KillerMCP üzerinden çalışır, ancak MCP istemcisi ve model sağlayıcısı yine de girdileri ve sonuçları alabilir.
+    linux:
+      eyebrow: "LINUX'A KURULU"
+      title: "Linux'ta {km}"
+      intro: "Dağıtımınız için paketi seçin. .deb ve .rpm /opt/KillerMCP içine kurulur, .tar.gz ise açtığınız yerde çalışan tek bir klasördür. Üçü de kendi .NET çalışma zamanını taşır."
+      deb: "Ubuntu ve Debian için indir (.deb)"
+      rpm: "Fedora ve openSUSE için indir (.rpm)"
+      tar: "Her dağıtım için indir (.tar.gz)"
+      s1Title: "Paketi kurun."
+      s1Body: "Paketinizin komutunu çalıştırın. killermcp ve killermcp-configure komutlarını ekler. .tar.gz için arşivi açın ve KillerMCP'yi o klasörden çalıştırın."
+      s2Title: "Aracınızı bağlayın."
+      s2Body: "killermcp-configure register komutunu sudo olmadan kendi hesabınızdan çalıştırın. Paketi kaldırmadan önce killermcp-configure unregister komutunu çalıştırın."
+      s3Title: "Yeni bir araç sohbeti açın ve sorun."
+      s3Body: "KillerMCP, KillerTools yardımcı programlarını ve /opt altında kurulu Killer uygulamalarını tek bir bağlantıyla bulur."
+      limits: "KillerTools yardımcı programları, dosya araçları ve KillerScan komut satırı Linux'ta çalışır. PDF oluşturma ve PDF imzalama gibi Windows onay penceresi gerektiren araçlar orada henüz kullanılamaz."
     twice:
       title: '{km} neden iki kez çalışıyor'
       body: 'Claude Desktop her yerel MCP sunucusunu iki kez başlatır. Kopyalardan biri uygulamanın kendi sohbetlerine, diğeri ise bu bilgisayarı uzaktan kullanan Claude oturumlarına hizmet eder. Bu nedenle Görev Yöneticisi''nde Claude altında iki KillerMCP.exe işlemi görmek normaldir. KillerMCP iki kez yüklenmemiştir ve düzeltilmesi gereken bir şey yoktur.'

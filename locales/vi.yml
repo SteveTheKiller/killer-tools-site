@@ -1943,14 +1943,14 @@ pages:
       serverUrl: URL máy chủ
       codex: Lệnh Codex
       claudeCode: Lệnh Claude Code
-    description: KillerMCP kết nối AI agent với các tiện ích KillerTools và những ứng dụng Killer được hỗ trợ. Chọn máy chủ Cloudflare hoặc phiên bản cài đặt trên Windows.
+    description: "KillerMCP kết nối các tác nhân AI với tiện ích KillerTools và các ứng dụng Killer được hỗ trợ. Hãy chọn máy chủ Cloudflare được lưu trữ hoặc cài đặt trên Windows hoặc Linux."
     github: KillerMCP trên GitHub
     eyebrow:
       agents: MỘT TÊN / HAI CÁCH KẾT NỐI
       oneInstaller: CÀI ĐẶT TRÊN WINDOWS
       hosted: ĐƯỢC LƯU TRỮ TRÊN CLOUDFLARE
       after: SAU KHI KẾT NỐI
-    lead: 'Cung cấp cho tác tử của bạn các lệnh KillerTools hữu ích. Kết nối với máy chủ Cloudflare công khai để dùng các tiện ích an toàn trên web, hoặc cài KillerMCP trên Windows để dùng công cụ cục bộ và các ứng dụng Killer được hỗ trợ.'
+    lead: "Hãy cho tác nhân của bạn các lệnh KillerTools hữu ích. Kết nối với máy chủ Cloudflare công khai để dùng các tiện ích an toàn cho web, hoặc cài KillerMCP trên Windows hoặc Linux để có công cụ cục bộ và các ứng dụng Killer được hỗ trợ."
     status: Chọn kết nối phù hợp với dữ liệu và ứng dụng bạn muốn dùng.
     install: Cài đặt
     intro: Trình cài đặt Windows cung cấp một kết nối cục bộ tới toàn bộ 81 tiện ích KillerTools và các lệnh từ ứng dụng Killer được hỗ trợ trên máy tính này. Lệnh tùy thuộc vào phiên bản và trạng thái sẵn có của ứng dụng. Không cần cài Node riêng hoặc lấy mã nguồn.
@@ -1967,7 +1967,7 @@ pages:
       s3Title: Mở một cuộc trò chuyện agent mới và hỏi.
       s3Body: KillerMCP tìm các lệnh KillerTools và ứng dụng đã cài đặt đang có sẵn qua một kết nối duy nhất.
     hostedTitle: Kết nối mà không cần cài đặt
-    hostedBody: Máy chủ Cloudflare công khai cung cấp 64 tiện ích KillerTools an toàn trên web qua HTTP. Máy chủ không thể truy cập tệp Windows hoặc ứng dụng Killer đã cài đặt của bạn. 17 tiện ích còn lại và mọi lệnh của ứng dụng desktop đều cần cài KillerMCP.
+    hostedBody: "Máy chủ Cloudflare công khai cung cấp 64 tiện ích KillerTools an toàn cho web qua kết nối HTTP. Máy chủ này không thể thấy tệp của bạn hay các ứng dụng Killer đã cài. 17 tiện ích KillerTools còn lại và mọi lệnh của ứng dụng máy tính cần có KillerMCP đã cài."
     actions:
       cursor: Thêm vào Cursor
       vscode: Thêm vào VS Code
@@ -2000,7 +2000,7 @@ pages:
       e12: tính toán thời gian phơi sáng 30 giây với kính lọc ND này
     apps:
       title: 'Tích hợp ứng dụng Killer'
-      intro: 'Các ví dụ này yêu cầu cài KillerMCP và ứng dụng Killer được hỗ trợ trên máy Windows. Hãy mô tả yêu cầu bằng ngôn ngữ tự nhiên; tác nhân sẽ chọn lệnh hiện có.'
+      intro: "Các ví dụ này dùng KillerMCP đã cài và ứng dụng Killer được hỗ trợ trên máy tính của bạn. Hãy hỏi bằng ngôn ngữ thường ngày; tác nhân sẽ chọn lệnh có sẵn."
       killendarNote: 'Để tạo lịch hẹn, Killendar phải đang mở và được mở khóa.'
       shortcut: 'Bạn có thể bắt đầu bất kỳ yêu cầu nào trong số này bằng {killer} thay cho tên ứng dụng. Chỉ nêu tên ứng dụng khi bạn muốn chỉ định rõ ứng dụng đó.'
       pdf1: killerpdf gộp các tệp PDF này theo thứ tự này
@@ -2031,6 +2031,20 @@ pages:
       shot2: killershot chụp ảnh màn hình của màn hình hiện tại
       shot3: killershot hiển thị các ảnh chụp gần đây của tôi
       shot4: killershot đọc văn bản trong hình ảnh này
+    linux:
+      eyebrow: "ĐÃ CÀI TRÊN LINUX"
+      title: "{km} trên Linux"
+      intro: "Hãy chọn gói cho bản phân phối của bạn. Gói .deb và .rpm cài vào /opt/KillerMCP, còn .tar.gz là một thư mục chạy ngay nơi bạn giải nén. Cả ba đều kèm môi trường chạy .NET riêng."
+      deb: "Tải cho Ubuntu và Debian (.deb)"
+      rpm: "Tải cho Fedora và openSUSE (.rpm)"
+      tar: "Tải cho mọi bản phân phối (.tar.gz)"
+      s1Title: "Cài gói."
+      s1Body: "Chạy lệnh dành cho gói của bạn. Lệnh này thêm các lệnh killermcp và killermcp-configure. Với .tar.gz, hãy giải nén rồi chạy KillerMCP từ thư mục đó."
+      s2Title: "Kết nối tác nhân của bạn."
+      s2Body: "Chạy killermcp-configure register từ tài khoản của chính bạn, không dùng sudo. Chạy killermcp-configure unregister trước khi gỡ gói."
+      s3Title: "Mở một cuộc trò chuyện mới với tác nhân và đặt câu hỏi."
+      s3Body: "KillerMCP tìm thấy các tiện ích KillerTools và các ứng dụng Killer cài trong /opt qua một kết nối."
+      limits: "Các tiện ích KillerTools, công cụ tệp và dòng lệnh của KillerScan hoạt động trên Linux. Việc tạo PDF và các công cụ cần cửa sổ phê duyệt của Windows, như ký PDF, chưa có ở đó."
     twice:
       title: Vì sao {km} chạy hai lần
       body: Claude Desktop khởi động mỗi máy chủ MCP cục bộ hai lần. Một bản phục vụ các cuộc trò chuyện của chính ứng dụng, bản còn lại phục vụ các phiên Claude sử dụng máy tính này từ xa. Việc thấy hai tiến trình KillerMCP.exe dưới Claude trong Trình quản lý tác vụ là bình thường. KillerMCP không được cài đặt hai lần và không cần sửa gì cả.
@@ -2051,8 +2065,8 @@ pages:
       title: Mỗi cách kết nối làm được gì?
       hostedTitle: Máy chủ Cloudflare
       hostedBody: 64 tiện ích an toàn trên web với 74 thao tác. Chạy từ xa qua HTTP và không cần cài đặt. Không thể truy cập ứng dụng hoặc tệp cục bộ.
-      installedTitle: Bản cài đặt Windows
-      installedBody: Toàn bộ 81 tiện ích KillerTools với 94 thao tác, cộng thêm các lệnh từ ứng dụng Killer được hỗ trợ đã cài đặt. Chạy dưới dạng kết nối MCP cục bộ.
+      installedTitle: "Cài đặt trên Windows và Linux"
+      installedBody: "Cả 81 tiện ích KillerTools với 94 thao tác trên Windows, cùng các lệnh từ ứng dụng Killer được hỗ trợ đã cài. Linux có cùng kết nối, thiếu một vài công cụ. Chạy như một kết nối MCP cục bộ."
       browserTitle: Công cụ hỗ trợ trình duyệt
       browserBody: Các công cụ camera, thiết bị, trình chỉnh sửa, và chữ ký sẽ mở một trang localhost riêng tư.
     data:
