@@ -1913,13 +1913,13 @@ pages:
     issuesLinkText: sezione issues
     issuesSuffix: su GitHub. Le leggo.
     alsoTryHeading: Prova anche...
-    tagKillerScan: Scanner di rete open source per Windows
+    tagKillerScan: Scanner di rete open source per Windows e Linux
     tagKillerPdf: Editor PDF open source per Windows
     tagKillerShell: Shell Windows open source per utenti avanzati
     tagKillerNotes: Blocco note crittografato open source per Windows
-    tagKillendar: Calendario crittografato open source per Windows
+    tagKillendar: Calendario crittografato open source per Windows, Linux e Android
     tagKillerBench: Strumenti open source di diagnosi e riparazione per Windows
-    tagKillerShot: Album crittografato di screenshot open source per Windows
+    tagKillerShot: Album crittografato di screenshot open source per Windows e Linux
     linksHeading: Link
     linkLabelSite: Sito
     linkLabelSource: Sorgente
@@ -2066,7 +2066,7 @@ pages:
       s2Body: "Esegui killermcp-configure register dal tuo account, senza sudo. Esegui killermcp-configure unregister prima di rimuovere il pacchetto."
       s3Title: "Apri una nuova chat con l'agente e chiedi."
       s3Body: "KillerMCP trova le utilità KillerTools e le app Killer installate in /opt tramite una sola connessione."
-      limits: "Le utilità KillerTools, gli strumenti per i file e la riga di comando di KillerScan funzionano su Linux. La creazione di PDF e gli strumenti che richiedono la finestra di approvazione di Windows, come la firma dei PDF, non sono ancora disponibili lì."
+      limits: "Le utilità KillerTools e gli strumenti per i file funzionano su Linux, insieme alle app Killer con una riga di comando su Linux, come KillerScan e Killendar. Gli strumenti di KillerNotes e KillerShot per ora richiedono Windows, mentre KillerShell e KillerBench sono app per Windows. La creazione di PDF da report e pagine web e la firma dei PDF non sono ancora disponibili su Linux."
     twice:
       title: 'Perché {km} viene eseguito due volte'
       body: 'Claude Desktop avvia ogni server MCP locale due volte. Una copia serve le chat dell''app stessa e l''altra serve le sessioni di Claude che usano questo computer da remoto. È quindi normale vedere due processi KillerMCP.exe sotto Claude in Gestione attività. KillerMCP non è installato due volte e non c''è nulla da correggere.'

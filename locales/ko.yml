@@ -1913,13 +1913,13 @@ pages:
     issuesLinkText: 이슈 섹션
     issuesSuffix: 에서 기능 요청이나 버그 보고를 열어 주세요. 모두 읽고 있습니다.
     alsoTryHeading: 함께 써 보세요...
-    tagKillerScan: Windows용 오픈 소스 네트워크 스캐너
+    tagKillerScan: Windows 및 Linux용 오픈 소스 네트워크 스캐너
     tagKillerPdf: Windows용 오픈 소스 PDF 편집기
     tagKillerShell: 파워 유저를 위한 Windows용 오픈 소스 셸
     tagKillerNotes: Windows용 오픈 소스 암호화 메모장
-    tagKillendar: Windows용 오픈 소스 암호화 캘린더
+    tagKillendar: Windows, Linux 및 Android용 오픈 소스 암호화 캘린더
     tagKillerBench: Windows용 오픈 소스 진단 및 복구 워크벤치
-    tagKillerShot: Windows용 오픈 소스 암호화 스크린샷 앨범
+    tagKillerShot: Windows 및 Linux용 오픈 소스 암호화 스크린샷 앨범
     linksHeading: 링크
     linkLabelSite: 사이트
     linkLabelSource: 소스
@@ -2040,7 +2040,7 @@ pages:
       s2Body: "sudo 없이 본인 계정에서 killermcp-configure register를 실행하세요. 패키지를 제거하기 전에 killermcp-configure unregister를 실행하세요."
       s3Title: "새 에이전트 대화를 열고 요청하세요."
       s3Body: "KillerMCP는 연결 하나로 KillerTools 유틸리티와 /opt 아래에 설치된 Killer 앱을 찾습니다."
-      limits: "KillerTools 유틸리티, 파일 도구, KillerScan 명령줄은 Linux에서 동작합니다. PDF 만들기와 PDF 서명처럼 Windows 승인 창이 필요한 도구는 아직 Linux에서 사용할 수 없습니다."
+      limits: "KillerTools 유틸리티와 파일 도구, 그리고 KillerScan과 Killendar처럼 Linux 명령줄이 있는 Killer 앱은 Linux에서 동작합니다. KillerNotes와 KillerShot 도구는 당분간 Windows가 필요하며, KillerShell과 KillerBench는 Windows 앱입니다. 보고서와 웹 페이지로 PDF 만들기와 PDF 서명은 아직 Linux에서 사용할 수 없습니다."
     twice:
       title: '{km}이(가) 두 번 실행되는 이유'
       body: Claude Desktop은 각 로컬 MCP 서버를 두 번 시작합니다. 하나는 앱 자체의 채팅을, 다른 하나는 이 컴퓨터를 원격으로 사용하는 Claude 세션을 처리합니다. 작업 관리자에서 Claude 아래에 KillerMCP.exe 프로세스가 두 개 보이는 것은 정상입니다. KillerMCP가 두 번 설치된 것이 아니며, 고칠 것은 없습니다.

@@ -1913,13 +1913,13 @@ pages:
     issuesLinkText: issues सेक्शन
     issuesSuffix: में फ़ीचर रिक्वेस्ट या बग रिपोर्ट खोलें। मैं उन्हें पढ़ता हूँ।
     alsoTryHeading: ये भी आज़माएँ...
-    tagKillerScan: Windows के लिए ओपन-सोर्स नेटवर्क स्कैनर
+    tagKillerScan: Windows और Linux के लिए ओपन-सोर्स नेटवर्क स्कैनर
     tagKillerPdf: Windows के लिए ओपन-सोर्स PDF एडिटर
     tagKillerShell: पावर यूज़र के लिए ओपन-सोर्स Windows शेल
     tagKillerNotes: Windows के लिए ओपन-सोर्स एन्क्रिप्टेड नोटपैड
-    tagKillendar: Windows के लिए ओपन-सोर्स एन्क्रिप्टेड कैलेंडर
+    tagKillendar: Windows, Linux और Android के लिए ओपन-सोर्स एन्क्रिप्टेड कैलेंडर
     tagKillerBench: Windows के लिए ओपन-सोर्स निदान और मरम्मत वर्कबेंच
-    tagKillerShot: Windows के लिए ओपन-सोर्स एन्क्रिप्टेड स्क्रीनशॉट एल्बम
+    tagKillerShot: Windows और Linux के लिए ओपन-सोर्स एन्क्रिप्टेड स्क्रीनशॉट एल्बम
     linksHeading: लिंक
     linkLabelSite: साइट
     linkLabelSource: सोर्स
@@ -2040,7 +2040,7 @@ pages:
       s2Body: "अपने खाते से sudo के बिना killermcp-configure register चलाएँ। पैकेज हटाने से पहले killermcp-configure unregister चलाएँ।"
       s3Title: "एजेंट की नई चैट खोलें और पूछें।"
       s3Body: "KillerMCP एक कनेक्शन से KillerTools यूटिलिटी और /opt के अंतर्गत इंस्टॉल किए गए Killer ऐप्स ढूँढ लेता है।"
-      limits: "KillerTools यूटिलिटी, फ़ाइल टूल और KillerScan की कमांड लाइन Linux पर काम करती हैं। PDF बनाना और वे टूल जिन्हें Windows की अनुमोदन विंडो चाहिए, जैसे PDF पर हस्ताक्षर, वहाँ अभी उपलब्ध नहीं हैं।"
+      limits: "KillerTools यूटिलिटी, फ़ाइल टूल और Linux कमांड लाइन वाले Killer ऐप, जैसे KillerScan और Killendar, Linux पर काम करते हैं। KillerNotes और KillerShot के टूल को फ़िलहाल Windows चाहिए, और KillerShell तथा KillerBench Windows ऐप हैं। रिपोर्ट और वेब पेज से PDF बनाना और PDF पर हस्ताक्षर करना Linux पर अभी उपलब्ध नहीं है।"
     twice:
       title: '{km} दो बार क्यों चलता है'
       body: Claude Desktop हर लोकल MCP सर्वर को दो बार शुरू करता है। एक प्रति ऐप की अपनी चैट को सेवा देती है, और दूसरी उन Claude सेशन को जो इस कंप्यूटर का रिमोट रूप से उपयोग करते हैं। Task Manager में Claude के अंतर्गत दो KillerMCP.exe प्रोसेस दिखना सामान्य है। KillerMCP दो बार इंस्टॉल नहीं है, और कुछ भी ठीक करने की ज़रूरत नहीं है।

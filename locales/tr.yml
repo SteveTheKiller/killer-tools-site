@@ -1913,13 +1913,13 @@ pages:
     issuesLinkText: issues bölümünde
     issuesSuffix: bir özellik isteği veya hata raporu açın. Onları okuyorum.
     alsoTryHeading: Şunu da deneyin...
-    tagKillerScan: Windows için açık kaynaklı ağ tarayıcısı
+    tagKillerScan: Windows ve Linux için açık kaynaklı ağ tarayıcısı
     tagKillerPdf: Windows için açık kaynaklı PDF düzenleyici
     tagKillerShell: İleri düzey kullanıcılar için açık kaynaklı Windows kabuğu
     tagKillerNotes: Windows için açık kaynaklı şifreli not defteri
-    tagKillendar: Windows için açık kaynaklı şifreli takvim
+    tagKillendar: Windows, Linux ve Android için açık kaynaklı şifreli takvim
     tagKillerBench: Windows için açık kaynaklı tanılama ve onarım araçları
-    tagKillerShot: Windows için açık kaynaklı şifreli ekran görüntüsü albümü
+    tagKillerShot: Windows ve Linux için açık kaynaklı şifreli ekran görüntüsü albümü
     linksHeading: Bağlantılar
     linkLabelSite: Site
     linkLabelSource: Kaynak Kod
@@ -2066,7 +2066,7 @@ pages:
       s2Body: "killermcp-configure register komutunu sudo olmadan kendi hesabınızdan çalıştırın. Paketi kaldırmadan önce killermcp-configure unregister komutunu çalıştırın."
       s3Title: "Yeni bir araç sohbeti açın ve sorun."
       s3Body: "KillerMCP, KillerTools yardımcı programlarını ve /opt altında kurulu Killer uygulamalarını tek bir bağlantıyla bulur."
-      limits: "KillerTools yardımcı programları, dosya araçları ve KillerScan komut satırı Linux'ta çalışır. PDF oluşturma ve PDF imzalama gibi Windows onay penceresi gerektiren araçlar orada henüz kullanılamaz."
+      limits: "KillerTools yardımcı programları, dosya araçları ve KillerScan ile Killendar gibi Linux komut satırı olan Killer uygulamaları Linux'ta çalışır. KillerNotes ve KillerShot araçları şimdilik Windows gerektirir, KillerShell ve KillerBench ise Windows uygulamalarıdır. Raporlardan ve web sayfalarından PDF oluşturma ile PDF imzalama Linux'ta henüz kullanılamaz."
     twice:
       title: '{km} neden iki kez çalışıyor'
       body: 'Claude Desktop her yerel MCP sunucusunu iki kez başlatır. Kopyalardan biri uygulamanın kendi sohbetlerine, diğeri ise bu bilgisayarı uzaktan kullanan Claude oturumlarına hizmet eder. Bu nedenle Görev Yöneticisi''nde Claude altında iki KillerMCP.exe işlemi görmek normaldir. KillerMCP iki kez yüklenmemiştir ve düzeltilmesi gereken bir şey yoktur.'

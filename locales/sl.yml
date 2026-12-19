@@ -1913,13 +1913,13 @@ pages:
     issuesLinkText: razdelku Issues
     issuesSuffix: na GitHubu. Berem jih.
     alsoTryHeading: Preizkusite tudi...
-    tagKillerScan: Odprtokodni omrežni pregledovalnik za Windows
+    tagKillerScan: Odprtokodni omrežni pregledovalnik za Windows in Linux
     tagKillerPdf: Odprtokodni urejevalnik PDF za Windows
     tagKillerShell: Odprtokodna lupina Windows za zahtevne uporabnike
     tagKillerNotes: Odprtokodna šifrirana beležnica za Windows
-    tagKillendar: Odprtokodni šifrirani koledar za Windows
+    tagKillendar: Odprtokodni šifrirani koledar za Windows, Linux in Android
     tagKillerBench: Odprtokodno diagnostično in servisno okolje za Windows
-    tagKillerShot: Odprtokodni šifrirani album posnetkov zaslona za Windows
+    tagKillerShot: Odprtokodni šifrirani album posnetkov zaslona za Windows in Linux
     linksHeading: Povezave
     linkLabelSite: Spletno mesto
     linkLabelSource: Izvorna koda
@@ -2040,7 +2040,7 @@ pages:
       s2Body: "Zaženite killermcp-configure register iz svojega računa, brez sudo. Pred odstranitvijo paketa zaženite killermcp-configure unregister."
       s3Title: "Odprite nov klepet z agentom in vprašajte."
       s3Body: "KillerMCP prek ene povezave najde orodja KillerTools in aplikacije Killer, nameščene v /opt."
-      limits: "Orodja KillerTools, datotečna orodja in ukazna vrstica KillerScan delujejo v sistemu Linux. Ustvarjanje PDF in orodja, ki potrebujejo potrditveno okno sistema Windows, na primer podpisovanje PDF, tam še niso na voljo."
+      limits: "Orodja KillerTools in datotečna orodja delujejo v sistemu Linux, prav tako aplikacije Killer z ukazno vrstico za Linux, kot sta KillerScan in Killendar. Orodja KillerNotes in KillerShot za zdaj potrebujejo Windows, KillerShell in KillerBench pa sta aplikaciji za Windows. Ustvarjanje PDF iz poročil in spletnih strani ter podpisovanje PDF v sistemu Linux še nista na voljo."
     twice:
       title: Zakaj se {km} izvaja dvakrat
       body: Claude Desktop vsak lokalni strežnik MCP zažene dvakrat. En primerek je namenjen pogovorom v aplikaciji, drugi pa sejam Claude, ki ta računalnik uporabljajo na daljavo. Dva procesa KillerMCP.exe pod aplikacijo Claude v Upravitelju opravil sta običajna. KillerMCP ni nameščen dvakrat in ničesar ni treba popravljati.

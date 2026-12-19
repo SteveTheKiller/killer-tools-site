@@ -1913,13 +1913,13 @@ pages:
     issuesLinkText: bagian issues
     issuesSuffix: di GitHub. Saya membaca semuanya.
     alsoTryHeading: Coba juga...
-    tagKillerScan: Pemindai jaringan open source untuk Windows
+    tagKillerScan: Pemindai jaringan open source untuk Windows dan Linux
     tagKillerPdf: Editor PDF open source untuk Windows
     tagKillerShell: Shell Windows open source untuk pengguna mahir
     tagKillerNotes: Buku catatan terenkripsi open source untuk Windows
-    tagKillendar: Kalender terenkripsi open source untuk Windows
+    tagKillendar: Kalender terenkripsi open source untuk Windows, Linux, dan Android
     tagKillerBench: Workbench diagnosis dan perbaikan open source untuk Windows
-    tagKillerShot: Album tangkapan layar terenkripsi open source untuk Windows
+    tagKillerShot: Album tangkapan layar terenkripsi open source untuk Windows dan Linux
     linksHeading: Tautan
     linkLabelSite: Situs
     linkLabelSource: Sumber
@@ -2040,7 +2040,7 @@ pages:
       s2Body: "Jalankan killermcp-configure register dari akun Anda sendiri, tanpa sudo. Jalankan killermcp-configure unregister sebelum menghapus paket."
       s3Title: "Buka obrolan agen baru dan bertanyalah."
       s3Body: "KillerMCP menemukan utilitas KillerTools dan aplikasi Killer yang terinstal di /opt melalui satu koneksi."
-      limits: "Utilitas KillerTools, alat berkas, dan baris perintah KillerScan berfungsi di Linux. Pembuatan PDF dan alat yang memerlukan jendela persetujuan Windows, seperti penandatanganan PDF, belum tersedia di sana."
+      limits: "Utilitas KillerTools, alat berkas, dan aplikasi Killer yang memiliki baris perintah Linux, seperti KillerScan dan Killendar, berfungsi di Linux. Alat KillerNotes dan KillerShot untuk sementara memerlukan Windows, sedangkan KillerShell dan KillerBench adalah aplikasi Windows. Pembuatan PDF dari laporan dan halaman web serta penandatanganan PDF belum tersedia di Linux."
     twice:
       title: Mengapa {km} berjalan dua kali
       body: Claude Desktop memulai setiap server MCP lokal dua kali. Satu salinan melayani obrolan aplikasi itu sendiri, dan yang lain melayani sesi Claude yang memakai komputer ini dari jarak jauh. Melihat dua proses KillerMCP.exe di bawah Claude di Task Manager adalah hal yang normal. KillerMCP tidak terinstal dua kali, dan tidak ada yang perlu diperbaiki.

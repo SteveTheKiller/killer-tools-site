@@ -1913,13 +1913,13 @@ pages:
     issuesLinkText: sekcji issues
     issuesSuffix: na GitHubie. Czytam je.
     alsoTryHeading: Wypróbuj także...
-    tagKillerScan: Skaner sieci typu open source dla Windows
+    tagKillerScan: Skaner sieci typu open source dla Windows i Linuksa
     tagKillerPdf: Edytor PDF typu open source dla Windows
     tagKillerShell: Powłoka Windows typu open source dla zaawansowanych użytkowników
     tagKillerNotes: Szyfrowany notatnik typu open source dla Windows
-    tagKillendar: Szyfrowany kalendarz typu open source dla Windows
+    tagKillendar: Szyfrowany kalendarz typu open source dla Windows, Linuksa i Androida
     tagKillerBench: Otwarty zestaw narzędzi do diagnostyki i naprawy systemu Windows
-    tagKillerShot: Szyfrowany album zrzutów ekranu typu open source dla Windows
+    tagKillerShot: Szyfrowany album zrzutów ekranu typu open source dla Windows i Linuksa
     linksHeading: Linki
     linkLabelSite: Strona
     linkLabelSource: Źródło
@@ -2066,7 +2066,7 @@ pages:
       s2Body: "Uruchom killermcp-configure register z własnego konta, bez sudo. Przed usunięciem pakietu uruchom killermcp-configure unregister."
       s3Title: "Otwórz nowy czat z agentem i zadaj pytanie."
       s3Body: "KillerMCP znajduje narzędzia KillerTools i aplikacje Killer zainstalowane w /opt przez jedno połączenie."
-      limits: "Narzędzia KillerTools, narzędzia plikowe i wiersz poleceń KillerScan działają w systemie Linux. Tworzenie plików PDF i narzędzia wymagające okna zatwierdzania systemu Windows, takie jak podpisywanie PDF, nie są tam jeszcze dostępne."
+      limits: "Narzędzia KillerTools i narzędzia plikowe działają w systemie Linux, podobnie jak aplikacje Killer z wierszem poleceń dla systemu Linux, takie jak KillerScan i Killendar. Narzędzia KillerNotes i KillerShot na razie wymagają systemu Windows, a KillerShell i KillerBench to aplikacje dla systemu Windows. Tworzenie plików PDF z raportów i stron internetowych oraz podpisywanie PDF nie są jeszcze dostępne w systemie Linux."
     twice:
       title: 'Dlaczego {km} działa dwa razy'
       body: 'Claude Desktop uruchamia każdy lokalny serwer MCP dwa razy. Jedna kopia obsługuje czaty samej aplikacji, a druga obsługuje sesje Claude, które korzystają z tego komputera zdalnie. Dlatego dwa procesy KillerMCP.exe pod Claude w Menedżerze zadań to normalna sytuacja. KillerMCP nie jest zainstalowany dwa razy i nie trzeba niczego naprawiać.'

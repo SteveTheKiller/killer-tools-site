@@ -1883,13 +1883,13 @@ pages:
     issuesLinkText: section issues
     issuesSuffix: sur GitHub. Je les lis.
     alsoTryHeading: A essayer aussi...
-    tagKillerScan: Scanner réseau open source pour Windows
+    tagKillerScan: Scanner réseau open source pour Windows et Linux
     tagKillerPdf: Éditeur PDF open source pour Windows
     tagKillerShell: Shell Windows open source pour utilisateurs avancés
     tagKillerNotes: Bloc-notes chiffré open source pour Windows
-    tagKillendar: Calendrier chiffré open source pour Windows
+    tagKillendar: Calendrier chiffré open source pour Windows, Linux et Android
     tagKillerBench: Atelier de diagnostic et de réparation open source pour Windows
-    tagKillerShot: Album chiffré de captures d’écran open source pour Windows
+    tagKillerShot: Album chiffré de captures d’écran open source pour Windows et Linux
     linksHeading: Liens
     linkLabelSite: Site
     linkLabelSource: Code source
@@ -2036,7 +2036,7 @@ pages:
       s2Body: "Exécutez killermcp-configure register depuis votre propre compte, sans sudo. Exécutez killermcp-configure unregister avant de supprimer le paquet."
       s3Title: "Ouvrez une nouvelle discussion avec l'agent et posez votre question."
       s3Body: "KillerMCP trouve les utilitaires KillerTools et les applications Killer installées sous /opt via une seule connexion."
-      limits: "Les utilitaires KillerTools, les outils de fichiers et la ligne de commande de KillerScan fonctionnent sous Linux. La création de PDF et les outils qui exigent la fenêtre d'approbation de Windows, comme la signature de PDF, n'y sont pas encore disponibles."
+      limits: "Les utilitaires KillerTools et les outils de fichiers fonctionnent sous Linux, ainsi que les applications Killer dotées d'une ligne de commande Linux, comme KillerScan et Killendar. Les outils de KillerNotes et de KillerShot ont besoin de Windows pour le moment, et KillerShell et KillerBench sont des applications Windows. La création de PDF à partir de rapports et de pages web et la signature de PDF ne sont pas encore disponibles sous Linux."
     twice:
       title: 'Pourquoi {km} s''exécute deux fois'
       body: 'Claude Desktop démarre chaque serveur MCP local deux fois. Une copie sert les conversations de l''application elle-même, et l''autre sert les sessions Claude qui utilisent cet ordinateur à distance. Il est donc normal de voir deux processus KillerMCP.exe sous Claude dans le Gestionnaire des tâches. KillerMCP n''est pas installé deux fois, et il n''y a rien à corriger.'

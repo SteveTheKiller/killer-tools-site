@@ -1882,13 +1882,13 @@ pages:
     issuesLinkText: issues সেকশনে
     issuesSuffix: GitHub-এ। আমি সেগুলো পড়ি।
     alsoTryHeading: এগুলোও চেষ্টা করুন...
-    tagKillerScan: Windows-এর জন্য ওপেন-সোর্স নেটওয়ার্ক স্ক্যানার
+    tagKillerScan: Windows ও Linux-এর জন্য ওপেন-সোর্স নেটওয়ার্ক স্ক্যানার
     tagKillerPdf: Windows-এর জন্য ওপেন-সোর্স PDF এডিটর
     tagKillerShell: পাওয়ার ইউজারদের জন্য ওপেন-সোর্স Windows শেল
     tagKillerNotes: Windows-এর জন্য ওপেন-সোর্স এনক্রিপ্টেড নোটপ্যাড
-    tagKillendar: Windows-এর জন্য ওপেন-সোর্স এনক্রিপ্টেড ক্যালেন্ডার
+    tagKillendar: Windows, Linux ও Android-এর জন্য ওপেন-সোর্স এনক্রিপ্টেড ক্যালেন্ডার
     tagKillerBench: Windows-এর জন্য ওপেন-সোর্স ডায়াগনসিস ও মেরামতের ওয়ার্কবেঞ্চ
-    tagKillerShot: Windows-এর জন্য ওপেন-সোর্স এনক্রিপ্টেড স্ক্রিনশট অ্যালবাম
+    tagKillerShot: Windows ও Linux-এর জন্য ওপেন-সোর্স এনক্রিপ্টেড স্ক্রিনশট অ্যালবাম
     linksHeading: লিংক
     linkLabelSite: সাইট
     linkLabelSource: সোর্স
@@ -2035,7 +2035,7 @@ pages:
       s2Body: "নিজের অ্যাকাউন্ট থেকে sudo ছাড়া killermcp-configure register চালান। প্যাকেজ সরানোর আগে killermcp-configure unregister চালান।"
       s3Title: "এজেন্টের নতুন চ্যাট খুলুন এবং জিজ্ঞাসা করুন।"
       s3Body: "KillerMCP একটি সংযোগের মাধ্যমে KillerTools ইউটিলিটি এবং /opt-এর অধীনে ইনস্টল করা Killer অ্যাপ খুঁজে পায়।"
-      limits: "KillerTools ইউটিলিটি, ফাইল টুল এবং KillerScan-এর কমান্ড লাইন Linux-এ কাজ করে। PDF তৈরি এবং PDF স্বাক্ষরের মতো যেসব টুলে Windows-এর অনুমোদন উইন্ডো লাগে, সেগুলো সেখানে এখনও পাওয়া যায় না।"
+      limits: "KillerTools ইউটিলিটি, ফাইল টুল এবং Linux কমান্ড লাইন আছে এমন Killer অ্যাপ, যেমন KillerScan ও Killendar, Linux-এ কাজ করে। KillerNotes ও KillerShot-এর টুলগুলোর জন্য আপাতত Windows লাগে, আর KillerShell ও KillerBench হলো Windows অ্যাপ। রিপোর্ট ও ওয়েব পেজ থেকে PDF তৈরি এবং PDF স্বাক্ষর Linux-এ এখনও পাওয়া যায় না।"
     twice:
       title: '{km} কেন দুবার চলে'
       body: 'Claude Desktop প্রতিটি লোকাল MCP সার্ভার দুবার চালু করে। একটি কপি অ্যাপের নিজস্ব চ্যাট পরিচালনা করে, আর অন্যটি সেই Claude সেশনগুলো পরিচালনা করে যেগুলো এই কম্পিউটার দূর থেকে ব্যবহার করে। তাই টাস্ক ম্যানেজারে Claude-এর নিচে দুটি KillerMCP.exe প্রসেস দেখা স্বাভাবিক। KillerMCP দুবার ইনস্টল হয়নি, এবং কিছু ঠিক করার প্রয়োজন নেই।'

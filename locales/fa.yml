@@ -1913,13 +1913,13 @@ pages:
     issuesLinkText: بخش issues
     issuesSuffix: در GitHub. همه را می‌خوانم.
     alsoTryHeading: اینها را هم امتحان کنید...
-    tagKillerScan: اسکنر شبکه متن‌باز برای Windows
+    tagKillerScan: اسکنر شبکه متن‌باز برای Windows و Linux
     tagKillerPdf: ویرایشگر PDF متن‌باز برای Windows
     tagKillerShell: شل Windows متن‌باز برای کاربران حرفه‌ای
     tagKillerNotes: دفترچه یادداشت رمزنگاری‌شده متن‌باز برای Windows
-    tagKillendar: تقویم رمزنگاری‌شده متن‌باز برای Windows
+    tagKillendar: تقویم رمزنگاری‌شده متن‌باز برای Windows، Linux و Android
     tagKillerBench: میز کار متن‌باز عیب‌یابی و تعمیر برای Windows
-    tagKillerShot: آلبوم اسکرین‌شات رمزنگاری‌شده متن‌باز برای Windows
+    tagKillerShot: آلبوم اسکرین‌شات رمزنگاری‌شده متن‌باز برای Windows و Linux
     linksHeading: پیوندها
     linkLabelSite: سایت
     linkLabelSource: کد منبع
@@ -2040,7 +2040,7 @@ pages:
       s2Body: "killermcp-configure register را از حساب خودتان و بدون sudo اجرا کنید. پیش از حذف بسته، killermcp-configure unregister را اجرا کنید."
       s3Title: "یک گفت‌وگوی تازه با عامل باز کنید و بپرسید."
       s3Body: "KillerMCP ابزارهای KillerTools و برنامه‌های Killer نصب‌شده در /opt را از طریق یک اتصال پیدا می‌کند."
-      limits: "ابزارهای KillerTools، ابزارهای فایل و خط فرمان KillerScan روی Linux کار می‌کنند. ساخت PDF و ابزارهایی که به پنجره تأیید Windows نیاز دارند، مانند امضای PDF، هنوز آنجا در دسترس نیستند."
+      limits: "ابزارهای KillerTools و ابزارهای فایل روی Linux کار می‌کنند، همراه با برنامه‌های Killer که خط فرمان Linux دارند، مانند KillerScan و Killendar. ابزارهای KillerNotes و KillerShot فعلاً به Windows نیاز دارند و KillerShell و KillerBench برنامه‌های Windows هستند. ساخت PDF از گزارش‌ها و صفحه‌های وب و امضای PDF هنوز روی Linux در دسترس نیستند."
     twice:
       title: چرا {km} دو بار اجرا می‌شود
       body: Claude Desktop هر سرور MCP محلی را دو بار شروع می‌کند. یک نسخه به گفت‌وگوهای خود برنامه سرویس می‌دهد و دیگری به نشست‌های Claude که از راه دور از این رایانه استفاده می‌کنند. دیدن دو فرایند KillerMCP.exe زیر Claude در Task Manager عادی است. KillerMCP دو بار نصب نشده است و چیزی نیاز به رفع ندارد.

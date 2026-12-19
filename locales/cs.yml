@@ -1882,13 +1882,13 @@ pages:
     issuesLinkText: sekci issues
     issuesSuffix: 'na GitHubu. Čtu je.'
     alsoTryHeading: 'Vyzkoušejte také...'
-    tagKillerScan: Open-source síťový skener pro Windows
+    tagKillerScan: Open-source síťový skener pro Windows a Linux
     tagKillerPdf: Open-source editor PDF pro Windows
     tagKillerShell: Open-source Windows shell pro pokročilé uživatele
     tagKillerNotes: Open-source šifrovaný poznámkový blok pro Windows
-    tagKillendar: Open-source šifrovaný kalendář pro Windows
+    tagKillendar: Open-source šifrovaný kalendář pro Windows, Linux a Android
     tagKillerBench: Open-source nástroj pro diagnostiku a opravy Windows
-    tagKillerShot: Open-source šifrované album snímků obrazovky pro Windows
+    tagKillerShot: Open-source šifrované album snímků obrazovky pro Windows a Linux
     linksHeading: Odkazy
     linkLabelSite: Web
     linkLabelSource: 'Zdrojový kód'
@@ -2035,7 +2035,7 @@ pages:
       s2Body: "Spusťte killermcp-configure register ze svého účtu, bez sudo. Před odebráním balíčku spusťte killermcp-configure unregister."
       s3Title: "Otevřete nový chat s agentem a ptejte se."
       s3Body: "KillerMCP najde nástroje KillerTools a aplikace Killer nainstalované v /opt přes jedno připojení."
-      limits: "Nástroje KillerTools, souborové nástroje a příkazový řádek KillerScan fungují v Linuxu. Tvorba PDF a nástroje, které potřebují schvalovací okno Windows, například podepisování PDF, tam zatím nejsou k dispozici."
+      limits: "Nástroje KillerTools, souborové nástroje a aplikace Killer s příkazovým řádkem pro Linux, například KillerScan a Killendar, fungují v Linuxu. Nástroje KillerNotes a KillerShot zatím potřebují Windows a KillerShell a KillerBench jsou aplikace pro Windows. Vytváření PDF ze zpráv a webových stránek a podepisování PDF zatím v Linuxu nejsou k dispozici."
     twice:
       title: 'Proč {km} běží dvakrát'
       body: 'Claude Desktop spouští každý místní server MCP dvakrát. Jedna kopie obsluhuje chaty samotné aplikace a druhá obsluhuje relace Claude, které tento počítač používají vzdáleně. Dva procesy KillerMCP.exe pod Claude ve Správci úloh jsou proto normální. KillerMCP není nainstalován dvakrát a není potřeba nic opravovat.'

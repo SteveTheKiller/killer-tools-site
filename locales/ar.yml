@@ -1914,13 +1914,13 @@ pages:
     issuesLinkText: قسم المشكلات
     issuesSuffix: على GitHub. أنا أقرأها جميعًا.
     alsoTryHeading: جرّب أيضًا...
-    tagKillerScan: ماسح شبكات مفتوح المصدر لنظام Windows
+    tagKillerScan: ماسح شبكات مفتوح المصدر لنظامي Windows وLinux
     tagKillerPdf: محرر PDF مفتوح المصدر لنظام Windows
     tagKillerShell: صدفة Windows مفتوحة المصدر للمستخدمين المتقدمين
     tagKillerNotes: دفتر ملاحظات مشفّر مفتوح المصدر لنظام Windows
-    tagKillendar: تقويم مشفّر مفتوح المصدر لنظام Windows
+    tagKillendar: تقويم مشفّر مفتوح المصدر لأنظمة Windows وLinux وAndroid
     tagKillerBench: منصة عمل مفتوحة المصدر للتشخيص والإصلاح في نظام Windows
-    tagKillerShot: ألبوم لقطات شاشة مشفّر مفتوح المصدر لنظام Windows
+    tagKillerShot: ألبوم لقطات شاشة مشفّر مفتوح المصدر لنظامي Windows وLinux
     linksHeading: الروابط
     linkLabelSite: الموقع
     linkLabelSource: المصدر
@@ -2041,7 +2041,7 @@ pages:
       s2Body: "شغّل killermcp-configure register من حسابك الخاص، من دون sudo. شغّل killermcp-configure unregister قبل إزالة الحزمة."
       s3Title: "افتح محادثة جديدة مع الوكيل واسأل."
       s3Body: "يعثر KillerMCP على أدوات KillerTools وتطبيقات Killer المثبتة ضمن /opt عبر اتصال واحد."
-      limits: "تعمل أدوات KillerTools وأدوات الملفات وسطر أوامر KillerScan على Linux. أما إنشاء ملفات PDF والأدوات التي تحتاج إلى نافذة الموافقة في Windows، مثل توقيع PDF، فلا تتوفر هناك بعد."
+      limits: "تعمل أدوات KillerTools وأدوات الملفات على Linux، وكذلك تطبيقات Killer التي لها سطر أوامر على Linux، مثل KillerScan وKillendar. أما أدوات KillerNotes وKillerShot فتحتاج إلى Windows حاليًا، وKillerShell وKillerBench تطبيقان لنظام Windows. وإنشاء ملفات PDF من التقارير وصفحات الويب وتوقيع ملفات PDF غير متاحين على Linux بعد."
     twice:
       title: لماذا يعمل {km} مرتين
       body: يبدأ Claude Desktop كل خادم MCP محلي مرتين. تخدم إحدى النسختين محادثات التطبيق نفسه، وتخدم الأخرى جلسات Claude التي تستخدم هذا الكمبيوتر عن بُعد. رؤية عمليتين من KillerMCP.exe تحت Claude في مدير المهام أمر طبيعي. لم يتم تثبيت KillerMCP مرتين، ولا شيء يحتاج إلى إصلاح.
