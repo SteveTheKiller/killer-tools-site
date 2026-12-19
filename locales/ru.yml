@@ -2066,7 +2066,7 @@ pages:
       s2Body: "Выполните killermcp-configure register из своей учётной записи, без sudo. Перед удалением пакета выполните killermcp-configure unregister."
       s3Title: "Откройте новый чат с агентом и спрашивайте."
       s3Body: "KillerMCP находит утилиты KillerTools и приложения Killer, установленные в /opt, через одно подключение."
-      limits: "Утилиты KillerTools и файловые инструменты работают в Linux, как и приложения Killer с командной строкой для Linux, например KillerScan и Killendar. Инструменты KillerNotes и KillerShot пока требуют Windows, а KillerShell и KillerBench являются приложениями для Windows. Создание PDF из отчётов и веб-страниц и подпись PDF в Linux пока недоступны."
+      limits: "Утилиты KillerTools и файловые инструменты работают в Linux, как и приложения Killer с командной строкой для Linux, например KillerScan, Killendar и KillerNotes 2.0. Инструменты KillerShot пока требуют Windows, а KillerShell и KillerBench являются приложениями для Windows. Создание PDF из отчётов и веб-страниц и подпись PDF в Linux пока недоступны."
     twice:
       title: 'Почему {km} запущен дважды'
       body: 'Claude Desktop запускает каждый локальный MCP-сервер дважды. Одна копия обслуживает чаты самого приложения, а другая обслуживает сеансы Claude, которые используют этот компьютер удаленно. Поэтому в диспетчере задач под Claude нормально видеть два процесса KillerMCP.exe. KillerMCP не установлен дважды, и ничего исправлять не нужно.'

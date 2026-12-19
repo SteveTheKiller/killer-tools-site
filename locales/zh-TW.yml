@@ -2066,7 +2066,7 @@ pages:
       s2Body: "在你自己的帳號下執行 killermcp-configure register，不要使用 sudo。移除套件之前，請執行 killermcp-configure unregister。"
       s3Title: "開啟新的代理程式對話並提問。"
       s3Body: "KillerMCP 透過一個連線找到 KillerTools 公用程式和安裝在 /opt 下的 Killer 應用程式。"
-      limits: "KillerTools 公用程式、檔案工具，以及具有 Linux 命令列的 Killer 應用程式（如 KillerScan 和 Killendar）可在 Linux 上使用。KillerNotes 和 KillerShot 的工具目前需要 Windows，KillerShell 和 KillerBench 則是 Windows 應用程式。從報告和網頁建立 PDF 以及簽署 PDF 在 Linux 上暫不可用。"
+      limits: "KillerTools 公用程式、檔案工具，以及具有 Linux 命令列的 Killer 應用程式（如 KillerScan、Killendar 和 KillerNotes 2.0）可在 Linux 上使用。KillerShot 的工具目前需要 Windows，KillerShell 和 KillerBench 則是 Windows 應用程式。從報告和網頁建立 PDF 以及簽署 PDF 在 Linux 上暫不可用。"
     twice:
       title: '為什麼 {km} 會執行兩次'
       body: 'Claude Desktop 會將每個本機 MCP 伺服器啟動兩次。一個副本負責應用程式本身的聊天，另一個負責從遠端使用這台電腦的 Claude 工作階段。因此，在工作管理員中看到 Claude 底下有兩個 KillerMCP.exe 處理程序是正常的。KillerMCP 並沒有安裝兩次，也不需要修正任何問題。'
