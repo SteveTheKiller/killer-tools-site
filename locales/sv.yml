@@ -2040,7 +2040,7 @@ pages:
       s2Body: "Kör killermcp-configure register från ditt eget konto, utan sudo. Kör killermcp-configure unregister innan du tar bort paketet."
       s3Title: "Öppna en ny agentchatt och fråga."
       s3Body: "KillerMCP hittar KillerTools-verktygen och Killer-apparna som är installerade under /opt via en anslutning."
-      limits: "KillerTools-verktygen och filverktygen fungerar på Linux, liksom Killer-apparna som har en kommandorad för Linux, som KillerScan, Killendar och KillerNotes 2.0. Verktygen i KillerShot kräver Windows tills vidare, och KillerShell och KillerBench är Windows-appar. PDF-skapande från rapporter och webbsidor samt PDF-signering finns inte på Linux ännu."
+      limits: "KillerTools-verktygen och filverktygen fungerar på Linux, liksom Killer-apparna som har en kommandorad för Linux, som KillerScan, Killendar, KillerNotes 2.0 och KillerShot 2.0.1. KillerShell och KillerBench är Windows-appar. PDF-skapande från rapporter och webbsidor samt PDF-signering finns inte på Linux ännu."
     twice:
       title: Varför {km} körs två gånger
       body: Claude Desktop startar varje lokal MCP-server två gånger. En kopia betjänar appens egna chattar och den andra betjänar Claude-sessioner som använder datorn på distans. Det är normalt att se två KillerMCP.exe-processer under Claude i Aktivitetshanteraren. KillerMCP är inte installerat två gånger, och ingenting behöver åtgärdas.

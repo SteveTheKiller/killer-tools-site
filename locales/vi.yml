@@ -2044,7 +2044,7 @@ pages:
       s2Body: "Chạy killermcp-configure register từ tài khoản của chính bạn, không dùng sudo. Chạy killermcp-configure unregister trước khi gỡ gói."
       s3Title: "Mở một cuộc trò chuyện mới với tác nhân và đặt câu hỏi."
       s3Body: "KillerMCP tìm thấy các tiện ích KillerTools và các ứng dụng Killer cài trong /opt qua một kết nối."
-      limits: "Các tiện ích KillerTools, công cụ tệp và các ứng dụng Killer có dòng lệnh Linux, như KillerScan, Killendar và KillerNotes 2.0, hoạt động trên Linux. Công cụ của KillerShot hiện cần Windows, còn KillerShell và KillerBench là ứng dụng Windows. Việc tạo PDF từ báo cáo và trang web, cũng như ký PDF, chưa có trên Linux."
+      limits: "Các tiện ích KillerTools, công cụ tệp và các ứng dụng Killer có dòng lệnh Linux, như KillerScan, Killendar, KillerNotes 2.0 và KillerShot 2.0.1, hoạt động trên Linux. KillerShell và KillerBench là ứng dụng Windows. Việc tạo PDF từ báo cáo và trang web, cũng như ký PDF, chưa có trên Linux."
     twice:
       title: Vì sao {km} chạy hai lần
       body: Claude Desktop khởi động mỗi máy chủ MCP cục bộ hai lần. Một bản phục vụ các cuộc trò chuyện của chính ứng dụng, bản còn lại phục vụ các phiên Claude sử dụng máy tính này từ xa. Việc thấy hai tiến trình KillerMCP.exe dưới Claude trong Trình quản lý tác vụ là bình thường. KillerMCP không được cài đặt hai lần và không cần sửa gì cả.
