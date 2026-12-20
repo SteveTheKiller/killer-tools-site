@@ -2041,7 +2041,7 @@ pages:
       s2Body: "شغّل killermcp-configure register من حسابك الخاص، من دون sudo. شغّل killermcp-configure unregister قبل إزالة الحزمة."
       s3Title: "افتح محادثة جديدة مع الوكيل واسأل."
       s3Body: "يعثر KillerMCP على أدوات KillerTools وتطبيقات Killer المثبتة ضمن /opt عبر اتصال واحد."
-      limits: "تعمل أدوات KillerTools وأدوات الملفات على Linux، وكذلك تطبيقات Killer التي لها سطر أوامر على Linux، مثل KillerScan وKillendar وKillerNotes 2.0 وKillerShot 2.0.1. أما KillerShell وKillerBench فتطبيقان لنظام Windows. وإنشاء ملفات PDF من التقارير وصفحات الويب وتوقيع ملفات PDF غير متاحين على Linux بعد."
+      limits: "تعمل أدوات KillerTools وأدوات الملفات على Linux، وكذلك تطبيقات Killer التي لها سطر أوامر على Linux، مثل KillerPDF 2.0 وKillerScan وKillendar وKillerNotes 2.0 وKillerShot 2.0.1. أما KillerShell وKillerBench فتطبيقان لنظام Windows. وإنشاء ملفات PDF من التقارير وصفحات الويب وتوقيع ملفات PDF غير متاحين على Linux بعد."
     twice:
       title: لماذا يعمل {km} مرتين
       body: يبدأ Claude Desktop كل خادم MCP محلي مرتين. تخدم إحدى النسختين محادثات التطبيق نفسه، وتخدم الأخرى جلسات Claude التي تستخدم هذا الكمبيوتر عن بُعد. رؤية عمليتين من KillerMCP.exe تحت Claude في مدير المهام أمر طبيعي. لم يتم تثبيت KillerMCP مرتين، ولا شيء يحتاج إلى إصلاح.

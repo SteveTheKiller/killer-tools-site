@@ -2013,7 +2013,7 @@ pages:
       s2Body: "Führen Sie killermcp-configure register mit Ihrem eigenen Konto aus, ohne sudo. Führen Sie killermcp-configure unregister aus, bevor Sie das Paket entfernen."
       s3Title: "Öffnen Sie einen neuen Agenten-Chat und fragen Sie."
       s3Body: "KillerMCP findet die KillerTools-Dienstprogramme und die unter /opt installierten Killer-Apps über eine Verbindung."
-      limits: "Die KillerTools-Dienstprogramme und die Dateitools funktionieren unter Linux, ebenso die Killer-Apps mit einer Linux-Kommandozeile, etwa KillerScan, Killendar, KillerNotes 2.0 und KillerShot 2.0.1. KillerShell und KillerBench sind Windows-Apps. Das Erstellen von PDFs aus Berichten und Webseiten sowie das Signieren von PDFs sind unter Linux noch nicht verfügbar."
+      limits: "Die KillerTools-Dienstprogramme und die Dateitools funktionieren unter Linux, ebenso die Killer-Apps mit einer Linux-Kommandozeile, etwa KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 und KillerShot 2.0.1. KillerShell und KillerBench sind Windows-Apps. Das Erstellen von PDFs aus Berichten und Webseiten sowie das Signieren von PDFs sind unter Linux noch nicht verfügbar."
     twice:
       title: Warum {km} zweimal läuft
       body: Claude Desktop startet jeden lokalen MCP-Server zweimal. Eine Kopie bedient die Chats der App selbst, die andere bedient Claude-Sitzungen, die diesen Computer aus der Ferne nutzen. Zwei KillerMCP.exe-Prozesse unter Claude im Task-Manager zu sehen ist normal. KillerMCP ist nicht doppelt installiert, und es muss nichts repariert werden.

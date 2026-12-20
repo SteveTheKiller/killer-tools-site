@@ -2040,7 +2040,7 @@ pages:
       s2Body: "अपने खाते से sudo के बिना killermcp-configure register चलाएँ। पैकेज हटाने से पहले killermcp-configure unregister चलाएँ।"
       s3Title: "एजेंट की नई चैट खोलें और पूछें।"
       s3Body: "KillerMCP एक कनेक्शन से KillerTools यूटिलिटी और /opt के अंतर्गत इंस्टॉल किए गए Killer ऐप्स ढूँढ लेता है।"
-      limits: "KillerTools यूटिलिटी, फ़ाइल टूल और Linux कमांड लाइन वाले Killer ऐप, जैसे KillerScan, Killendar, KillerNotes 2.0 और KillerShot 2.0.1, Linux पर काम करते हैं। KillerShell और KillerBench Windows ऐप हैं। रिपोर्ट और वेब पेज से PDF बनाना और PDF पर हस्ताक्षर करना Linux पर अभी उपलब्ध नहीं है।"
+      limits: "KillerTools यूटिलिटी, फ़ाइल टूल और Linux कमांड लाइन वाले Killer ऐप, जैसे KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 और KillerShot 2.0.1, Linux पर काम करते हैं। KillerShell और KillerBench Windows ऐप हैं। रिपोर्ट और वेब पेज से PDF बनाना और PDF पर हस्ताक्षर करना Linux पर अभी उपलब्ध नहीं है।"
     twice:
       title: '{km} दो बार क्यों चलता है'
       body: Claude Desktop हर लोकल MCP सर्वर को दो बार शुरू करता है। एक प्रति ऐप की अपनी चैट को सेवा देती है, और दूसरी उन Claude सेशन को जो इस कंप्यूटर का रिमोट रूप से उपयोग करते हैं। Task Manager में Claude के अंतर्गत दो KillerMCP.exe प्रोसेस दिखना सामान्य है। KillerMCP दो बार इंस्टॉल नहीं है, और कुछ भी ठीक करने की ज़रूरत नहीं है।

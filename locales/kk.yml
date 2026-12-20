@@ -2066,7 +2066,7 @@ pages:
       s2Body: "killermcp-configure register пәрменін өз тіркелгіңізден, sudo қолданбай орындаңыз. Пакетті жою алдында killermcp-configure unregister пәрменін орындаңыз."
       s3Title: "Агентпен жаңа чат ашып, сұраңыз."
       s3Body: "KillerMCP бір қосылым арқылы KillerTools утилиталарын және /opt астына орнатылған Killer қолданбаларын табады."
-      limits: "KillerTools утилиталары, файл құралдары және KillerScan, Killendar, KillerNotes 2.0 және KillerShot 2.0.1 сияқты Linux пәрмен жолы бар Killer қолданбалары Linux жүйесінде жұмыс істейді. KillerShell және KillerBench Windows қолданбалары болып табылады. Есептер мен веб-беттерден PDF жасау және PDF қол қою Linux жүйесінде әлі қолжетімді емес."
+      limits: "KillerTools утилиталары, файл құралдары және KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 және KillerShot 2.0.1 сияқты Linux пәрмен жолы бар Killer қолданбалары Linux жүйесінде жұмыс істейді. KillerShell және KillerBench Windows қолданбалары болып табылады. Есептер мен веб-беттерден PDF жасау және PDF қол қою Linux жүйесінде әлі қолжетімді емес."
     twice:
       title: '{km} неге екі рет іске қосылады'
       body: 'Claude Desktop әр жергілікті MCP серверін екі рет іске қосады. Бір көшірмесі қолданбаның өз чаттарына қызмет етеді, ал екіншісі осы компьютерді қашықтан пайдаланатын Claude сеанстарына қызмет етеді. Сондықтан Тапсырмалар диспетчерінде Claude астында екі KillerMCP.exe процесін көру қалыпты жағдай. KillerMCP екі рет орнатылмаған және ештеңені түзетудің қажеті жоқ.'

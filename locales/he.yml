@@ -2040,7 +2040,7 @@ pages:
       s2Body: "הריצו killermcp-configure register מהחשבון שלכם, בלי sudo. הריצו killermcp-configure unregister לפני הסרת החבילה."
       s3Title: "פתחו שיחה חדשה עם הסוכן ושאלו."
       s3Body: "KillerMCP מוצא את כלי KillerTools ואת אפליקציות Killer המותקנות תחת /opt דרך חיבור אחד."
-      limits: "כלי KillerTools, כלי הקבצים ואפליקציות Killer שיש להן שורת פקודה ב-Linux, כמו KillerScan, Killendar, KillerNotes 2.0 ו-KillerShot 2.0.1, פועלים ב-Linux. KillerShell ו-KillerBench הן אפליקציות Windows. יצירת PDF מדוחות ומדפי אינטרנט וחתימה על PDF עדיין אינם זמינים ב-Linux."
+      limits: "כלי KillerTools, כלי הקבצים ואפליקציות Killer שיש להן שורת פקודה ב-Linux, כמו KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 ו-KillerShot 2.0.1, פועלים ב-Linux. KillerShell ו-KillerBench הן אפליקציות Windows. יצירת PDF מדוחות ומדפי אינטרנט וחתימה על PDF עדיין אינם זמינים ב-Linux."
     twice:
       title: למה {km} רץ פעמיים
       body: Claude Desktop מפעיל כל שרת MCP מקומי פעמיים. עותק אחד משרת את הצ'אטים של היישום עצמו, והשני משרת סשנים של Claude שמשתמשים במחשב הזה מרחוק. זה תקין לראות שני תהליכי KillerMCP.exe תחת Claude במנהל המשימות. KillerMCP לא מותקן פעמיים, ואין צורך לתקן שום דבר.
