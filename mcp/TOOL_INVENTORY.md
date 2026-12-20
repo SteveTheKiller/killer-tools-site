@@ -12,7 +12,7 @@ The local stdio server includes all 74 Worker operations and 21 additional opera
 
 ## Unregistered directories
 
-These directories are not listed on the live site's tool menu and are outside the 81-tool target: `basic-auth-generator`, `ipv4-address-converter`, `mime-types`, `service-tag-lookup`, `text-to-unicode`.
+These directories are not listed on the live site's tool menu and are outside the 82-tool target: `basic-auth-generator`, `ipv4-address-converter`, `mime-types`, `service-tag-lookup`, `text-to-unicode`.
 
 ## Desktop product links
 
