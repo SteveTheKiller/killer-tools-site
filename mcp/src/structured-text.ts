@@ -5,7 +5,7 @@ import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import { z } from 'zod';
 import { formatJson } from '../../src/tools/json-viewer/json.models';
 import { convertToml } from '../../src/tools/toml-converter/toml-converter.service';
-import { formatYaml } from '../../src/tools/yaml-viewer/yaml-models';
+import { formatYaml, indentSizeMessage, maxIndentSize, minIndentSize } from '../../src/tools/yaml-viewer/yaml-models';
 
 const inputText = z.string().min(1).max(4096);
 const maxOutputLength = 16384;
@@ -41,7 +41,7 @@ export function registerStructuredText(server: McpServer) {
     description: 'Prettify YAML with optional key sorting using KillerTools YAML Viewer.',
     inputSchema: {
       text: inputText,
-      indentSize: z.number().int().min(1).max(10).default(2),
+      indentSize: z.number(indentSizeMessage).int(indentSizeMessage).min(minIndentSize, indentSizeMessage).max(maxIndentSize, indentSizeMessage).default(2),
       sortKeys: z.boolean().default(false),
     },
   }, async ({ text, indentSize, sortKeys }) => {

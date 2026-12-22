@@ -29,6 +29,7 @@ All notable changes to this project will be documented in this file. See [standa
 - M365 SKU Decoder adds 55 licenses, including the no-Teams suites, Teams Premium, calling plans, Copilot Studio and Power Automate.
 - MAC Address Lookup uses the current IEEE registry.
 - TOML Converter writes dates and times as the TOML has them, keeping the time zone offset, and accepts them without an offset in arrays, inline tables and before another line. It also accepts comments in files with Windows line endings.
+- YAML Prettify keeps multi-line text that starts with spaces unchanged at every indent size, and offers sizes 2 to 9.
 
 ### Interface
 

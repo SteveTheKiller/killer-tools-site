@@ -4,7 +4,7 @@ import yaml from 'yaml';
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
 import { useValidation } from '@/composable/validation';
 import { withDefaultOnError } from '@/utils/defaults';
-import { formatYaml } from './yaml-models';
+import { formatYaml, maxIndentSize, minIndentSize, toIndentSize } from './yaml-models';
 
 const { t } = useI18n();
 
@@ -12,6 +12,7 @@ const inputElement = ref<HTMLElement>();
 
 const rawYaml = useStorage('yaml-prettify:raw-yaml', '');
 const indentSize = useStorage('yaml-prettify:indent-size', 2);
+indentSize.value = toIndentSize(indentSize.value);
 const sortKeys = useStorage('yaml-prettify:sort-keys', false);
 
 const cleanYaml = computed(() => withDefaultOnError(() => formatYaml({ rawYaml, indentSize, sortKeys }), ''));
@@ -37,11 +38,11 @@ const rawYamlValidation = useValidation({
       <div class="yv-control">
         <span class="yv-control-label">{{ t('tools.yaml-viewer.ui.indentSize') }}</span>
         <div class="yv-stepper">
-          <button class="yv-step-btn" :disabled="indentSize <= 1" @click="indentSize = Math.max(1, indentSize - 1)">
+          <button class="yv-step-btn" :disabled="indentSize <= minIndentSize" @click="indentSize = toIndentSize(indentSize - 1)">
             −
           </button>
           <span class="yv-step-val">{{ indentSize }}</span>
-          <button class="yv-step-btn" :disabled="indentSize >= 10" @click="indentSize = Math.min(10, indentSize + 1)">
+          <button class="yv-step-btn" :disabled="indentSize >= maxIndentSize" @click="indentSize = toIndentSize(indentSize + 1)">
             +
           </button>
         </div>
