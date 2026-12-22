@@ -96,8 +96,7 @@ describe('toml-converter', () => {
       table: { last: expected },
     };
     expect(JSON.parse(convertToml(toml, 'json'))).toEqual(result);
-    // The package refuses a comment before a Windows line ending.
-    expect(JSON.parse(convertToml(toml.replace(/ ?#.*/g, '').replace(/\n/g, '\r\n'), 'json'))).toEqual(result);
+    expect(JSON.parse(convertToml(toml.replace(/\n/g, '\r\n'), 'json'))).toEqual(result);
     expect(convertToml(`a = [${written}]\nb = ${written}\n`, 'yaml')).toBe(`a:\n  - ${expected}\nb: ${expected}\n`);
   });
 
@@ -121,6 +120,45 @@ describe('toml-converter', () => {
       '1982-05-27': { at: '07:32:00' },
       'b': { '1983-05-27': [{ at: '07:32:00' }] },
     });
+  });
+
+  it('accepts comments before Windows line endings, also mixed with plain ones', () => {
+    const toml = [
+      '# own line\r\n',
+      '#\r\n',
+      'a = 1 # after a value\r\n',
+      'b = 07:32:00 # after a time\r\n',
+      'c = [ # in an array\r\n',
+      '  1, # one\n',
+      '  2 # two\r\n',
+      ']\r\n',
+      '# plain ending\n',
+      'd = "# not a comment"\r\n',
+      '[table] # after a table name\r\n',
+      'e = { f = 1 } # after an inline table\n',
+      '# last\r\n',
+    ].join('');
+    expect(JSON.parse(convertToml(toml, 'json')))
+      .toEqual({ a: 1, b: '07:32:00', c: [1, 2], d: '# not a comment', table: { e: { f: 1 } } });
+    expect(convertToml('a = 1 # note\r\nb = 2\r\n', 'yaml')).toBe('a: 1\nb: 2\n');
+  });
+
+  it('keeps line endings inside multi-line strings as written', () => {
+    const toml = [
+      'a = """\r\none # not a comment\r\ntwo\nthree""" # note\r\n',
+      'b = \'\'\'\r\none # not a comment\r\ntwo\nthree\r\n\'\'\' # note\r\n',
+      'c = """one \\\r\n  two""" # note\r\n',
+    ].join('');
+    expect(JSON.parse(convertToml(toml, 'json'))).toEqual({
+      a: 'one # not a comment\r\ntwo\nthree',
+      b: 'one # not a comment\r\ntwo\nthree\r\n',
+      c: 'one two',
+    });
+    expect(convertToml(toml, 'yaml')).toBe([
+      'a: "one # not a comment\\r\\ntwo\\nthree"',
+      'b: "one # not a comment\\r\\ntwo\\nthree\\r\\n"',
+      'c: one two\n',
+    ].join('\n'));
   });
 
   it('leaves a date that does not exist rolled over as before', () => {
@@ -160,6 +198,9 @@ describe('toml-converter', () => {
     '07:32:00 = 1',
     '1979-05-27',
     'a = 07:32:00\na = 07:32:00',
+    '# a return\rinside\r\na = 1',
+    'a = 1 # two returns\r\r\nb = 2',
+    'a = 1 # a return at the end\r',
   ])('refuses %s', (toml) => {
     expect(() => convertToml(toml, 'json')).toThrow();
   });

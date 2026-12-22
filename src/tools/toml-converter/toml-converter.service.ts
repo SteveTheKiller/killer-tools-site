@@ -4,7 +4,7 @@ import { stringify as stringifyYaml } from 'yaml';
 // Strings, comments, the marks that tell a key from a value, dates and times, then any other word.
 // Strings and comments are matched whole, so a date inside one is never taken for a value. A string
 // that never closes still matches once, or every quote in it would start another scan to the end.
-const tokens = /"""(?:\\[\s\S]|[^\\])*?(?:"{3,5}|\\?$)|'''[\s\S]*?(?:'{3,5}|$)|"(?:\\.|[^"\\\n])*"?|'[^'\n]*'?|#[^\n]*|[=[\]{},\n]|(\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?)?|\d\d:\d\d:\d\d(?:\.\d+)?)|[\w.:+-]+/g;
+const tokens = /"""(?:\\[\s\S]|[^\\])*?(?:"{3,5}|\\?$)|'''[\s\S]*?(?:'{3,5}|$)|"(?:\\.|[^"\\\n])*"?|'[^'\n]*'?|(#[^\n]*)\r(?=\n)|#[^\n]*|[=[\]{},\n]|(\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)?)?|\d\d:\d\d:\d\d(?:\.\d+)?)|[\w.:+-]+/g;
 
 export function convertToml(text: string, to: 'json' | 'yaml') {
   const value = parseToml(text);
@@ -17,7 +17,10 @@ export function parseToml(text: string): unknown {
   const written: (string | Date)[] = [];
   const open: string[] = [];
   let inValue = false;
-  const marked = text.replace(tokens, (token, date?: string) => {
+  const marked = text.replace(tokens, (token, comment?: string, date?: string) => {
+    if (comment) {
+      return comment; // The package refuses a comment that ends in a Windows line ending.
+    }
     if (date) {
       const result = inValue ? readDate(date) : undefined;
       return result === undefined ? token : new Date(written.push(result) - 1).toISOString();

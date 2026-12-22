@@ -28,7 +28,7 @@ All notable changes to this project will be documented in this file. See [standa
 - HTTP Status Codes adds the AWS load balancer codes 460, 463, 464, 561 and 562.
 - M365 SKU Decoder adds 55 licenses, including the no-Teams suites, Teams Premium, calling plans, Copilot Studio and Power Automate.
 - MAC Address Lookup uses the current IEEE registry.
-- TOML Converter writes dates and times as the TOML has them, keeping the time zone offset, and accepts them without an offset in arrays, inline tables and before another line.
+- TOML Converter writes dates and times as the TOML has them, keeping the time zone offset, and accepts them without an offset in arrays, inline tables and before another line. It also accepts comments in files with Windows line endings.
 
 ### Interface
 
