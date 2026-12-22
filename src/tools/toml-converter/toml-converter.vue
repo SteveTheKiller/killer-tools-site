@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { Check, Copy } from '@vicons/tabler';
 import { parse as parseToml } from 'iarna-toml-esm';
-import { stringify as stringifyYaml } from 'yaml';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
+import { convertToml } from './toml-converter.service';
 
 const { t } = useI18n();
 
@@ -25,13 +25,7 @@ const output = computed(() => {
   if (!isValid.value) {
     return '';
   }
-  return withDefaultOnError(() => {
-    const obj = parseToml(input.value);
-    if (outputFormat.value === 'json') {
-      return JSON.stringify(obj, null, 2);
-    }
-    return stringifyYaml(obj);
-  }, '');
+  return withDefaultOnError(() => convertToml(input.value, outputFormat.value), '');
 });
 
 function copyOutput() {

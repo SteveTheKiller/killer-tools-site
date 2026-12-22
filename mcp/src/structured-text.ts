@@ -1,9 +1,10 @@
 import type { McpServer } from '@modelcontextprotocol/server';
-import { parse as parseToml, stringify as stringifyToml } from 'iarna-toml-esm';
+import { stringify as stringifyToml } from 'iarna-toml-esm';
 import JSON5 from 'json5';
 import { parse as parseYaml, stringify as stringifyYaml } from 'yaml';
 import { z } from 'zod';
 import { formatJson } from '../../src/tools/json-viewer/json.models';
+import { convertToml } from '../../src/tools/toml-converter/toml-converter.service';
 import { formatYaml } from '../../src/tools/yaml-viewer/yaml-models';
 
 const inputText = z.string().min(1).max(4096);
@@ -83,8 +84,7 @@ export function registerStructuredText(server: McpServer) {
     inputSchema: { text: inputText, to: z.enum(['json', 'yaml']) },
   }, async ({ text, to }) => {
     try {
-      const value = parseToml(text);
-      return output(to === 'json' ? JSON.stringify(value, null, 2) : stringifyYaml(value));
+      return output(convertToml(text, to));
     }
     catch { return invalid(); }
   });

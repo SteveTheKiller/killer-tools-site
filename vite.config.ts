@@ -203,6 +203,8 @@ export default defineConfig({
   },
   test: {
     exclude: [...configDefaults.exclude, '**/*.e2e.spec.ts'],
+    // Its ES modules use .js names in a CommonJS package, which Node refuses to load.
+    server: { deps: { inline: ['iarna-toml-esm'] } },
   },
   server: {
     host: true,
