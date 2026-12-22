@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { Check, Copy } from '@vicons/tabler';
-import { parse as parseToml } from 'iarna-toml-esm';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
-import { convertToml } from './toml-converter.service';
+import { convertToml, parseToml } from './toml-converter.service';
 
 const { t } = useI18n();
 

@@ -65,18 +65,101 @@ describe('toml-converter', () => {
     });
   });
 
-  it('writes dates and times without an offset as before', () => {
-    expect(JSON.parse(convertToml('a = 1979-05-27T07:32:00\nb = 1979-05-27\nc = 1979-05-27T00:32:00-07:00\nd = 07:32:00', 'json')))
-      .toEqual({ a: '1979-05-27T07:32:00.000', b: '1979-05-27', c: '1979-05-27T00:32:00-07:00', d: '07:32:00.000' });
+  it.each([
+    ['1979-05-27', '1979-05-27'],
+    ['0001-01-01', '0001-01-01'],
+    ['1979-05-27T07:32:00', '1979-05-27T07:32:00'],
+    ['1979-05-27 07:32:00.120', '1979-05-27T07:32:00.120'],
+    ['07:32:00', '07:32:00'],
+    ['07:32:00.123456789', '07:32:00.1234567'],
+  ])('writes %s without an offset anywhere a value can go', (written, expected) => {
+    const toml = [
+      `plain = ${written}`,
+      `commented = ${written}# note`,
+      `list = [${written}]`,
+      `lists = [[${written},${written}],`,
+      `[${written} , ${written},],`,
+      '[',
+      `${written} # note ]`,
+      `, ${written}`,
+      ']]',
+      `inline = {a=${written},b=${written} ,c={d=[${written}]}}`,
+      '[table]',
+      `last = ${written}`,
+    ].join('\n');
+    const result = {
+      plain: expected,
+      commented: expected,
+      list: [expected],
+      lists: [[expected, expected], [expected, expected], [expected, expected]],
+      inline: { a: expected, b: expected, c: { d: [expected] } },
+      table: { last: expected },
+    };
+    expect(JSON.parse(convertToml(toml, 'json'))).toEqual(result);
+    // The package refuses a comment before a Windows line ending.
+    expect(JSON.parse(convertToml(toml.replace(/ ?#.*/g, '').replace(/\n/g, '\r\n'), 'json'))).toEqual(result);
+    expect(convertToml(`a = [${written}]\nb = ${written}\n`, 'yaml')).toBe(`a:\n  - ${expected}\nb: ${expected}\n`);
+  });
+
+  it('leaves keys, table names, strings and comments that look like dates alone', () => {
+    const toml = [
+      '# 07:32:00 [ { "',
+      '1979-05-27 = 1980-05-27',
+      'a.1979-05-27.b = [1980-05-27] # = 1979-05-27',
+      'inline = { 1979-05-27 = 07:32:00, 1981-05-27 = "07:32:00" }',
+      'text = ["1979-05-27, 07:32:00", \'[1979-05-27\', "\\"1979-05-27"]',
+      '[1982-05-27]',
+      'at = 07:32:00',
+      '[[b.1983-05-27]]',
+      'at = 07:32:00',
+    ].join('\n');
+    expect(JSON.parse(convertToml(toml, 'json'))).toEqual({
+      '1979-05-27': '1980-05-27',
+      'a': { '1979-05-27': { b: ['1980-05-27'] } },
+      'inline': { '1979-05-27': '07:32:00', '1981-05-27': '07:32:00' },
+      'text': ['1979-05-27, 07:32:00', '[1979-05-27', '"1979-05-27'],
+      '1982-05-27': { at: '07:32:00' },
+      'b': { '1983-05-27': [{ at: '07:32:00' }] },
+    });
   });
 
   it('leaves a date that does not exist rolled over as before', () => {
     expect(convertToml('d = 1979-02-30T00:32:00+01:00', 'json')).toBe('{\n  "d": "1979-03-01T23:32:00.000Z"\n}');
+    expect(convertToml('d = 1979-02-30', 'json')).toBe('{\n  "d": "1979-03-02"\n}');
   });
+
+  it.each([
+    ['basic', `a = "${'\\"'.repeat(100_000)}`],
+    ['multi-line', 'a = """\n'.concat('\\"""\n'.repeat(40_000))],
+    ['literal', `a = '''${'\'\n'.repeat(100_000)}`],
+  ])('refuses a long %s string that never closes without stalling', (_, toml) => {
+    expect(() => convertToml(toml, 'json')).toThrow();
+  }, 1000);
 
   it.each([
     'a = 1979-13-45T00:32:00-07:00',
     'a = "1979-05-27T00:32:00-07:00',
+    'a = [1979-02-30]',
+    'a = [1979-13-45]',
+    'a = 25:00:00',
+    'a = 11979-05-27',
+    'a = +1979-05-27',
+    'a = x1979-05-27',
+    'a = 1979-05-27x',
+    'a = 1979-05-27 1980-05-27',
+    'a = 1979-05-27 b = 1',
+    'a = 1979-05-27T07:32',
+    'a = 1979-05-27T07:32:00.',
+    'a = 1979-05-27T07:32:00+0700',
+    'a = [1979-05-27',
+    'a = [1979-05-27]]',
+    'a = [1979-05-27 1980-05-27]',
+    'a = { b = 1979-05-27',
+    'a = { 1979-05-27 }',
+    'a = 07:32:00 07:32:00',
+    '07:32:00 = 1',
+    '1979-05-27',
+    'a = 07:32:00\na = 07:32:00',
   ])('refuses %s', (toml) => {
     expect(() => convertToml(toml, 'json')).toThrow();
   });
