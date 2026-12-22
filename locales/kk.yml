@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: Негізделген
     itToolsFork: IT-Tools (форк)
   mcp:
+    tabs:
+      install: Орнату
+      tools: Ол не істей алады
+      privacy: Қауіпсіздік және шектеулер
+      architecture: Ол қалай жұмыс істейді
+    limitsTitle: Ағымдағы шектеулер
+    find:
+      title: Агентіңіз құралдарды қалай табады
+      body: "Агентіңіз құралдардың қысқа тізімінен бастайды. Солардың көмегімен қалғандарын іздейді, қажет топтарды жүктейді немесе құралды тікелей іске қосады. Барлық құрал басынан тізімде болуы үшін KillerMCP үшін {env} мәнін орнатыңыз."
     copy:
       copying: Көшірілуде...
       copied: '{label} көшірілді'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: KillerMCP Setup файлын жүктеп алып, іске қосыңыз.
       s1Body: 'Орнатушы .NET 10 орындалу ортасының бар-жоғын тексереді және ол жоқ болса, Microsoft жүктеу бетін ашады. Орнатушыға Open Source Developer Stephen Riley қол қойған және ол GitHub Releases арқылы жарияланған.'
       s2Title: Орнату бағдарламасына агентіңізді қосуға рұқсат беріңіз.
-      s2Body: Ол ортақ орындалу ортасын орнатады және табылған жағдайда KillerMCP-ті Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI және Windsurf-пен тіркейді.
+      s2Body: Ол ортақ орындалу ортасын орнатады және табылған жағдайда KillerMCP-ті Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity және Windsurf-пен тіркейді.
       s3Title: Жаңа агент чатын ашып, сұраңыз.
       s3Body: KillerMCP бір қосылым арқылы қолжетімді KillerTools және орнатылған қолданба пәрмендерін анықтайды.
     hostedTitle: Орнатпай қосылу
-    hostedBody: "Жария Cloudflare сервері HTTP қосылымы арқылы веб үшін қауіпсіз 64 KillerTools утилитасын ұсынады. Ол файлдарыңызды немесе орнатылған Killer қолданбаларын көре алмайды. Қалған 17 KillerTools утилитасы мен жұмыс үстелі қолданбаларының барлық пәрмендері орнатылған KillerMCP-ді қажет етеді."
+    hostedBody: "Жария Cloudflare сервері HTTP қосылымы арқылы веб үшін қауіпсіз 64 KillerTools утилитасын ұсынады. Ол файлдарыңызды немесе орнатылған Killer қолданбаларын көре алмайды. KillerMCP ішіндегі қалған 17 утилита мен жұмыс үстелі қолданбаларының барлық пәрмендері орнатылған KillerMCP-ді қажет етеді."
     actions:
       cursor: Cursor-ға қосу
       vscode: VS Code-қа қосу

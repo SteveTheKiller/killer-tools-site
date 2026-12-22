@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: 基於
     itToolsFork: IT-Tools（分支）
   mcp:
+    tabs:
+      install: 安裝
+      tools: 它能做什麼
+      privacy: 安全與限制
+      architecture: 它是如何運作的
+    limitsTitle: 目前限制
+    find:
+      title: 您的代理程式如何找到工具
+      body: "您的代理程式從一份簡短的工具清單開始。它用這些工具搜尋其他工具、載入所需的群組，或直接執行某個工具。若要從一開始就列出所有工具，請為 KillerMCP 設定 {env}。"
     copy:
       copying: 正在複製...
       copied: 已複製{label}
@@ -1959,11 +1968,11 @@ pages:
       s1Title: 下載並執行 KillerMCP 安裝程式。
       s1Body: '安裝程式會檢查是否有 .NET 10 執行環境，若缺少則開啟 Microsoft 的下載頁面。此安裝程式由開放原始碼開發者 Stephen Riley 簽署，並透過 GitHub Releases 發布。'
       s2Title: 讓安裝程式為你連接代理。
-      s2Body: 它會安裝共用執行環境，並在偵測到 Codex、Claude Code、Claude Desktop、Cursor、GitHub Copilot、Gemini CLI 和 Windsurf 時，將 KillerMCP 註冊到其中。
+      s2Body: 它會安裝共用執行環境，並在偵測到 Codex、Claude Code、Claude Desktop、Cursor、GitHub Copilot、Gemini CLI、Antigravity 和 Windsurf 時，將 KillerMCP 註冊到其中。
       s3Title: 開啟一個新的代理對話並直接提問。
       s3Body: KillerMCP 透過單一連線找出可用的 KillerTools 命令和已安裝應用程式的命令。
     hostedTitle: 無須安裝即可連線
-    hostedBody: "公用 Cloudflare 伺服器透過 HTTP 連線提供 64 個對網頁安全的 KillerTools 公用程式。它看不到你的檔案和已安裝的 Killer 應用程式。其餘 17 個 KillerTools 公用程式和所有桌面應用程式指令都需要已安裝的 KillerMCP。"
+    hostedBody: "公用 Cloudflare 伺服器透過 HTTP 連線提供 64 個對網頁安全的 KillerTools 公用程式。它看不到你的檔案和已安裝的 Killer 應用程式。KillerMCP 中的其餘 17 個公用程式和所有桌面應用程式指令都需要已安裝的 KillerMCP。"
     actions:
       cursor: 新增到 Cursor
       vscode: 新增到 VS Code

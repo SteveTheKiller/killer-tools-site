@@ -1900,6 +1900,15 @@ pages:
     linkLabelBuiltOn: Construit sur
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Installer
+      tools: Ce qu'il peut faire
+      privacy: Sécurité et limites
+      architecture: Comment ça marche
+    limitsTitle: Limites actuelles
+    find:
+      title: Comment votre agent trouve les outils
+      body: "Votre agent commence avec une courte liste d'outils. Il s'en sert pour chercher les autres, charger les groupes dont il a besoin ou exécuter un outil directement. Pour lister tous les outils dès le départ, définissez {env} pour KillerMCP."
     copy:
       copying: Copie en cours...
       copied: '{label} copié'
@@ -1929,11 +1938,11 @@ pages:
       s1Title: Téléchargez et exécutez le programme d'installation KillerMCP.
       s1Body: 'L''installation vérifie la présence du runtime .NET 10 et ouvre la page de téléchargement de Microsoft s''il est absent. L''installateur est signé par le développeur open source Stephen Riley et publié via GitHub Releases.'
       s2Title: Laissez le programme d'installation connecter votre agent.
-      s2Body: Il installe l'environnement d'exécution partagé et enregistre KillerMCP auprès de Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI et Windsurf lorsqu'ils sont détectés.
+      s2Body: Il installe l'environnement d'exécution partagé et enregistre KillerMCP auprès de Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity et Windsurf lorsqu'ils sont détectés.
       s3Title: Ouvrez une nouvelle conversation avec votre agent et posez votre demande.
       s3Body: KillerMCP détecte les utilitaires KillerTools et les commandes des applications installées disponibles via une seule connexion.
     hostedTitle: Connectez-vous sans installation
-    hostedBody: "Le serveur Cloudflare public propose 64 utilitaires KillerTools adaptés au web via une connexion HTTP. Il ne voit ni vos fichiers ni les applications Killer installées. Les 17 autres utilitaires KillerTools et toutes les commandes des applications de bureau exigent KillerMCP installé."
+    hostedBody: "Le serveur Cloudflare public propose 64 utilitaires KillerTools adaptés au web via une connexion HTTP. Il ne voit ni vos fichiers ni les applications Killer installées. Les 17 autres utilitaires de KillerMCP et toutes les commandes des applications de bureau exigent KillerMCP installé."
     actions:
       cursor: Ajouter à Cursor
       vscode: Ajouter à VS Code

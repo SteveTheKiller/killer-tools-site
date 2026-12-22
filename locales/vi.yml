@@ -1934,6 +1934,15 @@ pages:
     linkLabelBuiltOn: Xây dựng trên nền
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Cài đặt
+      tools: Nó có thể làm gì
+      privacy: An toàn và giới hạn
+      architecture: Nó hoạt động như thế nào
+    limitsTitle: Giới hạn hiện tại
+    find:
+      title: Cách tác nhân tìm công cụ
+      body: "Tác nhân bắt đầu với một danh sách công cụ ngắn. Tác nhân dùng chúng để tìm các công cụ khác, tải những nhóm cần thiết hoặc chạy trực tiếp một công cụ. Để liệt kê mọi công cụ ngay từ đầu, hãy đặt {env} cho KillerMCP."
     copy:
       copying: Đang sao chép...
       copied: Đã sao chép {label}
@@ -1963,11 +1972,11 @@ pages:
       s1Title: Tải xuống và chạy trình cài đặt KillerMCP Setup.
       s1Body: 'Trình thiết lập kiểm tra môi trường chạy .NET 10 và mở trang tải xuống của Microsoft nếu thiếu. Trình cài đặt được ký bởi nhà phát triển mã nguồn mở Stephen Riley và phát hành qua GitHub Releases.'
       s2Title: Để trình cài đặt kết nối agent của bạn.
-      s2Body: Nó cài đặt runtime dùng chung và đăng ký KillerMCP với Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI và Windsurf khi tìm thấy.
+      s2Body: Nó cài đặt runtime dùng chung và đăng ký KillerMCP với Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity và Windsurf khi tìm thấy.
       s3Title: Mở một cuộc trò chuyện agent mới và hỏi.
       s3Body: KillerMCP tìm các lệnh KillerTools và ứng dụng đã cài đặt đang có sẵn qua một kết nối duy nhất.
     hostedTitle: Kết nối mà không cần cài đặt
-    hostedBody: "Máy chủ Cloudflare công khai cung cấp 64 tiện ích KillerTools an toàn cho web qua kết nối HTTP. Máy chủ này không thể thấy tệp của bạn hay các ứng dụng Killer đã cài. 17 tiện ích KillerTools còn lại và mọi lệnh của ứng dụng máy tính cần có KillerMCP đã cài."
+    hostedBody: "Máy chủ Cloudflare công khai cung cấp 64 tiện ích KillerTools an toàn cho web qua kết nối HTTP. Máy chủ này không thể thấy tệp của bạn hay các ứng dụng Killer đã cài. 17 tiện ích còn lại trong KillerMCP và mọi lệnh của ứng dụng máy tính cần có KillerMCP đã cài."
     actions:
       cursor: Thêm vào Cursor
       vscode: Thêm vào VS Code

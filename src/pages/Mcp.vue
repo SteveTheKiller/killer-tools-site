@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
+import { useRoute, useRouter } from 'vue-router';
 
 const endpoint = 'https://mcp.killertools.net';
 const codexCommand = `codex mcp add killertools --url ${endpoint}`;
@@ -100,6 +101,75 @@ async function copyAndOpenClaude() {
   }
 }
 
+// Every panel stays in the page, so a link to any section inside one can open its tab.
+const tabs = ['install', 'tools', 'privacy', 'architecture'] as const;
+type TabId = typeof tabs[number];
+const appPrompts = [
+  { name: 'KillerPDF', url: 'https://killerpdf.net/mcp', keys: ['pdf1', 'pdf3'] },
+  { name: 'KillerNotes', url: 'https://killernotes.net/mcp', keys: ['notes1', 'notes2'] },
+  { name: 'KillerScan', url: 'https://killerscan.net/mcp', keys: ['scan2', 'scan3'] },
+  { name: 'KillerShell', url: 'https://killershell.net/mcp', keys: ['shell1', 'shell2'] },
+  { name: 'The Killendar', url: 'https://killendar.net/mcp', keys: ['calendar1', 'calendar2'], note: 'killendarNote' },
+  { name: 'KillerBench', url: 'https://killerbench.net/mcp', keys: ['bench1', 'bench2'] },
+  { name: 'KillerShot', url: 'https://killershot.net/mcp', keys: ['shot2', 'shot4'] },
+];
+const route = useRoute();
+const router = useRouter();
+const activeTab = ref<TabId>('install');
+const stage = ref<HTMLElement>();
+const strip = ref<HTMLElement>();
+const moreLeft = ref(false);
+const moreRight = ref(false);
+
+async function openFromHash() {
+  const id = route.hash.slice(1);
+  const target = id ? stage.value?.querySelector<HTMLElement>(`#${CSS.escape(id)}`) : null;
+  const panel = target?.closest<HTMLElement>('[role="tabpanel"]');
+  activeTab.value = (panel?.id as TabId | undefined) ?? 'install';
+  await nextTick();
+  strip.value?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  if (target && target !== panel) {
+    target.scrollIntoView({ block: 'start' });
+  }
+}
+
+function selectTab(id: TabId) {
+  activeTab.value = id;
+  router.replace({ hash: `#${id}` });
+}
+
+function onTabKeydown(event: KeyboardEvent) {
+  if (event.altKey || event.ctrlKey || event.metaKey) {
+    return;
+  }
+  const at = tabs.indexOf(activeTab.value);
+  const step = strip.value && getComputedStyle(strip.value).direction === 'rtl' ? -1 : 1;
+  const target = { ArrowRight: at + step, ArrowLeft: at - step, Home: 0, End: tabs.length - 1 }[event.key];
+  if (target === undefined) {
+    return;
+  }
+  event.preventDefault();
+  const id = tabs[(target + tabs.length) % tabs.length];
+  selectTab(id);
+  strip.value?.querySelector<HTMLElement>(`#tab-${id}`)?.focus();
+}
+
+// A strip wider than the page fades at whichever edge has more tabs past it.
+function updateFades() {
+  const el = strip.value;
+  if (!el) {
+    return;
+  }
+  const hidden = el.scrollWidth - el.clientWidth;
+  const left = getComputedStyle(el).direction === 'rtl' ? hidden + el.scrollLeft : el.scrollLeft;
+  moreLeft.value = left > 2;
+  moreRight.value = left < hidden - 2;
+}
+
+useResizeObserver(strip, updateFades);
+watch(() => route.hash, openFromHash);
+onMounted(openFromHash);
+
 const pageTitle = 'KillerMCP';
 const pageDescription = computed(() => t('pages.mcp.description'));
 const pageUrl = 'https://killertools.net/mcp';
@@ -140,292 +210,260 @@ useHead({
       </p>
     </section>
 
-    <section class="mcp-connect mcp-install-card mcp-surface" aria-labelledby="mcp-connect-title">
-      <div class="mcp-install-main">
-        <p class="mcp-eyebrow">
-          {{ t('pages.mcp.eyebrow.oneInstaller') }}
-        </p>
-        <div class="mcp-title-row">
-          <h2 id="mcp-connect-title">
-            <span class="mcp-install-label">{{ t('pages.mcp.install') }}</span> <span class="killermcp-wordmark">Killer<span>MCP</span></span>
-          </h2>
-        </div>
-        <p>
-          {{ t('pages.mcp.intro') }}
-        </p>
-        <a class="mcp-download" :href="installerDownloadUrl">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" /></svg>
-          <span>{{ t('pages.mcp.download') }}</span>
-        </a>
-        <a class="mcp-store" href="https://apps.microsoft.com/detail/XP8M0LV7XTWKG5" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7zm5.5 3v3h3v-3h-3zm4 0v3h3v-3h-3zm-4 4v3h3v-3h-3zm4 0v3h3v-3h-3zM8 7V5.5a4 4 0 0 1 8 0V7h-2V5.5a2 2 0 0 0-4 0V7H8z" /></svg>
-          <span>Microsoft Store</span>
-        </a>
-        <div class="mcp-installer-meta">
-          <span v-if="installerRelease">{{ t('pages.mcp.meta.version', { version: installerRelease.version }) }}</span><span v-if="installerRelease">{{ installerRelease.size }}</span><span>.NET 10</span><span>{{ t('pages.mcp.meta.signed') }}</span><a :href="installerReleaseUrl" target="_blank" rel="noopener">{{ t('pages.mcp.meta.hosted') }}</a>
-        </div>
-        <div class="mcp-package-commands">
-          <div class="mcp-copy-row">
-            <code class="mcp-value">{{ wingetCommand }}</code>
-            <button type="button" class="mcp-action" @click="copyText(wingetCommand, 'WinGet')">
-              {{ t('pages.mcp.actions.copyCommand') }}
-            </button>
-          </div>
-          <div class="mcp-copy-row">
-            <code class="mcp-value">{{ chocoCommand }}</code>
-            <button type="button" class="mcp-action" @click="copyText(chocoCommand, 'Chocolatey')">
-              {{ t('pages.mcp.actions.copyCommand') }}
-            </button>
-          </div>
-        </div>
+    <div class="mcp-tabbed">
+      <div ref="strip" class="mcp-tabs" :class="{ 'more-left': moreLeft, 'more-right': moreRight }" role="tablist" aria-label="KillerMCP" @keydown="onTabKeydown" @scroll.passive="updateFades">
+        <button
+          v-for="id in tabs" :id="`tab-${id}`" :key="id" type="button" class="mcp-tab" role="tab"
+          :aria-controls="id" :aria-selected="activeTab === id" :tabindex="activeTab === id ? 0 : -1" @click="selectTab(id)"
+        >
+          {{ t(`pages.mcp.tabs.${id}`) }}
+        </button>
       </div>
-      <ol class="mcp-install-steps">
-        <li><strong>{{ t('pages.mcp.steps.s1Title') }}</strong> {{ t('pages.mcp.steps.s1Body') }}</li>
-        <li><strong>{{ t('pages.mcp.steps.s2Title') }}</strong> {{ t('pages.mcp.steps.s2Body') }}</li>
-        <li><strong>{{ t('pages.mcp.steps.s3Title') }}</strong> {{ t('pages.mcp.steps.s3Body') }}</li>
-      </ol>
-    </section>
-
-    <section class="mcp-connect mcp-install-card mcp-surface" aria-labelledby="mcp-linux-title">
-      <div class="mcp-install-main">
-        <p class="mcp-eyebrow">
-          {{ t('pages.mcp.linux.eyebrow') }}
-        </p>
-        <div class="mcp-title-row">
-          <i18n-t keypath="pages.mcp.linux.title" tag="h2" id="mcp-linux-title">
-            <template #km>
-              <span class="killermcp-wordmark">Killer<span>MCP</span></span>
-            </template>
-          </i18n-t>
-        </div>
-        <p>
-          {{ t('pages.mcp.linux.intro') }}
-        </p>
-        <a class="mcp-download" :href="`${linuxBase}/KillerMCP-linux-amd64.deb`">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
-          <span>{{ t('pages.mcp.linux.deb') }}</span>
-        </a>
-        <a class="mcp-store" :href="`${linuxBase}/KillerMCP-linux-x86_64.rpm`">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
-          <span>{{ t('pages.mcp.linux.rpm') }}</span>
-        </a>
-        <a class="mcp-store" :href="`${linuxBase}/KillerMCP-linux-x86_64.tar.gz`">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
-          <span>{{ t('pages.mcp.linux.tar') }}</span>
-        </a>
-        <div class="mcp-package-commands mcp-linux-commands">
-          <div class="mcp-copy-row">
-            <code class="mcp-value">{{ aptCommand }}</code>
-            <button type="button" class="mcp-action" @click="copyText(aptCommand, 'apt')">
-              {{ t('pages.mcp.actions.copyCommand') }}
-            </button>
-          </div>
-          <div class="mcp-copy-row">
-            <code class="mcp-value">{{ dnfCommand }}</code>
-            <button type="button" class="mcp-action" @click="copyText(dnfCommand, 'dnf')">
-              {{ t('pages.mcp.actions.copyCommand') }}
-            </button>
-          </div>
-        </div>
-        <p>{{ t('pages.mcp.linux.limits') }}</p>
-      </div>
-      <ol class="mcp-install-steps">
-        <li><strong>{{ t('pages.mcp.linux.s1Title') }}</strong> {{ t('pages.mcp.linux.s1Body') }}</li>
-        <li><strong>{{ t('pages.mcp.linux.s2Title') }}</strong> {{ t('pages.mcp.linux.s2Body') }}</li>
-        <li><strong>{{ t('pages.mcp.linux.s3Title') }}</strong> {{ t('pages.mcp.linux.s3Body') }}</li>
-      </ol>
-    </section>
-
-    <div class="mcp-workspace">
-      <div class="mcp-setup-column">
-        <section class="mcp-connect mcp-surface" aria-labelledby="mcp-hosted-title">
-          <p class="mcp-eyebrow">
-            {{ t('pages.mcp.eyebrow.hosted') }}
-          </p>
-          <h2 id="mcp-hosted-title">
-            {{ t('pages.mcp.hostedTitle', 'Connect without installing') }}
-          </h2>
-          <p>{{ t('pages.mcp.hostedBody') }}</p>
-          <div class="mcp-install-actions">
-            <a class="mcp-action" :href="cursorInstallUrl">{{ t('pages.mcp.actions.cursor') }}</a>
-            <a class="mcp-action" :href="vscodeInstallUrl">{{ t('pages.mcp.actions.vscode') }}</a>
-            <button type="button" class="mcp-action" @click="copyAndOpenClaude">
-              {{ t('pages.mcp.actions.claude') }}
-            </button>
-            <button type="button" class="mcp-action" @click="copyText(codexCommand, t('pages.mcp.labels.codex'))">
-              {{ t('pages.mcp.actions.codex') }}
-            </button>
-            <button type="button" class="mcp-action" @click="copyText(claudeCodeCommand, t('pages.mcp.labels.claudeCode'))">
-              {{ t('pages.mcp.actions.claudeCode') }}
-            </button>
-          </div>
-          <p>
-            {{ t('pages.mcp.otherClient') }}
-          </p>
-          <div class="mcp-copy-row">
-            <code class="mcp-value">{{ endpoint }}</code>
-            <button type="button" class="mcp-action" @click="copyText(endpoint, t('pages.mcp.labels.serverUrl'))">
-              {{ t('pages.mcp.actions.copyUrl') }}
-            </button>
-          </div>
-          <p v-if="copyStatus" class="mcp-feedback" role="status" aria-live="polite">
-            {{ copyStatus }}
-          </p>
-          <p class="mcp-eyebrow mcp-usage-heading">
-            {{ t('pages.mcp.eyebrow.after') }}
-          </p>
-          <i18n-t keypath="pages.mcp.shortest" tag="p">
-            <template #prompt>
-              <code>killer &lt;task&gt;</code>
-            </template>
-            <template #example>
-              <code>killer domain search thekiller.net</code>
-            </template>
-          </i18n-t>
-          <i18n-t keypath="pages.mcp.infer" tag="p">
-            <template #a>
-              <code>KillerTools</code>
-            </template>
-            <template #b>
-              <code>killerpdf</code>
-            </template>
-            <template #c>
-              <code>killerscan</code>
-            </template>
-          </i18n-t>
-        </section>
-        <section class="mcp-card mcp-surface">
-          <h2>{{ t('pages.mcp.worker.title') }}</h2>
-          <i18n-t keypath="pages.mcp.worker.p1" tag="p">
-            <template #url>
-              <code>https://mcp.killertools.net</code>
-            </template>
-          </i18n-t>
-          <p>{{ t('pages.mcp.worker.p2') }}</p>
-        </section>
-        <section class="mcp-card mcp-surface">
-          <h2>{{ t('pages.mcp.oss.title') }}</h2>
-          <i18n-t keypath="pages.mcp.oss.p1" tag="p">
-            <template #kt>
-              <a href="https://github.com/SteveTheKiller/killer-tools-site" target="_blank" rel="noopener">{{ t('pages.mcp.oss.ktLink') }}</a>
-            </template>
-            <template #km>
-              <a href="https://github.com/SteveTheKiller/KillerMCP" target="_blank" rel="noopener">{{ t('pages.mcp.oss.kmLink') }}</a>
-            </template>
-          </i18n-t>
-          <p>
-            {{ installerOpenSourceText }}
-          </p>
-        </section>
-      </div>
-      <div class="mcp-detail-column">
-        <section class="mcp-card mcp-surface" aria-labelledby="mcp-examples-title">
-          <h2 id="mcp-examples-title">
-            {{ t('pages.mcp.examples.title') }}
-          </h2>
-          <i18n-t keypath="pages.mcp.examples.intro" tag="p">
-            <template #killer>
-              <code>killer</code>
-            </template>
-          </i18n-t>
-          <div class="mcp-example-grid">
-            <code v-for="n in 12" :key="n">killer {{ t(`pages.mcp.examples.e${n}`) }}</code>
-          </div>
-        </section>
-
-        <div class="mcp-grid">
-          <section class="mcp-card mcp-surface mcp-card-wide">
-            <h2>
-              {{ t('pages.mcp.can.title') }}
-            </h2>
-            <p>
-              {{ t('pages.mcp.can.intro') }}
-            </p>
-            <ul>
-              <li v-for="n in 10" :key="n">
-                {{ t(`pages.mcp.can.i${n}`) }}
-              </li>
-            </ul>
+      <div ref="stage" class="mcp-stage" :class="{ 'first-on': activeTab === 'install' }">
+        <div v-show="activeTab === 'install'" id="install" role="tabpanel" aria-labelledby="tab-install">
+          <section id="windows" class="mcp-connect mcp-install-card" aria-labelledby="mcp-connect-title">
+            <div class="mcp-install-main">
+              <p class="mcp-eyebrow">
+                {{ t('pages.mcp.eyebrow.oneInstaller') }}
+              </p>
+              <div class="mcp-title-row">
+                <h2 id="mcp-connect-title">
+                  <span class="mcp-install-label">{{ t('pages.mcp.install') }}</span> <span class="killermcp-wordmark">Killer<span>MCP</span></span>
+                </h2>
+              </div>
+              <p>
+                {{ t('pages.mcp.intro') }}
+              </p>
+              <a class="mcp-download" :href="installerDownloadUrl">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" /></svg>
+                <span>{{ t('pages.mcp.download') }}</span>
+              </a>
+              <a class="mcp-store" href="https://apps.microsoft.com/detail/XP8M0LV7XTWKG5" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7zm5.5 3v3h3v-3h-3zm4 0v3h3v-3h-3zm-4 4v3h3v-3h-3zm4 0v3h3v-3h-3zM8 7V5.5a4 4 0 0 1 8 0V7h-2V5.5a2 2 0 0 0-4 0V7H8z" /></svg>
+                <span>Microsoft Store</span>
+              </a>
+              <div class="mcp-installer-meta">
+                <span v-if="installerRelease">{{ t('pages.mcp.meta.version', { version: installerRelease.version }) }}</span><span v-if="installerRelease">{{ installerRelease.size }}</span><span>.NET 10</span><span>{{ t('pages.mcp.meta.signed') }}</span><a :href="installerReleaseUrl" target="_blank" rel="noopener">{{ t('pages.mcp.meta.hosted') }}</a>
+              </div>
+              <div class="mcp-package-commands">
+                <div class="mcp-copy-row">
+                  <code class="mcp-value">{{ wingetCommand }}</code>
+                  <button type="button" class="mcp-action" @click="copyText(wingetCommand, 'WinGet')">
+                    {{ t('pages.mcp.actions.copyCommand') }}
+                  </button>
+                </div>
+                <div class="mcp-copy-row">
+                  <code class="mcp-value">{{ chocoCommand }}</code>
+                  <button type="button" class="mcp-action" @click="copyText(chocoCommand, 'Chocolatey')">
+                    {{ t('pages.mcp.actions.copyCommand') }}
+                  </button>
+                </div>
+              </div>
+            </div>
+            <ol class="mcp-install-steps">
+              <li><strong>{{ t('pages.mcp.steps.s1Title') }}</strong> {{ t('pages.mcp.steps.s1Body') }}</li>
+              <li><strong>{{ t('pages.mcp.steps.s2Title') }}</strong> {{ t('pages.mcp.steps.s2Body') }}</li>
+              <li><strong>{{ t('pages.mcp.steps.s3Title') }}</strong> {{ t('pages.mcp.steps.s3Body') }}</li>
+            </ol>
           </section>
-          <section class="mcp-card mcp-surface mcp-card-wide">
+
+          <section id="linux" class="mcp-connect mcp-install-card" aria-labelledby="mcp-linux-title">
+            <div class="mcp-install-main">
+              <p class="mcp-eyebrow">
+                {{ t('pages.mcp.linux.eyebrow') }}
+              </p>
+              <div class="mcp-title-row">
+                <i18n-t id="mcp-linux-title" keypath="pages.mcp.linux.title" tag="h2">
+                  <template #km>
+                    <span class="killermcp-wordmark">Killer<span>MCP</span></span>
+                  </template>
+                </i18n-t>
+              </div>
+              <p>
+                {{ t('pages.mcp.linux.intro') }}
+              </p>
+              <a class="mcp-download" :href="`${linuxBase}/KillerMCP-linux-amd64.deb`">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
+                <span>{{ t('pages.mcp.linux.deb') }}</span>
+              </a>
+              <a class="mcp-store" :href="`${linuxBase}/KillerMCP-linux-x86_64.rpm`">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
+                <span>{{ t('pages.mcp.linux.rpm') }}</span>
+              </a>
+              <a class="mcp-store" :href="`${linuxBase}/KillerMCP-linux-x86_64.tar.gz`">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
+                <span>{{ t('pages.mcp.linux.tar') }}</span>
+              </a>
+              <div class="mcp-package-commands mcp-linux-commands">
+                <div class="mcp-copy-row">
+                  <code class="mcp-value">{{ aptCommand }}</code>
+                  <button type="button" class="mcp-action" @click="copyText(aptCommand, 'apt')">
+                    {{ t('pages.mcp.actions.copyCommand') }}
+                  </button>
+                </div>
+                <div class="mcp-copy-row">
+                  <code class="mcp-value">{{ dnfCommand }}</code>
+                  <button type="button" class="mcp-action" @click="copyText(dnfCommand, 'dnf')">
+                    {{ t('pages.mcp.actions.copyCommand') }}
+                  </button>
+                </div>
+              </div>
+              <p>{{ t('pages.mcp.linux.limits') }}</p>
+            </div>
+            <ol class="mcp-install-steps">
+              <li><strong>{{ t('pages.mcp.linux.s1Title') }}</strong> {{ t('pages.mcp.linux.s1Body') }}</li>
+              <li><strong>{{ t('pages.mcp.linux.s2Title') }}</strong> {{ t('pages.mcp.linux.s2Body') }}</li>
+              <li><strong>{{ t('pages.mcp.linux.s3Title') }}</strong> {{ t('pages.mcp.linux.s3Body') }}</li>
+            </ol>
+          </section>
+
+          <section id="hosted" class="mcp-connect" aria-labelledby="mcp-hosted-title">
+            <p class="mcp-eyebrow">
+              {{ t('pages.mcp.eyebrow.hosted') }}
+            </p>
+            <h2 id="mcp-hosted-title">
+              {{ t('pages.mcp.hostedTitle', 'Connect without installing') }}
+            </h2>
+            <p>{{ t('pages.mcp.hostedBody') }}</p>
+            <div class="mcp-install-actions">
+              <a class="mcp-action" :href="cursorInstallUrl">{{ t('pages.mcp.actions.cursor') }}</a>
+              <a class="mcp-action" :href="vscodeInstallUrl">{{ t('pages.mcp.actions.vscode') }}</a>
+              <button type="button" class="mcp-action" @click="copyAndOpenClaude">
+                {{ t('pages.mcp.actions.claude') }}
+              </button>
+              <button type="button" class="mcp-action" @click="copyText(codexCommand, t('pages.mcp.labels.codex'))">
+                {{ t('pages.mcp.actions.codex') }}
+              </button>
+              <button type="button" class="mcp-action" @click="copyText(claudeCodeCommand, t('pages.mcp.labels.claudeCode'))">
+                {{ t('pages.mcp.actions.claudeCode') }}
+              </button>
+            </div>
+            <p>
+              {{ t('pages.mcp.otherClient') }}
+            </p>
+            <div class="mcp-copy-row">
+              <code class="mcp-value">{{ endpoint }}</code>
+              <button type="button" class="mcp-action" @click="copyText(endpoint, t('pages.mcp.labels.serverUrl'))">
+                {{ t('pages.mcp.actions.copyUrl') }}
+              </button>
+            </div>
+            <p v-if="copyStatus" class="mcp-feedback" role="status" aria-live="polite">
+              {{ copyStatus }}
+            </p>
+          </section>
+        </div>
+
+        <div v-show="activeTab === 'tools'" id="tools" role="tabpanel" aria-labelledby="tab-tools">
+          <div class="mcp-cols">
+            <section class="mcp-card" aria-labelledby="mcp-examples-title">
+              <h2 id="mcp-examples-title">
+                {{ t('pages.mcp.examples.title') }}
+              </h2>
+              <i18n-t keypath="pages.mcp.examples.intro" tag="p">
+                <template #killer>
+                  <code>killer</code>
+                </template>
+              </i18n-t>
+              <div class="mcp-example-grid">
+                <code v-for="n in [1, 2, 3, 4, 6, 7]" :key="n">killer {{ t(`pages.mcp.examples.e${n}`) }}</code>
+              </div>
+            </section>
+            <section class="mcp-card">
+              <h2>
+                {{ t('pages.mcp.can.title') }}
+              </h2>
+              <p>
+                {{ t('pages.mcp.can.intro') }}
+              </p>
+              <ul>
+                <li v-for="n in 10" :key="n">
+                  {{ t(`pages.mcp.can.i${n}`) }}
+                </li>
+              </ul>
+            </section>
+          </div>
+          <section id="apps" class="mcp-card" aria-labelledby="mcp-apps-title">
+            <h2 id="mcp-apps-title">
+              {{ t('pages.mcp.apps.title') }}
+            </h2>
+            <p>{{ t('pages.mcp.apps.intro') }}</p>
+            <div class="mcp-app-grid">
+              <div v-for="app in appPrompts" :key="app.name" class="mcp-app-item">
+                <h3>
+                  <a :href="app.url" target="_blank" rel="noopener">{{ app.name }}</a>
+                </h3>
+                <code v-for="key in app.keys" :key="key">{{ t(`pages.mcp.apps.${key}`) }}</code>
+                <p v-if="app.note">
+                  {{ t(`pages.mcp.apps.${app.note}`) }}
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div v-show="activeTab === 'privacy'" id="privacy" role="tabpanel" aria-labelledby="tab-privacy">
+          <div class="mcp-cols">
+            <section id="data" class="mcp-card">
+              <h2>
+                {{ t('pages.mcp.data.title') }}
+              </h2>
+              <p>
+                {{ t('pages.mcp.data.p1') }}
+              </p>
+              <p>
+                {{ t('pages.mcp.data.p2') }}
+              </p>
+              <p>
+                {{ t('pages.mcp.data.p3') }}
+              </p>
+            </section>
+            <section id="limits" class="mcp-card">
+              <h2>{{ t('pages.mcp.limitsTitle') }}</h2>
+              <p>
+                {{ installerOpenSourceText }}
+              </p>
+            </section>
+          </div>
+        </div>
+
+        <div v-show="activeTab === 'architecture'" id="architecture" role="tabpanel" aria-labelledby="tab-architecture">
+          <section id="connections" class="mcp-card">
             <h2>{{ t('pages.mcp.cov.title') }}</h2>
             <div class="mcp-coverage-grid">
               <p><strong>{{ t('pages.mcp.cov.hostedTitle') }}</strong><span>{{ t('pages.mcp.cov.hostedBody') }}</span></p>
               <p><strong>{{ t('pages.mcp.cov.installedTitle') }}</strong><span>{{ t('pages.mcp.cov.installedBody') }}</span></p>
               <p><strong>{{ t('pages.mcp.cov.browserTitle') }}</strong><span>{{ t('pages.mcp.cov.browserBody') }}</span></p>
             </div>
+            <p>{{ t('pages.mcp.worker.p2') }}</p>
+            <p class="mcp-source-links">
+              <a href="https://github.com/SteveTheKiller/killer-tools-site" target="_blank" rel="noopener">{{ t('pages.mcp.oss.ktLink') }}</a>
+              <a href="https://github.com/SteveTheKiller/KillerMCP" target="_blank" rel="noopener">{{ t('pages.mcp.oss.kmLink') }}</a>
+            </p>
           </section>
+          <div class="mcp-cols">
+            <section id="discovery" class="mcp-card">
+              <h2>{{ t('pages.mcp.find.title') }}</h2>
+              <i18n-t keypath="pages.mcp.find.body" tag="p">
+                <template #env>
+                  <code dir="ltr">KILLERMCP_ALL_TOOLS=1</code>
+                </template>
+              </i18n-t>
+            </section>
+            <section id="processes" class="mcp-card">
+              <i18n-t v-if="te('pages.mcp.twice.title')" keypath="pages.mcp.twice.title" tag="h2">
+                <template #km>
+                  <span class="killermcp-wordmark">Killer<span>MCP</span></span>
+                </template>
+              </i18n-t>
+              <h2 v-else>
+                Why <span class="killermcp-wordmark">Killer<span>MCP</span></span> runs twice
+              </h2>
+              <p>{{ t('pages.mcp.twice.body', 'Claude Desktop starts each local MCP server twice. One copy serves the app\'s own chats, and the other serves Claude sessions that use this computer remotely. Seeing two KillerMCP.exe processes under Claude in Task Manager is normal. KillerMCP is not installed twice, and nothing needs to be fixed.') }}</p>
+            </section>
+          </div>
         </div>
-
-        <section class="mcp-card mcp-surface">
-          <h2>
-            {{ t('pages.mcp.data.title') }}
-          </h2>
-          <p>
-            {{ t('pages.mcp.data.p1') }}
-          </p>
-          <p>
-            {{ t('pages.mcp.data.p2') }}
-          </p>
-          <p>
-            {{ t('pages.mcp.data.p3') }}
-          </p>
-        </section>
-        <section class="mcp-card mcp-surface">
-          <i18n-t v-if="te('pages.mcp.twice.title')" keypath="pages.mcp.twice.title" tag="h2">
-            <template #km>
-              <span class="killermcp-wordmark">Killer<span>MCP</span></span>
-            </template>
-          </i18n-t>
-          <h2 v-else>
-            Why <span class="killermcp-wordmark">Killer<span>MCP</span></span> runs twice
-          </h2>
-          <p>{{ t('pages.mcp.twice.body', 'Claude Desktop starts each local MCP server twice. One copy serves the app\'s own chats, and the other serves Claude sessions that use this computer remotely. Seeing two KillerMCP.exe processes under Claude in Task Manager is normal. KillerMCP is not installed twice, and nothing needs to be fixed.') }}</p>
-        </section>
       </div>
     </div>
-    <section class="mcp-card mcp-surface" aria-labelledby="mcp-apps-title">
-      <h2 id="mcp-apps-title">
-        {{ t('pages.mcp.apps.title') }}
-      </h2>
-      <p>{{ t('pages.mcp.apps.intro') }}</p>
-      <i18n-t keypath="pages.mcp.apps.shortcut" tag="p">
-        <template #killer>
-          <code>killer</code>
-        </template>
-      </i18n-t>
-      <div class="mcp-app-grid">
-        <div class="mcp-app-item">
-          <h3>KillerPDF</h3>
-          <code v-for="n in 4" :key="n">{{ t(`pages.mcp.apps.pdf${n}`) }}</code>
-        </div>
-        <div class="mcp-app-item">
-          <h3>KillerNotes</h3>
-          <code v-for="n in 4" :key="n">{{ t(`pages.mcp.apps.notes${n}`) }}</code>
-        </div>
-        <div class="mcp-app-item">
-          <h3>KillerScan</h3>
-          <code v-for="n in 4" :key="n">{{ t(`pages.mcp.apps.scan${n}`) }}</code>
-        </div>
-        <div class="mcp-app-item">
-          <h3>KillerShell</h3>
-          <code v-for="n in 4" :key="n">{{ t(`pages.mcp.apps.shell${n}`) }}</code>
-        </div>
-        <div class="mcp-app-item">
-          <h3>The Killendar</h3>
-          <code v-for="n in 4" :key="n">{{ t(`pages.mcp.apps.calendar${n}`) }}</code>
-          <p>{{ t('pages.mcp.apps.killendarNote') }}</p>
-        </div>
-        <div class="mcp-app-item">
-          <h3>KillerBench</h3>
-          <code v-for="n in 4" :key="n">{{ t(`pages.mcp.apps.bench${n}`) }}</code>
-        </div>
-        <div class="mcp-app-item">
-          <h3>KillerShot</h3>
-          <code v-for="n in 4" :key="n">{{ t(`pages.mcp.apps.shot${n}`) }}</code>
-        </div>
-      </div>
-    </section>
   </main>
 </template>
 
@@ -461,10 +499,39 @@ html:not(.dark) .mcp-surface:hover {
 }
 
 .mcp-hero { padding: 22px; text-align: center; }
-.mcp-card, .mcp-connect { padding: 18px 20px; }
-.mcp-workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-.mcp-setup-column, .mcp-detail-column { display: grid; gap: 16px; }
-/* The install card runs across the page above the rest: download on the left, steps on the right. */
+/* Tabs match the apps and their sites (landing-tabs.css): the open tab and the pane are one surface. */
+.mcp-tabbed { --tab-line: color-mix(in srgb, var(--kt-text, #fff) 26%, var(--kt-modal, #0a0a0a)); }
+html:not(.dark) .mcp-tabbed { --tab-line: color-mix(in srgb, var(--kt-text, #111) 26%, var(--kt-modal, #fff)); }
+.mcp-tabs { position: relative; z-index: 2; display: flex; margin-bottom: -1px; overflow: auto hidden; scrollbar-width: none; }
+.mcp-tabs::-webkit-scrollbar { display: none; }
+.mcp-tabs.more-right { mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent); }
+.mcp-tabs.more-left { mask-image: linear-gradient(90deg, transparent, #000 56px); }
+.mcp-tabs.more-left.more-right { mask-image: linear-gradient(90deg, transparent, #000 56px, #000 calc(100% - 56px), transparent); }
+.mcp-tab { position: relative; flex: 0 0 auto; padding: 9px 16px 11px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: transparent; color: var(--kt-rail-text, #9a9a9a); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.mcp-tab:hover { color: var(--kt-text, #fff); }
+html:not(.dark) .mcp-tab:hover { color: var(--kt-text, #111); }
+.mcp-tab[aria-selected='true'] {
+  z-index: 3;
+  border-color: var(--tab-line);
+  color: var(--kt-text, #fff);
+  background:
+    linear-gradient(90deg, transparent, var(--kt-accent) 30%, var(--kt-accent) 70%, transparent) 12px calc(100% - 3px) / calc(100% - 24px) 2px no-repeat scroll,
+    var(--kt-grain-img, url('/grain-a12.png')) 0 0 / 256px 256px repeat fixed,
+    var(--kt-modal, #0a0a0a);
+}
+html:not(.dark) .mcp-tab[aria-selected='true'] { color: var(--kt-text, #111); }
+.mcp-tab:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: -3px; }
+.mcp-tab[aria-selected='true']::before, .mcp-tab[aria-selected='true']::after { content: ''; position: absolute; bottom: 0; width: 7px; height: 7px; }
+.mcp-tab[aria-selected='true']::after { right: -7px; background: radial-gradient(circle at 100% 0, transparent 6px, var(--tab-line) 6px, var(--tab-line) 7px, var(--kt-modal, #0a0a0a) 7px); }
+.mcp-tab[aria-selected='true']::before { left: -7px; background: radial-gradient(circle at 0 0, transparent 6px, var(--tab-line) 6px, var(--tab-line) 7px, var(--kt-modal, #0a0a0a) 7px); }
+.mcp-tab:first-child:dir(ltr)::before, .mcp-tab:first-child:dir(rtl)::after { content: none !important; }
+.mcp-stage { padding: 0 22px; border: 1px solid var(--tab-line); border-radius: 6px; background: var(--kt-grain-img, url('/grain-a12.png')) 0 0 / 256px 256px repeat fixed, var(--kt-modal, #0a0a0a); }
+.mcp-stage.first-on { border-start-start-radius: 0; }
+.mcp-stage [role='tabpanel'] > * + * { border-top: 1px solid var(--kt-chrome-border, #1f1f1f); }
+.mcp-stage [id] { scroll-margin-top: 12px; }
+.mcp-card, .mcp-connect { padding: 22px 0; }
+.mcp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; align-items: start; }
+/* The install section runs across the page above the rest: download on the left, steps on the right. */
 .mcp-install-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
 .mcp-install-card > .mcp-install-steps { align-self: center; padding-inline-start: 32px; border-inline-start: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); }
 .mcp-title-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
@@ -488,7 +555,9 @@ h2 { margin: 0 0 14px; color: var(--kt-accent); font-family: var(--kt-font-page-
 .mcp-install-label { color: var(--kt-text, #fff); font-family: var(--kt-font-card-title); }
 .killermcp-wordmark { display: inline-block; direction: ltr; unicode-bidi: isolate; white-space: nowrap; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-weight: normal; }
 .killermcp-wordmark span { display: inline-block; color: var(--kt-accent); font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; vertical-align: 0; -webkit-text-stroke: .012em rgba(0, 0, 0, .7); text-shadow: 0 .08em 0 rgba(0, 0, 0, .5), 0 .16em .24em rgba(0, 0, 0, .35); }
+html:not(.dark) .mcp-wordmark,
 html:not(.dark) .killermcp-wordmark { color: var(--kt-text, #111); }
+html:not(.dark) .mcp-store { color: var(--kt-text, #111) !important; }
 html:not(.dark) .mcp-install-label { color: var(--kt-text, #111); }
 .mcp-connect p { font-size: 13px; line-height: 1.6; }
 .mcp-connect p:not(.mcp-eyebrow):not(.mcp-feedback) { margin: 0 0 10px; }
@@ -516,19 +585,17 @@ html:not(.dark) .mcp-install-label { color: var(--kt-text, #111); }
 .mcp-install-steps { margin: 0; padding: 0; list-style: none; counter-reset: install; display: grid; gap: 10px; }
 .mcp-install-steps li { position: relative; min-height: 40px; padding-block: 7px; padding-inline: 50px 10px; font-size: 13px; line-height: 1.6; }
 .mcp-install-steps li::before { counter-increment: install; content: counter(install); position: absolute; inset-inline-start: 0; top: 3px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--kt-accent); border-radius: 50%; color: var(--kt-accent); font-size: 18px; }
-.mcp-usage-heading { margin-top: 16px; }
-.mcp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
-.mcp-card-wide { grid-column: 1 / -1; }
-.mcp-coverage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.mcp-source-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+.mcp-coverage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin-bottom: 16px; }
 .mcp-coverage-grid p { margin: 0; }
 .mcp-coverage-grid strong, .mcp-coverage-grid span { display: block; }
 .mcp-coverage-grid strong { margin-bottom: 5px; }
 .mcp-card p, .mcp-card li { font-size: 13px; line-height: 1.65; }
 .mcp-card p { margin: 0 0 14px; }
 .mcp-card p:last-child { margin-bottom: 0; }
-.mcp-card ul { margin: 0 0 14px; padding-left: 22px; }
+.mcp-card ul { margin: 0; padding-inline-start: 22px; }
 .mcp-card li { margin-bottom: 4px; }
-.mcp-example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mcp-example-grid { display: grid; gap: 10px; }
 .mcp-example-grid code { display: block; padding: 12px 14px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); color: inherit; line-height: 1.5; }
 .mcp-app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .mcp-app-item { display: grid; align-content: start; gap: 8px; }
@@ -542,18 +609,18 @@ code { color: var(--kt-accent); overflow-wrap: anywhere; }
 .mcp-card a { color: var(--kt-accent); }
 
 @media (max-width: 1050px) {
-  .mcp-workspace { grid-template-columns: 1fr; }
+  .mcp-cols { grid-template-columns: minmax(0, 1fr); }
+  .mcp-cols > * + * { border-top: 1px solid var(--kt-chrome-border, #1f1f1f); }
   .mcp-install-card { grid-template-columns: 1fr; }
   .mcp-install-card > .mcp-install-steps { margin-top: 18px; padding: 16px 0 0; border-inline-start: 0; border-top: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); }
   .mcp-app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 720px) {
-  .mcp-grid { grid-template-columns: 1fr; }
   .mcp-coverage-grid { grid-template-columns: 1fr; }
-  .mcp-example-grid { grid-template-columns: 1fr; }
   .mcp-app-grid { grid-template-columns: 1fr; }
-  .mcp-hero, .mcp-card, .mcp-connect { padding: 20px; }
+  .mcp-hero { padding: 20px; }
+  .mcp-stage { padding: 0 16px; }
   .mcp-copy-row { flex-direction: column; }
   .mcp-hero { --mcp-heading-size: clamp(30px, 8vw, 44px); }
   /* No room beside the wordmark on phones: the GitHub link sits centered above the eyebrow. */

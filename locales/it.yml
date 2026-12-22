@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: Basato su
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Installare
+      tools: Cosa può fare
+      privacy: Sicurezza e limiti
+      architecture: Come funziona
+    limitsTitle: Limiti attuali
+    find:
+      title: Come il tuo agente trova gli strumenti
+      body: "Il tuo agente parte da un breve elenco di strumenti. Li usa per cercare gli altri, caricare i gruppi che gli servono o eseguire direttamente uno strumento. Per elencare tutti gli strumenti fin dall'inizio, imposta {env} per KillerMCP."
     copy:
       copying: Copia in corso...
       copied: '{label} copiato'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: Scarica ed esegui il programma di installazione di KillerMCP.
       s1Body: 'L''installazione verifica la presenza del runtime .NET 10 e apre la pagina di download di Microsoft se manca. L''installer è firmato da Open Source Developer Stephen Riley e pubblicato tramite GitHub Releases.'
       s2Title: Lascia che il programma di installazione connetta il tuo agente.
-      s2Body: Installa il runtime condiviso e registra KillerMCP con Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI e Windsurf, se trovati.
+      s2Body: Installa il runtime condiviso e registra KillerMCP con Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity e Windsurf, se trovati.
       s3Title: Apri una nuova chat dell'agente e chiedi.
       s3Body: KillerMCP rileva le utilità di KillerTools e i comandi delle app installate disponibili tramite un'unica connessione.
     hostedTitle: Connettiti senza installare nulla
-    hostedBody: "Il server Cloudflare pubblico offre 64 utilità KillerTools adatte al web tramite una connessione HTTP. Non può vedere i tuoi file né le app Killer installate. Le altre 17 utilità KillerTools e tutti i comandi delle app desktop richiedono KillerMCP installato."
+    hostedBody: "Il server Cloudflare pubblico offre 64 utilità KillerTools adatte al web tramite una connessione HTTP. Non può vedere i tuoi file né le app Killer installate. Le altre 17 utilità di KillerMCP e tutti i comandi delle app desktop richiedono KillerMCP installato."
     actions:
       cursor: Aggiungi a Cursor
       vscode: Aggiungi a VS Code

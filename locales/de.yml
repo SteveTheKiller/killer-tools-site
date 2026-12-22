@@ -1903,6 +1903,15 @@ pages:
     linkLabelBuiltOn: Basiert auf
     itToolsFork: IT-Tools (Fork)
   mcp:
+    tabs:
+      install: Installieren
+      tools: Was es kann
+      privacy: Sicherheit und Grenzen
+      architecture: Wie es funktioniert
+    limitsTitle: Aktuelle Grenzwerte
+    find:
+      title: So findet Ihr Agent die Werkzeuge
+      body: "Ihr Agent beginnt mit einer kurzen Liste von Werkzeugen. Damit sucht er nach den übrigen, lädt die Gruppen, die er braucht, oder führt ein Werkzeug direkt aus. Setzen Sie {env} für KillerMCP, um von Anfang an alle Werkzeuge aufzulisten."
     copy:
       copying: Wird kopiert...
       copied: '{label} kopiert'
@@ -1932,11 +1941,11 @@ pages:
       s1Title: Laden Sie KillerMCP Setup herunter und führen Sie es aus.
       s1Body: 'Das Setup prüft, ob die .NET-10-Laufzeit vorhanden ist, und öffnet die Download-Seite von Microsoft, falls sie fehlt. Der Installer ist vom Open-Source-Entwickler Stephen Riley signiert und wird über GitHub Releases veröffentlicht.'
       s2Title: Lassen Sie das Setup Ihren Agenten verbinden.
-      s2Body: Es installiert die gemeinsame Laufzeitumgebung und registriert KillerMCP bei Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI und Windsurf, sofern gefunden.
+      s2Body: Es installiert die gemeinsame Laufzeitumgebung und registriert KillerMCP bei Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity und Windsurf, sofern gefunden.
       s3Title: Öffnen Sie einen neuen Agenten-Chat und fragen Sie einfach.
       s3Body: KillerMCP erkennt die verfügbaren KillerTools-Dienstprogramme und Befehle installierter Apps über eine Verbindung.
     hostedTitle: Ohne Installation verbinden
-    hostedBody: "Der öffentliche Cloudflare-Server bietet 64 webtaugliche KillerTools-Dienstprogramme über eine HTTP-Verbindung. Er kann weder Ihre Dateien noch installierte Killer-Apps sehen. Die anderen 17 KillerTools-Dienstprogramme und alle Desktop-App-Befehle erfordern die Installation von KillerMCP."
+    hostedBody: "Der öffentliche Cloudflare-Server bietet 64 webtaugliche KillerTools-Dienstprogramme über eine HTTP-Verbindung. Er kann weder Ihre Dateien noch installierte Killer-Apps sehen. Die anderen 17 Dienstprogramme in KillerMCP und alle Desktop-App-Befehle erfordern die Installation von KillerMCP."
     actions:
       cursor: Zu Cursor hinzufügen
       vscode: Zu VS Code hinzufügen

@@ -1929,6 +1929,15 @@ pages:
     linkLabelBuiltOn: 基于
     itToolsFork: IT-Tools（分支）
   mcp:
+    tabs:
+      install: 安装
+      tools: 它能做什么
+      privacy: 安全与限制
+      architecture: 它是如何运作的
+    limitsTitle: 当前限制
+    find:
+      title: 您的代理如何找到工具
+      body: "您的代理从一份简短的工具列表开始。它用这些工具搜索其他工具、加载所需的分组，或直接运行某个工具。要从一开始就列出所有工具，请为 KillerMCP 设置 {env}。"
     copy:
       copying: 正在复制...
       copied: 已复制{label}
@@ -1958,11 +1967,11 @@ pages:
       s1Title: 下载并运行 KillerMCP 安装程序。
       s1Body: '安装程序会检查 .NET 10 运行时，若缺少则打开 Microsoft 的下载页面。该安装程序由开源开发者 Stephen Riley 签名，并通过 GitHub Releases 发布。'
       s2Title: 让安装程序为你连接代理。
-      s2Body: 它会安装共享运行时，并在检测到 Codex、Claude Code、Claude Desktop、Cursor、GitHub Copilot、Gemini CLI 和 Windsurf 时，将 KillerMCP 注册到其中。
+      s2Body: 它会安装共享运行时，并在检测到 Codex、Claude Code、Claude Desktop、Cursor、GitHub Copilot、Gemini CLI、Antigravity 和 Windsurf 时，将 KillerMCP 注册到其中。
       s3Title: 打开一个新的代理对话并直接提问。
       s3Body: KillerMCP 通过一个连接发现可用的 KillerTools 命令和已安装应用的命令。
     hostedTitle: 无需安装即可连接
-    hostedBody: "公共 Cloudflare 服务器通过 HTTP 连接提供 64 个对网页安全的 KillerTools 实用工具。它看不到你的文件和已安装的 Killer 应用。其余 17 个 KillerTools 实用工具和所有桌面应用命令都需要已安装的 KillerMCP。"
+    hostedBody: "公共 Cloudflare 服务器通过 HTTP 连接提供 64 个对网页安全的 KillerTools 实用工具。它看不到你的文件和已安装的 Killer 应用。KillerMCP 中的其余 17 个实用工具和所有桌面应用命令都需要已安装的 KillerMCP。"
     actions:
       cursor: 添加到 Cursor
       vscode: 添加到 VS Code

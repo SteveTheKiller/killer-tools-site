@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: 기반
     itToolsFork: IT-Tools (포크)
   mcp:
+    tabs:
+      install: 설치
+      tools: 할 수 있는 일
+      privacy: 안전 및 제한 사항
+      architecture: 작동 방식
+    limitsTitle: 현재의 제한 사항
+    find:
+      title: 에이전트가 도구를 찾는 방법
+      body: "에이전트는 짧은 도구 목록으로 시작합니다. 이 도구로 다른 도구를 검색하거나, 필요한 그룹을 불러오거나, 도구를 바로 실행합니다. 처음부터 모든 도구를 표시하려면 KillerMCP에 {env}을 설정하세요."
     copy:
       copying: 복사 중...
       copied: '{label} 복사됨'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: KillerMCP Setup을 다운로드하여 실행하세요.
       s1Body: Setup은 .NET 10 런타임을 확인하고, 없으면 Microsoft 다운로드 페이지를 엽니다. 설치 프로그램은 Open Source Developer Stephen Riley가 서명했으며 GitHub Releases를 통해 배포됩니다.
       s2Title: Setup이 에이전트를 연결하도록 하세요.
-      s2Body: 공유 런타임을 설치하고, 발견되는 경우 Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Windsurf에 KillerMCP를 등록합니다.
+      s2Body: 공유 런타임을 설치하고, 발견되는 경우 Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity, Windsurf에 KillerMCP를 등록합니다.
       s3Title: 새 에이전트 채팅을 열고 요청하세요.
       s3Body: KillerMCP는 하나의 연결로 사용 가능한 KillerTools와 설치된 앱 명령을 찾아냅니다.
     hostedTitle: 설치 없이 연결
-    hostedBody: "공개 Cloudflare 서버는 HTTP 연결로 웹에 안전한 KillerTools 유틸리티 64개를 제공합니다. 사용자의 파일이나 설치된 Killer 앱은 볼 수 없습니다. 나머지 KillerTools 유틸리티 17개와 모든 데스크톱 앱 명령에는 설치된 KillerMCP가 필요합니다."
+    hostedBody: "공개 Cloudflare 서버는 HTTP 연결로 웹에 안전한 KillerTools 유틸리티 64개를 제공합니다. 사용자의 파일이나 설치된 Killer 앱은 볼 수 없습니다. KillerMCP의 나머지 유틸리티 17개와 모든 데스크톱 앱 명령에는 설치된 KillerMCP가 필요합니다."
     actions:
       cursor: Cursor에 추가
       vscode: VS Code에 추가

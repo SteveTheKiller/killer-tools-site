@@ -1899,6 +1899,15 @@ pages:
     linkLabelBuiltOn: Postaveno na
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Instalovat
+      tools: Co to může dělat
+      privacy: Bezpečnost a omezení
+      architecture: Jak to funguje
+    limitsTitle: Aktuální limity
+    find:
+      title: Jak váš agent najde nástroje
+      body: "Agent začíná s krátkým seznamem nástrojů. S jejich pomocí hledá ostatní, načítá skupiny, které potřebuje, nebo spustí nástroj přímo. Chcete-li mít od začátku v seznamu všechny nástroje, nastavte pro KillerMCP {env}."
     copy:
       copying: Kopíruje se...
       copied: '{label} zkopírováno'
@@ -1928,11 +1937,11 @@ pages:
       s1Title: Stáhněte a spusťte instalátor KillerMCP Setup.
       s1Body: 'Instalátor zkontroluje přítomnost běhového prostředí .NET 10 a pokud chybí, otevře stránku stahování společnosti Microsoft. Instalátor je podepsán vývojářem open source Stephenem Rileym a publikován prostřednictvím GitHub Releases.'
       s2Title: Nechte instalátor připojit vašeho agenta.
-      s2Body: Nainstaluje sdílené běhové prostředí a zaregistruje KillerMCP u Codexu, Claude Code, Claude Desktop, Cursoru, GitHub Copilotu, Gemini CLI a Windsurfu, pokud jsou nalezeny.
+      s2Body: Nainstaluje sdílené běhové prostředí a zaregistruje KillerMCP u Codexu, Claude Code, Claude Desktop, Cursoru, GitHub Copilotu, Gemini CLI, Antigravity a Windsurfu, pokud jsou nalezeny.
       s3Title: Otevřete nový chat s agentem a zeptejte se.
       s3Body: KillerMCP zpřístupní dostupné nástroje KillerTools a příkazy nainstalovaných aplikací přes jedno připojení.
     hostedTitle: Připojte se bez instalace
-    hostedBody: "Veřejný server Cloudflare nabízí 64 webově bezpečných nástrojů KillerTools přes připojení HTTP. Nevidí vaše soubory ani nainstalované aplikace Killer. Dalších 17 nástrojů KillerTools a všechny příkazy desktopových aplikací vyžadují nainstalovaný KillerMCP."
+    hostedBody: "Veřejný server Cloudflare nabízí 64 webově bezpečných nástrojů KillerTools přes připojení HTTP. Nevidí vaše soubory ani nainstalované aplikace Killer. Dalších 17 nástrojů v KillerMCP a všechny příkazy desktopových aplikací vyžadují nainstalovaný KillerMCP."
     actions:
       cursor: Přidat do Cursoru
       vscode: Přidat do VS Code

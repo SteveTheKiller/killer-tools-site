@@ -1934,6 +1934,15 @@ pages:
     linkLabelBuiltOn: Baseado em
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Instalar
+      tools: O que ele pode fazer
+      privacy: Segurança e limites
+      architecture: Como funciona
+    limitsTitle: Limites atuais
+    find:
+      title: Como seu agente encontra as ferramentas
+      body: "Seu agente começa com uma lista curta de ferramentas. Com elas, ele procura as outras, carrega os grupos de que precisa ou executa uma ferramenta diretamente. Para listar todas as ferramentas desde o início, defina {env} para o KillerMCP."
     copy:
       copying: Copiando...
       copied: '{label} copiado'
@@ -1963,11 +1972,11 @@ pages:
       s1Title: Baixe e execute o instalador do KillerMCP.
       s1Body: 'A instalação verifica o runtime do .NET 10 e abre a página de download da Microsoft se ele estiver ausente. O instalador é assinado por Open Source Developer Stephen Riley e publicado pelo GitHub Releases.'
       s2Title: Deixe o instalador conectar seu agente.
-      s2Body: Ele instala o runtime compartilhado e registra o KillerMCP no Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI e Windsurf, quando encontrados.
+      s2Body: Ele instala o runtime compartilhado e registra o KillerMCP no Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity e Windsurf, quando encontrados.
       s3Title: Abra um novo chat do agente e faça o pedido.
       s3Body: O KillerMCP descobre os utilitários do KillerTools e os comandos dos aplicativos instalados disponíveis por uma única conexão.
     hostedTitle: Conecte-se sem instalar
-    hostedBody: "O servidor público da Cloudflare oferece 64 utilitários do KillerTools adequados à web por uma conexão HTTP. Ele não vê seus arquivos nem os aplicativos Killer instalados. Os outros 17 utilitários do KillerTools e todos os comandos de aplicativos de desktop exigem o KillerMCP instalado."
+    hostedBody: "O servidor público da Cloudflare oferece 64 utilitários do KillerTools adequados à web por uma conexão HTTP. Ele não vê seus arquivos nem os aplicativos Killer instalados. Os outros 17 utilitários do KillerMCP e todos os comandos de aplicativos de desktop exigem o KillerMCP instalado."
     actions:
       cursor: Adicionar ao Cursor
       vscode: Adicionar ao VS Code

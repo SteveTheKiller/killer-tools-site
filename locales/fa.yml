@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: ساخته‌شده بر پایه
     itToolsFork: IT-Tools (انشعاب)
   mcp:
+    tabs:
+      install: نصب
+      tools: چه کارهایی می‌کند
+      privacy: ایمنی و محدودیت‌ها
+      architecture: چگونه کار می‌کند
+    limitsTitle: محدودیت‌های فعلی
+    find:
+      title: عامل شما چگونه ابزارها را پیدا می‌کند
+      body: "عامل شما با فهرست کوتاهی از ابزارها شروع می‌کند. با آنها ابزارهای دیگر را جستجو می‌کند، گروه‌های لازم را بارگذاری می‌کند یا ابزاری را مستقیم اجرا می‌کند. برای نمایش همهٔ ابزارها از همان ابتدا، {env} را برای KillerMCP تنظیم کنید."
     copy:
       copying: در حال کپی...
       copied: '{label} کپی شد'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: KillerMCP Setup را دانلود و اجرا کنید.
       s1Body: Setup وجود محیط اجرایی .NET 10 را بررسی می‌کند و در صورت نبودن، صفحه دانلود Microsoft را باز می‌کند. نصب‌کننده توسط Open Source Developer Stephen Riley امضا شده و از طریق GitHub Releases منتشر می‌شود.
       s2Title: بگذارید setup عامل شما را متصل کند.
-      s2Body: محیط اجرایی مشترک را نصب می‌کند و در صورت یافتن، KillerMCP را در Codex، Claude Code، Claude Desktop، Cursor، GitHub Copilot، Gemini CLI و Windsurf ثبت می‌کند.
+      s2Body: محیط اجرایی مشترک را نصب می‌کند و در صورت یافتن، KillerMCP را در Codex، Claude Code، Claude Desktop، Cursor، GitHub Copilot، Gemini CLI، Antigravity و Windsurf ثبت می‌کند.
       s3Title: یک گفت‌وگوی تازه با عامل باز کنید و بپرسید.
       s3Body: KillerMCP ابزارهای KillerTools و دستورهای برنامه‌های نصب‌شده در دسترس را از طریق یک اتصال کشف می‌کند.
     hostedTitle: بدون نصب متصل شوید
-    hostedBody: "سرور عمومی Cloudflare از طریق اتصال HTTP ۶۴ ابزار KillerTools امن برای وب ارائه می‌دهد. این سرور نمی‌تواند فایل‌های شما یا برنامه‌های Killer نصب‌شده را ببیند. ۱۷ ابزار دیگر KillerTools و همه فرمان‌های برنامه‌های دسکتاپ به KillerMCP نصب‌شده نیاز دارند."
+    hostedBody: "سرور عمومی Cloudflare از طریق اتصال HTTP ۶۴ ابزار KillerTools امن برای وب ارائه می‌دهد. این سرور نمی‌تواند فایل‌های شما یا برنامه‌های Killer نصب‌شده را ببیند. ۱۷ ابزار دیگر در KillerMCP و همه فرمان‌های برنامه‌های دسکتاپ به KillerMCP نصب‌شده نیاز دارند."
     actions:
       cursor: افزودن به Cursor
       vscode: افزودن به VS Code

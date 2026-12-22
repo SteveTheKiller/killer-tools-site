@@ -1934,6 +1934,15 @@ pages:
     linkLabelBuiltOn: Створено на основі
     itToolsFork: IT-Tools (форк)
   mcp:
+    tabs:
+      install: Установлення
+      tools: Що він може робити
+      privacy: Безпека та обмеження
+      architecture: Як це працює
+    limitsTitle: Поточні ліміти
+    find:
+      title: Як агент знаходить інструменти
+      body: "Агент починає з короткого списку інструментів. За їх допомогою він шукає решту, завантажує потрібні групи або запускає інструмент напряму. Щоб одразу бачити всі інструменти, задайте для KillerMCP {env}."
     copy:
       copying: Копіювання...
       copied: '{label} скопійовано'
@@ -1963,11 +1972,11 @@ pages:
       s1Title: Завантажте та запустіть інсталятор KillerMCP.
       s1Body: 'Під час установлення перевіряється наявність середовища виконання .NET 10, і якщо його немає, відкривається сторінка завантаження Microsoft. Інсталятор підписаний розробником відкритого коду Stephen Riley та опублікований через GitHub Releases.'
       s2Title: Дозвольте інсталятору підключити вашого агента.
-      s2Body: Він встановлює спільне середовище виконання та реєструє KillerMCP у Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI та Windsurf, якщо їх знайдено.
+      s2Body: Він встановлює спільне середовище виконання та реєструє KillerMCP у Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity та Windsurf, якщо їх знайдено.
       s3Title: Відкрийте новий чат агента і запитайте.
       s3Body: KillerMCP знаходить доступні команди KillerTools і встановлених застосунків через одне підключення.
     hostedTitle: Підключення без встановлення
-    hostedBody: "Публічний сервер Cloudflare пропонує 64 веббезпечні утиліти KillerTools через HTTP-підключення. Він не бачить ваших файлів і встановлених застосунків Killer. Решта 17 утиліт KillerTools і всі команди настільних застосунків потребують встановленого KillerMCP."
+    hostedBody: "Публічний сервер Cloudflare пропонує 64 веббезпечні утиліти KillerTools через HTTP-підключення. Він не бачить ваших файлів і встановлених застосунків Killer. Решта 17 утиліт у KillerMCP і всі команди настільних застосунків потребують встановленого KillerMCP."
     actions:
       cursor: Додати до Cursor
       vscode: Додати до VS Code

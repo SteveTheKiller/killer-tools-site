@@ -1931,6 +1931,15 @@ pages:
     linkLabelBuiltOn: مبني على
     itToolsFork: IT-Tools (نسخة متفرعة)
   mcp:
+    tabs:
+      install: التثبيت
+      tools: ما يمكنه فعله
+      privacy: الأمان والحدود
+      architecture: كيف يعمل
+    limitsTitle: الحدود الحالية
+    find:
+      title: كيف يعثر وكيلك على الأدوات
+      body: "يبدأ وكيلك بقائمة قصيرة من الأدوات. يستخدمها للبحث عن بقية الأدوات، أو لتحميل المجموعات التي يحتاج إليها، أو لتشغيل أداة مباشرة. لعرض كل الأدوات من البداية، اضبط {env} لبرنامج KillerMCP."
     copy:
       copying: جارٍ النسخ...
       copied: 'تم نسخ {label}'
@@ -1960,11 +1969,11 @@ pages:
       s1Title: نزّل KillerMCP Setup وشغّله.
       s1Body: يتحقق المثبّت من وجود بيئة تشغيل .NET 10 ويفتح صفحة التنزيل من Microsoft إذا كانت مفقودة. المثبّت موقّع من Open Source Developer Stephen Riley ومنشور عبر GitHub Releases.
       s2Title: دع المثبّت يربط وكيلك.
-      s2Body: يثبّت بيئة التشغيل المشتركة ويسجّل KillerMCP في Codex وClaude Code وClaude Desktop وCursor وGitHub Copilot وGemini CLI وWindsurf عند العثور عليها.
+      s2Body: يثبّت بيئة التشغيل المشتركة ويسجّل KillerMCP في Codex وClaude Code وClaude Desktop وCursor وGitHub Copilot وGemini CLI وAntigravity وWindsurf عند العثور عليها.
       s3Title: افتح محادثة وكيل جديدة واسأل.
       s3Body: يكتشف KillerMCP أدوات KillerTools المتاحة وأوامر التطبيقات المثبّتة عبر اتصال واحد.
     hostedTitle: اتصل دون تثبيت
-    hostedBody: "يوفر خادم Cloudflare العام 64 أداة من KillerTools آمنة للويب عبر اتصال HTTP. لا يستطيع رؤية ملفاتك أو تطبيقات Killer المثبتة. أما أدوات KillerTools السبع عشرة الأخرى وكل أوامر تطبيقات سطح المكتب فتتطلب KillerMCP مثبتًا."
+    hostedBody: "يوفر خادم Cloudflare العام 64 أداة من KillerTools آمنة للويب عبر اتصال HTTP. لا يستطيع رؤية ملفاتك أو تطبيقات Killer المثبتة. أما الأدوات السبع عشرة الأخرى في KillerMCP وكل أوامر تطبيقات سطح المكتب فتتطلب KillerMCP مثبتًا."
     actions:
       cursor: إضافة إلى Cursor
       vscode: إضافة إلى VS Code

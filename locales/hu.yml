@@ -1899,6 +1899,15 @@ pages:
     linkLabelBuiltOn: Alapja
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Telepítés
+      tools: Mit tehet
+      privacy: Biztonság és korlátok
+      architecture: Hogyan működik
+    limitsTitle: Jelenlegi korlátok
+    find:
+      title: Hogyan találja meg az ügynök az eszközöket
+      body: "Az ügynök egy rövid eszközlistával indul. Ezekkel keresi meg a többit, tölti be a szükséges csoportokat, vagy futtat közvetlenül egy eszközt. Ha kezdettől az összes eszközt látni szeretné, állítsa be a KillerMCP-hez ezt: {env}."
     copy:
       copying: Másolás...
       copied: '{label} másolva'
@@ -1928,11 +1937,11 @@ pages:
       s1Title: Töltse le és futtassa a KillerMCP telepítőt.
       s1Body: 'A telepítő ellenőrzi a .NET 10 futtatókörnyezet meglétét, és ha hiányzik, megnyitja a Microsoft letöltési oldalát. A telepítőt Stephen Riley nyílt forráskódú fejlesztő írta alá, és a GitHub Releases-en keresztül kerül közzétételre.'
       s2Title: Hagyja, hogy a telepítő csatlakoztassa az ügynökét.
-      s2Body: Telepíti a megosztott futtatókörnyezetet, és regisztrálja a KillerMCP-t a Codexnél, Claude Code-nál, Claude Desktopnál, Cursornál, GitHub Copilotnál, Gemini CLI-nél és Windsurfnál, ha megtalálja őket.
+      s2Body: Telepíti a megosztott futtatókörnyezetet, és regisztrálja a KillerMCP-t a Codexnél, Claude Code-nál, Claude Desktopnál, Cursornál, GitHub Copilotnál, Gemini CLI-nél, Antigravitynél és Windsurfnál, ha megtalálja őket.
       s3Title: Nyisson egy új ügynöki csevegést, és kérdezzen.
       s3Body: A KillerMCP egy kapcsolaton keresztül felismeri az elérhető KillerTools segédprogramokat és a telepített alkalmazások parancsait.
     hostedTitle: Csatlakozás telepítés nélkül
-    hostedBody: "A nyilvános Cloudflare-kiszolgáló 64 webbiztos KillerTools segédprogramot kínál HTTP-kapcsolaton át. Nem látja a fájljait és a telepített Killer alkalmazásokat. A másik 17 KillerTools segédprogram és minden asztali alkalmazásparancs telepített KillerMCP-t igényel."
+    hostedBody: "A nyilvános Cloudflare-kiszolgáló 64 webbiztos KillerTools segédprogramot kínál HTTP-kapcsolaton át. Nem látja a fájljait és a telepített Killer alkalmazásokat. A KillerMCP másik 17 segédprogramja és minden asztali alkalmazásparancs telepített KillerMCP-t igényel."
     actions:
       cursor: Hozzáadás a Cursorhoz
       vscode: Hozzáadás a VS Code-hoz

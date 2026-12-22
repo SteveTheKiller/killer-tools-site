@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: इस पर आधारित
     itToolsFork: IT-Tools (फ़ोर्क)
   mcp:
+    tabs:
+      install: इंस्टॉल करें
+      tools: यह क्या कर सकता है
+      privacy: सुरक्षा और सीमाएँ
+      architecture: यह कैसे काम करता है
+    limitsTitle: मौजूदा सीमाएँ
+    find:
+      title: आपका एजेंट टूल कैसे ढूँढता है
+      body: "आपका एजेंट टूल की एक छोटी सूची से शुरू करता है। इनसे वह बाकी टूल खोजता है, ज़रूरी ग्रुप लोड करता है या कोई टूल सीधे चलाता है। शुरू से ही सभी टूल सूची में देखने के लिए KillerMCP के लिए {env} सेट करें।"
     copy:
       copying: कॉपी हो रहा है...
       copied: '{label} कॉपी हो गया'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: KillerMCP Setup डाउनलोड करें और चलाएँ।
       s1Body: Setup .NET 10 रनटाइम की जाँच करता है और वह न मिलने पर Microsoft का डाउनलोड पेज खोलता है। इंस्टॉलर पर Open Source Developer Stephen Riley के हस्ताक्षर हैं और यह GitHub Releases के ज़रिए प्रकाशित है।
       s2Title: Setup को अपना एजेंट जोड़ने दें।
-      s2Body: यह साझा रनटाइम इंस्टॉल करता है और Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI और Windsurf मिलने पर उनमें KillerMCP रजिस्टर करता है।
+      s2Body: यह साझा रनटाइम इंस्टॉल करता है और Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity और Windsurf मिलने पर उनमें KillerMCP रजिस्टर करता है।
       s3Title: नई एजेंट चैट खोलें और पूछें।
       s3Body: KillerMCP एक ही कनेक्शन से उपलब्ध KillerTools और इंस्टॉल किए गए ऐप की कमांड खोज लेता है।
     hostedTitle: बिना इंस्टॉल किए जुड़ें
-    hostedBody: "सार्वजनिक Cloudflare सर्वर HTTP कनेक्शन से वेब के लिए सुरक्षित 64 KillerTools यूटिलिटी देता है। यह आपकी फ़ाइलें या इंस्टॉल किए गए Killer ऐप्स नहीं देख सकता। बाकी 17 KillerTools यूटिलिटी और सभी डेस्कटॉप ऐप कमांड के लिए इंस्टॉल किया हुआ KillerMCP चाहिए।"
+    hostedBody: "सार्वजनिक Cloudflare सर्वर HTTP कनेक्शन से वेब के लिए सुरक्षित 64 KillerTools यूटिलिटी देता है। यह आपकी फ़ाइलें या इंस्टॉल किए गए Killer ऐप्स नहीं देख सकता। KillerMCP की बाकी 17 यूटिलिटी और सभी डेस्कटॉप ऐप कमांड के लिए इंस्टॉल किया हुआ KillerMCP चाहिए।"
     actions:
       cursor: Cursor में जोड़ें
       vscode: VS Code में जोड़ें

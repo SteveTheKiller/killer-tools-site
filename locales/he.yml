@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: נבנה על בסיס
     itToolsFork: IT-Tools (פיצול)
   mcp:
+    tabs:
+      install: התקנה
+      tools: מה הוא יכול לעשות
+      privacy: בטיחות ומגבלות
+      architecture: איך זה עובד
+    limitsTitle: מגבלות נוכחיות
+    find:
+      title: איך הסוכן מוצא את הכלים
+      body: "הסוכן מתחיל עם רשימת כלים קצרה. בעזרתם הוא מחפש את שאר הכלים, טוען את הקבוצות שהוא צריך או מפעיל כלי ישירות. כדי להציג את כל הכלים מההתחלה, הגדירו {env} עבור KillerMCP."
     copy:
       copying: מעתיק...
       copied: '{label} הועתק'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: הורידו והריצו את KillerMCP Setup.
       s1Body: ההתקנה בודקת אם קיים סביבת הריצה של .NET 10 ופותחת את דף ההורדה של Microsoft אם היא חסרה. המתקין חתום על ידי Open Source Developer Stephen Riley ומתפרסם דרך GitHub Releases.
       s2Title: תנו להתקנה לחבר את הסוכן שלכם.
-      s2Body: היא מתקינה את סביבת הריצה המשותפת ורושמת את KillerMCP ב-Codex, ב-Claude Code, ב-Claude Desktop, ב-Cursor, ב-GitHub Copilot, ב-Gemini CLI וב-Windsurf כשהם נמצאים.
+      s2Body: היא מתקינה את סביבת הריצה המשותפת ורושמת את KillerMCP ב-Codex, ב-Claude Code, ב-Claude Desktop, ב-Cursor, ב-GitHub Copilot, ב-Gemini CLI, ב-Antigravity וב-Windsurf כשהם נמצאים.
       s3Title: פתחו צ'אט חדש עם הסוכן ושאלו.
       s3Body: KillerMCP מגלה את כלי KillerTools הזמינים ואת פקודות היישומים המותקנים דרך חיבור אחד.
     hostedTitle: התחברות בלי התקנה
-    hostedBody: "שרת Cloudflare הציבורי מציע 64 כלי KillerTools בטוחים לאינטרנט דרך חיבור HTTP. הוא אינו רואה את הקבצים שלכם או את אפליקציות Killer המותקנות. 17 כלי KillerTools האחרים וכל פקודות אפליקציות שולחן העבודה דורשים KillerMCP מותקן."
+    hostedBody: "שרת Cloudflare הציבורי מציע 64 כלי KillerTools בטוחים לאינטרנט דרך חיבור HTTP. הוא אינו רואה את הקבצים שלכם או את אפליקציות Killer המותקנות. 17 הכלים האחרים ב-KillerMCP וכל פקודות אפליקציות שולחן העבודה דורשים KillerMCP מותקן."
     actions:
       cursor: הוספה ל-Cursor
       vscode: הוספה ל-VS Code

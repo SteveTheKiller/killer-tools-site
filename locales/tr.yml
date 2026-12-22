@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: 'Şunun üzerine kuruldu:'
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Kurulum
+      tools: Ne yapabilir?
+      privacy: Güvenlik ve sınırlar
+      architecture: Nasıl çalışır?
+    limitsTitle: Mevcut sınırlar
+    find:
+      title: Ajanınız araçları nasıl bulur
+      body: "Ajanınız kısa bir araç listesiyle başlar. Bu araçlarla diğerlerini arar, ihtiyaç duyduğu grupları yükler veya bir aracı doğrudan çalıştırır. Tüm araçların baştan listelenmesi için KillerMCP'de {env} ayarını yapın."
     copy:
       copying: Kopyalanıyor...
       copied: '{label} kopyalandı'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: KillerMCP Setup'ı indirip çalıştırın.
       s1Body: 'Kurulum .NET 10 çalışma zamanını denetler ve eksikse Microsoft''un indirme sayfasını açar. Yükleyici, açık kaynak geliştiricisi Stephen Riley tarafından imzalanmış ve GitHub Releases üzerinden yayınlanmıştır.'
       s2Title: Kurulumun ajanınızı bağlamasına izin verin.
-      s2Body: Ortak çalışma zamanını yükler ve bulunduğunda KillerMCP'yi Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI ve Windsurf ile kaydeder.
+      s2Body: Ortak çalışma zamanını yükler ve bulunduğunda KillerMCP'yi Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity ve Windsurf ile kaydeder.
       s3Title: Yeni bir ajan sohbeti açın ve isteyin.
       s3Body: KillerMCP, kullanılabilir KillerTools ve yüklü uygulama komutlarını tek bir bağlantı üzerinden keşfeder.
     hostedTitle: Yüklemeden bağlanın
-    hostedBody: "Genel Cloudflare sunucusu, HTTP bağlantısıyla 64 web için güvenli KillerTools yardımcı programı sunar. Dosyalarınızı veya kurulu Killer uygulamalarını göremez. Diğer 17 KillerTools yardımcı programı ve tüm masaüstü uygulaması komutları için KillerMCP'nin kurulu olması gerekir."
+    hostedBody: "Genel Cloudflare sunucusu, HTTP bağlantısıyla 64 web için güvenli KillerTools yardımcı programı sunar. Dosyalarınızı veya kurulu Killer uygulamalarını göremez. KillerMCP'deki diğer 17 yardımcı program ve tüm masaüstü uygulaması komutları için KillerMCP'nin kurulu olması gerekir."
     actions:
       cursor: Cursor'a ekle
       vscode: VS Code'a ekle

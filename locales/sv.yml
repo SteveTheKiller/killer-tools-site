@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: Byggt på
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Installera
+      tools: Vad den kan göra
+      privacy: Säkerhet och begränsningar
+      architecture: Så fungerar det
+    limitsTitle: Nuvarande begränsningar
+    find:
+      title: Så hittar din agent verktygen
+      body: "Agenten börjar med en kort lista över verktyg. Med dem söker den efter de andra, laddar de grupper den behöver eller kör ett verktyg direkt. Ange {env} för KillerMCP om alla verktyg ska listas från början."
     copy:
       copying: Kopierar...
       copied: '{label} kopierat'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: Ladda ner och kör KillerMCP Setup.
       s1Body: Installationsprogrammet kontrollerar om .NET 10-körningsmiljön finns och öppnar Microsofts nedladdningssida om den saknas. Installationsprogrammet är signerat av Open Source Developer Stephen Riley och publiceras via GitHub Releases.
       s2Title: Låt installationsprogrammet ansluta din agent.
-      s2Body: Det installerar den delade körningsmiljön och registrerar KillerMCP hos Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI och Windsurf när de hittas.
+      s2Body: Det installerar den delade körningsmiljön och registrerar KillerMCP hos Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity och Windsurf när de hittas.
       s3Title: Öppna en ny agentchatt och fråga.
       s3Body: KillerMCP hittar tillgängliga KillerTools och installerade appkommandon via en enda anslutning.
     hostedTitle: Anslut utan installation
-    hostedBody: "Den publika Cloudflare-servern erbjuder 64 webbsäkra KillerTools-verktyg via en HTTP-anslutning. Den kan inte se dina filer eller installerade Killer-appar. De övriga 17 KillerTools-verktygen och alla kommandon för skrivbordsappar kräver installerat KillerMCP."
+    hostedBody: "Den publika Cloudflare-servern erbjuder 64 webbsäkra KillerTools-verktyg via en HTTP-anslutning. Den kan inte se dina filer eller installerade Killer-appar. De övriga 17 verktygen i KillerMCP och alla kommandon för skrivbordsappar kräver installerat KillerMCP."
     actions:
       cursor: Lägg till i Cursor
       vscode: Lägg till i VS Code

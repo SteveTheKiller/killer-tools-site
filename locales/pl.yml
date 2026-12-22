@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: Oparte na
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Zainstalować
+      tools: Co może zrobić
+      privacy: Bezpieczeństwo i ograniczenia
+      architecture: Jak to działa
+    limitsTitle: Aktualne limity
+    find:
+      title: Jak agent znajduje narzędzia
+      body: "Agent zaczyna od krótkiej listy narzędzi. Za ich pomocą wyszukuje pozostałe, wczytuje potrzebne grupy lub uruchamia narzędzie bezpośrednio. Aby od początku widzieć wszystkie narzędzia, ustaw {env} dla KillerMCP."
     copy:
       copying: Kopiowanie...
       copied: '{label} skopiowano'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: Pobierz i uruchom instalator KillerMCP.
       s1Body: 'Instalator sprawdza obecność środowiska uruchomieniowego .NET 10 i otwiera stronę pobierania Microsoftu, jeśli go brakuje. Instalator jest podpisany przez Open Source Developer Stephen Riley i publikowany przez GitHub Releases.'
       s2Title: Pozwól instalatorowi połączyć Twojego agenta.
-      s2Body: Instaluje wspólne środowisko uruchomieniowe i rejestruje KillerMCP w Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI i Windsurf, jeśli zostaną znalezione.
+      s2Body: Instaluje wspólne środowisko uruchomieniowe i rejestruje KillerMCP w Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity i Windsurf, jeśli zostaną znalezione.
       s3Title: Otwórz nowy czat agenta i zapytaj.
       s3Body: KillerMCP wykrywa dostępne narzędzia KillerTools i polecenia zainstalowanych aplikacji w ramach jednego połączenia.
     hostedTitle: Połącz się bez instalacji
-    hostedBody: "Publiczny serwer Cloudflare udostępnia 64 narzędzia KillerTools bezpieczne dla sieci przez połączenie HTTP. Nie widzi Twoich plików ani zainstalowanych aplikacji Killer. Pozostałe 17 narzędzi KillerTools i wszystkie polecenia aplikacji desktopowych wymagają zainstalowanego KillerMCP."
+    hostedBody: "Publiczny serwer Cloudflare udostępnia 64 narzędzia KillerTools bezpieczne dla sieci przez połączenie HTTP. Nie widzi Twoich plików ani zainstalowanych aplikacji Killer. Pozostałe 17 narzędzi w KillerMCP i wszystkie polecenia aplikacji desktopowych wymagają zainstalowanego KillerMCP."
     actions:
       cursor: Dodaj do Cursor
       vscode: Dodaj do VS Code

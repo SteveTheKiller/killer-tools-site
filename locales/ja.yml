@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: ベースにしたプロジェクト
     itToolsFork: IT-Tools(フォーク)
   mcp:
+    tabs:
+      install: インストール
+      tools: 何ができるのか
+      privacy: 安全性と制限
+      architecture: 仕組み
+    limitsTitle: 現在の制限
+    find:
+      title: エージェントがツールを見つける仕組み
+      body: "エージェントは短いツール一覧から始めます。それを使ってほかのツールを検索したり、必要なグループを読み込んだり、ツールを直接実行したりします。最初からすべてのツールを一覧に出すには、KillerMCP に {env} を設定します。"
     copy:
       copying: コピー中...
       copied: '{label}をコピーしました'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: KillerMCP Setupをダウンロードして実行します。
       s1Body: 'セットアップは .NET 10 ランタイムを確認し、見つからない場合は Microsoft のダウンロードページを開きます。インストーラーはOpen Source Developer Stephen Rileyによって署名され、GitHub Releasesを通じて公開されています。'
       s2Title: セットアップにエージェントを接続させます。
-      s2Body: 共有ランタイムをインストールし、見つかった場合はCodex、Claude Code、Claude Desktop、Cursor、GitHub Copilot、Gemini CLI、WindsurfにKillerMCPを登録します。
+      s2Body: 共有ランタイムをインストールし、見つかった場合はCodex、Claude Code、Claude Desktop、Cursor、GitHub Copilot、Gemini CLI、Antigravity、WindsurfにKillerMCPを登録します。
       s3Title: 新しいエージェントのチャットを開いて依頼します。
       s3Body: KillerMCPは1つの接続から利用可能なKillerToolsとインストール済みアプリのコマンドを検出します。
     hostedTitle: インストールせずに接続
-    hostedBody: "公開 Cloudflare サーバーは、HTTP 接続で 64 個の Web で安全な KillerTools ユーティリティを提供します。あなたのファイルやインストール済みの Killer アプリは見えません。残りの 17 個の KillerTools ユーティリティとすべてのデスクトップアプリコマンドには、インストール済みの KillerMCP が必要です。"
+    hostedBody: "公開 Cloudflare サーバーは、HTTP 接続で 64 個の Web で安全な KillerTools ユーティリティを提供します。あなたのファイルやインストール済みの Killer アプリは見えません。KillerMCP の残りの 17 個のユーティリティとすべてのデスクトップアプリコマンドには、インストール済みの KillerMCP が必要です。"
     actions:
       cursor: Cursorに追加
       vscode: VS Codeに追加

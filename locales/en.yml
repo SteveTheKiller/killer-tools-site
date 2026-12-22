@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: Built on
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Install
+      tools: What it can do
+      privacy: Safety and limits
+      architecture: How it works
+    limitsTitle: Current limits
+    find:
+      title: How your agent finds tools
+      body: "Your agent starts with a short list of tools. It uses them to search for the others, load the groups it needs, or run a tool directly. To list every tool from the start, set {env} for KillerMCP."
     copy:
       copying: Copying...
       copied: '{label} copied'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: Download and run KillerMCP Setup.
       s1Body: Setup checks for the .NET 10 runtime and opens Microsoft's download page if it is missing. The installer is signed by Open Source Developer Stephen Riley and published through GitHub Releases.
       s2Title: Let setup connect your agent.
-      s2Body: It installs the shared runtime and registers KillerMCP with Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, and Windsurf when found.
+      s2Body: It installs the shared runtime and registers KillerMCP with Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity, and Windsurf when found.
       s3Title: Open a new agent chat and ask.
       s3Body: KillerMCP discovers the available KillerTools and installed app commands through one connection.
     hostedTitle: Connect without installing
-    hostedBody: "The public Cloudflare server offers 64 web safe KillerTools utilities through an HTTP connection. It cannot see your files or installed Killer apps. The other 17 KillerTools utilities and every desktop app command require installed KillerMCP."
+    hostedBody: "The public Cloudflare server offers 64 web safe KillerTools utilities through an HTTP connection. It cannot see your files or installed Killer apps. The other 17 utilities in KillerMCP and every desktop app command require installed KillerMCP."
     actions:
       cursor: Add to Cursor
       vscode: Add to VS Code

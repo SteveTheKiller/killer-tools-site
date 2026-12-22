@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: Temelji na
     itToolsFork: IT-Tools (izpeljanka)
   mcp:
+    tabs:
+      install: Namestitev
+      tools: Kaj zmore
+      privacy: Varnost in omejitve
+      architecture: Kako deluje
+    limitsTitle: Trenutne omejitve
+    find:
+      title: Kako agent najde orodja
+      body: "Agent začne s kratkim seznamom orodij. Z njimi poišče druga, naloži skupine, ki jih potrebuje, ali orodje zažene neposredno. Če želite od začetka imeti na seznamu vsa orodja, za KillerMCP nastavite {env}."
     copy:
       copying: Kopiranje...
       copied: "Kopirano: {label}"
@@ -1959,11 +1968,11 @@ pages:
       s1Title: Prenesite in zaženite namestitveni program KillerMCP.
       s1Body: Namestitveni program preveri izvajalno okolje .NET 10 in, če manjka, odpre Microsoftovo stran za prenos. Program je podpisan s potrdilom Open Source Developer Stephen Riley in objavljen prek GitHub Releases.
       s2Title: Dovolite namestitvenemu programu, da poveže vašega agenta.
-      s2Body: Namesti skupno izvajalno okolje in registrira KillerMCP v odjemalcih Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI in Windsurf, če jih najde.
+      s2Body: Namesti skupno izvajalno okolje in registrira KillerMCP v odjemalcih Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity in Windsurf, če jih najde.
       s3Title: Odprite nov klepet z agentom in ga prosite za opravilo.
       s3Body: KillerMCP prek ene povezave odkrije razpoložljiva orodja KillerTools in ukaze nameščenih aplikacij.
     hostedTitle: Povežite se brez namestitve
-    hostedBody: "Javni strežnik Cloudflare ponuja 64 spletno varnih orodij KillerTools prek povezave HTTP. Ne vidi vaših datotek ali nameščenih aplikacij Killer. Preostalih 17 orodij KillerTools in vsi ukazi namiznih aplikacij zahtevajo nameščen KillerMCP."
+    hostedBody: "Javni strežnik Cloudflare ponuja 64 spletno varnih orodij KillerTools prek povezave HTTP. Ne vidi vaših datotek ali nameščenih aplikacij Killer. Preostalih 17 orodij v KillerMCP in vsi ukazi namiznih aplikacij zahtevajo nameščen KillerMCP."
     actions:
       cursor: Dodaj v Cursor
       vscode: Dodaj v VS Code

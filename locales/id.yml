@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: Dibangun di atas
     itToolsFork: IT-Tools (fork)
   mcp:
+    tabs:
+      install: Pasang
+      tools: Apa yang bisa dilakukan
+      privacy: Keamanan dan batasan
+      architecture: Cara kerjanya
+    limitsTitle: Batasan saat ini
+    find:
+      title: Cara agen Anda menemukan alat
+      body: "Agen Anda mulai dengan daftar alat yang pendek. Dengan alat itu, agen mencari alat lainnya, memuat grup yang diperlukan, atau menjalankan sebuah alat secara langsung. Untuk menampilkan semua alat sejak awal, atur {env} untuk KillerMCP."
     copy:
       copying: Menyalin...
       copied: '{label} disalin'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: Unduh dan jalankan KillerMCP Setup.
       s1Body: Setup memeriksa runtime .NET 10 dan membuka halaman unduhan Microsoft jika runtime tersebut tidak ada. Penginstal ditandatangani oleh Open Source Developer Stephen Riley dan dipublikasikan melalui GitHub Releases.
       s2Title: Biarkan setup menghubungkan agen Anda.
-      s2Body: Setup menginstal runtime bersama dan mendaftarkan KillerMCP ke Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, dan Windsurf jika ditemukan.
+      s2Body: Setup menginstal runtime bersama dan mendaftarkan KillerMCP ke Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity, dan Windsurf jika ditemukan.
       s3Title: Buka obrolan agen baru dan mulai bertanya.
       s3Body: KillerMCP menemukan KillerTools yang tersedia dan perintah aplikasi terinstal melalui satu koneksi.
     hostedTitle: Terhubung tanpa menginstal
-    hostedBody: "Server Cloudflare publik menawarkan 64 utilitas KillerTools yang aman untuk web melalui koneksi HTTP. Server ini tidak dapat melihat berkas Anda atau aplikasi Killer yang terinstal. 17 utilitas KillerTools lainnya dan semua perintah aplikasi desktop memerlukan KillerMCP yang terinstal."
+    hostedBody: "Server Cloudflare publik menawarkan 64 utilitas KillerTools yang aman untuk web melalui koneksi HTTP. Server ini tidak dapat melihat berkas Anda atau aplikasi Killer yang terinstal. 17 utilitas lainnya di KillerMCP dan semua perintah aplikasi desktop memerlukan KillerMCP yang terinstal."
     actions:
       cursor: Tambahkan ke Cursor
       vscode: Tambahkan ke VS Code

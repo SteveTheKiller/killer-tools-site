@@ -1930,6 +1930,15 @@ pages:
     linkLabelBuiltOn: جس پر بنایا گیا
     itToolsFork: IT-Tools (فورک)
   mcp:
+    tabs:
+      install: انسٹال کریں
+      tools: یہ کیا کر سکتا ہے
+      privacy: حفاظت اور حدود
+      architecture: یہ کیسے کام کرتا ہے
+    limitsTitle: موجودہ حدود
+    find:
+      title: آپ کا ایجنٹ ٹولز کیسے ڈھونڈتا ہے
+      body: "آپ کا ایجنٹ ٹولز کی ایک مختصر فہرست سے شروع کرتا ہے۔ ان سے وہ باقی ٹولز تلاش کرتا ہے، ضروری گروپس لوڈ کرتا ہے یا کوئی ٹول براہ راست چلاتا ہے۔ شروع ہی سے تمام ٹولز فہرست میں دیکھنے کے لیے KillerMCP کے لیے {env} سیٹ کریں۔"
     copy:
       copying: کاپی ہو رہا ہے...
       copied: '{label} کاپی ہو گیا'
@@ -1959,11 +1968,11 @@ pages:
       s1Title: KillerMCP Setup ڈاؤن لوڈ کریں اور چلائیں۔
       s1Body: سیٹ اپ .NET 10 رن ٹائم کی جانچ کرتا ہے اور اگر وہ موجود نہ ہو تو Microsoft کا ڈاؤن لوڈ صفحہ کھولتا ہے۔ انسٹالر پر Open Source Developer Stephen Riley کے دستخط ہیں اور وہ GitHub Releases کے ذریعے شائع کیا جاتا ہے۔
       s2Title: سیٹ اپ کو اپنا ایجنٹ جوڑنے دیں۔
-      s2Body: یہ مشترکہ رن ٹائم انسٹال کرتا ہے اور Codex، Claude Code، Claude Desktop، Cursor، GitHub Copilot، Gemini CLI اور Windsurf ملنے پر ان میں KillerMCP رجسٹر کرتا ہے۔
+      s2Body: یہ مشترکہ رن ٹائم انسٹال کرتا ہے اور Codex، Claude Code، Claude Desktop، Cursor، GitHub Copilot، Gemini CLI، Antigravity اور Windsurf ملنے پر ان میں KillerMCP رجسٹر کرتا ہے۔
       s3Title: ایجنٹ کی نئی چیٹ کھولیں اور پوچھیں۔
       s3Body: KillerMCP ایک ہی کنکشن کے ذریعے دستیاب KillerTools اور انسٹال شدہ ایپس کی کمانڈز دریافت کرتا ہے۔
     hostedTitle: انسٹال کیے بغیر جڑیں
-    hostedBody: "عوامی Cloudflare سرور HTTP کنکشن کے ذریعے ویب کے لیے محفوظ 64 KillerTools یوٹیلیٹیز پیش کرتا ہے۔ یہ آپ کی فائلیں یا انسٹال شدہ Killer ایپس نہیں دیکھ سکتا۔ باقی 17 KillerTools یوٹیلیٹیز اور ڈیسک ٹاپ ایپ کی تمام کمانڈز کے لیے انسٹال شدہ KillerMCP درکار ہے۔"
+    hostedBody: "عوامی Cloudflare سرور HTTP کنکشن کے ذریعے ویب کے لیے محفوظ 64 KillerTools یوٹیلیٹیز پیش کرتا ہے۔ یہ آپ کی فائلیں یا انسٹال شدہ Killer ایپس نہیں دیکھ سکتا۔ KillerMCP کی باقی 17 یوٹیلیٹیز اور ڈیسک ٹاپ ایپ کی تمام کمانڈز کے لیے انسٹال شدہ KillerMCP درکار ہے۔"
     actions:
       cursor: Cursor میں شامل کریں
       vscode: VS Code میں شامل کریں
