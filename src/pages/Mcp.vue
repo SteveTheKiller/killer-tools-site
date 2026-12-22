@@ -228,7 +228,7 @@ useHead({
               </p>
               <div class="mcp-title-row">
                 <h2 id="mcp-connect-title">
-                  <span class="mcp-install-label">{{ t('pages.mcp.install') }}</span> <span class="killermcp-wordmark">Killer<span>MCP</span></span>
+                  <span class="mcp-install-word">{{ t('pages.mcp.install') }}</span> <span class="killermcp-wordmark">Killer<span>MCP</span></span>
                 </h2>
               </div>
               <p>
@@ -552,13 +552,14 @@ h2 { margin: 0 0 14px; color: var(--kt-accent); font-family: var(--kt-font-page-
 .mcp-lead { max-width: 620px; font-size: 16px; line-height: 1.6; margin: 18px auto; }
 .mcp-status { color: var(--kt-accent); margin: 0; font-size: 15px; }
 .mcp-connect h2 { margin-bottom: 8px; }
-.mcp-install-label { color: var(--kt-text, #fff); font-family: var(--kt-font-card-title); }
+.mcp-install-word { color: var(--kt-text, #fff); font-family: var(--kt-font-card-title); }
 .killermcp-wordmark { display: inline-block; direction: ltr; unicode-bidi: isolate; white-space: nowrap; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-weight: normal; }
 .killermcp-wordmark span { display: inline-block; color: var(--kt-accent); font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; vertical-align: 0; -webkit-text-stroke: .012em rgba(0, 0, 0, .7); text-shadow: 0 .08em 0 rgba(0, 0, 0, .5), 0 .16em .24em rgba(0, 0, 0, .35); }
 html:not(.dark) .mcp-wordmark,
 html:not(.dark) .killermcp-wordmark { color: var(--kt-text, #111); }
 html:not(.dark) .mcp-store { color: var(--kt-text, #111) !important; }
-html:not(.dark) .mcp-install-label { color: var(--kt-text, #111); }
+html:not(.dark) .mcp-download:focus-visible { outline-color: var(--kt-text, #111); }
+html:not(.dark) .mcp-install-word { color: var(--kt-text, #111); }
 .mcp-connect p { font-size: 13px; line-height: 1.6; }
 .mcp-connect p:not(.mcp-eyebrow):not(.mcp-feedback) { margin: 0 0 10px; }
 .mcp-install-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
@@ -580,7 +581,7 @@ html:not(.dark) .mcp-install-label { color: var(--kt-text, #111); }
 .mcp-store:hover, .mcp-store:focus-visible { border-color: color-mix(in srgb, var(--kt-accent) 72%, var(--kt-text, #fff)); }
 .mcp-store:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
 .mcp-store svg { width: 20px; height: 20px; fill: currentColor; flex: 0 0 auto; }
-.mcp-installer-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 14px; color: var(--kt-muted, #aaa); font: 11.5px/1.45 Consolas, monospace; }
+.mcp-installer-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 14px; color: var(--kt-rail-text, #9a9a9a); font: 11.5px/1.45 Consolas, monospace; }
 .mcp-installer-meta a { color: var(--kt-accent); font-weight: 400; }
 .mcp-install-steps { margin: 0; padding: 0; list-style: none; counter-reset: install; display: grid; gap: 10px; }
 .mcp-install-steps li { position: relative; min-height: 40px; padding-block: 7px; padding-inline: 50px 10px; font-size: 13px; line-height: 1.6; }
