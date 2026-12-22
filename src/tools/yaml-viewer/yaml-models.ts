@@ -3,7 +3,7 @@ import { get } from '@vueuse/core';
 
 import yaml from 'yaml';
 
-export { formatYaml, toIndentSize };
+export { formatYaml, stringifyYaml, toIndentSize };
 
 export const minIndentSize = 2;
 export const maxIndentSize = 9;
@@ -23,7 +23,12 @@ function formatYaml({
     throw new RangeError(indentSizeMessage);
   }
 
-  const document = new yaml.Document(yaml.parse(get(rawYaml)), { sortMapEntries: get(sortKeys) });
+  return stringifyYaml(yaml.parse(get(rawYaml)), { indent, sortKeys: get(sortKeys) });
+}
+
+// Everything on the site that writes YAML goes through here, so text blocks read back unchanged.
+function stringifyYaml(value: unknown, { indent = 2, sortKeys = false } = {}) {
+  const document = new yaml.Document(value, { sortMapEntries: sortKeys });
   keepLeadingSpaces(document, indent);
 
   return document.toString({ indent });

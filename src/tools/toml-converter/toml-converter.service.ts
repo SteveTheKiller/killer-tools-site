@@ -1,5 +1,5 @@
 import { parse } from 'iarna-toml-esm';
-import { stringify as stringifyYaml } from 'yaml';
+import { stringifyYaml } from '../yaml-viewer/yaml-models';
 
 // Strings, comments, the marks that tell a key from a value, dates and times, then any other word.
 // Strings and comments are matched whole, so a date inside one is never taken for a value. A string

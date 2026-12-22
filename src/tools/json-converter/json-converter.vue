@@ -1,10 +1,9 @@
 <script setup lang="ts">
 import { Check, Copy } from '@vicons/tabler';
-import { stringify as stringifyToml } from 'iarna-toml-esm';
 import JSON5 from 'json5';
-import { stringify as stringifyYaml } from 'yaml';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
+import { convertJson } from './json-converter.service';
 
 const { t } = useI18n();
 
@@ -26,13 +25,7 @@ const output = computed(() => {
   if (!isValid.value) {
     return '';
   }
-  return withDefaultOnError(() => {
-    const obj = JSON5.parse(input.value);
-    if (outputFormat.value === 'yaml') {
-      return stringifyYaml(obj);
-    }
-    return [stringifyToml(obj as any)].flat().join('\n').trim();
-  }, '');
+  return withDefaultOnError(() => convertJson(input.value, outputFormat.value), '');
 });
 
 function copyOutput() {

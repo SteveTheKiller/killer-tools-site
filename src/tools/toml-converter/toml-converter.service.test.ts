@@ -1,7 +1,21 @@
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import { convertToml } from './toml-converter.service';
 
+const longLine = 'word '.repeat(30);
+
 describe('toml-converter', () => {
+  it.each([
+    ['a long first line that starts with a space', ` ${longLine}\ny`],
+    ['a long first line that starts with a tab', `\t${longLine}\ny`],
+    ['a long line after a blank one', `\n ${longLine}`],
+    ['a short first line that starts with a space', ' x\ny\n'],
+  ])('keeps %s in YAML', (_name, text) => {
+    const written = JSON.stringify(text);
+    const yaml = convertToml(`a = ${written}\nb = [${written}]\n[c]\nd = ${written}`, 'yaml');
+    expect(parse(yaml), yaml).toEqual({ a: text, b: [text], c: { d: text } });
+  });
+
   it.each([
     ['1979-05-27T00:32:00-07:00', '1979-05-27T00:32:00-07:00'],
     ['1979-05-27 00:32:00+05:30', '1979-05-27T00:32:00+05:30'],
