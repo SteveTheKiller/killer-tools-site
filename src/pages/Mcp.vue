@@ -612,6 +612,8 @@ html:not(.dark) .mcp-install-word { color: var(--kt-text, #111); }
 :global(html[data-kt-theme='black'] .mcp-value),
 :global(html[data-kt-theme='black'] .mcp-example-grid code),
 :global(html[data-kt-theme='black'] .mcp-app-item code) { background: #000; }
+:global(html[dir='rtl'] .mcp-example-grid code),
+:global(html[dir='rtl'] .mcp-app-item code) { direction: rtl; }
 .mcp-app-item p { margin: 0; }
 code { color: var(--kt-accent); overflow-wrap: anywhere; }
 .mcp-card a { color: var(--kt-accent); }
