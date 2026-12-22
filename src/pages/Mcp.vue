@@ -559,7 +559,9 @@ h2 { margin: 0 0 14px; color: var(--kt-accent); font-family: var(--kt-font-page-
 .mcp-lead { max-width: 620px; font-size: 16px; line-height: 1.6; margin: 18px auto; }
 .mcp-status { color: var(--kt-accent); margin: 0; font-size: 15px; }
 .mcp-connect h2 { margin-bottom: 8px; }
-#mcp-connect-title, #mcp-linux-title { font-size: 30px; }
+/* The row keeps the height it had at 24px, so the larger letters use the space above it. */
+#mcp-connect-title, #mcp-linux-title { position: relative; top: -5px; font-size: 30px; line-height: 41.4px; }
+.mcp-title-row .killermcp-wordmark, .mcp-title-row .killermcp-wordmark span { line-height: 0; }
 .mcp-install-word { color: var(--kt-text, #fff); font-family: var(--kt-font-card-title); }
 .killermcp-wordmark { display: inline-block; direction: ltr; unicode-bidi: isolate; white-space: nowrap; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-weight: normal; }
 .killermcp-wordmark span { display: inline-block; color: var(--kt-accent); font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; vertical-align: 0; -webkit-text-stroke: .012em rgba(0, 0, 0, .7); text-shadow: 0 .08em 0 rgba(0, 0, 0, .5), 0 .16em .24em rgba(0, 0, 0, .35); }
