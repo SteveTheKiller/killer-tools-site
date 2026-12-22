@@ -2006,7 +2006,7 @@ pages:
     apps:
       title: 'Integrazioni delle app Killer'
       intro: "Questi esempi usano KillerMCP installato e l'app Killer supportata sul tuo computer. Chiedi in linguaggio naturale; il tuo agente sceglie il comando disponibile."
-      killendarNote: 'Per creare appuntamenti, Killendar deve essere aperto e sbloccato.'
+      killendarNote: 'Per leggere l''agenda o creare un appuntamento Killendar deve essere aperto e sbloccato.'
       shortcut: 'Puoi iniziare qualsiasi richiesta con {killer} invece del nome dell''app. Indica il nome dell''app solo se vuoi specificarla esplicitamente.'
       pdf1: killerpdf unisci questi PDF in quest'ordine
       pdf2: killerpdf cerca il numero di fattura in questo PDF

@@ -2006,7 +2006,7 @@ pages:
     apps:
       title: 'Killer 앱 통합'
       intro: "이 예시는 컴퓨터에 설치된 KillerMCP와 지원되는 Killer 앱을 사용합니다. 일상적인 말로 요청하면 에이전트가 사용할 수 있는 명령을 고릅니다."
-      killendarNote: '약속을 만들려면 Killendar가 열려 있고 잠금 해제되어 있어야 합니다.'
+      killendarNote: '일정 목록을 읽거나 일정을 만들려면 Killendar가 열려 있고 잠금이 해제되어 있어야 합니다.'
       shortcut: '이 프롬프트는 모두 앱 이름 대신 {killer}(으)로 시작할 수 있습니다. 특정 앱을 명시하고 싶을 때만 앱 이름을 쓰세요.'
       pdf1: killerpdf 이 PDF들을 이 순서대로 병합
       pdf2: killerpdf 이 PDF에서 송장 번호 검색

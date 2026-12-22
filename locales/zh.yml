@@ -2005,7 +2005,7 @@ pages:
     apps:
       title: 'Killer 应用集成'
       intro: "这些示例使用你电脑上已安装的 KillerMCP 和受支持的 Killer 应用。用日常语言提问即可，你的代理会选择可用的命令。"
-      killendarNote: '创建日程时，Killendar 必须处于打开且已解锁状态。'
+      killendarNote: '读取日程或创建约会需要 Killendar 处于打开且已解锁状态。'
       shortcut: '这些提示词都可以用 {killer} 开头，不必写应用名称。只有想明确指定某个应用时，才需要写出它的名称。'
       pdf1: killerpdf 按此顺序合并这些 PDF
       pdf2: killerpdf 在这个 PDF 中搜索发票号码

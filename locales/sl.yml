@@ -2006,7 +2006,7 @@ pages:
     apps:
       title: Povezave z aplikacijami Killer
       intro: "Ti primeri uporabljajo nameščen KillerMCP in podprto aplikacijo Killer v vašem računalniku. Vprašajte v preprostem jeziku; agent izbere razpoložljivi ukaz."
-      killendarNote: Za ustvarjanje sestankov mora biti Killendar odprt in odklenjen.
+      killendarNote: Za branje dnevnega reda ali ustvarjanje dogodka mora biti Killendar odprt in odklenjen.
       shortcut: Vsako od teh zahtev lahko začnete z {killer} namesto z imenom aplikacije. Aplikacijo poimenujte le, ko jo želite izrecno izbrati.
       pdf1: killerpdf združi te datoteke PDF v tem vrstnem redu
       pdf2: killerpdf poišči številko računa v tej datoteki PDF

@@ -2006,7 +2006,7 @@ pages:
     apps:
       title: 'Killer app integrations'
       intro: "These examples use installed KillerMCP and the supported Killer app on your computer. Ask in plain language; your agent selects the available command."
-      killendarNote: 'Creating appointments requires Killendar to be open and unlocked.'
+      killendarNote: 'Killendar must be open and unlocked to read the agenda or create an appointment.'
       shortcut: 'You can start any of these prompts with {killer} instead of the app name. Name the app only when you want to target it explicitly.'
       pdf1: killerpdf merge these PDFs in this order
       pdf2: killerpdf search this PDF for invoice number

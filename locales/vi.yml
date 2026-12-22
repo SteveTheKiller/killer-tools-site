@@ -2010,7 +2010,7 @@ pages:
     apps:
       title: 'Tích hợp ứng dụng Killer'
       intro: "Các ví dụ này dùng KillerMCP đã cài và ứng dụng Killer được hỗ trợ trên máy tính của bạn. Hãy hỏi bằng ngôn ngữ thường ngày; tác nhân sẽ chọn lệnh có sẵn."
-      killendarNote: 'Để tạo lịch hẹn, Killendar phải đang mở và được mở khóa.'
+      killendarNote: 'Để đọc lịch trình hoặc tạo cuộc hẹn, Killendar phải đang mở và đã mở khóa.'
       shortcut: 'Bạn có thể bắt đầu bất kỳ yêu cầu nào trong số này bằng {killer} thay cho tên ứng dụng. Chỉ nêu tên ứng dụng khi bạn muốn chỉ định rõ ứng dụng đó.'
       pdf1: killerpdf gộp các tệp PDF này theo thứ tự này
       pdf2: killerpdf tìm số hóa đơn trong tệp PDF này

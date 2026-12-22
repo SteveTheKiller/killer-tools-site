@@ -2006,7 +2006,7 @@ pages:
     apps:
       title: 'Integrasi aplikasi Killer'
       intro: "Contoh ini memakai KillerMCP yang terinstal dan aplikasi Killer yang didukung di komputer Anda. Minta dengan bahasa sehari-hari; agen Anda memilih perintah yang tersedia."
-      killendarNote: 'Membuat janji temu memerlukan Killendar dalam keadaan terbuka dan tidak terkunci.'
+      killendarNote: 'Membaca agenda atau membuat janji temu mengharuskan Killendar terbuka dan tidak terkunci.'
       shortcut: 'Anda dapat memulai prompt mana pun di bawah ini dengan {killer} sebagai pengganti nama aplikasi. Sebutkan nama aplikasi hanya jika Anda ingin menentukannya secara eksplisit.'
       pdf1: killerpdf gabungkan PDF ini sesuai urutan ini
       pdf2: killerpdf cari nomor faktur di PDF ini

@@ -2006,7 +2006,7 @@ pages:
     apps:
       title: 'Integrationer med Killer-appar'
       intro: "De här exemplen använder installerat KillerMCP och Killer-appen som stöds på din dator. Fråga med vanliga ord; din agent väljer det tillgängliga kommandot."
-      killendarNote: 'För att skapa möten måste Killendar vara öppen och upplåst.'
+      killendarNote: 'För att läsa agendan eller skapa en händelse måste Killendar vara öppen och upplåst.'
       shortcut: 'Du kan inleda vilken som helst av de här promptarna med {killer} i stället för appnamnet. Ange appen bara när du vill rikta dig till den uttryckligen.'
       pdf1: killerpdf sammanfoga de här PDF-filerna i den här ordningen
       pdf2: killerpdf sök efter fakturanummer i den här PDF-filen

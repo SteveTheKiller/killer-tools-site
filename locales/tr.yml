@@ -2006,7 +2006,7 @@ pages:
     apps:
       title: 'Killer uygulama entegrasyonları'
       intro: "Bu örnekler, bilgisayarınızdaki kurulu KillerMCP'yi ve desteklenen Killer uygulamasını kullanır. Sade bir dille isteyin; aracınız kullanılabilir komutu seçer."
-      killendarNote: 'Randevu oluşturmak için Killendar açık ve kilidi kaldırılmış olmalıdır.'
+      killendarNote: 'Ajandayı okumak veya randevu oluşturmak için Killendar''ın açık ve kilitsiz olması gerekir.'
       shortcut: 'Bu istemlerden herhangi birine uygulama adı yerine {killer} ile başlayabilirsiniz. Uygulamayı yalnızca özellikle belirtmek istediğinizde adıyla anın.'
       pdf1: killerpdf bu PDF dosyalarını şu sırayla birleştir
       pdf2: killerpdf bu PDF içinde fatura numarasını ara

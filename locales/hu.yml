@@ -1975,7 +1975,7 @@ pages:
     apps:
       title: 'Killer alkalmazásintegrációk'
       intro: "Ezek a példák a telepített KillerMCP-t és a támogatott Killer alkalmazást használják a számítógépén. Kérjen hétköznapi nyelven; az ügynök kiválasztja az elérhető parancsot."
-      killendarNote: 'Időpont létrehozásához a Killendarnak nyitva és feloldva kell lennie.'
+      killendarNote: 'A napirend olvasásához vagy találkozó létrehozásához a Killendarnak nyitva és feloldva kell lennie.'
       shortcut: 'Bármelyik kérést kezdheted a {killer} szóval az alkalmazás neve helyett. Csak akkor nevezd meg az alkalmazást, ha kifejezetten azt szeretnéd használni.'
       pdf1: killerpdf fűzd össze ezeket a PDF-eket ebben a sorrendben
       pdf2: killerpdf keresd meg a számlaszámot ebben a PDF-ben

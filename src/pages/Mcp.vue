@@ -13,7 +13,7 @@ const aptCommand = 'sudo apt install ./KillerMCP-linux-amd64.deb';
 const dnfCommand = 'sudo dnf install ./KillerMCP-linux-x86_64.rpm';
 const cursorInstallUrl = `cursor://anysphere.cursor-deeplink/mcp/install?name=killertools&config=${encodeURIComponent(btoa(JSON.stringify({ url: endpoint })))}`;
 const vscodeInstallUrl = `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: 'killertools', type: 'http', url: endpoint }))}`;
-const { t, te } = useI18n();
+const { t, te, locale } = useI18n();
 const copyStatus = ref('');
 const installerRelease = ref<{
   version: string
@@ -127,7 +127,12 @@ async function openFromHash() {
   const panel = target?.closest<HTMLElement>('[role="tabpanel"]');
   activeTab.value = (panel?.id as TabId | undefined) ?? 'install';
   await nextTick();
-  strip.value?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  // Center the open tab by moving only the strip, because scrollIntoView moves the page as well.
+  const tab = strip.value?.querySelector('[aria-selected="true"]')?.getBoundingClientRect();
+  const view = strip.value?.getBoundingClientRect();
+  if (tab && view) {
+    strip.value?.scrollBy({ left: tab.left + tab.width / 2 - view.left - view.width / 2 });
+  }
   if (target && target !== panel) {
     target.scrollIntoView({ block: 'start' });
   }
@@ -167,6 +172,8 @@ function updateFades() {
 }
 
 useResizeObserver(strip, updateFades);
+// Another language changes the width of the tabs, but not the width of the strip.
+watch(locale, updateFades, { flush: 'post' });
 watch(() => route.hash, openFromHash);
 onMounted(openFromHash);
 

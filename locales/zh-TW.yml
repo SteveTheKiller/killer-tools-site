@@ -2006,7 +2006,7 @@ pages:
     apps:
       title: 'Killer 應用程式整合'
       intro: "這些範例使用你電腦上已安裝的 KillerMCP 和支援的 Killer 應用程式。用日常語言提問即可，你的代理程式會選擇可用的指令。"
-      killendarNote: '建立行程時，Killendar 必須保持開啟且已解鎖。'
+      killendarNote: '讀取行程或建立約會需要 Killendar 處於開啟且已解鎖狀態。'
       shortcut: '這些提示詞都可以用 {killer} 開頭，不必寫應用程式名稱。只有想明確指定某個應用程式時，才需要寫出它的名稱。'
       pdf1: killerpdf 依此順序合併這些 PDF
       pdf2: killerpdf 在這個 PDF 中搜尋發票號碼

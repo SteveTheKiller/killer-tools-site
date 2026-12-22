@@ -1979,7 +1979,7 @@ pages:
     apps:
       title: 'Killer-App-Integrationen'
       intro: "Diese Beispiele erfordern KillerMCP und die unterstützte Killer-App auf Ihrem Computer. Beschreiben Sie Ihre Aufgabe in Alltagssprache; Ihr Agent wählt den verfügbaren Befehl."
-      killendarNote: 'Zum Erstellen von Terminen muss Killendar geöffnet und entsperrt sein.'
+      killendarNote: 'Zum Lesen der Agenda oder Erstellen eines Termins muss Killendar geöffnet und entsperrt sein.'
       shortcut: 'Du kannst jede dieser Anfragen mit {killer} statt mit dem App-Namen beginnen. Nenne die App nur, wenn du sie ausdrücklich auswählen möchtest.'
       pdf1: killerpdf führe diese PDFs in dieser Reihenfolge zusammen
       pdf2: killerpdf suche in diesem PDF nach der Rechnungsnummer

@@ -1976,7 +1976,7 @@ pages:
     apps:
       title: 'Intégrations des applications Killer'
       intro: "Ces exemples utilisent KillerMCP installé et l'application Killer prise en charge sur votre ordinateur. Demandez en langage courant ; votre agent choisit la commande disponible."
-      killendarNote: 'Pour créer un rendez-vous, Killendar doit être ouvert et déverrouillé.'
+      killendarNote: 'Lire l''agenda ou créer un rendez-vous nécessite que Killendar soit ouvert et déverrouillé.'
       shortcut: 'Vous pouvez commencer chacune de ces demandes par {killer} au lieu du nom de l''application. Nommez l''application uniquement si vous voulez la cibler explicitement.'
       pdf1: killerpdf fusionne ces PDF dans cet ordre
       pdf2: killerpdf cherche le numéro de facture dans ce PDF

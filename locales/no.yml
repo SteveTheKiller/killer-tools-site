@@ -2010,7 +2010,7 @@ pages:
     apps:
       title: 'Integrasjoner med Killer-apper'
       intro: "Disse eksemplene bruker installert KillerMCP og den støttede Killer-appen på datamaskinen din. Spør med vanlige ord; agenten velger den tilgjengelige kommandoen."
-      killendarNote: 'For å opprette avtaler må Killendar være åpen og låst opp.'
+      killendarNote: 'For å lese agendaen eller opprette en avtale må Killendar være åpen og ulåst.'
       shortcut: 'Du kan starte hvilken som helst av disse forespørslene med {killer} i stedet for appnavnet. Nevn appen bare når du vil angi den uttrykkelig.'
       pdf1: killerpdf slå sammen disse PDF-ene i denne rekkefølgen
       pdf2: killerpdf søk i denne PDF-en etter fakturanummer

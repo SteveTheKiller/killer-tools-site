@@ -2006,7 +2006,7 @@ pages:
     apps:
       title: 'Killer アプリ連携'
       intro: "これらの例では、お使いのコンピューターにインストールした KillerMCP と対応する Killer アプリを使います。普通の言葉で頼めば、エージェントが使えるコマンドを選びます。"
-      killendarNote: '予定を作成するには、Killendar を開いてロックを解除してください。'
+      killendarNote: '予定表を読み取る場合や予定を作成する場合は、Killendar が開いていてロック解除されている必要があります。'
       shortcut: 'これらのプロンプトは、アプリ名の代わりに {killer} で始められます。特定のアプリを明示的に指定したい場合だけ、アプリ名を使ってください。'
       pdf1: killerpdf これらのPDFをこの順番で結合して
       pdf2: killerpdf このPDFから請求書番号を検索して

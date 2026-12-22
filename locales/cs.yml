@@ -1975,7 +1975,7 @@ pages:
     apps:
       title: 'Integrace aplikací Killer'
       intro: "Tyto příklady používají nainstalovaný KillerMCP a podporovanou aplikaci Killer na vašem počítači. Ptejte se běžným jazykem; agent vybere dostupný příkaz."
-      killendarNote: 'Při vytváření událostí musí být Killendar otevřený a odemčený.'
+      killendarNote: 'Čtení agendy nebo vytvoření schůzky vyžaduje otevřený a odemčený Killendar.'
       shortcut: 'Kterýkoli z těchto požadavků můžete začít slovem {killer} místo názvu aplikace. Název aplikace uveďte jen tehdy, když ji chcete výslovně vybrat.'
       pdf1: killerpdf spoj tyto PDF v tomto pořadí
       pdf2: killerpdf najdi v tomto PDF číslo faktury
