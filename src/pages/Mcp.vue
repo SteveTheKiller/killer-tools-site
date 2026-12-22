@@ -559,7 +559,7 @@ h2 { margin: 0 0 14px; color: var(--kt-accent); font-family: var(--kt-font-page-
 .mcp-lead { max-width: 620px; font-size: 16px; line-height: 1.6; margin: 18px auto; }
 .mcp-status { color: var(--kt-accent); margin: 0; font-size: 15px; }
 .mcp-connect h2 { margin-bottom: 8px; }
-#mcp-connect-title { font-size: 30px; }
+#mcp-connect-title, #mcp-linux-title { font-size: 30px; }
 .mcp-install-word { color: var(--kt-text, #fff); font-family: var(--kt-font-card-title); }
 .killermcp-wordmark { display: inline-block; direction: ltr; unicode-bidi: isolate; white-space: nowrap; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-weight: normal; }
 .killermcp-wordmark span { display: inline-block; color: var(--kt-accent); font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; vertical-align: 0; -webkit-text-stroke: .012em rgba(0, 0, 0, .7); text-shadow: 0 .08em 0 rgba(0, 0, 0, .5), 0 .16em .24em rgba(0, 0, 0, .35); }
@@ -632,7 +632,7 @@ code { color: var(--kt-accent); overflow-wrap: anywhere; }
   .mcp-app-grid { grid-template-columns: 1fr; }
   .mcp-hero { padding: 20px; }
   .mcp-stage { padding: 0 16px; }
-  #mcp-connect-title { font-size: 27px; }
+  #mcp-connect-title, #mcp-linux-title { font-size: 27px; }
   .mcp-copy-row { flex-direction: column; }
   .mcp-hero { --mcp-heading-size: clamp(30px, 8vw, 44px); }
   /* No room beside the wordmark on phones: the GitHub link sits centered above the eyebrow. */
