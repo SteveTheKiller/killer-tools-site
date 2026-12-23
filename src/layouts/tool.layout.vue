@@ -142,7 +142,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
 
   /* Once the center slot is gone, let the left column shrink so the
      description wraps instead of running off the screen edge */
-  @media (max-width: 1200px) {
+  @media (max-width: 1020px) {
     flex: 1 1 auto;
   }
 }
@@ -156,7 +156,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   align-items: center;
   padding: 0 24px;
 
-  @media (max-width: 1200px) {
+  @media (max-width: 1020px) {
     display: none;
   }
 }

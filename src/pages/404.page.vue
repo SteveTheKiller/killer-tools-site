@@ -38,7 +38,7 @@ useHead({ title: computed(() => `${t('404.notFound')} | Killer Tools`) });
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 60vh;
+  min-height: calc(60vh / var(--ui-scale));
   gap: 32px;
 }
 

@@ -188,13 +188,13 @@ async function copyValue(key: string, value: string) {
   align-items: start;
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 935px) {
   .url-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 765px) {
   .url-grid {
     grid-template-columns: 1fr;
   }

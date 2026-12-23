@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { pageRect, toPagePx } from '@/utils/ui-scale';
+
 const { t } = useI18n();
 
 const sensorOptions = computed(() => [
@@ -126,15 +128,16 @@ function scrollDialToActive(track: HTMLElement | null, behavior: ScrollBehavior 
   if (!active) {
     return;
   }
-  const trackRect = track.getBoundingClientRect();
-  const activeRect = active.getBoundingClientRect();
+  const trackRect = pageRect(track);
+  const activeRect = pageRect(active);
   const current = track.scrollLeft;
   const target = current + (activeRect.left - trackRect.left) - (trackRect.width / 2) + (activeRect.width / 2);
   track.scrollTo({ left: target, behavior });
 }
 
 function snapToNearest(track: HTMLElement, opts: { value: number }[], onSelect: (v: number) => void) {
-  const cx = track.getBoundingClientRect().left + track.clientWidth / 2;
+  const trackRect = track.getBoundingClientRect();
+  const cx = trackRect.left + trackRect.width / 2;
   const buttons = Array.from(track.querySelectorAll('button')) as HTMLElement[];
   let best = 0;
   let bestDist = Infinity;
@@ -168,7 +171,7 @@ function onAperturePointerMove(e: PointerEvent) {
   if (!apertureDrag.active) {
     return;
   }
-  const dx = e.clientX - apertureDrag.startX;
+  const dx = toPagePx(e.clientX - apertureDrag.startX);
   if (Math.abs(dx) > 4) {
     apertureDrag.moved = true;
   }

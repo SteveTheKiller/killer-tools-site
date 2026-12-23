@@ -160,7 +160,7 @@ onBeforeUnmount(() => {
 /* Frame column: main row (sider + content) on top, statusbar rail across the
    full width underneath - the sidebar is enclosed by the frame like the apps */
 .kt-frame {
-  height: 100vh;
+  height: calc(100vh / var(--ui-scale));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
 .kt-main-row {
   flex: 1 1 auto;
   min-height: 0;
-  height: calc(100vh - 25px);
+  height: calc(100vh / var(--ui-scale) - 25px);
   /* Above the statusbar in paint order, so the pane's shadow lands ON the
      footer; overflow released on the wrapper AND its scroll container so
      the shadow is never clipped */
@@ -281,7 +281,7 @@ html:not(.dark) .content {
      --kt-chrome-bg is a gradient on the grunge themes, painted fixed at
      viewport size so all the rails show one aligned gradient. */
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000));
-  background-size: 256px 256px, 100vw 100vh;
+  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale));
   background-attachment: scroll, fixed;
   position: relative;
   flex-shrink: 0;
@@ -316,7 +316,7 @@ html:not(.dark) .content {
   gap: 16px;
   padding: 0 16px;
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000));
-  background-size: 256px 256px, 100vw 100vh;
+  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale));
   background-attachment: scroll, fixed;
   position: relative;
   transition: margin-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -489,7 +489,7 @@ html:not(.dark) .kt-egg-toast {
 }
 @keyframes kt-dripfall {
   to {
-    transform: translateY(112vh);
+    transform: translateY(calc(112vh / var(--ui-scale)));
   }
 }
 </style>

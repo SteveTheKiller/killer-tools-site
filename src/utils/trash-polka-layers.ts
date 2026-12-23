@@ -37,15 +37,18 @@ export function clearTrashPolka() {
   current = '';
 }
 
-/** Draws the ink for an accent and points the --kt-tp-* layers at it. */
-export async function applyTrashPolka(accentHex: string) {
+/**
+ * Draws the ink for an accent and points the --kt-tp-* layers at it. The layers are
+ * sized in page pixels, and a screen holds more of those when the page is scaled down.
+ */
+export async function applyTrashPolka(accentHex: string, scale: number) {
   const rgb = hexRgb(accentHex);
   if (!rgb) {
     return;
   }
-  const w = Math.max(window.screen.width, window.innerWidth);
-  const h = Math.max(window.screen.height, window.innerHeight);
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.ceil(Math.max(window.screen.width, window.innerWidth) / scale);
+  const h = Math.ceil(Math.max(window.screen.height, window.innerHeight) / scale);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2) * scale;
   const key = `${accentHex}|${w}x${h}@${dpr}`;
   if (key === current) {
     return;

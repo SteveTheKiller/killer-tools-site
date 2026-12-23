@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { pageRect, toPagePx } from '@/utils/ui-scale';
+
 const { t } = useI18n();
 
 const filterOptions = [
@@ -60,14 +62,15 @@ function scrollDialToActive(track: HTMLElement | null, behavior: ScrollBehavior 
   if (!active) {
     return;
   }
-  const trackRect = track.getBoundingClientRect();
-  const activeRect = active.getBoundingClientRect();
+  const trackRect = pageRect(track);
+  const activeRect = pageRect(active);
   const target = track.scrollLeft + (activeRect.left - trackRect.left) - (trackRect.width / 2) + (activeRect.width / 2);
   track.scrollTo({ left: target, behavior });
 }
 
 function snapToNearest(track: HTMLElement, opts: { value: number }[], onSelect: (v: number) => void) {
-  const cx = track.getBoundingClientRect().left + track.clientWidth / 2;
+  const trackRect = track.getBoundingClientRect();
+  const cx = trackRect.left + trackRect.width / 2;
   const buttons = Array.from(track.querySelectorAll('button')) as HTMLElement[];
   let best = 0;
   let bestDist = Infinity;
@@ -109,7 +112,7 @@ function speedPointerMove(e: PointerEvent) {
   if (!t) {
     return;
   }
-  const dx = e.clientX - speedDrag.startX;
+  const dx = toPagePx(e.clientX - speedDrag.startX);
   if (Math.abs(dx) > 4) {
     speedDrag.moved = true;
   }

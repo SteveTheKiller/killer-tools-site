@@ -368,7 +368,7 @@ const cheatsheet = [
   overflow: visible;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 850px) {
   .regex-layout {
     flex-direction: column;
   }
@@ -385,7 +385,7 @@ const cheatsheet = [
   flex-shrink: 0;
   position: sticky;
   top: 16px;
-  max-height: calc(100vh - 80px);
+  max-height: calc(100vh / var(--ui-scale) - 80px);
   overflow-y: auto;
 }
 

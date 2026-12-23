@@ -2,6 +2,7 @@
 import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
+import { pageRect } from '@/utils/ui-scale';
 
 const endpoint = 'https://mcp.killertools.net';
 const codexCommand = `codex mcp add killertools --url ${endpoint}`;
@@ -128,10 +129,11 @@ async function openFromHash() {
   activeTab.value = (panel?.id as TabId | undefined) ?? 'install';
   await nextTick();
   // Center the open tab by moving only the strip, because scrollIntoView moves the page as well.
-  const tab = strip.value?.querySelector('[aria-selected="true"]')?.getBoundingClientRect();
-  const view = strip.value?.getBoundingClientRect();
-  if (tab && view) {
-    strip.value?.scrollBy({ left: tab.left + tab.width / 2 - view.left - view.width / 2 });
+  const tab = strip.value?.querySelector('[aria-selected="true"]');
+  if (strip.value && tab) {
+    const box = pageRect(tab);
+    const view = pageRect(strip.value);
+    strip.value.scrollBy({ left: box.left + box.width / 2 - view.left - view.width / 2 });
   }
   if (target && target !== panel) {
     target.scrollIntoView({ block: 'start' });
@@ -555,7 +557,7 @@ html:not(.dark) .mcp-tab[aria-selected='true'] { color: var(--kt-text, #111); }
 .mcp-github { position: absolute; top: 18px; inset-inline-end: 20px; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; color: inherit; border-radius: 50%; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .42)); transition: transform .12s, color .12s, filter .12s; }
 .mcp-github svg { width: 42px; height: 42px; fill: currentColor; }
 .mcp-github:hover, .mcp-github:focus-visible { color: var(--kt-accent); transform: translateY(-2px) scale(1.08); filter: drop-shadow(0 7px 8px rgba(0, 0, 0, .48)); }
-.mcp-hero { --mcp-heading-size: clamp(34px, 5vw, 58px); }
+.mcp-hero { --mcp-heading-size: clamp(34px, calc(5vw / var(--ui-scale)), 58px); }
 .mcp-heading { display: flex; align-items: center; justify-content: center; gap: 0.04em; font-size: var(--mcp-heading-size); direction: ltr; }
 /* Family icon rule: a little taller than the wordmark beside it, centered on it, close to it */
 .mcp-mark { position: relative; top: -0.06em; flex: 0 0 auto; width: 1.62em; height: 1.62em; margin-right: -0.14em; object-fit: contain; }
@@ -630,7 +632,7 @@ html:not(.dark) .mcp-install-word { color: var(--kt-text, #111); }
 code { color: var(--kt-accent); overflow-wrap: anywhere; }
 .mcp-card a { color: var(--kt-accent); }
 
-@media (max-width: 1050px) {
+@media (max-width: 892px) {
   .mcp-cols { grid-template-columns: minmax(0, 1fr); }
   .mcp-cols > * + * { border-top: 1px solid var(--kt-chrome-border, #1f1f1f); }
   .mcp-install-card { grid-template-columns: 1fr; }

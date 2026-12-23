@@ -5,6 +5,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useStyleStore } from '@/stores/style.store';
 import { ACCENT_THEMES, accentFamilyOf, ktAccents, ktThemes, THEME_DEFAULT_ACCENT } from '@/themes';
 import { drawTrashPolkaInk, TP_WINDOW_SEED } from '@/utils/trash-polka-ink';
+import { pageRect, toPagePx } from '@/utils/ui-scale';
 
 const { t } = useI18n();
 const styleStore = useStyleStore();
@@ -161,7 +162,7 @@ const railMaxX = ref(1000);
 function measureRail() {
   const pane = document.querySelector('.n-layout.content');
   if (pane) {
-    const rect = pane.getBoundingClientRect();
+    const rect = pageRect(pane);
     const popupW = popupRef.value?.offsetWidth ?? 250;
     popupTop.value = Math.round(rect.top);
     railMinX.value = Math.round(rect.left + 6);
@@ -183,8 +184,7 @@ async function togglePopup() {
   measureRail();
   if (popupX.value < 0) {
     // First open: anchor near the trigger, on the rail
-    const rect = triggerRef.value?.getBoundingClientRect();
-    popupX.value = clampX(rect ? rect.right - 250 : 100);
+    popupX.value = clampX(triggerRef.value ? pageRect(triggerRef.value).right - 250 : 100);
   }
   else {
     // Saved position: re-clamp in case the window shrank since last session
@@ -196,9 +196,9 @@ function startDrag(e: PointerEvent) {
   e.preventDefault();
   measureRail(); // refresh bounds in case the window was resized
   document.body.style.userSelect = 'none'; // no text selection while dragging
-  const offX = e.clientX - popupX.value;
+  const offX = toPagePx(e.clientX) - popupX.value;
   const move = (ev: PointerEvent) => {
-    popupX.value = clampX(ev.clientX - offX);
+    popupX.value = clampX(toPagePx(ev.clientX) - offX);
   };
   const up = () => {
     document.body.style.userSelect = '';
@@ -445,7 +445,7 @@ html:not(.dark) .tgrp-sep {
 }
 
 /* Tighten the surrounding controls on narrow headers. */
-@media (max-width: 1120px) {
+@media (max-width: 952px) {
   .chrome-pickers {
     margin-right: 6px;
   }

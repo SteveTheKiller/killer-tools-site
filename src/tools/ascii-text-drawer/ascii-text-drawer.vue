@@ -280,7 +280,7 @@ function onSearchKeydown(e: KeyboardEvent) {
   align-items: start;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 765px) {
   .aa-wrap {
     grid-template-columns: 1fr;
   }

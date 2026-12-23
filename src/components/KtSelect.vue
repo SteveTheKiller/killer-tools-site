@@ -4,6 +4,7 @@
 // CLOSED control steps the selection, wheel over the OPEN list scrolls it,
 // and there are no native title tooltips to cut across the menu.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { pageRect, toPagePx } from '@/utils/ui-scale';
 
 interface KtOption { label: string, value: string | number, disabled?: boolean }
 interface KtGroup { type: 'group', label: string, key?: string, children: KtOption[] }
@@ -59,8 +60,9 @@ function reposition() {
   if (!t) {
     return;
   }
-  const r = t.getBoundingClientRect();
-  const spaceBelow = window.innerHeight - r.bottom - 12;
+  const r = pageRect(t);
+  const windowHeight = toPagePx(window.innerHeight);
+  const spaceBelow = windowHeight - r.bottom - 12;
   const openUp = spaceBelow < 180 && r.top > spaceBelow;
   menuStyle.value = {
     position: 'fixed',
@@ -68,7 +70,7 @@ function reposition() {
     width: `${r.width}px`,
     zIndex: '2000',
     ...(openUp
-      ? { bottom: `${window.innerHeight - r.top + 4}px` }
+      ? { bottom: `${windowHeight - r.top + 4}px` }
       : { top: `${r.bottom + 4}px` }),
     maxHeight: `${Math.max(140, Math.min(280, (openUp ? r.top : spaceBelow) - 4))}px`,
   };

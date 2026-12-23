@@ -120,7 +120,7 @@ async function copyUnescape() {
   container-type: inline-size;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 765px) {
   .he-layout { flex-direction: column; align-items: stretch; }
   .he-terminal { flex-basis: auto; }
 }

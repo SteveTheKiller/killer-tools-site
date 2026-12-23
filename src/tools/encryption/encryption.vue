@@ -163,7 +163,7 @@ function closeOnBlur(set: (val: boolean) => void) {
   width: 100%;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 765px) {
   .en-wrap {
     grid-template-columns: 1fr;
   }

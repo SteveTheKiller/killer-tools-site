@@ -42,6 +42,7 @@ import { RouterView, useRoute } from 'vue-router';
 import { layouts } from './layouts';
 import { useStyleStore } from './stores/style.store';
 import { buildOverridesFor } from './themes';
+import { toPagePx } from './utils/ui-scale';
 
 const route = useRoute();
 const layout = computed(() => route?.meta?.layout ?? layouts.base);
@@ -170,11 +171,13 @@ const bevelDepth = ref(1);
 let dprQuery: MediaQueryList | null = null;
 function watchDpr() {
   dprQuery?.removeEventListener('change', watchDpr);
-  bevelDepth.value = 1 / (window.devicePixelRatio || 1);
+  bevelDepth.value = toPagePx(1 / (window.devicePixelRatio || 1));
   dprQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
   dprQuery.addEventListener('change', watchDpr);
 }
 onMounted(watchDpr);
+// The page scale changes at the same width as the small-screen layout.
+watch(() => styleStore.isSmallScreen, watchDpr);
 </script>
 
 <template>
@@ -214,6 +217,23 @@ onMounted(watchDpr);
 </template>
 
 <style>
+/* Desktop pages draw at 85%, the way they look with the browser zoomed out to 85%.
+   Phones stay at full size, so every breakpoint above the phone range sits at 85% of
+   the width it was designed for and none falls below 766px, where the scale starts.
+   Viewport units still measure the real screen: divide vh and vw by --ui-scale.
+   Script converts through utils/ui-scale.ts. */
+:root { --ui-scale: 1; }
+@media (min-width: 766px) {
+  :root { --ui-scale: 0.85; }
+  html { zoom: 0.85; }
+}
+/* Naive UI places popovers and the image preview in screen pixels. Those layers drop
+   the page scale and what they hold takes it back. */
+.v-binder-follower-container,
+.n-image-preview-container { zoom: calc(1 / var(--ui-scale)); }
+.v-binder-follower-content > *,
+.n-image-preview-toolbar { zoom: var(--ui-scale); }
+
 body {
   min-height: 100%;
   margin: 0;
@@ -419,11 +439,11 @@ html:not(.dark) .tool-header-link:hover    { color: rgba(0, 0, 0, 0.88) !importa
    shows the same aligned gradient (landing-page --chrome-bg mechanism) ── */
 #kt-sider {
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000)) !important;
-  background-size: 256px 256px, 100vw 100vh !important;
+  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale)) !important;
   background-attachment: scroll, fixed !important;
   /* Run full height so the sider owns the bottom-left corner; the statusbar is
      offset right (MenuLayout) so the footer never sits under the sidebar. */
-  height: 100vh !important;
+  height: calc(100vh / var(--ui-scale)) !important;
 }
 
 /* ── Body: grain texture in light mode ── */
@@ -1231,7 +1251,7 @@ html.dark .n-layout-scroll-container {
 html.dark .n-layout.content-col,
 html:not(.dark) .n-layout.content-col {
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000)) !important;
-  background-size: 256px 256px, 100vw 100vh !important;
+  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale)) !important;
   background-attachment: scroll, fixed !important;
 }
 
@@ -1248,7 +1268,7 @@ html:not(.dark) .n-layout.content-col {
 }
 
 /* --- mobile fixes --- */
-@media (max-width: 768px) {
+@media (max-width: 765px) {
   pre {
     max-width: 100%;
     overflow-x: auto !important;
@@ -1346,7 +1366,7 @@ html:not(.dark) .grid-wrapper a:hover .c-card {
 
 html.dark .n-layout-sider {
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000)) !important;
-  background-size: 256px 256px, 100vw 100vh !important;
+  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale)) !important;
   background-attachment: scroll, fixed !important;
 }
 
@@ -1393,7 +1413,7 @@ html.dark .links-bar,
 html.dark .about-footer { color: rgba(255, 255, 255, 0.80) !important; }
 
 /* --- tool header: unconstrain on desktop --- */
-@media (min-width: 769px) {
+@media (min-width: 766px) {
   .tool-layout {
     max-width: none !important;
     padding: 0 32px;

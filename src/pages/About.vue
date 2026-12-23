@@ -207,7 +207,7 @@ useHead({
   padding-top: 12px;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 892px) {
   .about-main { grid-template-columns: 1fr; }
 }
 
@@ -362,7 +362,7 @@ html:not(.dark) .app-wm.wm-light { display: block; }
 
 .link-group a { font-size: 12px; white-space: nowrap; }
 
-@media (max-width: 1050px) {
+@media (max-width: 892px) {
   .links-row {
     display: grid;
     grid-template-columns: 1fr 1fr;

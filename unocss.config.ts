@@ -13,6 +13,15 @@ export default defineConfig({
   presets: [presetUno(), presetAttributify({ ignoreAttributes: ['size'] }), presetTypography(), presetScrollbar()],
   transformers: [transformerDirectives(), transformerVariantGroup()],
   theme: {
+    // UnoCSS's own widths at the 85% page scale App.vue sets from 766px up
+    // (768, 1024, 1280 and 1536). sm stays, being a phone width.
+    breakpoints: {
+      'sm': '640px',
+      'md': '766px',
+      'lg': '870px',
+      'xl': '1088px',
+      '2xl': '1306px',
+    },
     colors: {
       // Theme engine accent: every `*-primary` utility follows the active
       // theme + accent via the CSS variable (no hardcoded color duplication)

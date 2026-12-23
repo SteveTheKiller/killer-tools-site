@@ -518,7 +518,7 @@ const cheatsheet = computed(() => [
   min-width: 0;
   position: sticky;
   top: 16px;
-  max-height: calc(100vh - 80px);
+  max-height: calc(100vh / var(--ui-scale) - 80px);
   overflow-y: auto;
   /* Headroom so the hover lift (translateY(-3px)) isn't clipped by this
      scroll container's top edge */
@@ -547,7 +547,7 @@ const cheatsheet = computed(() => [
   flex-shrink: 0;
   position: sticky;
   top: 16px;
-  max-height: calc(100vh - 80px);
+  max-height: calc(100vh / var(--ui-scale) - 80px);
   gap: 8px;
 }
 
@@ -607,7 +607,7 @@ const cheatsheet = computed(() => [
   flex-shrink: 0;
   width: 500px;
   overflow-y: auto;
-  max-height: calc(100vh - 80px);
+  max-height: calc(100vh / var(--ui-scale) - 80px);
   /* Headroom so the hover lift isn't clipped by this scroll container */
   padding-top: 4px;
   border-radius: 8px;
@@ -861,7 +861,7 @@ const cheatsheet = computed(() => [
 .toggle-link:hover { opacity: 1; }
 
 /* ── Mobile: stack everything, always show cheatsheet ── */
-@media (max-width: 1200px) {
+@media (max-width: 1020px) {
   .ps-layout {
     flex-direction: column;
   }

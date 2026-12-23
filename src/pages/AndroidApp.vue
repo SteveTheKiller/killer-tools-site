@@ -131,7 +131,7 @@ html:not(.dark) .robot-attrib { color: rgba(0, 0, 0, 0.4); }
   padding-top: 24px;
 }
 
-@media (max-width: 1050px) {
+@media (max-width: 892px) {
   .android-main { grid-template-columns: 1fr; }
 }
 

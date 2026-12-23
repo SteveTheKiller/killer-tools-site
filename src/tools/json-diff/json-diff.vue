@@ -87,7 +87,7 @@ const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing((
   gap: 5px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 765px) {
   .jd-panels {
     flex-direction: column;
     align-items: stretch;

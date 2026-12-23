@@ -169,16 +169,17 @@ function selectLocale(code: string) {
    past the bottom of the window: it scrolls on its own without dragging the page.
    One column of 28 rows is about 970px tall, so any window shorter than 1080px
    (phones and most desktop windows alike) gets two columns at half the height.
+   Desktop windows draw it at 85%, so there the limit is 918px.
    Sides use logical properties so the divider and insets mirror in right to left
    languages. */
 .locale-menu.n-dropdown-menu {
-  max-width: calc(100vw - 16px);
-  max-height: calc(100dvh - 80px);
+  max-width: calc(100vw / var(--ui-scale) - 16px);
+  max-height: calc(100dvh / var(--ui-scale) - 80px);
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
-@media (max-height: 1080px) {
+@media (max-height: 918px), (max-height: 1080px) and (max-width: 765px) {
   .locale-menu.n-dropdown-menu {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

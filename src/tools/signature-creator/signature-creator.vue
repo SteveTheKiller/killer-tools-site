@@ -21,8 +21,8 @@ function resizeCanvas() {
     return;
   }
   const canvas = canvasRef.value;
-  const w = canvas.offsetWidth;
-  const h = canvas.offsetHeight;
+  // The pad reads the pointer in screen pixels, so the canvas is measured in them too
+  const { width: w, height: h } = canvas.getBoundingClientRect();
   if (w === 0 || h === 0) {
     return;
   }
@@ -45,13 +45,14 @@ function initPad() {
     return;
   }
   const canvas = canvasRef.value;
-  if (canvas.offsetWidth === 0 || canvas.offsetHeight === 0) {
+  const { width: w, height: h } = canvas.getBoundingClientRect();
+  if (w === 0 || h === 0) {
     requestAnimationFrame(initPad);
     return;
   }
   const ratio = Math.max(window.devicePixelRatio || 1, 1);
-  canvas.width = canvas.offsetWidth * ratio;
-  canvas.height = canvas.offsetHeight * ratio;
+  canvas.width = w * ratio;
+  canvas.height = h * ratio;
   const ctx = canvas.getContext('2d');
   if (ctx) {
     ctx.scale(ratio, ratio);
@@ -474,7 +475,7 @@ onUnmounted(() => {
   }
   .sig-canvas-frame {
     min-height: 260px;
-    height: 50vw;
+    height: calc(50vw / var(--ui-scale));
     max-height: 420px;
   }
 }
