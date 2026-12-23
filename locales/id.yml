@@ -2075,10 +2075,13 @@ pages:
       browserTitle: Pendamping browser
       browserBody: Alat kamera, perangkat, editor, dan tanda tangan membuka halaman localhost privat.
     data:
-      title: Ke mana data pergi?
-      p1: Runtime KillerMCP yang terinstal berjalan di komputer Anda. Beberapa pencarian jaringan dan referensi tetap menghubungi sumber data publiknya. Agen Anda menerima input dan hasil yang diperlukan untuk menyelesaikan permintaan.
+      title: Privasi
+      local: KillerMCP tidak memiliki akun, analitik, atau telemetri. KillerMCP berjalan di komputer Anda dan hanya terhubung ke internet untuk memeriksa pembaruan atau saat sebuah alat membutuhkannya.
+      client: Klien AI Anda melihat apa yang diterima dan dikembalikan setiap alat, dan dapat mengirimkannya ke penyedianya. KillerMCP mencegah agen membaca kunci SSH, profil browser, kata sandi yang tersimpan di Windows, dan file .env.
+      online: Pembaruan dan daftar KillerScripts berasal dari GitHub. Pencarian domain dikirim ke Cloudflare, IANA, dan registri domain tersebut. Pencarian CVE dan GIF melewati server KillerTools. Stempel waktu PDF berasal dari server stempel waktu. KillerScan menghubungi host yang Anda pindai, dan uji kecepatannya memakai servernya sendiri.
+      log: Log di komputer Anda mencatat nama, status (berhasil atau gagal), dan waktu setiap panggilan alat, tetapi tidak pernah mencatat masukan atau hasilnya.
       p2: Koneksi hosting opsional mengirim input alat ke Cloudflare Worker KillerTools. Tidak ada proses masuk, isi permintaan dibatasi 64 KiB, skema terbatas diterapkan, dan laju permintaan dibatasi untuk setiap IP yang terhubung. Jangan mengirim kata sandi, file privat, token, atau data klien melalui koneksi hosting.
-      p3: Alat file lokal, browser, kata sandi, token, enkripsi, hashing, OTP, BIP39, dan pembuatan kunci tidak berjalan di Worker publik. Alat-alat itu berjalan melalui KillerMCP yang terinstal, tetapi klien MCP dan penyedia model tetap dapat menerima input dan hasilnya.
+      policy: Baca kebijakan privasi lengkap
     oss:
       title: Open source dan batasan saat ini
       p1: '{kt} berisi Worker publik, bundle KillerTools lokal, peta operasi, skema validasi, dan pemeriksaan cakupan. {km} berisi host lokal bersama, adaptor aplikasi desktop, penginstal, dan pemeriksaan integrasi.'

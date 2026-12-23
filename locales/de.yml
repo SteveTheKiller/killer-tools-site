@@ -2048,10 +2048,13 @@ pages:
       browserTitle: Browser-Begleiter
       browserBody: Kamera-, Geräte-, Editor- und Signaturtools öffnen eine private localhost-Seite.
     data:
-      title: Wohin gehen die Daten?
-      p1: Die installierte KillerMCP-Laufzeitumgebung läuft auf Ihrem Computer. Einige Netzwerk- und Referenzabfragen kontaktieren weiterhin ihre öffentlichen Datenquellen. Ihr Agent erhält die für die Anfrage benötigten Eingaben und Ergebnisse.
+      title: Datenschutz
+      local: KillerMCP hat kein Konto, keine Nutzungsanalyse und keine Telemetrie. Es läuft auf Ihrem Computer und geht nur online, um nach Updates zu suchen oder wenn ein Tool es braucht.
+      client: Ihr KI-Client sieht, was jedes Tool erhält und zurückgibt, und kann es an seinen Anbieter senden. KillerMCP hindert Agenten daran, SSH-Schlüssel, Browserprofile, in Windows gespeicherte Passwörter und .env-Dateien zu lesen.
+      online: Updates und die KillerScripts-Liste kommen von GitHub. Domainabfragen gehen an Cloudflare, die IANA und die Registrierungsstelle der Domain. CVE- und GIF-Suchen laufen über KillerTools-Server. PDF-Zeitstempel kommen von einem Zeitstempelserver. KillerScan kontaktiert die Hosts, die Sie scannen, und sein Geschwindigkeitstest nutzt einen eigenen Server.
+      log: Ein Protokoll auf Ihrem Computer hält Name, Ausgang (erfolgreich oder fehlgeschlagen) und Zeit jedes Tool-Aufrufs fest, nie die Eingaben oder Ergebnisse.
       p2: Die optionale gehostete Verbindung sendet Tool-Eingaben an den KillerTools-Cloudflare-Worker. Sie erfordert keine Anmeldung, begrenzt Anfragekörper auf 64 KiB, wendet begrenzte Schemas an und beschränkt die Rate pro verbindender IP. Senden Sie keine Passwörter, privaten Dateien, Tokens oder Kundendaten über die gehostete Verbindung.
-      p3: Lokale Datei-, Browser-, Passwort-, Token-, Verschlüsselungs-, Hashing-, OTP-, BIP39- und Schlüsselgenerierungstools bleiben außerhalb des öffentlichen Workers. Sie laufen über installiertes KillerMCP, aber der MCP-Client und der Modellanbieter können die Eingaben und Ergebnisse trotzdem erhalten.
+      policy: Vollständige Datenschutzerklärung lesen
     oss:
       title: Open Source und aktuelle Einschränkungen
       p1: Der {kt} enthält den öffentlichen Worker, das lokale KillerTools-Bundle, die Vorgangszuordnung, Validierungsschemas und Abdeckungsprüfungen. Der {km} enthält den gemeinsamen lokalen Host, Desktop-App-Adapter, den Installer und Integrationsprüfungen.

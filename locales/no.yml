@@ -2079,10 +2079,13 @@ pages:
       browserTitle: Nettleserledsagere
       browserBody: Kamera-, enhets-, editor- og signaturverktøy åpner en privat localhost-side.
     data:
-      title: Hvor går dataene?
-      p1: Den installerte KillerMCP-kjøretiden kjører på datamaskinen din. Enkelte nettverks- og oppslagssøk kontakter fortsatt sine offentlige datakilder. Agenten din mottar inndataene og resultatene som trengs for å fullføre forespørselen.
+      title: Personvern
+      local: KillerMCP har ingen konto, bruksanalyse eller telemetri. Det kjører på datamaskinen din og går bare på nettet for å se etter oppdateringer eller når et verktøy trenger det.
+      client: AI-klienten din ser hva hvert verktøy mottar og returnerer, og kan sende det til leverandøren sin. KillerMCP hindrer agenter i å lese SSH-nøkler, nettleserprofiler, passord lagret i Windows og .env-filer.
+      online: Oppdateringer og KillerScripts-listen kommer fra GitHub. Domeneoppslag går til Cloudflare, IANA og domenets register. CVE- og GIF-søk går gjennom KillerTools-servere. PDF-tidsstempler kommer fra en tidsstempelserver. KillerScan kontakter vertene du skanner, og hastighetstesten bruker sin egen server.
+      log: En logg på datamaskinen din noterer navn, utfall (vellykket eller mislykket) og tid for hvert verktøykall, aldri inndata eller resultater.
       p2: Den valgfrie hostede tilkoblingen sender verktøyinndata til KillerTools' Cloudflare Worker. Den krever ingen innlogging, begrenser forespørselskropper til 64 KiB, bruker avgrensede skjemaer og hastighetsbegrenser hver tilkoblende IP. Ikke send passord, private filer, tokener eller klientdata gjennom den hostede tilkoblingen.
-      p3: Verktøy for lokale filer, nettleser, passord, token, kryptering, hashing, OTP, BIP39 og nøkkelgenerering holdes utenfor den offentlige Worker. De kjøres via installert KillerMCP, men MCP-klienten og modelleverandøren kan likevel motta inndataene og resultatene.
+      policy: Les hele personvernerklæringen
     oss:
       title: Åpen kildekode og gjeldende begrensninger
       p1: '{kt} inneholder den offentlige Worker, den lokale KillerTools-pakken, operasjonskartet, valideringsskjemaene og dekningssjekkene. {km} inneholder den delte lokale verten, skrivebordsapp-adapterne, installasjonsfilen og integrasjonssjekkene.'

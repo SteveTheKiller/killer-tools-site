@@ -2028,10 +2028,13 @@ pages:
       browserTitle: Compléments navigateur
       browserBody: Les outils caméra, appareil, éditeur et signature ouvrent une page localhost privée.
     data:
-      title: Où vont les données ?
-      p1: L'environnement d'exécution KillerMCP installé s'exécute sur votre ordinateur. Certaines recherches réseau et de référence contactent tout de même leurs sources de données publiques. Votre agent reçoit les entrées et les résultats nécessaires pour traiter la demande.
+      title: Confidentialité
+      local: KillerMCP n'a ni compte, ni statistiques d'usage, ni télémétrie. Il s'exécute sur votre ordinateur et ne se connecte à Internet que pour chercher des mises à jour ou lorsqu'un outil en a besoin.
+      client: Votre client IA voit ce que chaque outil reçoit et renvoie, et peut l'envoyer à son fournisseur. KillerMCP empêche les agents de lire les clés SSH, les profils de navigateur, les mots de passe enregistrés dans Windows et les fichiers .env.
+      online: Les mises à jour et la liste KillerScripts viennent de GitHub. Les recherches de domaines passent par Cloudflare, l'IANA et le registre du domaine. Les recherches de CVE et de GIF passent par des serveurs KillerTools. Les horodatages PDF passent par un serveur d'horodatage. KillerScan contacte les hôtes que vous analysez, et son test de débit utilise son propre serveur.
+      log: Un journal sur votre ordinateur note le nom, l'issue (réussite ou échec) et l'heure de chaque appel d'outil, jamais ses entrées ni ses résultats.
       p2: La connexion hébergée facultative envoie les entrées des outils au Cloudflare Worker KillerTools. Elle ne requiert aucune connexion, limite le corps des requêtes à 64 Kio, applique des schémas bornés et limite le débit par IP connectée. N'envoyez pas de mots de passe, de fichiers privés, de jetons ou de données client via la connexion hébergée.
-      p3: Les outils de fichiers locaux, navigateur, mots de passe, jetons, chiffrement, hachage, OTP, BIP39 et génération de clés ne transitent pas par le Worker public. Ils s'exécutent via KillerMCP installé, mais le client MCP et le fournisseur du modèle peuvent tout de même recevoir les entrées et les résultats.
+      policy: Lire la politique de confidentialité complète
     linux:
       eyebrow: "INSTALLÉ SOUS LINUX"
       title: "{km} sous Linux"

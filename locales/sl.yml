@@ -2075,10 +2075,13 @@ pages:
       browserTitle: Spremljevalne strani v brskalniku
       browserBody: Orodja za kamero, napravo, urejanje in podpis odprejo zasebno stran na localhost.
     data:
-      title: Kam gredo podatki?
-      p1: Nameščeno izvajalno okolje KillerMCP deluje v vašem računalniku. Nekatere omrežne in referenčne poizvedbe še vedno uporabljajo javne vire podatkov. Agent prejme vhodne podatke in rezultate, potrebne za izvedbo zahteve.
+      title: Zasebnost
+      local: KillerMCP nima računa, analitike ali telemetrije. Deluje v vašem računalniku in se z internetom poveže le za preverjanje posodobitev ali kadar to potrebuje orodje.
+      client: Vaš odjemalec UI vidi, kaj vsako orodje prejme in vrne, in lahko to pošlje svojemu ponudniku. KillerMCP agentom preprečuje branje ključev SSH, profilov brskalnikov, gesel, shranjenih v sistemu Windows, in datotek .env.
+      online: Posodobitve in seznam KillerScripts prihajajo z GitHuba. Poizvedbe o domenah gredo v Cloudflare, organizacijo IANA in register domene. Iskanja CVE in GIF potekajo prek strežnikov KillerTools. Časovne žige PDF izda strežnik časovnih žigov. KillerScan se poveže z gostitelji, ki jih pregledujete, njegov preizkus hitrosti pa uporablja lasten strežnik.
+      log: Dnevnik v vašem računalniku beleži ime, izid (uspeh ali napaka) in čas vsakega klica orodja, nikoli njegovih vhodov ali vrnjene vsebine.
       p2: Izbirna gostovana povezava pošilja vhodne podatke orodij v KillerTools Cloudflare Worker. Ne zahteva prijave, omejuje telesa zahtev na 64 KiB, uporablja omejene sheme in omejuje število zahtev za vsak povezani naslov IP. Prek gostovane povezave ne pošiljajte gesel, zasebnih datotek, žetonov ali podatkov strank.
-      p3: Orodja za lokalne datoteke, brskalnik, gesla, žetone, šifriranje, zgoščevanje, OTP, BIP39 in ustvarjanje ključev niso na javnem Workerju. Delujejo prek nameščenega KillerMCP, vendar lahko odjemalec MCP in ponudnik modela še vedno prejmeta vhodne podatke in rezultate.
+      policy: Preberite celoten pravilnik o zasebnosti
     oss:
       title: Odprta koda in trenutne omejitve
       p1: "{kt} vsebuje javni Worker, lokalni paket KillerTools, preslikavo operacij, sheme preverjanja in preverjanja pokritosti. {km} vsebuje skupnega lokalnega gostitelja, vmesnike za namizne aplikacije, namestitveni program in integracijska preverjanja."

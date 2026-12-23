@@ -2058,10 +2058,13 @@ pages:
       browserTitle: Compagni del browser
       browserBody: Gli strumenti per fotocamera, dispositivo, editor e firma aprono una pagina localhost privata.
     data:
-      title: Dove vanno i dati?
-      p1: Il runtime KillerMCP installato viene eseguito sul tuo computer. Alcune ricerche di rete e di riferimento contattano comunque le loro fonti dati pubbliche. Il tuo agente riceve gli input e i risultati necessari per completare la richiesta.
+      title: Privacy
+      local: KillerMCP non ha account, analisi d'uso né telemetria. Funziona sul tuo computer e va online solo per cercare aggiornamenti o quando uno strumento ne ha bisogno.
+      client: Il tuo client AI vede ciò che ogni strumento riceve e restituisce, e può inviarlo al suo fornitore. KillerMCP impedisce agli agenti di leggere chiavi SSH, profili del browser, password salvate in Windows e file .env.
+      online: Gli aggiornamenti e l'elenco KillerScripts arrivano da GitHub. Le ricerche sui domini vanno a Cloudflare, alla IANA e al registro del dominio. Le ricerche di CVE e GIF passano dai server di KillerTools. Le marche temporali dei PDF arrivano da un server apposito. KillerScan contatta gli host che scansioni e il suo test di velocità usa un server proprio.
+      log: Un registro sul tuo computer annota nome, esito (riuscito o fallito) e ora di ogni chiamata a uno strumento, mai gli input o i risultati.
       p2: La connessione ospitata opzionale invia gli input degli strumenti al Cloudflare Worker di KillerTools. Non richiede accesso, limita i corpi delle richieste a 64 KiB, applica schemi limitati e applica limiti di frequenza per ogni IP connesso. Non inviare password, file privati, token o dati dei clienti tramite la connessione ospitata.
-      p3: Gli strumenti per file locali, browser, password, token, crittografia, hashing, OTP, BIP39 e generazione di chiavi restano fuori dal Worker pubblico. Vengono eseguiti tramite KillerMCP installato, ma il client MCP e il provider del modello possono comunque ricevere gli input e i risultati.
+      policy: Leggi l'informativa completa sulla privacy
     linux:
       eyebrow: "INSTALLATO SU LINUX"
       title: "{km} su Linux"

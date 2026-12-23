@@ -2075,10 +2075,13 @@ pages:
       browserTitle: Browser companions
       browserBody: Camera, device, editor, and signature tools open a private localhost page.
     data:
-      title: Where does the data go?
-      p1: The installed KillerMCP runtime runs on your computer. Some network and reference lookups still contact their public data sources. Your agent receives the inputs and results needed to complete the request.
+      title: Privacy
+      local: KillerMCP has no account, analytics or telemetry. It runs on your computer and goes online only to check for updates or when a tool needs it.
+      client: Your AI client sees what each tool receives and returns, and may send it to its provider. KillerMCP blocks agents from reading SSH keys, browser profiles, stored Windows passwords and .env files.
+      online: Updates and the KillerScripts list come from GitHub. Domain lookups go to Cloudflare, IANA and the domain's registry. CVE and GIF searches pass through KillerTools servers. PDF timestamps go to a timestamp server. KillerScan contacts the hosts you scan, and its speed test uses its own server.
+      log: A log on your computer records each tool's name, outcome and time, never its inputs or results.
       p2: The optional hosted connection sends tool inputs to the KillerTools Cloudflare Worker. It has no sign-in, limits request bodies to 64 KiB, applies bounded schemas, and rate limits each connecting IP. Do not send passwords, private files, tokens, or client data through the hosted connection.
-      p3: Local file, browser, password, token, encryption, hashing, OTP, BIP39, and key generation tools stay off the public Worker. They run through installed KillerMCP, but the MCP client and model provider may still receive the inputs and results.
+      policy: Read the full privacy policy
     oss:
       title: Open source and current limits
       p1: The {kt} contains the public Worker, local KillerTools bundle, operation map, validation schemas, and coverage checks. The {km} contains the shared local host, desktop app adapters, installer, and integration checks.

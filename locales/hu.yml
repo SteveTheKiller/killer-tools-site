@@ -2027,10 +2027,13 @@ pages:
       browserTitle: Böngészőkiegészítők
       browserBody: A kamera-, eszköz-, szerkesztő- és aláírás-eszközök egy privát localhost oldalt nyitnak meg.
     data:
-      title: Hová kerülnek az adatok?
-      p1: A telepített KillerMCP futtatókörnyezet az Ön számítógépén fut. Egyes hálózati és referencia-lekérdezések továbbra is elérik nyilvános adatforrásaikat. Az ügynöke megkapja a kérés teljesítéséhez szükséges bemeneteket és eredményeket.
+      title: Adatvédelem
+      local: A KillerMCP-ben nincs fiók, használati elemzés vagy telemetria. Az Ön számítógépén fut, és csak akkor csatlakozik az internethez, ha frissítést keres, vagy ha egy eszköznek szüksége van rá.
+      client: Az AI-kliense látja, mit kap és mit ad vissza az egyes eszköz, és ezt elküldheti a szolgáltatójának. A KillerMCP nem engedi, hogy az ügynökök SSH-kulcsokat, böngészőprofilokat, a Windowsban tárolt jelszavakat vagy .env fájlokat olvassanak.
+      online: A frissítések és a KillerScripts-lista a GitHubról érkeznek. A tartománylekérdezések a Cloudflare-hez, az IANA-hoz és a tartomány nyilvántartójához kerülnek. A CVE- és GIF-keresések a KillerTools kiszolgálóin haladnak át. A PDF-időbélyegeket egy időbélyeg-kiszolgáló adja. A KillerScan az Ön által vizsgált gépekhez kapcsolódik, a sebességtesztje pedig saját kiszolgálót használ.
+      log: Egy napló a számítógépén rögzíti minden eszközhívás nevét, kimenetelét (sikeres vagy sikertelen) és idejét, a bemenetét vagy az eredményét soha.
       p2: 'Az opcionális üzemeltetett kapcsolat elküldi az eszközbemeneteket a KillerTools Cloudflare Workerének. Nincs bejelentkezés, a kéréstörzseket 64 KiB-ra korlátozza, korlátozott sémákat alkalmaz, és korlátozza az egyes csatlakozó IP-címek kérésszámát. Ne küldjön jelszavakat, privát fájlokat, tokeneket vagy ügyféladatokat az üzemeltetett kapcsolaton keresztül.'
-      p3: A helyi fájl-, böngésző-, jelszó-, token-, titkosítási, hash-, OTP-, BIP39- és kulcsgeneráló eszközök nem érintik a nyilvános Workert. A telepített KillerMCP-n keresztül futnak, de az MCP kliens és a modellszolgáltató továbbra is megkaphatja a bemeneteket és eredményeket.
+      policy: A teljes adatvédelmi szabályzat elolvasása
     linux:
       eyebrow: "TELEPÍTVE LINUXRA"
       title: "{km} Linuxon"

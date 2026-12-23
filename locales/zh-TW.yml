@@ -2058,10 +2058,13 @@ pages:
       browserTitle: '瀏覽器配套工具'
       browserBody: 相機、裝置、編輯器與簽名工具會開啟一個私人的 localhost 頁面。
     data:
-      title: 資料會流向哪裡？
-      p1: 已安裝的 KillerMCP 執行環境在你的電腦上執行。部分網路查詢與參考資料查詢仍會連線至其公開資料來源。你的代理會收到完成請求所需的輸入與結果。
+      title: 隱私
+      local: KillerMCP 沒有帳戶、使用分析或遙測。它在你的電腦上執行，只有在檢查更新或某個工具需要時才會連線。
+      client: 你的 AI 用戶端能看到每個工具接收和傳回的內容，並可能將其傳送給它的供應商。KillerMCP 會阻止代理讀取 SSH 金鑰、瀏覽器設定檔、Windows 中儲存的密碼以及 .env 檔案。
+      online: 更新和 KillerScripts 清單來自 GitHub。網域查詢會傳送到 Cloudflare、IANA 和該網域的註冊機構。CVE 和 GIF 搜尋會經過 KillerTools 伺服器。PDF 時間戳記來自時間戳記伺服器。KillerScan 會連線到你掃描的主機，其測速功能使用自己的伺服器。
+      log: 你電腦上的記錄檔會記下每次工具呼叫的名稱、成功與否和時間，絕不會記錄輸入或傳回的內容。
       p2: 選用的託管連線會將工具輸入傳送到 KillerTools Cloudflare Worker。它不需要登入，將請求內容限制在 64 KiB 以內，採用受限的結構描述驗證，並針對每個連線的 IP 進行速率限制。請勿透過託管連線傳送密碼、私人檔案、權杖或客戶資料。
-      p3: 本機檔案、瀏覽器、密碼、權杖、加密、雜湊、OTP、BIP39 以及金鑰產生相關工具，不會經過公開 Worker。它們透過已安裝的 KillerMCP 執行，但 MCP 用戶端與模型提供者仍可能收到輸入與結果。
+      policy: 閱讀完整的隱私權政策
     linux:
       eyebrow: "已安裝在 LINUX"
       title: "Linux 版 {km}"

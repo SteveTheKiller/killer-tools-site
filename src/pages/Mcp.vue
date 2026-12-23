@@ -415,13 +415,22 @@ useHead({
                 {{ t('pages.mcp.data.title') }}
               </h2>
               <p>
-                {{ t('pages.mcp.data.p1') }}
+                {{ t('pages.mcp.data.local') }}
+              </p>
+              <p>
+                {{ t('pages.mcp.data.client') }}
+              </p>
+              <p>
+                {{ t('pages.mcp.data.online') }}
+              </p>
+              <p>
+                {{ t('pages.mcp.data.log') }}
               </p>
               <p>
                 {{ t('pages.mcp.data.p2') }}
               </p>
               <p>
-                {{ t('pages.mcp.data.p3') }}
+                <a href="https://github.com/SteveTheKiller/KillerMCP/blob/main/PRIVACY.md" target="_blank" rel="noopener">{{ t('pages.mcp.data.policy') }}</a>
               </p>
             </section>
             <section id="limits" class="mcp-card">

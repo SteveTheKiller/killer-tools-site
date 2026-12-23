@@ -2062,10 +2062,13 @@ pages:
       browserTitle: Complementos de navegador
       browserBody: As ferramentas de câmera, dispositivo, editor e assinatura abrem uma página localhost privada.
     data:
-      title: Para onde vão os dados?
-      p1: O runtime instalado do KillerMCP é executado no seu computador. Algumas consultas de rede e de referência ainda entram em contato com suas fontes de dados públicas. Seu agente recebe as entradas e os resultados necessários para concluir a solicitação.
+      title: Privacidade
+      local: O KillerMCP não tem conta, análise de uso nem telemetria. Ele é executado no seu computador e só acessa a Internet para procurar atualizações ou quando uma ferramenta precisa.
+      client: Seu cliente de IA vê o que cada ferramenta recebe e devolve, e pode enviar isso ao provedor dele. O KillerMCP impede que agentes leiam chaves SSH, perfis de navegador, senhas salvas no Windows e arquivos .env.
+      online: As atualizações e a lista KillerScripts vêm do GitHub. As consultas de domínio vão para a Cloudflare, a IANA e o registro do domínio. As buscas de CVE e GIF passam por servidores do KillerTools. Os carimbos de data/hora de PDF vêm de um servidor de carimbo. O KillerScan contata os hosts que você verifica, e o teste de velocidade dele usa um servidor próprio.
+      log: Um registro no seu computador anota o nome, o desfecho (sucesso ou falha) e a hora de cada chamada de ferramenta, nunca as entradas ou os resultados.
       p2: A conexão hospedada opcional envia as entradas das ferramentas para o Cloudflare Worker do KillerTools. Ela não exige login, limita o corpo das solicitações a 64 KiB, aplica esquemas limitados e impõe limite de taxa para cada IP conectado. Não envie senhas, arquivos privados, tokens ou dados de clientes pela conexão hospedada.
-      p3: As ferramentas de arquivo local, navegador, senha, token, criptografia, hashing, OTP, BIP39 e geração de chaves ficam fora do Worker público. Elas são executadas pelo KillerMCP instalado, mas o cliente MCP e o provedor do modelo ainda podem receber as entradas e os resultados.
+      policy: Ler a política de privacidade completa
     linux:
       eyebrow: "INSTALADO NO LINUX"
       title: "{km} no Linux"

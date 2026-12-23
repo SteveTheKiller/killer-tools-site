@@ -2074,10 +2074,13 @@ pages:
       browserTitle: 浏览器配套功能
       browserBody: 摄像头、设备、编辑器和签名工具会打开一个私有的 localhost 页面。
     data:
-      title: 数据会流向哪里？
-      p1: 已安装的 KillerMCP 运行时在你的电脑上运行。部分网络查询和参考资料查询仍会访问其公共数据来源。你的代理会收到完成请求所需的输入和结果。
+      title: 隐私
+      local: KillerMCP 没有账户、使用分析或遥测。它在你的电脑上运行，仅在检查更新或某个工具需要时才会联网。
+      client: 你的 AI 客户端能看到每个工具接收和返回的内容，并可能将其发送给它的提供商。KillerMCP 会阻止代理读取 SSH 密钥、浏览器配置文件、Windows 中保存的密码以及 .env 文件。
+      online: 更新和 KillerScripts 列表来自 GitHub。域名查询会发送到 Cloudflare、IANA 和该域名的注册机构。CVE 和 GIF 搜索会经过 KillerTools 服务器。PDF 时间戳来自时间戳服务器。KillerScan 会连接你扫描的主机，其测速功能使用自己的服务器。
+      log: 你电脑上的日志会记录每次工具调用的名称、成功与否和时间，绝不会记录输入或返回的内容。
       p2: 可选的托管连接会将工具输入发送到 KillerTools Cloudflare Worker。它无需登录，将请求正文限制在 64 KiB 以内，采用受限的模式校验，并对每个连接的 IP 进行速率限制。请勿通过托管连接发送密码、私人文件、令牌或客户数据。
-      p3: 本地文件、浏览器、密码、令牌、加密、哈希、OTP、BIP39 以及密钥生成相关工具不会经过公共 Worker。它们通过已安装的 KillerMCP 运行，但 MCP 客户端和模型提供方仍可能收到输入和结果。
+      policy: 阅读完整的隐私政策
     oss:
       title: 开源情况与当前限制
       p1: '{kt} 包含公共 Worker、本地 KillerTools 打包文件、操作映射表、校验模式以及覆盖率检查。{km} 包含共享本地主机、桌面应用适配器、安装程序以及集成检查。'

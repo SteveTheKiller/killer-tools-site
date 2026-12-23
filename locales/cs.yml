@@ -2027,10 +2027,13 @@ pages:
       browserTitle: Doplňky prohlížeče
       browserBody: Nástroje pro kameru, zařízení, editor a podpis otevírají soukromou stránku localhost.
     data:
-      title: Kam jdou data?
-      p1: Nainstalované běhové prostředí KillerMCP běží na vašem počítači. Některá síťová a referenční vyhledávání přesto kontaktují své veřejné zdroje dat. Váš agent obdrží vstupy a výsledky potřebné k dokončení požadavku.
+      title: Soukromí
+      local: KillerMCP nemá žádný účet, analytiku ani telemetrii. Běží na vašem počítači a připojuje se k internetu jen kvůli kontrole aktualizací nebo když to potřebuje některý nástroj.
+      client: Váš klient AI vidí, co každý nástroj dostává a vrací, a může to odeslat svému poskytovateli. KillerMCP brání agentům ve čtení klíčů SSH, profilů prohlížečů, hesel uložených ve Windows a souborů .env.
+      online: Aktualizace a seznam KillerScripts pocházejí z GitHubu. Dotazy na domény jdou do Cloudflare, organizaci IANA a registru domény. Vyhledávání CVE a GIF prochází servery KillerTools. Časová razítka PDF vydává server časových razítek. KillerScan kontaktuje hostitele, které skenujete, a jeho test rychlosti používá vlastní server.
+      log: Protokol na vašem počítači zaznamenává název, výsledek (úspěch nebo selhání) a čas každého volání nástroje, nikdy jeho vstupy ani vrácený obsah.
       p2: Volitelné hostované připojení odesílá vstupy nástrojů na Cloudflare Worker KillerTools. Nevyžaduje přihlášení, omezuje tělo požadavku na 64 KiB, používá omezená schémata a omezuje počet požadavků pro každou připojující se IP adresu. Neposílejte přes hostované připojení hesla, soukromé soubory, tokeny ani data klientů.
-      p3: Nástroje pro místní soubory, prohlížeč, hesla, tokeny, šifrování, hashování, OTP, BIP39 a generování klíčů se veřejnému Workeru vyhýbají. Běží přes nainstalovaný KillerMCP, ale MCP klient a poskytovatel modelu mohou přesto obdržet vstupy a výsledky.
+      policy: Přečíst úplné zásady ochrany soukromí
     linux:
       eyebrow: "NAINSTALOVÁNO V LINUXU"
       title: "{km} v Linuxu"

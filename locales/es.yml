@@ -2031,10 +2031,13 @@ pages:
       browserTitle: Complementos del navegador
       browserBody: Las herramientas de cámara, dispositivo, editor y firma abren una página privada en localhost.
     data:
-      title: ¿Adónde van los datos?
-      p1: El entorno de ejecución instalado de KillerMCP se ejecuta en su equipo. Algunas búsquedas de red y de referencia siguen contactando sus fuentes de datos públicas. Su agente recibe las entradas y los resultados necesarios para completar la solicitud.
+      title: Privacidad
+      local: KillerMCP no tiene cuentas, analíticas ni telemetría. Se ejecuta en su equipo y solo se conecta a Internet para buscar actualizaciones o cuando una herramienta lo necesita.
+      client: Su cliente de IA ve lo que cada herramienta recibe y devuelve, y puede enviarlo a su proveedor. KillerMCP impide que los agentes lean claves SSH, perfiles del navegador, contraseñas guardadas en Windows y archivos .env.
+      online: Las actualizaciones y la lista de KillerScripts vienen de GitHub. Las consultas de dominios van a Cloudflare, a la IANA y al registro del dominio. Las búsquedas de CVE y de GIF pasan por servidores de KillerTools. Los sellos de tiempo de PDF se piden a un servidor de sellado. KillerScan contacta con los equipos que usted analiza, y su prueba de velocidad usa su propio servidor.
+      log: Un registro en su equipo anota el nombre, el desenlace (correcto o fallido) y la hora de cada herramienta, nunca lo que recibe ni lo que devuelve.
       p2: La conexión alojada opcional envía las entradas de las herramientas al Cloudflare Worker de KillerTools. No requiere inicio de sesión, limita el cuerpo de las solicitudes a 64 KiB, aplica esquemas acotados y limita la frecuencia por cada IP conectada. No envíe contraseñas, archivos privados, tokens ni datos de clientes a través de la conexión alojada.
-      p3: Las herramientas de archivos locales, navegador, contraseñas, tokens, cifrado, hash, OTP, BIP39 y generación de claves no pasan por el Worker público. Se ejecutan mediante KillerMCP instalado, pero el cliente MCP y el proveedor del modelo pueden recibir igualmente las entradas y los resultados.
+      policy: Leer la política de privacidad completa
     linux:
       eyebrow: "INSTALADO EN LINUX"
       title: "{km} en Linux"

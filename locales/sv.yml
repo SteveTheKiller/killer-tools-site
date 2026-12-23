@@ -2075,10 +2075,13 @@ pages:
       browserTitle: Webbläsarkompanjoner
       browserBody: Verktygen för kamera, enhet, redigerare och signatur öppnar en privat localhost-sida.
     data:
-      title: Vart tar data vägen?
-      p1: Den installerade KillerMCP-körningsmiljön körs på din dator. Vissa nätverks- och referensuppslag kontaktar ändå sina publika datakällor. Din agent tar emot de indata och resultat som behövs för att slutföra begäran.
+      title: Integritet
+      local: KillerMCP har inget konto, ingen användningsanalys och ingen telemetri. Det körs på din dator och ansluter bara till internet för att söka efter uppdateringar eller när ett verktyg behöver det.
+      client: Din AI-klient ser vad varje verktyg tar emot och returnerar, och kan skicka det till sin leverantör. KillerMCP hindrar agenter från att läsa SSH-nycklar, webbläsarprofiler, lösenord sparade i Windows och .env-filer.
+      online: Uppdateringar och KillerScripts-listan kommer från GitHub. Domänuppslag går till Cloudflare, IANA och domänens register. CVE- och GIF-sökningar går via KillerTools servrar. PDF-tidsstämplar kommer från en tidsstämpelserver. KillerScan kontaktar de värdar du skannar, och dess hastighetstest använder en egen server.
+      log: En logg på din dator noterar namn, utfall (lyckat eller misslyckat) och tid för varje verktygsanrop, aldrig indata eller resultat.
       p2: Den valfria hostade anslutningen skickar verktygens indata till KillerTools Cloudflare Worker. Den har ingen inloggning, begränsar begärandekroppar till 64 KiB, tillämpar begränsade scheman och begränsar antalet anrop per anslutande IP-adress. Skicka inte lösenord, privata filer, tokens eller kunddata via den hostade anslutningen.
-      p3: Verktyg för lokala filer, webbläsare, lösenord, tokens, kryptering, hashning, OTP, BIP39 och nyckelgenerering hålls borta från den publika Workern. De körs via installerad KillerMCP, men MCP-klienten och modellleverantören kan ändå ta emot indata och resultat.
+      policy: Läs hela integritetspolicyn
     oss:
       title: Öppen källkod och nuvarande begränsningar
       p1: '{kt} innehåller den publika Workern, det lokala KillerTools-paketet, operationskartan, valideringsscheman och täckningskontroller. {km} innehåller den delade lokala värden, adaptrar för skrivbordsappar, installationsprogrammet och integrationskontroller.'

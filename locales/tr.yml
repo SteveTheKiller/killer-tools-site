@@ -2058,10 +2058,13 @@ pages:
       browserTitle: Tarayıcı yardımcıları
       browserBody: Kamera, cihaz, düzenleyici ve imza araçları özel bir localhost sayfası açar.
     data:
-      title: Veriler nereye gidiyor?
-      p1: Yüklenmiş KillerMCP çalışma zamanı bilgisayarınızda çalışır. Bazı ağ ve referans sorguları yine de genel veri kaynaklarına bağlanır. Ajanınız isteği tamamlamak için gereken girdileri ve sonuçları alır.
+      title: Gizlilik
+      local: KillerMCP'de hesap, kullanım analizi veya telemetri yoktur. Bilgisayarınızda çalışır ve yalnızca güncelleme aramak için ya da bir araç gerektirdiğinde internete bağlanır.
+      client: Yapay zekâ istemciniz her aracın ne aldığını ve ne döndürdüğünü görür ve bunu sağlayıcısına gönderebilir. KillerMCP, ajanların SSH anahtarlarını, tarayıcı profillerini, Windows'ta saklanan parolaları ve .env dosyalarını okumasını engeller.
+      online: Güncellemeler ve KillerScripts listesi GitHub'dan gelir. Alan adı sorguları Cloudflare'e, IANA'ya ve alan adının kayıt kuruluşuna gider. CVE ve GIF aramaları KillerTools sunucularından geçer. PDF zaman damgaları bir zaman damgası sunucusundan alınır. KillerScan, taradığınız ana makinelerle bağlantı kurar; hız testi kendi sunucusunu kullanır.
+      log: Bilgisayarınızdaki bir günlük, her araç çağrısının adını, sonucunu (başarılı veya başarısız) ve zamanını kaydeder; girdilerini veya döndürdüklerini asla kaydetmez.
       p2: İsteğe bağlı barındırılan bağlantı, araç girdilerini KillerTools Cloudflare Worker'a gönderir. Oturum açma gerektirmez, istek gövdelerini 64 KiB ile sınırlar, sınırlı şemalar uygular ve bağlanan her IP için hız sınırı koyar. Barındırılan bağlantı üzerinden parola, özel dosya, jeton veya müşteri verisi göndermeyin.
-      p3: Yerel dosya, tarayıcı, parola, jeton, şifreleme, karma (hash), OTP, BIP39 ve anahtar oluşturma araçları genel Worker üzerinden çalışmaz. Bunlar yüklenmiş KillerMCP üzerinden çalışır, ancak MCP istemcisi ve model sağlayıcısı yine de girdileri ve sonuçları alabilir.
+      policy: Gizlilik politikasının tamamını okuyun
     linux:
       eyebrow: "LINUX'A KURULU"
       title: "Linux'ta {km}"

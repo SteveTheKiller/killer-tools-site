@@ -2079,10 +2079,13 @@ pages:
       browserTitle: Công cụ hỗ trợ trình duyệt
       browserBody: Các công cụ camera, thiết bị, trình chỉnh sửa, và chữ ký sẽ mở một trang localhost riêng tư.
     data:
-      title: Dữ liệu đi đâu?
-      p1: Runtime KillerMCP đã cài đặt chạy trên máy tính của bạn. Một số tra cứu mạng và tra cứu tham chiếu vẫn liên hệ với các nguồn dữ liệu công khai của chúng. Agent của bạn nhận được đầu vào và kết quả cần thiết để hoàn thành yêu cầu.
+      title: Quyền riêng tư
+      local: KillerMCP không có tài khoản, không phân tích sử dụng và không đo từ xa. Nó chạy trên máy tính của bạn và chỉ kết nối mạng để kiểm tra bản cập nhật hoặc khi một công cụ cần đến.
+      client: Ứng dụng AI của bạn thấy những gì mỗi công cụ nhận và trả về, và có thể gửi chúng đến nhà cung cấp của nó. KillerMCP chặn agent đọc khóa SSH, hồ sơ trình duyệt, mật khẩu lưu trong Windows và tệp .env.
+      online: Bản cập nhật và danh sách KillerScripts đến từ GitHub. Tra cứu tên miền được gửi đến Cloudflare, IANA và cơ quan đăng ký của tên miền. Tìm kiếm CVE và GIF đi qua máy chủ của KillerTools. Dấu thời gian PDF lấy từ một máy chủ dấu thời gian. KillerScan liên hệ với các máy bạn quét, và bài kiểm tra tốc độ của nó dùng máy chủ riêng.
+      log: Một nhật ký trên máy tính của bạn ghi tên, trạng thái (thành công hay thất bại) và thời gian của mỗi lần gọi công cụ, không bao giờ ghi dữ liệu đầu vào hay kết quả trả về.
       p2: Kết nối lưu trữ tùy chọn gửi đầu vào của công cụ đến KillerTools Cloudflare Worker. Nó không yêu cầu đăng nhập, giới hạn nội dung yêu cầu ở mức 64 KiB, áp dụng lược đồ giới hạn, và giới hạn tốc độ theo từng IP kết nối. Không gửi mật khẩu, tệp riêng tư, token, hoặc dữ liệu khách hàng qua kết nối lưu trữ này.
-      p3: Các công cụ tệp cục bộ, trình duyệt, mật khẩu, token, mã hóa, băm, OTP, BIP39, và tạo khóa không sử dụng Worker công khai. Chúng chạy thông qua KillerMCP đã cài đặt, nhưng MCP client và nhà cung cấp mô hình vẫn có thể nhận được đầu vào và kết quả.
+      policy: Đọc toàn bộ chính sách quyền riêng tư
     oss:
       title: Mã nguồn mở và giới hạn hiện tại
       p1: '{kt} chứa Worker công khai, gói KillerTools cục bộ, bản đồ thao tác, lược đồ xác thực, và kiểm tra độ phủ. {km} chứa host cục bộ dùng chung, các bộ chuyển đổi ứng dụng desktop, trình cài đặt, và kiểm tra tích hợp.'

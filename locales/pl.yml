@@ -2058,10 +2058,13 @@ pages:
       browserTitle: Towarzysze przeglądarki
       browserBody: Narzędzia aparatu, urządzenia, edytora i podpisu otwierają prywatną stronę localhost.
     data:
-      title: Dokąd trafiają dane?
-      p1: Zainstalowane środowisko uruchomieniowe KillerMCP działa na Twoim komputerze. Niektóre wyszukiwania sieciowe i referencyjne nadal łączą się z publicznymi źródłami danych. Twój agent otrzymuje dane wejściowe i wyniki potrzebne do zrealizowania żądania.
+      title: Prywatność
+      local: KillerMCP nie ma kont, analityki ani telemetrii. Działa na Twoim komputerze i łączy się z internetem tylko po to, by sprawdzić aktualizacje, albo gdy wymaga tego narzędzie.
+      client: Twój klient AI widzi, co każde narzędzie otrzymuje i zwraca, i może wysłać to do swojego dostawcy. KillerMCP nie pozwala agentom odczytywać kluczy SSH, profili przeglądarek, haseł zapisanych w Windows ani plików .env.
+      online: Aktualizacje i lista KillerScripts pochodzą z GitHuba. Zapytania o domeny trafiają do Cloudflare, IANA i rejestru domeny. Wyszukiwania CVE i GIF przechodzą przez serwery KillerTools. Znaczniki czasu PDF pochodzą z serwera znaczników czasu. KillerScan łączy się z hostami, które skanujesz, a jego test szybkości korzysta z własnego serwera.
+      log: Dziennik na Twoim komputerze zapisuje nazwę, wynik (powodzenie lub błąd) i czas każdego wywołania narzędzia, nigdy danych wejściowych ani zwróconych treści.
       p2: Opcjonalne połączenie hostowane wysyła dane wejściowe narzędzi do Cloudflare Worker KillerTools. Nie wymaga logowania, ogranicza treść żądań do 64 KiB, stosuje ograniczone schematy i limituje szybkość dla każdego łączącego się adresu IP. Nie wysyłaj haseł, prywatnych plików, tokenów ani danych klientów przez połączenie hostowane.
-      p3: Narzędzia do obsługi plików lokalnych, przeglądarki, haseł, tokenów, szyfrowania, haszowania, OTP, BIP39 i generowania kluczy pozostają poza publicznym Workerem. Działają za pośrednictwem zainstalowanego KillerMCP, ale klient MCP i dostawca modelu mogą nadal otrzymywać dane wejściowe i wyniki.
+      policy: Przeczytaj pełną politykę prywatności
     linux:
       eyebrow: "ZAINSTALOWANO W LINUXIE"
       title: "{km} w systemie Linux"
