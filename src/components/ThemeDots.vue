@@ -489,6 +489,15 @@ html:not(.dark) .tgrp-sep {
     height: 20px;
   }
 }
+
+/* Phones in a right-to-left language have the theme button near the left edge, so the
+   menu opens rightward from it to stay on the screen */
+@media (max-width: 765px) {
+  html[dir='rtl'] .tgrp.tgrp-open {
+    right: auto;
+    left: 0;
+  }
+}
 </style>
 
 <style lang="less">

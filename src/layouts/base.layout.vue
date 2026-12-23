@@ -95,7 +95,7 @@ const tools = computed<ToolCategory[]>(() => [
           <img class="tb-brand-wm" :src="wmSrc" alt="KillerTOOLS">
         </RouterLink>
 
-        <c-tooltip :tooltip="$t('home.uiLib')" position="bottom">
+        <c-tooltip class="tb-uilib" :tooltip="$t('home.uiLib')" position="bottom">
           <c-button v-if="config.app.env === 'development'" to="/c-lib" circle variant="text" :aria-label="$t('home.uiLib')">
             <icon-mdi:brush-variant text-20px />
           </c-button>
@@ -256,11 +256,20 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 
-/* Step 5 (smallest phones): every gap in the row tightens, from 380px so the
-   wordmark still fits on 375px phones */
-@media (max-width: 380px) {
+/* Step 5 (phones): every gap in the row tightens, and the wordmark gets the room */
+@media (max-width: 470px) {
   .tb-row {
     gap: 4px;
+  }
+
+  .tb-mcp {
+    margin-left: 0;
+  }
+
+  .tb-row > .chrome-pickers {
+    gap: 8px;
+    margin-inline-end: 0;
+    padding-inline-start: 4px;
   }
 
   .tb-about {
@@ -311,21 +320,54 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 
-/* Step 4: phones keep the wordmark and drop the brand icon, the same as the
-   landing pages. The wordmark shrinks with the screen so the bar still fits. */
-@media (max-width: 470px) {
+/* Small screens: the wordmark fills the room between the menu button and the search
+   icon. It is 140px wide where that fits, and it is the only thing in the row that
+   gives up width where it doesn't. */
+@media (max-width: 765px) {
+  .tb-row.sider-collapsed > .tb-brand {
+    flex: 0 1 174px; /* 27px icon, 7px gap, 140px wordmark */
+    min-width: 0;
+  }
+
   .tb-row.sider-collapsed .tb-brand-icon {
-    display: none;
+    flex-shrink: 0;
   }
 
   .tb-row.sider-collapsed .tb-brand-wm {
-    height: min(28px, 5.6vw);
+    flex: 0 1 140px;
+    min-width: 0;
+    height: auto;
+    /* The art is transparent above and below the letters, so that part can
+       overhang the row and the bar keeps its height */
+    margin-block: -6px;
+  }
+
+  /* The component library button exists in development only, but its empty wrapper
+     still took a gap beside the wordmark */
+  .tb-uilib {
+    display: none;
+  }
+}
+
+/* Step 4: phones keep the wordmark and drop the brand icon, the same as the
+   landing pages */
+@media (max-width: 470px) {
+  .tb-row.sider-collapsed > .tb-brand {
+    flex-basis: 140px;
+  }
+
+  .tb-row.sider-collapsed .tb-brand-icon {
+    display: none;
   }
 }
 
 /* Under 360px the wordmark no longer fits beside the buttons, so the icon
    comes back in its place. */
 @media (max-width: 359px) {
+  .tb-row.sider-collapsed > .tb-brand {
+    flex: 0 0 auto;
+  }
+
   .tb-row.sider-collapsed .tb-brand-wm {
     display: none;
   }
