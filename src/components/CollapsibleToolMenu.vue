@@ -161,9 +161,8 @@ function onMenuSelect() {
 .cat-header:hover .cat-name {
   opacity: 1;
 }
-/* In the phone drawer a closed category's arrow points at its name, which is on the left in
-   right-to-left languages. */
-:global(html[dir='rtl'] .sider-overlay .cat-arrow.rotate-0) {
+/* A closed category's arrow points at its name, which is on the left in right-to-left languages. */
+:global(html[dir='rtl'] .cat-arrow.rotate-0) {
   transform: rotate(180deg);
 }
 
