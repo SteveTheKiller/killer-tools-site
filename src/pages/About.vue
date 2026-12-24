@@ -179,7 +179,7 @@ useHead({
           <div class="link-label">{{ t('pages.about.linkLabelBuiltOn') }}</div>
           <a href="https://vuejs.org" target="_blank" rel="noopener">Vue 3</a>
           <a href="https://www.naiveui.com" target="_blank" rel="noopener">Naive UI</a>
-          <a href="https://vitejs.dev" target="_blank" rel="noopener">Vite</a>
+          <a href="https://vite.dev" target="_blank" rel="noopener">Vite</a>
           <a href="https://github.com/CorentinTh/it-tools" target="_blank" rel="noopener" style="white-space: nowrap">{{ t('pages.about.itToolsFork') }}</a>
         </div>
       </div>
@@ -373,11 +373,13 @@ html:not(.dark) .app-wm.wm-light { display: block; }
 @media (max-width: 892px) {
   .links-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    /* Each column is as wide as its longest link, and links wrap when a phone is too narrow for both */
+    grid-template-columns: auto auto;
     gap: 16px;
   }
   .link-divider { display: none; }
   .link-group { padding: 0; }
+  .link-group a { white-space: normal; }
 }
 
 /* Row 3: footer card */
