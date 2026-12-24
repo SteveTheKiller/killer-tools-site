@@ -388,6 +388,16 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 
+/* Right to left puts this button on the right, so the chevron turns around.
+   The phone drawer still opens on the left, so its own chevron stays. */
+html[dir='rtl'] .menu-chevron {
+  transform: rotate(180deg);
+}
+
+html[dir='rtl'] .menu-chevron.collapsed {
+  transform: none;
+}
+
 /* Sider wordmark: chrome block at the top of the sidebar, matching the titlebar
    band height so the frame line runs continuously across the corner */
 .sider-logo {
