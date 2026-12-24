@@ -319,8 +319,13 @@ a:hover { color: var(--kt-accent-2); text-decoration: underline; }
    drip reaches the bottom, and it stops just above the tagline. At 50px the block is as tall as
    the icon. One height for every app keeps "Killer" the same size in all rows: where the widest
    wordmark, The Killendar (1229 x 260), doesn't fit at 50px, they all shrink to the height at
-   which it does, but not below 37px. */
+   which it does, but not below 37px. Only phones measure that with cqi: from 766px up the page
+   is scaled (App.vue), and Safari applies that scale to cqi twice. There the list is too narrow
+   for 50px only where its two-column layout starts, and 45px fits. */
 .app-wm { width: auto; height: auto; max-width: 100%; max-height: max(37px, min(50px, 21.15cqi)); margin: -1px 0 -3px; display: block; }
+@media (min-width: 766px) { .app-wm { max-height: 50px; } }
+@media (min-width: 892.02px) { .app-wm { max-height: 45px; } }
+@media (min-width: 936px) { .app-wm { max-height: 50px; } }
 .app-wm.wm-light { display: none; }
 html:not(.dark) .app-wm.wm-dark { display: none; }
 html:not(.dark) .app-wm.wm-light { display: block; }
