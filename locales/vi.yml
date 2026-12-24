@@ -1918,9 +1918,9 @@ pages:
     issuesSuffix: trên GitHub. Tôi có đọc chúng.
     alsoTryHeading: Cũng nên thử...
     tagKillerScan: Trình quét mạng mã nguồn mở cho Windows và Linux
-    tagKillerPdf: Trình chỉnh sửa PDF mã nguồn mở cho Windows
+    tagKillerPdf: Trình chỉnh sửa PDF mã nguồn mở cho Windows, Linux và Android
     tagKillerShell: Shell Windows mã nguồn mở cho người dùng nâng cao
-    tagKillerNotes: Sổ ghi chú mã hóa mã nguồn mở cho Windows
+    tagKillerNotes: Sổ ghi chú mã hóa mã nguồn mở cho Windows, Linux và Android
     tagKillendar: Lịch mã hóa mã nguồn mở cho Windows, Linux và Android
     tagKillerBench: Bộ công cụ chẩn đoán và sửa chữa mã nguồn mở cho Windows
     tagKillerShot: Album ảnh chụp màn hình mã hóa mã nguồn mở cho Windows và Linux

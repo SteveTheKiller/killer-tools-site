@@ -1883,9 +1883,9 @@ pages:
     issuesSuffix: 'na GitHubu. Čtu je.'
     alsoTryHeading: 'Vyzkoušejte také...'
     tagKillerScan: Open-source síťový skener pro Windows a Linux
-    tagKillerPdf: Open-source editor PDF pro Windows
+    tagKillerPdf: Open-source editor PDF pro Windows, Linux a Android
     tagKillerShell: Open-source Windows shell pro pokročilé uživatele
-    tagKillerNotes: Open-source šifrovaný poznámkový blok pro Windows
+    tagKillerNotes: Open-source šifrovaný poznámkový blok pro Windows, Linux a Android
     tagKillendar: Open-source šifrovaný kalendář pro Windows, Linux a Android
     tagKillerBench: Open-source nástroj pro diagnostiku a opravy Windows
     tagKillerShot: Open-source šifrované album snímků obrazovky pro Windows a Linux

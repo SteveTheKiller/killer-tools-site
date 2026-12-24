@@ -1914,9 +1914,9 @@ pages:
     issuesSuffix: 에서 기능 요청이나 버그 보고를 열어 주세요. 모두 읽고 있습니다.
     alsoTryHeading: 함께 써 보세요...
     tagKillerScan: Windows 및 Linux용 오픈 소스 네트워크 스캐너
-    tagKillerPdf: Windows용 오픈 소스 PDF 편집기
+    tagKillerPdf: Windows, Linux 및 Android용 오픈 소스 PDF 편집기
     tagKillerShell: 파워 유저를 위한 Windows용 오픈 소스 셸
-    tagKillerNotes: Windows용 오픈 소스 암호화 메모장
+    tagKillerNotes: Windows, Linux 및 Android용 오픈 소스 암호화 메모장
     tagKillendar: Windows, Linux 및 Android용 오픈 소스 암호화 캘린더
     tagKillerBench: Windows용 오픈 소스 진단 및 복구 워크벤치
     tagKillerShot: Windows 및 Linux용 오픈 소스 암호화 스크린샷 앨범

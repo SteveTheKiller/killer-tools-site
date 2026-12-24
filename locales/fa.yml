@@ -1914,9 +1914,9 @@ pages:
     issuesSuffix: در GitHub. همه را می‌خوانم.
     alsoTryHeading: اینها را هم امتحان کنید...
     tagKillerScan: اسکنر شبکه متن‌باز برای Windows و Linux
-    tagKillerPdf: ویرایشگر PDF متن‌باز برای Windows
+    tagKillerPdf: ویرایشگر PDF متن‌باز برای Windows، Linux و Android
     tagKillerShell: شل Windows متن‌باز برای کاربران حرفه‌ای
-    tagKillerNotes: دفترچه یادداشت رمزنگاری‌شده متن‌باز برای Windows
+    tagKillerNotes: دفترچه یادداشت رمزنگاری‌شده متن‌باز برای Windows، Linux و Android
     tagKillendar: تقویم رمزنگاری‌شده متن‌باز برای Windows، Linux و Android
     tagKillerBench: میز کار متن‌باز عیب‌یابی و تعمیر برای Windows
     tagKillerShot: آلبوم اسکرین‌شات رمزنگاری‌شده متن‌باز برای Windows و Linux

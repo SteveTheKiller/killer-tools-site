@@ -1883,9 +1883,9 @@ pages:
     issuesSuffix: GitHub-এ। আমি সেগুলো পড়ি।
     alsoTryHeading: এগুলোও চেষ্টা করুন...
     tagKillerScan: Windows ও Linux-এর জন্য ওপেন-সোর্স নেটওয়ার্ক স্ক্যানার
-    tagKillerPdf: Windows-এর জন্য ওপেন-সোর্স PDF এডিটর
+    tagKillerPdf: Windows, Linux ও Android-এর জন্য ওপেন-সোর্স PDF এডিটর
     tagKillerShell: পাওয়ার ইউজারদের জন্য ওপেন-সোর্স Windows শেল
-    tagKillerNotes: Windows-এর জন্য ওপেন-সোর্স এনক্রিপ্টেড নোটপ্যাড
+    tagKillerNotes: Windows, Linux ও Android-এর জন্য ওপেন-সোর্স এনক্রিপ্টেড নোটপ্যাড
     tagKillendar: Windows, Linux ও Android-এর জন্য ওপেন-সোর্স এনক্রিপ্টেড ক্যালেন্ডার
     tagKillerBench: Windows-এর জন্য ওপেন-সোর্স ডায়াগনসিস ও মেরামতের ওয়ার্কবেঞ্চ
     tagKillerShot: Windows ও Linux-এর জন্য ওপেন-সোর্স এনক্রিপ্টেড স্ক্রিনশট অ্যালবাম

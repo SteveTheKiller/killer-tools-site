@@ -1914,9 +1914,9 @@ pages:
     issuesSuffix: GitHub-та. Мен оларды оқимын.
     alsoTryHeading: Мынаны да көріңіз...
     tagKillerScan: Windows және Linux үшін ашық бастапқы кодты желі сканері
-    tagKillerPdf: Windows үшін ашық бастапқы кодты PDF өңдегіші
-    tagKillerShell: Тәжірибелі пайдаланушыларға арналған Windows ашық бастапқы кодты қабығы
-    tagKillerNotes: Windows үшін ашық бастапқы кодты шифрланған блокнот
+    tagKillerPdf: Windows, Linux және Android үшін ашық бастапқы кодты PDF редакторы
+    tagKillerShell: Тәжірибелі пайдаланушыларға арналған ашық бастапқы кодты Windows қабықшасы
+    tagKillerNotes: Windows, Linux және Android үшін ашық бастапқы кодты шифрланған блокнот
     tagKillendar: Windows, Linux және Android үшін ашық бастапқы кодты шифрланған күнтізбе
     tagKillerBench: Windows үшін ашық бастапқы кодты диагностика және жөндеу құралдары
     tagKillerShot: Windows және Linux үшін ашық бастапқы кодты шифрланған скриншот альбомы

@@ -1914,10 +1914,10 @@ pages:
     issuesSuffix: on GitHub. I read them.
     alsoTryHeading: Also try...
     tagKillerScan: Open-source network scanner for Windows and Linux
-    tagKillerPdf: Open-source PDF editor for Windows
+    tagKillerPdf: Open-source PDF editor for Windows, Linux, and Android
     tagKillerShell: Open-source Windows shell for power users
-    tagKillerNotes: Open-source encrypted notepad for Windows
-    tagKillendar: Open-source encrypted calendar for Windows, Linux and Android
+    tagKillerNotes: Open-source encrypted notepad for Windows, Linux, and Android
+    tagKillendar: Open-source encrypted calendar for Windows, Linux, and Android
     tagKillerBench: Open-source diagnosis and repair workbench for Windows
     tagKillerShot: Open-source encrypted screenshot album for Windows and Linux
     linksHeading: Links

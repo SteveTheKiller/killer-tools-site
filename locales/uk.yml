@@ -1918,9 +1918,9 @@ pages:
     issuesSuffix: на GitHub. Я їх читаю.
     alsoTryHeading: Також спробуйте...
     tagKillerScan: Мережевий сканер з відкритим кодом для Windows і Linux
-    tagKillerPdf: Редактор PDF з відкритим кодом для Windows
+    tagKillerPdf: Редактор PDF з відкритим кодом для Windows, Linux і Android
     tagKillerShell: Оболонка Windows з відкритим кодом для досвідчених користувачів
-    tagKillerNotes: Зашифрований блокнот з відкритим кодом для Windows
+    tagKillerNotes: Зашифрований блокнот з відкритим кодом для Windows, Linux і Android
     tagKillendar: Зашифрований календар з відкритим кодом для Windows, Linux і Android
     tagKillerBench: Інструменти діагностики й відновлення з відкритим кодом для Windows
     tagKillerShot: Зашифрований альбом знімків екрана з відкритим кодом для Windows і Linux

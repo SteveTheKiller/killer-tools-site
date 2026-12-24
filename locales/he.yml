@@ -1914,9 +1914,9 @@ pages:
     issuesSuffix: ב-GitHub. אני קורא את הכול.
     alsoTryHeading: נסו גם...
     tagKillerScan: סורק רשת בקוד פתוח ל-Windows ול-Linux
-    tagKillerPdf: עורך PDF בקוד פתוח ל-Windows
+    tagKillerPdf: עורך PDF בקוד פתוח ל-Windows, ל-Linux ול-Android
     tagKillerShell: מעטפת Windows בקוד פתוח למשתמשים מתקדמים
-    tagKillerNotes: פנקס הערות מוצפן בקוד פתוח ל-Windows
+    tagKillerNotes: פנקס רשימות מוצפן בקוד פתוח ל-Windows, ל-Linux ול-Android
     tagKillendar: לוח שנה מוצפן בקוד פתוח ל-Windows, ל-Linux ול-Android
     tagKillerBench: ארגז כלים בקוד פתוח לאבחון ותיקון עבור Windows
     tagKillerShot: אלבום צילומי מסך מוצפן בקוד פתוח ל-Windows ול-Linux

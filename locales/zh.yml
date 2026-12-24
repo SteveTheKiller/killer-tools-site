@@ -1913,9 +1913,9 @@ pages:
     issuesSuffix: 中提交功能请求或错误报告。我会阅读它们。
     alsoTryHeading: 也可以试试...
     tagKillerScan: Windows 和 Linux 开源网络扫描工具
-    tagKillerPdf: Windows 开源 PDF 编辑器
-    tagKillerShell: 面向高级用户的 Windows 开源终端
-    tagKillerNotes: Windows 开源加密记事本
+    tagKillerPdf: Windows、Linux 和 Android 开源 PDF 编辑器
+    tagKillerShell: 面向高级用户的 Windows 开源 Shell
+    tagKillerNotes: Windows、Linux 和 Android 开源加密记事本
     tagKillendar: Windows、Linux 和 Android 开源加密日历
     tagKillerBench: Windows 开源诊断和修复工作台
     tagKillerShot: Windows 和 Linux 开源加密截图相册

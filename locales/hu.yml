@@ -1883,9 +1883,9 @@ pages:
     issuesSuffix: 'a GitHubon. Elolvasom őket.'
     alsoTryHeading: 'Próbálja ki ezeket is...'
     tagKillerScan: Nyílt forráskódú hálózati szkenner Windowsra és Linuxra
-    tagKillerPdf: Nyílt forráskódú PDF szerkesztő Windowsra
+    tagKillerPdf: Nyílt forráskódú PDF-szerkesztő Windowsra, Linuxra és Androidra
     tagKillerShell: 'Nyílt forráskódú Windows shell haladó felhasználóknak'
-    tagKillerNotes: Nyílt forráskódú titkosított jegyzetfüzet Windowsra
+    tagKillerNotes: Nyílt forráskódú titkosított jegyzetfüzet Windowsra, Linuxra és Androidra
     tagKillendar: Nyílt forráskódú titkosított naptár Windowsra, Linuxra és Androidra
     tagKillerBench: Nyílt forráskódú diagnosztikai és javítási eszköztár Windowsra
     tagKillerShot: Nyílt forráskódú titkosított képernyőkép-album Windowsra és Linuxra

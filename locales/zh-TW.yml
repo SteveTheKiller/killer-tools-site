@@ -1914,9 +1914,9 @@ pages:
     issuesSuffix: 中提交功能請求或錯誤回報。我會閱讀它們。
     alsoTryHeading: 也可以試試看...
     tagKillerScan: Windows 和 Linux 開源網路掃描工具
-    tagKillerPdf: Windows 開源 PDF 編輯器
+    tagKillerPdf: Windows、Linux 和 Android 開源 PDF 編輯器
     tagKillerShell: '面向進階使用者的 Windows 開源 Shell'
-    tagKillerNotes: Windows 開源加密記事本
+    tagKillerNotes: Windows、Linux 和 Android 開源加密記事本
     tagKillendar: Windows、Linux 和 Android 開源加密行事曆
     tagKillerBench: Windows 開源診斷與修復工作台
     tagKillerShot: Windows 和 Linux 開源加密螢幕擷取畫面相簿

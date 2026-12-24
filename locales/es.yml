@@ -1887,9 +1887,9 @@ pages:
     issuesSuffix: en GitHub. Los leo.
     alsoTryHeading: 'Prueba también...'
     tagKillerScan: Escáner de red de código abierto para Windows y Linux
-    tagKillerPdf: Editor de PDF de código abierto para Windows
+    tagKillerPdf: Editor de PDF de código abierto para Windows, Linux y Android
     tagKillerShell: Shell de Windows de código abierto para usuarios avanzados
-    tagKillerNotes: Bloc de notas cifrado de código abierto para Windows
+    tagKillerNotes: Bloc de notas cifrado de código abierto para Windows, Linux y Android
     tagKillendar: Calendario cifrado de código abierto para Windows, Linux y Android
     tagKillerBench: Herramientas de diagnóstico y reparación de código abierto para Windows
     tagKillerShot: Álbum cifrado de capturas de pantalla de código abierto para Windows y Linux

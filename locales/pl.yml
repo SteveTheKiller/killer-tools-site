@@ -1914,11 +1914,11 @@ pages:
     issuesSuffix: na GitHubie. Czytam je.
     alsoTryHeading: Wypróbuj także...
     tagKillerScan: Skaner sieci typu open source dla Windows i Linuksa
-    tagKillerPdf: Edytor PDF typu open source dla Windows
+    tagKillerPdf: Edytor PDF typu open source dla Windows, Linuksa i Androida
     tagKillerShell: Powłoka Windows typu open source dla zaawansowanych użytkowników
-    tagKillerNotes: Szyfrowany notatnik typu open source dla Windows
+    tagKillerNotes: Szyfrowany notatnik typu open source dla Windows, Linuksa i Androida
     tagKillendar: Szyfrowany kalendarz typu open source dla Windows, Linuksa i Androida
-    tagKillerBench: Otwarty zestaw narzędzi do diagnostyki i naprawy systemu Windows
+    tagKillerBench: Zestaw narzędzi typu open source do diagnostyki i naprawy systemu Windows
     tagKillerShot: Szyfrowany album zrzutów ekranu typu open source dla Windows i Linuksa
     linksHeading: Linki
     linkLabelSite: Strona

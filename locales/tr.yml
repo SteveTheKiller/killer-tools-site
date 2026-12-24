@@ -1914,9 +1914,9 @@ pages:
     issuesSuffix: bir özellik isteği veya hata raporu açın. Onları okuyorum.
     alsoTryHeading: Şunu da deneyin...
     tagKillerScan: Windows ve Linux için açık kaynaklı ağ tarayıcısı
-    tagKillerPdf: Windows için açık kaynaklı PDF düzenleyici
+    tagKillerPdf: Windows, Linux ve Android için açık kaynaklı PDF düzenleyici
     tagKillerShell: İleri düzey kullanıcılar için açık kaynaklı Windows kabuğu
-    tagKillerNotes: Windows için açık kaynaklı şifreli not defteri
+    tagKillerNotes: Windows, Linux ve Android için açık kaynaklı şifreli not defteri
     tagKillendar: Windows, Linux ve Android için açık kaynaklı şifreli takvim
     tagKillerBench: Windows için açık kaynaklı tanılama ve onarım araçları
     tagKillerShot: Windows ve Linux için açık kaynaklı şifreli ekran görüntüsü albümü

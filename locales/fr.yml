@@ -1884,9 +1884,9 @@ pages:
     issuesSuffix: sur GitHub. Je les lis.
     alsoTryHeading: A essayer aussi...
     tagKillerScan: Scanner réseau open source pour Windows et Linux
-    tagKillerPdf: Éditeur PDF open source pour Windows
+    tagKillerPdf: Éditeur PDF open source pour Windows, Linux et Android
     tagKillerShell: Shell Windows open source pour utilisateurs avancés
-    tagKillerNotes: Bloc-notes chiffré open source pour Windows
+    tagKillerNotes: Bloc-notes chiffré open source pour Windows, Linux et Android
     tagKillendar: Calendrier chiffré open source pour Windows, Linux et Android
     tagKillerBench: Atelier de diagnostic et de réparation open source pour Windows
     tagKillerShot: Album chiffré de captures d’écran open source pour Windows et Linux

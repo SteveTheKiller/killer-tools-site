@@ -1914,9 +1914,9 @@ pages:
     issuesSuffix: でGitHubに投稿してください。必ず目を通します。
     alsoTryHeading: こちらもどうぞ...
     tagKillerScan: WindowsとLinux向けオープンソースネットワークスキャナー
-    tagKillerPdf: Windows向けオープンソースPDFエディター
-    tagKillerShell: パワーユーザー向けWindowsオープンソースシェル
-    tagKillerNotes: Windows向けオープンソース暗号化メモ帳
+    tagKillerPdf: Windows、Linux、Android向けオープンソースPDFエディター
+    tagKillerShell: パワーユーザー向けオープンソースWindowsシェル
+    tagKillerNotes: Windows、Linux、Android向けオープンソース暗号化メモ帳
     tagKillendar: Windows、Linux、Android向けオープンソース暗号化カレンダー
     tagKillerBench: Windows向けオープンソース診断・修復ワークベンチ
     tagKillerShot: WindowsとLinux向けオープンソース暗号化スクリーンショットアルバム

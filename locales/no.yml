@@ -1918,9 +1918,9 @@ pages:
     issuesSuffix: på GitHub. Jeg leser dem.
     alsoTryHeading: Prøv også...
     tagKillerScan: Nettverksskanner med åpen kildekode for Windows og Linux
-    tagKillerPdf: PDF-redigerer med åpen kildekode for Windows
+    tagKillerPdf: PDF-redigerer med åpen kildekode for Windows, Linux og Android
     tagKillerShell: Windows-skall med åpen kildekode for avanserte brukere
-    tagKillerNotes: Kryptert notatblokk med åpen kildekode for Windows
+    tagKillerNotes: Kryptert notatblokk med åpen kildekode for Windows, Linux og Android
     tagKillendar: Kryptert kalender med åpen kildekode for Windows, Linux og Android
     tagKillerBench: Diagnose- og reparasjonsverktøy med åpen kildekode for Windows
     tagKillerShot: Kryptert skjermbildealbum med åpen kildekode for Windows og Linux

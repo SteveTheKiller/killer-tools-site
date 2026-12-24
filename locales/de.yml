@@ -1887,12 +1887,12 @@ pages:
     issuesSuffix: auf GitHub. Ich lese sie.
     alsoTryHeading: Probieren Sie auch...
     tagKillerScan: 'Open-Source-Netzwerkscanner für Windows und Linux'
-    tagKillerPdf: 'Open-Source-PDF-Editor für Windows'
-    tagKillerShell: 'Open-Source-Windows-Shell für Poweruser'
-    tagKillerNotes: 'Open-Source-verschlüsseltes Notizbuch für Windows'
-    tagKillendar: 'Open-Source-verschlüsselter Kalender für Windows, Linux und Android'
+    tagKillerPdf: 'Open-Source-PDF-Editor für Windows, Linux und Android'
+    tagKillerShell: 'Open-Source-Windows-Shell für Power-User'
+    tagKillerNotes: 'Verschlüsselter Open-Source-Notizblock für Windows, Linux und Android'
+    tagKillendar: 'Verschlüsselter Open-Source-Kalender für Windows, Linux und Android'
     tagKillerBench: Open-Source-Werkbank für Diagnose und Reparatur unter Windows
-    tagKillerShot: Open-Source-Album für verschlüsselte Screenshots unter Windows und Linux
+    tagKillerShot: Verschlüsseltes Open-Source-Screenshot-Album für Windows und Linux
     linksHeading: Links
     linkLabelSite: Website
     linkLabelSource: Quellcode
