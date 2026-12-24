@@ -1776,19 +1776,19 @@ components:
     androidAriaLabel: Android용 Killer Tools 베타 참여하기
   themeDots:
     themes:
-      dark: 다크
-      light: 라이트
+      dark: 어둡게
+      light: 밝게
       black: 블랙
       blood: 블러드
-      greed: 그리드
-      cyanotic: 시아노틱
+      greed: 탐욕
+      cyanotic: 청색증
       ectoplasm: 엑토플라즘
-      decay: 디케이
-      malaise: 말레즈
-      sepulchre: 세펄커
-      delirium: 딜리리움
-      mourning: 모닝
-      trashpolka: Trash Polka
+      decay: 부패
+      malaise: 권태
+      sepulchre: 무덤
+      delirium: 섬망
+      mourning: 애도
+      trashpolka: 트래시 폴카
     accentColor: 강조 색
     theme: 테마
     toggleThemeSwatches: 테마 견본 전환

@@ -1779,16 +1779,16 @@ components:
       dark: تیره
       light: روشن
       black: سیاه
-      blood: Blood
-      greed: Greed
-      cyanotic: Cyanotic
-      ectoplasm: Ectoplasm
-      decay: Decay
-      malaise: Malaise
-      sepulchre: Sepulchre
-      delirium: Delirium
-      mourning: Mourning
-      trashpolka: Trash Polka
+      blood: خون
+      greed: طمع
+      cyanotic: کبودی
+      ectoplasm: اکتوپلاسم
+      decay: پوسیدگی
+      malaise: کسالت
+      sepulchre: آرامگاه
+      delirium: هذیان
+      mourning: سوگواری
+      trashpolka: پولکای زباله
     accentColor: رنگ تأکید
     theme: طرح زمینه
     toggleThemeSwatches: تغییر وضعیت نمونه‌رنگ‌های طرح زمینه
