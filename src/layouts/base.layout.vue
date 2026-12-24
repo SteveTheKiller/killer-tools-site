@@ -107,7 +107,7 @@ const tools = computed<ToolCategory[]>(() => [
         </div>
 
         <RouterLink to="/mcp" class="tb-mcp" aria-label="KillerMCP">
-          <img class="tb-mcp-mark" src="/brand/mcp.png?v=ac7ee189" alt="" aria-hidden="true">
+          <img class="tb-mcp-mark" src="/brand/mcp.png?v=c11f3506" alt="" aria-hidden="true">
           <span class="tb-mcp-wordmark"><span class="tb-mcp-killer">Killer</span><span class="tb-mcp-accent">MCP</span></span>
         </RouterLink>
         <div class="tb-spacer" flex-1 />

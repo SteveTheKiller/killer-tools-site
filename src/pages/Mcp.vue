@@ -206,7 +206,7 @@ useHead({
         {{ t('pages.mcp.eyebrow.agents') }}
       </p>
       <div class="mcp-heading">
-        <img class="mcp-mark" src="/brand/mcp.png?v=ac7ee189" alt="" aria-hidden="true">
+        <img class="mcp-mark" src="/brand/mcp.png?v=c11f3506" alt="" aria-hidden="true">
         <h1 class="mcp-wordmark">
           Killer<span>MCP</span>
         </h1>
