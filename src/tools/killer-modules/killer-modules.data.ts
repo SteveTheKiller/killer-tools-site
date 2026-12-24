@@ -35,7 +35,7 @@ export const modules: KillerModule[] = [
     description:
       'Every tool in the killer-scripts repo, available as a command in any PowerShell session. '
       + 'Each script is pulled fresh from GitHub the moment you run it, so you are always on the current '
-      + 'version, with a local cache as an offline fallback. All 18 tools get their own command and a short '
+      + 'version, with a local cache as an offline fallback. All 19 tools get their own command and a short '
       + 'alias, so typing urt runs the Universal Rename Tool.',
     install: 'Install-Module KillerScripts -Scope CurrentUser',
     repo: 'https://github.com/SteveTheKiller/killer-modules/tree/main/KillerScripts',

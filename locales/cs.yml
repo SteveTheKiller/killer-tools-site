@@ -4,7 +4,7 @@ metadata:
   aboutTitle: O projektu - Killer Tools
   aboutDescription: "O Killer Tools: bezplatná open source sbírka praktických online nástrojů pro vývojáře, správce systémů a IT profesionály."
   androidTitle: Aplikace pro Android - Killer Tools
-  androidDescription: "Killer Tools pro Android: celá sada nástrojů z killertools.net jako nativní aplikace. Aktuálně v uzavřené betě na Google Play, hledáme testery."
+  androidDescription: "Killer Tools pro Android: celá sada nástrojů z killertools.net jako aplikace. Aktuálně v uzavřené betě na Google Play, hledáme testery."
   privacyTitle: Zásady ochrany soukromí - Killer Tools
   privacyDescription: Zásady ochrany soukromí pro Killer Tools. Žádné sledování, žádné cookies, žádný sběr dat. Veškeré zpracování v nástrojích probíhá ve vašem prohlížeči.
 home:
@@ -1749,7 +1749,7 @@ tools:
     description: Šifrovaný poznámkový blok pro techniky. Formátovaný text, obrázky v textu, skutečné tabulky, okamžité vyhledávání, SQLCipher AES-256 a sdílení souborů .knote.
   killendar:
     title: The Killendar
-    description: Šifrovaný kalendář pro Windows, Linux a Android. Zobrazení měsíce, týdne, dne a agendy, barevné kategorie, import a export iCalendar a schůzky uložené v jediném souboru na vašem vlastním počítači. Bez účtu, bez synchronizace, bez telemetrie.
+    description: Šifrovaný kalendář pro Windows, Linux a Android. Zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, import a export iCalendar a schůzky uložené v jediném souboru na vašem vlastním počítači. Bez účtu, bez synchronizace, bez telemetrie.
 components:
   localeSelector:
     language: Jazyk
@@ -1843,8 +1843,8 @@ pages:
     heroAlt: Killer Tools pro Android, IT nástroje pro techniky v terénu
     robotAttribution: Android robot je reprodukován nebo upraven z díla vytvořeného a sdíleného společností Google a používán podle podmínek licence Creative Commons 3.0 Attribution.
     heading: KillerTools pro Android
-    introBody1: 'Celá sada nástrojů killertools.net jako nativní Android aplikace: každý nástroj, knihovna Killer Scripts a všechny vaše oblíbené, jedno klepnutí od plochy.'
-    introBody2: Stejná pravidla jako na webu. Vše běží na vašem zařízení. Žádný účet, žádná telemetrie, žádné volání domů. Pokud vám ušetří jeden cyklus tiketu v terénu, splnila svůj účel.
+    introBody1: 'Celá sada nástrojů killertools.net jako Android aplikace: každý nástroj, knihovna Killer Scripts a všechny vaše oblíbené, jedno klepnutí od plochy.'
+    introBody2: Stejná pravidla jako na webu. To, co napíšete, zůstává na vašem zařízení, s výjimkou několika nástrojů, které se musí dotázat externí služby. Žádný účet. Pokud vám ušetří jeden cyklus tiketu v terénu, splnila svůj účel.
     betaStatusPrefix: 'Aplikace je momentálně v'
     betaStatusStrong: uzavřené beta verzi na Google Play
     betaStatusSuffix: ', a tady přicházíte na řadu vy.'
@@ -1870,9 +1870,9 @@ pages:
     intro: Terénní technici nemají čas na balast. Každý nástroj tady existuje proto, že jsem ho potřeboval při práci a nenašel jsem nic, co by prostě fungovalo bez účtu, instalace nebo telemetrie.
     originPrefix: Nyní tvořím nástroje v interním AI inženýrském týmu MSP, po šesti letech full-stack vývoje a osmi letech jako terénní technik u několika firem. KillerTools.net začal jako fork vynikajícího
     originMid: projektu od
-    originSuffix: a vyrostl v něco, co je postavené pro druh práce, kterou skutečně dělám. Postavil jsem ho, abych mohl uprostřed tiketu vyhledávat nastavení Group Policy, skenovat podsíť klienta a hledat reference portů, aniž bych opustil prohlížeč.
+    originSuffix: a vyrostl v něco, co je postavené pro druh práce, kterou skutečně dělám. Postavil jsem ho, abych mohl uprostřed tiketu vyhledávat nastavení Group Policy, počítat podsíť klienta a hledat reference portů, aniž bych opustil prohlížeč.
     scriptsLibrary: Knihovna Killer Scripts pokrývá úkoly, které se objevují v každém cyklu tiketu. Každý skript běží v PS 5.1, PS 7 a Kaseya LiveConnect bez závislostí.
-    privacyBody: Vše běží ve vašem prohlížeči. Nic se nesleduje. Účet není nikdy vyžadován. Web vynucuje přísnou Content Security Policy, aby blokoval útoky přes řetězec závislostí. Pokud by se kompromitovaný npm balíček někdy dostal do bundlu, nemůže poslat domů to, co jste vložili.
+    privacyBody: To, co napíšete, zůstává ve vašem prohlížeči, s výjimkou několika nástrojů, které se musí dotázat externí služby, například vyhledávání CVE, domén a GIFů. Web počítá zobrazení stránek pomocí nástroje Umami, který nepoužívá cookies a neshromažďuje nic, co by vás identifikovalo. Účet není nikdy vyžadován. Web vynucuje přísnou Content Security Policy, aby blokoval útoky přes řetězec závislostí. Pokud by se kompromitovaný npm balíček někdy dostal do bundlu, nemůže odeslat ven to, co jste vložili.
     maintainedByPrefix: 'Vytvořil a udržuje'
     maintainedByMid: Pokud vám to šetří čas v práci,
     buyMeCoffee: 'koupit mi kávu'

@@ -4,7 +4,7 @@ metadata:
   aboutTitle: Giới thiệu - Killer Tools
   aboutDescription: "Giới thiệu về Killer Tools: bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT."
   androidTitle: Ứng dụng Android - Killer Tools
-  androidDescription: "Killer Tools cho Android: toàn bộ bộ công cụ của killertools.net dưới dạng ứng dụng gốc. Hiện đang thử nghiệm beta kín trên Google Play và chúng tôi cần người thử nghiệm."
+  androidDescription: "Killer Tools cho Android: toàn bộ bộ công cụ của killertools.net dưới dạng ứng dụng. Hiện đang thử nghiệm beta kín trên Google Play và chúng tôi cần người thử nghiệm."
   privacyTitle: Chính sách quyền riêng tư - Killer Tools
   privacyDescription: Chính sách quyền riêng tư của Killer Tools. Không theo dõi, không cookie, không thu thập dữ liệu. Mọi xử lý của công cụ đều diễn ra trong trình duyệt của bạn.
 home:
@@ -1753,7 +1753,7 @@ tools:
     description: Sổ tay được mã hóa dành cho kỹ thuật viên. Văn bản có định dạng, ảnh nội tuyến, bảng thực thụ, tìm kiếm tức thì, SQLCipher AES-256 và chia sẻ tệp .knote.
   killendar:
     title: The Killendar
-    description: Lịch được mã hóa cho Windows, Linux và Android. Chế độ xem tháng, tuần, ngày và chương trình nghị sự, danh mục màu, nhập và xuất iCalendar, cùng các cuộc hẹn nằm trong một tệp duy nhất trên máy của bạn. Không tài khoản, không đồng bộ, không telemetry.
+    description: Lịch được mã hóa cho Windows, Linux và Android. Chế độ xem tháng, tuần, ngày, lịch trình và năm, danh mục màu, nhập và xuất iCalendar, cùng các cuộc hẹn nằm trong một tệp duy nhất trên máy của bạn. Không tài khoản, không đồng bộ, không telemetry.
 ui:
   diffEditor:
     originalLabel: BẢN GỐC
@@ -1878,8 +1878,8 @@ pages:
     heroAlt: Killer Tools cho Android, công cụ CNTT cho kỹ thuật viên hiện trường
     robotAttribution: Robot Android được tái tạo hoặc chỉnh sửa từ tác phẩm do Google tạo ra và chia sẻ, sử dụng theo các điều khoản mô tả trong Giấy phép Creative Commons 3.0 Attribution.
     heading: Killer Tools cho Android
-    introBody1: 'Toàn bộ bộ công cụ killertools.net dưới dạng ứng dụng Android gốc: mọi công cụ, thư viện Killer Scripts, và tất cả mục yêu thích của bạn, chỉ một chạm từ màn hình chính.'
-    introBody2: Cùng quy tắc như trên trang web. Mọi thứ chạy trên thiết bị của bạn. Không tài khoản, không đo từ xa, không gửi dữ liệu về máy chủ. Nếu nó giúp bạn tiết kiệm một vòng xử lý ticket ngoài hiện trường, thế là nó đã hoàn thành nhiệm vụ.
+    introBody1: 'Toàn bộ bộ công cụ killertools.net dưới dạng ứng dụng Android: mọi công cụ, thư viện Killer Scripts, và tất cả mục yêu thích của bạn, chỉ một chạm từ màn hình chính.'
+    introBody2: Cùng quy tắc như trên trang web. Những gì bạn nhập vẫn nằm trên thiết bị của bạn, trừ một số ít công cụ buộc phải truy vấn dịch vụ bên ngoài. Không cần tài khoản. Nếu nó giúp bạn tiết kiệm một vòng xử lý ticket ngoài hiện trường, thế là nó đã hoàn thành nhiệm vụ.
     betaStatusPrefix: Ứng dụng hiện đang trong giai đoạn
     betaStatusStrong: beta kín trên Google Play
     betaStatusSuffix: ', và đây là lúc bạn tham gia.'
@@ -1904,10 +1904,10 @@ pages:
     heading: Giới thiệu về Killer Tools
     intro: Kỹ thuật viên hiện trường không có thời gian cho những thứ rườm rà. Mỗi công cụ ở đây tồn tại vì tôi cần nó trong công việc và không tìm được thứ gì hoạt động tốt mà không cần tài khoản, cài đặt, hay đo từ xa.
     originPrefix: Hiện tôi xây dựng công cụ trong đội kỹ thuật AI nội bộ của một MSP, sau sáu năm phát triển full-stack và tám năm làm kỹ thuật viên hiện trường tại nhiều công ty. KillerTools.net khởi đầu là một bản fork của dự án
-    originMid: 'dự án của'
-    originSuffix: và phát triển thành thứ được xây dựng cho đúng loại công việc tôi thực sự làm. Tôi tạo ra nó để tra cứu cài đặt Group Policy ngay giữa lúc xử lý ticket, quét subnet của khách hàng, và tra cứu cổng mà không cần rời trình duyệt.
+    originMid: 'của'
+    originSuffix: và phát triển thành thứ được xây dựng cho đúng loại công việc tôi thực sự làm. Tôi tạo ra nó để tra cứu cài đặt Group Policy ngay giữa lúc xử lý ticket, tính subnet của khách hàng, và tra cứu cổng mà không cần rời trình duyệt.
     scriptsLibrary: Thư viện Killer Scripts bao quát các công việc xuất hiện trong mọi chu kỳ ticket. Mỗi script chạy được trên PS 5.1, PS 7, và Kaseya LiveConnect mà không cần phụ thuộc nào.
-    privacyBody: Mọi thứ chạy trong trình duyệt của bạn. Không gì bị theo dõi. Không bao giờ cần tài khoản. Trang web áp dụng Content Security Policy nghiêm ngặt để chặn các cuộc tấn công qua chuỗi phụ thuộc. Nếu một gói npm bị xâm phạm lọt vào bản build, nó cũng không thể gửi về những gì bạn đã dán vào.
+    privacyBody: Những gì bạn nhập vẫn nằm trong trình duyệt của bạn, trừ một số ít công cụ buộc phải truy vấn dịch vụ bên ngoài, chẳng hạn như tra cứu CVE, tên miền và tìm kiếm GIF. Trang web đếm lượt xem trang bằng Umami, một công cụ không dùng cookie và không thu thập bất kỳ thông tin nào nhận dạng được bạn. Không bao giờ cần tài khoản. Trang web áp dụng Content Security Policy nghiêm ngặt để chặn các cuộc tấn công qua chuỗi phụ thuộc. Nếu một gói npm bị xâm phạm lọt vào bản build, nó cũng không thể gửi về những gì bạn đã dán vào.
     maintainedByPrefix: Được xây dựng và duy trì bởi
     maintainedByMid: Nếu điều này giúp bạn tiết kiệm thời gian trong công việc,
     buyMeCoffee: mời tôi một tách cà phê

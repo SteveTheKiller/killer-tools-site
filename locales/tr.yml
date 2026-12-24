@@ -4,7 +4,7 @@ metadata:
   aboutTitle: Hakkında - Killer Tools
   aboutDescription: "Killer Tools hakkında: geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon."
   androidTitle: Android Uygulaması - Killer Tools
-  androidDescription: "Android için Killer Tools: killertools.net araç kutusunun tamamı yerel bir uygulama olarak. Şu anda Google Play üzerinde kapalı beta aşamasında ve test edecek kişilere ihtiyacımız var."
+  androidDescription: "Android için Killer Tools: killertools.net araç kutusunun tamamı bir uygulama olarak. Şu anda Google Play üzerinde kapalı beta aşamasında ve test edecek kişilere ihtiyacımız var."
   privacyTitle: Gizlilik Politikası - Killer Tools
   privacyDescription: Killer Tools gizlilik politikası. İzleme yok, çerez yok, veri toplama yok. Tüm araç işlemleri tarayıcınızda gerçekleşir.
 home:
@@ -1749,7 +1749,7 @@ tools:
     description: Teknisyenler için şifreli not defteri. Zengin metin, satır içi görseller, gerçek tablolar, anında arama, SQLCipher AES-256 ve .knote paylaşımı.
   killendar:
     title: The Killendar
-    description: Windows, Linux ve Android için şifreli takvim. Ay, hafta, gün ve ajanda görünümleri, renk kategorileri, iCalendar içe ve dışa aktarma ve kendi bilgisayarınızda tek bir dosyada duran randevular. Hesap yok, eşitleme yok, telemetri yok.
+    description: Windows, Linux ve Android için şifreli takvim. Ay, hafta, gün, ajanda ve yıl görünümleri, renk kategorileri, iCalendar içe ve dışa aktarma ve kendi bilgisayarınızda tek bir dosyada duran randevular. Hesap yok, eşitleme yok, telemetri yok.
 ui:
   diffEditor:
     originalLabel: ORİJİNAL
@@ -1874,8 +1874,8 @@ pages:
     heroAlt: Android için Killer Tools, saha teknisyenleri için BT yardımcı araçları
     robotAttribution: Android robotu, Google tarafından oluşturulup paylaşılan çalışmadan üretilmiş veya değiştirilmiştir ve Creative Commons 3.0 Attribution Lisansı'nda açıklanan koşullara göre kullanılmaktadır.
     heading: Android için Killer Tools
-    introBody1: 'killertools.net araç kutusunun tamamı yerel bir Android uygulaması olarak: her araç, Killer Scripts kütüphanesi ve tüm favorileriniz, ana ekranınızdan tek dokunuşla.'
-    introBody2: Sitedekiyle aynı kurallar. Her şey cihazınızda çalışır. Hesap yok, telemetri yok, eve telefon yok. Sahada bir bilet döngüsünden tasarruf ettiriyorsa görevini yapmış demektir.
+    introBody1: 'killertools.net araç kutusunun tamamı bir Android uygulaması olarak: her araç, Killer Scripts kütüphanesi ve tüm favorileriniz, ana ekranınızdan tek dokunuşla.'
+    introBody2: Sitedekiyle aynı kurallar. Yazdıklarınız cihazınızda kalır; tek istisna, dış bir hizmete sorması gereken birkaç araç. Hesap yok. Sahada sizi fazladan bir destek talebi turundan kurtarıyorsa görevini yapmış demektir.
     betaStatusPrefix: Uygulama şu anda
     betaStatusStrong: Google Play'de kapalı beta aşamasında
     betaStatusSuffix: ', ve burada devreye siz giriyorsunuz.'
@@ -1901,9 +1901,9 @@ pages:
     intro: Saha teknisyenlerinin gereksiz şeylere ayıracak vakti yok. Buradaki her araç, işte ihtiyacım olduğu ve hesap, kurulum veya telemetri gerektirmeden gerçekten çalışan bir şey bulamadığım için var.
     originPrefix: Şu anda bir MSP'nin dahili yapay zeka mühendisliği ekibinde araçlar geliştiriyorum; bundan önce altı yıl full-stack geliştirme ve birkaç şirkette sekiz yıl saha teknisyenliği yaptım. KillerTools.net, mükemmel bir
     originMid: projenin bir forku olarak başladı, bu projeyi yapan
-    originSuffix: ', ve gerçekten yaptığım türden iş için tasarlanmış bir şeye dönüştü. Bileti çözerken Group Policy ayarlarına bakmak, bir müşterinin alt ağını taramak ve tarayıcıdan çıkmadan port referanslarına ulaşmak için oluşturdum.'
-    scriptsLibrary: Killer Scripts kütüphanesi her bilet döngüsünde karşılaşılan işleri kapsar. Her betik, bağımlılık gerektirmeden PS 5.1, PS 7 ve Kaseya LiveConnect üzerinde çalışır.
-    privacyBody: Her şey tarayıcınızda çalışır. Hiçbir şey izlenmez. Hiçbir zaman hesap gerekmez. Site, bağımlılık zinciri saldırılarını engellemek için sıkı bir İçerik Güvenliği Politikası uygular. Ele geçirilmiş bir npm paketi bir gün pakete karışsa bile, yapıştırdığınız veriyle eve telefon edemez.
+    originSuffix: ', ve gerçekten yaptığım türden iş için tasarlanmış bir şeye dönüştü. Bir destek talebini çözerken Group Policy ayarlarına bakmak, bir müşterinin alt ağını hesaplamak ve tarayıcıdan çıkmadan port referanslarına ulaşmak için oluşturdum.'
+    scriptsLibrary: Killer Scripts kütüphanesi her destek talebinde karşılaşılan işleri kapsar. Her betik, bağımlılık gerektirmeden PS 5.1, PS 7 ve Kaseya LiveConnect üzerinde çalışır.
+    privacyBody: Yazdıklarınız tarayıcınızda kalır; tek istisna CVE, alan adı ve GIF aramaları gibi, dış bir hizmete sorması gereken birkaç araç. Site sayfa görüntülemelerini Umami ile sayar; Umami çerez kullanmaz ve kimliğinizi belirleyen hiçbir şey toplamaz. Hiçbir zaman hesap gerekmez. Site, bağımlılık zinciri saldırılarını engellemek için sıkı bir İçerik Güvenliği Politikası uygular. Ele geçirilmiş bir npm paketi bir gün pakete karışsa bile, yapıştırdığınız verileri dışarıya gönderemez.
     maintainedByPrefix: 'Geliştiren ve sürdüren:'
     maintainedByMid: Bu, işte size zaman kazandırıyorsa,
     buyMeCoffee: bana bir kahve ısmarlamak

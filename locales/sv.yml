@@ -4,7 +4,7 @@ metadata:
   aboutTitle: Om - Killer Tools
   aboutDescription: 'Om Killer Tools: en kostnadsfri samling praktiska onlineverktyg med öppen källkod för utvecklare, systemadministratörer och IT-proffs.'
   androidTitle: Android-app - Killer Tools
-  androidDescription: 'Killer Tools för Android: hela verktygslådan från killertools.net som en inbyggd app. Just nu i sluten beta på Google Play, och testare behövs.'
+  androidDescription: 'Killer Tools för Android: hela verktygslådan från killertools.net som en app. Just nu i sluten beta på Google Play, och testare behövs.'
   privacyTitle: Integritetspolicy - Killer Tools
   privacyDescription: Integritetspolicy för Killer Tools. Ingen spårning, inga cookies, ingen datainsamling. All bearbetning i verktygen sker i din webbläsare.
 home:
@@ -1749,7 +1749,7 @@ tools:
     description: Krypterat anteckningsblock för tekniker. Formaterad text, infogade bilder, riktiga tabeller, direktsökning, SQLCipher AES-256 och delning via .knote.
   killendar:
     title: The Killendar
-    description: Krypterad kalender för Windows, Linux och Android. Vyer för månad, vecka, dag och agenda, färgkategorier, import och export av iCalendar, och möten som ligger i en enda fil på din egen dator. Inget konto, ingen synkning, ingen telemetri.
+    description: Krypterad kalender för Windows, Linux och Android. Vyer för månad, vecka, dag, agenda och år, färgkategorier, import och export av iCalendar, och möten som ligger i en enda fil på din egen dator. Inget konto, ingen synkning, ingen telemetri.
 components:
   localeSelector:
     language: Språk
@@ -1874,8 +1874,8 @@ pages:
     heroAlt: Killer Tools för Android, IT-verktyg för fälttekniker
     robotAttribution: Android-roboten är återgiven eller modifierad från verk som skapats och delats av Google och används enligt villkoren i Creative Commons 3.0 Attribution License.
     heading: Killer Tools för Android
-    introBody1: 'Hela verktygslådan från killertools.net som en inbyggd Android-app: alla verktyg, biblioteket Killer Scripts och alla dina favoriter, ett tryck bort från hemskärmen.'
-    introBody2: Samma regler som på webbplatsen. Allt körs på din enhet. Inget konto, ingen telemetri, inga anrop hem. Om den sparar dig en ärenderunda ute på fältet har den gjort sitt jobb.
+    introBody1: 'Hela verktygslådan från killertools.net som en Android-app: alla verktyg, biblioteket Killer Scripts och alla dina favoriter, ett tryck bort från hemskärmen.'
+    introBody2: Samma regler som på webbplatsen. Det du skriver stannar på din enhet, förutom i de få verktyg som måste fråga en extern tjänst. Inget konto. Om den sparar dig en ärenderunda ute på fältet har den gjort sitt jobb.
     betaStatusPrefix: Appen är just nu i
     betaStatusStrong: sluten beta på Google Play
     betaStatusSuffix: ', och det är här du kommer in.'
@@ -1901,9 +1901,9 @@ pages:
     intro: Fälttekniker har inte tid med onödigt krångel. Varje verktyg här finns för att jag behövde det i jobbet och inte hittade något som bara fungerade utan konto, installation eller telemetri.
     originPrefix: Numera bygger jag verktyg i en MSP:s interna AI-utvecklingsteam, efter sex år som fullstackutvecklare och åtta år som fälttekniker på flera olika företag. KillerTools.net började som en fork av det utmärkta projektet
     originMid: av
-    originSuffix: och växte till något byggt för det arbete jag faktiskt gör. Jag byggde det för att slå upp grupprinciper mitt i ett ärende, skanna en kunds subnät och ta fram portreferenser utan att lämna webbläsaren.
+    originSuffix: och växte till något byggt för det arbete jag faktiskt gör. Jag byggde det för att slå upp grupprinciper mitt i ett ärende, räkna ut en kunds subnät och ta fram portreferenser utan att lämna webbläsaren.
     scriptsLibrary: Biblioteket Killer Scripts täcker de jobb som dyker upp i varje ärenderunda. Alla skript körs i PS 5.1, PS 7 och Kaseya LiveConnect utan beroenden.
-    privacyBody: Allt körs i din webbläsare. Ingenting spåras. Inget konto krävs, aldrig. Webbplatsen tillämpar en strikt Content Security Policy för att blockera attacker via beroendekedjan. Om ett komprometterat npm-paket någon gång hamnar i paketet kan det inte skicka hem det du har klistrat in.
+    privacyBody: Det du skriver stannar i din webbläsare, förutom i de få verktyg som måste fråga en extern tjänst, till exempel vid sökningar efter CVE:er, domäner och GIF-bilder. Webbplatsen räknar sidvisningar med Umami, som inte använder cookies och inte samlar in något som identifierar dig. Inget konto krävs, aldrig. Webbplatsen tillämpar en strikt Content Security Policy för att blockera attacker via beroendekedjan. Om ett komprometterat npm-paket någon gång hamnar i paketet kan det inte skicka iväg det du har klistrat in.
     maintainedByPrefix: Byggt och underhållet av
     maintainedByMid: Om det här sparar dig tid i jobbet
     buyMeCoffee: uppskattas det om du bjuder mig på en kaffe

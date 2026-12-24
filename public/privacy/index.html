@@ -11,7 +11,9 @@
     .container { max-width: 600px; margin: 50px auto; }
     h1 { color: #1ea54c; font-size: 1.5rem; }
     h2 { color: #1ea54c; font-size: 1.1rem; margin-top: 1.5rem; }
-    p { line-height: 1.6; margin-bottom: 1rem; }
+    p, li { line-height: 1.6; }
+    p, ul { margin-bottom: 1rem; }
+    ul { padding-left: 1.25rem; }
     a { color: #1ea54c; text-decoration: none; }
     a:hover { text-decoration: underline; }
     .muted { opacity: 0.7; }
@@ -20,13 +22,21 @@
 <body>
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="muted">Last updated: April 4, 2026</p>
+    <p class="muted">Last updated: December 24, 2026</p>
 
     <h2>Overview</h2>
     <p>Killer Tools (<a href="https://killertools.net">killertools.net</a>) is a free collection of IT utility tools. Your privacy is important to us, and this policy explains how we handle your data.</p>
 
     <h2>Data Collection</h2>
-    <p>Killer Tools does not collect, store, or transmit any personal data. All tool processing happens entirely in your browser. No data you enter into any tool is sent to any server.</p>
+    <p>Killer Tools does not collect or store what you type into a tool, and most tools work entirely in your browser. A few can't do their job without an outside service, and send it only what the job needs:</p>
+    <ul>
+      <li>CVE Lookup sends your search to the National Vulnerability Database through a KillerTools proxy, and to GitHub's advisory database.</li>
+      <li>Domain Lookup sends the domain to Cloudflare DNS and, through rdap.org, to the domain's registry.</li>
+      <li>GIF Search sends your search to Giphy through a KillerTools proxy, and loads the GIFs from Giphy.</li>
+      <li>Killer Scripts loads the script list from GitHub.</li>
+      <li>The background remover in Signature Creator downloads its model from IMG.LY. Your picture stays in your browser.</li>
+    </ul>
+    <p>Like any website, those services see your IP address, and each has its own privacy policy.</p>
 
     <h2>Cookies</h2>
     <p>This site does not use cookies for tracking. Your theme preferences and settings are stored locally in your browser and are never transmitted.</p>

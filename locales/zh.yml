@@ -4,7 +4,7 @@ metadata:
   aboutTitle: 关于 - Killer Tools
   aboutDescription: 关于 Killer Tools：一套免费开源的实用在线工具集合，面向开发者、系统管理员和 IT 专业人员。
   androidTitle: Android 应用 - Killer Tools
-  androidDescription: Killer Tools for Android：把 killertools.net 的整套工具箱做成原生应用。目前在 Google Play 上进行封闭测试，正在招募测试人员。
+  androidDescription: Killer Tools for Android：把 killertools.net 的整套工具箱做成应用。目前在 Google Play 上进行封闭测试，正在招募测试人员。
   privacyTitle: 隐私政策 - Killer Tools
   privacyDescription: Killer Tools 隐私政策。无跟踪，无 Cookie，不收集数据。所有工具的处理都在你的浏览器中完成。
 home:
@@ -1748,7 +1748,7 @@ tools:
     description: 面向技术人员的加密记事本。支持富文本、内嵌图片、真正的表格、即时搜索、SQLCipher AES-256 和 .knote 分享。
   killendar:
     title: The Killendar
-    description: 适用于 Windows、Linux 和 Android 的加密日历。提供月、周、日和日程视图，支持颜色分类、iCalendar 导入导出，所有日程都保存在你自己电脑上的一个文件中。无需账户，无同步，无遥测。
+    description: 适用于 Windows、Linux 和 Android 的加密日历。提供月、周、日、日程和年视图，支持颜色分类、iCalendar 导入导出，所有日程都保存在你自己电脑上的一个文件中。无需账户，无同步，无遥测。
 ui:
   diffEditor:
     originalLabel: 原始
@@ -1873,8 +1873,8 @@ pages:
     heroAlt: Killer Tools for Android，面向现场技术人员的 IT 实用工具
     robotAttribution: Android 机器人图案改编或复制自 Google 创作并分享的作品，依照知识共享 3.0 署名许可协议的条款使用。
     heading: Android 版 Killer Tools
-    introBody1: killertools.net 的完整工具箱现已推出原生 Android 应用：每个工具、Killer Scripts 脚本库以及您所有的收藏，主屏幕轻点即可打开。
-    introBody2: 规则与网站相同。一切都在您的设备上运行。无需账号，无遥测，不联网回传。如果它能在现场为您省下一个工单周期，那它就完成了使命。
+    introBody1: killertools.net 的完整工具箱现已推出 Android 应用：每个工具、Killer Scripts 脚本库以及您所有的收藏，主屏幕轻点即可打开。
+    introBody2: 规则与网站相同。您输入的内容保留在您的设备上，只有少数必须查询外部服务的工具除外。无需账号。如果它能在现场为您省下一个工单周期，那它就完成了使命。
     betaStatusPrefix: 该应用目前处于
     betaStatusStrong: Google Play 上的封闭测试阶段
     betaStatusSuffix: ，而这正是需要您参与的地方。
@@ -1900,9 +1900,9 @@ pages:
     intro: 现场技术人员没有时间浪费在冗余功能上。这里的每个工具都源于我在工作中确实需要它，却找不到无需账号、安装或遥测就能直接使用的方案。
     originPrefix: 我现在在一家 MSP 的内部 AI 工程团队构建工具，此前有六年全栈开发经验和八年在多家公司担任现场技术人员的经历。KillerTools.net 最初是优秀的
     originMid: 项目的一个分支，作者是
-    originSuffix: ，后来发展成专为我实际所做的工作而打造的产品。我做它是为了在处理工单时查阅组策略设置、扫描客户子网，以及在不离开浏览器的情况下查询端口参考。
+    originSuffix: ，后来发展成专为我实际所做的工作而打造的产品。我做它是为了在处理工单时查阅组策略设置、计算客户子网，以及在不离开浏览器的情况下查询端口参考。
     scriptsLibrary: Killer Scripts 脚本库涵盖了每个工单周期都会遇到的任务。每个脚本都可在 PS 5.1、PS 7 和 Kaseya LiveConnect 中运行，无需任何依赖。
-    privacyBody: 一切都在您的浏览器中运行。不进行任何跟踪。永远不需要账号。网站强制执行严格的内容安全策略（CSP），以阻止依赖链攻击。即使某个被篡改的 npm 包混入了构建包，它也无法把您粘贴的内容传回外部。
+    privacyBody: 您输入的内容保留在您的浏览器中，只有少数必须查询外部服务的工具除外，例如 CVE、域名和 GIF 搜索。本网站使用 Umami 统计页面浏览量，它不使用 Cookie，也不收集任何可识别您身份的信息。永远不需要账号。网站强制执行严格的内容安全策略（CSP），以阻止依赖链攻击。即使某个被篡改的 npm 包混入了构建包，它也无法把您粘贴的内容传回外部。
     maintainedByPrefix: 构建与维护者：
     maintainedByMid: 如果这为您节省了工作时间，
     buyMeCoffee: 请我喝杯咖啡

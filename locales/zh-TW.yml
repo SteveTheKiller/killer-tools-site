@@ -4,7 +4,7 @@ metadata:
   aboutTitle: 關於 - Killer Tools
   aboutDescription: 關於 Killer Tools：一套免費開源的實用線上工具集合，適合開發人員、系統管理員與 IT 專業人員。
   androidTitle: Android 應用程式 - Killer Tools
-  androidDescription: Killer Tools for Android：把 killertools.net 的整套工具箱做成原生應用程式。目前在 Google Play 進行封閉測試，正在徵求測試人員。
+  androidDescription: Killer Tools for Android：把 killertools.net 的整套工具箱做成應用程式。目前在 Google Play 進行封閉測試，正在徵求測試人員。
   privacyTitle: 隱私權政策 - Killer Tools
   privacyDescription: Killer Tools 隱私權政策。無追蹤，無 Cookie，不蒐集資料。所有工具的處理都在你的瀏覽器中完成。
 home:
@@ -1749,7 +1749,7 @@ tools:
     description: 專為技術人員打造的加密記事本。支援格式化文字、內嵌圖片、真正的表格、即時搜尋、SQLCipher AES-256 與 .knote 分享。
   killendar:
     title: The Killendar
-    description: 適用於 Windows、Linux 和 Android 的加密行事曆。提供月、週、日與行程檢視，支援顏色分類、iCalendar 匯入匯出，所有行程都存放在你自己電腦上的單一檔案中。無需帳號，無同步，無遙測。
+    description: 適用於 Windows、Linux 和 Android 的加密行事曆。提供月、週、日、行程與年檢視，支援顏色分類、iCalendar 匯入匯出，所有行程都存放在你自己電腦上的單一檔案中。無需帳號，無同步，無遙測。
 ui:
   diffEditor:
     originalLabel: 原始
@@ -1874,8 +1874,8 @@ pages:
     heroAlt: Killer Tools for Android，為現場技術人員打造的 IT 實用工具
     robotAttribution: Android 機器人圖案改編或重製自 Google 創作並分享的作品，依照 Creative Commons 3.0 姓名標示授權條款使用。
     heading: Android 版 Killer Tools
-    introBody1: killertools.net 的完整工具箱現已推出原生 Android 應用程式：每個工具、Killer Scripts 指令碼庫，以及您所有的收藏，主畫面輕點即可開啟。
-    introBody2: 規則與網站相同。一切都在您的裝置上執行。無需帳號、無遙測、不回傳資料。如果它能在現場為您省下一個工單週期，那它就完成了使命。
+    introBody1: killertools.net 的完整工具箱現已推出 Android 應用程式：每個工具、Killer Scripts 指令碼庫，以及您所有的收藏，主畫面輕點即可開啟。
+    introBody2: 規則與網站相同。您輸入的內容會留在您的裝置上，只有少數必須向外部服務查詢的工具例外。無需帳號。如果它能在現場為您省下一個工單週期，那它就完成了使命。
     betaStatusPrefix: 該應用程式目前處於
     betaStatusStrong: Google Play 上的封閉測試階段
     betaStatusSuffix: ，而這正是需要您參與的地方。
@@ -1901,9 +1901,9 @@ pages:
     intro: 現場技術人員沒有時間浪費在冗餘功能上。這裡的每個工具都源於我在工作中確實需要它，卻找不到無需帳號、安裝或遙測就能直接使用的方案。
     originPrefix: 我現在在一家 MSP 的內部 AI 工程團隊打造工具，先前有六年全端開發經驗和八年在多家公司擔任現場技術人員的經歷。KillerTools.net 最初只是優秀的
     originMid: 專案的一個分支，作者是
-    originSuffix: ，後來發展成專為我實際所做的工作而打造的產品。我做它是為了在處理工單時查閱群組原則設定、掃描客戶子網路，以及在不離開瀏覽器的情況下查詢連接埠參考資料。
+    originSuffix: ，後來發展成專為我實際所做的工作而打造的產品。我做它是為了在處理工單時查閱群組原則設定、計算客戶子網路，以及在不離開瀏覽器的情況下查詢連接埠參考資料。
     scriptsLibrary: Killer Scripts 指令碼庫涵蓋了每個工單週期都會遇到的任務。每個指令碼都可在 PS 5.1、PS 7 和 Kaseya LiveConnect 中執行，無需任何相依套件。
-    privacyBody: 一切都在您的瀏覽器中執行。不會進行任何追蹤。永遠不需要帳號。網站強制執行嚴格的內容安全政策（CSP），以阻止相依鏈攻擊。即使某個遭竄改的 npm 套件混入了建置包，它也無法把您貼上的內容傳回外部。
+    privacyBody: 您輸入的內容會留在您的瀏覽器中，只有少數必須向外部服務查詢的工具例外，例如 CVE、網域和 GIF 搜尋。本網站使用 Umami 統計頁面瀏覽量，它不使用 Cookie，也不收集任何可識別您個人身分的資訊。永遠不需要帳號。網站強制執行嚴格的內容安全政策（CSP），以阻止相依鏈攻擊。即使某個遭竄改的 npm 套件混入了建置包，它也無法把您貼上的內容傳回外部。
     maintainedByPrefix: 打造與維護者：
     maintainedByMid: 如果這為您節省了工作時間，
     buyMeCoffee: 請我喝杯咖啡

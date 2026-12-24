@@ -4,7 +4,7 @@ metadata:
   aboutTitle: Über uns - Killer Tools
   aboutDescription: "Über Killer Tools: eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis."
   androidTitle: Android-App - Killer Tools
-  androidDescription: "Killer Tools für Android: die gesamte Toolbox von killertools.net als native App. Derzeit in der geschlossenen Beta auf Google Play, Tester werden gesucht."
+  androidDescription: "Killer Tools für Android: die gesamte Toolbox von killertools.net als App. Derzeit in der geschlossenen Beta auf Google Play, Tester werden gesucht."
   privacyTitle: Datenschutzerklärung - Killer Tools
   privacyDescription: Datenschutzerklärung für Killer Tools. Kein Tracking, keine Cookies, keine Datenerhebung. Die gesamte Verarbeitung der Tools findet in Ihrem Browser statt.
 '404':
@@ -1753,7 +1753,7 @@ tools:
     description: Verschlüsselter Notizblock für Techniker. Rich Text, Bilder im Text, echte Tabellen, sofortige Suche, SQLCipher AES-256 und .knote-Freigabe.
   killendar:
     title: The Killendar
-    description: Verschlüsselter Kalender für Windows, Linux und Android. Monats-, Wochen-, Tages- und Agenda-Ansicht, Farbkategorien, iCalendar-Import und -Export und Termine, die in einer einzigen Datei auf Ihrem eigenen Rechner bleiben. Kein Konto, keine Synchronisierung, keine Telemetrie.
+    description: Verschlüsselter Kalender für Windows, Linux und Android. Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, Farbkategorien, iCalendar-Import und -Export und Termine, die in einer einzigen Datei auf Ihrem eigenen Rechner bleiben. Kein Konto, keine Synchronisierung, keine Telemetrie.
 components:
   localeSelector:
     language: Sprache
@@ -1847,8 +1847,8 @@ pages:
     heroAlt: Killer Tools für Android, IT-Hilfsprogramme für Außendiensttechniker
     robotAttribution: Der Android-Roboter wird aus Arbeiten reproduziert oder verändert, die von Google erstellt und geteilt wurden, gemäß den Bedingungen der Creative Commons 3.0 Attribution License.
     heading: 'Killer Tools für Android'
-    introBody1: 'Die gesamte killertools.net-Werkzeugkiste als native Android-App: jedes Werkzeug, die Killer Scripts Bibliothek und alle Ihre Favoriten, einen Tipp vom Startbildschirm entfernt.'
-    introBody2: Gleiche Regeln wie auf der Website. Alles läuft auf Ihrem Gerät. Kein Konto, kein Tracking, kein Phone-Home. Wenn es Ihnen einen Ticketzyklus im Einsatz spart, hat es seinen Zweck erfüllt.
+    introBody1: 'Die gesamte killertools.net-Werkzeugkiste als Android-App: jedes Werkzeug, die Killer-Scripts-Bibliothek und alle Ihre Favoriten, nur einen Fingertipp vom Startbildschirm entfernt.'
+    introBody2: Gleiche Regeln wie auf der Website. Was Sie eingeben, bleibt auf Ihrem Gerät, außer bei den wenigen Tools, die einen externen Dienst abfragen müssen. Kein Konto. Wenn es Ihnen einen Ticketzyklus im Einsatz spart, hat es seinen Zweck erfüllt.
     betaStatusPrefix: Die App befindet sich derzeit in einer
     betaStatusStrong: geschlossenen Beta auf Google Play
     betaStatusSuffix: ', und hier kommen Sie ins Spiel.'
@@ -1874,9 +1874,9 @@ pages:
     intro: Vor-Ort-Techniker haben keine Zeit für Ballast. Jedes Werkzeug hier existiert, weil ich es bei der Arbeit brauchte und nichts fand, das einfach funktionierte, ohne Konto, Installation oder Tracking.
     originPrefix: Ich baue jetzt Werkzeuge im internen KI-Engineering-Team eines MSP, nach sechs Jahren Full-Stack-Entwicklung und acht Jahren als Vor-Ort-Techniker bei mehreren Unternehmen. KillerTools.net begann als Fork des ausgezeichneten
     originMid: Projekts von
-    originSuffix: und wuchs zu etwas, das für die Art von Arbeit gebaut wurde, die ich tatsächlich mache. Ich habe es gebaut, um mitten im Ticket Gruppenrichtlinieneinstellungen nachzuschlagen, das Subnetz eines Kunden zu scannen und Portreferenzen abzurufen, ohne den Browser zu verlassen.
-    scriptsLibrary: Die Killer Scripts Bibliothek deckt die Aufgaben ab, die in jedem Ticketzyklus vorkommen. Jedes Skript läuft in PS 5.1, PS 7 und Kaseya LiveConnect ohne Abhängigkeiten.
-    privacyBody: Alles läuft in Ihrem Browser. Nichts wird verfolgt. Es ist nie ein Konto erforderlich. Die Website erzwingt eine strenge Content Security Policy, um Angriffe über die Abhängigkeitskette zu blockieren. Sollte ein kompromittiertes npm-Paket jemals ins Bundle gelangen, kann es nicht nach Hause telefonieren mit dem, was Sie eingefügt haben.
+    originSuffix: und wuchs zu etwas, das für die Art von Arbeit gebaut wurde, die ich tatsächlich mache. Ich habe es gebaut, um mitten im Ticket Gruppenrichtlinieneinstellungen nachzuschlagen, das Subnetz eines Kunden zu berechnen und Portreferenzen abzurufen, ohne den Browser zu verlassen.
+    scriptsLibrary: Die Killer-Scripts-Bibliothek deckt die Aufgaben ab, die in jedem Ticketzyklus vorkommen. Jedes Skript läuft in PS 5.1, PS 7 und Kaseya LiveConnect ohne Abhängigkeiten.
+    privacyBody: Was Sie eingeben, bleibt in Ihrem Browser, außer bei den wenigen Tools, die einen externen Dienst abfragen müssen, etwa bei der CVE-, Domain- und GIF-Suche. Die Website zählt Seitenaufrufe mit Umami, das keine Cookies verwendet und nichts erfasst, was Sie identifiziert. Es ist nie ein Konto erforderlich. Die Website erzwingt eine strenge Content Security Policy, um Angriffe über die Abhängigkeitskette zu blockieren. Sollte ein kompromittiertes npm-Paket jemals ins Bundle gelangen, kann es nicht nach Hause telefonieren mit dem, was Sie eingefügt haben.
     maintainedByPrefix: Erstellt und gepflegt von
     maintainedByMid: Wenn dies Ihnen Zeit bei der Arbeit spart,
     buyMeCoffee: mir einen Kaffee spendieren

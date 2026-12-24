@@ -4,7 +4,7 @@ metadata:
   aboutTitle: O nas - Killer Tools
   aboutDescription: "O Killer Tools: bezpłatny zbiór przydatnych narzędzi online o otwartym kodzie źródłowym dla programistów, administratorów i specjalistów IT."
   androidTitle: Aplikacja na Androida - Killer Tools
-  androidDescription: "Killer Tools na Androida: cały zestaw narzędzi z killertools.net jako natywna aplikacja. Obecnie w zamkniętej wersji beta w Google Play, potrzebujemy testerów."
+  androidDescription: "Killer Tools na Androida: cały zestaw narzędzi z killertools.net jako aplikacja. Obecnie w zamkniętej wersji beta w Google Play, potrzebujemy testerów."
   privacyTitle: Polityka prywatności - Killer Tools
   privacyDescription: Polityka prywatności Killer Tools. Bez śledzenia, bez plików cookie, bez zbierania danych. Całe przetwarzanie w narzędziach odbywa się w Twojej przeglądarce.
 home:
@@ -1749,7 +1749,7 @@ tools:
     description: Szyfrowany notatnik dla techników. Tekst sformatowany, obrazy w tekście, prawdziwe tabele, błyskawiczne wyszukiwanie, SQLCipher AES-256 i udostępnianie plików .knote.
   killendar:
     title: The Killendar
-    description: Szyfrowany kalendarz dla Windows, Linuksa i Androida. Widoki miesiąca, tygodnia, dnia i agendy, kategorie kolorów, import i eksport iCalendar oraz wydarzenia przechowywane w jednym pliku na Twoim komputerze. Bez konta, bez synchronizacji, bez telemetrii.
+    description: Szyfrowany kalendarz dla Windows, Linuksa i Androida. Widoki miesiąca, tygodnia, dnia, agendy i roku, kategorie kolorów, import i eksport iCalendar oraz wydarzenia przechowywane w jednym pliku na Twoim komputerze. Bez konta, bez synchronizacji, bez telemetrii.
 ui:
   diffEditor:
     originalLabel: ORYGINAŁ
@@ -1874,8 +1874,8 @@ pages:
     heroAlt: Killer Tools na Androida, narzędzia IT dla techników terenowych
     robotAttribution: Robot Android jest odtworzony lub zmodyfikowany na podstawie pracy stworzonej i udostępnionej przez Google, wykorzystywanej zgodnie z warunkami opisanymi w licencji Creative Commons 3.0 Attribution.
     heading: Killer Tools na Androida
-    introBody1: 'Cały zestaw narzędzi killertools.net jako natywna aplikacja na Androida: każde narzędzie, biblioteka Killer Scripts i wszystkie ulubione, jedno stuknięcie od ekranu głównego.'
-    introBody2: Te same zasady co na stronie. Wszystko działa na Twoim urządzeniu. Bez konta, bez telemetrii, bez ukrytej komunikacji. Jeśli oszczędzi Ci cykl zgłoszenia w terenie, spełniło swoje zadanie.
+    introBody1: 'Cały zestaw narzędzi killertools.net jako aplikacja na Androida: każde narzędzie, biblioteka Killer Scripts i wszystkie ulubione, jedno stuknięcie od ekranu głównego.'
+    introBody2: Te same zasady co na stronie. To, co wpisujesz, zostaje na Twoim urządzeniu, z wyjątkiem kilku narzędzi, które muszą odpytać zewnętrzną usługę. Bez konta. Jeśli oszczędzi Ci cykl zgłoszenia w terenie, spełniło swoje zadanie.
     betaStatusPrefix: Aplikacja jest obecnie w
     betaStatusStrong: zamkniętej wersji beta w Google Play
     betaStatusSuffix: ', i tu wchodzisz do gry.'
@@ -1901,9 +1901,9 @@ pages:
     intro: Technicy terenowi nie mają czasu na zbędne funkcje. Każde narzędzie tutaj istnieje, ponieważ potrzebowałem go w pracy i nie mogłem znaleźć niczego, co po prostu działało bez konta, instalacji czy telemetrii.
     originPrefix: Obecnie tworzę narzędzia w wewnętrznym zespole inżynierii AI w MSP, po sześciu latach programowania full-stack i ośmiu latach jako technik terenowy w kilku firmach. KillerTools.net zaczęło się jako fork świetnego
     originMid: projektu autorstwa
-    originSuffix: i rozwinęło się w coś stworzonego dla rodzaju pracy, którą naprawdę wykonuję. Zbudowałem go, aby sprawdzać ustawienia zasad grupy w trakcie zgłoszenia, skanować podsieć klienta i pobierać informacje o portach bez opuszczania przeglądarki.
+    originSuffix: i rozwinęło się w coś stworzonego dla rodzaju pracy, którą naprawdę wykonuję. Zbudowałem go, aby sprawdzać ustawienia zasad grupy w trakcie zgłoszenia, obliczać podsieć klienta i pobierać informacje o portach bez opuszczania przeglądarki.
     scriptsLibrary: Biblioteka Killer Scripts obejmuje zadania pojawiające się w każdym cyklu zgłoszeń. Każdy skrypt działa w PS 5.1, PS 7 i Kaseya LiveConnect bez żadnych zależności.
-    privacyBody: Wszystko działa w Twojej przeglądarce. Nic nie jest śledzone. Konto nigdy nie jest wymagane. Strona egzekwuje rygorystyczną Content Security Policy, aby blokować ataki w łańcuchu zależności. Jeśli skompromitowany pakiet npm trafi kiedyś do paczki, nie będzie mógł wysłać na zewnątrz tego, co wkleiłeś.
+    privacyBody: To, co wpisujesz, zostaje w Twojej przeglądarce, z wyjątkiem kilku narzędzi, które muszą odpytać zewnętrzną usługę, takich jak wyszukiwarki CVE, domen i GIF-ów. Strona zlicza odsłony za pomocą narzędzia Umami, które nie używa plików cookie i nie zbiera niczego, co pozwalałoby Cię zidentyfikować. Konto nigdy nie jest wymagane. Strona egzekwuje rygorystyczną Content Security Policy, aby blokować ataki w łańcuchu zależności. Jeśli skompromitowany pakiet npm trafi kiedyś do paczki, nie będzie mógł wysłać na zewnątrz tego, co wkleiłeś.
     maintainedByPrefix: Stworzone i utrzymywane przez
     maintainedByMid: Jeśli to oszczędza Ci czas w pracy,
     buyMeCoffee: postawienie mi kawy

@@ -4,7 +4,7 @@ metadata:
   aboutTitle: 概要 - Killer Tools
   aboutDescription: "Killer Toolsについて: 開発者、システム管理者、IT担当者のための便利なオンラインツールを集めた、無料のオープンソースコレクションです。"
   androidTitle: Androidアプリ - Killer Tools
-  androidDescription: "Android版Killer Tools: killertools.netのツールボックス全体をネイティブアプリで。現在Google Playでクローズドベータ中で、テスターを募集しています。"
+  androidDescription: "Android版Killer Tools: killertools.netのツールボックス全体をアプリで。現在Google Playでクローズドベータ中で、テスターを募集しています。"
   privacyTitle: プライバシーポリシー - Killer Tools
   privacyDescription: Killer Toolsのプライバシーポリシーです。トラッキングなし、Cookieなし、データ収集なし。ツールの処理はすべてブラウザー内で行われます。
 home:
@@ -1749,7 +1749,7 @@ tools:
     description: 技術者向けの暗号化メモ帳です。リッチテキスト、インライン画像、本物の表、即時検索、SQLCipher AES-256、.knote共有に対応しています。
   killendar:
     title: The Killendar
-    description: Windows、Linux、Android向けの暗号化カレンダーです。月、週、日、予定リストの表示、色分けカテゴリ、iCalendarのインポートとエクスポートに対応し、予定はお使いの端末上の1つのファイルに保存されます。アカウント不要、同期なし、テレメトリなし。
+    description: Windows、Linux、Android向けの暗号化カレンダーです。月、週、日、予定リスト、年の表示、色分けカテゴリ、iCalendarのインポートとエクスポートに対応し、予定はお使いの端末上の1つのファイルに保存されます。アカウント不要、同期なし、テレメトリなし。
 ui:
   diffEditor:
     originalLabel: オリジナル
@@ -1874,8 +1874,8 @@ pages:
     heroAlt: Android版Killer Tools、現場の技術者のためのITユーティリティツール
     robotAttribution: AndroidロボットはGoogleが作成し公開した作品を複製または改変したもので、Creative Commons 3.0 Attribution Licenseに記載された条件に従って使用しています。
     heading: Android版Killer Tools
-    introBody1: killertools.netのツールボックスをまるごとネイティブAndroidアプリに。すべてのツール、Killer Scriptsライブラリ、お気に入りすべてに、ホーム画面からワンタップでアクセスできます。
-    introBody2: サイトと同じルールです。すべてデバイス上で動作します。アカウント不要、テレメトリなし、外部への通信もありません。現場でチケット対応の時間を節約できれば、それで役目を果たしたことになります。
+    introBody1: killertools.netのツールボックスをまるごとAndroidアプリに。すべてのツール、Killer Scriptsライブラリ、お気に入りすべてに、ホーム画面からワンタップでアクセスできます。
+    introBody2: サイトと同じルールです。入力した内容はデバイス内にとどまります。例外は、外部サービスへの問い合わせが必要な一部のツールだけです。アカウントは不要です。現場でチケット対応の時間を節約できれば、それで役目を果たしたことになります。
     betaStatusPrefix: 現在アプリは
     betaStatusStrong: Google Playでクローズドベータ版
     betaStatusSuffix: です。ここであなたの出番です。
@@ -1901,9 +1901,9 @@ pages:
     intro: 現場の技術者に無駄な機能を使う時間はありません。ここにある各ツールは、私自身が仕事で必要としながら、アカウント登録もインストールもテレメトリも無しでそのまま使えるものが見つからなかったために作られています。
     originPrefix: 現在はMSPの社内AIエンジニアリングチームでツールを開発しており、フルスタック開発6年、複数企業でのフィールド技術者8年の経験を経ています。KillerTools.netは、優れた
     originMid: が手がけたプロジェクトの
-    originSuffix: フォークとして始まり、私が実際に行う仕事のために作り上げたものへと成長しました。チケット対応中にグループポリシー設定を調べたり、クライアントのサブネットをスキャンしたり、ブラウザを離れずにポート情報を参照したりするために作りました。
+    originSuffix: フォークとして始まり、私が実際に行う仕事のために作り上げたものへと成長しました。チケット対応中にグループポリシー設定を調べたり、クライアントのサブネットを計算したり、ブラウザを離れずにポート情報を参照したりするために作りました。
     scriptsLibrary: Killer Scriptsライブラリは、毎回のチケット対応で発生する作業をカバーしています。すべてのスクリプトはPS 5.1、PS 7、Kaseya LiveConnectで依存関係なしに動作します。
-    privacyBody: すべてブラウザ内で動作します。何も追跡されません。アカウントは一切不要です。このサイトは厳格なContent Security Policyを適用し、依存関係を悪用した攻撃を防いでいます。侵害されたnpmパッケージがバンドルに紛れ込んでも、貼り付けた内容を外部に送信することはできません。
+    privacyBody: 入力した内容はブラウザ内にとどまります。例外は、CVE検索、ドメイン検索、GIF検索など、外部サービスへの問い合わせが必要な一部のツールだけです。このサイトはUmamiでページビューを計測しています。UmamiはCookieを使用せず、個人を特定できる情報も収集しません。アカウントは一切不要です。このサイトは厳格なContent Security Policyを適用し、依存関係を悪用した攻撃を防いでいます。侵害されたnpmパッケージがバンドルに紛れ込んでも、貼り付けた内容を外部に送信することはできません。
     maintainedByPrefix: '制作・保守:'
     maintainedByMid: これで仕事の時間が節約できたなら、
     buyMeCoffee: コーヒーをおごること

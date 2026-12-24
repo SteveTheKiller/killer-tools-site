@@ -4,7 +4,7 @@ metadata:
   aboutTitle: Acerca de - Killer Tools
   aboutDescription: "Acerca de Killer Tools: una colección gratuita y de código abierto de herramientas online prácticas para desarrolladores, administradores de sistemas y profesionales de TI."
   androidTitle: Aplicación para Android - Killer Tools
-  androidDescription: "Killer Tools para Android: toda la caja de herramientas de killertools.net como aplicación nativa. Actualmente en beta cerrada en Google Play, se buscan testers."
+  androidDescription: "Killer Tools para Android: toda la caja de herramientas de killertools.net como aplicación. Actualmente en beta cerrada en Google Play, se buscan testers."
   privacyTitle: Política de privacidad - Killer Tools
   privacyDescription: Política de privacidad de Killer Tools. Sin rastreo, sin cookies, sin recopilación de datos. Todo el procesamiento de las herramientas ocurre en tu navegador.
 home:
@@ -1753,7 +1753,7 @@ tools:
     description: Bloc de notas cifrado para técnicos. Texto enriquecido, imágenes en línea, tablas reales, búsqueda instantánea, SQLCipher AES-256 y uso compartido de archivos .knote.
   killendar:
     title: The Killendar
-    description: Calendario cifrado para Windows, Linux y Android. Vistas de mes, semana, día y agenda, categorías de color, importación y exportación de iCalendar, y citas que se guardan en un solo archivo en tu propio equipo. Sin cuenta, sin sincronización, sin telemetría.
+    description: Calendario cifrado para Windows, Linux y Android. Vistas de mes, semana, día, agenda y año, categorías de color, importación y exportación de iCalendar, y citas que se guardan en un solo archivo en tu propio equipo. Sin cuenta, sin sincronización, sin telemetría.
 components:
   localeSelector:
     language: Idioma
@@ -1847,8 +1847,8 @@ pages:
     heroAlt: Killer Tools para Android, herramientas de TI para técnicos de campo
     robotAttribution: El robot de Android se reproduce o modifica a partir de un trabajo creado y compartido por Google, y se usa según los términos descritos en la Creative Commons 3.0 Attribution License.
     heading: KillerTools para Android
-    introBody1: 'Toda la caja de herramientas de killertools.net como aplicación nativa de Android: cada herramienta, la biblioteca Killer Scripts y todos tus favoritos, a un toque desde tu pantalla de inicio.'
-    introBody2: Las mismas reglas que en el sitio. Todo se ejecuta en tu dispositivo. Sin cuenta, sin telemetría, sin llamadas a casa. Si te ahorra un ciclo de ticket en el campo, ha cumplido su propósito.
+    introBody1: 'Toda la caja de herramientas de killertools.net como aplicación de Android: cada herramienta, la biblioteca Killer Scripts y todos tus favoritos, a un toque desde tu pantalla de inicio.'
+    introBody2: Las mismas reglas que en el sitio. Lo que escribes se queda en tu dispositivo, salvo en las pocas herramientas que tienen que consultar un servicio externo. Sin cuenta. Si te ahorra un ciclo de ticket en el campo, ha cumplido su propósito.
     betaStatusPrefix: La aplicación está actualmente en
     betaStatusStrong: beta cerrada en Google Play
     betaStatusSuffix: ', y aquí es donde entras tú.'
@@ -1874,9 +1874,9 @@ pages:
     intro: Los técnicos de campo no tienen tiempo para sobrecarga. Cada herramienta aquí existe porque la necesité en el trabajo y no encontré algo que simplemente funcionara sin cuenta, instalación ni telemetría.
     originPrefix: 'Ahora construyo herramientas en el equipo interno de ingeniería de IA de un MSP, tras seis años de desarrollo full-stack y ocho años como técnico de campo en varias empresas. KillerTools.net empezó como un fork del excelente'
     originMid: proyecto de
-    originSuffix: y creció hasta convertirse en algo pensado para el tipo de trabajo que realmente hago. Lo construí para consultar ajustes de Group Policy en mitad de un ticket, escanear la subred de un cliente y buscar referencias de puertos sin salir del navegador.
+    originSuffix: y creció hasta convertirse en algo pensado para el tipo de trabajo que realmente hago. Lo construí para consultar ajustes de Group Policy en mitad de un ticket, calcular la subred de un cliente y buscar referencias de puertos sin salir del navegador.
     scriptsLibrary: 'La biblioteca Killer Scripts cubre las tareas que aparecen en cada ciclo de ticket. Cada script funciona en PS 5.1, PS 7 y Kaseya LiveConnect, sin dependencias.'
-    privacyBody: Todo se ejecuta en tu navegador. Nada se rastrea. Nunca se requiere una cuenta. El sitio aplica una Content Security Policy estricta para bloquear ataques en la cadena de dependencias. Si un paquete npm comprometido llegara a colarse en el paquete final, no podría enviar a casa lo que hayas pegado.
+    privacyBody: Lo que escribes se queda en tu navegador, salvo en las pocas herramientas que tienen que consultar un servicio externo, como las búsquedas de CVE, dominios y GIF. El sitio cuenta las visitas a las páginas con Umami, que no usa cookies ni recoge nada que te identifique. Nunca se requiere una cuenta. El sitio aplica una Content Security Policy estricta para bloquear ataques en la cadena de dependencias. Si un paquete npm comprometido llegara a colarse en el paquete final, no podría enviar a ninguna parte lo que hayas pegado.
     maintainedByPrefix: Creado y mantenido por
     maintainedByMid: Si esto te ahorra tiempo en el trabajo,
     buyMeCoffee: 'invitarme a un café'

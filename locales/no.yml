@@ -4,7 +4,7 @@ metadata:
   aboutTitle: Om oss - Killer Tools
   aboutDescription: "Om Killer Tools: en gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk."
   androidTitle: Android-app - Killer Tools
-  androidDescription: "Killer Tools for Android: hele verktøykassen fra killertools.net som en innebygd app. Foreløpig i lukket beta på Google Play, og vi trenger testere."
+  androidDescription: "Killer Tools for Android: hele verktøykassen fra killertools.net som en app. Foreløpig i lukket beta på Google Play, og vi trenger testere."
   privacyTitle: Personvernerklæring - Killer Tools
   privacyDescription: Personvernerklæring for Killer Tools. Ingen sporing, ingen informasjonskapsler, ingen datainnsamling. All behandling i verktøyene skjer i nettleseren din.
 home:
@@ -1753,7 +1753,7 @@ tools:
     description: Kryptert notatblokk for teknikere. Rik tekst, bilder i teksten, ekte tabeller, umiddelbart søk, SQLCipher AES-256 og deling av .knote-filer.
   killendar:
     title: The Killendar
-    description: Kryptert kalender for Windows, Linux og Android. Måneds-, uke-, dags- og agendavisning, fargekategorier, import og eksport av iCalendar, og avtaler som ligger i én fil på din egen maskin. Ingen konto, ingen synkronisering, ingen telemetri.
+    description: Kryptert kalender for Windows, Linux og Android. Måneds-, uke-, dags-, agenda- og årsvisning, fargekategorier, import og eksport av iCalendar, og avtaler som ligger i én fil på din egen maskin. Ingen konto, ingen synkronisering, ingen telemetri.
 ui:
   diffEditor:
     originalLabel: ORIGINAL
@@ -1878,8 +1878,8 @@ pages:
     heroAlt: Killer Tools for Android, IT-verktøy for felttekniker
     robotAttribution: Android-roboten er gjengitt eller endret fra arbeid skapt og delt av Google, og brukt i henhold til vilkårene beskrevet i Creative Commons 3.0 Attribution License.
     heading: Killer Tools for Android
-    introBody1: 'Hele killertools.net-verktøykassen som en native Android-app: hvert verktøy, Killer Scripts-biblioteket og alle favorittene dine, ett trykk unna fra hjemskjermen.'
-    introBody2: Samme regler som nettstedet. Alt kjører på enheten din. Ingen konto, ingen telemetri, ingen hjemringing. Hvis det sparer deg en billettsyklus i felt, har det gjort jobben sin.
+    introBody1: 'Hele killertools.net-verktøykassen som en Android-app: hvert verktøy, Killer Scripts-biblioteket og alle favorittene dine, ett trykk unna på hjemskjermen.'
+    introBody2: Samme regler som nettstedet. Det du skriver inn, blir på enheten din, bortsett fra i de få verktøyene som må spørre en ekstern tjeneste. Ingen konto. Hvis det sparer deg en ekstra runde med en sak ute i felt, har det gjort jobben sin.
     betaStatusPrefix: Appen er for øyeblikket i
     betaStatusStrong: lukket betaversjon på Google Play
     betaStatusSuffix: ', og her kommer du inn i bildet.'
@@ -1905,9 +1905,9 @@ pages:
     intro: Feltteknikere har ikke tid til overflødig funksjonalitet. Hvert verktøy her finnes fordi jeg trengte det på jobb og ikke fant noe som bare fungerte uten konto, installasjon eller telemetri.
     originPrefix: Jeg bygger nå verktøy i det interne AI-ingeniørteamet til en MSP, etter seks år med full-stack-utvikling og åtte år som feltekniker i flere selskaper. KillerTools.net startet som en fork av det utmerkede
     originMid: prosjektet av
-    originSuffix: og vokste til noe bygget for den typen arbeid jeg faktisk gjør. Jeg bygde det for å slå opp gruppepolicyinnstillinger midt i en sak, skanne en klients subnett, og hente frem portreferanser uten å forlate nettleseren.
-    scriptsLibrary: Killer Scripts-biblioteket dekker oppgavene som dukker opp i hver billettsyklus. Hvert skript kjører i PS 5.1, PS 7 og Kaseya LiveConnect uten avhengigheter.
-    privacyBody: Alt kjører i nettleseren din. Ingenting spores. Ingen konto kreves noensinne. Nettstedet håndhever en streng Content Security Policy for å blokkere angrep gjennom avhengighetskjeden. Hvis en kompromittert npm-pakke havner i pakken, kan den ikke ringe hjem med det du limte inn.
+    originSuffix: og vokste til noe bygget for den typen arbeid jeg faktisk gjør. Jeg bygde det for å slå opp gruppepolicyinnstillinger midt i en sak, regne ut subnettet til en kunde, og hente frem portreferanser uten å forlate nettleseren.
+    scriptsLibrary: Killer Scripts-biblioteket dekker oppgavene som dukker opp i hver eneste sak. Hvert skript kjører i PS 5.1, PS 7 og Kaseya LiveConnect uten avhengigheter.
+    privacyBody: Det du skriver inn, blir i nettleseren din, bortsett fra i de få verktøyene som må spørre en ekstern tjeneste, for eksempel ved søk etter CVE-er, domener og GIF-er. Nettstedet teller sidevisninger med Umami, som ikke bruker informasjonskapsler og ikke samler inn noe som identifiserer deg. Ingen konto kreves noensinne. Nettstedet håndhever en streng Content Security Policy for å blokkere angrep gjennom avhengighetskjeden. Hvis en kompromittert npm-pakke havner i pakken, kan den ikke sende ut det du limte inn.
     maintainedByPrefix: Bygget og vedlikeholdt av
     maintainedByMid: Hvis dette sparer deg tid på jobben,
     buyMeCoffee: å kjøpe meg en kaffe

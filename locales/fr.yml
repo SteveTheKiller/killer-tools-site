@@ -4,7 +4,7 @@ metadata:
   aboutTitle: À propos - Killer Tools
   aboutDescription: "À propos de Killer Tools : une collection gratuite et open source d'outils en ligne pratiques pour les développeurs, les administrateurs système et les pros de l'informatique."
   androidTitle: Application Android - Killer Tools
-  androidDescription: "Killer Tools pour Android : toute la boîte à outils de killertools.net sous forme d'application native. Actuellement en bêta fermée sur Google Play, nous cherchons des testeurs."
+  androidDescription: "Killer Tools pour Android : toute la boîte à outils de killertools.net sous forme d'application. Actuellement en bêta fermée sur Google Play, nous cherchons des testeurs."
   privacyTitle: Politique de confidentialité - Killer Tools
   privacyDescription: Politique de confidentialité de Killer Tools. Aucun suivi, aucun cookie, aucune collecte de données. Tout le traitement des outils se fait dans votre navigateur.
 home:
@@ -1750,7 +1750,7 @@ tools:
     description: Bloc-notes chiffré pour les techniciens. Texte enrichi, images intégrées, vrais tableaux, recherche instantanée, SQLCipher AES-256 et partage de fichiers .knote.
   killendar:
     title: The Killendar
-    description: Calendrier chiffré pour Windows, Linux et Android. Vues mois, semaine, jour et agenda, catégories de couleur, import et export iCalendar, et rendez-vous conservés dans un seul fichier sur votre propre machine. Sans compte, sans synchronisation, sans télémétrie.
+    description: Calendrier chiffré pour Windows, Linux et Android. Vues mois, semaine, jour, agenda et année, catégories de couleur, import et export iCalendar, et rendez-vous conservés dans un seul fichier sur votre propre machine. Sans compte, sans synchronisation, sans télémétrie.
 components:
   localeSelector:
     language: Langue
@@ -1844,8 +1844,8 @@ pages:
     heroAlt: Killer Tools pour Android, des utilitaires informatiques pour les techniciens de terrain
     robotAttribution: Le robot Android est reproduit ou modifié à partir d'un travail créé et partagé par Google, utilisé selon les termes de la licence Creative Commons 3.0 Attribution.
     heading: KillerTools pour Android
-    introBody1: 'Toute la boîte à outils killertools.net en application Android native : chaque outil, la bibliothèque Killer Scripts et tous vos favoris, à un doigt de votre écran d''accueil.'
-    introBody2: Mêmes règles que sur le site. Tout s'exécute sur votre appareil. Pas de compte, pas de télémétrie, pas d'envoi de données à distance. Si cela vous fait gagner un cycle de ticket sur le terrain, l'objectif est atteint.
+    introBody1: 'Toute la boîte à outils killertools.net en application Android : chaque outil, la bibliothèque Killer Scripts et tous vos favoris, à portée de doigt depuis votre écran d''accueil.'
+    introBody2: Mêmes règles que sur le site. Ce que vous saisissez reste sur votre appareil, sauf pour les quelques outils qui doivent interroger un service externe. Pas de compte. Si cela vous fait gagner un cycle de ticket sur le terrain, l'objectif est atteint.
     betaStatusPrefix: L'application est actuellement en
     betaStatusStrong: bêta fermée sur Google Play
     betaStatusSuffix: ', et c''est là que vous intervenez.'
@@ -1871,9 +1871,9 @@ pages:
     intro: Les techniciens de terrain n'ont pas de temps à perdre avec du superflu. Chaque outil ici existe parce que j'en avais besoin sur le terrain et que je ne trouvais rien qui fonctionne simplement, sans compte, sans installation ni télémétrie.
     originPrefix: Je construis maintenant des outils au sein de l'équipe d'ingénierie IA interne d'un MSP, après six ans de développement full-stack et huit ans comme technicien de terrain dans plusieurs entreprises. KillerTools.net a commencé comme un fork de l'excellent
     originMid: projet de
-    originSuffix: et est devenu quelque chose de conçu pour le type de travail que je fais réellement. Je l'ai construit pour consulter des paramètres de Group Policy en plein ticket, scanner le sous-réseau d'un client et rechercher des références de ports sans quitter le navigateur.
+    originSuffix: et est devenu quelque chose de conçu pour le type de travail que je fais réellement. Je l'ai construit pour consulter des paramètres de Group Policy en plein ticket, calculer le sous-réseau d'un client et rechercher des références de ports sans quitter le navigateur.
     scriptsLibrary: La bibliothèque Killer Scripts couvre les tâches qui reviennent à chaque cycle de ticket. Chaque script fonctionne sous PS 5.1, PS 7 et Kaseya LiveConnect sans dépendances.
-    privacyBody: Tout s'exécute dans votre navigateur. Rien n'est suivi. Aucun compte n'est jamais requis. Le site applique une Content Security Policy stricte pour bloquer les attaques par chaîne de dépendances. Si un paquet npm compromis venait à se retrouver dans le bundle, il ne pourrait pas renvoyer ce que vous avez collé.
+    privacyBody: Ce que vous saisissez reste dans votre navigateur, sauf pour les quelques outils qui doivent interroger un service externe, comme les recherches de CVE, de domaines et de GIF. Le site compte les pages vues avec Umami, qui n'utilise aucun cookie et ne collecte rien qui permette de vous identifier. Aucun compte n'est jamais requis. Le site applique une Content Security Policy stricte pour bloquer les attaques par chaîne de dépendances. Si un paquet npm compromis venait à se retrouver dans le bundle, il ne pourrait pas renvoyer ce que vous avez collé.
     maintainedByPrefix: 'Créé et maintenu par'
     maintainedByMid: Si cela vous fait gagner du temps au travail,
     buyMeCoffee: 'm''offrir un café'
