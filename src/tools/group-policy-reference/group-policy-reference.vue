@@ -255,6 +255,12 @@ html:not(.dark) .gpr-category {
   color: rgba(255, 255, 255, 0.85);
 }
 
+/* Phones: a long address or path wraps inside its box. */
+@media (max-width: 640px) {
+  .gpr-kv-row { grid-template-columns: 100px minmax(0, 1fr); }
+  .gpr-kv-value { overflow-wrap: anywhere; }
+}
+
 .gpr-kv-recommended {
   /* Semantic green (recommended = good), deliberately NOT the theme accent */
   color: #1ea54c;

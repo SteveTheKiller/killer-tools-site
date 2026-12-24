@@ -212,6 +212,11 @@ const encodingLabel = computed(() => encodingOptions.value.find(o => o.value ===
   min-width: 0;
 }
 
+/* Small phones: one list under the other, because long names don't fit side by side. */
+@media (max-width: 360px) {
+  .hm-selects-row { flex-direction: column; }
+}
+
 .hm-sublabel {
   font-size: 0.6rem;
   font-weight: 700;

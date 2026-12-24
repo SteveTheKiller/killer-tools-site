@@ -212,6 +212,11 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
   }
 }
 
+/* Small phones: the buttons take a second row when their names are too long for one. */
+@media (max-width: 360px) {
+  .sp-actions { flex-wrap: wrap; }
+}
+
 /* Sublabels */
 .sp-label {
   font-size: 0.6rem;

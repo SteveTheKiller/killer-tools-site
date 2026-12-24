@@ -415,4 +415,10 @@ onClickOutside(fmtMenuRef, () => {
   .dt-prompt { display: none; }
   .dt-label { font-size: 0.7rem; }
 }
+
+/* Small phones: a long format name wraps beside its value. */
+@container (max-width: 340px) {
+  .dt-row { grid-template-columns: minmax(0, 120px) minmax(0, 1fr) auto; }
+  .dt-label { white-space: normal; overflow-wrap: anywhere; }
+}
 </style>

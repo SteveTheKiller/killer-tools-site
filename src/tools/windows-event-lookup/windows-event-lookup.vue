@@ -126,6 +126,12 @@ function copyId(id: number) {
   white-space: nowrap;
 }
 
+/* Phones: a long log name goes under its category and wraps, so the page doesn't scroll sideways. */
+@media (max-width: 640px) {
+  .wel-category-header { flex-wrap: wrap; overflow-wrap: anywhere; }
+  .wel-log-badge { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+}
+
 .wel-grid {
   columns: 260px auto;
   column-gap: 8px;

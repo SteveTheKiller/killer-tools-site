@@ -186,6 +186,13 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
   white-space: nowrap;
 }
 
+/* Phones: the slider goes under its label and value, because the three don't fit side by side. */
+@media (max-width: 480px) {
+  .li-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; }
+  .li-label { white-space: normal; }
+  .li-slider, .li-dual-range { grid-column: 1 / -1; order: 1; }
+}
+
 /* ── Dual-handle range slider ── */
 .li-dual-range {
   position: relative;

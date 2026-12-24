@@ -173,6 +173,12 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   letter-spacing: 0.5px;
   text-transform: none;
   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
+
+  /* Some languages name a tool in one word that is wider than a phone, so there it may break. */
+  @media (max-width: 640px) {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
 }
 
 :global(html:not(.dark)) .tool-title-compact {

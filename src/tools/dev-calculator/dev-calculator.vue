@@ -1489,6 +1489,11 @@ html:not(.dark) .dc-timer-ag-key {
   border-color: rgba(var(--kt-accent-rgb), 0.35) !important;
 }
 
+/* Small phones: the buttons take a second row when their names are too long for one. */
+@media (max-width: 360px) {
+  .dc-timer-controls { flex-wrap: wrap; }
+}
+
 html:not(.dark) .dc-timer-main-btn {
   border-color: rgba(13, 112, 51, 0.35) !important;
 }
