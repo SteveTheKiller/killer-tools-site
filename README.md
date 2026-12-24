@@ -11,7 +11,7 @@ Field techs don't have time for bloat. Every tool here exists because I needed i
 
 I built this as a field tech for a large MSP, handling networking, sysadmin work, and endpoint support. KillerTools started as a fork of the excellent [IT-Tools](https://github.com/CorentinTh/it-tools) project by [Corentin Thomasset](https://github.com/CorentinTh) and grew into something built for the kind of work I actually do. I use it to look up Group Policy settings mid-ticket, work out a client's subnet, and pull port references without leaving the browser.
 
-[KillerTools.net](https://killertools.net) has 82 tools in 28 languages, and none of them need an account. What you type stays in your browser, except in the few tools that have to ask an outside service, such as CVE, domain and GIF searches. The site counts page views with [Umami](https://umami.is), which uses no cookies and collects nothing that identifies you. The [privacy policy](https://killertools.net/privacy) has the details.
+[KillerTools.net](https://killertools.net) has 82 tools in 28 languages, and none of them need an account. What you type stays in your browser, except in the few tools that have to ask an outside service, such as CVE, domain, and GIF searches. The site counts page views with [Umami](https://umami.is), which uses no cookies and collects nothing that identifies you. The [privacy policy](https://killertools.net/privacy) has the details.
 
 Built and maintained by [Steve the Killer](https://theKiller.net).
 
@@ -55,10 +55,10 @@ Built and maintained by [Steve the Killer](https://theKiller.net).
 
 | App | Runs on | Description |
 |-----|---------|-------------|
-| [KillerPDF](https://killerpdf.net) | Windows | PDF editor with its own engine. View, annotate, OCR, edit text, redact, sign, fill forms, compare, merge, split, and export to Word, Excel and PowerPoint. |
+| [KillerPDF](https://killerpdf.net) | Windows, Linux, Android | PDF editor with its own engine. View, annotate, OCR, edit text, redact, sign, fill forms, compare, merge, split, and export to Word, Excel, and PowerPoint. |
 | [KillerShell](https://killershell.net) | Windows | File manager with tiled panes, a terminal, a text editor, file search, and system administration tools. |
-| [KillerNotes](https://killernotes.net) | Windows | Encrypted rich-text notes with full-text search, tags, groups, links between notes, images, and tables. |
-| [The Killendar](https://killendar.net) | Windows, Linux, Android | Private calendar with month, week, day, agenda and year views, recurring appointments, ICS import and export, and optional password encryption. |
+| [KillerNotes](https://killernotes.net) | Windows, Linux, Android | Encrypted rich-text notes with full-text search, tags, groups, links between notes, images, and tables. |
+| [The Killendar](https://killendar.net) | Windows, Linux, Android | Private calendar with month, week, day, agenda, and year views, recurring appointments, ICS import and export, and optional password encryption. |
 | [KillerScan](https://killerscan.net) | Windows, Linux | Network scanner with ARP and ping discovery, port probing, vendor lookup, and automatic device classification. |
 | [KillerBench](https://killerbench.net) | Windows | Diagnostic and repair workbench with automated checks and guarded repairs. |
 | [KillerShot](https://killershot.net) | Windows, Linux | Screenshots and MP4 or GIF recording, with an encrypted album, text search inside captures, and an editor with redaction. |
