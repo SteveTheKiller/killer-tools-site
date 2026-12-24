@@ -1309,7 +1309,7 @@ tools:
     description: Chọn một cmdlet, điền tham số và sao chép lệnh PowerShell hoàn chỉnh.
   killer-pdf:
     title: KillerPDF
-    description: Trình chỉnh sửa PDF mã nguồn mở cho Windows. Xem, chú thích, hợp nhất, tách, làm phẳng, mở PDF có mật khẩu, chỉnh sửa văn bản, vẽ, tô sáng, ký và in.
+    description: Trình chỉnh sửa PDF mã nguồn mở cho Windows, Linux và Android. Xem, chú thích, hợp nhất, tách, làm phẳng, mở PDF có mật khẩu, chỉnh sửa văn bản, vẽ, tô sáng, ký và in.
   killer-bench:
     title: KillerBench
     description: "Bộ công cụ chẩn đoán và sửa chữa mã nguồn mở cho Windows"
@@ -1753,7 +1753,7 @@ tools:
     description: Sổ tay được mã hóa dành cho kỹ thuật viên. Văn bản có định dạng, ảnh nội tuyến, bảng thực thụ, tìm kiếm tức thì, SQLCipher AES-256 và chia sẻ tệp .knote.
   killendar:
     title: The Killendar
-    description: Lịch máy tính được mã hóa cho Windows. Chế độ xem tháng, tuần, ngày và chương trình nghị sự, danh mục màu, nhập và xuất iCalendar, cùng các cuộc hẹn nằm trong một tệp duy nhất trên máy của bạn. Không tài khoản, không đồng bộ, không telemetry.
+    description: Lịch được mã hóa cho Windows, Linux và Android. Chế độ xem tháng, tuần, ngày và chương trình nghị sự, danh mục màu, nhập và xuất iCalendar, cùng các cuộc hẹn nằm trong một tệp duy nhất trên máy của bạn. Không tài khoản, không đồng bộ, không telemetry.
 ui:
   diffEditor:
     originalLabel: BẢN GỐC

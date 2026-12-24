@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: Cetak sebagai PDF
   killer-pdf:
     title: KillerPDF
-    description: Editor PDF open source untuk Windows. Lihat, anotasi, gabung, pisah, ratakan, buka PDF yang dilindungi kata sandi, edit teks, gambar, sorot, tanda tangani, dan cetak.
+    description: Editor PDF open source untuk Windows, Linux, dan Android. Lihat, anotasi, gabung, pisah, ratakan, buka PDF yang dilindungi kata sandi, edit teks, gambar, sorot, tanda tangani, dan cetak.
   killer-bench:
     title: KillerBench
     description: "Workbench diagnosis dan perbaikan open source untuk Windows"
@@ -1749,7 +1749,7 @@ tools:
     description: Buku catatan terenkripsi untuk teknisi. Teks kaya, gambar sebaris, tabel sungguhan, pencarian instan, SQLCipher AES-256, dan berbagi .knote.
   killendar:
     title: The Killendar
-    description: Kalender desktop terenkripsi untuk Windows. Tampilan bulan, minggu, hari, dan agenda, kategori warna, impor dan ekspor iCalendar, serta janji temu yang tersimpan dalam satu file di komputer Anda sendiri. Tanpa akun, tanpa sinkronisasi, tanpa telemetri.
+    description: Kalender terenkripsi untuk Windows, Linux, dan Android. Tampilan bulan, minggu, hari, dan agenda, kategori warna, impor dan ekspor iCalendar, serta janji temu yang tersimpan dalam satu file di komputer Anda sendiri. Tanpa akun, tanpa sinkronisasi, tanpa telemetri.
 components:
   localeSelector:
     language: Bahasa

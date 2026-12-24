@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: Nyomtatás PDF-ként
   killer-pdf:
     title: KillerPDF
-    description: Nyílt forráskódú PDF-szerkesztő Windowsra. Megtekintés, jegyzetelés, egyesítés, felosztás, egyesítés egy rétegbe, jelszóval védett PDF-ek megnyitása, szövegszerkesztés, rajzolás, kiemelés, aláírás és nyomtatás.
+    description: Nyílt forráskódú PDF-szerkesztő Windowsra, Linuxra és Androidra. Megtekintés, jegyzetelés, egyesítés, felosztás, egyesítés egy rétegbe, jelszóval védett PDF-ek megnyitása, szövegszerkesztés, rajzolás, kiemelés, aláírás és nyomtatás.
   killer-bench:
     title: KillerBench
     description: "Nyílt forráskódú diagnosztikai és javítási eszköztár Windowsra"
@@ -1749,7 +1749,7 @@ tools:
     description: Titkosított jegyzettömb technikusoknak. Formázott szöveg, beágyazott képek, valódi táblázatok, azonnali keresés, SQLCipher AES-256 és .knote megosztás.
   killendar:
     title: The Killendar
-    description: Titkosított asztali naptár Windowshoz. Hónap, hét, nap és napirend nézet, színes kategóriák, iCalendar import és export, és a találkozók egyetlen fájlban maradnak a saját gépeden. Fiók, szinkronizálás és telemetria nélkül.
+    description: Titkosított naptár Windowsra, Linuxra és Androidra. Hónap, hét, nap és napirend nézet, színes kategóriák, iCalendar import és export, és a találkozók egyetlen fájlban maradnak a saját gépeden. Fiók, szinkronizálás és telemetria nélkül.
 components:
   localeSelector:
     language: Nyelv

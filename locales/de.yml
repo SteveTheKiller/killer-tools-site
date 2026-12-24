@@ -1719,7 +1719,7 @@ tools:
     description: Wähle ein Cmdlet, fülle die Parameter aus und kopiere den fertigen PowerShell-Befehl.
   killer-pdf:
     title: KillerPDF
-    description: 'Open-Source-PDF-Editor für Windows. Ansehen, kommentieren, zusammenführen, teilen, reduzieren, passwortgeschützte PDFs öffnen, Text bearbeiten, zeichnen, hervorheben, unterschreiben und drucken.'
+    description: 'Open-Source-PDF-Editor für Windows, Linux und Android. Ansehen, kommentieren, zusammenführen, teilen, reduzieren, passwortgeschützte PDFs öffnen, Text bearbeiten, zeichnen, hervorheben, unterschreiben und drucken.'
   killer-bench:
     title: KillerBench
     description: "Open-Source-Werkbank für Diagnose und Reparatur unter Windows"
@@ -1753,7 +1753,7 @@ tools:
     description: Verschlüsselter Notizblock für Techniker. Rich Text, Bilder im Text, echte Tabellen, sofortige Suche, SQLCipher AES-256 und .knote-Freigabe.
   killendar:
     title: The Killendar
-    description: Verschlüsselter Desktop-Kalender für Windows. Monats-, Wochen-, Tages- und Agenda-Ansicht, Farbkategorien, iCalendar-Import und -Export und Termine, die in einer einzigen Datei auf Ihrem eigenen Rechner bleiben. Kein Konto, keine Synchronisierung, keine Telemetrie.
+    description: Verschlüsselter Kalender für Windows, Linux und Android. Monats-, Wochen-, Tages- und Agenda-Ansicht, Farbkategorien, iCalendar-Import und -Export und Termine, die in einer einzigen Datei auf Ihrem eigenen Rechner bleiben. Kein Konto, keine Synchronisierung, keine Telemetrie.
 components:
   localeSelector:
     language: Sprache

@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: הדפסה כ-PDF
   killer-pdf:
     title: KillerPDF
-    description: עורך PDF בקוד פתוח ל-Windows. צפייה, הערות, מיזוג, פיצול, שיטוח, פתיחת קובצי PDF מוגנים בסיסמה, עריכת טקסט, ציור, הדגשה, חתימה והדפסה.
+    description: עורך PDF בקוד פתוח ל-Windows, ל-Linux ול-Android. צפייה, הערות, מיזוג, פיצול, שיטוח, פתיחת קובצי PDF מוגנים בסיסמה, עריכת טקסט, ציור, הדגשה, חתימה והדפסה.
   killer-bench:
     title: KillerBench
     description: "ארגז כלים בקוד פתוח לאבחון ותיקון עבור Windows"
@@ -1746,10 +1746,10 @@ tools:
           requirements: PowerShell 5.1 ו-7 · גישה לאינטרנט לשליפת הסקריפט הנוכחי (עותקים במטמון רצים גם לא מקוונים)
   killer-notes:
     title: KillerNotes
-    description: פנקס הערות מוצפן לטכנאים. טקסט עשיר, תמונות בשורה, טבלאות אמיתיות, חיפוש מיידי, SQLCipher AES-256 ושיתוף קובצי knote.
+    description: פנקס רשימות מוצפן לטכנאים. טקסט עשיר, תמונות בשורה, טבלאות אמיתיות, חיפוש מיידי, SQLCipher AES-256 ושיתוף קובצי knote.
   killendar:
     title: The Killendar
-    description: לוח שנה מוצפן לשולחן העבודה של Windows. תצוגות חודש, שבוע, יום וסדר יום, קטגוריות צבע, ייבוא וייצוא iCalendar ופגישות שנשארות בקובץ אחד במחשב שלכם. בלי חשבון, בלי סנכרון ובלי טלמטריה.
+    description: לוח שנה מוצפן ל-Windows, ל-Linux ול-Android. תצוגות חודש, שבוע, יום וסדר יום, קטגוריות צבע, ייבוא וייצוא iCalendar ופגישות שנשארות בקובץ אחד במחשב שלכם. בלי חשבון, בלי סנכרון ובלי טלמטריה.
 components:
   localeSelector:
     language: שפה

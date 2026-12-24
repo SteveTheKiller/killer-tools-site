@@ -1714,7 +1714,7 @@ tools:
     description: 选择一个 cmdlet,填写参数,复制生成的 PowerShell 命令。
   killer-pdf:
     title: KillerPDF
-    description: 适用于 Windows 的开源 PDF 编辑器。可查看、批注、合并、拆分、展平、打开受密码保护的 PDF,以及编辑文字、绘图、高亮、签名和打印。
+    description: 适用于 Windows、Linux 和 Android 的开源 PDF 编辑器。可查看、批注、合并、拆分、展平、打开受密码保护的 PDF，以及编辑文字、绘图、高亮、签名和打印。
   killer-bench:
     title: KillerBench
     description: "Windows 开源诊断和修复工作台"
@@ -1748,7 +1748,7 @@ tools:
     description: 面向技术人员的加密记事本。支持富文本、内嵌图片、真正的表格、即时搜索、SQLCipher AES-256 和 .knote 分享。
   killendar:
     title: The Killendar
-    description: 适用于 Windows 的加密桌面日历。提供月、周、日和日程视图，支持颜色分类、iCalendar 导入导出，所有日程都保存在你自己电脑上的一个文件中。无需账户，无同步，无遥测。
+    description: 适用于 Windows、Linux 和 Android 的加密日历。提供月、周、日和日程视图，支持颜色分类、iCalendar 导入导出，所有日程都保存在你自己电脑上的一个文件中。无需账户，无同步，无遥测。
 ui:
   diffEditor:
     originalLabel: 原始

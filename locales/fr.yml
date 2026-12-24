@@ -1716,7 +1716,7 @@ tools:
     description: 'Recherchez les informations d''enregistrement de n''importe quel domaine : registraire, dates de création et d''expiration, serveurs de noms et indicateurs de statut.'
   killer-pdf:
     title: KillerPDF
-    description: Éditeur PDF open-source pour Windows. Visualisez, annotez, fusionnez, divisez, aplatissez, ouvrez des PDF protégés par mot de passe, modifiez du texte, dessinez, surlignez, signez et imprimez.
+    description: Éditeur PDF open source pour Windows, Linux et Android. Visualisez, annotez, fusionnez, divisez, aplatissez, ouvrez des PDF protégés par mot de passe, modifiez du texte, dessinez, surlignez, signez et imprimez.
   killer-bench:
     title: KillerBench
     description: "Atelier de diagnostic et de réparation open source pour Windows"
@@ -1750,7 +1750,7 @@ tools:
     description: Bloc-notes chiffré pour les techniciens. Texte enrichi, images intégrées, vrais tableaux, recherche instantanée, SQLCipher AES-256 et partage de fichiers .knote.
   killendar:
     title: The Killendar
-    description: Calendrier de bureau chiffré pour Windows. Vues mois, semaine, jour et agenda, catégories de couleur, import et export iCalendar, et rendez-vous conservés dans un seul fichier sur votre propre machine. Sans compte, sans synchronisation, sans télémétrie.
+    description: Calendrier chiffré pour Windows, Linux et Android. Vues mois, semaine, jour et agenda, catégories de couleur, import et export iCalendar, et rendez-vous conservés dans un seul fichier sur votre propre machine. Sans compte, sans synchronisation, sans télémétrie.
 components:
   localeSelector:
     language: Langue

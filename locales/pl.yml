@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: Drukuj jako PDF
   killer-pdf:
     title: KillerPDF
-    description: Otwartoźródłowy edytor PDF dla Windows. Przeglądaj, dodawaj adnotacje, scalaj, dziel, spłaszczaj, otwieraj PDF chronione hasłem, edytuj tekst, rysuj, zakreślaj, podpisuj i drukuj.
+    description: Otwartoźródłowy edytor PDF dla Windows, Linuksa i Androida. Przeglądaj, dodawaj adnotacje, scalaj, dziel, spłaszczaj, otwieraj PDF chronione hasłem, edytuj tekst, rysuj, zakreślaj, podpisuj i drukuj.
   killer-bench:
     title: KillerBench
     description: "Otwarty zestaw narzędzi do diagnostyki i naprawy systemu Windows"
@@ -1749,7 +1749,7 @@ tools:
     description: Szyfrowany notatnik dla techników. Tekst sformatowany, obrazy w tekście, prawdziwe tabele, błyskawiczne wyszukiwanie, SQLCipher AES-256 i udostępnianie plików .knote.
   killendar:
     title: The Killendar
-    description: Szyfrowany kalendarz na komputer dla systemu Windows. Widoki miesiąca, tygodnia, dnia i agendy, kategorie kolorów, import i eksport iCalendar oraz wydarzenia przechowywane w jednym pliku na Twoim komputerze. Bez konta, bez synchronizacji, bez telemetrii.
+    description: Szyfrowany kalendarz dla Windows, Linuksa i Androida. Widoki miesiąca, tygodnia, dnia i agendy, kategorie kolorów, import i eksport iCalendar oraz wydarzenia przechowywane w jednym pliku na Twoim komputerze. Bez konta, bez synchronizacji, bez telemetrii.
 ui:
   diffEditor:
     originalLabel: ORYGINAŁ

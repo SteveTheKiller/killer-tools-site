@@ -1719,7 +1719,7 @@ tools:
     description: Consulta los datos de registro de cualquier dominio, incluyendo registrador, fechas de creación y caducidad, servidores de nombres y marcadores de estado.
   killer-pdf:
     title: KillerPDF
-    description: Editor de PDF de código abierto para Windows. Visualiza, anota, combina, divide, aplana, abre PDF protegidos con contraseña, edita texto, dibuja, resalta, firma e imprime.
+    description: Editor de PDF de código abierto para Windows, Linux y Android. Visualiza, anota, combina, divide, aplana, abre PDF protegidos con contraseña, edita texto, dibuja, resalta, firma e imprime.
   killer-bench:
     title: KillerBench
     description: "Herramientas de diagnóstico y reparación de código abierto para Windows"
@@ -1753,7 +1753,7 @@ tools:
     description: Bloc de notas cifrado para técnicos. Texto enriquecido, imágenes en línea, tablas reales, búsqueda instantánea, SQLCipher AES-256 y uso compartido de archivos .knote.
   killendar:
     title: The Killendar
-    description: Calendario de escritorio cifrado para Windows. Vistas de mes, semana, día y agenda, categorías de color, importación y exportación de iCalendar, y citas que se guardan en un solo archivo en tu propio equipo. Sin cuenta, sin sincronización, sin telemetría.
+    description: Calendario cifrado para Windows, Linux y Android. Vistas de mes, semana, día y agenda, categorías de color, importación y exportación de iCalendar, y citas que se guardan en un solo archivo en tu propio equipo. Sin cuenta, sin sincronización, sin telemetría.
 components:
   localeSelector:
     language: Idioma

@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: Print as PDF
   killer-pdf:
     title: KillerPDF
-    description: Open-source PDF editor for Windows. View, annotate, merge, split, flatten, open password-protected PDFs, edit text, draw, highlight, sign, and print.
+    description: Open-source PDF editor for Windows, Linux, and Android. View, annotate, merge, split, flatten, open password-protected PDFs, edit text, draw, highlight, sign, and print.
   killer-bench:
     title: KillerBench
     description: "Open-source diagnosis and repair workbench for Windows"
@@ -1749,7 +1749,7 @@ tools:
     description: Encrypted notepad for techs. Rich text, inline images, real tables, instant search, SQLCipher AES-256, and .knote sharing.
   killendar:
     title: The Killendar
-    description: Encrypted desktop calendar for Windows. Month, week, day and agenda views, color categories, iCalendar import and export, and appointments that stay in one file on your own machine. No account, no sync, no telemetry.
+    description: Encrypted calendar for Windows, Linux, and Android. Month, week, day and agenda views, color categories, iCalendar import and export, and appointments that stay in one file on your own machine. No account, no sync, no telemetry.
 components:
   localeSelector:
     language: Language

@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: PDF로 인쇄
   killer-pdf:
     title: KillerPDF
-    description: Windows용 오픈 소스 PDF 편집기입니다. PDF 보기, 주석, 병합, 분할, 평면화, 암호로 보호된 PDF 열기, 텍스트 편집, 그리기, 강조 표시, 서명, 인쇄를 지원합니다.
+    description: Windows, Linux 및 Android용 오픈 소스 PDF 편집기입니다. PDF 보기, 주석, 병합, 분할, 평면화, 암호로 보호된 PDF 열기, 텍스트 편집, 그리기, 강조 표시, 서명, 인쇄를 지원합니다.
   killer-bench:
     title: KillerBench
     description: "Windows용 오픈 소스 진단 및 복구 워크벤치"
@@ -1749,7 +1749,7 @@ tools:
     description: 기술자를 위한 암호화 메모장입니다. 서식 있는 텍스트, 인라인 이미지, 실제 표, 즉시 검색, SQLCipher AES-256, .knote 공유를 지원합니다.
   killendar:
     title: The Killendar
-    description: Windows용 암호화 데스크톱 캘린더입니다. 월, 주, 일, 일정 목록 보기, 색상 범주, iCalendar 가져오기와 내보내기를 지원하며, 약속은 내 컴퓨터의 파일 하나에 저장됩니다. 계정, 동기화, 원격 분석이 없습니다.
+    description: Windows, Linux 및 Android용 암호화 캘린더입니다. 월, 주, 일, 일정 목록 보기, 색상 범주, iCalendar 가져오기와 내보내기를 지원하며, 약속은 내 컴퓨터의 파일 하나에 저장됩니다. 계정, 동기화, 원격 분석이 없습니다.
 components:
   localeSelector:
     language: 언어

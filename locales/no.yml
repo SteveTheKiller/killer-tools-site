@@ -1719,7 +1719,7 @@ tools:
     description: Velg en cmdlet, fyll ut parameterne og kopier den ferdige PowerShell-kommandoen.
   killer-pdf:
     title: KillerPDF
-    description: PDF-redigerer med åpen kildekode for Windows. Vis, kommenter, slå sammen, del opp, flat ut, åpne passordbeskyttede PDF-er, rediger tekst, tegn, uthev, signer og skriv ut.
+    description: PDF-redigerer med åpen kildekode for Windows, Linux og Android. Vis, kommenter, slå sammen, del opp, flat ut, åpne passordbeskyttede PDF-er, rediger tekst, tegn, uthev, signer og skriv ut.
   killer-bench:
     title: KillerBench
     description: "Diagnose- og reparasjonsverktøy med åpen kildekode for Windows"
@@ -1753,7 +1753,7 @@ tools:
     description: Kryptert notatblokk for teknikere. Rik tekst, bilder i teksten, ekte tabeller, umiddelbart søk, SQLCipher AES-256 og deling av .knote-filer.
   killendar:
     title: The Killendar
-    description: Kryptert skrivebordskalender for Windows. Måneds-, uke-, dags- og agendavisning, fargekategorier, import og eksport av iCalendar, og avtaler som ligger i én fil på din egen maskin. Ingen konto, ingen synkronisering, ingen telemetri.
+    description: Kryptert kalender for Windows, Linux og Android. Måneds-, uke-, dags- og agendavisning, fargekategorier, import og eksport av iCalendar, og avtaler som ligger i én fil på din egen maskin. Ingen konto, ingen synkronisering, ingen telemetri.
 ui:
   diffEditor:
     originalLabel: ORIGINAL

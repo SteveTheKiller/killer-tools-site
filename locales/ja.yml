@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: PDFとして印刷
   killer-pdf:
     title: KillerPDF
-    description: Windows用のオープンソースPDFエディターです。表示、注釈、結合、分割、フラット化、パスワード保護されたPDFのオープン、テキスト編集、描画、ハイライト、署名、印刷に対応します。
+    description: Windows、Linux、Android向けのオープンソースPDFエディターです。表示、注釈、結合、分割、フラット化、パスワード保護されたPDFのオープン、テキスト編集、描画、ハイライト、署名、印刷に対応します。
   killer-bench:
     title: KillerBench
     description: "Windows向けオープンソース診断・修復ワークベンチ"
@@ -1749,7 +1749,7 @@ tools:
     description: 技術者向けの暗号化メモ帳です。リッチテキスト、インライン画像、本物の表、即時検索、SQLCipher AES-256、.knote共有に対応しています。
   killendar:
     title: The Killendar
-    description: Windows向けの暗号化デスクトップカレンダーです。月、週、日、予定リストの表示、色分けカテゴリ、iCalendarのインポートとエクスポートに対応し、予定はお使いのPC上の1つのファイルに保存されます。アカウント不要、同期なし、テレメトリなし。
+    description: Windows、Linux、Android向けの暗号化カレンダーです。月、週、日、予定リストの表示、色分けカテゴリ、iCalendarのインポートとエクスポートに対応し、予定はお使いの端末上の1つのファイルに保存されます。アカウント不要、同期なし、テレメトリなし。
 ui:
   diffEditor:
     originalLabel: オリジナル

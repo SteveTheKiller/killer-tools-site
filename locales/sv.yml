@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: Skriv ut som PDF
   killer-pdf:
     title: KillerPDF
-    description: PDF-redigerare med öppen källkod för Windows. Visa, kommentera, sammanfoga, dela, platta till, öppna lösenordsskyddade PDF-filer, redigera text, rita, markera, signera och skriv ut.
+    description: PDF-redigerare med öppen källkod för Windows, Linux och Android. Visa, kommentera, sammanfoga, dela, platta till, öppna lösenordsskyddade PDF-filer, redigera text, rita, markera, signera och skriv ut.
   killer-bench:
     title: KillerBench
     description: "Arbetsbänk med öppen källkod för felsökning och reparation av Windows"
@@ -1749,7 +1749,7 @@ tools:
     description: Krypterat anteckningsblock för tekniker. Formaterad text, infogade bilder, riktiga tabeller, direktsökning, SQLCipher AES-256 och delning via .knote.
   killendar:
     title: The Killendar
-    description: Krypterad skrivbordskalender för Windows. Vyer för månad, vecka, dag och agenda, färgkategorier, import och export av iCalendar, och möten som ligger i en enda fil på din egen dator. Inget konto, ingen synkning, ingen telemetri.
+    description: Krypterad kalender för Windows, Linux och Android. Vyer för månad, vecka, dag och agenda, färgkategorier, import och export av iCalendar, och möten som ligger i en enda fil på din egen dator. Inget konto, ingen synkning, ingen telemetri.
 components:
   localeSelector:
     language: Språk

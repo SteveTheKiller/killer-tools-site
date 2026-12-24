@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: Vytisknout jako PDF
   killer-pdf:
     title: KillerPDF
-    description: Open-source editor PDF pro Windows. Prohlížení, poznámky, slučování, rozdělování, sloučení vrstev, otevírání PDF chráněných heslem, úpravy textu, kreslení, zvýrazňování, podepisování a tisk.
+    description: Open-source editor PDF pro Windows, Linux a Android. Prohlížení, poznámky, slučování, rozdělování, sloučení vrstev, otevírání PDF chráněných heslem, úpravy textu, kreslení, zvýrazňování, podepisování a tisk.
   killer-bench:
     title: KillerBench
     description: "Open-source nástroj pro diagnostiku a opravy Windows"
@@ -1749,7 +1749,7 @@ tools:
     description: Šifrovaný poznámkový blok pro techniky. Formátovaný text, obrázky v textu, skutečné tabulky, okamžité vyhledávání, SQLCipher AES-256 a sdílení souborů .knote.
   killendar:
     title: The Killendar
-    description: Šifrovaný stolní kalendář pro Windows. Zobrazení měsíce, týdne, dne a agendy, barevné kategorie, import a export iCalendar a schůzky uložené v jediném souboru na vašem vlastním počítači. Bez účtu, bez synchronizace, bez telemetrie.
+    description: Šifrovaný kalendář pro Windows, Linux a Android. Zobrazení měsíce, týdne, dne a agendy, barevné kategorie, import a export iCalendar a schůzky uložené v jediném souboru na vašem vlastním počítači. Bez účtu, bez synchronizace, bez telemetrie.
 components:
   localeSelector:
     language: Jazyk

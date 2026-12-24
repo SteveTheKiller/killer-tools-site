@@ -1305,7 +1305,7 @@ tools:
       printAsPdfButton: PDF Olarak Yazdır
   killer-pdf:
     title: KillerPDF
-    description: Windows için açık kaynak PDF düzenleyici. Görüntüle, not ekle, birleştir, böl, düzleştir, parola korumalı PDF'leri aç, metin düzenle, çiz, vurgula, imzala ve yazdır.
+    description: Windows, Linux ve Android için açık kaynaklı PDF düzenleyici. Görüntüle, not ekle, birleştir, böl, düzleştir, parola korumalı PDF'leri aç, metin düzenle, çiz, vurgula, imzala ve yazdır.
   killer-bench:
     title: KillerBench
     description: "Windows için açık kaynaklı tanılama ve onarım araçları"
@@ -1749,7 +1749,7 @@ tools:
     description: Teknisyenler için şifreli not defteri. Zengin metin, satır içi görseller, gerçek tablolar, anında arama, SQLCipher AES-256 ve .knote paylaşımı.
   killendar:
     title: The Killendar
-    description: Windows için şifreli masaüstü takvimi. Ay, hafta, gün ve ajanda görünümleri, renk kategorileri, iCalendar içe ve dışa aktarma ve kendi bilgisayarınızda tek bir dosyada duran randevular. Hesap yok, eşitleme yok, telemetri yok.
+    description: Windows, Linux ve Android için şifreli takvim. Ay, hafta, gün ve ajanda görünümleri, renk kategorileri, iCalendar içe ve dışa aktarma ve kendi bilgisayarınızda tek bir dosyada duran randevular. Hesap yok, eşitleme yok, telemetri yok.
 ui:
   diffEditor:
     originalLabel: ORİJİNAL
