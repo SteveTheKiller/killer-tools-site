@@ -94,7 +94,7 @@ function onMenuSelect() {
 <template>
   <div v-for="{ name, key, tools, isCollapsed } of menuOptions" :key="`${key}:${locale}`" class="cat-block">
     <div v-if="tools.length > 1" class="cat-header" ml-6px mt-12px flex cursor-pointer items-center @click="toggleCategoryCollapse({ key })">
-      <span :class="{ 'rotate-0': isCollapsed, 'rotate-90': !isCollapsed }" text-16px lh-1 op-30 transition-transform>
+      <span class="cat-arrow" :class="{ 'rotate-0': isCollapsed, 'rotate-90': !isCollapsed }" text-16px lh-1 op-30 transition-transform>
         <icon-mdi-chevron-right />
       </span>
       <span class="cat-name" ml-8px>
@@ -160,6 +160,11 @@ function onMenuSelect() {
 }
 .cat-header:hover .cat-name {
   opacity: 1;
+}
+/* In the phone drawer a closed category's arrow points at its name, which is on the left in
+   right-to-left languages. */
+:global(html[dir='rtl'] .sider-overlay .cat-arrow.rotate-0) {
+  transform: rotate(180deg);
 }
 
 /* Light family nulls text strokes (family rule) + swaps brand wordmarks */

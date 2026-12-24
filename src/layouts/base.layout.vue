@@ -388,9 +388,9 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 
-/* Right to left puts this button on the right, so the chevron turns around.
-   The phone drawer still opens on the left, so its own chevron stays. */
-html[dir='rtl'] .menu-chevron {
+/* Right to left puts this button and the phone drawer on the right, so their chevrons turn around. */
+html[dir='rtl'] .menu-chevron,
+html[dir='rtl'] .sider-collapse .n-icon {
   transform: rotate(180deg);
 }
 
@@ -454,7 +454,7 @@ html[dir='rtl'] .menu-chevron.collapsed {
   position: relative;
 }
 
-/* Mobile drawer collapse chevron: top-left, beside the logo */
+/* Mobile drawer collapse chevron: in the logo's top corner, on the side the drawer opens from */
 .sider-collapse {
   position: absolute;
   top: 8px;

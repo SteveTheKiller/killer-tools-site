@@ -122,6 +122,12 @@ onBeforeUnmount(() => {
   z-index: 6 !important;
   box-shadow: 6px 0 24px rgba(0, 0, 0, 0.45);
 }
+/* Right to left puts the menu button on the right, so the drawer opens from there. */
+:global(html[dir='rtl'] .n-layout-sider.sider-overlay) {
+  left: auto;
+  right: 0;
+  box-shadow: -6px 0 24px rgba(0, 0, 0, 0.45);
+}
 
 .overlay {
   position: absolute;
