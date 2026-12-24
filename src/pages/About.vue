@@ -313,11 +313,14 @@ a:hover { color: var(--kt-accent-2); text-decoration: underline; }
 /* Family icon rule: the icon is a little taller than the wordmark and tagline block it
    sits beside, centered on it, with a gap of about a sixth of its height. */
 .app-icon { width: 66px; height: 66px; border-radius: 9px; flex-shrink: 0; }
-.app-body { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; }
-/* Family standard wordmark height (30px), dark/light swap follows the site theme */
-/* 37, not 30: the shared-window wordmarks (make-card-wordmarks.py) carry more vertical
-   padding than the old ink-cropped ones, so the height scales by the same 22/18 the cards use. */
-.app-wm { height: 37px; width: auto; display: block; max-width: 100%; object-fit: contain; object-position: left center; }
+.app-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; container-type: inline-size; }
+/* Dark/light swap follows the site theme. The shared-window wordmarks (make-card-wordmarks.py)
+   have empty canvas under the letters, so the tagline moves up into it. Only KillerPDF's long
+   drip reaches the bottom, and it stops just above the tagline. At 50px the block is as tall as
+   the icon. One height for every app keeps "Killer" the same size in all rows: where the widest
+   wordmark, The Killendar (1229 x 260), doesn't fit at 50px, they all shrink to the height at
+   which it does, but not below 37px. */
+.app-wm { width: auto; height: auto; max-width: 100%; max-height: max(37px, min(50px, 21.15cqi)); margin: -1px 0 -3px; display: block; }
 .app-wm.wm-light { display: none; }
 html:not(.dark) .app-wm.wm-dark { display: none; }
 html:not(.dark) .app-wm.wm-light { display: block; }

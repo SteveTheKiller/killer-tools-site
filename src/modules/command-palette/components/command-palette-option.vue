@@ -78,12 +78,12 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
 
 /* Brand wordmarks sized to sit like the option title, dark/light swap */
 .cp-wm {
-  /* 23.5, not 17 - the shared-window wordmarks are taller for the same text size.
-     See Killer Branding/make-card-wordmarks.py. */
-  height: 23.5px;
+  /* The shared-window wordmarks have empty canvas under the letters, and the description
+     moves up into it. See Killer Branding/make-card-wordmarks.py. */
+  height: 30px;
   width: auto;
   display: block;
-  margin-bottom: 3px;
+  margin: -0.5px 0 -3px;
 }
 
 .cp-wm-light {
