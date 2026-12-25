@@ -1,7 +1,7 @@
 metadata:
   homeTitle: Killer Tools - Praktische Online-Tools für Entwickler und IT-Profis
   homeDescription: Eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis. Konverter, Generatoren, Netzwerk-Utilities und mehr. Keine Werbung, kein Tracking.
-  aboutTitle: Über uns - Killer Tools
+  aboutTitle: Über - Killer Tools
   aboutDescription: "Über Killer Tools: eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis."
   androidTitle: Android-App - Killer Tools
   androidDescription: "Killer Tools für Android: die gesamte Toolbox von killertools.net als App. Derzeit in der geschlossenen Beta auf Google Play, Tester werden gesucht."
@@ -26,7 +26,7 @@ home:
   buyMeACoffee: Kauf mir einen Kaffee
   follow:
     title: 'Magst du killer-tools?'
-    p1: Gib uns einen Stern auf
+    p1: Gib mir einen Stern auf
     githubRepository: 'StevetheKiller GitHub-Repository'
     p2: oder folge uns auf
     twitterXAccount: IT-Tools X-Konto
@@ -1834,7 +1834,7 @@ pages:
     lastUpdated: 'Zuletzt aktualisiert: 4. April 2026'
     overviewHeading: 'Überblick'
     overviewIntro: KillerTools
-    overviewBody: ist eine kostenlose Sammlung von IT-Werkzeugen. Ihre Privatsphäre ist uns wichtig, und diese Richtlinie erklärt, wie wir mit Ihren Daten umgehen.
+    overviewBody: ist eine kostenlose Sammlung von IT-Werkzeugen. Ihre Privatsphäre ist mir wichtig, und diese Richtlinie erklärt, wie mit Ihren Daten umgegangen wird.
     dataCollectionHeading: Datenerfassung
     dataCollectionBody: KillerTools erfasst, speichert oder überträgt keine personenbezogenen Daten. Die gesamte Verarbeitung erfolgt vollständig in Ihrem Browser. Keine Daten, die Sie in ein Werkzeug eingeben, werden an einen Server gesendet.
     cookiesHeading: Cookies
@@ -1843,11 +1843,11 @@ pages:
     analyticsIntro: Diese Website verwendet
     analyticsBody: ein datenschutzfreundliches Analysetool, um allgemeine Nutzungsmuster wie Seitenaufrufe und Verweisquellen zu verstehen. Umami verwendet keine Cookies, verfolgt Nutzer nicht seitenübergreifend und erfasst keine personenbezogenen Informationen. Alle Daten sind aggregiert und anonym.
     thirdPartyHeading: Dienste von Drittanbietern
-    thirdPartyBody: Manche Werkzeuge können auf externe Ressourcen oder Dokumentationen verweisen. Wir sind nicht für die Datenschutzpraktiken dieser externen Seiten verantwortlich.
+    thirdPartyBody: Manche Werkzeuge können auf externe Ressourcen oder Dokumentationen verweisen. Für die Datenschutzpraktiken dieser externen Seiten bin ich nicht verantwortlich.
     androidAppHeading: Android-App
     androidAppBody: Die KillerTools-Android-App ist eine Hülle um die Webanwendung. Sie fordert oder nutzt keine Geräteberechtigungen außer dem grundlegenden Internetzugriff. Es werden keine Gerätedaten erfasst oder übertragen.
     contactHeading: Kontakt
-    contactBody: Wenn Sie Fragen zu dieser Datenschutzerklärung haben, erreichen Sie uns unter
+    contactBody: Wenn Sie Fragen zu dieser Datenschutzerklärung haben, erreichen Sie mich unter
   androidApp:
     heroAlt: Killer Tools für Android, IT-Hilfsprogramme für Außendiensttechniker
     robotAttribution: Der Android-Roboter wird aus Arbeiten reproduziert oder verändert, die von Google erstellt und geteilt wurden, gemäß den Bedingungen der Creative Commons 3.0 Attribution License.

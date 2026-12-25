@@ -40,7 +40,7 @@ about:
 
     Terepen dolgozó technikus vagyok egy MSP-nél, hálózatokkal, rendszergazdai munkával és végponttámogatással foglalkozom. A killer-tools a kiváló [IT-Tools](https://github.com/CorentinTh/it-tools) projekt forkjaként indult, és olyasmivé nőtte ki magát, ami arra a munkára készült, amit ténylegesen végzek. Azért készítettem, hogy egy jegy közepén kikereshessem az NDR-kódokat, átvizsgálhassam egy ügyfél alhálózatát, és dekódolhassak egy SafeLinket, mielőtt rákattintok.
 
-    Minden a böngésződben fut. Semmit nem követünk nyomon. Fiókra soha nincs szükség.
+    Minden a böngésződben fut. Nincs semmilyen nyomon követés. Fiókra soha nincs szükség.
 
     Készítette és karbantartja: [Steve the Killer](https://thekiller.net). Ha ez időt spórol neked a munkában, [egy kávé](https://www.buymeacoffee.com/StevetheKiller) jólesik, de soha nem elvárás.
 
@@ -1757,7 +1757,7 @@ components:
   androidBetaBanner:
     announcement: 'Android beta bejelentés'
     title: A Killer Tools hamarosan Androidon is elérhető
-    subtitle: Beta tesztereket keresünk, koppints a csatlakozáshoz
+    subtitle: Beta tesztereket keresek, koppints a csatlakozáshoz
     dismiss: 'Bezárás'
   saveFile:
     saved: Mentve a Letöltések mappába.
@@ -1830,7 +1830,7 @@ pages:
     lastUpdated: 'Utolsó frissítés: 2026. április 4.'
     overviewHeading: 'Áttekintés'
     overviewIntro: KillerTools
-    overviewBody: 'egy ingyenes IT eszközgyűjtemény. Az Ön adatvédelme fontos számunkra, és ez a tájékoztató elmagyarázza, hogyan kezeljük az adatait.'
+    overviewBody: 'egy ingyenes IT eszközgyűjtemény. Az Ön adatvédelme fontos számomra, és ez a tájékoztató elmagyarázza, hogyan történik az adatai kezelése.'
     dataCollectionHeading: 'Adatgyűjtés'
     dataCollectionBody: A KillerTools semmilyen személyes adatot nem gyűjt, nem tárol és nem továbbít. Minden eszköz feldolgozás teljes egészében a böngészőjében történik. Semmilyen, egy eszközbe beírt adat nem kerül elküldésre semmilyen szerverre.
     cookiesHeading: 'Sütik'
@@ -1839,11 +1839,11 @@ pages:
     analyticsIntro: Ez az oldal használja a
     analyticsBody: egy adatvédelem-központú analitikai eszközt, hogy megértse az általános használati mintákat, mint az oldalmegtekintések és a hivatkozási források. Az Umami nem használ sütiket, nem követi a felhasználókat weboldalak között, és nem gyűjt semmilyen személyazonosításra alkalmas információt. Minden adat aggregált és anonim.
     thirdPartyHeading: 'Harmadik feles szolgáltatások'
-    thirdPartyBody: 'Néhány eszköz külső forrásokra vagy dokumentációra mutathat. Nem vagyunk felelősek ezen külső oldalak adatvédelmi gyakorlatáért.'
+    thirdPartyBody: 'Néhány eszköz külső forrásokra vagy dokumentációra mutathat. Nem vállalok felelősséget ezen külső oldalak adatvédelmi gyakorlatáért.'
     androidAppHeading: 'Android alkalmazás'
     androidAppBody: 'A KillerTools Android alkalmazás a webalkalmazás burkolója. Nem kér és nem ér el semmilyen eszközengedélyt az alapvető internet-hozzáférésen túl. Semmilyen eszközadat nem kerül gyűjtésre vagy továbbításra.'
     contactHeading: Kapcsolat
-    contactBody: Ha kérdése van ezzel az adatvédelmi tájékoztatóval kapcsolatban, elérhet minket a
+    contactBody: 'Ha kérdése van ezzel az adatvédelmi tájékoztatóval kapcsolatban, itt ér el:'
   androidApp:
     heroAlt: Killer Tools Androidra, IT segédeszközök terepen dolgozó technikusoknak
     robotAttribution: Az Android robot a Google által létrehozott és megosztott munkából készült vagy módosított reprodukció, a Creative Commons 3.0 Attribution License feltételei szerint használva.

@@ -1861,7 +1861,7 @@ pages:
     lastUpdated: 最後更新：2026年4月4日
     overviewHeading: 總覽
     overviewIntro: Killer Tools
-    overviewBody: 是一套免費的IT實用工具集合。您的隱私對我們很重要，本政策說明我們如何處理您的資料。
+    overviewBody: 是一套免費的IT實用工具集合。您的隱私對我很重要，本政策說明您的資料如何處理。
     dataCollectionHeading: 資料收集
     dataCollectionBody: Killer Tools 不會收集、儲存或傳輸任何個人資料。所有工具處理都完全在您的瀏覽器中進行。您在任何工具中輸入的資料都不會傳送到任何伺服器。
     cookiesHeading: Cookie
@@ -1870,11 +1870,11 @@ pages:
     analyticsIntro: 本網站使用
     analyticsBody: 一款注重隱私的分析工具，用於了解頁面瀏覽量與參照來源等整體使用趨勢。Umami 不使用 Cookie，不會跨網站追蹤使用者，也不收集任何可識別個人身分的資訊。所有資料皆為彙總且匿名。
     thirdPartyHeading: 第三方服務
-    thirdPartyBody: 部分工具可能連結到外部資源或文件。對於這些外部網站的隱私做法，我們不承擔責任。
+    thirdPartyBody: 部分工具可能連結到外部資源或文件。對於這些外部網站的隱私做法，我不承擔責任。
     androidAppHeading: Android 應用程式
     androidAppBody: Killer Tools 的 Android 應用程式是網頁應用程式的封裝版本。除基本的網路存取權限外，它不會要求或使用任何裝置權限。不會收集或傳輸任何裝置資料。
     contactHeading: 聯絡方式
-    contactBody: 如果您對本隱私政策有任何疑問，可透過以下方式與我們聯絡：
+    contactBody: 如果您對本隱私政策有任何疑問，可透過以下方式與我聯絡：
   androidApp:
     heroAlt: Killer Tools for Android，為現場技術人員打造的 IT 實用工具
     robotAttribution: Android 機器人圖案改編或重製自 Google 創作並分享的作品，依照 Creative Commons 3.0 姓名標示授權條款使用。

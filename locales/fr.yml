@@ -20,7 +20,7 @@ home:
   buyMeACoffee: 'Offrez-moi un café'
   follow:
     title: 'Vous aimez killer-tools ?'
-    p1: Soutenez-nous avec une star sur
+    p1: Donnez-moi une étoile sur
     githubRepository: 'Dépôt GitHub de StevetheKiller'
     p2: ou suivez-nous sur
     twitterXAccount: le compte X d'IT-Tools
@@ -1831,7 +1831,7 @@ pages:
     lastUpdated: 'Dernière mise à jour : 4 avril 2026'
     overviewHeading: 'Aperçu'
     overviewIntro: KillerTools
-    overviewBody: est une collection gratuite d'outils informatiques. Votre vie privée compte pour nous, et cette politique explique comment nous traitons vos données.
+    overviewBody: est une collection gratuite d'outils informatiques. Votre vie privée compte pour moi, et cette politique explique comment vos données sont traitées.
     dataCollectionHeading: 'Collecte de données'
     dataCollectionBody: KillerTools ne collecte, ne stocke ni ne transmet aucune donnée personnelle. Tout le traitement des outils se fait entièrement dans votre navigateur. Aucune donnée que vous saisissez dans un outil n'est envoyée à un serveur.
     cookiesHeading: Cookies
@@ -1840,11 +1840,11 @@ pages:
     analyticsIntro: Ce site utilise
     analyticsBody: un outil d'analyse respectueux de la vie privée, pour comprendre les tendances générales d'utilisation telles que les pages vues et les sources de référence. Umami n'utilise pas de cookies, ne suit pas les utilisateurs d'un site à l'autre et ne collecte aucune information personnelle identifiable. Toutes les données sont agrégées et anonymes.
     thirdPartyHeading: Services tiers
-    thirdPartyBody: Certains outils peuvent renvoyer vers des ressources ou de la documentation externes. Nous ne sommes pas responsables des pratiques de confidentialité de ces sites externes.
+    thirdPartyBody: Certains outils peuvent renvoyer vers des ressources ou de la documentation externes. Je ne suis pas responsable des pratiques de confidentialité de ces sites externes.
     androidAppHeading: Application Android
     androidAppBody: L'application Android KillerTools est une enveloppe autour de l'application web. Elle ne demande ni n'accède à aucune permission de l'appareil au-delà de l'accès internet de base. Aucune donnée de l'appareil n'est collectée ni transmise.
     contactHeading: Contact
-    contactBody: Si vous avez des questions sur cette politique de confidentialité, vous pouvez nous contacter à
+    contactBody: Si vous avez des questions sur cette politique de confidentialité, vous pouvez me contacter à
   androidApp:
     heroAlt: Killer Tools pour Android, des utilitaires informatiques pour les techniciens de terrain
     robotAttribution: Le robot Android est reproduit ou modifié à partir d'un travail créé et partagé par Google, utilisé selon les termes de la licence Creative Commons 3.0 Attribution.

@@ -1757,7 +1757,7 @@ components:
   androidBetaBanner:
     announcement: Oznámení o beta verzi pro Android
     title: Killer Tools míří na Android
-    subtitle: Hledáme beta testery, klepnutím se přidáte
+    subtitle: Hledají se beta testeři, klepnutím se přidáte
     dismiss: 'Zavřít'
   saveFile:
     saved: Uloženo do složky Stažené soubory.
@@ -1830,7 +1830,7 @@ pages:
     lastUpdated: 'Naposledy aktualizováno: 4. dubna 2026'
     overviewHeading: 'Přehled'
     overviewIntro: KillerTools
-    overviewBody: je bezplatná sbírka IT nástrojů. Vaše soukromí je pro nás důležité a tyto zásady vysvětlují, jak nakládáme s vašimi údaji.
+    overviewBody: je bezplatná sbírka IT nástrojů. Na vašem soukromí mi záleží a tyto zásady vysvětlují, jak se s vašimi údaji nakládá.
     dataCollectionHeading: 'Sběr údajů'
     dataCollectionBody: KillerTools neshromažďuje, neukládá ani nepředává žádné osobní údaje. Veškeré zpracování probíhá zcela ve vašem prohlížeči. Žádné údaje, které zadáte do některého nástroje, se neodesílají na server.
     cookiesHeading: Cookies
@@ -1839,11 +1839,11 @@ pages:
     analyticsIntro: 'Tento web používá'
     analyticsBody: nástroj analytiky zaměřený na soukromí, k pochopení obecných vzorců používání, jako jsou zobrazení stránek a zdroje odkazů. Umami nepoužívá cookies, nesleduje uživatele napříč weby a neshromažďuje žádné osobně identifikovatelné informace. Všechna data jsou agregovaná a anonymní.
     thirdPartyHeading: 'Služby třetích stran'
-    thirdPartyBody: Některé nástroje mohou odkazovat na externí zdroje nebo dokumentaci. Nejsme odpovědní za postupy ochrany soukromí těch externích stránek.
+    thirdPartyBody: Některé nástroje mohou odkazovat na externí zdroje nebo dokumentaci. Za postupy ochrany soukromí na těchto externích stránkách nenesu odpovědnost.
     androidAppHeading: Aplikace pro Android
     androidAppBody: Android aplikace KillerTools je obal kolem webové aplikace. Nepožaduje ani nevyužívá žádná oprávnění zařízení nad rámec základního přístupu k internetu. Žádná data zařízení nejsou shromažďována ani předávána.
     contactHeading: Kontakt
-    contactBody: Pokud máte dotazy ohledně těchto zásad ochrany osobních údajů, můžete nás kontaktovat na
+    contactBody: Pokud máte dotazy ohledně těchto zásad ochrany osobních údajů, můžete mě kontaktovat na
   androidApp:
     heroAlt: Killer Tools pro Android, IT nástroje pro techniky v terénu
     robotAttribution: Android robot je reprodukován nebo upraven z díla vytvořeného a sdíleného společností Google a používán podle podmínek licence Creative Commons 3.0 Attribution.

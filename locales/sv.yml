@@ -839,7 +839,7 @@ tools:
     title: IPv4-subnätskalkylator
     description: Tolka dina IPv4 CIDR-block och få all information du behöver om ditt subnät.
     ui:
-      invalidAddress: Vi kan inte tolka den här adressen, kontrollera formatet
+      invalidAddress: Den här adressen kan inte tolkas, kontrollera formatet
       netmask: Nätmask
       networkAddress: Nätverksadress
       networkMask: Nätverksmask
@@ -1861,7 +1861,7 @@ pages:
     lastUpdated: 'Senast uppdaterad: 4 april 2026'
     overviewHeading: Översikt
     overviewIntro: Killer Tools
-    overviewBody: är en kostnadsfri samling IT-verktyg. Din integritet är viktig för oss, och den här policyn förklarar hur vi hanterar dina uppgifter.
+    overviewBody: är en kostnadsfri samling IT-verktyg. Din integritet är viktig för mig, och den här policyn förklarar hur dina uppgifter hanteras.
     dataCollectionHeading: Datainsamling
     dataCollectionBody: Killer Tools samlar inte in, lagrar eller överför några personuppgifter. All bearbetning i verktygen sker helt i din webbläsare. Inga uppgifter som du anger i något verktyg skickas till någon server.
     cookiesHeading: Cookies
@@ -1870,11 +1870,11 @@ pages:
     analyticsIntro: Den här webbplatsen använder
     analyticsBody: ett integritetsfokuserat analysverktyg, för att förstå allmänna användningsmönster som sidvisningar och hänvisningskällor. Umami använder inte cookies, spårar inte användare mellan webbplatser och samlar inte in någon personligt identifierbar information. All data är sammanställd och anonym.
     thirdPartyHeading: Tredjepartstjänster
-    thirdPartyBody: Vissa verktyg kan länka till externa resurser eller dokumentation. Vi ansvarar inte för integritetspraxis på dessa externa webbplatser.
+    thirdPartyBody: Vissa verktyg kan länka till externa resurser eller dokumentation. Jag ansvarar inte för integritetspraxis på dessa externa webbplatser.
     androidAppHeading: Android-app
     androidAppBody: Android-appen Killer Tools är ett skal runt webbapplikationen. Den begär eller använder inga enhetsbehörigheter utöver grundläggande internetåtkomst. Ingen enhetsdata samlas in eller överförs.
     contactHeading: Kontakt
-    contactBody: Om du har frågor om den här integritetspolicyn kan du nå oss på
+    contactBody: Om du har frågor om den här integritetspolicyn kan du nå mig på
   androidApp:
     heroAlt: Killer Tools för Android, IT-verktyg för fälttekniker
     robotAttribution: Android-roboten är återgiven eller modifierad från verk som skapats och delats av Google och används enligt villkoren i Creative Commons 3.0 Attribution License.

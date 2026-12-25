@@ -1,7 +1,7 @@
 metadata:
   homeTitle: Killer Tools - Przydatne narzędzia online dla programistów i specjalistów IT
   homeDescription: Bezpłatny zbiór przydatnych narzędzi online o otwartym kodzie źródłowym dla programistów, administratorów i specjalistów IT. Konwertery, generatory, narzędzia sieciowe i nie tylko. Bez reklam i bez śledzenia.
-  aboutTitle: O nas - Killer Tools
+  aboutTitle: O projekcie - Killer Tools
   aboutDescription: "O Killer Tools: bezpłatny zbiór przydatnych narzędzi online o otwartym kodzie źródłowym dla programistów, administratorów i specjalistów IT."
   androidTitle: Aplikacja na Androida - Killer Tools
   androidDescription: "Killer Tools na Androida: cały zestaw narzędzi z killertools.net jako aplikacja. Obecnie w zamkniętej wersji beta w Google Play, potrzebni testerzy."
@@ -1861,7 +1861,7 @@ pages:
     lastUpdated: 'Ostatnia aktualizacja: 4 kwietnia 2026'
     overviewHeading: Przegląd
     overviewIntro: Killer Tools
-    overviewBody: to darmowy zestaw narzędzi IT. Twoja prywatność jest dla nas ważna, a niniejsza polityka wyjaśnia, jak przetwarzamy Twoje dane.
+    overviewBody: to darmowy zestaw narzędzi IT. Twoja prywatność jest dla mnie ważna, a niniejsza polityka wyjaśnia, jak przetwarzane są Twoje dane.
     dataCollectionHeading: Zbieranie danych
     dataCollectionBody: Killer Tools nie zbiera, nie przechowuje ani nie przesyła żadnych danych osobowych. Całe przetwarzanie narzędzi odbywa się wyłącznie w Twojej przeglądarce. Żadne dane wprowadzone w narzędziu nie są wysyłane na żaden serwer.
     cookiesHeading: Pliki cookie
@@ -1870,11 +1870,11 @@ pages:
     analyticsIntro: Ta strona używa
     analyticsBody: narzędzia analitycznego dbającego o prywatność, aby zrozumieć ogólne wzorce użytkowania, takie jak wyświetlenia stron i źródła odesłań. Umami nie używa plików cookie, nie śledzi użytkowników między witrynami i nie zbiera żadnych danych umożliwiających identyfikację. Wszystkie dane są zagregowane i anonimowe.
     thirdPartyHeading: Usługi stron trzecich
-    thirdPartyBody: Niektóre narzędzia mogą prowadzić do zewnętrznych zasobów lub dokumentacji. Nie odpowiadamy za praktyki prywatności tych zewnętrznych witryn.
+    thirdPartyBody: Niektóre narzędzia mogą prowadzić do zewnętrznych zasobów lub dokumentacji. Nie odpowiadam za praktyki prywatności tych zewnętrznych witryn.
     androidAppHeading: Aplikacja na Androida
     androidAppBody: Aplikacja Killer Tools na Androida jest nakładką na aplikację internetową. Nie żąda ani nie uzyskuje dostępu do żadnych uprawnień urządzenia poza podstawowym dostępem do internetu. Żadne dane urządzenia nie są zbierane ani przesyłane.
     contactHeading: Kontakt
-    contactBody: Jeśli masz pytania dotyczące tej polityki prywatności, możesz się z nami skontaktować pod adresem
+    contactBody: Jeśli masz pytania dotyczące tej polityki prywatności, możesz się ze mną skontaktować pod adresem
   androidApp:
     heroAlt: Killer Tools na Androida, narzędzia IT dla techników terenowych
     robotAttribution: Robot Android jest odtworzony lub zmodyfikowany na podstawie pracy stworzonej i udostępnionej przez Google, wykorzystywanej zgodnie z warunkami opisanymi w licencji Creative Commons 3.0 Attribution.

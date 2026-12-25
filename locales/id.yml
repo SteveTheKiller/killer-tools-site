@@ -839,7 +839,7 @@ tools:
     title: Kalkulator subnet IPv4
     description: Uraikan blok CIDR IPv4 Anda dan dapatkan semua info yang Anda butuhkan tentang subnet Anda.
     ui:
-      invalidAddress: Kami tidak dapat menguraikan alamat ini, periksa formatnya
+      invalidAddress: Alamat ini tidak dapat diuraikan, periksa formatnya
       netmask: Netmask
       networkAddress: Alamat jaringan
       networkMask: Mask jaringan
@@ -1861,7 +1861,7 @@ pages:
     lastUpdated: 'Terakhir diperbarui: 4 April 2026'
     overviewHeading: Ikhtisar
     overviewIntro: Killer Tools
-    overviewBody: adalah kumpulan utilitas IT yang gratis. Privasi Anda penting bagi kami, dan kebijakan ini menjelaskan cara kami menangani data Anda.
+    overviewBody: adalah kumpulan utilitas IT yang gratis. Privasi Anda penting bagi saya, dan kebijakan ini menjelaskan cara data Anda ditangani.
     dataCollectionHeading: Pengumpulan Data
     dataCollectionBody: Killer Tools tidak mengumpulkan, menyimpan, atau mengirimkan data pribadi apa pun. Seluruh pemrosesan alat berlangsung sepenuhnya di browser Anda. Tidak ada data yang Anda masukkan ke alat mana pun yang dikirim ke server mana pun.
     cookiesHeading: Cookie
@@ -1870,11 +1870,11 @@ pages:
     analyticsIntro: Situs ini menggunakan
     analyticsBody: alat analitik yang mengutamakan privasi, untuk memahami pola penggunaan secara umum seperti tampilan halaman dan sumber rujukan. Umami tidak menggunakan cookie, tidak melacak pengguna lintas situs, dan tidak mengumpulkan informasi apa pun yang dapat mengidentifikasi pribadi. Seluruh data bersifat agregat dan anonim.
     thirdPartyHeading: Layanan Pihak Ketiga
-    thirdPartyBody: Beberapa alat mungkin menautkan ke sumber daya atau dokumentasi eksternal. Kami tidak bertanggung jawab atas praktik privasi situs-situs eksternal tersebut.
+    thirdPartyBody: Beberapa alat mungkin menautkan ke sumber daya atau dokumentasi eksternal. Saya tidak bertanggung jawab atas praktik privasi situs-situs eksternal tersebut.
     androidAppHeading: Aplikasi Android
     androidAppBody: Aplikasi Android Killer Tools adalah pembungkus dari aplikasi web. Aplikasi ini tidak meminta atau mengakses izin perangkat apa pun di luar akses internet dasar. Tidak ada data perangkat yang dikumpulkan atau dikirimkan.
     contactHeading: Kontak
-    contactBody: Jika Anda memiliki pertanyaan tentang kebijakan privasi ini, Anda dapat menghubungi kami di
+    contactBody: Jika Anda memiliki pertanyaan tentang kebijakan privasi ini, Anda dapat menghubungi saya di
   androidApp:
     heroAlt: Killer Tools untuk Android, utilitas IT untuk teknisi lapangan
     robotAttribution: Robot Android direproduksi atau dimodifikasi dari karya yang dibuat dan dibagikan oleh Google dan digunakan sesuai ketentuan yang dijelaskan dalam Lisensi Atribusi Creative Commons 3.0.

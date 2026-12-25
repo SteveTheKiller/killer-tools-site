@@ -333,7 +333,7 @@ tools:
       mixDeveloper: razvijalec
       mixWater: voda
       noDataWarning: Ni podatkov za {film} + {developer}. Osnovni čas vnesite ročno.
-      pushPullEstimate: Časi podaljšanega in skrajšanega razvijanja so ocenjeni. Priporočamo poskusni film.
+      pushPullEstimate: Časi podaljšanega in skrajšanega razvijanja so ocenjeni. Priporočljiv je poskusni film.
       sourceNote: Osnovni časi so povzeti po zbirki Massive Dev Chart in podatkih proizvajalcev.
       processTimer: ČASOVNIK POSTOPKA
       devComplete: Razvijanje je končano
@@ -1757,7 +1757,7 @@ components:
   androidBetaBanner:
     announcement: Obvestilo o beta različici za Android
     title: Killer Tools prihaja na Android
-    subtitle: Iščemo preizkuševalce beta različice. Tapnite za pridružitev
+    subtitle: Iščem preizkuševalce beta različice. Tapnite za pridružitev
     dismiss: Opusti
   saveFile:
     saved: Shranjeno v mapo Prenosi.
@@ -1861,7 +1861,7 @@ pages:
     lastUpdated: "Nazadnje posodobljeno: 4. aprila 2026"
     overviewHeading: Pregled
     overviewIntro: Killer Tools
-    overviewBody: je brezplačna zbirka orodij za IT. Vaša zasebnost nam je pomembna, ta pravilnik pa pojasnjuje, kako ravnamo z vašimi podatki.
+    overviewBody: je brezplačna zbirka orodij za IT. Vaša zasebnost mi je pomembna, ta pravilnik pa pojasnjuje, kako se ravna z vašimi podatki.
     dataCollectionHeading: Zbiranje podatkov
     dataCollectionBody: Killer Tools ne zbira, shranjuje ali prenaša osebnih podatkov. Vsa obdelava orodij poteka v celoti v vašem brskalniku. Nobeni podatki, ki jih vnesete v orodja, niso poslani strežniku.
     cookiesHeading: Piškotki
@@ -1870,11 +1870,11 @@ pages:
     analyticsIntro: To spletno mesto uporablja
     analyticsBody: analitično orodje, osredotočeno na zasebnost, za razumevanje splošnih vzorcev uporabe, kot so ogledi strani in viri obiskov. Umami ne uporablja piškotkov, uporabnikom ne sledi med spletnimi mesti in ne zbira podatkov, ki bi omogočali osebno prepoznavo. Vsi podatki so združeni in anonimni.
     thirdPartyHeading: Storitve drugih ponudnikov
-    thirdPartyBody: Nekatera orodja lahko vsebujejo povezave do zunanjih virov ali dokumentacije. Za ravnanje teh zunanjih mest z zasebnostjo ne odgovarjamo.
+    thirdPartyBody: Nekatera orodja lahko vsebujejo povezave do zunanjih virov ali dokumentacije. Za ravnanje teh zunanjih mest z zasebnostjo ne odgovarjam.
     androidAppHeading: Aplikacija za Android
     androidAppBody: Aplikacija Killer Tools za Android je ovoj spletne aplikacije. Ne zahteva ali uporablja dovoljenj naprave razen osnovnega dostopa do interneta. Podatki o napravi se ne zbirajo ali prenašajo.
     contactHeading: Stik
-    contactBody: Če imate vprašanja o tem pravilniku o zasebnosti, nam pišite na
+    contactBody: Če imate vprašanja o tem pravilniku o zasebnosti, mi pišite na
   androidApp:
     heroAlt: Killer Tools za Android, orodja IT za terenske tehnike
     robotAttribution: Robot Android je reproduciran ali prilagojen iz dela, ki ga je ustvaril in delil Google, ter uporabljen skladno s pogoji licence Creative Commons 3.0 Priznanje avtorstva.
@@ -1883,7 +1883,7 @@ pages:
     introBody2: Enaka pravila kot na spletnem mestu. Kar vnesete, ostane v vaši napravi, razen pri nekaj orodjih, ki morajo poizvedovati pri zunanji storitvi. Brez računa. Če vam na terenu prihrani en servisni postopek, je opravila svoje delo.
     betaStatusPrefix: Aplikacija je trenutno v fazi
     betaStatusStrong: zaprtega beta preizkusa v Googlu Play
-    betaStatusSuffix: ", in tu potrebujemo vas."
+    betaStatusSuffix: ", in tu pridete na vrsto vi."
     joinBetaHeading: Pridružite se beta preizkusu
     joinBetaIntroPrefix: Google zahteva
     joinBetaIntroStrong: 12 preizkuševalcev z aplikacijo, nameščeno 14 zaporednih dni

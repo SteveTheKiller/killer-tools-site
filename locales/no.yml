@@ -1,7 +1,7 @@
 metadata:
   homeTitle: Killer Tools - Praktiske nettverktøy for utviklere og IT-folk
   homeDescription: En gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk. Konverterere, generatorer, nettverksverktøy og mer. Ingen reklame, ingen sporing.
-  aboutTitle: Om oss - Killer Tools
+  aboutTitle: Om - Killer Tools
   aboutDescription: "Om Killer Tools: en gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk."
   androidTitle: Android-app - Killer Tools
   androidDescription: "Killer Tools for Android: hele verktøykassen fra killertools.net som en app. Foreløpig i lukket beta på Google Play, og testere trengs."
@@ -21,7 +21,7 @@ home:
   buyMeACoffee: Kjøp en kaffe til meg
   follow:
     title: 'Liker du killer-tools?'
-    p1: Gi oss en stjerne på
+    p1: Gi meg en stjerne på
     githubRepository: 'StevetheKiller GitHub-depotet'
     p2: eller følg oss på
     twitterXAccount: IT-Tools sin X konto
@@ -1865,7 +1865,7 @@ pages:
     lastUpdated: 'Sist oppdatert: 4. april 2026'
     overviewHeading: Oversikt
     overviewIntro: Killer Tools
-    overviewBody: er en gratis samling IT-verktøy. Personvernet ditt er viktig for oss, og denne erklæringen forklarer hvordan vi behandler dataene dine.
+    overviewBody: er en gratis samling IT-verktøy. Personvernet ditt er viktig for meg, og denne erklæringen forklarer hvordan dataene dine behandles.
     dataCollectionHeading: Datainnsamling
     dataCollectionBody: Killer Tools samler ikke inn, lagrer eller overfører noen personopplysninger. All verktøybehandling skjer utelukkende i nettleseren din. Ingen data du skriver inn i et verktøy sendes til noen server.
     cookiesHeading: Informasjonskapsler
@@ -1874,11 +1874,11 @@ pages:
     analyticsIntro: Dette nettstedet bruker
     analyticsBody: et personvernvennlig analyseverktøy for å forstå generelle bruksmønstre som sidevisninger og henvisningskilder. Umami bruker ikke informasjonskapsler, sporer ikke brukere på tvers av nettsteder og samler ikke inn personidentifiserbar informasjon. Alle data er aggregert og anonyme.
     thirdPartyHeading: Tredjepartstjenester
-    thirdPartyBody: Enkelte verktøy kan lenke til eksterne ressurser eller dokumentasjon. Vi er ikke ansvarlige for personvernpraksisen til disse eksterne nettstedene.
+    thirdPartyBody: Enkelte verktøy kan lenke til eksterne ressurser eller dokumentasjon. Jeg er ikke ansvarlig for personvernpraksisen til disse eksterne nettstedene.
     androidAppHeading: Android-app
     androidAppBody: Killer Tools-appen for Android er en innpakning rundt webapplikasjonen. Den ber ikke om eller får tilgang til noen enhetstillatelser utover grunnleggende internettilgang. Ingen enhetsdata samles inn eller overføres.
     contactHeading: Kontakt
-    contactBody: Hvis du har spørsmål om denne personvernerklæringen, kan du kontakte oss på
+    contactBody: Hvis du har spørsmål om denne personvernerklæringen, kan du kontakte meg på
   androidApp:
     heroAlt: Killer Tools for Android, IT-verktøy for felttekniker
     robotAttribution: Android-roboten er gjengitt eller endret fra arbeid skapt og delt av Google, og brukt i henhold til vilkårene beskrevet i Creative Commons 3.0 Attribution License.

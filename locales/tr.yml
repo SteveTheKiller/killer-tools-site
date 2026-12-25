@@ -1861,7 +1861,7 @@ pages:
     lastUpdated: 'Son güncelleme: 4 Nisan 2026'
     overviewHeading: Genel Bakış
     overviewIntro: Killer Tools
-    overviewBody: ücretsiz bir BT yardımcı araçları koleksiyonudur. Gizliliğiniz bizim için önemlidir ve bu politika verilerinizi nasıl işlediğimizi açıklar.
+    overviewBody: ücretsiz bir BT yardımcı araçları koleksiyonudur. Gizliliğiniz benim için önemlidir ve bu politika verilerinizin nasıl işlendiğini açıklar.
     dataCollectionHeading: Veri Toplama
     dataCollectionBody: Killer Tools hiçbir kişisel veriyi toplamaz, saklamaz veya iletmez. Tüm araç işlemleri tamamen tarayıcınızda gerçekleşir. Herhangi bir araca girdiğiniz veriler hiçbir sunucuya gönderilmez.
     cookiesHeading: Çerezler
@@ -1870,11 +1870,11 @@ pages:
     analyticsIntro: Bu site
     analyticsBody: sayfa görüntüleme ve yönlendirme kaynakları gibi genel kullanım eğilimlerini anlamak için gizlilik odaklı bir analitik aracı kullanır. Umami çerez kullanmaz, kullanıcıları siteler arasında takip etmez ve herhangi bir kişisel olarak tanımlanabilir bilgi toplamaz. Tüm veriler toplu ve anonimdir.
     thirdPartyHeading: Üçüncü Taraf Hizmetler
-    thirdPartyBody: Bazı araçlar harici kaynaklara veya belgelere bağlantı verebilir. Bu harici sitelerin gizlilik uygulamalarından sorumlu değiliz.
+    thirdPartyBody: Bazı araçlar harici kaynaklara veya belgelere bağlantı verebilir. Bu harici sitelerin gizlilik uygulamalarından sorumlu değilim.
     androidAppHeading: Android Uygulaması
     androidAppBody: Killer Tools Android uygulaması, web uygulamasının bir sarmalayıcısıdır. Temel internet erişimi dışında herhangi bir cihaz izni istemez veya kullanmaz. Hiçbir cihaz verisi toplanmaz veya iletilmez.
     contactHeading: İletişim
-    contactBody: 'Bu gizlilik politikasıyla ilgili sorularınız varsa bize şu adresten ulaşabilirsiniz:'
+    contactBody: 'Bu gizlilik politikasıyla ilgili sorularınız varsa bana şu adresten ulaşabilirsiniz:'
   androidApp:
     heroAlt: Android için Killer Tools, saha teknisyenleri için BT yardımcı araçları
     robotAttribution: Android robotu, Google tarafından oluşturulup paylaşılan çalışmadan üretilmiş veya değiştirilmiştir ve Creative Commons 3.0 Attribution Lisansı'nda açıklanan koşullara göre kullanılmaktadır.

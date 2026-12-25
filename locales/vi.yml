@@ -21,7 +21,7 @@ home:
   buyMeACoffee: Ủng hộ tác giả
   follow:
     title: 'Bạn thích killer-tools?'
-    p1: Hãy cho chúng tôi một ngôi sao trên
+    p1: Hãy cho tôi một ngôi sao trên
     githubRepository: 'Kho GitHub StevetheKiller'
     p2: hoặc theo dõi chúng tôi trên
     twitterXAccount: Tài khoản X IT-Tools
@@ -1865,7 +1865,7 @@ pages:
     lastUpdated: 'Cập nhật lần cuối: 4 tháng 4, 2026'
     overviewHeading: Tổng quan
     overviewIntro: Killer Tools
-    overviewBody: là một bộ công cụ IT miễn phí. Quyền riêng tư của bạn rất quan trọng với chúng tôi, và chính sách này giải thích cách chúng tôi xử lý dữ liệu của bạn.
+    overviewBody: là một bộ công cụ IT miễn phí. Quyền riêng tư của bạn rất quan trọng với tôi, và chính sách này giải thích cách dữ liệu của bạn được xử lý.
     dataCollectionHeading: Thu thập dữ liệu
     dataCollectionBody: Killer Tools không thu thập, lưu trữ hay truyền tải bất kỳ dữ liệu cá nhân nào. Mọi xử lý công cụ đều diễn ra hoàn toàn trong trình duyệt của bạn. Không có dữ liệu nào bạn nhập vào công cụ được gửi đến máy chủ nào.
     cookiesHeading: Cookie
@@ -1874,11 +1874,11 @@ pages:
     analyticsIntro: Trang web này sử dụng
     analyticsBody: một công cụ phân tích chú trọng quyền riêng tư, để hiểu các xu hướng sử dụng chung như lượt xem trang và nguồn giới thiệu. Umami không dùng cookie, không theo dõi người dùng qua các trang web, và không thu thập bất kỳ thông tin nhận dạng cá nhân nào. Mọi dữ liệu đều được tổng hợp và ẩn danh.
     thirdPartyHeading: Dịch vụ bên thứ ba
-    thirdPartyBody: Một số công cụ có thể liên kết đến tài nguyên hoặc tài liệu bên ngoài. Chúng tôi không chịu trách nhiệm về chính sách bảo mật của các trang web bên ngoài đó.
+    thirdPartyBody: Một số công cụ có thể liên kết đến tài nguyên hoặc tài liệu bên ngoài. Tôi không chịu trách nhiệm về chính sách bảo mật của các trang web bên ngoài đó.
     androidAppHeading: Ứng dụng Android
     androidAppBody: Ứng dụng Android của Killer Tools là một lớp bọc quanh ứng dụng web. Nó không yêu cầu hay truy cập bất kỳ quyền thiết bị nào ngoài quyền truy cập internet cơ bản. Không có dữ liệu thiết bị nào được thu thập hay truyền đi.
     contactHeading: Liên hệ
-    contactBody: Nếu bạn có thắc mắc về chính sách bảo mật này, bạn có thể liên hệ với chúng tôi tại
+    contactBody: Nếu bạn có thắc mắc về chính sách bảo mật này, bạn có thể liên hệ với tôi tại
   androidApp:
     heroAlt: Killer Tools cho Android, công cụ CNTT cho kỹ thuật viên hiện trường
     robotAttribution: Robot Android được tái tạo hoặc chỉnh sửa từ tác phẩm do Google tạo ra và chia sẻ, sử dụng theo các điều khoản mô tả trong Giấy phép Creative Commons 3.0 Attribution.

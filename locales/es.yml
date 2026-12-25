@@ -21,7 +21,7 @@ home:
   buyMeACoffee: Buy me a coffee
   follow:
     title: '¿Te gusta killer-tools?'
-    p1: Danos una estrella en
+    p1: Dame una estrella en
     githubRepository: Repositorio de StevetheKiller en GitHub
     p2: o síguenos en
     twitterXAccount: Cuenta de X de IT-Tools
@@ -1834,7 +1834,7 @@ pages:
     lastUpdated: 'Última actualización: 4 de abril de 2026'
     overviewHeading: Resumen
     overviewIntro: KillerTools
-    overviewBody: es una colección gratuita de herramientas de TI. Tu privacidad es importante para nosotros, y esta política explica cómo tratamos tus datos.
+    overviewBody: es una colección gratuita de herramientas de TI. Tu privacidad es importante para mí, y esta política explica cómo se tratan tus datos.
     dataCollectionHeading: 'Recopilación de datos'
     dataCollectionBody: KillerTools no recopila, almacena ni transmite ningún dato personal. Todo el procesamiento de las herramientas ocurre por completo en tu navegador. Ningún dato que introduzcas en una herramienta se envía a ningún servidor.
     cookiesHeading: Cookies
@@ -1843,11 +1843,11 @@ pages:
     analyticsIntro: Este sitio utiliza
     analyticsBody: una herramienta de analítica centrada en la privacidad, para entender patrones generales de uso como visitas a páginas y fuentes de referencia. Umami no utiliza cookies, no rastrea usuarios entre sitios y no recopila ninguna información identificable. Todos los datos están agregados y son anónimos.
     thirdPartyHeading: Servicios de terceros
-    thirdPartyBody: Algunas herramientas pueden enlazar a recursos o documentación externa. No somos responsables de las prácticas de privacidad de esos sitios externos.
+    thirdPartyBody: Algunas herramientas pueden enlazar a recursos o documentación externa. No soy responsable de las prácticas de privacidad de esos sitios externos.
     androidAppHeading: 'Aplicación Android'
     androidAppBody: La aplicación Android de KillerTools es un envoltorio de la aplicación web. No solicita ni accede a ningún permiso del dispositivo más allá del acceso básico a internet. No se recopila ni transmite ningún dato del dispositivo.
     contactHeading: Contacto
-    contactBody: Si tienes preguntas sobre esta política de privacidad, puedes contactarnos en
+    contactBody: Si tienes preguntas sobre esta política de privacidad, puedes contactarme en
   androidApp:
     heroAlt: Killer Tools para Android, herramientas de TI para técnicos de campo
     robotAttribution: El robot de Android se reproduce o modifica a partir de un trabajo creado y compartido por Google, y se usa según los términos descritos en la Creative Commons 3.0 Attribution License.

@@ -20,8 +20,8 @@ home:
   support: 支持 IT 工具开发
   buyMeACoffee: 赞助
   follow:
-    title: 关注我们
-    p1: 给我们 Star
+    title: 喜欢 killer-tools 吗？
+    p1: 给我 Star：
     githubRepository: GitHub 仓库
     p2: 关注我们的
     twitterXAccount: IT-Tools X 账号
@@ -1860,7 +1860,7 @@ pages:
     lastUpdated: 最后更新：2026年4月4日
     overviewHeading: 概述
     overviewIntro: Killer Tools
-    overviewBody: 是一套免费的IT实用工具集合。您的隐私对我们很重要，本政策说明我们如何处理您的数据。
+    overviewBody: 是一套免费的IT实用工具集合。您的隐私对我很重要，本政策说明您的数据如何处理。
     dataCollectionHeading: 数据收集
     dataCollectionBody: Killer Tools 不会收集、存储或传输任何个人数据。所有工具处理都完全在您的浏览器中进行。您在任何工具中输入的数据都不会发送到任何服务器。
     cookiesHeading: Cookie
@@ -1869,11 +1869,11 @@ pages:
     analyticsIntro: 本网站使用
     analyticsBody: 一款注重隐私的分析工具，用于了解页面浏览量和引荐来源等总体使用趋势。Umami 不使用 Cookie，不跨网站跟踪用户，也不收集任何可识别个人身份的信息。所有数据都是汇总且匿名的。
     thirdPartyHeading: 第三方服务
-    thirdPartyBody: 部分工具可能链接到外部资源或文档。对于这些外部网站的隐私做法，我们不承担责任。
+    thirdPartyBody: 部分工具可能链接到外部资源或文档。对于这些外部网站的隐私做法，我不承担责任。
     androidAppHeading: Android 应用
     androidAppBody: Killer Tools 的 Android 应用是网页应用的封装版本。除基本的网络访问权限外，它不会请求或使用任何设备权限。不会收集或传输任何设备数据。
     contactHeading: 联系方式
-    contactBody: 如果您对本隐私政策有任何疑问，可通过以下方式联系我们：
+    contactBody: 如果您对本隐私政策有任何疑问，可通过以下方式联系我：
   androidApp:
     heroAlt: Killer Tools for Android，面向现场技术人员的 IT 实用工具
     robotAttribution: Android 机器人图案改编或复制自 Google 创作并分享的作品，依照知识共享 3.0 署名许可协议的条款使用。

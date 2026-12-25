@@ -1865,7 +1865,7 @@ pages:
     lastUpdated: 'Última atualização: 4 de abril de 2026'
     overviewHeading: Visão geral
     overviewIntro: Killer Tools
-    overviewBody: é uma coleção gratuita de ferramentas de TI. Sua privacidade é importante para nós, e esta política explica como tratamos seus dados.
+    overviewBody: é uma coleção gratuita de ferramentas de TI. Sua privacidade é importante para mim, e esta política explica como seus dados são tratados.
     dataCollectionHeading: Coleta de dados
     dataCollectionBody: O Killer Tools não coleta, armazena ou transmite nenhum dado pessoal. Todo o processamento das ferramentas acontece inteiramente no seu navegador. Nenhum dado inserido em uma ferramenta é enviado a um servidor.
     cookiesHeading: Cookies
@@ -1874,11 +1874,11 @@ pages:
     analyticsIntro: Este site usa
     analyticsBody: uma ferramenta de análise focada em privacidade, para entender padrões gerais de uso, como visualizações de página e origens de referência. O Umami não usa cookies, não rastreia usuários entre sites e não coleta nenhuma informação pessoal identificável. Todos os dados são agregados e anônimos.
     thirdPartyHeading: Serviços de terceiros
-    thirdPartyBody: Algumas ferramentas podem linkar para recursos externos ou documentação. Não somos responsáveis pelas práticas de privacidade desses sites externos.
+    thirdPartyBody: Algumas ferramentas podem linkar para recursos externos ou documentação. Não sou responsável pelas práticas de privacidade desses sites externos.
     androidAppHeading: App para Android
     androidAppBody: O app Killer Tools para Android é um invólucro em torno da aplicação web. Ele não solicita nem acessa nenhuma permissão do dispositivo além do acesso básico à internet. Nenhum dado do dispositivo é coletado ou transmitido.
     contactHeading: Contato
-    contactBody: Se você tiver dúvidas sobre esta política de privacidade, pode entrar em contato conosco em
+    contactBody: Se você tiver dúvidas sobre esta política de privacidade, pode entrar em contato comigo em
   androidApp:
     heroAlt: Killer Tools para Android, ferramentas de TI para técnicos de campo
     robotAttribution: O robô Android é reproduzido ou modificado a partir de um trabalho criado e compartilhado pelo Google, usado de acordo com os termos descritos na licença Creative Commons 3.0 Attribution.

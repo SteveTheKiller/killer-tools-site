@@ -839,7 +839,7 @@ tools:
     title: IPv4 subnet calculator
     description: Parse your IPv4 CIDR blocks and get all the info you need about your subnet.
     ui:
-      invalidAddress: We cannot parse this address, check the format
+      invalidAddress: This address can't be read, check the format
       netmask: Netmask
       networkAddress: Network address
       networkMask: Network mask
@@ -1861,7 +1861,7 @@ pages:
     lastUpdated: 'Last updated: April 4, 2026'
     overviewHeading: Overview
     overviewIntro: Killer Tools
-    overviewBody: is a free collection of IT utility tools. Your privacy is important to us, and this policy explains how we handle your data.
+    overviewBody: is a free collection of IT utility tools. Your privacy matters to me, and this policy explains how your data is handled.
     dataCollectionHeading: Data Collection
     dataCollectionBody: Killer Tools does not collect, store, or transmit any personal data. All tool processing happens entirely in your browser. No data you enter into any tool is sent to any server.
     cookiesHeading: Cookies
@@ -1870,11 +1870,11 @@ pages:
     analyticsIntro: This site uses
     analyticsBody: a privacy-focused analytics tool, to understand general usage patterns such as page views and referral sources. Umami does not use cookies, does not track users across sites, and does not collect any personally identifiable information. All data is aggregated and anonymous.
     thirdPartyHeading: Third-Party Services
-    thirdPartyBody: Some tools may link to external resources or documentation. We are not responsible for the privacy practices of those external sites.
+    thirdPartyBody: Some tools may link to external resources or documentation. I'm not responsible for the privacy practices of those external sites.
     androidAppHeading: Android App
     androidAppBody: The Killer Tools Android app is a wrapper around the web application. It does not request or access any device permissions beyond basic internet access. No device data is collected or transmitted.
     contactHeading: Contact
-    contactBody: If you have questions about this privacy policy, you can reach us at
+    contactBody: If you have questions about this privacy policy, you can reach me at
   androidApp:
     heroAlt: Killer Tools for Android, IT utility tools for field technicians
     robotAttribution: The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
