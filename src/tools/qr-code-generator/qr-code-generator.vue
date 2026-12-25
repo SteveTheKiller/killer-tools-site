@@ -2,7 +2,9 @@
 import type { QRCodeErrorCorrectionLevel } from 'qrcode';
 import type { EAPMethod, EAPPhase2Method, WifiEncryption } from './useQRCode';
 import { computed, ref } from 'vue';
+import SaveFileNote from '@/components/SaveFileNote.vue';
 import { useDownloadFileFromBase64Refs } from '@/composable/downloadBase64';
+import { pictureToolbar, useSaveFile } from '@/composable/saveFile';
 import { useStyleStore } from '@/stores/style.store';
 import { buildWifiQRText, EAPMethods, EAPPhase2Methods, useQRCode } from './useQRCode';
 
@@ -91,6 +93,8 @@ const { download } = useDownloadFileFromBase64Refs({
   source: qrcode,
   filename: downloadFilename,
 });
+const { canSaveFiles } = useSaveFile();
+const renderToolbar = pictureToolbar(download);
 
 function applyTheme(fg: string, bg: string) {
   foreground.value = fg;
@@ -311,7 +315,7 @@ const caption = computed(() => {
       <!-- RIGHT: QR preview -->
       <div class="qrg-col qrg-right">
         <div v-if="qrcode" class="qr-frame" :style="{ background }">
-          <n-image :src="qrcode" class="qr-image" />
+          <n-image :src="qrcode" class="qr-image" :render-toolbar="renderToolbar" />
         </div>
         <div v-else class="qr-frame qr-frame-empty">
           <span class="qr-empty-hint">
@@ -321,9 +325,10 @@ const caption = computed(() => {
         <div v-if="qrcode" class="qr-caption">
           {{ caption }}
         </div>
-        <button v-if="qrcode" type="button" class="qrg-pill qrg-pill-active qr-download" @click="download">
+        <button v-if="qrcode && canSaveFiles" type="button" class="qrg-pill qrg-pill-active qr-download" @click="download">
           {{ t('tools.qr-code-generator.ui.downloadPng') }}
         </button>
+        <SaveFileNote v-if="qrcode && !canSaveFiles" />
       </div>
     </div>
   </div>

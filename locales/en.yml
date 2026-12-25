@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools is coming to Android
     subtitle: Beta testers needed - tap to join
     dismiss: Dismiss
+  saveFile:
+    saved: Saved to your Downloads folder.
+    failed: The file couldn't be saved.
+    notInApp: This version of the Android app can't save files. Open killertools.net in your browser to download this.
   formatTransformer:
     input: Input
     inputPlaceholder: Input...

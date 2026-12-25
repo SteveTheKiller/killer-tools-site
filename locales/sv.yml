@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools kommer till Android
     subtitle: Betatestare behövs, tryck för att gå med
     dismiss: Stäng
+  saveFile:
+    saved: Sparat i mappen Nedladdningar.
+    failed: Filen kunde inte sparas.
+    notInApp: Den här versionen av Android-appen kan inte spara filer. Öppna killertools.net i webbläsaren för att ladda ner filen.
   formatTransformer:
     input: Indata
     inputPlaceholder: Indata...

@@ -1790,6 +1790,10 @@ components:
     title: Killer Tools Android-ке келеді
     subtitle: Бета тестерлер қажет - қосылу үшін түртіңіз
     dismiss: Жабу
+  saveFile:
+    saved: Жүктеп алулар қалтасына сақталды.
+    failed: Файлды сақтау мүмкін болмады.
+    notInApp: Android қолданбасының бұл нұсқасы файлдарды сақтай алмайды. Файлды жүктеп алу үшін killertools.net сайтын браузерде ашыңыз.
   formatTransformer:
     input: Кіріс
     inputPlaceholder: Кіріс...

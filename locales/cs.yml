@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools míří na Android
     subtitle: Hledáme beta testery, klepnutím se přidáte
     dismiss: 'Zavřít'
+  saveFile:
+    saved: Uloženo do složky Stažené soubory.
+    failed: Soubor se nepodařilo uložit.
+    notInApp: Tato verze aplikace pro Android neumí ukládat soubory. Chcete-li soubor stáhnout, otevřete killertools.net v prohlížeči.
   formatTransformer:
     input: Vstup
     inputPlaceholder: Vstup...

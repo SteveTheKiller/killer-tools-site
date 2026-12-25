@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools מגיע ל-Android
     subtitle: מחפשים בודקי בטא - הקישו כדי להצטרף
     dismiss: סגירה
+  saveFile:
+    saved: נשמר בתיקיית ההורדות.
+    failed: לא ניתן היה לשמור את הקובץ.
+    notInApp: הגרסה הזו של יישום Android אינה יכולה לשמור קבצים. פתחו את killertools.net בדפדפן כדי להוריד את הקובץ.
   formatTransformer:
     input: קלט
     inputPlaceholder: קלט...

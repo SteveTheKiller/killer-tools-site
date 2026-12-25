@@ -1759,6 +1759,10 @@ components:
     title: A Killer Tools hamarosan Androidon is elérhető
     subtitle: Beta tesztereket keresünk, koppints a csatlakozáshoz
     dismiss: 'Bezárás'
+  saveFile:
+    saved: Mentve a Letöltések mappába.
+    failed: A fájlt nem sikerült menteni.
+    notInApp: Az Android alkalmazás ezen verziója nem tud fájlokat menteni. A letöltéshez nyissa meg a killertools.net oldalt a böngészőjében.
   formatTransformer:
     input: Bemenet
     inputPlaceholder: Bemenet...

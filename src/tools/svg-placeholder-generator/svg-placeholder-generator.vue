@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import SaveFileNote from '@/components/SaveFileNote.vue';
 import TextareaCopyable from '@/components/TextareaCopyable.vue';
 import { useCopy } from '@/composable/copy';
 import { useDownloadFileFromBase64 } from '@/composable/downloadBase64';
+import { useSaveFile } from '@/composable/saveFile';
 import { textToBase64 } from '@/utils/base64';
 import { buildSvgPlaceholder } from './svg-placeholder-generator.service';
 
@@ -30,6 +32,7 @@ const base64 = computed(() => `data:image/svg+xml;base64,${textToBase64(svgStrin
 const { copy: copySVG } = useCopy({ source: svgString });
 const { copy: copyBase64 } = useCopy({ source: base64 });
 const { download } = useDownloadFileFromBase64({ source: base64 });
+const { canSaveFiles } = useSaveFile();
 </script>
 
 <template>
@@ -137,10 +140,11 @@ const { download } = useDownloadFileFromBase64({ source: base64 });
         <button class="sp-btn" @click="copyBase64()">
           {{ t('tools.svg-placeholder-generator.ui.copyBase64Button') }}
         </button>
-        <button class="sp-btn sp-btn-accent" @click="download()">
+        <button v-if="canSaveFiles" class="sp-btn sp-btn-accent" @click="download()">
           {{ t('tools.svg-placeholder-generator.ui.downloadSvgButton') }}
         </button>
       </div>
+      <SaveFileNote v-if="!canSaveFiles" />
     </div>
 
     <!-- Preview: separate root element so the framework layout gives it full remaining space -->

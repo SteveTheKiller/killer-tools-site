@@ -1790,6 +1790,10 @@ components:
     title: Killer Tools скоро на Android
     subtitle: Нужны бета-тестеры - нажмите, чтобы присоединиться
     dismiss: Закрыть
+  saveFile:
+    saved: Сохранено в папку «Загрузки».
+    failed: Не удалось сохранить файл.
+    notInApp: Эта версия приложения для Android не умеет сохранять файлы. Чтобы скачать файл, откройте killertools.net в браузере.
   formatTransformer:
     input: Ввод
     inputPlaceholder: Ввод...

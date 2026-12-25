@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools به Android می‌آید
     subtitle: آزمایشگر بتا لازم است - برای پیوستن ضربه بزنید
     dismiss: بستن
+  saveFile:
+    saved: در پوشه دانلودها ذخیره شد.
+    failed: فایل ذخیره نشد.
+    notInApp: این نسخه از برنامه Android نمی‌تواند فایل ذخیره کند. برای دانلود این فایل، killertools.net را در مرورگر خود باز کنید.
   formatTransformer:
     input: ورودی
     inputPlaceholder: ورودی...

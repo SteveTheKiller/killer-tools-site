@@ -1760,6 +1760,10 @@ components:
     title: Killer Tools قادمة إلى Android
     subtitle: نحتاج إلى مختبرين للنسخة التجريبية - انقر للانضمام
     dismiss: إغلاق
+  saveFile:
+    saved: تم الحفظ في مجلد التنزيلات.
+    failed: تعذّر حفظ الملف.
+    notInApp: لا يستطيع هذا الإصدار من تطبيق Android حفظ الملفات. افتح killertools.net في متصفحك لتنزيل هذا الملف.
   formatTransformer:
     input: الإدخال
     inputPlaceholder: الإدخال...

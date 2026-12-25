@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools अब Android पर आ रहा है
     subtitle: बीटा टेस्टर चाहिए, जुड़ने के लिए टैप करें
     dismiss: बंद करें
+  saveFile:
+    saved: आपके डाउनलोड फ़ोल्डर में सेव हो गया।
+    failed: फ़ाइल सेव नहीं हो सकी।
+    notInApp: Android ऐप का यह वर्शन फ़ाइलें सेव नहीं कर सकता। इसे डाउनलोड करने के लिए अपने ब्राउज़र में killertools.net खोलें।
   formatTransformer:
     input: इनपुट
     inputPlaceholder: इनपुट...

@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools가 Android로 찾아옵니다
     subtitle: 베타 테스터 모집 중, 탭하여 참여하세요
     dismiss: 닫기
+  saveFile:
+    saved: 다운로드 폴더에 저장했습니다.
+    failed: 파일을 저장하지 못했습니다.
+    notInApp: 이 버전의 Android 앱에서는 파일을 저장할 수 없습니다. 다운로드하려면 브라우저에서 killertools.net을 여세요.
   formatTransformer:
     input: 입력
     inputPlaceholder: 입력...

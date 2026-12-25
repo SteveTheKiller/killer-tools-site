@@ -1790,6 +1790,10 @@ components:
     title: Killer ToolsがAndroidに登場
     subtitle: ベータテスター募集中 - タップして参加
     dismiss: 閉じる
+  saveFile:
+    saved: ダウンロードフォルダに保存しました。
+    failed: ファイルを保存できませんでした。
+    notInApp: このバージョンのAndroidアプリではファイルを保存できません。ダウンロードするには、ブラウザでkillertools.netを開いてください。
   formatTransformer:
     input: 入力
     inputPlaceholder: 入力...

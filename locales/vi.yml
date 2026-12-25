@@ -1794,6 +1794,10 @@ components:
     title: Killer Tools sắp có mặt trên Android
     subtitle: Cần người thử nghiệm beta - nhấn để tham gia
     dismiss: Bỏ qua
+  saveFile:
+    saved: Đã lưu vào thư mục Tải xuống.
+    failed: Không lưu được tệp.
+    notInApp: Phiên bản ứng dụng Android này không lưu được tệp. Hãy mở killertools.net trong trình duyệt để tải tệp xuống.
   formatTransformer:
     input: Đầu vào
     inputPlaceholder: Đầu vào...

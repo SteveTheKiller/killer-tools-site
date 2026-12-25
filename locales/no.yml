@@ -1794,6 +1794,10 @@ components:
     title: Killer Tools kommer til Android
     subtitle: Betatestere trengs - trykk for å bli med
     dismiss: Lukk
+  saveFile:
+    saved: Lagret i Nedlastinger-mappen.
+    failed: Filen kunne ikke lagres.
+    notInApp: Denne versjonen av Android-appen kan ikke lagre filer. Åpne killertools.net i nettleseren for å laste ned filen.
   formatTransformer:
     input: Inndata
     inputPlaceholder: Inndata...

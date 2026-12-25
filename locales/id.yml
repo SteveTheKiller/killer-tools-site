@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools hadir di Android
     subtitle: Penguji beta dibutuhkan - ketuk untuk bergabung
     dismiss: Tutup
+  saveFile:
+    saved: Disimpan di folder Download Anda.
+    failed: File tidak dapat disimpan.
+    notInApp: Versi aplikasi Android ini tidak dapat menyimpan file. Buka killertools.net di browser Anda untuk mengunduh file ini.
   formatTransformer:
     input: Masukan
     inputPlaceholder: Masukan...

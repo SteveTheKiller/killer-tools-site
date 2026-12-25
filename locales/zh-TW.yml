@@ -1790,6 +1790,10 @@ components:
     title: Killer Tools 即將登陸 Android
     subtitle: 招募測試用戶 - 點擊加入
     dismiss: 關閉
+  saveFile:
+    saved: 已儲存到「下載」資料夾。
+    failed: 無法儲存檔案。
+    notInApp: 這個版本的 Android 應用程式無法儲存檔案。請在瀏覽器中開啟 killertools.net 來下載此檔案。
   formatTransformer:
     input: 輸入
     inputPlaceholder: 輸入...

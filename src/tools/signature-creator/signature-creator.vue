@@ -2,10 +2,13 @@
 import { removeBackground } from '@imgly/background-removal';
 import SignaturePad from 'signature_pad';
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import SaveFileNote from '@/components/SaveFileNote.vue';
+import { useSaveFile } from '@/composable/saveFile';
 
 type Mode = 'draw' | 'removebg';
 
 const { t } = useI18n();
+const { canSaveFiles, saveFile } = useSaveFile();
 
 const mode = ref<Mode>('draw');
 
@@ -88,11 +91,7 @@ function downloadSignature() {
   if (!signaturePad || signaturePad.isEmpty()) {
     return;
   }
-  const dataUrl = signaturePad.toDataURL('image/png');
-  const a = document.createElement('a');
-  a.href = dataUrl;
-  a.download = 'signature.png';
-  a.click();
+  saveFile(signaturePad.toDataURL('image/png'), 'signature.png');
 }
 
 watch(inkColor, (val) => {
@@ -124,6 +123,7 @@ watch(mode, async (val) => {
 // ── Remove BG mode ─────────────────────────────────────────────────
 const uploadedImage = ref<string | null>(null);
 const resultImage = ref<string | null>(null);
+let resultFile: Blob | null = null;
 const processing = ref(false);
 const processingStatus = ref('');
 const uploadedFilename = ref('');
@@ -189,6 +189,7 @@ async function runRemoveBackground() {
     if (resultImage.value) {
       URL.revokeObjectURL(resultImage.value);
     }
+    resultFile = resultBlob;
     resultImage.value = URL.createObjectURL(resultBlob);
     processingStatus.value = '';
   }
@@ -202,14 +203,11 @@ async function runRemoveBackground() {
 }
 
 function downloadResult() {
-  if (!resultImage.value) {
+  if (!resultImage.value || !resultFile) {
     return;
   }
-  const a = document.createElement('a');
-  a.href = resultImage.value;
   const base = uploadedFilename.value.replace(/\.[^/.]+$/, '') || 'image';
-  a.download = `${base}-no-bg.png`;
-  a.click();
+  saveFile(resultFile, `${base}-no-bg.png`);
 }
 
 function resetUpload() {
@@ -308,6 +306,7 @@ onUnmounted(() => {
               </div>
 
               <button
+                v-if="canSaveFiles"
                 type="button"
                 class="sig-pill sig-pill-active sig-download-btn"
                 :disabled="isEmpty"
@@ -372,7 +371,7 @@ onUnmounted(() => {
                   {{ processingStatus }}
                 </div>
 
-                <template v-if="resultImage">
+                <template v-if="resultImage && canSaveFiles">
                   <div class="sig-section-label" style="margin-top: 14px;">
                     {{ t('tools.signature-creator.ui.exportLabel') }}
                   </div>
@@ -386,6 +385,8 @@ onUnmounted(() => {
                 </template>
               </template>
             </template>
+
+            <SaveFileNote v-if="!canSaveFiles" />
           </div>
         </div>
       </div>

@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools اینڈرائیڈ پر آ رہا ہے
     subtitle: بیٹا ٹیسٹرز درکار ہیں - شامل ہونے کے لیے ٹیپ کریں
     dismiss: بند کریں
+  saveFile:
+    saved: آپ کے ڈاؤن لوڈز فولڈر میں محفوظ ہو گیا۔
+    failed: فائل محفوظ نہیں ہو سکی۔
+    notInApp: اینڈرائیڈ ایپ کا یہ ورژن فائلیں محفوظ نہیں کر سکتا۔ اسے ڈاؤن لوڈ کرنے کے لیے اپنے براؤزر میں killertools.net کھولیں۔
   formatTransformer:
     input: ان پٹ
     inputPlaceholder: ان پٹ...

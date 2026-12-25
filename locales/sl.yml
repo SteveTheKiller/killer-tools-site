@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools prihaja na Android
     subtitle: Iščemo preizkuševalce beta različice. Tapnite za pridružitev
     dismiss: Opusti
+  saveFile:
+    saved: Shranjeno v mapo Prenosi.
+    failed: Datoteke ni bilo mogoče shraniti.
+    notInApp: Ta različica aplikacije za Android ne more shranjevati datotek. Če želite prenesti datoteko, odprite killertools.net v brskalniku.
   formatTransformer:
     input: Vnos
     inputPlaceholder: Vnos...

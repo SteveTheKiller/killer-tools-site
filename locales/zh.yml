@@ -1789,6 +1789,10 @@ components:
     title: Killer Tools 即将登陆 Android
     subtitle: 招募测试用户 - 点击加入
     dismiss: 关闭
+  saveFile:
+    saved: 已保存到“下载”文件夹。
+    failed: 无法保存文件。
+    notInApp: 此版本的 Android 应用无法保存文件。请在浏览器中打开 killertools.net 来下载此文件。
   formatTransformer:
     input: 输入
     inputPlaceholder: 输入...

@@ -1,5 +1,6 @@
 import type { Ref } from 'vue';
 import _ from 'lodash';
+import { useSaveFile } from './saveFile';
 
 // Small bidirectional MIME ↔ extension map covering everything the app actually downloads.
 // Replaces the `mime-types` npm package which depends on Node's `path` module and emits
@@ -89,7 +90,7 @@ function getFileExtensionFromMimeType({
   return defaultExtension;
 }
 
-function downloadFromBase64({ sourceValue, filename, extension, fileMimeType }: {
+function getFileFromBase64({ sourceValue, filename, extension, fileMimeType }: {
   sourceValue: string
   filename?: string
   extension?: string
@@ -102,8 +103,9 @@ function downloadFromBase64({ sourceValue, filename, extension, fileMimeType }: 
   const defaultExtension = extension ?? 'txt';
   const { mimeType } = getMimeTypeFromBase64({ base64String: sourceValue });
   let base64String = sourceValue;
-  if (!mimeType) {
-    const targetMimeType = fileMimeType ?? getMimeTypeFromExtension(defaultExtension);
+  // A type read from the first characters still leaves plain base64, which a link would take for an address.
+  if (!/^\s*data:/i.test(sourceValue)) {
+    const targetMimeType = mimeType ?? fileMimeType ?? getMimeTypeFromExtension(defaultExtension);
     base64String = `data:${targetMimeType};base64,${sourceValue}`;
   }
 
@@ -113,10 +115,7 @@ function downloadFromBase64({ sourceValue, filename, extension, fileMimeType }: 
     cleanFileName = `${cleanFileName}.${cleanExtension}`;
   }
 
-  const a = document.createElement('a');
-  a.href = base64String;
-  a.download = cleanFileName;
-  a.click();
+  return { dataUrl: base64String, name: cleanFileName };
 }
 
 function useDownloadFileFromBase64({
@@ -130,9 +129,12 @@ function useDownloadFileFromBase64({
   extension?: string
   fileMimeType?: string
 }) {
+  const { saveFile } = useSaveFile();
+
   return {
-    download() {
-      downloadFromBase64({ sourceValue: source.value, filename, extension, fileMimeType });
+    async download() {
+      const { dataUrl, name } = getFileFromBase64({ sourceValue: source.value, filename, extension, fileMimeType });
+      await saveFile(dataUrl, name);
     },
   };
 }
@@ -146,9 +148,12 @@ function useDownloadFileFromBase64Refs({
   filename?: Ref<string>
   extension?: Ref<string>
 }) {
+  const { saveFile } = useSaveFile();
+
   return {
-    download() {
-      downloadFromBase64({ sourceValue: source.value, filename: filename?.value, extension: extension?.value });
+    async download() {
+      const { dataUrl, name } = getFileFromBase64({ sourceValue: source.value, filename: filename?.value, extension: extension?.value });
+      await saveFile(dataUrl, name);
     },
   };
 }

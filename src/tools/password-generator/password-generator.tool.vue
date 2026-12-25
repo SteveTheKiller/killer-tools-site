@@ -3,6 +3,7 @@ import type { OutputFormat, PasswordMode, PasswordOptions } from './password-gen
 import { onClickOutside } from '@vueuse/core';
 import { computed, nextTick, ref, watch } from 'vue';
 import { useCopy } from '@/composable/copy';
+import { pictureToolbar, useSaveFile } from '@/composable/saveFile';
 import { useStyleStore } from '@/stores/style.store';
 import { useQRCode } from '@/tools/qr-code-generator/useQRCode';
 import { defaultOptions, estimateCrackTime, generatePassword, getEntropyBits, toPhonetic } from './password-generator.service';
@@ -103,6 +104,8 @@ const { qrcode } = useQRCode({
   },
   options: { width: 512, margin: 2 },
 });
+const { saveFile } = useSaveFile();
+const renderToolbar = pictureToolbar(() => saveFile(qrcode.value, 'password-qr.png'));
 
 const { copy } = useCopy({ source: password, text: t('tools.password-generator.ui.toast.passwordCopied') });
 const { copy: copyBulk } = useCopy({
@@ -395,7 +398,7 @@ function selectBulkCount(n: number) {
       <div class="pg-col pg-middle">
         <div class="qr-wrap">
           <div class="qr-frame">
-            <n-image :src="qrcode" class="qr-image" />
+            <n-image :src="qrcode" class="qr-image" :render-toolbar="renderToolbar" />
           </div>
           <div class="qr-caption">
             &gt;_ scan to copy

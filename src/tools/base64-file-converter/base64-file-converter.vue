@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { Ref } from 'vue';
 import { useBase64 } from '@vueuse/core';
+import SaveFileNote from '@/components/SaveFileNote.vue';
 import { useCopy } from '@/composable/copy';
 import { getExtensionFromMimeType, getMimeTypeFromBase64, previewImageFromBase64, useDownloadFileFromBase64Refs } from '@/composable/downloadBase64';
+import { useSaveFile } from '@/composable/saveFile';
 import { isValidBase64 } from '@/utils/base64';
 
 const { t } = useI18n();
@@ -11,6 +13,7 @@ const fileName = ref('file');
 const fileExtension = ref('');
 const base64Input = ref('');
 const { download } = useDownloadFileFromBase64Refs({ source: base64Input, filename: fileName, extension: fileExtension });
+const { canSaveFiles } = useSaveFile();
 
 const b64IsValid = computed(() =>
   base64Input.value === '' || isValidBase64(base64Input.value.trim()),
@@ -40,12 +43,12 @@ function previewImage() {
   catch {}
 }
 
-function downloadFile() {
+async function downloadFile() {
   if (!b64IsValid.value) {
     return;
   }
   try {
-    download();
+    await download();
   }
   catch {}
 }
@@ -124,6 +127,7 @@ function onDrop(e: DragEvent) {
             {{ t('tools.base64-file-converter.ui.previewImage') }}
           </button>
           <button
+            v-if="canSaveFiles"
             class="bf-btn bf-btn-accent"
             :disabled="base64Input === '' || !b64IsValid"
             @click="downloadFile()"
@@ -132,6 +136,7 @@ function onDrop(e: DragEvent) {
             {{ t('tools.base64-file-converter.ui.downloadFile') }}
           </button>
         </div>
+        <SaveFileNote v-if="!canSaveFiles" />
       </div>
     </div>
 

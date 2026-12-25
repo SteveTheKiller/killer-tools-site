@@ -1763,6 +1763,10 @@ components:
     title: Killer Tools kommt für Android
     subtitle: Beta-Tester gesucht, zum Beitreten tippen
     dismiss: Schließen
+  saveFile:
+    saved: Im Downloads-Ordner gespeichert.
+    failed: Die Datei konnte nicht gespeichert werden.
+    notInApp: Diese Version der Android-App kann keine Dateien speichern. Öffnen Sie killertools.net in Ihrem Browser, um die Datei herunterzuladen.
   formatTransformer:
     input: Eingabe
     inputPlaceholder: Eingabe...

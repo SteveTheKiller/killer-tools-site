@@ -1759,6 +1759,10 @@ components:
     title: Killer Tools এবার Android-এ আসছে
     subtitle: বিটা টেস্টার দরকার, যোগ দিতে ট্যাপ করুন
     dismiss: বাতিল করুন
+  saveFile:
+    saved: আপনার ডাউনলোড ফোল্ডারে সেভ হয়েছে।
+    failed: ফাইলটি সেভ করা যায়নি।
+    notInApp: Android অ্যাপের এই সংস্করণ ফাইল সেভ করতে পারে না। এটি ডাউনলোড করতে আপনার ব্রাউজারে killertools.net খুলুন।
   formatTransformer:
     input: ইনপুট
     inputPlaceholder: ইনপুট...

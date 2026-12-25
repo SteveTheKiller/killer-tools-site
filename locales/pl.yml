@@ -1790,6 +1790,10 @@ components:
     title: Killer Tools trafia na Androida
     subtitle: Potrzebni testerzy bety - dotknij, aby dołączyć
     dismiss: Zamknij
+  saveFile:
+    saved: Zapisano w folderze Pobrane.
+    failed: Nie udało się zapisać pliku.
+    notInApp: Ta wersja aplikacji na Androida nie potrafi zapisywać plików. Aby pobrać plik, otwórz killertools.net w przeglądarce.
   formatTransformer:
     input: Wejście
     inputPlaceholder: Wejście...

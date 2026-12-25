@@ -1790,6 +1790,10 @@ components:
     title: Killer Tools Android'e geliyor
     subtitle: Beta test kullanıcıları aranıyor - katılmak için dokunun
     dismiss: Kapat
+  saveFile:
+    saved: İndirilenler klasörüne kaydedildi.
+    failed: Dosya kaydedilemedi.
+    notInApp: Android uygulamasının bu sürümü dosya kaydedemez. Bu dosyayı indirmek için tarayıcınızda killertools.net adresini açın.
   formatTransformer:
     input: Giriş
     inputPlaceholder: Giriş...
