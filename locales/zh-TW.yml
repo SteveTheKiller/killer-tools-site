@@ -185,6 +185,7 @@ tools:
       selectCamera: 選擇攝影機
       selectMicrophone: 選擇麥克風
       notSupported: 您的瀏覽器不支援攝影機錄製功能。
+      notInApp: Android 應用程式無法使用攝影機。請在瀏覽器中開啟 killertools.net 來使用此工具。
       accessRequired: 需要攝影機和麥克風存取權限。
       permissionBlocked: 權限已被封鎖。請透過瀏覽器網址列的鎖頭圖示手動授予權限。
       grantPermission: 授予權限
@@ -1903,7 +1904,7 @@ pages:
     originMid: 專案的一個分支，作者是
     originSuffix: ，後來發展成專為我實際所做的工作而打造的產品。我做它是為了在處理工單時查閱群組原則設定、計算客戶子網路，以及在不離開瀏覽器的情況下查詢連接埠參考資料。
     scriptsLibrary: Killer Scripts 指令碼庫涵蓋了每個工單週期都會遇到的任務。每個指令碼都可在 PS 5.1、PS 7 和 Kaseya LiveConnect 中執行，無需任何相依套件。
-    privacyBody: 您輸入的內容會留在您的瀏覽器中，只有少數必須向外部服務查詢的工具例外，例如 CVE、網域和 GIF 搜尋。本網站使用 Umami 統計頁面瀏覽量，它不使用 Cookie，也不收集任何可識別您個人身分的資訊。永遠不需要帳號。網站強制執行嚴格的內容安全政策（CSP），以阻止相依鏈攻擊。即使某個遭竄改的 npm 套件混入了建置包，它也無法把您貼上的內容傳回外部。
+    privacyBody: 您輸入的內容會留在您的瀏覽器中，只有少數必須向外部服務查詢的工具例外，例如 CVE、網域和 GIF 搜尋。本網站使用 Umami 和 Cloudflare Web Analytics 統計頁面瀏覽量，兩者都不使用 Cookie，也不收集任何可識別您個人身分的資訊。永遠不需要帳號。網站強制執行嚴格的內容安全政策（CSP），以阻止相依鏈攻擊。即使某個遭竄改的 npm 套件混入了建置包，它也無法把您貼上的內容傳回外部。
     maintainedByPrefix: 打造與維護者：
     maintainedByMid: 如果這為您節省了工作時間，
     buyMeCoffee: 請我喝杯咖啡

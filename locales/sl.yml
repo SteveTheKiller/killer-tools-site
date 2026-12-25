@@ -185,6 +185,7 @@ tools:
       selectCamera: Izberite kamero
       selectMicrophone: Izberite mikrofon
       notSupported: Vaš brskalnik ne podpira snemanja s kamero.
+      notInApp: Kamera v aplikaciji za Android ni na voljo. Če želite uporabiti to orodje, odprite killertools.net v brskalniku.
       accessRequired: Potreben je dostop do kamere in mikrofona.
       permissionBlocked: Dovoljenje je bilo blokirano. Dostop ročno omogočite prek ikone ključavnice v naslovni vrstici brskalnika.
       grantPermission: Dovoli dostop
@@ -1903,7 +1904,7 @@ pages:
     originMid: projekta avtorja
     originSuffix: in zrasel v nekaj, prilagojeno mojemu dejanskemu delu. Ustvaril sem ga za iskanje nastavitev pravilnikov skupine med reševanjem zahtevka, izračun strankinega podomrežja in iskanje podatkov o vratih, ne da bi zapustil brskalnik.
     scriptsLibrary: Knjižnica Killer Scripts pokriva opravila, ki se ponavljajo pri servisnih zahtevkih. Vsak skript deluje v PS 5.1, PS 7 in Kaseya LiveConnect brez odvisnosti.
-    privacyBody: Kar vnesete, ostane v vašem brskalniku, razen pri nekaj orodjih, ki morajo poizvedovati pri zunanji storitvi, kot so iskanja CVE, domen in GIF-ov. Spletno mesto šteje oglede strani z orodjem Umami, ki ne uporablja piškotkov in ne zbira ničesar, kar bi vas identificiralo. Račun nikoli ni potreben. Spletno mesto uveljavlja strog pravilnik Content Security Policy za preprečevanje napadov prek verige odvisnosti. Če bi se v paketu znašel ogrožen paket npm, prilepljenih podatkov ne bi mogel poslati napadalcu.
+    privacyBody: Kar vnesete, ostane v vašem brskalniku, razen pri nekaj orodjih, ki morajo poizvedovati pri zunanji storitvi, kot so iskanja CVE, domen in GIF-ov. Spletno mesto šteje oglede strani z orodjema Umami in Cloudflare Web Analytics, ki ne uporabljata piškotkov in ne zbirata ničesar, kar bi vas identificiralo. Račun nikoli ni potreben. Spletno mesto uveljavlja strog pravilnik Content Security Policy za preprečevanje napadov prek verige odvisnosti. Če bi se v paketu znašel ogrožen paket npm, prilepljenih podatkov ne bi mogel poslati napadalcu.
     maintainedByPrefix: Razvija in vzdržuje
     maintainedByMid: Če vam to prihrani čas pri delu,
     buyMeCoffee: mi lahko kupite kavo

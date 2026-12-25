@@ -185,6 +185,7 @@ tools:
       selectCamera: Välj kamera
       selectMicrophone: Välj mikrofon
       notSupported: Din webbläsare stöder inte kamerainspelning.
+      notInApp: Kameran är inte tillgänglig i Android-appen. Öppna killertools.net i webbläsaren för att använda verktyget.
       accessRequired: Åtkomst till kamera och mikrofon krävs.
       permissionBlocked: Behörigheten blockerades. Ge åtkomst manuellt via låsikonen i webbläsarens adressfält.
       grantPermission: Ge behörighet
@@ -1903,7 +1904,7 @@ pages:
     originMid: av
     originSuffix: och växte till något byggt för det arbete jag faktiskt gör. Jag byggde det för att slå upp grupprinciper mitt i ett ärende, räkna ut en kunds subnät och ta fram portreferenser utan att lämna webbläsaren.
     scriptsLibrary: Biblioteket Killer Scripts täcker de jobb som dyker upp i varje ärenderunda. Alla skript körs i PS 5.1, PS 7 och Kaseya LiveConnect utan beroenden.
-    privacyBody: Det du skriver stannar i din webbläsare, förutom i de få verktyg som måste fråga en extern tjänst, till exempel vid sökningar efter CVE:er, domäner och GIF-bilder. Webbplatsen räknar sidvisningar med Umami, som inte använder cookies och inte samlar in något som identifierar dig. Inget konto krävs, aldrig. Webbplatsen tillämpar en strikt Content Security Policy för att blockera attacker via beroendekedjan. Om ett komprometterat npm-paket någon gång hamnar i paketet kan det inte skicka iväg det du har klistrat in.
+    privacyBody: Det du skriver stannar i din webbläsare, förutom i de få verktyg som måste fråga en extern tjänst, till exempel vid sökningar efter CVE:er, domäner och GIF-bilder. Webbplatsen räknar sidvisningar med Umami och Cloudflare Web Analytics, som inte använder cookies och inte samlar in något som identifierar dig. Inget konto krävs, aldrig. Webbplatsen tillämpar en strikt Content Security Policy för att blockera attacker via beroendekedjan. Om ett komprometterat npm-paket någon gång hamnar i paketet kan det inte skicka iväg det du har klistrat in.
     maintainedByPrefix: Byggt och underhållet av
     maintainedByMid: Om det här sparar dig tid i jobbet
     buyMeCoffee: uppskattas det om du bjuder mig på en kaffe

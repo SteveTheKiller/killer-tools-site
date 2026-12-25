@@ -923,6 +923,7 @@ tools:
       selectCamera: Sélectionner la caméra
       selectMicrophone: Sélectionner le microphone
       notSupported: Votre navigateur ne prend pas en charge l'enregistrement caméra.
+      notInApp: La caméra n'est pas disponible dans l'application Android. Ouvrez killertools.net dans votre navigateur pour utiliser cet outil.
       accessRequired: Accès à la caméra et au microphone requis.
       permissionBlocked: L'autorisation a été bloquée. Accordez l'accès manuellement via l'icône de cadenas dans la barre d'adresse.
       grantPermission: Accorder l'autorisation
@@ -1873,7 +1874,7 @@ pages:
     originMid: projet de
     originSuffix: et est devenu quelque chose de conçu pour le type de travail que je fais réellement. Je l'ai construit pour consulter des paramètres de Group Policy en plein ticket, calculer le sous-réseau d'un client et rechercher des références de ports sans quitter le navigateur.
     scriptsLibrary: La bibliothèque Killer Scripts couvre les tâches qui reviennent à chaque cycle de ticket. Chaque script fonctionne sous PS 5.1, PS 7 et Kaseya LiveConnect sans dépendances.
-    privacyBody: Ce que vous saisissez reste dans votre navigateur, sauf pour les quelques outils qui doivent interroger un service externe, comme les recherches de CVE, de domaines et de GIF. Le site compte les pages vues avec Umami, qui n'utilise aucun cookie et ne collecte rien qui permette de vous identifier. Aucun compte n'est jamais requis. Le site applique une Content Security Policy stricte pour bloquer les attaques par chaîne de dépendances. Si un paquet npm compromis venait à se retrouver dans le bundle, il ne pourrait pas renvoyer ce que vous avez collé.
+    privacyBody: Ce que vous saisissez reste dans votre navigateur, sauf pour les quelques outils qui doivent interroger un service externe, comme les recherches de CVE, de domaines et de GIF. Le site compte les pages vues avec Umami et Cloudflare Web Analytics, qui n'utilisent aucun cookie et ne collectent rien qui permette de vous identifier. Aucun compte n'est jamais requis. Le site applique une Content Security Policy stricte pour bloquer les attaques par chaîne de dépendances. Si un paquet npm compromis venait à se retrouver dans le bundle, il ne pourrait pas renvoyer ce que vous avez collé.
     maintainedByPrefix: 'Créé et maintenu par'
     maintainedByMid: Si cela vous fait gagner du temps au travail,
     buyMeCoffee: 'm''offrir un café'

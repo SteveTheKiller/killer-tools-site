@@ -11,7 +11,7 @@ Field techs don't have time for bloat. Every tool here exists because I needed i
 
 I built this as a field tech for a large MSP, handling networking, sysadmin work, and endpoint support. KillerTools started as a fork of the excellent [IT-Tools](https://github.com/CorentinTh/it-tools) project by [Corentin Thomasset](https://github.com/CorentinTh) and grew into something built for the kind of work I actually do. I use it to look up Group Policy settings mid-ticket, work out a client's subnet, and pull port references without leaving the browser.
 
-[KillerTools.net](https://killertools.net) has 82 tools in 28 languages, and none of them need an account. What you type stays in your browser, except in the few tools that have to ask an outside service, such as CVE, domain, and GIF searches. The site counts page views with [Umami](https://umami.is), which uses no cookies and collects nothing that identifies you. The [privacy policy](https://killertools.net/privacy) has the details.
+[KillerTools.net](https://killertools.net) has 82 tools in 28 languages, and none of them need an account. What you type stays in your browser, except in the few tools that have to ask an outside service, such as CVE, domain, and GIF searches. The site counts page views with [Umami](https://umami.is) and [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/), which use no cookies and collect nothing that identifies you. The [privacy policy](https://killertools.net/privacy) has the details.
 
 Built and maintained by [Steve the Killer](https://theKiller.net).
 

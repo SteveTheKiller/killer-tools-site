@@ -185,6 +185,7 @@ tools:
       selectCamera: Select camera
       selectMicrophone: Select microphone
       notSupported: Your browser does not support camera recording.
+      notInApp: The camera isn't available in the Android app. Open killertools.net in your browser to use this tool.
       accessRequired: Camera and microphone access required.
       permissionBlocked: Permission was blocked. Grant access manually via your browser's address bar lock icon.
       grantPermission: Grant permission
@@ -1903,7 +1904,7 @@ pages:
     originMid: project by
     originSuffix: and grew into something built for the kind of work I actually do. I built it to look up Group Policy settings mid-ticket, work out a client's subnet, and pull port references without leaving the browser.
     scriptsLibrary: The Killer Scripts library covers the jobs that come up every ticket cycle. Every script runs in PS 5.1, PS 7, and Kaseya LiveConnect with no dependencies.
-    privacyBody: What you type stays in your browser, except in the few tools that have to ask an outside service, such as CVE, domain, and GIF searches. The site counts page views with Umami, which uses no cookies and collects nothing that identifies you. No account is required, ever. The site enforces a strict Content Security Policy to block dependency-chain attacks. If a compromised npm package ever ends up in the bundle, it can't phone home with what you pasted.
+    privacyBody: What you type stays in your browser, except in the few tools that have to ask an outside service, such as CVE, domain, and GIF searches. The site counts page views with Umami and Cloudflare Web Analytics, which use no cookies and collect nothing that identifies you. No account is required, ever. The site enforces a strict Content Security Policy to block dependency-chain attacks. If a compromised npm package ever ends up in the bundle, it can't phone home with what you pasted.
     maintainedByPrefix: Built and maintained by
     maintainedByMid: If this saves you time on the job,
     buyMeCoffee: buying me a coffee

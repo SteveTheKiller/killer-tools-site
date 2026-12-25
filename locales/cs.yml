@@ -185,6 +185,7 @@ tools:
       selectCamera: Vybrat kameru
       selectMicrophone: Vybrat mikrofon
       notSupported: Váš prohlížeč nepodporuje nahrávání z kamery.
+      notInApp: Kamera není v aplikaci pro Android dostupná. Chcete-li tento nástroj použít, otevřete killertools.net v prohlížeči.
       accessRequired: Je vyžadován přístup ke kameře a mikrofonu.
       permissionBlocked: Oprávnění bylo zablokováno. Udělte přístup ručně přes ikonu zámku v adresním řádku prohlížeče.
       grantPermission: Udělit oprávnění
@@ -1872,7 +1873,7 @@ pages:
     originMid: projektu od
     originSuffix: a vyrostl v něco, co je postavené pro druh práce, kterou skutečně dělám. Postavil jsem ho, abych mohl uprostřed tiketu vyhledávat nastavení Group Policy, počítat podsíť klienta a hledat reference portů, aniž bych opustil prohlížeč.
     scriptsLibrary: Knihovna Killer Scripts pokrývá úkoly, které se objevují v každém cyklu tiketu. Každý skript běží v PS 5.1, PS 7 a Kaseya LiveConnect bez závislostí.
-    privacyBody: To, co napíšete, zůstává ve vašem prohlížeči, s výjimkou několika nástrojů, které se musí dotázat externí služby, například vyhledávání CVE, domén a GIFů. Web počítá zobrazení stránek pomocí nástroje Umami, který nepoužívá cookies a neshromažďuje nic, co by vás identifikovalo. Účet není nikdy vyžadován. Web vynucuje přísnou Content Security Policy, aby blokoval útoky přes řetězec závislostí. Pokud by se kompromitovaný npm balíček někdy dostal do bundlu, nemůže odeslat ven to, co jste vložili.
+    privacyBody: To, co napíšete, zůstává ve vašem prohlížeči, s výjimkou několika nástrojů, které se musí dotázat externí služby, například vyhledávání CVE, domén a GIFů. Web počítá zobrazení stránek pomocí nástrojů Umami a Cloudflare Web Analytics, které nepoužívají cookies a neshromažďují nic, co by vás identifikovalo. Účet není nikdy vyžadován. Web vynucuje přísnou Content Security Policy, aby blokoval útoky přes řetězec závislostí. Pokud by se kompromitovaný npm balíček někdy dostal do bundlu, nemůže odeslat ven to, co jste vložili.
     maintainedByPrefix: 'Vytvořil a udržuje'
     maintainedByMid: Pokud vám to šetří čas v práci,
     buyMeCoffee: 'koupit mi kávu'

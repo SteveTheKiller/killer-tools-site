@@ -185,6 +185,7 @@ tools:
       selectCamera: Wybierz kamerę
       selectMicrophone: Wybierz mikrofon
       notSupported: Twoja przeglądarka nie obsługuje nagrywania z kamery.
+      notInApp: Kamera nie jest dostępna w aplikacji na Androida. Aby użyć tego narzędzia, otwórz killertools.net w przeglądarce.
       accessRequired: Wymagany jest dostęp do kamery i mikrofonu.
       permissionBlocked: Uprawnienie zostało zablokowane. Przyznaj dostęp ręcznie za pomocą ikony kłódki na pasku adresu przeglądarki.
       grantPermission: Przyznaj uprawnienie
@@ -1903,7 +1904,7 @@ pages:
     originMid: projektu autorstwa
     originSuffix: i rozwinęło się w coś stworzonego dla rodzaju pracy, którą naprawdę wykonuję. Zbudowałem go, aby sprawdzać ustawienia zasad grupy w trakcie zgłoszenia, obliczać podsieć klienta i pobierać informacje o portach bez opuszczania przeglądarki.
     scriptsLibrary: Biblioteka Killer Scripts obejmuje zadania pojawiające się w każdym cyklu zgłoszeń. Każdy skrypt działa w PS 5.1, PS 7 i Kaseya LiveConnect bez żadnych zależności.
-    privacyBody: To, co wpisujesz, zostaje w Twojej przeglądarce, z wyjątkiem kilku narzędzi, które muszą odpytać zewnętrzną usługę, takich jak wyszukiwarki CVE, domen i GIF-ów. Strona zlicza odsłony za pomocą narzędzia Umami, które nie używa plików cookie i nie zbiera niczego, co pozwalałoby Cię zidentyfikować. Konto nigdy nie jest wymagane. Strona egzekwuje rygorystyczną Content Security Policy, aby blokować ataki w łańcuchu zależności. Jeśli skompromitowany pakiet npm trafi kiedyś do paczki, nie będzie mógł wysłać na zewnątrz tego, co wkleiłeś.
+    privacyBody: To, co wpisujesz, zostaje w Twojej przeglądarce, z wyjątkiem kilku narzędzi, które muszą odpytać zewnętrzną usługę, takich jak wyszukiwarki CVE, domen i GIF-ów. Strona zlicza odsłony za pomocą narzędzi Umami i Cloudflare Web Analytics, które nie używają plików cookie i nie zbierają niczego, co pozwalałoby Cię zidentyfikować. Konto nigdy nie jest wymagane. Strona egzekwuje rygorystyczną Content Security Policy, aby blokować ataki w łańcuchu zależności. Jeśli skompromitowany pakiet npm trafi kiedyś do paczki, nie będzie mógł wysłać na zewnątrz tego, co wkleiłeś.
     maintainedByPrefix: Stworzone i utrzymywane przez
     maintainedByMid: Jeśli to oszczędza Ci czas w pracy,
     buyMeCoffee: postawienie mi kawy

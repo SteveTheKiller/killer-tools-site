@@ -185,6 +185,7 @@ tools:
       selectCamera: カメラを選択
       selectMicrophone: マイクを選択
       notSupported: お使いのブラウザはカメラ録画に対応していません。
+      notInApp: Androidアプリではカメラを利用できません。このツールを使うには、ブラウザでkillertools.netを開いてください。
       accessRequired: カメラとマイクへのアクセスが必要です。
       permissionBlocked: 許可がブロックされました。ブラウザのアドレスバーの鍵アイコンから手動でアクセスを許可してください。
       grantPermission: 許可する
@@ -1903,7 +1904,7 @@ pages:
     originMid: が手がけたプロジェクトの
     originSuffix: フォークとして始まり、私が実際に行う仕事のために作り上げたものへと成長しました。チケット対応中にグループポリシー設定を調べたり、クライアントのサブネットを計算したり、ブラウザを離れずにポート情報を参照したりするために作りました。
     scriptsLibrary: Killer Scriptsライブラリは、毎回のチケット対応で発生する作業をカバーしています。すべてのスクリプトはPS 5.1、PS 7、Kaseya LiveConnectで依存関係なしに動作します。
-    privacyBody: 入力した内容はブラウザ内にとどまります。例外は、CVE検索、ドメイン検索、GIF検索など、外部サービスへの問い合わせが必要な一部のツールだけです。このサイトはUmamiでページビューを計測しています。UmamiはCookieを使用せず、個人を特定できる情報も収集しません。アカウントは一切不要です。このサイトは厳格なContent Security Policyを適用し、依存関係を悪用した攻撃を防いでいます。侵害されたnpmパッケージがバンドルに紛れ込んでも、貼り付けた内容を外部に送信することはできません。
+    privacyBody: 入力した内容はブラウザ内にとどまります。例外は、CVE検索、ドメイン検索、GIF検索など、外部サービスへの問い合わせが必要な一部のツールだけです。このサイトはUmamiとCloudflare Web Analyticsでページビューを計測しています。どちらもCookieを使用せず、個人を特定できる情報も収集しません。アカウントは一切不要です。このサイトは厳格なContent Security Policyを適用し、依存関係を悪用した攻撃を防いでいます。侵害されたnpmパッケージがバンドルに紛れ込んでも、貼り付けた内容を外部に送信することはできません。
     maintainedByPrefix: '制作・保守:'
     maintainedByMid: これで仕事の時間が節約できたなら、
     buyMeCoffee: コーヒーをおごること

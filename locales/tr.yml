@@ -185,6 +185,7 @@ tools:
       selectCamera: Kamera seç
       selectMicrophone: Mikrofon seç
       notSupported: Tarayıcınız kamera kaydını desteklemiyor.
+      notInApp: Kamera Android uygulamasında kullanılamaz. Bu aracı kullanmak için tarayıcınızda killertools.net adresini açın.
       accessRequired: Kamera ve mikrofon erişimi gerekli.
       permissionBlocked: İzin engellendi. Tarayıcınızın adres çubuğundaki kilit simgesinden erişimi manuel olarak verin.
       grantPermission: İzin ver
@@ -1903,7 +1904,7 @@ pages:
     originMid: projenin bir forku olarak başladı, bu projeyi yapan
     originSuffix: ', ve gerçekten yaptığım türden iş için tasarlanmış bir şeye dönüştü. Bir destek talebini çözerken Group Policy ayarlarına bakmak, bir müşterinin alt ağını hesaplamak ve tarayıcıdan çıkmadan port referanslarına ulaşmak için oluşturdum.'
     scriptsLibrary: Killer Scripts kütüphanesi her destek talebinde karşılaşılan işleri kapsar. Her betik, bağımlılık gerektirmeden PS 5.1, PS 7 ve Kaseya LiveConnect üzerinde çalışır.
-    privacyBody: Yazdıklarınız tarayıcınızda kalır; tek istisna CVE, alan adı ve GIF aramaları gibi, dış bir hizmete sorması gereken birkaç araç. Site sayfa görüntülemelerini Umami ile sayar; Umami çerez kullanmaz ve kimliğinizi belirleyen hiçbir şey toplamaz. Hiçbir zaman hesap gerekmez. Site, bağımlılık zinciri saldırılarını engellemek için sıkı bir İçerik Güvenliği Politikası uygular. Ele geçirilmiş bir npm paketi bir gün pakete karışsa bile, yapıştırdığınız verileri dışarıya gönderemez.
+    privacyBody: Yazdıklarınız tarayıcınızda kalır; tek istisna CVE, alan adı ve GIF aramaları gibi, dış bir hizmete sorması gereken birkaç araç. Site sayfa görüntülemelerini Umami ve Cloudflare Web Analytics ile sayar; ikisi de çerez kullanmaz ve kimliğinizi belirleyen hiçbir şey toplamaz. Hiçbir zaman hesap gerekmez. Site, bağımlılık zinciri saldırılarını engellemek için sıkı bir İçerik Güvenliği Politikası uygular. Ele geçirilmiş bir npm paketi bir gün pakete karışsa bile, yapıştırdığınız verileri dışarıya gönderemez.
     maintainedByPrefix: 'Geliştiren ve sürdüren:'
     maintainedByMid: Bu, işte size zaman kazandırıyorsa,
     buyMeCoffee: bana bir kahve ısmarlamak

@@ -1365,6 +1365,7 @@ tools:
       selectCamera: Selecionar câmera
       selectMicrophone: Selecionar microfone
       notSupported: Seu navegador não é compatível com gravação de câmera.
+      notInApp: A câmera não está disponível no app para Android. Abra killertools.net no navegador para usar esta ferramenta.
       accessRequired: É necessário acesso à câmera e ao microfone.
       permissionBlocked: A permissão foi bloqueada. Conceda o acesso manualmente pelo ícone de cadeado na barra de endereço do navegador.
       grantPermission: Conceder permissão
@@ -1907,7 +1908,7 @@ pages:
     originMid: projeto de
     originSuffix: e cresceu até se tornar algo feito para o tipo de trabalho que eu realmente faço. Eu o construí para consultar configurações de política de grupo no meio de um chamado, calcular a sub-rede de um cliente e buscar referências de portas sem sair do navegador.
     scriptsLibrary: A biblioteca Killer Scripts cobre as tarefas que surgem em todo ciclo de chamado. Cada script roda em PS 5.1, PS 7 e Kaseya LiveConnect sem dependências.
-    privacyBody: O que você digita fica no seu navegador, exceto nas poucas ferramentas que precisam consultar um serviço externo, como as buscas de CVEs, domínios e GIFs. O site conta as visualizações de página com o Umami, que não usa cookies e não coleta nada que identifique você. Nenhuma conta é exigida, nunca. O site aplica uma Content Security Policy rigorosa para bloquear ataques na cadeia de dependências. Se um pacote npm comprometido acabar no pacote final, ele não conseguirá enviar para fora o que você colou.
+    privacyBody: O que você digita fica no seu navegador, exceto nas poucas ferramentas que precisam consultar um serviço externo, como as buscas de CVEs, domínios e GIFs. O site conta as visualizações de página com o Umami e o Cloudflare Web Analytics, que não usam cookies e não coletam nada que identifique você. Nenhuma conta é exigida, nunca. O site aplica uma Content Security Policy rigorosa para bloquear ataques na cadeia de dependências. Se um pacote npm comprometido acabar no pacote final, ele não conseguirá enviar para fora o que você colou.
     maintainedByPrefix: Criado e mantido por
     maintainedByMid: Se isso economiza seu tempo no trabalho,
     buyMeCoffee: me pagar um café

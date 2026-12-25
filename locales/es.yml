@@ -926,6 +926,7 @@ tools:
       selectCamera: Seleccionar cámara
       selectMicrophone: Seleccionar micrófono
       notSupported: Tu navegador no admite la grabación de cámara.
+      notInApp: La cámara no está disponible en la aplicación para Android. Abre killertools.net en tu navegador para usar esta herramienta.
       accessRequired: Se requiere acceso a la cámara y al micrófono.
       permissionBlocked: El permiso fue bloqueado. Concede el acceso manualmente desde el icono de candado de la barra de direcciones.
       grantPermission: Conceder permiso
@@ -1876,7 +1877,7 @@ pages:
     originMid: proyecto de
     originSuffix: y creció hasta convertirse en algo pensado para el tipo de trabajo que realmente hago. Lo construí para consultar ajustes de Group Policy en mitad de un ticket, calcular la subred de un cliente y buscar referencias de puertos sin salir del navegador.
     scriptsLibrary: 'La biblioteca Killer Scripts cubre las tareas que aparecen en cada ciclo de ticket. Cada script funciona en PS 5.1, PS 7 y Kaseya LiveConnect, sin dependencias.'
-    privacyBody: Lo que escribes se queda en tu navegador, salvo en las pocas herramientas que tienen que consultar un servicio externo, como las búsquedas de CVE, dominios y GIF. El sitio cuenta las visitas a las páginas con Umami, que no usa cookies ni recoge nada que te identifique. Nunca se requiere una cuenta. El sitio aplica una Content Security Policy estricta para bloquear ataques en la cadena de dependencias. Si un paquete npm comprometido llegara a colarse en el paquete final, no podría enviar a ninguna parte lo que hayas pegado.
+    privacyBody: Lo que escribes se queda en tu navegador, salvo en las pocas herramientas que tienen que consultar un servicio externo, como las búsquedas de CVE, dominios y GIF. El sitio cuenta las visitas a las páginas con Umami y Cloudflare Web Analytics, que no usan cookies ni recogen nada que te identifique. Nunca se requiere una cuenta. El sitio aplica una Content Security Policy estricta para bloquear ataques en la cadena de dependencias. Si un paquete npm comprometido llegara a colarse en el paquete final, no podría enviar a ninguna parte lo que hayas pegado.
     maintainedByPrefix: Creado y mantenido por
     maintainedByMid: Si esto te ahorra tiempo en el trabajo,
     buyMeCoffee: 'invitarme a un café'

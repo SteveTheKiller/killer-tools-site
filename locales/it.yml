@@ -185,6 +185,7 @@ tools:
       selectCamera: Seleziona fotocamera
       selectMicrophone: Seleziona microfono
       notSupported: Il tuo browser non supporta la registrazione video dalla fotocamera.
+      notInApp: La fotocamera non è disponibile nell'app Android. Apri killertools.net nel browser per usare questo strumento.
       accessRequired: È richiesto l'accesso a fotocamera e microfono.
       permissionBlocked: Autorizzazione bloccata. Concedi l'accesso manualmente tramite l'icona del lucchetto nella barra degli indirizzi del browser.
       grantPermission: Concedi autorizzazione
@@ -1903,7 +1904,7 @@ pages:
     originMid: progetto di
     originSuffix: ed è diventato qualcosa costruito per il tipo di lavoro che faccio davvero. L'ho creato per cercare le impostazioni dei Criteri di gruppo a metà ticket, calcolare la subnet di un cliente e recuperare i riferimenti alle porte senza uscire dal browser.
     scriptsLibrary: La libreria Killer Scripts copre i compiti che ricorrono in ogni ciclo di ticket. Ogni script funziona in PS 5.1, PS 7 e Kaseya LiveConnect senza dipendenze.
-    privacyBody: Quello che digiti resta nel tuo browser, tranne che nei pochi strumenti che devono interrogare un servizio esterno, come le ricerche di CVE, domini e GIF. Il sito conta le visualizzazioni di pagina con Umami, che non usa cookie e non raccoglie nulla che ti identifichi. Nessun account è mai richiesto. Il sito applica una rigorosa Content Security Policy per bloccare attacchi alla catena delle dipendenze. Se un pacchetto npm compromesso finisse nel bundle, non potrebbe comunicare all'esterno ciò che hai incollato.
+    privacyBody: Quello che digiti resta nel tuo browser, tranne che nei pochi strumenti che devono interrogare un servizio esterno, come le ricerche di CVE, domini e GIF. Il sito conta le visualizzazioni di pagina con Umami e Cloudflare Web Analytics, che non usano cookie e non raccolgono nulla che ti identifichi. Nessun account è mai richiesto. Il sito applica una rigorosa Content Security Policy per bloccare attacchi alla catena delle dipendenze. Se un pacchetto npm compromesso finisse nel bundle, non potrebbe comunicare all'esterno ciò che hai incollato.
     maintainedByPrefix: Creato e mantenuto da
     maintainedByMid: Se questo ti fa risparmiare tempo sul lavoro,
     buyMeCoffee: offrirmi un caffè

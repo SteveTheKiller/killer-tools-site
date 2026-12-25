@@ -1,8 +1,12 @@
 <script setup lang="ts">
+import { Capacitor } from '@capacitor/core';
 import _ from 'lodash';
 import { useMediaRecorder } from './useMediaRecorder';
 
 interface Media { type: 'image' | 'video', value: string, createdAt: Date }
+
+// The Android app's manifest has no camera permission, so Android refuses every request without asking the user.
+const isNativeApp = Capacitor.isNativePlatform();
 
 const {
   videoInputs: cameras,
@@ -11,7 +15,7 @@ const {
   isSupported,
   ensurePermissions,
 } = useDevicesList({
-  requestPermissions: true,
+  requestPermissions: !isNativeApp,
   constraints: { video: true, audio: true },
   onUpdated() { refreshCurrentDevices(); },
 });
@@ -134,9 +138,9 @@ function formatDate(d: Date) {
 <template>
   <div class="cr-wrap">
     <!-- Not supported -->
-    <div v-if="!isSupported" class="cr-panel cr-message">
+    <div v-if="isNativeApp || !isSupported" class="cr-panel cr-message">
       <icon-mdi-camera-off class="cr-message-icon" />
-      <span>{{ t('tools.camera-recorder.ui.notSupported') }}</span>
+      <span>{{ isNativeApp ? t('tools.camera-recorder.ui.notInApp') : t('tools.camera-recorder.ui.notSupported') }}</span>
     </div>
 
     <!-- Permission needed -->

@@ -185,6 +185,7 @@ tools:
       selectCamera: Kamera kiválasztása
       selectMicrophone: Mikrofon kiválasztása
       notSupported: A böngésző nem támogatja a kamerás felvételt.
+      notInApp: A kamera nem érhető el az Android alkalmazásban. Az eszköz használatához nyissa meg a killertools.net oldalt a böngészőjében.
       accessRequired: Kamera és mikrofon hozzáférés szükséges.
       permissionBlocked: Az engedély blokkolva van. Adja meg a hozzáférést manuálisan a címsor lakat ikonjával.
       grantPermission: Engedély megadása
@@ -1872,7 +1873,7 @@ pages:
     originMid: 'projekt forkjaként indult, amelyet'
     originSuffix: készített, és olyan valamivé növekedett, ami az általam végzett munkához készült. Azért építettem, hogy egy ticket közepén Group Policy beállításokat nézhessek meg, kiszámolhassam egy ügyfél alhálózatát, és port referenciákat kereshessek ki a böngésző elhagyása nélkül.
     scriptsLibrary: A Killer Scripts könyvtár lefedi azokat a feladatokat, amelyek minden ticketciklusban felmerülnek. Minden szkript fut PS 5.1, PS 7 és Kaseya LiveConnect alatt, függőségek nélkül.
-    privacyBody: Amit beír, az a böngészőjében marad, kivéve annál a néhány eszköznél, amelynek külső szolgáltatáshoz kell fordulnia, például a CVE-, domain- és GIF-keresésnél. Az oldal az oldalmegtekintéseket az Umamival számolja, amely nem használ sütiket, és semmi olyat nem gyűjt, ami alapján Önt azonosítani lehetne. Fiókra soha nincs szükség. Az oldal szigorú Content Security Policy-t kényszerít ki, hogy blokkolja a függőségi lánc mentén érkező támadásokat. Ha egy kompromittált npm csomag valaha bekerülne a csomagba, nem tudná kiküldeni azt, amit beillesztett.
+    privacyBody: Amit beír, az a böngészőjében marad, kivéve annál a néhány eszköznél, amelynek külső szolgáltatáshoz kell fordulnia, például a CVE-, domain- és GIF-keresésnél. Az oldal az oldalmegtekintéseket az Umami és a Cloudflare Web Analytics segítségével számolja, amelyek nem használnak sütiket, és semmi olyat nem gyűjtenek, ami alapján Önt azonosítani lehetne. Fiókra soha nincs szükség. Az oldal szigorú Content Security Policy-t kényszerít ki, hogy blokkolja a függőségi lánc mentén érkező támadásokat. Ha egy kompromittált npm csomag valaha bekerülne a csomagba, nem tudná kiküldeni azt, amit beillesztett.
     maintainedByPrefix: 'Készítette és karbantartja'
     maintainedByMid: Ha ez időt spórol önnek a munkában,
     buyMeCoffee: 'vegyen nekem egy kávét'

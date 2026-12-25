@@ -185,6 +185,7 @@ tools:
       selectCamera: 카메라 선택
       selectMicrophone: 마이크 선택
       notSupported: 이 브라우저는 카메라 녹화를 지원하지 않습니다.
+      notInApp: Android 앱에서는 카메라를 사용할 수 없습니다. 이 도구를 사용하려면 브라우저에서 killertools.net을 여세요.
       accessRequired: 카메라와 마이크 접근 권한이 필요합니다.
       permissionBlocked: 권한이 차단되었습니다. 브라우저 주소 표시줄의 자물쇠 아이콘에서 직접 권한을 허용하세요.
       grantPermission: 권한 허용
@@ -1903,7 +1904,7 @@ pages:
     originMid: 프로젝트(제작자
     originSuffix: )의 포크로 시작해, 제가 실제로 하는 일에 맞춘 도구로 성장했습니다. 티켓 처리 중에 그룹 정책 설정을 조회하고, 고객의 서브넷을 계산하고, 브라우저를 떠나지 않고 포트 참조를 찾으려고 만들었습니다.
     scriptsLibrary: Killer Scripts 라이브러리는 티켓 처리 때마다 반복되는 작업을 다룹니다. 모든 스크립트는 의존성 없이 PS 5.1, PS 7, Kaseya LiveConnect에서 실행됩니다.
-    privacyBody: 입력한 내용은 브라우저에 남습니다. CVE 조회, 도메인 조회, GIF 검색처럼 외부 서비스에 요청을 보내야 하는 몇몇 도구만 예외입니다. 사이트는 Umami로 페이지 조회수를 집계합니다. Umami는 쿠키를 사용하지 않으며 개인을 식별할 수 있는 정보를 수집하지 않습니다. 계정은 절대 필요하지 않습니다. 사이트는 엄격한 Content Security Policy를 적용해 의존성 체인 공격을 차단합니다. 손상된 npm 패키지가 번들에 들어오더라도, 붙여 넣은 내용을 외부로 보낼 수 없습니다.
+    privacyBody: 입력한 내용은 브라우저에 남습니다. CVE 조회, 도메인 조회, GIF 검색처럼 외부 서비스에 요청을 보내야 하는 몇몇 도구만 예외입니다. 사이트는 Umami와 Cloudflare Web Analytics로 페이지 조회수를 집계합니다. 둘 다 쿠키를 사용하지 않으며 개인을 식별할 수 있는 정보를 수집하지 않습니다. 계정은 절대 필요하지 않습니다. 사이트는 엄격한 Content Security Policy를 적용해 의존성 체인 공격을 차단합니다. 손상된 npm 패키지가 번들에 들어오더라도, 붙여 넣은 내용을 외부로 보낼 수 없습니다.
     maintainedByPrefix: 만들고 관리하는 사람
     maintainedByMid: 업무 시간을 아끼는 데 도움이 되었다면,
     buyMeCoffee: 커피 한 잔

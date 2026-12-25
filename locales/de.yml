@@ -129,6 +129,7 @@ tools:
       selectCamera: Kamera auswählen
       selectMicrophone: Mikrofon auswählen
       notSupported: Ihr Browser unterstützt keine Kameraaufnahme.
+      notInApp: Die Kamera ist in der Android-App nicht verfügbar. Öffnen Sie killertools.net in Ihrem Browser, um dieses Tool zu verwenden.
       accessRequired: Zugriff auf Kamera und Mikrofon erforderlich.
       permissionBlocked: Die Berechtigung wurde blockiert. Erteilen Sie den Zugriff manuell über das Schlosssymbol in der Adressleiste.
       grantPermission: Berechtigung erteilen
@@ -1876,7 +1877,7 @@ pages:
     originMid: Projekts von
     originSuffix: und wuchs zu etwas, das für die Art von Arbeit gebaut wurde, die ich tatsächlich mache. Ich habe es gebaut, um mitten im Ticket Gruppenrichtlinieneinstellungen nachzuschlagen, das Subnetz eines Kunden zu berechnen und Portreferenzen abzurufen, ohne den Browser zu verlassen.
     scriptsLibrary: Die Killer-Scripts-Bibliothek deckt die Aufgaben ab, die in jedem Ticketzyklus vorkommen. Jedes Skript läuft in PS 5.1, PS 7 und Kaseya LiveConnect ohne Abhängigkeiten.
-    privacyBody: Was Sie eingeben, bleibt in Ihrem Browser, außer bei den wenigen Tools, die einen externen Dienst abfragen müssen, etwa bei der CVE-, Domain- und GIF-Suche. Die Website zählt Seitenaufrufe mit Umami, das keine Cookies verwendet und nichts erfasst, was Sie identifiziert. Es ist nie ein Konto erforderlich. Die Website erzwingt eine strenge Content Security Policy, um Angriffe über die Abhängigkeitskette zu blockieren. Sollte ein kompromittiertes npm-Paket jemals ins Bundle gelangen, kann es nicht nach Hause telefonieren mit dem, was Sie eingefügt haben.
+    privacyBody: Was Sie eingeben, bleibt in Ihrem Browser, außer bei den wenigen Tools, die einen externen Dienst abfragen müssen, etwa bei der CVE-, Domain- und GIF-Suche. Die Website zählt Seitenaufrufe mit Umami und Cloudflare Web Analytics, die keine Cookies verwenden und nichts erfassen, was Sie identifiziert. Es ist nie ein Konto erforderlich. Die Website erzwingt eine strenge Content Security Policy, um Angriffe über die Abhängigkeitskette zu blockieren. Sollte ein kompromittiertes npm-Paket jemals ins Bundle gelangen, kann es nicht nach Hause telefonieren mit dem, was Sie eingefügt haben.
     maintainedByPrefix: Erstellt und gepflegt von
     maintainedByMid: Wenn dies Ihnen Zeit bei der Arbeit spart,
     buyMeCoffee: mir einen Kaffee spendieren

@@ -129,6 +129,7 @@ tools:
       selectCamera: Chọn camera
       selectMicrophone: Chọn micro
       notSupported: Trình duyệt của bạn không hỗ trợ quay video bằng camera.
+      notInApp: Camera không dùng được trong ứng dụng Android. Hãy mở killertools.net trong trình duyệt để dùng công cụ này.
       accessRequired: Cần quyền truy cập camera và micro.
       permissionBlocked: Quyền truy cập đã bị chặn. Hãy cấp quyền thủ công qua biểu tượng khóa trên thanh địa chỉ của trình duyệt.
       grantPermission: Cấp quyền
@@ -1907,7 +1908,7 @@ pages:
     originMid: 'của'
     originSuffix: và phát triển thành thứ được xây dựng cho đúng loại công việc tôi thực sự làm. Tôi tạo ra nó để tra cứu cài đặt Group Policy ngay giữa lúc xử lý ticket, tính subnet của khách hàng, và tra cứu cổng mà không cần rời trình duyệt.
     scriptsLibrary: Thư viện Killer Scripts bao quát các công việc xuất hiện trong mọi chu kỳ ticket. Mỗi script chạy được trên PS 5.1, PS 7, và Kaseya LiveConnect mà không cần phụ thuộc nào.
-    privacyBody: Những gì bạn nhập vẫn nằm trong trình duyệt của bạn, trừ một số ít công cụ buộc phải truy vấn dịch vụ bên ngoài, chẳng hạn như tra cứu CVE, tên miền và tìm kiếm GIF. Trang web đếm lượt xem trang bằng Umami, một công cụ không dùng cookie và không thu thập bất kỳ thông tin nào nhận dạng được bạn. Không bao giờ cần tài khoản. Trang web áp dụng Content Security Policy nghiêm ngặt để chặn các cuộc tấn công qua chuỗi phụ thuộc. Nếu một gói npm bị xâm phạm lọt vào bản build, nó cũng không thể gửi về những gì bạn đã dán vào.
+    privacyBody: Những gì bạn nhập vẫn nằm trong trình duyệt của bạn, trừ một số ít công cụ buộc phải truy vấn dịch vụ bên ngoài, chẳng hạn như tra cứu CVE, tên miền và tìm kiếm GIF. Trang web đếm lượt xem trang bằng Umami và Cloudflare Web Analytics, hai công cụ không dùng cookie và không thu thập bất kỳ thông tin nào nhận dạng được bạn. Không bao giờ cần tài khoản. Trang web áp dụng Content Security Policy nghiêm ngặt để chặn các cuộc tấn công qua chuỗi phụ thuộc. Nếu một gói npm bị xâm phạm lọt vào bản build, nó cũng không thể gửi về những gì bạn đã dán vào.
     maintainedByPrefix: Được xây dựng và duy trì bởi
     maintainedByMid: Nếu điều này giúp bạn tiết kiệm thời gian trong công việc,
     buyMeCoffee: mời tôi một tách cà phê
