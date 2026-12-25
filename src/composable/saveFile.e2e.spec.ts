@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
@@ -114,6 +115,51 @@ for (const { path, button, file, starts, prepare } of tools) {
     });
   });
 }
+
+test.describe('Saving a picture without its background from /signature-creator', () => {
+  // The real remover downloads a large model. Only the dev server serves it as a file of its own, which a stand-in can replace.
+  test.skip(!process.env.NO_WEB_SERVER, 'Run with test:e2e:dev');
+
+  const button = 'Download PNG (no background)';
+
+  async function removeBackground(page: Page) {
+    await page.route(/imgly_background-removal/, route => route.fulfill({
+      contentType: 'text/javascript',
+      body: `export const removeBackground = async () => new Blob([Uint8Array.from(atob('${onePixelPng}'), c => c.charCodeAt(0))], { type: 'image/png' });`,
+    }));
+    await page.goto('/signature-creator');
+    await page.getByRole('button', { name: 'Remove Background', exact: true }).click();
+    await page.locator('input[type=file]').setInputFiles({ name: 'my.photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('a picture') });
+    await page.getByRole('button', { name: '⚡ Remove background' }).click();
+    await expect(page.locator('img[src^="blob:"]')).toBeVisible();
+  }
+
+  test('the website downloads it', async ({ page }) => {
+    await removeBackground(page);
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: button }).click();
+
+    expect((await download).suggestedFilename()).toBe('my.photo-no-bg.png');
+    expect((await readFile(await (await download).path())).toString('base64')).toBe(onePixelPng);
+  });
+
+  test('the Android app saves it', async ({ page }) => {
+    await insideApp(page, { answer: 'downloads' });
+    await removeBackground(page);
+    await page.getByRole('button', { name: button }).click();
+
+    await expect(page.getByText(saved)).toBeVisible();
+    expect(await savedFiles(page)).toEqual([{ name: 'my.photo-no-bg.png', data: onePixelPng }]);
+  });
+
+  test('an Android app that can\'t save says so and offers no button', async ({ page }) => {
+    await insideApp(page);
+    await removeBackground(page);
+
+    await expect(page.getByText(cannotSave)).toBeVisible();
+    await expect(page.getByRole('button', { name: button })).toHaveCount(0);
+  });
+});
 
 for (const [path, file] of [['/qrcode-generator', 'qr-code.png'], ['/password-generator', 'password-qr.png']]) {
   test.describe(`The enlarged QR code in ${path}`, () => {
