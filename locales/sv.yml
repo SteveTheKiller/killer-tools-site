@@ -1315,7 +1315,7 @@ tools:
     description: Snabb nätverksskanner för fälttekniker. Identifiering via ARP och ping, portavsökning, tillverkaruppslag och automatisk klassificering av enheter.
   killer-shot:
     title: KillerShot
-    description: 'Krypterat album för skärmbilder och verktyg för skärminspelning. Fånga ett område, ett fönster eller alla skärmar med Print Screen, kommentera och maskera, och hitta bilden igen via texten i den. När en bild inte räcker kan du spela in skärmen till MP4 eller GIF.'
+    description: 'Krypterat skärmbildsalbum och virtuell kamera. Fånga ett område, ett fönster eller alla skärmar med Print Screen, kommentera och maskera, och hitta bilden igen via texten i den. Visa skärmen, webbkameran, bilder och text i videosamtal som en webbkamera, eller spela in till MP4 eller GIF.'
   gif-search:
     title: GIF-sök
     description: Sök efter reaktions-GIF:ar på Giphy. Klicka på ett resultat för att kopiera URL:en.
@@ -1924,7 +1924,7 @@ pages:
     tagKillerNotes: Krypterat anteckningsblock med öppen källkod för Windows, Linux och Android
     tagKillendar: Krypterad kalender med öppen källkod för Windows, Linux och Android
     tagKillerBench: Arbetsbänk med öppen källkod för felsökning och reparation av Windows
-    tagKillerShot: Krypterat skärmbildsalbum med öppen källkod för Windows och Linux
+    tagKillerShot: Krypterat skärmbildsalbum och virtuell kamera med öppen källkod för Windows och Linux
     linksHeading: Länkar
     linkLabelSite: Webbplats
     linkLabelSource: Källkod

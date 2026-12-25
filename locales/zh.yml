@@ -1724,7 +1724,7 @@ tools:
     description: 面向现场技术人员的快速网络扫描工具。支持 ARP 与 ping 发现、端口探测、厂商查询以及自动设备分类。
   killer-shot:
     title: KillerShot
-    description: '加密截图相册与屏幕捕获工具。用 Print Screen 截取区域、窗口或所有显示器，加上标注和遮盖，日后再凭图片中的文字找回来。一张图片不够时，可以把屏幕录制成 MP4 或 GIF。'
+    description: '加密截图相册与虚拟摄像头。用 Print Screen 截取区域、窗口或所有显示器，加上标注和遮盖，日后再凭图片中的文字找回来。在视频通话中把屏幕、摄像头、图片和文字当作摄像头显示，或录制成 MP4 或 GIF。'
   killer-shell:
     title: KillerShell
     description: 面向高级用户的免费 Shell 工具。文件浏览器、终端和文本编辑器共享同一个窗口、同一组标签页和同一套快捷键。
@@ -1923,7 +1923,7 @@ pages:
     tagKillerNotes: Windows、Linux 和 Android 开源加密记事本
     tagKillendar: Windows、Linux 和 Android 开源加密日历
     tagKillerBench: Windows 开源诊断和修复工作台
-    tagKillerShot: Windows 和 Linux 开源加密截图相册
+    tagKillerShot: Windows 和 Linux 开源加密截图相册与虚拟摄像头
     linksHeading: 链接
     linkLabelSite: 网站
     linkLabelSource: 源代码

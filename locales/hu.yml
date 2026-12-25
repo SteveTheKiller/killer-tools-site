@@ -1315,7 +1315,7 @@ tools:
     description: Gyors hálózati szkenner terepen dolgozó technikusoknak. ARP + ping felderítés, portvizsgálat, gyártókeresés és automatikus eszközosztályozás.
   killer-shot:
     title: KillerShot
-    description: 'Titkosított képernyőkép-album és képernyőrögzítő eszköz. Rögzítsen egy területet, egy ablakot vagy az összes monitort a Print Screen gombbal, lássa el jelölésekkel, takarja ki, amit kell, és találja meg újra a képben lévő szöveg alapján. Ha egy kép nem elég, rögzítse a képernyőt MP4- vagy GIF-formátumba.'
+    description: 'Titkosított képernyőkép-album és virtuális kamera. Rögzítsen egy területet, egy ablakot vagy az összes monitort a Print Screen gombbal, lássa el jelölésekkel, takarja ki, amit kell, és találja meg újra a képben lévő szöveg alapján. Mutassa meg a képernyőt, a webkamerát, képeket és szöveget a videohívásokban webkameraként, vagy rögzítsen MP4- vagy GIF-formátumba.'
   gif-search:
     title: GIF-kereső
     description: Reakció GIF-ek keresése a Giphyn. Kattints bármelyik találatra az URL másolásához.
@@ -1893,7 +1893,7 @@ pages:
     tagKillerNotes: Nyílt forráskódú titkosított jegyzetfüzet Windowsra, Linuxra és Androidra
     tagKillendar: Nyílt forráskódú titkosított naptár Windowsra, Linuxra és Androidra
     tagKillerBench: Nyílt forráskódú diagnosztikai és javítási eszköztár Windowsra
-    tagKillerShot: Nyílt forráskódú titkosított képernyőkép-album Windowsra és Linuxra
+    tagKillerShot: Nyílt forráskódú titkosított képernyőkép-album és virtuális kamera Windowsra és Linuxra
     linksHeading: Linkek
     linkLabelSite: Oldal
     linkLabelSource: 'Forráskód'

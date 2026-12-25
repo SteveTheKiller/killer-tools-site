@@ -1315,7 +1315,7 @@ tools:
     description: フィールドテクニシャンのための高速ネットワークスキャナーです。ARP＋pingによる探索、ポートプローブ、ベンダー検索、デバイスの自動分類に対応します。
   killer-shot:
     title: KillerShot
-    description: '暗号化されたスクリーンショットアルバムと画面キャプチャツール。Print Screen で領域、ウィンドウ、全モニターをキャプチャし、書き込みや墨消しをして、画像内の文字からあとで探し出せます。画像だけでは足りないときは、画面を MP4 や GIF に録画できます。'
+    description: '暗号化されたスクリーンショットアルバムと仮想カメラ。Print Screen で領域、ウィンドウ、全モニターをキャプチャし、書き込みや墨消しをして、画像内の文字からあとで探し出せます。画面、Web カメラ、画像、テキストをビデオ通話に Web カメラとして映したり、MP4 や GIF に録画したりできます。'
   gif-search:
     title: GIF検索
     description: GiphyでリアクションGIFを検索します。結果をクリックするとURLをコピーします。
@@ -1924,7 +1924,7 @@ pages:
     tagKillerNotes: Windows、Linux、Android向けオープンソース暗号化メモ帳
     tagKillendar: Windows、Linux、Android向けオープンソース暗号化カレンダー
     tagKillerBench: Windows向けオープンソース診断・修復ワークベンチ
-    tagKillerShot: WindowsとLinux向けオープンソース暗号化スクリーンショットアルバム
+    tagKillerShot: WindowsとLinux向けオープンソース暗号化スクリーンショットアルバムと仮想カメラ
     linksHeading: リンク
     linkLabelSite: サイト
     linkLabelSource: ソース

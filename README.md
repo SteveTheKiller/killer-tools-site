@@ -61,7 +61,7 @@ Built and maintained by [Steve the Killer](https://theKiller.net).
 | [The Killendar](https://killendar.net) | Windows, Linux, Android | Private calendar with month, week, day, agenda, and year views, recurring appointments, ICS import and export, and optional password encryption. |
 | [KillerScan](https://killerscan.net) | Windows, Linux | Network scanner with ARP and ping discovery, port probing, vendor lookup, and automatic device classification. |
 | [KillerBench](https://killerbench.net) | Windows | Diagnostic and repair workbench with automated checks and guarded repairs. |
-| [KillerShot](https://killershot.net) | Windows, Linux | Screenshots and MP4 or GIF recording, with an encrypted album, text search inside captures, and an editor with redaction. |
+| [KillerShot](https://killershot.net) | Windows, Linux | Encrypted screenshot album and virtual camera, with text search inside captures, an editor with redaction, and MP4 or GIF recording. |
 
 [KillerMCP](https://killertools.net/mcp) connects AI agents to the KillerTools utilities and the Killer apps you have installed, on Windows and Linux.
 

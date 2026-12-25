@@ -1729,7 +1729,7 @@ tools:
     description: Rask nettverksskanner for feltteknikere. ARP- og ping-oppdagelse, portsondering, leverandøroppslag og automatisk enhetsklassifisering.
   killer-shot:
     title: KillerShot
-    description: 'Kryptert skjermbildealbum og skjermopptaksverktøy. Ta opp et område, et vindu eller alle skjermer med Print Screen, marker og sladd, og finn det igjen ut fra teksten i bildet. Når et bilde ikke er nok, ta opp skjermen til MP4 eller GIF.'
+    description: 'Kryptert skjermbildealbum og virtuelt kamera. Ta opp et område, et vindu eller alle skjermer med Print Screen, marker og sladd, og finn det igjen ut fra teksten i bildet. Vis skjermen, webkameraet, bilder og tekst i videosamtaler som et webkamera, eller ta opp til MP4 eller GIF.'
   killer-shell:
     title: KillerShell
     description: Gratis skall for avanserte brukere. En filutforsker, en terminal og en tekstredigerer deler ett vindu, en fanelinje og et sett med taster.
@@ -1928,7 +1928,7 @@ pages:
     tagKillerNotes: Kryptert notatblokk med åpen kildekode for Windows, Linux og Android
     tagKillendar: Kryptert kalender med åpen kildekode for Windows, Linux og Android
     tagKillerBench: Diagnose- og reparasjonsverktøy med åpen kildekode for Windows
-    tagKillerShot: Kryptert skjermbildealbum med åpen kildekode for Windows og Linux
+    tagKillerShot: Kryptert skjermbildealbum og virtuelt kamera med åpen kildekode for Windows og Linux
     linksHeading: Lenker
     linkLabelSite: Nettsted
     linkLabelSource: Kilde

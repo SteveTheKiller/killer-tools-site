@@ -1315,7 +1315,7 @@ tools:
     description: 현장 기술자를 위한 빠른 네트워크 스캐너입니다. ARP와 ping 탐색, 포트 검사, 공급업체 조회, 자동 기기 분류를 제공합니다.
   killer-shot:
     title: KillerShot
-    description: '암호화된 스크린샷 앨범이자 화면 캡처 도구입니다. Print Screen으로 영역, 창, 모든 모니터를 캡처하고, 표시와 가림 처리를 한 뒤, 이미지 안의 텍스트로 다시 찾을 수 있습니다. 사진으로 부족할 때는 화면을 MP4나 GIF로 녹화하세요.'
+    description: '암호화된 스크린샷 앨범이자 가상 카메라입니다. Print Screen으로 영역, 창, 모든 모니터를 캡처하고, 표시와 가림 처리를 한 뒤, 이미지 안의 텍스트로 다시 찾을 수 있습니다. 화면, 웹캠, 이미지, 텍스트를 화상 통화에서 웹캠으로 보여 주거나 MP4나 GIF로 녹화하세요.'
   gif-search:
     title: GIF 검색
     description: Giphy에서 리액션 GIF를 검색합니다. 결과를 클릭하면 URL이 복사됩니다.
@@ -1924,7 +1924,7 @@ pages:
     tagKillerNotes: Windows, Linux 및 Android용 오픈 소스 암호화 메모장
     tagKillendar: Windows, Linux 및 Android용 오픈 소스 암호화 캘린더
     tagKillerBench: Windows용 오픈 소스 진단 및 복구 워크벤치
-    tagKillerShot: Windows 및 Linux용 오픈 소스 암호화 스크린샷 앨범
+    tagKillerShot: Windows 및 Linux용 오픈 소스 암호화 스크린샷 앨범 및 가상 카메라
     linksHeading: 링크
     linkLabelSite: 사이트
     linkLabelSource: 소스

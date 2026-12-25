@@ -1315,7 +1315,7 @@ tools:
     description: Pemindai jaringan cepat untuk teknisi lapangan. Penemuan ARP + ping, pemeriksaan port, pencarian vendor, dan klasifikasi perangkat otomatis.
   killer-shot:
     title: KillerShot
-    description: 'Album tangkapan layar terenkripsi dan alat perekam layar. Tangkap suatu area, sebuah jendela, atau setiap monitor dengan Print Screen, beri tanda dan sensor, lalu temukan kembali lewat teks di dalam gambar. Jika gambar saja tidak cukup, rekam layar ke MP4 atau GIF.'
+    description: 'Album tangkapan layar terenkripsi dan kamera virtual. Tangkap suatu area, sebuah jendela, atau setiap monitor dengan Print Screen, beri tanda dan sensor, lalu temukan kembali lewat teks di dalam gambar. Tampilkan layar, webcam, gambar, dan teks dalam panggilan video sebagai webcam, atau rekam ke MP4 atau GIF.'
   gif-search:
     title: Pencarian GIF
     description: Cari GIF reaksi di Giphy. Klik hasil apa pun untuk menyalin URL.
@@ -1924,7 +1924,7 @@ pages:
     tagKillerNotes: Buku catatan terenkripsi open source untuk Windows, Linux, dan Android
     tagKillendar: Kalender terenkripsi open source untuk Windows, Linux, dan Android
     tagKillerBench: Workbench diagnosis dan perbaikan open source untuk Windows
-    tagKillerShot: Album tangkapan layar terenkripsi open source untuk Windows dan Linux
+    tagKillerShot: Album tangkapan layar terenkripsi dan kamera virtual open source untuk Windows dan Linux
     linksHeading: Tautan
     linkLabelSite: Situs
     linkLabelSource: Sumber

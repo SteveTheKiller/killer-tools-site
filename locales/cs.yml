@@ -1315,7 +1315,7 @@ tools:
     description: Rychlý síťový skener pro techniky v terénu. Zjišťování pomocí ARP + ping, testování portů, vyhledání dodavatele a automatická klasifikace zařízení.
   killer-shot:
     title: KillerShot
-    description: 'Šifrované album snímků obrazovky a nástroj pro snímání obrazovky. Pořiďte snímek oblasti, okna nebo všech monitorů pomocí Print Screen, opatřete ho poznámkami, začerněte citlivá místa a najděte ho znovu podle textu uvnitř obrázku. Když obrázek nestačí, nahrajte obrazovku do MP4 nebo GIF.'
+    description: 'Šifrované album snímků obrazovky a virtuální kamera. Pořiďte snímek oblasti, okna nebo všech monitorů pomocí Print Screen, opatřete ho poznámkami, začerněte citlivá místa a najděte ho znovu podle textu uvnitř obrázku. Ukazujte ve videohovorech obrazovku, webkameru, obrázky a text jako webkameru, nebo nahrávejte do MP4 či GIF.'
   gif-search:
     title: Hledání GIF
     description: Hledejte reakční GIFy na Giphy. Kliknutím na výsledek zkopírujete URL.
@@ -1893,7 +1893,7 @@ pages:
     tagKillerNotes: Open-source šifrovaný poznámkový blok pro Windows, Linux a Android
     tagKillendar: Open-source šifrovaný kalendář pro Windows, Linux a Android
     tagKillerBench: Open-source nástroj pro diagnostiku a opravy Windows
-    tagKillerShot: Open-source šifrované album snímků obrazovky pro Windows a Linux
+    tagKillerShot: Open-source šifrované album snímků obrazovky a virtuální kamera pro Windows a Linux
     linksHeading: Odkazy
     linkLabelSite: Web
     linkLabelSource: 'Zdrojový kód'

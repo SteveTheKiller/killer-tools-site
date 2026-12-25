@@ -1315,7 +1315,7 @@ tools:
     description: סורק רשת מהיר לטכנאי שטח. גילוי באמצעות ARP ו-ping, בדיקת יציאות, חיפוש יצרן וסיווג אוטומטי של מכשירים.
   killer-shot:
     title: KillerShot
-    description: 'אלבום צילומי מסך מוצפן וכלי ללכידת מסך. לכדו אזור, חלון או את כל המסכים באמצעות Print Screen, סמנו והסתירו מידע רגיש, ומצאו אותם שוב לפי הטקסט שבתוך התמונה. כשתמונה לא מספיקה, הקליטו את המסך ל-MP4 או ל-GIF.'
+    description: 'אלבום צילומי מסך מוצפן ומצלמה וירטואלית. לכדו אזור, חלון או את כל המסכים באמצעות Print Screen, סמנו והסתירו מידע רגיש, ומצאו אותם שוב לפי הטקסט שבתוך התמונה. הציגו את המסך, מצלמת הרשת, תמונות וטקסט בשיחות וידאו כמצלמת רשת, או הקליטו ל-MP4 או ל-GIF.'
   gif-search:
     title: חיפוש GIF
     description: חיפוש ב-Giphy אחר קובצי GIF של תגובות. לחצו על כל תוצאה כדי להעתיק את ה-URL.
@@ -1924,7 +1924,7 @@ pages:
     tagKillerNotes: פנקס רשימות מוצפן בקוד פתוח ל-Windows, ל-Linux ול-Android
     tagKillendar: לוח שנה מוצפן בקוד פתוח ל-Windows, ל-Linux ול-Android
     tagKillerBench: ארגז כלים בקוד פתוח לאבחון ותיקון עבור Windows
-    tagKillerShot: אלבום צילומי מסך מוצפן בקוד פתוח ל-Windows ול-Linux
+    tagKillerShot: אלבום צילומי מסך מוצפן ומצלמה וירטואלית בקוד פתוח ל-Windows ול-Linux
     linksHeading: קישורים
     linkLabelSite: אתר
     linkLabelSource: מקור

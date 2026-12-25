@@ -1726,7 +1726,7 @@ tools:
     description: Scanner réseau rapide pour les techniciens de terrain. Découverte ARP + ping, sondage de ports, recherche de fournisseur et classification automatique des appareils.
   killer-shot:
     title: KillerShot
-    description: 'Album de captures d''écran chiffré et outil de capture d''écran. Capturez une zone, une fenêtre ou tous les écrans avec Print Screen, annotez et masquez, puis retrouvez l''image grâce au texte qu''elle contient. Quand une image ne suffit pas, enregistrez l''écran en MP4 ou GIF.'
+    description: 'Album de captures d''écran chiffré et caméra virtuelle. Capturez une zone, une fenêtre ou tous les écrans avec Print Screen, annotez et masquez, puis retrouvez l''image grâce au texte qu''elle contient. Montrez votre écran, votre webcam, des images et du texte dans les appels vidéo comme une webcam, ou enregistrez en MP4 ou GIF.'
   killer-shell:
     title: KillerShell
     description: Shell gratuit pour utilisateurs avancés. Un explorateur de fichiers, un terminal et un éditeur de texte partagent une seule fenêtre, une seule barre d'onglets et un seul jeu de raccourcis.
@@ -1894,7 +1894,7 @@ pages:
     tagKillerNotes: Bloc-notes chiffré open source pour Windows, Linux et Android
     tagKillendar: Calendrier chiffré open source pour Windows, Linux et Android
     tagKillerBench: Atelier de diagnostic et de réparation open source pour Windows
-    tagKillerShot: Album chiffré de captures d’écran open source pour Windows et Linux
+    tagKillerShot: Album chiffré de captures d’écran et caméra virtuelle open source pour Windows et Linux
     linksHeading: Liens
     linkLabelSite: Site
     linkLabelSource: Code source

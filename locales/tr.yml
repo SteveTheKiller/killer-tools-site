@@ -1315,7 +1315,7 @@ tools:
     description: 'Saha teknisyenleri için hızlı ağ tarayıcı. ARP + ping keşfi, port yoklama, üretici sorgulama ve otomatik cihaz sınıflandırma.'
   killer-shot:
     title: KillerShot
-    description: 'Şifreli ekran görüntüsü albümü ve ekran yakalama aracı. Print Screen ile bir bölgeyi, pencereyi veya tüm monitörleri yakalayın, işaretleyin ve karartın, sonra resmin içindeki metinle yeniden bulun. Bir resim yetmediğinde ekranı MP4 veya GIF olarak kaydedin.'
+    description: 'Şifreli ekran görüntüsü albümü ve sanal kamera. Print Screen ile bir bölgeyi, pencereyi veya tüm monitörleri yakalayın, işaretleyin ve karartın, sonra resmin içindeki metinle yeniden bulun. Ekranınızı, web kameranızı, resimleri ve metni görüntülü görüşmelerde web kamerası olarak gösterin veya MP4 ya da GIF olarak kaydedin.'
   gif-search:
     title: GIF arama
     description: Giphy'de tepki GIF'leri ara. URL'yi kopyalamak için herhangi bir sonuca tıkla.
@@ -1924,7 +1924,7 @@ pages:
     tagKillerNotes: Windows, Linux ve Android için açık kaynaklı şifreli not defteri
     tagKillendar: Windows, Linux ve Android için açık kaynaklı şifreli takvim
     tagKillerBench: Windows için açık kaynaklı tanılama ve onarım araçları
-    tagKillerShot: Windows ve Linux için açık kaynaklı şifreli ekran görüntüsü albümü
+    tagKillerShot: Windows ve Linux için açık kaynaklı şifreli ekran görüntüsü albümü ve sanal kamera
     linksHeading: Bağlantılar
     linkLabelSite: Site
     linkLabelSource: Kaynak Kod

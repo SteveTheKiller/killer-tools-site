@@ -1315,7 +1315,7 @@ tools:
     description: Fast network scanner for field techs. ARP + ping discovery, port probing, vendor lookup, and automatic device classification.
   killer-shot:
     title: KillerShot
-    description: 'Encrypted screenshot album and screen capture tool. Capture a region, a window, or every monitor with Print Screen, mark it up and redact it, and find it again by the text inside the picture. When a picture is not enough, record the screen to MP4 or GIF.'
+    description: 'Encrypted screenshot album and virtual camera. Capture a region, a window, or every monitor with Print Screen, mark it up and redact it, and find it again by the text inside the picture. Show your screen, webcam, pictures, and text in video calls as a webcam, or record to MP4 or GIF.'
   gif-search:
     title: GIF Search
     description: Search Giphy for reaction GIFs. Click any result to copy the URL.
@@ -1924,7 +1924,7 @@ pages:
     tagKillerNotes: Open-source encrypted notepad for Windows, Linux, and Android
     tagKillendar: Open-source encrypted calendar for Windows, Linux, and Android
     tagKillerBench: Open-source diagnosis and repair workbench for Windows
-    tagKillerShot: Open-source encrypted screenshot album for Windows and Linux
+    tagKillerShot: Open-source encrypted screenshot album and virtual camera for Windows and Linux
     linksHeading: Links
     linkLabelSite: Site
     linkLabelSource: Source
