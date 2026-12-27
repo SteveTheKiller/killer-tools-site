@@ -9,21 +9,21 @@
 </head>
 <body>
   <img src="/brand/killersetup-icon.png" alt="KillerSetup" width="96" height="96">
-  <!-- When the Windows file moves, change its address here. The links people have stay the same. -->
+  <!-- When a file moves, change its address here, and only here. The links people have stay the same. -->
   <a id="windows" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup.exe">KillerSetup.exe<small>Windows</small></a>
-  <a href="/setup/deb">.deb<small>Ubuntu, Debian</small></a>
-  <a href="/setup/rpm">.rpm<small>Fedora, openSUSE</small></a>
-  <a href="/setup/appimage">AppImage<small>Linux</small></a>
+  <a id="deb" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-linux-amd64.deb">.deb<small>Ubuntu, Debian</small></a>
+  <a id="rpm" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-linux-x86_64.rpm">.rpm<small>Fedora, openSUSE</small></a>
+  <a id="appimage" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-x86_64.AppImage">AppImage<small>Linux</small></a>
   <a class="back" href="/setup">killertools.net/setup</a>
   <script>
     // Windows gets the file. Everything else goes to the page, which is told what the browser says about the system.
-    // Without scripts, the links above are the page. The address with #windows always gets the Windows file.
+    // An address that names a file, like #windows or #deb, always gets that file. Without scripts, the links above are the page.
     (function () {
       var agent = navigator.userAgent;
+      var file = /^#(windows|deb|rpm|appimage)$/.test(location.hash) ? location.hash.slice(1) : /Windows NT/.test(agent) ? 'windows' : '';
       var system = 'other';
-      if (location.hash === '#windows' || /Windows NT/.test(agent)) system = 'windows';
-      else if (/Linux/.test(agent) && !/Android/.test(agent)) system = (/Ubuntu|Debian|Fedora|openSUSE/i.exec(agent) || ['linux'])[0].toLowerCase();
-      location.replace(system === 'windows' ? document.getElementById('windows').href : '/setup/?system=' + system);
+      if (/Linux/.test(agent) && !/Android/.test(agent)) system = (/Ubuntu|Debian|Fedora|openSUSE/i.exec(agent) || ['linux'])[0].toLowerCase();
+      location.replace(file ? document.getElementById(file).href : '/setup/?system=' + system);
     })();
   </script>
 </body>
