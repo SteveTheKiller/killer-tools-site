@@ -1852,6 +1852,34 @@ layouts:
     collapseMenu: Zwiń menu
     homeLabel: Strona główna KillerTools
 pages:
+  setup:
+    lead: "Jeden instalator wszystkich aplikacji Killer w systemach Windows i Linux."
+    status: "Darmowy i otwartoźródłowy. Bez konta, bez telemetrii."
+    winIntro: "To jeden plik i sam się nie instaluje. Przy każdym uruchomieniu szuka najnowszego wydania każdej aplikacji, więc aktualizacja aplikacji nigdy nie wymaga ponownego pobrania KillerSetup."
+    winNeeds: "Windows 11 albo Windows 10 w wersji 1903 lub nowszej, 64-bitowy"
+    winNotes: "Jeśli aplikacja wymaga .NET 10, a go brakuje, KillerSetup pobiera go od Microsoftu. Pyta, zanim zamknie otwartą aplikację, i nie rusza kopii przenośnych."
+    pickTitle: "Wybierz aplikacje."
+    pickBody: "Pokazuje, co już masz, i zaznacza każdą aplikację, która ma aktualizację."
+    whoTitle: "Wybierz, dla kogo mają być."
+    whoBody: "Nowe aplikacje instalują się na Twoim koncie albo dla wszystkich na tym komputerze. Aktualizacja zachowuje rodzaj kopii, którą masz. KillerMCP jest zawsze dla jednego konta."
+    installTitle: "Naciśnij „Zainstaluj”."
+    installBody: "Pobiera instalator każdej aplikacji z GitHuba i przed uruchomieniem sprawdza jego podpis."
+    linuxIntro: "Dla 64-bitowych systemów Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 i nowszych. .NET nie jest potrzebny."
+    appImageFor: "Bez apt, dnf i zyppera"
+    linuxNote: "Aplikacja bez wersji dla Linuksa zostaje na liście wyszarzona. KillerMCP nie ma wersji AppImage, więc wymaga apt, dnf lub zyppera."
+    openBody: "Pakiety .deb i .rpm dodają też podpisane źródło pakietów Killer Tools."
+    linuxPickTitle: "Wybierz aplikacje i naciśnij „Zainstaluj”."
+    linuxPickBody: "Instaluje je apt, dnf lub zypper, a system raz pyta o hasło."
+    updatesTitle: "Zostaw aktualizacje systemowi."
+    updatesBody: "Po instalacji pakietu .deb lub .rpm KillerSetup i aplikacje aktualizują się razem z resztą systemu."
+    folderTitle: "Zainstaluj plik w terminalu, z folderu, w którym go zapisano"
+    sourceTitle: "Dodaj źródło pakietów samodzielnie"
+    sourceBody: "Pakiety .deb i .rpm robią to za Ciebie. Te polecenia dodają je ręcznie i instalują KillerSetup."
+    cliTitle: "Wiersz polecenia w Windows"
+    cliBody: "KillerSetup otwiera się z zaznaczonym KillerPDF albo ze wszystkimi aplikacjami. Nic się nie zainstaluje, dopóki nie naciśniesz „Zainstaluj”."
+    cliName: "Nazwa pliku też działa: KillerSetup-KillerPDF.exe zaznacza KillerPDF, a KillerSetup-All.exe wszystkie aplikacje."
+    appsTitle: "Co instaluje"
+    tagKillerMcp: "Łączy agentów AI z Twoimi aplikacjami Killer przez jeden lokalny serwer MCP"
   notFound:
     noSuchFile: Nie ma takiego pliku ani katalogu
     exitCode: kod wyjścia

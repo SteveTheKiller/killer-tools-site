@@ -1852,6 +1852,34 @@ commandPalette:
   searchAriaLabel: Cari
   searchPlaceholder: Ketik untuk mencari alat atau perintah...
 pages:
+  setup:
+    lead: "Satu penginstal untuk semua aplikasi Killer, di Windows dan Linux."
+    status: "Gratis dan sumber terbuka. Tanpa akun, tanpa telemetri."
+    winIntro: "Hanya satu file, dan tidak menginstal dirinya sendiri. Setiap kali dijalankan, KillerSetup mencari rilis terbaru setiap aplikasi, jadi pembaruan aplikasi tidak pernah mengharuskan Anda mengunduh KillerSetup lagi."
+    winNeeds: "Windows 11, atau Windows 10 versi 1903 atau lebih baru, 64-bit"
+    winNotes: "Jika sebuah aplikasi memerlukan .NET 10 dan belum ada, KillerSetup mengambilnya dari Microsoft. KillerSetup bertanya sebelum menutup aplikasi yang terbuka, dan tidak menyentuh salinan portabel."
+    pickTitle: "Pilih aplikasi Anda."
+    pickBody: "KillerSetup menampilkan yang sudah Anda miliki dan mencentang setiap aplikasi yang punya pembaruan."
+    whoTitle: "Pilih untuk siapa."
+    whoBody: "Aplikasi baru diinstal untuk akun Anda atau untuk semua pengguna PC ini. Pembaruan mempertahankan jenis salinan yang Anda miliki. KillerMCP selalu untuk satu akun."
+    installTitle: "Tekan “Instal”."
+    installBody: "KillerSetup mengambil penginstal setiap aplikasi dari GitHub dan memeriksa tanda tangannya sebelum dijalankan."
+    linuxIntro: "Untuk Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16, dan yang lebih baru, 64-bit. Tidak perlu .NET."
+    appImageFor: "Tanpa apt, dnf, atau zypper"
+    linuxNote: "Aplikasi tanpa versi Linux tetap ada di daftar dengan warna abu-abu. KillerMCP tidak punya AppImage, jadi memerlukan apt, dnf, atau zypper."
+    openBody: ".deb dan .rpm juga menambahkan sumber paket Killer Tools yang bertanda tangan."
+    linuxPickTitle: "Pilih aplikasi Anda, lalu tekan “Instal”."
+    linuxPickBody: "apt, dnf, atau zypper yang menginstalnya, dan sistem meminta kata sandi Anda satu kali."
+    updatesTitle: "Biarkan sistem yang memperbarui."
+    updatesBody: "Setelah .deb atau .rpm, KillerSetup dan aplikasinya diperbarui bersama semua yang lain di sistem Anda."
+    folderTitle: "Instal file di terminal, dari folder tempat Anda menyimpannya"
+    sourceTitle: "Tambahkan sendiri sumber paketnya"
+    sourceBody: ".deb dan .rpm melakukannya untuk Anda. Perintah ini menambahkannya secara manual dan menginstal KillerSetup."
+    cliTitle: "Baris perintah di Windows"
+    cliBody: "KillerSetup terbuka dengan KillerPDF tercentang, atau semua aplikasi. Tidak ada yang diinstal sampai Anda menekan “Instal”."
+    cliName: "Nama file juga bisa: KillerSetup-KillerPDF.exe mencentang KillerPDF, dan KillerSetup-All.exe mencentang semua aplikasi."
+    appsTitle: "Yang diinstal"
+    tagKillerMcp: "Menghubungkan agen AI ke aplikasi Killer Anda lewat satu server MCP lokal"
   notFound:
     noSuchFile: Tidak ada file atau direktori tersebut
     exitCode: kode keluar

@@ -1852,6 +1852,34 @@ commandPalette:
   searchAriaLabel: Search
   searchPlaceholder: Type to search a tool or a command...
 pages:
+  setup:
+    lead: "One installer for every Killer app, on Windows and Linux."
+    status: "Free and open source. No account, no telemetry."
+    winIntro: "It's one file, and it doesn't install itself. Each time it runs, it looks up the newest release of each app, so an app update never needs a new download of KillerSetup."
+    winNeeds: "Windows 11, or Windows 10 version 1903 or newer, 64-bit"
+    winNotes: "If an app needs .NET 10 and it's missing, KillerSetup gets it from Microsoft. It asks before it closes an open app, and it leaves portable copies alone."
+    pickTitle: "Pick your apps."
+    pickBody: "It shows what you have and ticks every app that has an update."
+    whoTitle: "Choose who gets them."
+    whoBody: "New apps go into your account, or to everyone on this PC. An update keeps the kind of copy you have. KillerMCP is always for one account."
+    installTitle: "Press Install."
+    installBody: "It gets each app's installer from GitHub and checks its signature before it runs."
+    linuxIntro: "For 64-bit Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16, and newer. You don't need .NET."
+    appImageFor: "Without apt, dnf, or zypper"
+    linuxNote: "An app without a Linux version stays in the list in gray. KillerMCP has no AppImage, so it needs apt, dnf, or zypper."
+    openBody: "The .deb and .rpm also add the signed Killer Tools package source."
+    linuxPickTitle: "Pick your apps and press Install."
+    linuxPickBody: "apt, dnf, or zypper installs them, and your system asks for your password once."
+    updatesTitle: "Let your system update them."
+    updatesBody: "After the .deb or .rpm, KillerSetup and the apps update with everything else on your system."
+    folderTitle: "Install the file in a terminal, from the folder you saved it in"
+    sourceTitle: "Add the package source yourself"
+    sourceBody: "The .deb and .rpm do this for you. These commands add it by hand and install KillerSetup."
+    cliTitle: "Command line on Windows"
+    cliBody: "KillerSetup opens with KillerPDF ticked, or with every app. Nothing is installed until you press Install."
+    cliName: "The file name works too: KillerSetup-KillerPDF.exe ticks KillerPDF, and KillerSetup-All.exe ticks every app."
+    appsTitle: "What it installs"
+    tagKillerMcp: "Connects AI agents to your Killer apps over one local MCP server"
   notFound:
     noSuchFile: No such file or directory
     exitCode: exit code

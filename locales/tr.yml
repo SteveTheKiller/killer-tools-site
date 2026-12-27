@@ -1852,6 +1852,34 @@ layouts:
     collapseMenu: Menüyü daralt
     homeLabel: KillerTools ana sayfa
 pages:
+  setup:
+    lead: "Windows ve Linux'ta tüm Killer uygulamaları için tek bir yükleyici."
+    status: "Ücretsiz ve açık kaynak. Hesap yok, telemetri yok."
+    winIntro: "Tek bir dosyadır ve kendini yüklemez. Her çalıştığında her uygulamanın en yeni sürümünü bulur, bu yüzden bir uygulamayı güncellemek için KillerSetup'ı yeniden indirmeniz gerekmez."
+    winNeeds: "Windows 11 ya da Windows 10 sürüm 1903 veya üstü, 64 bit"
+    winNotes: "Bir uygulama .NET 10 gerektiriyorsa ve yüklü değilse KillerSetup onu Microsoft'tan alır. Açık bir uygulamayı kapatmadan önce sorar, taşınabilir kopyalara dokunmaz."
+    pickTitle: "Uygulamalarınızı seçin."
+    pickBody: "Sizde olanları gösterir ve güncellemesi olan her uygulamayı işaretler."
+    whoTitle: "Kimin için yükleneceğini seçin."
+    whoBody: "Yeni uygulamalar hesabınıza ya da bu bilgisayardaki herkese yüklenir. Güncelleme, sizdeki kopyanın türünü korur. KillerMCP her zaman tek bir hesap içindir."
+    installTitle: "“Yükle” düğmesine basın."
+    installBody: "Her uygulamanın yükleyicisini GitHub'dan alır ve çalıştırmadan önce imzasını denetler."
+    linuxIntro: "64 bit Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 ve daha yenileri için. .NET gerekmez."
+    appImageFor: "apt, dnf veya zypper yoksa"
+    linuxNote: "Linux sürümü olmayan bir uygulama listede gri kalır. KillerMCP'nin AppImage'ı yoktur, bu yüzden apt, dnf veya zypper gerekir."
+    openBody: ".deb ve .rpm, imzalı Killer Tools paket kaynağını da ekler."
+    linuxPickTitle: "Uygulamalarınızı seçip “Yükle” düğmesine basın."
+    linuxPickBody: "Onları apt, dnf veya zypper yükler, sisteminiz de parolanızı bir kez sorar."
+    updatesTitle: "Güncellemeyi sisteminize bırakın."
+    updatesBody: ".deb veya .rpm'den sonra KillerSetup ve uygulamalar, sisteminizdeki diğer her şeyle birlikte güncellenir."
+    folderTitle: "Dosyayı, kaydettiğiniz klasörden terminalde yükleyin"
+    sourceTitle: "Paket kaynağını kendiniz ekleyin"
+    sourceBody: ".deb ve .rpm bunu sizin yerinize yapar. Bu komutlar kaynağı elle ekler ve KillerSetup'ı yükler."
+    cliTitle: "Windows'ta komut satırı"
+    cliBody: "KillerSetup, KillerPDF ya da tüm uygulamalar işaretli olarak açılır. Siz “Yükle” düğmesine basana kadar hiçbir şey yüklenmez."
+    cliName: "Dosya adı da işe yarar: KillerSetup-KillerPDF.exe KillerPDF'i, KillerSetup-All.exe ise tüm uygulamaları işaretler."
+    appsTitle: "Neleri yükler"
+    tagKillerMcp: "Yapay zekâ ajanlarını tek bir yerel MCP sunucusu üzerinden Killer uygulamalarınıza bağlar"
   notFound:
     noSuchFile: Böyle bir dosya veya dizin yok
     exitCode: çıkış kodu

@@ -1853,6 +1853,34 @@ commandPalette:
   searchAriaLabel: بحث
   searchPlaceholder: اكتب للبحث عن أداة أو أمر...
 pages:
+  setup:
+    lead: "مثبّت واحد لكل تطبيقات Killer، على Windows وLinux."
+    status: "مجاني ومفتوح المصدر. بلا حساب ولا تتبّع."
+    winIntro: "إنه ملف واحد ولا يثبّت نفسه. يبحث في كل تشغيل عن أحدث إصدار من كل تطبيق، فلا يتطلب تحديث أي تطبيق تنزيل KillerSetup من جديد."
+    winNeeds: "Windows 11، أو Windows 10 بالإصدار 1903 أو أحدث، 64 بت"
+    winNotes: "إذا احتاج تطبيق إلى .NET 10 ولم يكن موجودًا، يجلبه KillerSetup من Microsoft. يسألك قبل إغلاق أي تطبيق مفتوح، ولا يمسّ النسخ المحمولة."
+    pickTitle: "اختر تطبيقاتك."
+    pickBody: "يعرض ما لديك ويحدّد كل تطبيق له تحديث."
+    whoTitle: "اختر لمن تُثبَّت."
+    whoBody: "تُثبَّت التطبيقات الجديدة لحسابك أو لكل مستخدمي هذا الكمبيوتر. يُبقي التحديث على نوع النسخة التي لديك. أما KillerMCP فهو دائمًا لحساب واحد."
+    installTitle: "اضغط على «تثبيت»."
+    installBody: "يجلب مثبّت كل تطبيق من GitHub ويتحقق من توقيعه قبل تشغيله."
+    linuxIntro: "لأنظمة 64 بت: Ubuntu 22.04 وDebian 12 وFedora وopenSUSE Leap 16 وما هو أحدث. لا تحتاج إلى .NET."
+    appImageFor: "بدون apt أو dnf أو zypper"
+    linuxNote: "يبقى التطبيق الذي ليس له إصدار Linux في القائمة باللون الرمادي. لا يتوفر KillerMCP بصيغة AppImage، لذا يحتاج إلى apt أو dnf أو zypper."
+    openBody: "تضيف حزمتا .deb و.rpm أيضًا مصدر حزم Killer Tools الموقّع."
+    linuxPickTitle: "اختر تطبيقاتك واضغط على «تثبيت»."
+    linuxPickBody: "يثبّتها apt أو dnf أو zypper، ويطلب نظامك كلمة مرورك مرة واحدة."
+    updatesTitle: "دع نظامك يحدّثها."
+    updatesBody: "بعد تثبيت .deb أو .rpm، يتحدّث KillerSetup والتطبيقات مع كل شيء آخر في نظامك."
+    folderTitle: "ثبّت الملف من الطرفية، من المجلد الذي حفظته فيه"
+    sourceTitle: "أضف مصدر الحزم بنفسك"
+    sourceBody: "تقوم حزمتا .deb و.rpm بذلك نيابةً عنك. تضيفه هذه الأوامر يدويًا وتثبّت KillerSetup."
+    cliTitle: "سطر الأوامر في Windows"
+    cliBody: "يفتح KillerSetup وتطبيق KillerPDF محدّد، أو كل التطبيقات. لا يُثبَّت شيء حتى تضغط على «تثبيت»."
+    cliName: "يعمل اسم الملف أيضًا: يحدّد KillerSetup-KillerPDF.exe تطبيق KillerPDF، ويحدّد KillerSetup-All.exe كل التطبيقات."
+    appsTitle: "ما الذي يثبّته"
+    tagKillerMcp: "يربط وكلاء الذكاء الاصطناعي بتطبيقات Killer لديك عبر خادم MCP محلي واحد"
   notFound:
     noSuchFile: لا يوجد ملف أو مجلد بهذا الاسم
     exitCode: رمز الخروج

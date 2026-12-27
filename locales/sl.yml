@@ -1852,6 +1852,34 @@ commandPalette:
   searchAriaLabel: Iskanje
   searchPlaceholder: Vnesite besedilo za iskanje orodja ali ukaza...
 pages:
+  setup:
+    lead: "En namestitveni program za vse programe Killer v sistemih Windows in Linux."
+    status: "Brezplačno in z odprto kodo. Brez računa in brez telemetrije."
+    winIntro: "Je ena sama datoteka in se ne namesti sama. Ob vsakem zagonu poišče najnovejšo izdajo vsakega programa, zato vam za posodobitev programa nikoli ni treba znova prenesti KillerSetup."
+    winNeeds: "Windows 11 ali Windows 10 različice 1903 ali novejše, 64-bitni"
+    winNotes: "Če program potrebuje .NET 10 in ta manjka, ga KillerSetup prenese od Microsofta. Preden zapre odprt program, vas vpraša, prenosnih kopij pa se ne dotika."
+    pickTitle: "Izberite programe."
+    pickBody: "Pokaže, kaj že imate, in označi vsak program, ki ima posodobitev."
+    whoTitle: "Izberite, za koga bodo."
+    whoBody: "Novi programi se namestijo za vaš račun ali za vse uporabnike tega računalnika. Posodobitev ohrani vrsto kopije, ki jo imate. KillerMCP je vedno za en račun."
+    installTitle: "Pritisnite »Namesti«."
+    installBody: "Z GitHuba prenese namestitveni program vsakega programa in pred zagonom preveri njegov podpis."
+    linuxIntro: "Za 64-bitne sisteme Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 in novejše. .NET ni potreben."
+    appImageFor: "Brez apt, dnf ali zypper"
+    linuxNote: "Program brez različice za Linux ostane na seznamu siv. KillerMCP nima datoteke AppImage, zato potrebuje apt, dnf ali zypper."
+    openBody: "Paketa .deb in .rpm dodata tudi podpisani vir paketov Killer Tools."
+    linuxPickTitle: "Izberite programe in pritisnite »Namesti«."
+    linuxPickBody: "Namesti jih apt, dnf ali zypper, sistem pa enkrat vpraša za geslo."
+    updatesTitle: "Posodobitve prepustite sistemu."
+    updatesBody: "Po namestitvi .deb ali .rpm se KillerSetup in programi posodabljajo skupaj z vsem drugim v sistemu."
+    folderTitle: "Namestitev datoteke v terminalu, iz mape, kamor ste jo shranili"
+    sourceTitle: "Sami dodajte vir paketov"
+    sourceBody: "Paketa .deb in .rpm to naredita namesto vas. Ti ukazi ga dodajo ročno in namestijo KillerSetup."
+    cliTitle: "Ukazna vrstica v sistemu Windows"
+    cliBody: "KillerSetup se odpre z označenim programom KillerPDF ali z vsemi programi. Nič se ne namesti, dokler ne pritisnete »Namesti«."
+    cliName: "Deluje tudi ime datoteke: KillerSetup-KillerPDF.exe označi KillerPDF, KillerSetup-All.exe pa vse programe."
+    appsTitle: "Kaj namesti"
+    tagKillerMcp: "Poveže agente umetne inteligence z vašimi programi Killer prek enega lokalnega strežnika MCP"
   notFound:
     noSuchFile: Takšna datoteka ali mapa ne obstaja
     exitCode: izhodna koda

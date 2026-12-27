@@ -1821,6 +1821,34 @@ layouts:
     collapseMenu: মেনু সংকুচিত করুন
     homeLabel: KillerTools হোম
 pages:
+  setup:
+    lead: "Windows ও Linux-এ সব Killer অ্যাপের জন্য একটিই ইনস্টলার।"
+    status: "বিনামূল্যে ও ওপেন সোর্স। অ্যাকাউন্ট নেই, টেলিমেট্রি নেই।"
+    winIntro: "এটি একটিমাত্র ফাইল এবং নিজেকে ইনস্টল করে না। প্রতিবার চালু হলে এটি প্রতিটি অ্যাপের সর্বশেষ রিলিজ খুঁজে নেয়, তাই কোনো অ্যাপের আপডেটের জন্য KillerSetup আবার ডাউনলোড করতে হয় না।"
+    winNeeds: "Windows 11, অথবা Windows 10 সংস্করণ 1903 বা তার পরের, 64-বিট"
+    winNotes: "কোনো অ্যাপের .NET 10 দরকার হলে এবং সেটি না থাকলে KillerSetup তা Microsoft থেকে নিয়ে আসে। খোলা অ্যাপ বন্ধ করার আগে এটি জিজ্ঞাসা করে, আর পোর্টেবল কপিতে হাত দেয় না।"
+    pickTitle: "আপনার অ্যাপ বেছে নিন।"
+    pickBody: "এটি দেখায় আপনার কী আছে, আর যেসব অ্যাপের আপডেট আছে সেগুলোতে টিক দেয়।"
+    whoTitle: "কার জন্য ইনস্টল হবে তা বেছে নিন।"
+    whoBody: "নতুন অ্যাপ আপনার অ্যাকাউন্টে বা এই পিসির সবার জন্য ইনস্টল হয়। আপডেটে আপনার কপির ধরন একই থাকে। KillerMCP সবসময় একটি অ্যাকাউন্টের জন্য।"
+    installTitle: "“ইনস্টল” চাপুন।"
+    installBody: "এটি GitHub থেকে প্রতিটি অ্যাপের ইনস্টলার আনে এবং চালানোর আগে স্বাক্ষর যাচাই করে।"
+    linuxIntro: "64-বিট Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 এবং এগুলোর পরের সংস্করণের জন্য। .NET লাগে না।"
+    appImageFor: "apt, dnf বা zypper ছাড়া"
+    linuxNote: "যে অ্যাপের Linux সংস্করণ নেই, সেটি তালিকায় ধূসর হয়ে থাকে। KillerMCP-এর AppImage নেই, তাই এর জন্য apt, dnf বা zypper লাগে।"
+    openBody: ".deb ও .rpm স্বাক্ষরিত Killer Tools প্যাকেজ উৎসও যোগ করে।"
+    linuxPickTitle: "আপনার অ্যাপ বেছে নিয়ে “ইনস্টল” চাপুন।"
+    linuxPickBody: "apt, dnf বা zypper সেগুলো ইনস্টল করে, আর আপনার সিস্টেম একবার পাসওয়ার্ড চায়।"
+    updatesTitle: "আপডেটের কাজ সিস্টেমকে করতে দিন।"
+    updatesBody: ".deb বা .rpm ইনস্টলের পর KillerSetup ও অ্যাপগুলো আপনার সিস্টেমের বাকি সবকিছুর সঙ্গে আপডেট হয়।"
+    folderTitle: "যে ফোল্ডারে ফাইলটি সেভ করেছেন, সেখান থেকে টার্মিনালে ইনস্টল করুন"
+    sourceTitle: "প্যাকেজ উৎস নিজে যোগ করুন"
+    sourceBody: ".deb ও .rpm আপনার হয়ে এটি করে দেয়। এই কমান্ডগুলো হাতে করে উৎসটি যোগ করে এবং KillerSetup ইনস্টল করে।"
+    cliTitle: "Windows-এ কমান্ড লাইন"
+    cliBody: "KillerSetup খোলে KillerPDF বা সব অ্যাপে টিক দেওয়া অবস্থায়। “ইনস্টল” না চাপা পর্যন্ত কিছুই ইনস্টল হয় না।"
+    cliName: "ফাইলের নাম দিয়েও হয়: KillerSetup-KillerPDF.exe টিক দেয় KillerPDF-এ, আর KillerSetup-All.exe সব অ্যাপে।"
+    appsTitle: "যা যা ইনস্টল করে"
+    tagKillerMcp: "একটি লোকাল MCP সার্ভারের মাধ্যমে AI এজেন্টদের আপনার Killer অ্যাপের সঙ্গে যুক্ত করে"
   notFound:
     noSuchFile: এমন কোনো ফাইল বা ডিরেক্টরি নেই
     exitCode: exit code

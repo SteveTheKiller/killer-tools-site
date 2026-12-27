@@ -1852,6 +1852,34 @@ commandPalette:
   searchAriaLabel: חיפוש
   searchPlaceholder: הקלידו כדי לחפש כלי או פקודה...
 pages:
+  setup:
+    lead: "תוכנת התקנה אחת לכל אפליקציות Killer, ב-Windows וב-Linux."
+    status: "חינם ובקוד פתוח. בלי חשבון ובלי טלמטריה."
+    winIntro: "זה קובץ אחד, והוא לא מתקין את עצמו. בכל הפעלה הוא מחפש את הגרסה החדשה ביותר של כל אפליקציה, ולכן עדכון של אפליקציה אף פעם לא דורש להוריד שוב את KillerSetup."
+    winNeeds: "Windows 11, או Windows 10 גרסה 1903 ומעלה, 64 סיביות"
+    winNotes: "אם אפליקציה צריכה .NET 10 והוא חסר, KillerSetup מביא אותו מ-Microsoft. הוא שואל לפני שהוא סוגר אפליקציה פתוחה, ולא נוגע בעותקים ניידים."
+    pickTitle: "בחרו את האפליקציות."
+    pickBody: "הוא מציג מה כבר יש לכם ומסמן כל אפליקציה שיש לה עדכון."
+    whoTitle: "בחרו למי להתקין."
+    whoBody: "אפליקציות חדשות מותקנות לחשבון שלכם או לכל המשתמשים במחשב הזה. עדכון שומר על סוג העותק שיש לכם. KillerMCP הוא תמיד לחשבון אחד."
+    installTitle: "לחצו על „התקנה“."
+    installBody: "הוא מביא את תוכנת ההתקנה של כל אפליקציה מ-GitHub ובודק את החתימה שלה לפני ההפעלה."
+    linuxIntro: "ל-Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 ומעלה, 64 סיביות. אין צורך ב-.NET."
+    appImageFor: "בלי apt, dnf או zypper"
+    linuxNote: "אפליקציה בלי גרסת Linux נשארת ברשימה באפור. ל-KillerMCP אין AppImage, ולכן דרוש לו apt, dnf או zypper."
+    openBody: "קובצי ה-.deb וה-.rpm מוסיפים גם את מקור החבילות החתום של Killer Tools."
+    linuxPickTitle: "בחרו את האפליקציות ולחצו על „התקנה“."
+    linuxPickBody: "apt, dnf או zypper מתקין אותן, והמערכת מבקשת את הסיסמה שלכם פעם אחת."
+    updatesTitle: "תנו למערכת לעדכן אותן."
+    updatesBody: "אחרי התקנת ה-.deb או ה-.rpm, האפליקציות ו-KillerSetup מתעדכנים יחד עם כל השאר במערכת."
+    folderTitle: "התקנת הקובץ במסוף, מהתיקייה שבה שמרתם אותו"
+    sourceTitle: "הוספת מקור החבילות בעצמכם"
+    sourceBody: "קובצי ה-.deb וה-.rpm עושים את זה בשבילכם. הפקודות האלה מוסיפות אותו ידנית ומתקינות את KillerSetup."
+    cliTitle: "שורת הפקודה ב-Windows"
+    cliBody: "KillerSetup נפתח כש-KillerPDF מסומן, או כל האפליקציות. שום דבר לא מותקן עד שלוחצים על „התקנה“."
+    cliName: "גם שם הקובץ עובד: KillerSetup-KillerPDF.exe מסמן את KillerPDF, ו-KillerSetup-All.exe מסמן את כל האפליקציות."
+    appsTitle: "מה הוא מתקין"
+    tagKillerMcp: "מחבר סוכני AI לאפליקציות Killer שלכם דרך שרת MCP מקומי אחד"
   notFound:
     noSuchFile: אין קובץ או ספרייה כאלה
     exitCode: קוד יציאה

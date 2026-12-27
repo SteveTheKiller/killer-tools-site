@@ -1821,6 +1821,34 @@ layouts:
     collapseMenu: 'Sbalit nabídku'
     homeLabel: 'Úvodní stránka KillerTools'
 pages:
+  setup:
+    lead: "Jeden instalátor pro všechny aplikace Killer ve Windows i Linuxu."
+    status: "Zdarma a s otevřeným zdrojovým kódem. Bez účtu, bez telemetrie."
+    winIntro: "Je to jeden soubor a sám se neinstaluje. Při každém spuštění vyhledá nejnovější vydání každé aplikace, takže kvůli aktualizaci aplikace nemusíte KillerSetup stahovat znovu."
+    winNeeds: "Windows 11 nebo Windows 10 verze 1903 či novější, 64bitové"
+    winNotes: "Když aplikace potřebuje .NET 10 a ten chybí, KillerSetup ho stáhne od Microsoftu. Než zavře otevřenou aplikaci, zeptá se, a přenosné kopie nechává být."
+    pickTitle: "Vyberte si aplikace."
+    pickBody: "Ukáže, co už máte, a zaškrtne každou aplikaci, která má aktualizaci."
+    whoTitle: "Zvolte, pro koho budou."
+    whoBody: "Nové aplikace se nainstalují pro váš účet, nebo pro všechny uživatele tohoto počítače. Aktualizace zachová druh kopie, kterou máte. KillerMCP je vždy pro jeden účet."
+    installTitle: "Stiskněte „Nainstalovat“."
+    installBody: "Stáhne instalátor každé aplikace z GitHubu a před spuštěním ověří jeho podpis."
+    linuxIntro: "Pro 64bitové Ubuntu 22.04, Debian 12, Fedoru, openSUSE Leap 16 a novější. .NET nepotřebujete."
+    appImageFor: "Bez apt, dnf a zypperu"
+    linuxNote: "Aplikace bez verze pro Linux zůstává v seznamu zašedlá. KillerMCP nemá AppImage, takže potřebuje apt, dnf nebo zypper."
+    openBody: "Balíčky .deb a .rpm přidají i podepsaný zdroj balíčků Killer Tools."
+    linuxPickTitle: "Vyberte si aplikace a stiskněte „Nainstalovat“."
+    linuxPickBody: "Nainstaluje je apt, dnf nebo zypper a systém se jednou zeptá na heslo."
+    updatesTitle: "Aktualizace nechte na systému."
+    updatesBody: "Po instalaci .deb nebo .rpm se KillerSetup i aplikace aktualizují se vším ostatním v systému."
+    folderTitle: "Instalace souboru v terminálu, ze složky, kam jste ho uložili"
+    sourceTitle: "Přidejte zdroj balíčků sami"
+    sourceBody: "Balíčky .deb a .rpm to udělají za vás. Tyto příkazy ho přidají ručně a nainstalují KillerSetup."
+    cliTitle: "Příkazový řádek ve Windows"
+    cliBody: "KillerSetup se otevře se zaškrtnutým KillerPDF, nebo se všemi aplikacemi. Dokud nestisknete „Nainstalovat“, nic se nenainstaluje."
+    cliName: "Funguje i název souboru: KillerSetup-KillerPDF.exe zaškrtne KillerPDF a KillerSetup-All.exe všechny aplikace."
+    appsTitle: "Co nainstaluje"
+    tagKillerMcp: "Propojuje AI agenty s vašimi aplikacemi Killer přes jeden místní server MCP"
   notFound:
     noSuchFile: 'Soubor nebo adresář neexistuje'
     exitCode: 'návratový kód'

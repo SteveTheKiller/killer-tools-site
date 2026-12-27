@@ -1851,6 +1851,34 @@ layouts:
     collapseMenu: 收起菜单
     homeLabel: KillerTools 主页
 pages:
+  setup:
+    lead: "一个安装程序，装好 Windows 和 Linux 上的所有 Killer 应用。"
+    status: "免费开源。无需账户，没有遥测。"
+    winIntro: "它只有一个文件，而且不会安装自己。每次运行时，它都会查找每个应用的最新版本，所以更新应用时永远不必重新下载 KillerSetup。"
+    winNeeds: "Windows 11，或 Windows 10 1903 及更高版本，64 位"
+    winNotes: "如果应用需要 .NET 10 而电脑上没有，KillerSetup 会从 Microsoft 获取。关闭打开的应用之前，它会先询问，也不会动便携版。"
+    pickTitle: "选择应用。"
+    pickBody: "它会显示你已有的应用，并勾选每个有更新的应用。"
+    whoTitle: "选择给谁使用。"
+    whoBody: "新应用会安装到你的账户，或供这台电脑上的所有用户使用。更新时会保留你现有的安装方式。KillerMCP 始终只供一个账户使用。"
+    installTitle: "按“安装”。"
+    installBody: "它会从 GitHub 获取每个应用的安装程序，并在运行前检查签名。"
+    linuxIntro: "适用于 64 位的 Ubuntu 22.04、Debian 12、Fedora、openSUSE Leap 16 及更高版本。不需要 .NET。"
+    appImageFor: "没有 apt、dnf 或 zypper"
+    linuxNote: "没有 Linux 版的应用会以灰色留在列表中。KillerMCP 没有 AppImage，因此需要 apt、dnf 或 zypper。"
+    openBody: ".deb 和 .rpm 还会添加已签名的 Killer Tools 软件源。"
+    linuxPickTitle: "选择应用，然后按“安装”。"
+    linuxPickBody: "由 apt、dnf 或 zypper 安装，系统只会询问一次密码。"
+    updatesTitle: "把更新交给系统。"
+    updatesBody: "安装 .deb 或 .rpm 之后，KillerSetup 和应用会随系统上的其他软件一起更新。"
+    folderTitle: "在保存文件的文件夹中，用终端安装"
+    sourceTitle: "自行添加软件源"
+    sourceBody: ".deb 和 .rpm 会替你完成这一步。这些命令会手动添加软件源，并安装 KillerSetup。"
+    cliTitle: "Windows 命令行"
+    cliBody: "KillerSetup 打开时会勾选 KillerPDF，或勾选所有应用。在你按“安装”之前，不会安装任何东西。"
+    cliName: "文件名也有同样效果：KillerSetup-KillerPDF.exe 会勾选 KillerPDF，KillerSetup-All.exe 会勾选所有应用。"
+    appsTitle: "可以安装的应用"
+    tagKillerMcp: "通过一个本地 MCP 服务器将 AI 智能体连接到你的 Killer 应用"
   notFound:
     noSuchFile: 没有此文件或目录
     exitCode: 退出代码

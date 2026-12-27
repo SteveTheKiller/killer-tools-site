@@ -1852,6 +1852,34 @@ commandPalette:
   searchAriaLabel: Sök
   searchPlaceholder: Skriv för att söka efter ett verktyg eller kommando...
 pages:
+  setup:
+    lead: "Ett enda installationsprogram för alla Killer-appar, på Windows och Linux."
+    status: "Gratis och öppen källkod. Inget konto, ingen telemetri."
+    winIntro: "Det är en enda fil och den installerar inte sig själv. Varje gång den körs letar den upp den senaste versionen av varje app, så du behöver aldrig ladda ner KillerSetup igen för att uppdatera en app."
+    winNeeds: "Windows 11, eller Windows 10 version 1903 eller senare, 64-bitars"
+    winNotes: "Om en app behöver .NET 10 och det saknas hämtar KillerSetup det från Microsoft. Det frågar innan det stänger en öppen app och låter portabla kopior vara."
+    pickTitle: "Välj dina appar."
+    pickBody: "Det visar vad du har och bockar för varje app som har en uppdatering."
+    whoTitle: "Välj vem de är till för."
+    whoBody: "Nya appar installeras för ditt konto eller för alla på den här datorn. En uppdatering behåller den typ av kopia du har. KillerMCP är alltid för ett konto."
+    installTitle: "Tryck på ”Installera”."
+    installBody: "Det hämtar varje apps installationsprogram från GitHub och kontrollerar signaturen innan det körs."
+    linuxIntro: "För 64-bitars Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 och senare. Du behöver inte .NET."
+    appImageFor: "Utan apt, dnf eller zypper"
+    linuxNote: "En app utan Linux-version ligger kvar i listan i grått. KillerMCP finns inte som AppImage, så det kräver apt, dnf eller zypper."
+    openBody: ".deb och .rpm lägger också till Killer Tools signerade paketkälla."
+    linuxPickTitle: "Välj dina appar och tryck på ”Installera”."
+    linuxPickBody: "apt, dnf eller zypper installerar dem, och systemet frågar efter ditt lösenord en gång."
+    updatesTitle: "Låt systemet uppdatera dem."
+    updatesBody: "Efter .deb eller .rpm uppdateras KillerSetup och apparna tillsammans med allt annat i systemet."
+    folderTitle: "Installera filen i en terminal, från mappen där du sparade den"
+    sourceTitle: "Lägg till paketkällan själv"
+    sourceBody: ".deb och .rpm gör det åt dig. De här kommandona lägger till den för hand och installerar KillerSetup."
+    cliTitle: "Kommandorad på Windows"
+    cliBody: "KillerSetup öppnas med KillerPDF förbockat, eller med alla appar. Inget installeras förrän du trycker på ”Installera”."
+    cliName: "Filnamnet fungerar också: KillerSetup-KillerPDF.exe bockar för KillerPDF och KillerSetup-All.exe bockar för alla appar."
+    appsTitle: "Vad det installerar"
+    tagKillerMcp: "Kopplar AI-agenter till dina Killer-appar via en enda lokal MCP-server"
   notFound:
     noSuchFile: Filen eller katalogen finns inte
     exitCode: slutkod

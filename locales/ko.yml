@@ -1852,6 +1852,34 @@ commandPalette:
   searchAriaLabel: 검색
   searchPlaceholder: 도구나 명령을 검색하려면 입력하세요...
 pages:
+  setup:
+    lead: "Windows와 Linux에서 모든 Killer 앱을 설치하는 단 하나의 설치 프로그램입니다."
+    status: "무료 오픈 소스입니다. 계정도 원격 측정도 없습니다."
+    winIntro: "파일 하나로 되어 있고 자신은 설치하지 않습니다. 실행할 때마다 각 앱의 최신 릴리스를 찾으므로, 앱이 업데이트되어도 KillerSetup을 다시 다운로드할 필요가 없습니다."
+    winNeeds: "Windows 11 또는 Windows 10 버전 1903 이상, 64비트"
+    winNotes: "앱에 필요한 .NET 10이 없으면 KillerSetup이 Microsoft에서 받아 옵니다. 열려 있는 앱을 닫기 전에 먼저 묻고, 포터블 사본은 건드리지 않습니다."
+    pickTitle: "앱을 선택하세요."
+    pickBody: "설치된 앱을 보여 주고 업데이트가 있는 앱에 모두 체크합니다."
+    whoTitle: "누구를 위해 설치할지 선택하세요."
+    whoBody: "새 앱은 내 계정용이나 이 PC의 모든 사용자용으로 설치됩니다. 업데이트해도 기존 설치 방식은 그대로입니다. KillerMCP는 항상 한 계정용입니다."
+    installTitle: "“설치”를 누르세요."
+    installBody: "각 앱의 설치 프로그램을 GitHub에서 받아 실행하기 전에 서명을 확인합니다."
+    linuxIntro: "64비트 Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 이상에서 사용할 수 있습니다. .NET은 필요 없습니다."
+    appImageFor: "apt, dnf, zypper가 없을 때"
+    linuxNote: "Linux 버전이 없는 앱은 목록에 회색으로 표시됩니다. KillerMCP는 AppImage가 없어서 apt, dnf 또는 zypper가 필요합니다."
+    openBody: ".deb와 .rpm은 서명된 Killer Tools 패키지 소스도 추가합니다."
+    linuxPickTitle: "앱을 선택하고 “설치”를 누르세요."
+    linuxPickBody: "apt, dnf 또는 zypper가 설치하며, 시스템이 암호를 한 번만 묻습니다."
+    updatesTitle: "업데이트는 시스템에 맡기세요."
+    updatesBody: ".deb나 .rpm을 설치한 뒤에는 KillerSetup과 앱이 시스템의 다른 소프트웨어와 함께 업데이트됩니다."
+    folderTitle: "파일을 저장한 폴더에서 터미널로 설치"
+    sourceTitle: "패키지 소스를 직접 추가"
+    sourceBody: ".deb와 .rpm은 이 작업을 대신해 줍니다. 다음 명령은 패키지 소스를 직접 추가하고 KillerSetup을 설치합니다."
+    cliTitle: "Windows 명령줄"
+    cliBody: "KillerPDF 또는 모든 앱에 체크된 상태로 KillerSetup이 열립니다. “설치”를 누르기 전에는 아무것도 설치되지 않습니다."
+    cliName: "파일 이름으로도 됩니다. KillerSetup-KillerPDF.exe는 KillerPDF에, KillerSetup-All.exe는 모든 앱에 체크합니다."
+    appsTitle: "설치할 수 있는 앱"
+    tagKillerMcp: "하나의 로컬 MCP 서버로 AI 에이전트를 Killer 앱에 연결"
   notFound:
     noSuchFile: 해당 파일이나 디렉터리가 없습니다
     exitCode: 종료 코드

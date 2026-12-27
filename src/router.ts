@@ -50,6 +50,11 @@ const router = createRouter({
       name: 'mcp',
       component: () => import('./pages/Mcp.vue'),
     },
+    {
+      path: '/setup',
+      name: 'setup',
+      component: () => import('./pages/Setup.vue'),
+    },
     ...toolsRoutes,
     ...toolsRedirectRoutes,
     ...(config.app.env === 'development' ? demoRoutes : []),

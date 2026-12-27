@@ -62,6 +62,7 @@ export default defineConfig({
         '/about',
         '/android',
         '/mcp',
+        '/setup',
         '/ascii-word-art',
         '/base64-file-converter',
         '/base64-string-converter',
@@ -144,10 +145,11 @@ export default defineConfig({
       workbox: {
         navigateFallback: '/index.html',
         // /store/ and /api/ belong to Workers on this zone; the app shell must never answer them.
-        navigateFallbackDenylist: [/^\/store\//, /^\/api\//],
+        // The pages below /setup/ forward to a download, and a cached copy could forward to an old address.
+        navigateFallbackDenylist: [/^\/store\//, /^\/api\//, /^\/setup\/./],
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        globIgnores: ['**/*.wasm', '**/ort-*'],
+        globIgnores: ['**/*.wasm', '**/ort-*', 'setup/**'],
       },
       manifest: {
         name: 'Killer Tools',

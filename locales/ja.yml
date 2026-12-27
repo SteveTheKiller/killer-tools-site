@@ -1852,6 +1852,34 @@ layouts:
     collapseMenu: メニューを折りたたむ
     homeLabel: KillerToolsホーム
 pages:
+  setup:
+    lead: "Windows でも Linux でも、すべての Killer アプリをこれ 1 つでインストールできます。"
+    status: "無料のオープンソース。アカウント不要、テレメトリなし。"
+    winIntro: "ファイルは 1 つだけで、KillerSetup 自体はインストールされません。起動するたびに各アプリの最新リリースを調べるので、アプリが更新されても KillerSetup をダウンロードし直す必要はありません。"
+    winNeeds: "Windows 11、または Windows 10 バージョン 1903 以降、64 ビット"
+    winNotes: "アプリに必要な .NET 10 がなければ、KillerSetup が Microsoft から取得します。開いているアプリを閉じる前には確認し、ポータブル版には触れません。"
+    pickTitle: "アプリを選びます。"
+    pickBody: "インストール済みのものを表示し、更新のあるアプリすべてにチェックを付けます。"
+    whoTitle: "誰のために入れるかを選びます。"
+    whoBody: "新しいアプリは、自分のアカウント用か、この PC の全ユーザー用にインストールします。更新しても、今のインストールの種類は変わりません。KillerMCP は常に 1 つのアカウント用です。"
+    installTitle: "「インストール」を押します。"
+    installBody: "各アプリのインストーラーを GitHub から取得し、実行する前に署名を確認します。"
+    linuxIntro: "64 ビット版の Ubuntu 22.04、Debian 12、Fedora、openSUSE Leap 16 以降に対応。.NET は不要です。"
+    appImageFor: "apt、dnf、zypper がない場合"
+    linuxNote: "Linux 版のないアプリは、一覧に灰色で表示されます。KillerMCP には AppImage がないため、apt、dnf、zypper のいずれかが必要です。"
+    openBody: ".deb と .rpm は、署名済みの Killer Tools パッケージソースも追加します。"
+    linuxPickTitle: "アプリを選び、「インストール」を押します。"
+    linuxPickBody: "apt、dnf、zypper のいずれかがインストールし、システムがパスワードを 1 回だけ求めます。"
+    updatesTitle: "更新はシステムに任せます。"
+    updatesBody: ".deb か .rpm を入れた後は、KillerSetup もアプリも、システムのほかのソフトと一緒に更新されます。"
+    folderTitle: "ファイルを保存したフォルダーで、ターミナルからインストール"
+    sourceTitle: "パッケージソースを自分で追加"
+    sourceBody: ".deb と .rpm なら自動で追加されます。手動で追加し、KillerSetup をインストールするコマンドは次のとおりです。"
+    cliTitle: "Windows のコマンドライン"
+    cliBody: "KillerPDF、またはすべてのアプリにチェックが付いた状態で KillerSetup が開きます。「インストール」を押すまで、何もインストールされません。"
+    cliName: "ファイル名でも指定できます。KillerSetup-KillerPDF.exe は KillerPDF に、KillerSetup-All.exe はすべてのアプリにチェックを付けます。"
+    appsTitle: "インストールできるアプリ"
+    tagKillerMcp: "1 つのローカル MCP サーバーで AI エージェントを Killer アプリに接続"
   notFound:
     noSuchFile: 指定されたファイルまたはディレクトリはありません
     exitCode: 終了コード

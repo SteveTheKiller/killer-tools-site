@@ -1,0 +1,5 @@
+/* The pages that forward to a download. They have no sentences, so they need no translation. */
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 100vh; margin: 0; background: #0f0f0f url('/grain-a12.png'); background-size: 256px 256px; color: #e0e0e0; font: 16px/1.5 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+a { color: #37d06d; font-size: 18px; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+a.back { color: #9a9a9a; font-size: 14px; }

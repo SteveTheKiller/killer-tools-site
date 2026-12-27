@@ -1856,6 +1856,34 @@ layouts:
     collapseMenu: Thu gọn menu
     homeLabel: Trang chủ KillerTools
 pages:
+  setup:
+    lead: "Một trình cài đặt cho mọi ứng dụng Killer, trên Windows và Linux."
+    status: "Miễn phí và mã nguồn mở. Không cần tài khoản, không thu thập dữ liệu."
+    winIntro: "Chỉ là một tệp và không tự cài chính nó. Mỗi lần chạy, KillerSetup tìm bản phát hành mới nhất của từng ứng dụng, nên bạn không bao giờ phải tải lại KillerSetup để cập nhật một ứng dụng."
+    winNeeds: "Windows 11, hoặc Windows 10 phiên bản 1903 trở lên, 64-bit"
+    winNotes: "Nếu một ứng dụng cần .NET 10 mà máy chưa có, KillerSetup sẽ lấy từ Microsoft. KillerSetup hỏi trước khi đóng một ứng dụng đang mở và không đụng đến các bản portable."
+    pickTitle: "Chọn ứng dụng."
+    pickBody: "KillerSetup cho thấy bạn đang có gì và đánh dấu mọi ứng dụng có bản cập nhật."
+    whoTitle: "Chọn cài cho ai."
+    whoBody: "Ứng dụng mới được cài cho tài khoản của bạn hoặc cho mọi người dùng máy này. Bản cập nhật giữ nguyên kiểu cài đặt bạn đang có. KillerMCP luôn chỉ dành cho một tài khoản."
+    installTitle: "Nhấn “Cài đặt”."
+    installBody: "KillerSetup lấy trình cài đặt của từng ứng dụng từ GitHub và kiểm tra chữ ký trước khi chạy."
+    linuxIntro: "Dành cho Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 trở lên, 64-bit. Không cần .NET."
+    appImageFor: "Không có apt, dnf hay zypper"
+    linuxNote: "Ứng dụng chưa có bản Linux vẫn nằm trong danh sách với màu xám. KillerMCP không có AppImage nên cần apt, dnf hoặc zypper."
+    openBody: "Gói .deb và .rpm cũng thêm nguồn gói Killer Tools đã ký."
+    linuxPickTitle: "Chọn ứng dụng rồi nhấn “Cài đặt”."
+    linuxPickBody: "apt, dnf hoặc zypper sẽ cài chúng, và hệ thống hỏi mật khẩu của bạn một lần."
+    updatesTitle: "Để hệ thống lo việc cập nhật."
+    updatesBody: "Sau khi cài .deb hoặc .rpm, KillerSetup và các ứng dụng được cập nhật cùng mọi thứ khác trên hệ thống."
+    folderTitle: "Cài tệp trong terminal, từ thư mục bạn đã lưu tệp"
+    sourceTitle: "Tự thêm nguồn gói"
+    sourceBody: "Gói .deb và .rpm làm việc này giúp bạn. Các lệnh sau thêm nguồn gói bằng tay và cài KillerSetup."
+    cliTitle: "Dòng lệnh trên Windows"
+    cliBody: "KillerSetup mở ra với KillerPDF hoặc tất cả ứng dụng đã được đánh dấu. Không có gì được cài cho đến khi bạn nhấn “Cài đặt”."
+    cliName: "Tên tệp cũng có tác dụng: KillerSetup-KillerPDF.exe đánh dấu KillerPDF, còn KillerSetup-All.exe đánh dấu mọi ứng dụng."
+    appsTitle: "Các ứng dụng được cài"
+    tagKillerMcp: "Kết nối các tác nhân AI với ứng dụng Killer của bạn qua một máy chủ MCP cục bộ"
   notFound:
     noSuchFile: Không có tệp hoặc thư mục như vậy
     exitCode: mã thoát
