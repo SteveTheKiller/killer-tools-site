@@ -1311,6 +1311,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Trình chỉnh sửa PDF mã nguồn mở cho Windows, Linux và Android. Xem, chú thích, hợp nhất, tách, làm phẳng, mở PDF có mật khẩu, chỉnh sửa văn bản, vẽ, tô sáng, ký và in.
+  setup:
+    title: KillerSetup
+    description: "Một trình cài đặt cho mọi ứng dụng Killer trên Windows và Linux"
   killer-bench:
     title: KillerBench
     description: "Bộ công cụ chẩn đoán và sửa chữa mã nguồn mở cho Windows"
@@ -1882,7 +1885,15 @@ pages:
     unsignedNote: "Bản thân tệp .rpm không được ký, nên zypper cần --allow-unsigned-rpm. Mã kiểm tra của tệp có trong danh sách đã ký của bản phát hành, SHA256SUMS.txt."
     sourceTitle: "Tự thêm nguồn gói"
     sourceBody: "Gói .deb và .rpm làm việc này giúp bạn. Các lệnh sau thêm nguồn gói bằng tay và cài KillerSetup."
-    cliTitle: "Dòng lệnh trên Windows"
+    cliTitle: "Dòng lệnh"
+    cliIntro: "Các lệnh này chạy mà không cần cửa sổ của KillerSetup, và mỗi ứng dụng có một dòng cho biết kết quả. Với --quiet, KillerSetup không bao giờ xin quyền, việc nào cần quyền sẽ thất bại và báo rõ. Ứng dụng đang mở không bao giờ bị đóng."
+    cliSome: "Cài các ứng dụng bạn nêu tên"
+    cliAll: "Cài mọi ứng dụng cho mọi người, không hỏi gì"
+    cliUpdate: "Cập nhật các ứng dụng bạn đang có"
+    cliList: "Liệt kê các ứng dụng"
+    cliWindows: "Chạy trong PowerShell, từ thư mục chứa KillerSetup.exe. {'|'} Out-Host khiến PowerShell chờ đến khi xong. --everyone cần một terminal được mở với quyền quản trị viên. KillerMCP luôn chỉ dành cho một tài khoản, nên hãy cài từ terminal bình thường."
+    cliLinux: "Với AppImage, hãy dùng tên tệp của nó thay cho killersetup."
+    cliTick: "Mở KillerSetup trên Windows với các ứng dụng đã được đánh dấu"
     cliBody: "KillerSetup mở ra với KillerPDF hoặc tất cả ứng dụng đã được đánh dấu. Không có gì được cài cho đến khi bạn nhấn “Cài đặt”."
     cliName: "Tên tệp cũng có tác dụng: KillerSetup-KillerPDF.exe đánh dấu KillerPDF, còn KillerSetup-All.exe đánh dấu mọi ứng dụng."
     appsTitle: "Các ứng dụng được cài"

@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Windows، Linux اور Android کے لیے اوپن سورس PDF ایڈیٹر۔ PDF دیکھیں، اس پر نوٹ لگائیں، ملائیں، الگ کریں، فلیٹن کریں، پاس ورڈ سے محفوظ PDFs کھولیں، متن میں ترمیم کریں، ڈرا کریں، ہائی لائٹ کریں، دستخط کریں اور پرنٹ کریں۔
+  setup:
+    title: KillerSetup
+    description: "Windows اور Linux پر تمام Killer ایپس کے لیے ایک ہی انسٹالر"
   killer-bench:
     title: KillerBench
     description: "Windows کے لیے اوپن سورس تشخیص اور مرمت ورک بینچ"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: "‏.rpm فائل خود دستخط شدہ نہیں ہے، اس لیے zypper کو ‎--allow-unsigned-rpm چاہیے۔ اس کا چیک سم ریلیز کی دستخط شدہ فہرست SHA256SUMS.txt میں ہے۔"
     sourceTitle: "پیکیج سورس خود شامل کریں"
     sourceBody: ".deb اور .rpm یہ کام آپ کے لیے کر دیتے ہیں۔ یہ کمانڈز اسے ہاتھ سے شامل کرتی ہیں اور KillerSetup انسٹال کرتی ہیں۔"
-    cliTitle: "Windows پر کمانڈ لائن"
+    cliTitle: "کمانڈ لائن"
+    cliIntro: "یہ کمانڈز KillerSetup کی ونڈو کے بغیر کام کرتی ہیں، اور ہر ایپ کے بارے میں ایک سطر میں بتاتی ہیں کہ اس کا کیا ہوا۔ ‎--quiet کے ساتھ یہ کبھی اجازت نہیں مانگتا، اور جس کام کو اجازت درکار ہو وہ ناکام ہو کر یہ بتا دیتا ہے۔ کھلی ایپ کبھی بند نہیں کی جاتی۔"
+    cliSome: "جن ایپس کا نام دیں انہیں انسٹال کریں"
+    cliAll: "بغیر کسی سوال کے سب کے لیے تمام ایپس انسٹال کریں"
+    cliUpdate: "آپ کے پاس موجود ایپس اپ ڈیٹ کریں"
+    cliList: "ایپس کی فہرست دکھائیں"
+    cliWindows: "انہیں PowerShell میں اس فولڈر سے چلائیں جہاں KillerSetup.exe ہے۔ ‎{'|'} Out-Host کی وجہ سے PowerShell کام ختم ہونے تک انتظار کرتا ہے۔ ‎--everyone کے لیے ایسا ٹرمینل چاہیے جو ایڈمنسٹریٹر کے طور پر کھولا گیا ہو۔ KillerMCP ہمیشہ ایک ہی اکاؤنٹ کے لیے ہوتا ہے، اس لیے اسے عام ٹرمینل سے انسٹال کریں۔"
+    cliLinux: "AppImage کے ساتھ killersetup کی جگہ اس کی فائل کا نام لکھیں۔"
+    cliTick: "Windows پر ایپس پر نشان لگے ہوئے KillerSetup کھولیں"
     cliBody: "KillerSetup کھلتا ہے تو KillerPDF یا تمام ایپس پر نشان لگا ہوتا ہے۔ جب تک آپ ”انسٹال کریں“ نہ دبائیں، کچھ انسٹال نہیں ہوتا۔"
     cliName: "فائل کا نام بھی کام کرتا ہے: KillerSetup-KillerPDF.exe سے KillerPDF پر نشان لگتا ہے، اور KillerSetup-All.exe سے تمام ایپس پر۔"
     appsTitle: "یہ کیا انسٹال کرتا ہے"

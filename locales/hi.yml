@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Windows, Linux और Android के लिए ओपन-सोर्स PDF एडिटर। PDF देखें, एनोटेट करें, मर्ज करें, स्प्लिट करें, फ़्लैटन करें, पासवर्ड-सुरक्षित PDF खोलें, टेक्स्ट एडिट करें, ड्रॉ करें, हाइलाइट करें, हस्ताक्षर करें और प्रिंट करें।
+  setup:
+    title: KillerSetup
+    description: "Windows और Linux पर हर Killer ऐप के लिए एक ही इंस्टॉलर"
   killer-bench:
     title: KillerBench
     description: Windows के लिए ओपन-सोर्स निदान और मरम्मत वर्कबेंच
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: ".rpm फ़ाइल खुद हस्ताक्षरित नहीं है, इसलिए zypper को --allow-unsigned-rpm चाहिए। उसका चेकसम रिलीज़ की हस्ताक्षरित सूची SHA256SUMS.txt में है।"
     sourceTitle: "पैकेज स्रोत खुद जोड़ें"
     sourceBody: ".deb और .rpm यह आपके लिए कर देते हैं। ये कमांड उसे हाथ से जोड़ते हैं और KillerSetup इंस्टॉल करते हैं।"
-    cliTitle: "Windows पर कमांड लाइन"
+    cliTitle: "कमांड लाइन"
+    cliIntro: "ये कमांड KillerSetup की विंडो के बिना काम करते हैं, और हर ऐप के लिए एक लाइन में बताते हैं कि उसका क्या हुआ। --quiet के साथ यह कभी अनुमति नहीं माँगता, और जिसे अनुमति चाहिए वह विफल होकर यह बता देता है। खुला ऐप कभी बंद नहीं किया जाता।"
+    cliSome: "आपके बताए ऐप्स इंस्टॉल करें"
+    cliAll: "बिना कोई सवाल पूछे सबके लिए सभी ऐप्स इंस्टॉल करें"
+    cliUpdate: "आपके पास मौजूद ऐप्स अपडेट करें"
+    cliList: "ऐप्स की सूची दिखाएँ"
+    cliWindows: "इन्हें PowerShell में उस फ़ोल्डर से चलाएँ जहाँ KillerSetup.exe है। {'|'} Out-Host से PowerShell काम पूरा होने तक रुकता है। --everyone के लिए एडमिनिस्ट्रेटर के रूप में खोला गया टर्मिनल चाहिए। KillerMCP हमेशा एक ही अकाउंट के लिए होता है, इसलिए उसे सामान्य टर्मिनल से इंस्टॉल करें।"
+    cliLinux: "AppImage के साथ killersetup की जगह उसकी फ़ाइल का नाम लिखें।"
+    cliTick: "Windows पर ऐप्स पर टिक लगे हुए KillerSetup खोलें"
     cliBody: "KillerSetup खुलने पर KillerPDF या सभी ऐप्स पर टिक लगा होता है। जब तक आप “इंस्टॉल करें” नहीं दबाते, कुछ भी इंस्टॉल नहीं होता।"
     cliName: "फ़ाइल का नाम भी काम करता है: KillerSetup-KillerPDF.exe से KillerPDF पर टिक लगता है, और KillerSetup-All.exe से सभी ऐप्स पर।"
     appsTitle: "यह क्या इंस्टॉल करता है"

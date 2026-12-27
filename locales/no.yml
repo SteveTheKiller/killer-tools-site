@@ -1721,6 +1721,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: PDF-redigerer med åpen kildekode for Windows, Linux og Android. Vis, kommenter, slå sammen, del opp, flat ut, åpne passordbeskyttede PDF-er, rediger tekst, tegn, uthev, signer og skriv ut.
+  setup:
+    title: KillerSetup
+    description: "Ett installasjonsprogram for alle Killer-appene på Windows og Linux"
   killer-bench:
     title: KillerBench
     description: "Diagnose- og reparasjonsverktøy med åpen kildekode for Windows"
@@ -1882,7 +1885,15 @@ pages:
     unsignedNote: "Selve .rpm-filen er ikke signert, så zypper trenger --allow-unsigned-rpm. Sjekksummen står i utgivelsens signerte liste, SHA256SUMS.txt."
     sourceTitle: "Legg til pakkekilden selv"
     sourceBody: ".deb og .rpm gjør dette for deg. Disse kommandoene legger den til for hånd og installerer KillerSetup."
-    cliTitle: "Kommandolinje på Windows"
+    cliTitle: "Kommandolinje"
+    cliIntro: "Disse kommandoene virker uten vinduet til KillerSetup, og hver app får én linje som sier hvordan det gikk. Med --quiet ber det aldri om tillatelse, og det som ville trengt den, mislykkes og sier fra. En åpen app blir aldri lukket."
+    cliSome: "Installer appene du nevner"
+    cliAll: "Installer alle appene for alle, uten spørsmål"
+    cliUpdate: "Oppdater appene du har"
+    cliList: "Vis en liste over appene"
+    cliWindows: "Kjør dem i PowerShell, fra mappen med KillerSetup.exe. {'|'} Out-Host får PowerShell til å vente til det er ferdig. --everyone trenger en terminal som er åpnet som administrator. KillerMCP er alltid for én konto, så installer det fra en vanlig terminal."
+    cliLinux: "Med AppImage bruker du filnavnet i stedet for killersetup."
+    cliTick: "Åpne KillerSetup på Windows med apper avkrysset"
     cliBody: "KillerSetup åpnes med KillerPDF avkrysset, eller med alle appene. Ingenting installeres før du trykker på «Installer»."
     cliName: "Filnavnet virker også: KillerSetup-KillerPDF.exe krysser av for KillerPDF, og KillerSetup-All.exe for alle appene."
     appsTitle: "Hva det installerer"

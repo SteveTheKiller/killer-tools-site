@@ -1721,6 +1721,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Editor de PDF de código abierto para Windows, Linux y Android. Visualiza, anota, combina, divide, aplana, abre PDF protegidos con contraseña, edita texto, dibuja, resalta, firma e imprime.
+  setup:
+    title: KillerSetup
+    description: "Un solo instalador para todas las aplicaciones Killer en Windows y Linux"
   killer-bench:
     title: KillerBench
     description: "Herramientas de diagnóstico y reparación de código abierto para Windows"
@@ -1851,7 +1854,15 @@ pages:
     unsignedNote: "El archivo .rpm en sí no está firmado, por eso zypper necesita --allow-unsigned-rpm. Su suma de comprobación está en la lista firmada de la versión, SHA256SUMS.txt."
     sourceTitle: "Añade tú mismo el origen de paquetes"
     sourceBody: "El .deb y el .rpm lo hacen por ti. Estos comandos lo añaden a mano e instalan KillerSetup."
-    cliTitle: "Línea de comandos en Windows"
+    cliTitle: "Línea de comandos"
+    cliIntro: "Estos comandos funcionan sin la ventana de KillerSetup, y cada aplicación recibe una línea que dice qué ha pasado con ella. Con --quiet nunca pide permiso, y lo que lo necesitaría falla y lo dice. Nunca se cierra una aplicación abierta."
+    cliSome: "Instalar las aplicaciones que indiques"
+    cliAll: "Instalar todas las aplicaciones para todos y sin preguntas"
+    cliUpdate: "Actualizar las aplicaciones que tienes"
+    cliList: "Mostrar la lista de aplicaciones"
+    cliWindows: "Ejecútalos en PowerShell, desde la carpeta donde está KillerSetup.exe. {'|'} Out-Host hace que PowerShell espere hasta que termine. --everyone necesita un terminal abierto como administrador. KillerMCP es siempre para una sola cuenta, así que instálalo desde un terminal normal."
+    cliLinux: "Con el AppImage, usa el nombre de su archivo en lugar de killersetup."
+    cliTick: "Abrir KillerSetup en Windows con aplicaciones marcadas"
     cliBody: "KillerSetup se abre con KillerPDF marcado, o con todas las aplicaciones. No se instala nada hasta que pulsas «Instalar»."
     cliName: "También sirve el nombre del archivo: KillerSetup-KillerPDF.exe marca KillerPDF y KillerSetup-All.exe marca todas las aplicaciones."
     appsTitle: "Qué instala"

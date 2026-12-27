@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Windows, Linux ve Android için açık kaynaklı PDF düzenleyici. Görüntüle, not ekle, birleştir, böl, düzleştir, parola korumalı PDF'leri aç, metin düzenle, çiz, vurgula, imzala ve yazdır.
+  setup:
+    title: KillerSetup
+    description: "Windows ve Linux'taki tüm Killer uygulamaları için tek bir yükleyici"
   killer-bench:
     title: KillerBench
     description: "Windows için açık kaynaklı tanılama ve onarım araçları"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: ".rpm dosyasının kendisi imzalı değildir, bu yüzden zypper için --allow-unsigned-rpm gerekir. Sağlama toplamı, sürümün imzalı listesi olan SHA256SUMS.txt dosyasındadır."
     sourceTitle: "Paket kaynağını kendiniz ekleyin"
     sourceBody: ".deb ve .rpm bunu sizin yerinize yapar. Bu komutlar kaynağı elle ekler ve KillerSetup'ı yükler."
-    cliTitle: "Windows'ta komut satırı"
+    cliTitle: "Komut satırı"
+    cliIntro: "Bu komutlar KillerSetup'ın penceresi olmadan çalışır ve her uygulama için ne olduğunu tek satırda bildirir. --quiet ile hiçbir zaman izin istemez, izin gerektiren işlem başarısız olur ve bunu bildirir. Açık bir uygulama asla kapatılmaz."
+    cliSome: "Adını verdiğiniz uygulamaları yükleyin"
+    cliAll: "Tüm uygulamaları herkes için, soru sormadan yükleyin"
+    cliUpdate: "Sizde olan uygulamaları güncelleyin"
+    cliList: "Uygulamaları listeleyin"
+    cliWindows: "Bunları PowerShell'de, KillerSetup.exe'nin bulunduğu klasörden çalıştırın. {'|'} Out-Host, iş bitene kadar PowerShell'i bekletir. --everyone için yönetici olarak açılmış bir terminal gerekir. KillerMCP her zaman tek bir hesap içindir, bu yüzden onu normal bir terminalden yükleyin."
+    cliLinux: "AppImage kullanıyorsanız killersetup yerine onun dosya adını yazın."
+    cliTick: "KillerSetup'ı Windows'ta uygulamalar işaretli olarak açın"
     cliBody: "KillerSetup, KillerPDF ya da tüm uygulamalar işaretli olarak açılır. Siz “Yükle” düğmesine basana kadar hiçbir şey yüklenmez."
     cliName: "Dosya adı da işe yarar: KillerSetup-KillerPDF.exe KillerPDF'i, KillerSetup-All.exe ise tüm uygulamaları işaretler."
     appsTitle: "Neleri yükler"

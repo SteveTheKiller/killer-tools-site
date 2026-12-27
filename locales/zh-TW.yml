@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: 適用於 Windows、Linux 和 Android 的開放原始碼 PDF 編輯器。檢視、註解、合併、分割、平面化、開啟受密碼保護的 PDF、編輯文字、繪圖、醒目提示、簽署與列印。
+  setup:
+    title: KillerSetup
+    description: "一個安裝程式，裝好 Windows 和 Linux 上的所有 Killer 應用程式"
   killer-bench:
     title: KillerBench
     description: "Windows 開源診斷與修復工作台"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: ".rpm 檔案本身沒有簽署，所以 zypper 需要 --allow-unsigned-rpm。它的總和檢查碼列在該版本已簽署的清單 SHA256SUMS.txt 中。"
     sourceTitle: "自行加入套件來源"
     sourceBody: ".deb 和 .rpm 會替你完成這件事。這些指令會手動加入套件來源，並安裝 KillerSetup。"
-    cliTitle: "Windows 命令列"
+    cliTitle: "命令列"
+    cliIntro: "這些指令不需要 KillerSetup 的視窗，每個應用程式都會用一行說明結果。加上 --quiet 就永遠不會要求權限，需要權限的項目會失敗並告訴你。開啟中的應用程式絕不會被關閉。"
+    cliSome: "安裝你指定的應用程式"
+    cliAll: "為所有人安裝所有應用程式，不詢問任何問題"
+    cliUpdate: "更新你已有的應用程式"
+    cliList: "列出應用程式"
+    cliWindows: "請在 PowerShell 中，從 KillerSetup.exe 所在的資料夾執行。{'|'} Out-Host 會讓 PowerShell 等到完成為止。--everyone 需要以系統管理員身分開啟的終端機。KillerMCP 一律只給一個帳號使用，所以請從一般終端機安裝。"
+    cliLinux: "使用 AppImage 時，請用它的檔案名稱取代 killersetup。"
+    cliTick: "在 Windows 上開啟已勾選應用程式的 KillerSetup"
     cliBody: "KillerSetup 開啟時會勾選 KillerPDF，或勾選所有應用程式。在你按下「安裝」之前，不會安裝任何東西。"
     cliName: "檔案名稱也有同樣效果：KillerSetup-KillerPDF.exe 會勾選 KillerPDF，KillerSetup-All.exe 會勾選所有應用程式。"
     appsTitle: "可以安裝的應用程式"

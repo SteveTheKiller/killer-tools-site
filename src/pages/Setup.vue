@@ -52,6 +52,29 @@ sudo zypper --gpg-auto-import-keys refresh killertools
 sudo zypper install killersetup`,
   },
 ];
+// From KillerSetup's README, "Command line".
+const installCommands = [
+  {
+    system: 'Windows',
+    note: 'pages.setup.cliWindows',
+    commands: [
+      { label: 'pages.setup.cliSome', command: '.\\KillerSetup.exe install KillerPDF KillerScan | Out-Host' },
+      { label: 'pages.setup.cliAll', command: '.\\KillerSetup.exe install all --everyone --quiet | Out-Host' },
+      { label: 'pages.setup.cliUpdate', command: '.\\KillerSetup.exe update | Out-Host' },
+      { label: 'pages.setup.cliList', command: '.\\KillerSetup.exe list | Out-Host' },
+    ],
+  },
+  {
+    system: 'Linux',
+    note: 'pages.setup.cliLinux',
+    commands: [
+      { label: 'pages.setup.cliSome', command: 'killersetup install KillerPDF KillerScan' },
+      { label: 'pages.setup.cliAll', command: 'sudo killersetup install all --quiet' },
+      { label: 'pages.setup.cliUpdate', command: 'killersetup update' },
+      { label: 'pages.setup.cliList', command: 'killersetup list' },
+    ],
+  },
+];
 const windowsCommands = [
   { system: 'KillerPDF', command: '.\\KillerSetup.exe --app KillerPDF' },
   { system: 'All', command: '.\\KillerSetup.exe --app All' },
@@ -190,6 +213,25 @@ useHead({
       <h2 id="setup-command-line">
         {{ text('pages.setup.cliTitle') }}
       </h2>
+      <p class="setup-exact">
+        {{ text('pages.setup.cliIntro') }}
+      </p>
+      <template v-for="group in installCommands" :key="group.system">
+        <h3>{{ group.system }}</h3>
+        <div class="setup-commands">
+          <div v-for="item in group.commands" :key="item.command" class="setup-command">
+            <span class="setup-system">{{ text(item.label) }}</span>
+            <code dir="ltr"><span v-for="line in linesOf(item.command)" :key="line.join('')"><template v-for="(part, at) in line" :key="at"><b>{{ part }}</b><wbr></template></span></code>
+            <button type="button" class="setup-copy" @click="copyCommand(item.command, group.system)">
+              {{ t('pages.mcp.actions.copyCommand') }}
+            </button>
+          </div>
+        </div>
+        <p class="setup-exact">
+          {{ text(group.note) }}
+        </p>
+      </template>
+      <h3>{{ text('pages.setup.cliTick') }}</h3>
       <p>{{ text('pages.setup.cliBody') }}</p>
       <div class="setup-commands">
         <div v-for="item in windowsCommands" :key="item.system" class="setup-command">

@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Editor PDF open source untuk Windows, Linux, dan Android. Lihat, anotasi, gabung, pisah, ratakan, buka PDF yang dilindungi kata sandi, edit teks, gambar, sorot, tanda tangani, dan cetak.
+  setup:
+    title: KillerSetup
+    description: "Satu penginstal untuk semua aplikasi Killer di Windows dan Linux"
   killer-bench:
     title: KillerBench
     description: "Workbench diagnosis dan perbaikan open source untuk Windows"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: "File .rpm itu sendiri tidak bertanda tangan, jadi zypper memerlukan --allow-unsigned-rpm. Checksum-nya ada di daftar rilis yang bertanda tangan, SHA256SUMS.txt."
     sourceTitle: "Tambahkan sendiri sumber paketnya"
     sourceBody: ".deb dan .rpm melakukannya untuk Anda. Perintah ini menambahkannya secara manual dan menginstal KillerSetup."
-    cliTitle: "Baris perintah di Windows"
+    cliTitle: "Baris perintah"
+    cliIntro: "Perintah ini bekerja tanpa jendela KillerSetup, dan setiap aplikasi mendapat satu baris yang menyebutkan hasilnya. Dengan --quiet, KillerSetup tidak pernah meminta izin, dan yang memerlukan izin akan gagal dan melaporkannya. Aplikasi yang terbuka tidak pernah ditutup."
+    cliSome: "Instal aplikasi yang Anda sebutkan"
+    cliAll: "Instal semua aplikasi untuk semua orang, tanpa pertanyaan"
+    cliUpdate: "Perbarui aplikasi yang Anda miliki"
+    cliList: "Tampilkan daftar aplikasi"
+    cliWindows: "Jalankan di PowerShell, dari folder tempat KillerSetup.exe berada. {'|'} Out-Host membuat PowerShell menunggu sampai selesai. --everyone memerlukan terminal yang dibuka sebagai administrator. KillerMCP selalu untuk satu akun, jadi instal dari terminal biasa."
+    cliLinux: "Dengan AppImage, gunakan nama filenya sebagai ganti killersetup."
+    cliTick: "Buka KillerSetup di Windows dengan aplikasi tercentang"
     cliBody: "KillerSetup terbuka dengan KillerPDF tercentang, atau semua aplikasi. Tidak ada yang diinstal sampai Anda menekan “Instal”."
     cliName: "Nama file juga bisa: KillerSetup-KillerPDF.exe mencentang KillerPDF, dan KillerSetup-All.exe mencentang semua aplikasi."
     appsTitle: "Yang diinstal"

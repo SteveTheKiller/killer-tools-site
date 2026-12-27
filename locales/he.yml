@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: עורך PDF בקוד פתוח ל-Windows, ל-Linux ול-Android. צפייה, הערות, מיזוג, פיצול, שיטוח, פתיחת קובצי PDF מוגנים בסיסמה, עריכת טקסט, ציור, הדגשה, חתימה והדפסה.
+  setup:
+    title: KillerSetup
+    description: "תוכנת התקנה אחת לכל אפליקציות Killer ב-Windows וב-Linux"
   killer-bench:
     title: KillerBench
     description: "ארגז כלים בקוד פתוח לאבחון ותיקון עבור Windows"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: "קובץ ה-.rpm עצמו לא חתום, ולכן zypper צריך את האפשרות ‎--allow-unsigned-rpm. סכום הביקורת שלו נמצא ברשימה החתומה של הגרסה, SHA256SUMS.txt."
     sourceTitle: "הוספת מקור החבילות בעצמכם"
     sourceBody: "קובצי ה-.deb וה-.rpm עושים את זה בשבילכם. הפקודות האלה מוסיפות אותו ידנית ומתקינות את KillerSetup."
-    cliTitle: "שורת הפקודה ב-Windows"
+    cliTitle: "שורת הפקודה"
+    cliIntro: "הפקודות האלה פועלות בלי החלון של KillerSetup, וכל אפליקציה מקבלת שורה אחת שאומרת מה קרה איתה. עם האפשרות ‎--quiet הוא אף פעם לא מבקש הרשאה, ומה שדורש הרשאה נכשל ומודיע על כך. אפליקציה פתוחה אף פעם לא נסגרת."
+    cliSome: "התקנת האפליקציות שתציינו"
+    cliAll: "התקנת כל האפליקציות לכולם, בלי שאלות"
+    cliUpdate: "עדכון האפליקציות שיש לכם"
+    cliList: "הצגת רשימת האפליקציות"
+    cliWindows: "הריצו אותן ב-PowerShell, מהתיקייה שבה נמצא KillerSetup.exe. התוספת ‎{'|'} Out-Host גורמת ל-PowerShell לחכות עד לסיום. האפשרות ‎--everyone דורשת מסוף שנפתח כמנהל. KillerMCP הוא תמיד לחשבון אחד, ולכן התקינו אותו ממסוף רגיל."
+    cliLinux: "עם ה-AppImage, השתמשו בשם הקובץ שלו במקום killersetup."
+    cliTick: "פתיחת KillerSetup ב-Windows כשאפליקציות מסומנות"
     cliBody: "KillerSetup נפתח כש-KillerPDF מסומן, או כל האפליקציות. שום דבר לא מותקן עד שלוחצים על „התקנה“."
     cliName: "גם שם הקובץ עובד: KillerSetup-KillerPDF.exe מסמן את KillerPDF, ו-KillerSetup-All.exe מסמן את כל האפליקציות."
     appsTitle: "מה הוא מתקין"

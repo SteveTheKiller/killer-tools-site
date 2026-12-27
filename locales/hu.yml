@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Nyílt forráskódú PDF-szerkesztő Windowsra, Linuxra és Androidra. Megtekintés, jegyzetelés, egyesítés, felosztás, egyesítés egy rétegbe, jelszóval védett PDF-ek megnyitása, szövegszerkesztés, rajzolás, kiemelés, aláírás és nyomtatás.
+  setup:
+    title: KillerSetup
+    description: "Egyetlen telepítő az összes Killer alkalmazáshoz Windowsra és Linuxra"
   killer-bench:
     title: KillerBench
     description: "Nyílt forráskódú diagnosztikai és javítási eszköztár Windowsra"
@@ -1847,7 +1850,15 @@ pages:
     unsignedNote: "Maga az .rpm fájl nincs aláírva, ezért a zyppernek kell az --allow-unsigned-rpm kapcsoló. Az ellenőrzőösszege a kiadás aláírt listájában, a SHA256SUMS.txt fájlban van."
     sourceTitle: "A csomagforrás hozzáadása saját kezűleg"
     sourceBody: "A .deb és az .rpm ezt elvégzi Ön helyett. Ezek a parancsok kézzel adják hozzá, és telepítik a KillerSetupot."
-    cliTitle: "Parancssor Windowson"
+    cliTitle: "Parancssor"
+    cliIntro: "Ezek a parancsok a KillerSetup ablaka nélkül működnek, és minden alkalmazásról egy sorban kiírják, mi lett vele. A --quiet kapcsolóval soha nem kér engedélyt, és amihez engedély kellene, az sikertelen lesz, és ezt jelzi is. Megnyitott alkalmazást soha nem zár be."
+    cliSome: "A megnevezett alkalmazások telepítése"
+    cliAll: "Minden alkalmazás telepítése mindenkinek, kérdések nélkül"
+    cliUpdate: "A meglévő alkalmazások frissítése"
+    cliList: "Az alkalmazások listája"
+    cliWindows: "PowerShellben futtassa őket, abból a mappából, ahol a KillerSetup.exe van. A {'|'} Out-Host miatt a PowerShell megvárja, amíg elkészül. Az --everyone kapcsolóhoz rendszergazdaként megnyitott terminál kell. A KillerMCP mindig egyetlen fiókhoz tartozik, ezért normál terminálból telepítse."
+    cliLinux: "Az AppImage esetén a killersetup helyett a fájl nevét használja."
+    cliTick: "A KillerSetup megnyitása Windowson bejelölt alkalmazásokkal"
     cliBody: "A KillerSetup úgy nyílik meg, hogy a KillerPDF vagy az összes alkalmazás be van jelölve. Semmi sem települ, amíg meg nem nyomja a „Telepítés” gombot."
     cliName: "A fájlnév is működik: a KillerSetup-KillerPDF.exe a KillerPDF-et jelöli be, a KillerSetup-All.exe pedig az összes alkalmazást."
     appsTitle: "Mit telepít"

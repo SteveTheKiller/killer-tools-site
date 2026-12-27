@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Odprtokodni urejevalnik PDF za Windows, Linux in Android. Pregledujte, označujte, združujte, razdelite in sploščite datoteke PDF, odpirajte datoteke z geslom, urejajte besedilo, rišite, poudarjajte, podpisujte in tiskajte.
+  setup:
+    title: KillerSetup
+    description: "En namestitveni program za vse programe Killer v sistemih Windows in Linux"
   killer-bench:
     title: KillerBench
     description: "Odprtokodno diagnostično in servisno okolje za Windows"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: "Sama datoteka .rpm ni podpisana, zato zypper potrebuje --allow-unsigned-rpm. Njena kontrolna vsota je na podpisanem seznamu izdaje, SHA256SUMS.txt."
     sourceTitle: "Sami dodajte vir paketov"
     sourceBody: "Paketa .deb in .rpm to naredita namesto vas. Ti ukazi ga dodajo ročno in namestijo KillerSetup."
-    cliTitle: "Ukazna vrstica v sistemu Windows"
+    cliTitle: "Ukazna vrstica"
+    cliIntro: "Ti ukazi delujejo brez okna programa KillerSetup, za vsak program pa se v eni vrstici izpiše, kaj se je zgodilo z njim. Z možnostjo --quiet nikoli ne prosi za dovoljenje, kar bi ga potrebovalo, pa ne uspe in to sporoči. Odprt program se nikoli ne zapre."
+    cliSome: "Namestitev programov, ki jih navedete"
+    cliAll: "Namestitev vseh programov za vse, brez vprašanj"
+    cliUpdate: "Posodobitev programov, ki jih imate"
+    cliList: "Seznam programov"
+    cliWindows: "Zaženite jih v lupini PowerShell, iz mape, v kateri je KillerSetup.exe. Zaradi {'|'} Out-Host PowerShell počaka, da se vse konča. --everyone potrebuje terminal, odprt kot skrbnik. KillerMCP je vedno za en račun, zato ga namestite iz običajnega terminala."
+    cliLinux: "Pri AppImage namesto killersetup uporabite ime njegove datoteke."
+    cliTick: "Odpiranje programa KillerSetup v sistemu Windows z označenimi programi"
     cliBody: "KillerSetup se odpre z označenim programom KillerPDF ali z vsemi programi. Nič se ne namesti, dokler ne pritisnete »Namesti«."
     cliName: "Deluje tudi ime datoteke: KillerSetup-KillerPDF.exe označi KillerPDF, KillerSetup-All.exe pa vse programe."
     appsTitle: "Kaj namesti"

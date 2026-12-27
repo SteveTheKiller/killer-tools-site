@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Windows、Linux、Android向けのオープンソースPDFエディターです。表示、注釈、結合、分割、フラット化、パスワード保護されたPDFのオープン、テキスト編集、描画、ハイライト、署名、印刷に対応します。
+  setup:
+    title: KillerSetup
+    description: "Windows と Linux のすべての Killer アプリに対応した 1 つのインストーラー"
   killer-bench:
     title: KillerBench
     description: "Windows向けオープンソース診断・修復ワークベンチ"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: ".rpm ファイル自体には署名がないため、zypper には --allow-unsigned-rpm が必要です。チェックサムは、リリースの署名済みリスト SHA256SUMS.txt にあります。"
     sourceTitle: "パッケージソースを自分で追加"
     sourceBody: ".deb と .rpm なら自動で追加されます。手動で追加し、KillerSetup をインストールするコマンドは次のとおりです。"
-    cliTitle: "Windows のコマンドライン"
+    cliTitle: "コマンドライン"
+    cliIntro: "これらのコマンドは KillerSetup のウィンドウを開かずに動作し、アプリごとに結果を 1 行で表示します。--quiet を付けると許可を求めることはなく、許可が必要な処理は失敗として表示されます。開いているアプリを閉じることはありません。"
+    cliSome: "指定したアプリをインストール"
+    cliAll: "すべてのアプリを全ユーザー用に確認なしでインストール"
+    cliUpdate: "インストール済みのアプリを更新"
+    cliList: "アプリを一覧表示"
+    cliWindows: "KillerSetup.exe のあるフォルダーで、PowerShell から実行します。{'|'} Out-Host を付けると、PowerShell は処理が終わるまで待ちます。--everyone には、管理者として開いたターミナルが必要です。KillerMCP は常に 1 つのアカウント用なので、通常のターミナルからインストールしてください。"
+    cliLinux: "AppImage の場合は、killersetup の代わりにそのファイル名を使います。"
+    cliTick: "Windows でアプリにチェックを付けて KillerSetup を開く"
     cliBody: "KillerPDF、またはすべてのアプリにチェックが付いた状態で KillerSetup が開きます。「インストール」を押すまで、何もインストールされません。"
     cliName: "ファイル名でも指定できます。KillerSetup-KillerPDF.exe は KillerPDF に、KillerSetup-All.exe はすべてのアプリにチェックを付けます。"
     appsTitle: "インストールできるアプリ"

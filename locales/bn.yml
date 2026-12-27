@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Windows, Linux ও Android-এর জন্য ওপেন-সোর্স PDF এডিটর। দেখুন, টীকা দিন, একত্র করুন, ভাগ করুন, ফ্ল্যাটেন করুন, পাসওয়ার্ড-সুরক্ষিত PDF খুলুন, টেক্সট সম্পাদনা, আঁকা, হাইলাইট, স্বাক্ষর ও প্রিন্ট করুন।
+  setup:
+    title: KillerSetup
+    description: "Windows ও Linux-এ সব Killer অ্যাপের জন্য একটিই ইনস্টলার"
   killer-bench:
     title: KillerBench
     description: "Windows-এর জন্য ওপেন-সোর্স ডায়াগনসিস ও মেরামতের ওয়ার্কবেঞ্চ"
@@ -1847,7 +1850,15 @@ pages:
     unsignedNote: ".rpm ফাইলটি নিজে স্বাক্ষরিত নয়, তাই zypper-এর --allow-unsigned-rpm লাগে। এর চেকসাম রিলিজের স্বাক্ষরিত তালিকা SHA256SUMS.txt-এ আছে।"
     sourceTitle: "প্যাকেজ উৎস নিজে যোগ করুন"
     sourceBody: ".deb ও .rpm আপনার হয়ে এটি করে দেয়। এই কমান্ডগুলো হাতে করে উৎসটি যোগ করে এবং KillerSetup ইনস্টল করে।"
-    cliTitle: "Windows-এ কমান্ড লাইন"
+    cliTitle: "কমান্ড লাইন"
+    cliIntro: "এই কমান্ডগুলো KillerSetup-এর উইন্ডো ছাড়াই কাজ করে, আর প্রতিটি অ্যাপের কী হলো তা এক লাইনে জানায়। --quiet দিলে এটি কখনো অনুমতি চায় না, আর যেটির অনুমতি লাগত সেটি ব্যর্থ হয় ও তা জানায়। খোলা অ্যাপ কখনো বন্ধ করা হয় না।"
+    cliSome: "যেসব অ্যাপের নাম দেবেন সেগুলো ইনস্টল করুন"
+    cliAll: "কোনো প্রশ্ন ছাড়াই সবার জন্য সব অ্যাপ ইনস্টল করুন"
+    cliUpdate: "আপনার কাছে থাকা অ্যাপগুলো আপডেট করুন"
+    cliList: "অ্যাপের তালিকা দেখুন"
+    cliWindows: "KillerSetup.exe যে ফোল্ডারে আছে সেখান থেকে PowerShell-এ চালান। {'|'} Out-Host থাকলে কাজ শেষ না হওয়া পর্যন্ত PowerShell অপেক্ষা করে। --everyone-এর জন্য অ্যাডমিনিস্ট্রেটর হিসেবে খোলা টার্মিনাল লাগে। KillerMCP সবসময় একটি অ্যাকাউন্টের জন্য, তাই এটি সাধারণ টার্মিনাল থেকে ইনস্টল করুন।"
+    cliLinux: "AppImage ব্যবহার করলে killersetup-এর জায়গায় তার ফাইলের নাম লিখুন।"
+    cliTick: "Windows-এ অ্যাপে টিক দেওয়া অবস্থায় KillerSetup খুলুন"
     cliBody: "KillerSetup খোলে KillerPDF বা সব অ্যাপে টিক দেওয়া অবস্থায়। “ইনস্টল” না চাপা পর্যন্ত কিছুই ইনস্টল হয় না।"
     cliName: "ফাইলের নাম দিয়েও হয়: KillerSetup-KillerPDF.exe টিক দেয় KillerPDF-এ, আর KillerSetup-All.exe সব অ্যাপে।"
     appsTitle: "যা যা ইনস্টল করে"

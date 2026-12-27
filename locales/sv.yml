@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: PDF-redigerare med öppen källkod för Windows, Linux och Android. Visa, kommentera, sammanfoga, dela, platta till, öppna lösenordsskyddade PDF-filer, redigera text, rita, markera, signera och skriv ut.
+  setup:
+    title: KillerSetup
+    description: "Ett enda installationsprogram för alla Killer-appar på Windows och Linux"
   killer-bench:
     title: KillerBench
     description: "Arbetsbänk med öppen källkod för felsökning och reparation av Windows"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: "Själva .rpm-filen är inte signerad, så zypper behöver --allow-unsigned-rpm. Dess kontrollsumma finns i versionens signerade lista, SHA256SUMS.txt."
     sourceTitle: "Lägg till paketkällan själv"
     sourceBody: ".deb och .rpm gör det åt dig. De här kommandona lägger till den för hand och installerar KillerSetup."
-    cliTitle: "Kommandorad på Windows"
+    cliTitle: "Kommandorad"
+    cliIntro: "De här kommandona fungerar utan KillerSetups fönster, och varje app får en rad som säger hur det gick. Med --quiet ber det aldrig om behörighet, och det som skulle behöva den misslyckas och säger det. En öppen app stängs aldrig."
+    cliSome: "Installera de appar du anger"
+    cliAll: "Installera alla appar för alla, utan frågor"
+    cliUpdate: "Uppdatera de appar du har"
+    cliList: "Lista apparna"
+    cliWindows: "Kör dem i PowerShell, från mappen med KillerSetup.exe. {'|'} Out-Host får PowerShell att vänta tills det är klart. --everyone kräver en terminal som öppnats som administratör. KillerMCP är alltid för ett konto, så installera det från en vanlig terminal."
+    cliLinux: "Med AppImage använder du filnamnet i stället för killersetup."
+    cliTick: "Öppna KillerSetup på Windows med appar förbockade"
     cliBody: "KillerSetup öppnas med KillerPDF förbockat, eller med alla appar. Inget installeras förrän du trycker på ”Installera”."
     cliName: "Filnamnet fungerar också: KillerSetup-KillerPDF.exe bockar för KillerPDF och KillerSetup-All.exe bockar för alla appar."
     appsTitle: "Vad det installerar"

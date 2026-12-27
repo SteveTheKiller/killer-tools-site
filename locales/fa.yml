@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: ویرایشگر PDF متن‌باز برای Windows، Linux و Android. مشاهده، حاشیه‌نویسی، ادغام، تقسیم، تخت‌سازی، باز کردن PDFهای دارای رمز عبور، ویرایش متن، طراحی، هایلایت، امضا و چاپ.
+  setup:
+    title: KillerSetup
+    description: "یک نصب‌کننده برای همه برنامه‌های Killer در Windows و Linux"
   killer-bench:
     title: KillerBench
     description: "میز کار متن‌باز عیب‌یابی و تعمیر برای Windows"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: "خود فایل .rpm امضا نشده است، پس zypper به گزینه ‎--allow-unsigned-rpm نیاز دارد. چک‌سام آن در فهرست امضاشده انتشار، SHA256SUMS.txt، آمده است."
     sourceTitle: "منبع بسته را خودتان اضافه کنید"
     sourceBody: "بسته‌های .deb و .rpm این کار را برای شما می‌کنند. این دستورها آن را دستی اضافه و KillerSetup را نصب می‌کنند."
-    cliTitle: "خط فرمان در Windows"
+    cliTitle: "خط فرمان"
+    cliIntro: "این دستورها بدون پنجره KillerSetup کار می‌کنند و برای هر برنامه یک خط می‌نویسند که چه شد. با گزینه ‎--quiet هرگز اجازه نمی‌خواهد، و هر چه به اجازه نیاز داشته باشد ناموفق می‌ماند و این را می‌گوید. برنامه باز هرگز بسته نمی‌شود."
+    cliSome: "نصب برنامه‌هایی که نام می‌برید"
+    cliAll: "نصب همه برنامه‌ها برای همه، بدون پرسش"
+    cliUpdate: "به‌روزرسانی برنامه‌هایی که دارید"
+    cliList: "نمایش فهرست برنامه‌ها"
+    cliWindows: "آن‌ها را در PowerShell و از پوشه‌ای که KillerSetup.exe در آن است اجرا کنید. ‎{'|'} Out-Host باعث می‌شود PowerShell تا پایان کار صبر کند. گزینه ‎--everyone به ترمینالی نیاز دارد که به عنوان مدیر باز شده باشد. KillerMCP همیشه برای یک حساب است، پس آن را از ترمینال معمولی نصب کنید."
+    cliLinux: "با AppImage، به جای killersetup نام فایل آن را بنویسید."
+    cliTick: "باز کردن KillerSetup در Windows با برنامه‌های علامت‌خورده"
     cliBody: "KillerSetup با علامت KillerPDF یا همه برنامه‌ها باز می‌شود. تا «نصب» را نزنید چیزی نصب نمی‌شود."
     cliName: "نام فایل هم همین کار را می‌کند: KillerSetup-KillerPDF.exe برنامه KillerPDF را علامت می‌زند و KillerSetup-All.exe همه برنامه‌ها را."
     appsTitle: "چه چیزهایی نصب می‌کند"

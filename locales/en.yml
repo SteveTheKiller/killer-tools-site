@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Open-source PDF editor for Windows, Linux, and Android. View, annotate, merge, split, flatten, open password-protected PDFs, edit text, draw, highlight, sign, and print.
+  setup:
+    title: KillerSetup
+    description: "One installer for every Killer app on Windows and Linux"
   killer-bench:
     title: KillerBench
     description: "Open-source diagnosis and repair workbench for Windows"
@@ -1878,7 +1881,15 @@ pages:
     unsignedNote: "The .rpm file itself isn't signed, so zypper needs --allow-unsigned-rpm. Its checksum is in the release's signed list, SHA256SUMS.txt."
     sourceTitle: "Add the package source yourself"
     sourceBody: "The .deb and .rpm do this for you. These commands add it by hand and install KillerSetup."
-    cliTitle: "Command line on Windows"
+    cliTitle: "Command line"
+    cliIntro: "These commands work without KillerSetup's window, and each app gets one line that says what became of it. With --quiet it never asks for permission, and what would need it fails and says so. An open app is never closed."
+    cliSome: "Install the apps you name"
+    cliAll: "Install every app for everyone, with no questions"
+    cliUpdate: "Update the apps you have"
+    cliList: "List the apps"
+    cliWindows: "Run them in PowerShell, from the folder with KillerSetup.exe. {'|'} Out-Host makes PowerShell wait until it's done. --everyone needs a terminal opened as administrator. KillerMCP is always for one account, so install it from a normal terminal."
+    cliLinux: "With the AppImage, use its file name in place of killersetup."
+    cliTick: "Open KillerSetup on Windows with apps ticked"
     cliBody: "KillerSetup opens with KillerPDF ticked, or with every app. Nothing is installed until you press Install."
     cliName: "The file name works too: KillerSetup-KillerPDF.exe ticks KillerPDF, and KillerSetup-All.exe ticks every app."
     appsTitle: "What it installs"

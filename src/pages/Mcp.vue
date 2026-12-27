@@ -248,6 +248,11 @@ useHead({
                 <img src="/brand/killersetup.png?v=71e9955f" alt="" width="40" height="40">
                 <span><b>{{ t('pages.mcp.setup.get') }}</b><small>{{ t('pages.mcp.setup.for') }}</small></span>
               </a>
+              <p class="mcp-only mcp-more">
+                <RouterLink to="/setup">
+                  {{ t('tools.setup.description') }}
+                </RouterLink>
+              </p>
               <a class="mcp-store" href="https://apps.microsoft.com/detail/XP8M0LV7XTWKG5" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7zm5.5 3v3h3v-3h-3zm4 0v3h3v-3h-3zm-4 4v3h3v-3h-3zm4 0v3h3v-3h-3zM8 7V5.5a4 4 0 0 1 8 0V7h-2V5.5a2 2 0 0 0-4 0V7H8z" /></svg>
                 <span>Microsoft Store</span>
@@ -303,6 +308,11 @@ useHead({
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
                 <bdi dir="ltr">KillerSetup .rpm</bdi>
               </a>
+              <p class="mcp-only mcp-more">
+                <RouterLink to="/setup">
+                  {{ t('tools.setup.description') }}
+                </RouterLink>
+              </p>
               <p class="mcp-only">
                 <span>{{ t('pages.mcp.setup.only') }}</span><a :href="`${linuxBase}/KillerMCP-linux-amd64.deb`"><bdi dir="ltr">.deb</bdi></a><a :href="`${linuxBase}/KillerMCP-linux-x86_64.rpm`"><bdi dir="ltr">.rpm</bdi></a><a :href="`${linuxBase}/KillerMCP-linux-x86_64.tar.gz`"><bdi dir="ltr">.tar.gz</bdi></a>
               </p>
@@ -609,6 +619,7 @@ html:not(.dark) .mcp-install-word { color: var(--kt-text, #111); }
 .mcp-connect p.mcp-only:not(.mcp-eyebrow):not(.mcp-feedback) { margin: 12px 0 10px; }
 .mcp-only span { display: block; }
 .mcp-only a { color: var(--kt-accent); white-space: nowrap; }
+.mcp-more a { white-space: normal; }
 .mcp-only a:not(:last-child)::after { content: "\00B7"; display: inline-block; margin: 0 7px; color: var(--kt-rail-text, #9a9a9a); }
 .mcp-store { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 8px; padding: 11px 18px; border: 1px solid var(--kt-accent); border-radius: 6px; background: transparent; color: var(--kt-text, #fff) !important; font-size: 15px; font-weight: 700; transition: border-color .12s; }
 .mcp-store:hover, .mcp-store:focus-visible { border-color: color-mix(in srgb, var(--kt-accent) 72%, var(--kt-text, #fff)); }

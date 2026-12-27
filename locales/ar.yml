@@ -1308,6 +1308,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: محرر PDF مفتوح المصدر لأنظمة Windows وLinux وAndroid. اعرض ملفات PDF وأضف إليها التعليقات ودمجها وقسّمها وسطّحها وافتح الملفات المحمية بكلمة مرور وعدّل النصوص وارسم وأبرز ووقّع واطبع.
+  setup:
+    title: KillerSetup
+    description: "مثبّت واحد لكل تطبيقات Killer على Windows وLinux"
   killer-bench:
     title: KillerBench
     description: "منصة عمل مفتوحة المصدر للتشخيص والإصلاح في نظام Windows"
@@ -1879,7 +1882,15 @@ pages:
     unsignedNote: "ملف .rpm نفسه غير موقّع، لذا يحتاج zypper إلى الخيار ‎--allow-unsigned-rpm. يوجد المجموع الاختباري للملف في قائمة الإصدار الموقّعة SHA256SUMS.txt."
     sourceTitle: "أضف مصدر الحزم بنفسك"
     sourceBody: "تقوم حزمتا .deb و.rpm بذلك نيابةً عنك. تضيفه هذه الأوامر يدويًا وتثبّت KillerSetup."
-    cliTitle: "سطر الأوامر في Windows"
+    cliTitle: "سطر الأوامر"
+    cliIntro: "تعمل هذه الأوامر بدون نافذة KillerSetup، ويحصل كل تطبيق على سطر واحد يخبرك بما حدث له. مع الخيار ‎--quiet لا يطلب إذنًا أبدًا، وما يحتاج إلى إذن يفشل ويخبرك بذلك. لا يُغلَق أي تطبيق مفتوح."
+    cliSome: "ثبّت التطبيقات التي تسمّيها"
+    cliAll: "ثبّت كل التطبيقات للجميع وبلا أسئلة"
+    cliUpdate: "حدّث التطبيقات التي لديك"
+    cliList: "اعرض قائمة التطبيقات"
+    cliWindows: "شغّلها في PowerShell من المجلد الذي يحتوي على KillerSetup.exe. يجعل ‎{'|'} Out-Host نافذة PowerShell تنتظر حتى ينتهي العمل. يحتاج الخيار ‎--everyone إلى طرفية مفتوحة كمسؤول. أما KillerMCP فهو دائمًا لحساب واحد، لذا ثبّته من طرفية عادية."
+    cliLinux: "مع AppImage، استخدم اسم ملفه بدلًا من killersetup."
+    cliTick: "افتح KillerSetup على Windows والتطبيقات محدّدة"
     cliBody: "يفتح KillerSetup وتطبيق KillerPDF محدّد، أو كل التطبيقات. لا يُثبَّت شيء حتى تضغط على «تثبيت»."
     cliName: "يعمل اسم الملف أيضًا: يحدّد KillerSetup-KillerPDF.exe تطبيق KillerPDF، ويحدّد KillerSetup-All.exe كل التطبيقات."
     appsTitle: "ما الذي يثبّته"

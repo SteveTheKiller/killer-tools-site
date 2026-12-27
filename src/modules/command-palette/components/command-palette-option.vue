@@ -10,7 +10,7 @@ const { option } = toRefs(props);
 const { selected } = toRefs(props);
 
 // Killer app entries carry their own brand icon + wordmark (same map as the sidebar)
-const APP_BRAND: Record<string, { icon: string, wm: string }> = {
+const APP_BRAND: Record<string, { icon: string, wm?: string }> = {
   '/killer-pdf': { icon: '/brand/kp-icon.png', wm: 'killerpdf' },
   '/killer-shell': { icon: '/brand/ksh-icon.png', wm: 'killershell' },
   '/killer-scan': { icon: '/brand/ks-icon.png', wm: 'killerscan' },
@@ -20,6 +20,8 @@ const APP_BRAND: Record<string, { icon: string, wm: string }> = {
   '/killer-notes': { icon: '/brand/kn-icon.png', wm: 'killernotes' },
   '/killendar': { icon: '/brand/kd-icon.png', wm: 'killendar' },
   '/killer-shot': { icon: '/brand/kst-icon.png', wm: 'killershot' },
+  // Its name is plain text until its wordmark is drawn.
+  '/setup': { icon: '/brand/killersetup-icon.png' },
 };
 
 const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[option.value.to] : undefined));
@@ -38,8 +40,13 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
       <img :src="brand.icon" alt="" mr-3 h-30px w-30px shrink-0>
 
       <div flex-1 overflow-hidden>
-        <img class="cp-wm cp-wm-dark" :src="`/brand/${brand.wm}-wordmark-dark.png`" :alt="option.name">
-        <img class="cp-wm cp-wm-light" :src="`/brand/${brand.wm}-wordmark-light.png`" :alt="option.name">
+        <template v-if="brand.wm">
+          <img class="cp-wm cp-wm-dark" :src="`/brand/${brand.wm}-wordmark-dark.png`" :alt="option.name">
+          <img class="cp-wm cp-wm-light" :src="`/brand/${brand.wm}-wordmark-light.png`" :alt="option.name">
+        </template>
+        <div v-else truncate font-bold lh-tight op-90>
+          {{ option.name }}
+        </div>
 
         <div v-if="option.description" truncate lh-tight op-60>
           {{ option.description }}

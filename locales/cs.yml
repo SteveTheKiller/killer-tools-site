@@ -1307,6 +1307,9 @@ tools:
   killer-pdf:
     title: KillerPDF
     description: Open-source editor PDF pro Windows, Linux a Android. Prohlížení, poznámky, slučování, rozdělování, sloučení vrstev, otevírání PDF chráněných heslem, úpravy textu, kreslení, zvýrazňování, podepisování a tisk.
+  setup:
+    title: KillerSetup
+    description: "Jeden instalátor pro všechny aplikace Killer ve Windows i Linuxu"
   killer-bench:
     title: KillerBench
     description: "Open-source nástroj pro diagnostiku a opravy Windows"
@@ -1847,7 +1850,15 @@ pages:
     unsignedNote: "Samotný soubor .rpm není podepsaný, proto zypper potřebuje --allow-unsigned-rpm. Jeho kontrolní součet je v podepsaném seznamu vydání SHA256SUMS.txt."
     sourceTitle: "Přidejte zdroj balíčků sami"
     sourceBody: "Balíčky .deb a .rpm to udělají za vás. Tyto příkazy ho přidají ručně a nainstalují KillerSetup."
-    cliTitle: "Příkazový řádek ve Windows"
+    cliTitle: "Příkazový řádek"
+    cliIntro: "Tyto příkazy fungují bez okna KillerSetupu a u každé aplikace vypíšou jeden řádek o tom, jak dopadla. S --quiet se nikdy neptá na oprávnění, a co by ho potřebovalo, selže a oznámí to. Otevřená aplikace se nikdy nezavře."
+    cliSome: "Nainstalovat aplikace, které uvedete"
+    cliAll: "Nainstalovat všechny aplikace pro všechny a bez dotazů"
+    cliUpdate: "Aktualizovat aplikace, které máte"
+    cliList: "Vypsat aplikace"
+    cliWindows: "Spusťte je v PowerShellu ze složky, kde je KillerSetup.exe. Díky {'|'} Out-Host počká PowerShell, až bude hotovo. --everyone vyžaduje terminál otevřený jako správce. KillerMCP je vždy pro jeden účet, proto ho nainstalujte z běžného terminálu."
+    cliLinux: "S AppImage použijte místo killersetup název jeho souboru."
+    cliTick: "Otevřít KillerSetup ve Windows se zaškrtnutými aplikacemi"
     cliBody: "KillerSetup se otevře se zaškrtnutým KillerPDF, nebo se všemi aplikacemi. Dokud nestisknete „Nainstalovat“, nic se nenainstaluje."
     cliName: "Funguje i název souboru: KillerSetup-KillerPDF.exe zaškrtne KillerPDF a KillerSetup-All.exe všechny aplikace."
     appsTitle: "Co nainstaluje"
