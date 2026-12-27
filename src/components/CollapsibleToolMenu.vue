@@ -12,7 +12,7 @@ const { locale } = useI18n();
 const route = useRoute();
 
 // Killer app entries carry their own brand icon + wordmark in the menu
-const APP_BRAND: Record<string, { icon: string, wm?: string }> = {
+const APP_BRAND: Record<string, { icon: string, wm: string }> = {
   '/killer-pdf': { icon: '/brand/kp-icon.png', wm: 'killerpdf' },
   '/killer-shell': { icon: '/brand/ksh-icon.png', wm: 'killershell' },
   '/killer-scan': { icon: '/brand/ks-icon.png', wm: 'killerscan' },
@@ -20,14 +20,13 @@ const APP_BRAND: Record<string, { icon: string, wm?: string }> = {
   '/killer-notes': { icon: '/brand/kn-icon.png', wm: 'killernotes' },
   '/killendar': { icon: '/brand/kd-icon.png', wm: 'killendar' },
   '/killer-shot': { icon: '/brand/kst-icon.png', wm: 'killershot' },
-  // Its name is plain text until its wordmark is drawn.
-  '/setup': { icon: '/brand/killersetup-icon.png' },
+  '/setup': { icon: '/brand/killersetup-icon.png', wm: 'killersetup' },
 };
 
 function makeLabel(tool: Tool) {
   return () => {
     const brand = APP_BRAND[tool.path];
-    if (brand?.wm) {
+    if (brand) {
       return h(RouterLink, { to: tool.path }, { default: () => [
         h('img', { class: 'wm-menu wm-menu-dark', src: `/brand/${brand.wm}-wordmark-dark.png`, alt: tool.name }),
         h('img', { class: 'wm-menu wm-menu-light', src: `/brand/${brand.wm}-wordmark-light.png`, alt: tool.name }),

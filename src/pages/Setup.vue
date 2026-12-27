@@ -125,8 +125,10 @@ useHead({
     <section class="setup-card setup-hero">
       <div class="setup-heading">
         <img class="setup-mark" src="/brand/killersetup-icon.png?v=2e20b531" alt="" width="256" height="256">
-        <!-- The wordmark goes in here once it is drawn. -->
-        <h1>KillerSetup</h1>
+        <h1>
+          <img class="on-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup" width="1099" height="260">
+          <img class="on-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup" width="1099" height="260">
+        </h1>
       </div>
       <p class="setup-lead">
         {{ text('pages.setup.lead') }}
@@ -275,11 +277,15 @@ useHead({
 .setup-card { padding: 22px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 6px; background: var(--kt-grain-img, url('/grain-a12.png')) 0 0 / 256px 256px repeat, var(--kt-modal, #0a0a0a); scroll-margin-top: 12px; }
 .setup-hero { text-align: center; }
 .setup-heading { display: flex; align-items: center; justify-content: center; gap: .24em; font-size: clamp(34px, calc(5vw / var(--ui-scale)), 58px); direction: ltr; }
-.setup-mark { width: 1.62em; height: 1.62em; object-fit: contain; }
-h1 { margin: 0; color: var(--kt-text, #fff); font-family: var(--kt-font-page-title); font-size: 1em; font-weight: normal; line-height: 1.2; }
+.setup-mark { flex: none; width: 1.62em; height: 1.62em; object-fit: contain; }
+/* The art has empty room under the ink, which the margin takes back. */
+h1 { flex: 0 1 7.6em; min-width: 0; margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
+h1 img { width: 100%; height: auto; }
+h1 .on-light, html:not(.dark) h1 .on-dark { display: none; }
+html:not(.dark) h1 .on-light { display: inline; }
 h2 { margin: 0 0 10px; color: var(--kt-accent); font-family: var(--kt-font-page-title); font-size: 30px; font-weight: normal; line-height: 1.2; }
 h3 { margin: 20px 0 6px; color: var(--kt-text, #fff); font-size: 15px; }
-html:not(.dark) h1, html:not(.dark) h3 { color: var(--kt-text, #111); }
+html:not(.dark) h3 { color: var(--kt-text, #111); }
 p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, .85); }
 html:not(.dark) p { color: rgba(0, 0, 0, .82); }
 .setup-card > p:last-child { margin-bottom: 0; }

@@ -144,8 +144,8 @@ useHead({
             <RouterLink class="app-card" to="/setup">
               <img class="app-icon" src="/brand/killersetup-icon.png" alt="" width="66" height="66">
               <span class="app-body">
-                <!-- Plain text until its wordmark is drawn. -->
-                <span class="app-name">KillerSetup</span>
+                <img class="app-wm wm-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup">
+                <img class="app-wm wm-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup">
                 <span class="app-tag">{{ t('tools.setup.description') }}</span>
               </span>
             </RouterLink>
@@ -334,8 +334,6 @@ a:hover { color: var(--kt-accent-2); text-decoration: underline; }
 @media (min-width: 766px) { .app-wm { max-height: 50px; } }
 @media (min-width: 892.02px) { .app-wm { max-height: 45px; } }
 @media (min-width: 936px) { .app-wm { max-height: 50px; } }
-.app-name { color: var(--kt-text, #fff); font-family: var(--kt-font-page-title); font-size: 31px; line-height: 44px; }
-html:not(.dark) .app-name { color: var(--kt-text, #111); }
 .app-wm.wm-light { display: none; }
 html:not(.dark) .app-wm.wm-dark { display: none; }
 html:not(.dark) .app-wm.wm-light { display: block; }

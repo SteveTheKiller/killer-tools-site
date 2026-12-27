@@ -6,7 +6,7 @@ const props = defineProps<{ tool: Tool & { category: string } }>();
 const { tool } = toRefs(props);
 
 // Killer app entries carry their own brand icon + wordmark (same as the sidebar)
-const APP_BRAND: Record<string, { icon: string, wm?: string }> = {
+const APP_BRAND: Record<string, { icon: string, wm: string }> = {
   '/killer-pdf': { icon: '/brand/kp-icon.png', wm: 'killerpdf' },
   '/killer-shell': { icon: '/brand/ksh-icon.png', wm: 'killershell' },
   '/killer-scan': { icon: '/brand/ks-icon.png', wm: 'killerscan' },
@@ -14,8 +14,7 @@ const APP_BRAND: Record<string, { icon: string, wm?: string }> = {
   '/killer-notes': { icon: '/brand/kn-icon.png', wm: 'killernotes' },
   '/killendar': { icon: '/brand/kd-icon.png', wm: 'killendar' },
   '/killer-shot': { icon: '/brand/kst-icon.png', wm: 'killershot' },
-  // Its name is plain text until its wordmark is drawn.
-  '/setup': { icon: '/brand/killersetup-icon.png' },
+  '/setup': { icon: '/brand/killersetup-icon.png', wm: 'killersetup' },
 };
 
 const brand = computed(() => APP_BRAND[tool.value.path]);
@@ -28,11 +27,8 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
         <div class="tc-bar-left">
           <template v-if="brand">
             <img class="tc-icon-img" :src="brand.icon" alt="">
-            <template v-if="brand.wm">
-              <img class="tc-wm tc-wm-dark" :src="`/brand/${brand.wm}-wordmark-dark.png`" :alt="tool.name">
-              <img class="tc-wm tc-wm-light" :src="`/brand/${brand.wm}-wordmark-light.png`" :alt="tool.name">
-            </template>
-            <span v-else class="tc-title">{{ tool.name }}</span>
+            <img class="tc-wm tc-wm-dark" :src="`/brand/${brand.wm}-wordmark-dark.png`" :alt="tool.name">
+            <img class="tc-wm tc-wm-light" :src="`/brand/${brand.wm}-wordmark-light.png`" :alt="tool.name">
           </template>
           <template v-else>
             <n-icon class="tc-icon" size="34" :component="tool.icon" />

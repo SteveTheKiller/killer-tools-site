@@ -244,8 +244,12 @@ useHead({
               <p>
                 {{ t('pages.mcp.intro') }}
               </p>
+              <div class="mcp-setup-mark">
+                <img src="/brand/killersetup.png?v=71e9955f" alt="" width="50" height="50">
+                <img class="mcp-setup-wm on-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup" width="270" height="64">
+                <img class="mcp-setup-wm on-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup" width="270" height="64">
+              </div>
               <a class="mcp-download mcp-setup" :href="`${setupBase}/KillerSetup-KillerMCP.exe`">
-                <img src="/brand/killersetup.png?v=71e9955f" alt="" width="40" height="40">
                 <span><b>{{ t('pages.mcp.setup.get') }}</b><small>{{ t('pages.mcp.setup.for') }}</small></span>
               </a>
               <p class="mcp-only mcp-more">
@@ -611,8 +615,13 @@ html:not(.dark) .mcp-install-word { color: var(--kt-text, #111); }
 .mcp-download:active { filter: brightness(.92); }
 .mcp-download:focus-visible { outline: 2px solid var(--kt-text, #fff); outline-offset: 3px; }
 .mcp-download svg { width: 18px; height: 18px; fill: currentColor; }
-.mcp-setup { gap: 14px; padding: 9px 16px; text-align: start; }
-.mcp-setup img { flex: none; width: 40px; height: 40px; }
+.mcp-setup-mark { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 2px 0 10px; direction: ltr; }
+.mcp-setup-mark img { flex: none; width: 50px; height: 50px; }
+/* The art has empty room under the ink, which the margin takes back. */
+.mcp-setup-mark .mcp-setup-wm { flex: 0 1 auto; width: 100%; max-width: 270px; min-width: 0; height: auto; margin-bottom: -10px; }
+.mcp-setup-mark .on-light, html:not(.dark) .mcp-setup-mark .on-dark { display: none; }
+html:not(.dark) .mcp-setup-mark .on-light { display: block; }
+.mcp-setup { padding: 9px 16px; text-align: center; }
 .mcp-setup b, .mcp-setup small { display: block; color: inherit; line-height: 1.2; }
 .mcp-setup b { font-size: 1.12em; font-weight: inherit; }
 .mcp-setup small { margin-top: 2px; font-size: 12px; opacity: .86; }
