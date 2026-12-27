@@ -1975,6 +1975,17 @@ pages:
       s2Body: 它会安装共享运行时，并在检测到 Codex、Claude Code、Claude Desktop、Cursor、GitHub Copilot、Gemini CLI、Antigravity 和 Windsurf 时，将 KillerMCP 注册到其中。
       s3Title: 打开一个新的代理对话并直接提问。
       s3Body: KillerMCP 通过一个连接发现可用的 KillerTools 命令和已安装应用的命令。
+    setup:
+      get: "下载 KillerSetup"
+      for: "适用于 Windows，已选中 KillerMCP"
+      only: "仅 KillerMCP，不含 KillerSetup"
+      winTitle: "下载 KillerSetup 并按“安装”。"
+      winBody: "它会检查每个下载文件的签名，若缺少 .NET 10，则从 Microsoft 获取。"
+      linuxIntro: "KillerSetup 从 Killer Tools 仓库安装 KillerMCP。请选择适合你的发行版的软件包。"
+      openTitle: "安装 KillerSetup 并打开它。"
+      openBody: "它会添加已签名的 Killer Tools 仓库，之后由系统保持 KillerMCP 更新。"
+      pickTitle: "选中 KillerMCP 并按“安装”。"
+      pickBody: "KillerSetup 会将它连接到你账户中的 AI 应用。"
     hostedTitle: 无需安装即可连接
     hostedBody: "公共 Cloudflare 服务器通过 HTTP 连接提供 64 个对网页安全的 KillerTools 实用工具。它看不到你的文件和已安装的 Killer 应用。KillerMCP 中的其余 17 个实用工具和所有桌面应用命令都需要已安装的 KillerMCP。"
     actions:

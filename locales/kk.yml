@@ -1976,6 +1976,17 @@ pages:
       s2Body: Ол ортақ орындалу ортасын орнатады және табылған жағдайда KillerMCP-ті Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity және Windsurf-пен тіркейді.
       s3Title: Жаңа агент чатын ашып, сұраңыз.
       s3Body: KillerMCP бір қосылым арқылы қолжетімді KillerTools және орнатылған қолданба пәрмендерін анықтайды.
+    setup:
+      get: "KillerSetup жүктеп алу"
+      for: "Windows үшін, KillerMCP таңдалған"
+      only: "Тек KillerMCP, KillerSetup-сыз"
+      winTitle: "KillerSetup бағдарламасын жүктеп алып, «Орнату» түймесін басыңыз."
+      winBody: "Ол әр жүктеменің қолтаңбасын тексереді және .NET 10 жоқ болса, оны Microsoft-тан алады."
+      linuxIntro: "KillerSetup бағдарламасы KillerMCP-ді Killer Tools репозиторийінен орнатады. Дистрибутивіңізге арналған пакетін таңдаңыз."
+      openTitle: "KillerSetup бағдарламасын орнатып, ашыңыз."
+      openBody: "Ол қол қойылған Killer Tools репозиторийін қосады, сондықтан KillerMCP-ді жүйеңіз жаңартып отырады."
+      pickTitle: "KillerMCP-ді таңдап, «Орнату» түймесін басыңыз."
+      pickBody: "KillerSetup оны тіркелгіңіздегі ЖИ қолданбаларына қосады."
     hostedTitle: Орнатпай қосылу
     hostedBody: "Жария Cloudflare сервері HTTP қосылымы арқылы веб үшін қауіпсіз 64 KillerTools утилитасын ұсынады. Ол файлдарыңызды немесе орнатылған Killer қолданбаларын көре алмайды. KillerMCP ішіндегі қалған 17 утилита мен жұмыс үстелі қолданбаларының барлық пәрмендері орнатылған KillerMCP-ді қажет етеді."
     actions:

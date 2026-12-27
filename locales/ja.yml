@@ -1976,6 +1976,17 @@ pages:
       s2Body: 共有ランタイムをインストールし、見つかった場合はCodex、Claude Code、Claude Desktop、Cursor、GitHub Copilot、Gemini CLI、Antigravity、WindsurfにKillerMCPを登録します。
       s3Title: 新しいエージェントのチャットを開いて依頼します。
       s3Body: KillerMCPは1つの接続から利用可能なKillerToolsとインストール済みアプリのコマンドを検出します。
+    setup:
+      get: "KillerSetup をダウンロード"
+      for: "Windows 用、KillerMCP を選択済み"
+      only: "KillerSetup を使わず KillerMCP だけ"
+      winTitle: "KillerSetup をダウンロードし、「インストール」を押します。"
+      winBody: "すべてのダウンロードの署名を確認し、.NET 10 がなければ Microsoft から取得します。"
+      linuxIntro: "KillerSetup は Killer Tools のリポジトリから KillerMCP をインストールします。お使いのディストリビューション向けのパッケージを選んでください。"
+      openTitle: "KillerSetup をインストールして開きます。"
+      openBody: "署名済みの Killer Tools リポジトリを追加するので、KillerMCP の更新はシステムが行います。"
+      pickTitle: "KillerMCP を選び、「インストール」を押します。"
+      pickBody: "KillerSetup がお使いのアカウントの AI アプリに接続します。"
     hostedTitle: インストールせずに接続
     hostedBody: "公開 Cloudflare サーバーは、HTTP 接続で 64 個の Web で安全な KillerTools ユーティリティを提供します。あなたのファイルやインストール済みの Killer アプリは見えません。KillerMCP の残りの 17 個のユーティリティとすべてのデスクトップアプリコマンドには、インストール済みの KillerMCP が必要です。"
     actions:

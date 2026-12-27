@@ -1976,6 +1976,17 @@ pages:
       s2Body: Instaluje wspólne środowisko uruchomieniowe i rejestruje KillerMCP w Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity i Windsurf, jeśli zostaną znalezione.
       s3Title: Otwórz nowy czat agenta i zapytaj.
       s3Body: KillerMCP wykrywa dostępne narzędzia KillerTools i polecenia zainstalowanych aplikacji w ramach jednego połączenia.
+    setup:
+      get: "Pobierz KillerSetup"
+      for: "Dla Windows, z zaznaczonym KillerMCP"
+      only: "Tylko KillerMCP, bez KillerSetup"
+      winTitle: "Pobierz KillerSetup i naciśnij Zainstaluj."
+      winBody: "Sprawdza podpis każdego pobranego pliku i pobiera .NET 10 od Microsoftu, jeśli go brakuje."
+      linuxIntro: "KillerSetup instaluje KillerMCP z repozytorium Killer Tools. Wybierz jego pakiet dla swojej dystrybucji."
+      openTitle: "Zainstaluj KillerSetup i otwórz go."
+      openBody: "Dodaje podpisane repozytorium Killer Tools, więc o aktualizacje KillerMCP dba system."
+      pickTitle: "Zaznacz KillerMCP i naciśnij Zainstaluj."
+      pickBody: "KillerSetup łączy go z aplikacjami AI na Twoim koncie."
     hostedTitle: Połącz się bez instalacji
     hostedBody: "Publiczny serwer Cloudflare udostępnia 64 narzędzia KillerTools bezpieczne dla sieci przez połączenie HTTP. Nie widzi Twoich plików ani zainstalowanych aplikacji Killer. Pozostałe 17 narzędzi w KillerMCP i wszystkie polecenia aplikacji desktopowych wymagają zainstalowanego KillerMCP."
     actions:

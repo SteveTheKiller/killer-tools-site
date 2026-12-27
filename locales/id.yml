@@ -1976,6 +1976,17 @@ pages:
       s2Body: Setup menginstal runtime bersama dan mendaftarkan KillerMCP ke Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity, dan Windsurf jika ditemukan.
       s3Title: Buka obrolan agen baru dan mulai bertanya.
       s3Body: KillerMCP menemukan KillerTools yang tersedia dan perintah aplikasi terinstal melalui satu koneksi.
+    setup:
+      get: "Unduh KillerSetup"
+      for: "Untuk Windows, dengan KillerMCP terpilih"
+      only: "Hanya KillerMCP, tanpa KillerSetup"
+      winTitle: "Unduh KillerSetup dan tekan Instal."
+      winBody: "KillerSetup memeriksa tanda tangan setiap unduhan, dan mengambil .NET 10 dari Microsoft jika belum ada."
+      linuxIntro: "KillerSetup menginstal KillerMCP dari repositori Killer Tools. Pilih paketnya untuk distribusi Anda."
+      openTitle: "Instal KillerSetup, lalu buka."
+      openBody: "KillerSetup menambahkan repositori Killer Tools yang bertanda tangan, sehingga sistem Anda menjaga KillerMCP tetap terbaru."
+      pickTitle: "Pilih KillerMCP dan tekan Instal."
+      pickBody: "KillerSetup menghubungkannya ke aplikasi AI di akun Anda."
     hostedTitle: Terhubung tanpa menginstal
     hostedBody: "Server Cloudflare publik menawarkan 64 utilitas KillerTools yang aman untuk web melalui koneksi HTTP. Server ini tidak dapat melihat berkas Anda atau aplikasi Killer yang terinstal. 17 utilitas lainnya di KillerMCP dan semua perintah aplikasi desktop memerlukan KillerMCP yang terinstal."
     actions:

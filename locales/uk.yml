@@ -1980,6 +1980,17 @@ pages:
       s2Body: Він встановлює спільне середовище виконання та реєструє KillerMCP у Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity та Windsurf, якщо їх знайдено.
       s3Title: Відкрийте новий чат агента і запитайте.
       s3Body: KillerMCP знаходить доступні команди KillerTools і встановлених застосунків через одне підключення.
+    setup:
+      get: "Завантажити KillerSetup"
+      for: "Для Windows, KillerMCP уже вибрано"
+      only: "Лише KillerMCP, без KillerSetup"
+      winTitle: "Завантажте KillerSetup і натисніть «Встановити»."
+      winBody: "Він перевіряє підпис кожного завантаженого файлу та бере .NET 10 у Microsoft, якщо його немає."
+      linuxIntro: "KillerSetup встановлює KillerMCP з репозиторію Killer Tools. Виберіть його пакет для свого дистрибутива."
+      openTitle: "Встановіть KillerSetup і відкрийте його."
+      openBody: "Він додає підписаний репозиторій Killer Tools, тож система сама оновлює KillerMCP."
+      pickTitle: "Виберіть KillerMCP і натисніть «Встановити»."
+      pickBody: "KillerSetup під'єднає його до ШІ-програм у вашому обліковому записі."
     hostedTitle: Підключення без встановлення
     hostedBody: "Публічний сервер Cloudflare пропонує 64 веббезпечні утиліти KillerTools через HTTP-підключення. Він не бачить ваших файлів і встановлених застосунків Killer. Решта 17 утиліт у KillerMCP і всі команди настільних застосунків потребують встановленого KillerMCP."
     actions:

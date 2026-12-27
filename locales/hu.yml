@@ -1945,6 +1945,17 @@ pages:
       s2Body: Telepíti a megosztott futtatókörnyezetet, és regisztrálja a KillerMCP-t a Codexnél, Claude Code-nál, Claude Desktopnál, Cursornál, GitHub Copilotnál, Gemini CLI-nél, Antigravitynél és Windsurfnál, ha megtalálja őket.
       s3Title: Nyisson egy új ügynöki csevegést, és kérdezzen.
       s3Body: A KillerMCP egy kapcsolaton keresztül felismeri az elérhető KillerTools segédprogramokat és a telepített alkalmazások parancsait.
+    setup:
+      get: "A KillerSetup letöltése"
+      for: "Windowsra, a KillerMCP kijelölve"
+      only: "Csak a KillerMCP, KillerSetup nélkül"
+      winTitle: "Töltse le a KillerSetupot, és nyomja meg a Telepítés gombot."
+      winBody: "Minden letöltés aláírását ellenőrzi, és ha hiányzik a .NET 10, letölti a Microsofttól."
+      linuxIntro: "A KillerSetup a Killer Tools csomagtárolójából telepíti a KillerMCP-t. Válassza ki a disztribúciójához való csomagját."
+      openTitle: "Telepítse a KillerSetupot, és nyissa meg."
+      openBody: "Hozzáadja a Killer Tools aláírt csomagtárolóját, így a rendszer naprakészen tartja a KillerMCP-t."
+      pickTitle: "Jelölje ki a KillerMCP-t, és nyomja meg a Telepítés gombot."
+      pickBody: "A KillerSetup összekapcsolja a fiókjában lévő MI-alkalmazásokkal."
     hostedTitle: Csatlakozás telepítés nélkül
     hostedBody: "A nyilvános Cloudflare-kiszolgáló 64 webbiztos KillerTools segédprogramot kínál HTTP-kapcsolaton át. Nem látja a fájljait és a telepített Killer alkalmazásokat. A KillerMCP másik 17 segédprogramja és minden asztali alkalmazásparancs telepített KillerMCP-t igényel."
     actions:

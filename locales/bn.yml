@@ -1945,6 +1945,17 @@ pages:
       s2Body: এটি শেয়ার্ড রানটাইম ইনস্টল করে এবং পাওয়া গেলে Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity এবং Windsurf-এর সাথে KillerMCP নিবন্ধন করে।
       s3Title: একটি নতুন এজেন্ট চ্যাট খুলে জিজ্ঞাসা করুন।
       s3Body: KillerMCP একটি সংযোগের মাধ্যমে উপলব্ধ KillerTools ও ইনস্টল থাকা অ্যাপের কমান্ড খুঁজে পায়।
+    setup:
+      get: "KillerSetup ডাউনলোড করুন"
+      for: "Windows-এর জন্য, KillerMCP বাছাই করা আছে"
+      only: "শুধু KillerMCP, KillerSetup ছাড়া"
+      winTitle: "KillerSetup ডাউনলোড করে ইনস্টল চাপুন।"
+      winBody: "এটি প্রতিটি ডাউনলোডের স্বাক্ষর যাচাই করে, আর .NET 10 না থাকলে Microsoft থেকে নিয়ে আসে।"
+      linuxIntro: "KillerSetup, Killer Tools রিপোজিটরি থেকে KillerMCP ইনস্টল করে। আপনার ডিস্ট্রিবিউশনের জন্য এর প্যাকেজ বেছে নিন।"
+      openTitle: "KillerSetup ইনস্টল করে খুলুন।"
+      openBody: "এটি স্বাক্ষরিত Killer Tools রিপোজিটরি যোগ করে, তাই আপনার সিস্টেমই KillerMCP হালনাগাদ রাখে।"
+      pickTitle: "KillerMCP বেছে নিয়ে ইনস্টল চাপুন।"
+      pickBody: "KillerSetup একে আপনার অ্যাকাউন্টের AI অ্যাপগুলোর সঙ্গে সংযুক্ত করে।"
     hostedTitle: ইনস্টল না করেই সংযুক্ত হন
     hostedBody: "পাবলিক Cloudflare সার্ভার HTTP সংযোগের মাধ্যমে ওয়েব-নিরাপদ ৬৪টি KillerTools ইউটিলিটি দেয়। এটি আপনার ফাইল বা ইনস্টল করা Killer অ্যাপ দেখতে পারে না। KillerMCP-এর বাকি ১৭টি ইউটিলিটি এবং ডেস্কটপ অ্যাপের সব কমান্ডের জন্য ইনস্টল করা KillerMCP লাগে।"
     actions:

@@ -1976,6 +1976,17 @@ pages:
       s2Body: Namesti skupno izvajalno okolje in registrira KillerMCP v odjemalcih Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity in Windsurf, če jih najde.
       s3Title: Odprite nov klepet z agentom in ga prosite za opravilo.
       s3Body: KillerMCP prek ene povezave odkrije razpoložljiva orodja KillerTools in ukaze nameščenih aplikacij.
+    setup:
+      get: "Prenesi KillerSetup"
+      for: "Za Windows, z izbranim programom KillerMCP"
+      only: "Samo KillerMCP, brez KillerSetup"
+      winTitle: "Prenesite KillerSetup in pritisnite Namesti."
+      winBody: "Preveri podpis vsakega prenosa in pridobi .NET 10 od Microsofta, če manjka."
+      linuxIntro: "KillerSetup namesti KillerMCP iz skladišča Killer Tools. Izberite njegov paket za svojo distribucijo."
+      openTitle: "Namestite KillerSetup in ga odprite."
+      openBody: "Doda podpisano skladišče Killer Tools, zato vaš sistem skrbi, da je KillerMCP posodobljen."
+      pickTitle: "Izberite KillerMCP in pritisnite Namesti."
+      pickBody: "KillerSetup ga poveže s programi UI v vašem računu."
     hostedTitle: Povežite se brez namestitve
     hostedBody: "Javni strežnik Cloudflare ponuja 64 spletno varnih orodij KillerTools prek povezave HTTP. Ne vidi vaših datotek ali nameščenih aplikacij Killer. Preostalih 17 orodij v KillerMCP in vsi ukazi namiznih aplikacij zahtevajo nameščen KillerMCP."
     actions:

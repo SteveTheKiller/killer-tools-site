@@ -1976,6 +1976,17 @@ pages:
       s2Body: محیط اجرایی مشترک را نصب می‌کند و در صورت یافتن، KillerMCP را در Codex، Claude Code، Claude Desktop، Cursor، GitHub Copilot، Gemini CLI، Antigravity و Windsurf ثبت می‌کند.
       s3Title: یک گفت‌وگوی تازه با عامل باز کنید و بپرسید.
       s3Body: KillerMCP ابزارهای KillerTools و دستورهای برنامه‌های نصب‌شده در دسترس را از طریق یک اتصال کشف می‌کند.
+    setup:
+      get: "دانلود KillerSetup"
+      for: "برای Windows، با KillerMCP انتخاب‌شده"
+      only: "فقط KillerMCP، بدون KillerSetup"
+      winTitle: "KillerSetup را دانلود کنید و دکمه نصب را بزنید."
+      winBody: "امضای هر دانلود را بررسی می‌کند و اگر .NET 10 نباشد، آن را از Microsoft می‌گیرد."
+      linuxIntro: "KillerSetup برنامه KillerMCP را از مخزن Killer Tools نصب می‌کند. بسته مناسب توزیع خود را انتخاب کنید."
+      openTitle: "KillerSetup را نصب و باز کنید."
+      openBody: "مخزن امضاشده Killer Tools را اضافه می‌کند تا سیستم شما KillerMCP را به‌روز نگه دارد."
+      pickTitle: "KillerMCP را انتخاب کنید و دکمه نصب را بزنید."
+      pickBody: "KillerSetup آن را به برنامه‌های هوش مصنوعی حساب شما وصل می‌کند."
     hostedTitle: بدون نصب متصل شوید
     hostedBody: "سرور عمومی Cloudflare از طریق اتصال HTTP ۶۴ ابزار KillerTools امن برای وب ارائه می‌دهد. این سرور نمی‌تواند فایل‌های شما یا برنامه‌های Killer نصب‌شده را ببیند. ۱۷ ابزار دیگر در KillerMCP و همه فرمان‌های برنامه‌های دسکتاپ به KillerMCP نصب‌شده نیاز دارند."
     actions:

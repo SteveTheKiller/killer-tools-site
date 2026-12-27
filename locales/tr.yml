@@ -1976,6 +1976,17 @@ pages:
       s2Body: Ortak çalışma zamanını yükler ve bulunduğunda KillerMCP'yi Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity ve Windsurf ile kaydeder.
       s3Title: Yeni bir ajan sohbeti açın ve isteyin.
       s3Body: KillerMCP, kullanılabilir KillerTools ve yüklü uygulama komutlarını tek bir bağlantı üzerinden keşfeder.
+    setup:
+      get: "KillerSetup'ı indir"
+      for: "Windows için, KillerMCP seçili"
+      only: "KillerSetup olmadan yalnızca KillerMCP"
+      winTitle: "KillerSetup'ı indirip Yükle'ye basın."
+      winBody: "Her indirmenin imzasını denetler ve .NET 10 eksikse Microsoft'tan alır."
+      linuxIntro: "KillerSetup, KillerMCP'yi Killer Tools deposundan yükler. Dağıtımınız için paketini seçin."
+      openTitle: "KillerSetup'ı yükleyip açın."
+      openBody: "İmzalı Killer Tools deposunu ekler, böylece KillerMCP'yi sisteminiz güncel tutar."
+      pickTitle: "KillerMCP'yi seçip Yükle'ye basın."
+      pickBody: "KillerSetup onu hesabınızdaki yapay zeka uygulamalarına bağlar."
     hostedTitle: Yüklemeden bağlanın
     hostedBody: "Genel Cloudflare sunucusu, HTTP bağlantısıyla 64 web için güvenli KillerTools yardımcı programı sunar. Dosyalarınızı veya kurulu Killer uygulamalarını göremez. KillerMCP'deki diğer 17 yardımcı program ve tüm masaüstü uygulaması komutları için KillerMCP'nin kurulu olması gerekir."
     actions:

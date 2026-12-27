@@ -1976,6 +1976,17 @@ pages:
       s2Body: 공유 런타임을 설치하고, 발견되는 경우 Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity, Windsurf에 KillerMCP를 등록합니다.
       s3Title: 새 에이전트 채팅을 열고 요청하세요.
       s3Body: KillerMCP는 하나의 연결로 사용 가능한 KillerTools와 설치된 앱 명령을 찾아냅니다.
+    setup:
+      get: "KillerSetup 다운로드"
+      for: "Windows용, KillerMCP 선택됨"
+      only: "KillerSetup 없이 KillerMCP만"
+      winTitle: "KillerSetup을 다운로드하고 설치를 누르세요."
+      winBody: "모든 다운로드의 서명을 확인하고, .NET 10이 없으면 Microsoft에서 받아 옵니다."
+      linuxIntro: "KillerSetup은 Killer Tools 저장소에서 KillerMCP를 설치합니다. 사용 중인 배포판에 맞는 패키지를 선택하세요."
+      openTitle: "KillerSetup을 설치하고 여세요."
+      openBody: "서명된 Killer Tools 저장소를 추가하므로 시스템이 KillerMCP를 최신 상태로 유지합니다."
+      pickTitle: "KillerMCP를 선택하고 설치를 누르세요."
+      pickBody: "KillerSetup이 사용자 계정의 AI 앱에 연결합니다."
     hostedTitle: 설치 없이 연결
     hostedBody: "공개 Cloudflare 서버는 HTTP 연결로 웹에 안전한 KillerTools 유틸리티 64개를 제공합니다. 사용자의 파일이나 설치된 Killer 앱은 볼 수 없습니다. KillerMCP의 나머지 유틸리티 17개와 모든 데스크톱 앱 명령에는 설치된 KillerMCP가 필요합니다."
     actions:

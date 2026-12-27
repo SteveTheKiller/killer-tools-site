@@ -1980,6 +1980,17 @@ pages:
       s2Body: Det installerer den delte kjøretiden og registrerer KillerMCP hos Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity og Windsurf når disse finnes.
       s3Title: Åpne en ny agentsamtale og spør.
       s3Body: KillerMCP finner tilgjengelige KillerTools-verktøy og kommandoer fra installerte apper gjennom én tilkobling.
+    setup:
+      get: "Last ned KillerSetup"
+      for: "For Windows, med KillerMCP valgt"
+      only: "Bare KillerMCP, uten KillerSetup"
+      winTitle: "Last ned KillerSetup og trykk på Installer."
+      winBody: "Det kontrollerer signaturen på hver nedlasting, og henter .NET 10 fra Microsoft hvis det mangler."
+      linuxIntro: "KillerSetup installerer KillerMCP fra pakkearkivet til Killer Tools. Velg pakken for distribusjonen din."
+      openTitle: "Installer KillerSetup og åpne det."
+      openBody: "Det legger til det signerte pakkearkivet til Killer Tools, så systemet ditt holder KillerMCP oppdatert."
+      pickTitle: "Velg KillerMCP og trykk på Installer."
+      pickBody: "KillerSetup kobler det til KI-appene på kontoen din."
     hostedTitle: Koble til uten å installere
     hostedBody: "Den offentlige Cloudflare-serveren tilbyr 64 nettsikre KillerTools-verktøy over en HTTP-tilkobling. Den kan ikke se filene dine eller installerte Killer-apper. De andre 17 verktøyene i KillerMCP og alle kommandoer for skrivebordsapper krever installert KillerMCP."
     actions:

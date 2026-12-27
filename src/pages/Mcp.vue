@@ -10,8 +10,9 @@ const claudeCodeCommand = `claude mcp add --transport http killertools ${endpoin
 const wingetCommand = 'winget install killermcp';
 const chocoCommand = 'choco install killermcp';
 const linuxBase = 'https://github.com/SteveTheKiller/KillerMCP/releases/latest/download';
-const aptCommand = 'sudo apt install ./KillerMCP-linux-amd64.deb';
-const dnfCommand = 'sudo dnf install ./KillerMCP-linux-x86_64.rpm';
+const setupBase = 'https://github.com/SteveTheKiller/KillerSetup/releases/latest/download';
+const aptCommand = 'sudo apt install ./KillerSetup-linux-amd64.deb';
+const dnfCommand = 'sudo dnf install ./KillerSetup-linux-x86_64.rpm';
 const cursorInstallUrl = `cursor://anysphere.cursor-deeplink/mcp/install?name=killertools&config=${encodeURIComponent(btoa(JSON.stringify({ url: endpoint })))}`;
 const vscodeInstallUrl = `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: 'killertools', type: 'http', url: endpoint }))}`;
 const { t, te, locale } = useI18n();
@@ -243,14 +244,17 @@ useHead({
               <p>
                 {{ t('pages.mcp.intro') }}
               </p>
-              <a class="mcp-download" :href="installerDownloadUrl">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" /></svg>
-                <span>{{ t('pages.mcp.download') }}</span>
+              <a class="mcp-download mcp-setup" :href="`${setupBase}/KillerSetup-KillerMCP.exe`">
+                <img src="/brand/killersetup.png?v=71e9955f" alt="" width="40" height="40">
+                <span><b>{{ t('pages.mcp.setup.get') }}</b><small>{{ t('pages.mcp.setup.for') }}</small></span>
               </a>
               <a class="mcp-store" href="https://apps.microsoft.com/detail/XP8M0LV7XTWKG5" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7zm5.5 3v3h3v-3h-3zm4 0v3h3v-3h-3zm-4 4v3h3v-3h-3zm4 0v3h3v-3h-3zM8 7V5.5a4 4 0 0 1 8 0V7h-2V5.5a2 2 0 0 0-4 0V7H8z" /></svg>
                 <span>Microsoft Store</span>
               </a>
+              <p class="mcp-only">
+                <span>{{ t('pages.mcp.setup.only') }}</span><a :href="installerDownloadUrl"><bdi dir="ltr">KillerMCP-Setup.exe</bdi></a>
+              </p>
               <div class="mcp-installer-meta">
                 <span v-if="installerRelease">{{ t('pages.mcp.meta.version', { version: installerRelease.version }) }}</span><span v-if="installerRelease">{{ installerRelease.size }}</span><span>.NET 10</span><span>{{ t('pages.mcp.meta.signed') }}</span><a :href="installerReleaseUrl" target="_blank" rel="noopener">{{ t('pages.mcp.meta.hosted') }}</a>
               </div>
@@ -270,7 +274,7 @@ useHead({
               </div>
             </div>
             <ol class="mcp-install-steps">
-              <li><strong>{{ t('pages.mcp.steps.s1Title') }}</strong> {{ t('pages.mcp.steps.s1Body') }}</li>
+              <li><strong>{{ t('pages.mcp.setup.winTitle') }}</strong> {{ t('pages.mcp.setup.winBody') }}</li>
               <li><strong>{{ t('pages.mcp.steps.s2Title') }}</strong> {{ t('pages.mcp.steps.s2Body') }}</li>
               <li><strong>{{ t('pages.mcp.steps.s3Title') }}</strong> {{ t('pages.mcp.steps.s3Body') }}</li>
             </ol>
@@ -289,20 +293,19 @@ useHead({
                 </i18n-t>
               </div>
               <p>
-                {{ t('pages.mcp.linux.intro') }}
+                {{ t('pages.mcp.setup.linuxIntro') }}
               </p>
-              <a class="mcp-download" :href="`${linuxBase}/KillerMCP-linux-amd64.deb`">
+              <a class="mcp-download" :href="`${setupBase}/KillerSetup-linux-amd64.deb`">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
-                <span>{{ t('pages.mcp.linux.deb') }}</span>
+                <bdi dir="ltr">KillerSetup .deb</bdi>
               </a>
-              <a class="mcp-store" :href="`${linuxBase}/KillerMCP-linux-x86_64.rpm`">
+              <a class="mcp-store" :href="`${setupBase}/KillerSetup-linux-x86_64.rpm`">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
-                <span>{{ t('pages.mcp.linux.rpm') }}</span>
+                <bdi dir="ltr">KillerSetup .rpm</bdi>
               </a>
-              <a class="mcp-store" :href="`${linuxBase}/KillerMCP-linux-x86_64.tar.gz`">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
-                <span>{{ t('pages.mcp.linux.tar') }}</span>
-              </a>
+              <p class="mcp-only">
+                <span>{{ t('pages.mcp.setup.only') }}</span><a :href="`${linuxBase}/KillerMCP-linux-amd64.deb`"><bdi dir="ltr">.deb</bdi></a><a :href="`${linuxBase}/KillerMCP-linux-x86_64.rpm`"><bdi dir="ltr">.rpm</bdi></a><a :href="`${linuxBase}/KillerMCP-linux-x86_64.tar.gz`"><bdi dir="ltr">.tar.gz</bdi></a>
+              </p>
               <div class="mcp-package-commands mcp-linux-commands">
                 <div class="mcp-copy-row">
                   <code class="mcp-value">{{ aptCommand }}</code>
@@ -320,8 +323,8 @@ useHead({
               <p>{{ t('pages.mcp.linux.limits') }}</p>
             </div>
             <ol class="mcp-install-steps">
-              <li><strong>{{ t('pages.mcp.linux.s1Title') }}</strong> {{ t('pages.mcp.linux.s1Body') }}</li>
-              <li><strong>{{ t('pages.mcp.linux.s2Title') }}</strong> {{ t('pages.mcp.linux.s2Body') }}</li>
+              <li><strong>{{ t('pages.mcp.setup.openTitle') }}</strong> {{ t('pages.mcp.setup.openBody') }}</li>
+              <li><strong>{{ t('pages.mcp.setup.pickTitle') }}</strong> {{ t('pages.mcp.setup.pickBody') }}</li>
               <li><strong>{{ t('pages.mcp.linux.s3Title') }}</strong> {{ t('pages.mcp.linux.s3Body') }}</li>
             </ol>
           </section>
@@ -598,6 +601,15 @@ html:not(.dark) .mcp-install-word { color: var(--kt-text, #111); }
 .mcp-download:active { filter: brightness(.92); }
 .mcp-download:focus-visible { outline: 2px solid var(--kt-text, #fff); outline-offset: 3px; }
 .mcp-download svg { width: 18px; height: 18px; fill: currentColor; }
+.mcp-setup { gap: 14px; padding: 9px 16px; text-align: start; }
+.mcp-setup img { flex: none; width: 40px; height: 40px; }
+.mcp-setup b, .mcp-setup small { display: block; color: inherit; line-height: 1.2; }
+.mcp-setup b { font-size: 1.12em; font-weight: inherit; }
+.mcp-setup small { margin-top: 2px; font-size: 12px; opacity: .86; }
+.mcp-connect p.mcp-only:not(.mcp-eyebrow):not(.mcp-feedback) { margin: 12px 0 10px; }
+.mcp-only span { display: block; }
+.mcp-only a { color: var(--kt-accent); white-space: nowrap; }
+.mcp-only a:not(:last-child)::after { content: "\00B7"; display: inline-block; margin: 0 7px; color: var(--kt-rail-text, #9a9a9a); }
 .mcp-store { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 8px; padding: 11px 18px; border: 1px solid var(--kt-accent); border-radius: 6px; background: transparent; color: var(--kt-text, #fff) !important; font-size: 15px; font-weight: 700; transition: border-color .12s; }
 .mcp-store:hover, .mcp-store:focus-visible { border-color: color-mix(in srgb, var(--kt-accent) 72%, var(--kt-text, #fff)); }
 .mcp-store:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
@@ -645,6 +657,7 @@ code { color: var(--kt-accent); overflow-wrap: anywhere; }
   .mcp-app-grid { grid-template-columns: 1fr; }
   .mcp-hero { padding: 20px; }
   .mcp-stage { padding: 0 16px; }
+  .mcp-setup small { font-size: 11px; }
   #mcp-connect-title, #mcp-linux-title { font-size: 27px; }
   .mcp-copy-row { flex-direction: column; }
   .mcp-hero { --mcp-heading-size: clamp(30px, 8vw, 44px); }

@@ -1945,6 +1945,17 @@ pages:
       s2Body: Nainstaluje sdílené běhové prostředí a zaregistruje KillerMCP u Codexu, Claude Code, Claude Desktop, Cursoru, GitHub Copilotu, Gemini CLI, Antigravity a Windsurfu, pokud jsou nalezeny.
       s3Title: Otevřete nový chat s agentem a zeptejte se.
       s3Body: KillerMCP zpřístupní dostupné nástroje KillerTools a příkazy nainstalovaných aplikací přes jedno připojení.
+    setup:
+      get: "Stáhnout KillerSetup"
+      for: "Pro Windows, s vybranou aplikací KillerMCP"
+      only: "Jen KillerMCP, bez KillerSetup"
+      winTitle: "Stáhněte KillerSetup a stiskněte Nainstalovat."
+      winBody: "Zkontroluje podpis každého staženého souboru, a pokud chybí .NET 10, stáhne ho od Microsoftu."
+      linuxIntro: "KillerSetup nainstaluje KillerMCP z repozitáře Killer Tools. Vyberte jeho balíček pro svou distribuci."
+      openTitle: "Nainstalujte KillerSetup a otevřete ho."
+      openBody: "Přidá podepsaný repozitář Killer Tools, takže KillerMCP udržuje aktuální váš systém."
+      pickTitle: "Vyberte KillerMCP a stiskněte Nainstalovat."
+      pickBody: "KillerSetup ho připojí k aplikacím AI ve vašem účtu."
     hostedTitle: Připojte se bez instalace
     hostedBody: "Veřejný server Cloudflare nabízí 64 webově bezpečných nástrojů KillerTools přes připojení HTTP. Nevidí vaše soubory ani nainstalované aplikace Killer. Dalších 17 nástrojů v KillerMCP a všechny příkazy desktopových aplikací vyžadují nainstalovaný KillerMCP."
     actions:

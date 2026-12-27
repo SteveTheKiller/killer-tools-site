@@ -1980,6 +1980,17 @@ pages:
       s2Body: Nó cài đặt runtime dùng chung và đăng ký KillerMCP với Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity và Windsurf khi tìm thấy.
       s3Title: Mở một cuộc trò chuyện agent mới và hỏi.
       s3Body: KillerMCP tìm các lệnh KillerTools và ứng dụng đã cài đặt đang có sẵn qua một kết nối duy nhất.
+    setup:
+      get: "Tải KillerSetup"
+      for: "Cho Windows, đã chọn sẵn KillerMCP"
+      only: "Chỉ KillerMCP, không có KillerSetup"
+      winTitle: "Tải KillerSetup và nhấn Cài đặt."
+      winBody: "Ứng dụng kiểm tra chữ ký của mọi tệp tải về, và lấy .NET 10 từ Microsoft nếu còn thiếu."
+      linuxIntro: "KillerSetup cài KillerMCP từ kho Killer Tools. Hãy chọn gói của nó cho bản phân phối của bạn."
+      openTitle: "Cài KillerSetup rồi mở lên."
+      openBody: "Ứng dụng thêm kho Killer Tools đã ký, nên hệ thống sẽ giữ KillerMCP luôn cập nhật."
+      pickTitle: "Chọn KillerMCP và nhấn Cài đặt."
+      pickBody: "KillerSetup kết nối nó với các ứng dụng AI trong tài khoản của bạn."
     hostedTitle: Kết nối mà không cần cài đặt
     hostedBody: "Máy chủ Cloudflare công khai cung cấp 64 tiện ích KillerTools an toàn cho web qua kết nối HTTP. Máy chủ này không thể thấy tệp của bạn hay các ứng dụng Killer đã cài. 17 tiện ích còn lại trong KillerMCP và mọi lệnh của ứng dụng máy tính cần có KillerMCP đã cài."
     actions:

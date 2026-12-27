@@ -1976,6 +1976,17 @@ pages:
       s2Body: היא מתקינה את סביבת הריצה המשותפת ורושמת את KillerMCP ב-Codex, ב-Claude Code, ב-Claude Desktop, ב-Cursor, ב-GitHub Copilot, ב-Gemini CLI, ב-Antigravity וב-Windsurf כשהם נמצאים.
       s3Title: פתחו צ'אט חדש עם הסוכן ושאלו.
       s3Body: KillerMCP מגלה את כלי KillerTools הזמינים ואת פקודות היישומים המותקנים דרך חיבור אחד.
+    setup:
+      get: "הורדת KillerSetup"
+      for: "ל-Windows, כש-KillerMCP מסומן"
+      only: "רק KillerMCP, בלי KillerSetup"
+      winTitle: "הורידו את KillerSetup ולחצו על התקנה."
+      winBody: "הוא בודק את החתימה של כל הורדה, ומוריד את .NET 10 מ-Microsoft אם הוא חסר."
+      linuxIntro: "KillerSetup מתקין את KillerMCP מהמאגר של Killer Tools. בחרו את החבילה שלו להפצה שלכם."
+      openTitle: "התקינו את KillerSetup ופתחו אותו."
+      openBody: "הוא מוסיף את המאגר החתום של Killer Tools, כך שהמערכת שלכם שומרת את KillerMCP מעודכן."
+      pickTitle: "בחרו את KillerMCP ולחצו על התקנה."
+      pickBody: "KillerSetup מחבר אותו לאפליקציות ה-AI בחשבון שלכם."
     hostedTitle: התחברות בלי התקנה
     hostedBody: "שרת Cloudflare הציבורי מציע 64 כלי KillerTools בטוחים לאינטרנט דרך חיבור HTTP. הוא אינו רואה את הקבצים שלכם או את אפליקציות Killer המותקנות. 17 הכלים האחרים ב-KillerMCP וכל פקודות אפליקציות שולחן העבודה דורשים KillerMCP מותקן."
     actions:
