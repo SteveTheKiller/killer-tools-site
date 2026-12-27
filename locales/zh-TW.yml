@@ -1866,6 +1866,8 @@ pages:
     installBody: "它會從 GitHub 取得每個應用程式的安裝程式，並在執行前檢查簽章。"
     linuxIntro: "適用於 64 位元的 Ubuntu 22.04、Debian 12、Fedora、openSUSE Leap 16 及更新版本。不需要 .NET。"
     appImageFor: "沒有 apt、dnf 或 zypper"
+    otherSystem: "KillerSetup 只能在 Windows 和 Linux 上執行。若要使用，請在裝有其中一種系統的電腦上開啟此頁面。"
+    likely: "可能適合你的系統"
     linuxNote: "沒有 Linux 版的應用程式會以灰色留在清單中。KillerMCP 沒有 AppImage，因此需要 apt、dnf 或 zypper。"
     openBody: ".deb 和 .rpm 也會加入已簽署的 Killer Tools 套件來源。"
     linuxPickTitle: "挑選應用程式，然後按下「安裝」。"

@@ -1866,6 +1866,8 @@ pages:
     installBody: "KillerSetup mengambil penginstal setiap aplikasi dari GitHub dan memeriksa tanda tangannya sebelum dijalankan."
     linuxIntro: "Untuk Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16, dan yang lebih baru, 64-bit. Tidak perlu .NET."
     appImageFor: "Tanpa apt, dnf, atau zypper"
+    otherSystem: "KillerSetup hanya berjalan di Windows dan Linux. Untuk memakainya, buka halaman ini di komputer dengan salah satunya."
+    likely: "Mungkin untuk sistem Anda"
     linuxNote: "Aplikasi tanpa versi Linux tetap ada di daftar dengan warna abu-abu. KillerMCP tidak punya AppImage, jadi memerlukan apt, dnf, atau zypper."
     openBody: ".deb dan .rpm juga menambahkan sumber paket Killer Tools yang bertanda tangan."
     linuxPickTitle: "Pilih aplikasi Anda, lalu tekan “Instal”."

@@ -1835,6 +1835,8 @@ pages:
     installBody: "Letölti az egyes alkalmazások telepítőjét a GitHubról, és futtatás előtt ellenőrzi az aláírását."
     linuxIntro: "64 bites Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 és újabb rendszerekhez. .NET nem kell hozzá."
     appImageFor: "apt, dnf és zypper nélkül"
+    otherSystem: "A KillerSetup csak Windowson és Linuxon fut. A használatához nyissa meg ezt az oldalt egy olyan számítógépen, amelyen valamelyik fut."
+    likely: "Valószínűleg az Ön rendszeréhez"
     linuxNote: "Amelyik alkalmazásnak nincs linuxos verziója, az szürkén marad a listában. A KillerMCP-nek nincs AppImage változata, ezért apt, dnf vagy zypper kell hozzá."
     openBody: "A .deb és az .rpm a Killer Tools aláírt csomagforrását is hozzáadja."
     linuxPickTitle: "Válassza ki az alkalmazásokat, és nyomja meg a „Telepítés” gombot."

@@ -1870,6 +1870,8 @@ pages:
     installBody: "KillerSetup lấy trình cài đặt của từng ứng dụng từ GitHub và kiểm tra chữ ký trước khi chạy."
     linuxIntro: "Dành cho Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 trở lên, 64-bit. Không cần .NET."
     appImageFor: "Không có apt, dnf hay zypper"
+    otherSystem: "KillerSetup chỉ chạy trên Windows và Linux. Để dùng, hãy mở trang này trên máy tính có một trong hai hệ điều hành đó."
+    likely: "Có lẽ dành cho hệ thống của bạn"
     linuxNote: "Ứng dụng chưa có bản Linux vẫn nằm trong danh sách với màu xám. KillerMCP không có AppImage nên cần apt, dnf hoặc zypper."
     openBody: "Gói .deb và .rpm cũng thêm nguồn gói Killer Tools đã ký."
     linuxPickTitle: "Chọn ứng dụng rồi nhấn “Cài đặt”."

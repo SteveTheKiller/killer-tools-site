@@ -1835,6 +1835,8 @@ pages:
     installBody: "Stáhne instalátor každé aplikace z GitHubu a před spuštěním ověří jeho podpis."
     linuxIntro: "Pro 64bitové Ubuntu 22.04, Debian 12, Fedoru, openSUSE Leap 16 a novější. .NET nepotřebujete."
     appImageFor: "Bez apt, dnf a zypperu"
+    otherSystem: "KillerSetup běží jen ve Windows a Linuxu. Chcete-li ho použít, otevřete tuto stránku na počítači s jedním z nich."
+    likely: "Nejspíš pro váš systém"
     linuxNote: "Aplikace bez verze pro Linux zůstává v seznamu zašedlá. KillerMCP nemá AppImage, takže potřebuje apt, dnf nebo zypper."
     openBody: "Balíčky .deb a .rpm přidají i podepsaný zdroj balíčků Killer Tools."
     linuxPickTitle: "Vyberte si aplikace a stiskněte „Nainstalovat“."

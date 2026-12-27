@@ -6,12 +6,26 @@ const { t } = useI18n();
 const { copy } = useCopy();
 
 // These forward to the newest file (public/setup). They are full addresses, so the Android app opens them in a browser.
-const windowsUrl = 'https://killertools.net/setup/download';
+// #windows gets the Windows file on any system. Without it, Linux would come straight back here.
+const windowsUrl = 'https://killertools.net/setup/download#windows';
 const linuxFiles = [
   { file: '.deb', url: 'https://killertools.net/setup/deb', systems: 'Ubuntu, Debian' },
   { file: '.rpm', url: 'https://killertools.net/setup/rpm', systems: 'Fedora, openSUSE' },
   { file: 'AppImage', url: 'https://killertools.net/setup/appimage', systems: '' },
 ];
+
+// killertools.net/setup/download sends everyone but Windows here, with what the browser says about the system.
+const route = useRoute();
+const system = computed(() => String(route.query.system ?? ''));
+const linuxSection = ref<HTMLElement>();
+function isLikely(systems: string) {
+  return system.value !== '' && systems.toLowerCase().split(', ').includes(system.value);
+}
+onMounted(() => {
+  if (['linux', 'ubuntu', 'debian', 'fedora', 'opensuse'].includes(system.value)) {
+    linuxSection.value?.scrollIntoView();
+  }
+});
 
 const fileCommands = [
   { system: 'Ubuntu, Debian', command: 'sudo apt install ./KillerSetup-linux-amd64.deb' },
@@ -97,6 +111,9 @@ useHead({
       <p class="setup-status">
         {{ text('pages.setup.status') }}
       </p>
+      <p v-if="system === 'other'" class="setup-other">
+        {{ text('pages.setup.otherSystem') }}
+      </p>
     </section>
 
     <section id="windows" class="setup-card setup-cols" aria-labelledby="setup-windows">
@@ -121,7 +138,7 @@ useHead({
       </ol>
     </section>
 
-    <section id="linux" class="setup-card" aria-labelledby="setup-linux">
+    <section id="linux" ref="linuxSection" class="setup-card" aria-labelledby="setup-linux">
       <div class="setup-cols">
         <div>
           <h2 id="setup-linux">
@@ -129,9 +146,10 @@ useHead({
           </h2>
           <p>{{ text('pages.setup.linuxIntro') }}</p>
           <div class="setup-files">
-            <a v-for="item in linuxFiles" :key="item.file" class="setup-file" :href="item.url">
+            <a v-for="item in linuxFiles" :key="item.file" class="setup-file" :class="{ likely: isLikely(item.systems) }" :href="item.url">
               <b><bdi dir="ltr">{{ item.file }}</bdi></b>
               <small>{{ item.systems || text('pages.setup.appImageFor') }}</small>
+              <small v-if="isLikely(item.systems)" class="setup-likely">{{ text('pages.setup.likely') }}</small>
             </a>
           </div>
           <p>{{ text('pages.setup.linuxNote') }}</p>
@@ -225,6 +243,7 @@ html:not(.dark) p { color: rgba(0, 0, 0, .82); }
 .setup-card > p:last-child { margin-bottom: 0; }
 .setup-lead { max-width: 640px; margin: 16px auto 10px; font-size: 16px; }
 .setup-page .setup-status { margin: 0; color: var(--kt-accent); font-size: 15px; }
+.setup-page .setup-other { width: fit-content; max-width: 640px; margin: 14px auto 0; padding: 10px 16px; border: 1px solid var(--kt-accent); border-radius: 6px; font-size: 14px; }
 .setup-page .setup-small { color: var(--kt-rail-text, #9a9a9a); font-size: 12px; }
 
 .setup-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; align-items: start; }
@@ -245,6 +264,12 @@ html:not(.dark) .setup-download:focus-visible { outline-color: var(--kt-text, #1
 .setup-file:hover { background: color-mix(in srgb, var(--kt-accent) 12%, transparent); }
 .setup-file:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
 html:not(.dark) .setup-file { color: var(--kt-text, #111) !important; }
+.setup-file.likely { background: color-mix(in srgb, var(--kt-accent) 16%, transparent); box-shadow: inset 0 0 0 1px var(--kt-accent); }
+.setup-file.likely:hover { background: color-mix(in srgb, var(--kt-accent) 26%, transparent); }
+.setup-file .setup-likely { color: var(--kt-accent); font-weight: 700; }
+html[data-kt-theme='light'] .setup-file.likely { background: var(--kt-accent-sel); }
+html[data-kt-theme='light'] .setup-file.likely:hover { filter: brightness(1.08); }
+html[data-kt-theme='light'] .setup-file.likely small { color: #24231c; }
 
 .setup-commands { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 12px; }
 .setup-card > .setup-commands:last-child { margin-bottom: 0; }

@@ -1866,6 +1866,8 @@ pages:
     installBody: "Әр қолданбаның орнатқышын GitHub сайтынан алып, іске қоспас бұрын қолтаңбасын тексереді."
     linuxIntro: "64 биттік Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 және одан жаңа жүйелерге арналған. .NET қажет емес."
     appImageFor: "apt, dnf немесе zypper жоқ болса"
+    otherSystem: "KillerSetup тек Windows пен Linux жүйелерінде жұмыс істейді. Оны пайдалану үшін осы бетті солардың бірі орнатылған компьютерде ашыңыз."
+    likely: "Сіздің жүйеңізге арналған болар"
     linuxNote: "Linux нұсқасы жоқ қолданба тізімде сұр түспен қалады. KillerMCP үшін AppImage жоқ, сондықтан оған apt, dnf немесе zypper керек."
     openBody: ".deb және .rpm қол қойылған Killer Tools пакет көзін де қосады."
     linuxPickTitle: "Қолданбаларды таңдап, «Орнату» түймесін басыңыз."

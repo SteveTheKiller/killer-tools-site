@@ -1867,6 +1867,8 @@ pages:
     installBody: "يجلب مثبّت كل تطبيق من GitHub ويتحقق من توقيعه قبل تشغيله."
     linuxIntro: "لأنظمة 64 بت: Ubuntu 22.04 وDebian 12 وFedora وopenSUSE Leap 16 وما هو أحدث. لا تحتاج إلى .NET."
     appImageFor: "بدون apt أو dnf أو zypper"
+    otherSystem: "يعمل KillerSetup على Windows وLinux فقط. لاستخدامه، افتح هذه الصفحة على كمبيوتر يعمل بأحدهما."
+    likely: "الأرجح أنه لنظامك"
     linuxNote: "يبقى التطبيق الذي ليس له إصدار Linux في القائمة باللون الرمادي. لا يتوفر KillerMCP بصيغة AppImage، لذا يحتاج إلى apt أو dnf أو zypper."
     openBody: "تضيف حزمتا .deb و.rpm أيضًا مصدر حزم Killer Tools الموقّع."
     linuxPickTitle: "اختر تطبيقاتك واضغط على «تثبيت»."

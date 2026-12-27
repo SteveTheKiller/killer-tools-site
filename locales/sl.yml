@@ -1866,6 +1866,8 @@ pages:
     installBody: "Z GitHuba prenese namestitveni program vsakega programa in pred zagonom preveri njegov podpis."
     linuxIntro: "Za 64-bitne sisteme Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 in novejše. .NET ni potreben."
     appImageFor: "Brez apt, dnf ali zypper"
+    otherSystem: "KillerSetup deluje samo v sistemih Windows in Linux. Če ga želite uporabiti, odprite to stran v računalniku z enim od njiju."
+    likely: "Verjetno za vaš sistem"
     linuxNote: "Program brez različice za Linux ostane na seznamu siv. KillerMCP nima datoteke AppImage, zato potrebuje apt, dnf ali zypper."
     openBody: "Paketa .deb in .rpm dodata tudi podpisani vir paketov Killer Tools."
     linuxPickTitle: "Izberite programe in pritisnite »Namesti«."

@@ -4,14 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <!-- When the file moves, change its address here, in both places. The links people have stay the same. -->
-  <meta http-equiv="refresh" content="0; url=https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup.exe">
-  <title>KillerSetup.exe</title>
+  <title>KillerSetup</title>
   <link rel="stylesheet" href="/setup/forward.css">
 </head>
 <body>
   <img src="/brand/killersetup-icon.png" alt="KillerSetup" width="96" height="96">
-  <a href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup.exe">KillerSetup.exe</a>
+  <!-- When the Windows file moves, change its address here. The links people have stay the same. -->
+  <a id="windows" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup.exe">KillerSetup.exe<small>Windows</small></a>
+  <a href="/setup/deb">.deb<small>Ubuntu, Debian</small></a>
+  <a href="/setup/rpm">.rpm<small>Fedora, openSUSE</small></a>
+  <a href="/setup/appimage">AppImage<small>Linux</small></a>
   <a class="back" href="/setup">killertools.net/setup</a>
+  <script>
+    // Windows gets the file. Everything else goes to the page, which is told what the browser says about the system.
+    // Without scripts, the links above are the page. The address with #windows always gets the Windows file.
+    (function () {
+      var agent = navigator.userAgent;
+      var system = 'other';
+      if (location.hash === '#windows' || /Windows NT/.test(agent)) system = 'windows';
+      else if (/Linux/.test(agent) && !/Android/.test(agent)) system = (/Ubuntu|Debian|Fedora|openSUSE/i.exec(agent) || ['linux'])[0].toLowerCase();
+      location.replace(system === 'windows' ? document.getElementById('windows').href : '/setup/?system=' + system);
+    })();
+  </script>
 </body>
 </html>

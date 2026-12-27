@@ -1839,6 +1839,8 @@ pages:
     installBody: "Descarga de GitHub el instalador de cada aplicación y comprueba su firma antes de ejecutarlo."
     linuxIntro: "Para Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 y posteriores, de 64 bits. No necesitas .NET."
     appImageFor: "Sin apt, dnf ni zypper"
+    otherSystem: "KillerSetup solo funciona en Windows y Linux. Para usarlo, abre esta página en un ordenador que tenga uno de los dos."
+    likely: "Probablemente para tu sistema"
     linuxNote: "Una aplicación sin versión para Linux se queda en gris en la lista. KillerMCP no tiene AppImage, así que necesita apt, dnf o zypper."
     openBody: "El .deb y el .rpm también añaden el origen de paquetes firmado de Killer Tools."
     linuxPickTitle: "Elige tus aplicaciones y pulsa «Instalar»."

@@ -1866,6 +1866,8 @@ pages:
     installBody: "یہ ہر ایپ کا انسٹالر GitHub سے لاتا ہے اور چلانے سے پہلے اس کے دستخط جانچتا ہے۔"
     linuxIntro: "64 بٹ Ubuntu 22.04، Debian 12، Fedora، openSUSE Leap 16 اور ان سے نئے ورژنز کے لیے۔ .NET کی ضرورت نہیں۔"
     appImageFor: "apt، dnf یا zypper کے بغیر"
+    otherSystem: "KillerSetup صرف Windows اور Linux پر چلتا ہے۔ اسے استعمال کرنے کے لیے یہ صفحہ ان میں سے کسی ایک والے کمپیوٹر پر کھولیں۔"
+    likely: "غالباً آپ کے سسٹم کے لیے"
     linuxNote: "جس ایپ کا Linux ورژن نہیں، وہ فہرست میں سرمئی رہتی ہے۔ KillerMCP کا AppImage نہیں ہے، اس لیے اسے apt، dnf یا zypper چاہیے۔"
     openBody: ".deb اور .rpm دستخط شدہ Killer Tools پیکیج سورس بھی شامل کرتے ہیں۔"
     linuxPickTitle: "اپنی ایپس چنیں اور ”انسٹال کریں“ دبائیں۔"
