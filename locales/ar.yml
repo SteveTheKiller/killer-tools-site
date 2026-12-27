@@ -1309,7 +1309,7 @@ tools:
     title: KillerPDF
     description: محرر PDF مفتوح المصدر لأنظمة Windows وLinux وAndroid. اعرض ملفات PDF وأضف إليها التعليقات ودمجها وقسّمها وسطّحها وافتح الملفات المحمية بكلمة مرور وعدّل النصوص وارسم وأبرز ووقّع واطبع.
   setup:
-    title: KillerSetup
+    search: "إعداد, تثبيت, مثبت, تحديث, تنزيل"
     description: "مثبّت واحد لكل تطبيقات Killer على Windows وLinux"
   killer-bench:
     title: KillerBench

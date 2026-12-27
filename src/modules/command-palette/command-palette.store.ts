@@ -5,6 +5,7 @@ import BugIcon from '~icons/mdi/bug-outline';
 import DiceIcon from '~icons/mdi/dice-5';
 import GithubIcon from '~icons/mdi/github';
 import InfoIcon from '~icons/mdi/information-outline';
+import PackageIcon from '~icons/mdi/package-variant';
 import SunIcon from '~icons/mdi/white-balance-sunny';
 import { useFuzzySearch } from '@/composable/fuzzySearch';
 import { useStyleStore } from '@/stores/style.store';
@@ -14,17 +15,18 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
   const toolStore = useToolStore();
   const styleStore = useStyleStore();
   const router = useRouter();
+  const { t } = useI18n();
   const searchPrompt = ref('');
 
-  const toolsOptions = toolStore.tools.map(tool => ({
+  const toolsOptions = computed(() => toolStore.tools.map(tool => ({
     ...tool,
     to: tool.path,
     toolCategory: tool.category,
     category: 'Tools',
-  }));
+  })));
 
-  const searchOptions: PaletteOption[] = [
-    ...toolsOptions,
+  const searchOptions = computed<PaletteOption[]>(() => [
+    ...toolsOptions.value,
     {
       name: 'Random tool',
       description: 'Get a random tool from the list.',
@@ -69,7 +71,16 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
       keywords: ['about', 'learn', 'more', 'info', 'information'],
       icon: InfoIcon,
     },
-  ];
+    {
+      // It installs the apps and isn't one of them, so this is its only entry. The apps' lists leave it out.
+      name: 'KillerSetup',
+      description: t('tools.setup.description'),
+      to: '/setup',
+      category: 'Pages',
+      keywords: ['setup', 'install', 'installer', 'update', 'download', t('pages.mcp.install'), ...t('tools.setup.search').split(', ')],
+      icon: PackageIcon,
+    },
+  ]);
 
   const { searchResult } = useFuzzySearch({
     search: searchPrompt,

@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: Windows, Linux ve Android için açık kaynaklı PDF düzenleyici. Görüntüle, not ekle, birleştir, böl, düzleştir, parola korumalı PDF'leri aç, metin düzenle, çiz, vurgula, imzala ve yazdır.
   setup:
-    title: KillerSetup
+    search: "kurulum, kur, yükle, yükleme, yükleyici, güncelle, indir"
     description: "Windows ve Linux'taki tüm Killer uygulamaları için tek bir yükleyici"
   killer-bench:
     title: KillerBench

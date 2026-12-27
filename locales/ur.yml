@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: Windows، Linux اور Android کے لیے اوپن سورس PDF ایڈیٹر۔ PDF دیکھیں، اس پر نوٹ لگائیں، ملائیں، الگ کریں، فلیٹن کریں، پاس ورڈ سے محفوظ PDFs کھولیں، متن میں ترمیم کریں، ڈرا کریں، ہائی لائٹ کریں، دستخط کریں اور پرنٹ کریں۔
   setup:
-    title: KillerSetup
+    search: "سیٹ اپ, انسٹال, انسٹالر, اپ ڈیٹ, ڈاؤن لوڈ"
     description: "Windows اور Linux پر تمام Killer ایپس کے لیے ایک ہی انسٹالر"
   killer-bench:
     title: KillerBench

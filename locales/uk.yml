@@ -1722,7 +1722,7 @@ tools:
     title: KillerPDF
     description: PDF-редактор з відкритим кодом для Windows, Linux і Android. Переглядайте, анотуйте, об'єднуйте, розділяйте, сплощуйте, відкривайте захищені паролем PDF, редагуйте текст, малюйте, виділяйте, підписуйте й друкуйте.
   setup:
-    title: KillerSetup
+    search: "налаштування, встановлення, встановити, установити, інсталятор, оновити, завантажити"
     description: "Один інсталятор для всіх програм Killer у Windows і Linux"
   killer-bench:
     title: KillerBench

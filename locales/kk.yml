@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: Windows, Linux және Android үшін ашық бастапқы кодты PDF редакторы. Қарау, аңдатпа қосу, біріктіру, бөлу, тегістеу, құпиясөзбен қорғалған PDF файлдарын ашу, мәтінді өңдеу, сурет салу, бөлектеу, қол қою және басып шығару.
   setup:
-    title: KillerSetup
+    search: "баптау, орнату, орнатқыш, жаңарту, жүктеп алу"
     description: "Windows пен Linux жүйелеріндегі барлық Killer қолданбасына арналған бір орнатқыш"
   killer-bench:
     title: KillerBench

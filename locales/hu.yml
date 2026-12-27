@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: Nyílt forráskódú PDF-szerkesztő Windowsra, Linuxra és Androidra. Megtekintés, jegyzetelés, egyesítés, felosztás, egyesítés egy rétegbe, jelszóval védett PDF-ek megnyitása, szövegszerkesztés, rajzolás, kiemelés, aláírás és nyomtatás.
   setup:
-    title: KillerSetup
+    search: "beállítás, telepítés, telepít, telepítő, frissítés, letöltés"
     description: "Egyetlen telepítő az összes Killer alkalmazáshoz Windowsra és Linuxra"
   killer-bench:
     title: KillerBench

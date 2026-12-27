@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: 適用於 Windows、Linux 和 Android 的開放原始碼 PDF 編輯器。檢視、註解、合併、分割、平面化、開啟受密碼保護的 PDF、編輯文字、繪圖、醒目提示、簽署與列印。
   setup:
-    title: KillerSetup
+    search: "設定, 安裝, 安裝程式, 更新, 下載"
     description: "一個安裝程式，裝好 Windows 和 Linux 上的所有 Killer 應用程式"
   killer-bench:
     title: KillerBench

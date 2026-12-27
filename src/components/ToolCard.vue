@@ -14,7 +14,6 @@ const APP_BRAND: Record<string, { icon: string, wm: string }> = {
   '/killer-notes': { icon: '/brand/kn-icon.png', wm: 'killernotes' },
   '/killendar': { icon: '/brand/kd-icon.png', wm: 'killendar' },
   '/killer-shot': { icon: '/brand/kst-icon.png', wm: 'killershot' },
-  '/setup': { icon: '/brand/killersetup-icon.png', wm: 'killersetup' },
 };
 
 const brand = computed(() => APP_BRAND[tool.value.path]);

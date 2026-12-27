@@ -1722,7 +1722,7 @@ tools:
     title: KillerPDF
     description: PDF-redigerer med åpen kildekode for Windows, Linux og Android. Vis, kommenter, slå sammen, del opp, flat ut, åpne passordbeskyttede PDF-er, rediger tekst, tegn, uthev, signer og skriv ut.
   setup:
-    title: KillerSetup
+    search: "oppsett, installasjon, installere, installasjonsprogram, oppdatere, laste ned"
     description: "Ett installasjonsprogram for alle Killer-appene på Windows og Linux"
   killer-bench:
     title: KillerBench

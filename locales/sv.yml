@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: PDF-redigerare med öppen källkod för Windows, Linux och Android. Visa, kommentera, sammanfoga, dela, platta till, öppna lösenordsskyddade PDF-filer, redigera text, rita, markera, signera och skriv ut.
   setup:
-    title: KillerSetup
+    search: "konfiguration, installation, installera, installationsprogram, uppdatera, ladda ner"
     description: "Ett enda installationsprogram för alla Killer-appar på Windows och Linux"
   killer-bench:
     title: KillerBench

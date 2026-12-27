@@ -141,14 +141,6 @@ useHead({
                 <span class="app-tag">{{ t('pages.about.tagKillerShot') }}</span>
               </span>
             </a>
-            <RouterLink class="app-card" to="/setup">
-              <img class="app-icon" src="/brand/killersetup-icon.png" alt="" width="66" height="66">
-              <span class="app-body">
-                <img class="app-wm wm-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup">
-                <img class="app-wm wm-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup">
-                <span class="app-tag">{{ t('tools.setup.description') }}</span>
-              </span>
-            </RouterLink>
           </div>
         </div>
 

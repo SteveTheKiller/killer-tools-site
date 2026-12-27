@@ -9,7 +9,7 @@ const { option } = toRefs(props);
 
 const { selected } = toRefs(props);
 
-// Killer app entries carry their own brand icon + wordmark (same map as the sidebar)
+// Killer app entries and KillerSetup carry their own brand icon + wordmark
 const APP_BRAND: Record<string, { icon: string, wm: string }> = {
   '/killer-pdf': { icon: '/brand/kp-icon.png', wm: 'killerpdf' },
   '/killer-shell': { icon: '/brand/ksh-icon.png', wm: 'killershell' },

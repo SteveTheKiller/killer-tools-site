@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: Editor PDF open source per Windows, Linux e Android. Visualizza, annota, unisci, dividi, appiattisci, apri PDF protetti da password, modifica testo, disegna, evidenzia, firma e stampa.
   setup:
-    title: KillerSetup
+    search: "configurazione, installazione, installare, programma di installazione, aggiornare, scaricare"
     description: "Un solo programma di installazione per tutte le app Killer su Windows e Linux"
   killer-bench:
     title: KillerBench

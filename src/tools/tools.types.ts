@@ -12,8 +12,6 @@ export interface Tool {
   createdAt?: Date
   fullscreen?: boolean
   noHeader?: boolean
-  // A page of its own in src/pages, with its route in router.ts. It is only listed with the tools.
-  isPage?: boolean
   headerLink?: { label: string, href: string }
 }
 

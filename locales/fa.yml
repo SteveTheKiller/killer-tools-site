@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: ویرایشگر PDF متن‌باز برای Windows، Linux و Android. مشاهده، حاشیه‌نویسی، ادغام، تقسیم، تخت‌سازی، باز کردن PDFهای دارای رمز عبور، ویرایش متن، طراحی، هایلایت، امضا و چاپ.
   setup:
-    title: KillerSetup
+    search: "راه‌اندازی, نصب, نصب‌کننده, به‌روزرسانی, دانلود"
     description: "یک نصب‌کننده برای همه برنامه‌های Killer در Windows و Linux"
   killer-bench:
     title: KillerBench

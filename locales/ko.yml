@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: Windows, Linux 및 Android용 오픈 소스 PDF 편집기입니다. PDF 보기, 주석, 병합, 분할, 평면화, 암호로 보호된 PDF 열기, 텍스트 편집, 그리기, 강조 표시, 서명, 인쇄를 지원합니다.
   setup:
-    title: KillerSetup
+    search: "설정, 설치, 설치 프로그램, 인스톨러, 업데이트, 다운로드"
     description: "Windows와 Linux의 모든 Killer 앱을 위한 단 하나의 설치 프로그램"
   killer-bench:
     title: KillerBench

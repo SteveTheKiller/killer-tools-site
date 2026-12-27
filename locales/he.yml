@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: עורך PDF בקוד פתוח ל-Windows, ל-Linux ול-Android. צפייה, הערות, מיזוג, פיצול, שיטוח, פתיחת קובצי PDF מוגנים בסיסמה, עריכת טקסט, ציור, הדגשה, חתימה והדפסה.
   setup:
-    title: KillerSetup
+    search: "הגדרה, התקנה, להתקין, תוכנת התקנה, עדכון, הורדה"
     description: "תוכנת התקנה אחת לכל אפליקציות Killer ב-Windows וב-Linux"
   killer-bench:
     title: KillerBench

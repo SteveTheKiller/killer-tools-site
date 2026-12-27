@@ -1308,7 +1308,7 @@ tools:
     title: KillerPDF
     description: Odprtokodni urejevalnik PDF za Windows, Linux in Android. Pregledujte, označujte, združujte, razdelite in sploščite datoteke PDF, odpirajte datoteke z geslom, urejajte besedilo, rišite, poudarjajte, podpisujte in tiskajte.
   setup:
-    title: KillerSetup
+    search: "nastavitev, namestitev, namesti, namestitveni program, posodobitev, prenos"
     description: "En namestitveni program za vse programe Killer v sistemih Windows in Linux"
   killer-bench:
     title: KillerBench

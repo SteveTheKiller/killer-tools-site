@@ -46,7 +46,6 @@ import { tool as killerNotes } from './killer-notes';
 import { tool as killerPdf } from './killer-pdf';
 import { tool as killerScan } from './killer-scan';
 import { tool as killerScripts } from './killer-scripts';
-import { tool as killerSetup } from './killer-setup';
 import { tool as killerShell } from './killer-shell';
 import { tool as killerShot } from './killer-shot';
 import { tool as loremIpsumGenerator } from './lorem-ipsum-generator';
@@ -103,7 +102,6 @@ export const toolsByCategory: ToolCategory[] = [
       killerScan,
       killerBench,
       killerShot,
-      killerSetup,
     ],
   },
   {

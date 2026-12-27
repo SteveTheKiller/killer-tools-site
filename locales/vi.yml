@@ -1312,7 +1312,7 @@ tools:
     title: KillerPDF
     description: Trình chỉnh sửa PDF mã nguồn mở cho Windows, Linux và Android. Xem, chú thích, hợp nhất, tách, làm phẳng, mở PDF có mật khẩu, chỉnh sửa văn bản, vẽ, tô sáng, ký và in.
   setup:
-    title: KillerSetup
+    search: "thiết lập, cài đặt, cài, trình cài đặt, cập nhật, tải xuống"
     description: "Một trình cài đặt cho mọi ứng dụng Killer trên Windows và Linux"
   killer-bench:
     title: KillerBench

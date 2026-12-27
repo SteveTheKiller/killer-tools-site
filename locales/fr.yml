@@ -1719,7 +1719,7 @@ tools:
     title: KillerPDF
     description: Éditeur PDF open source pour Windows, Linux et Android. Visualisez, annotez, fusionnez, divisez, aplatissez, ouvrez des PDF protégés par mot de passe, modifiez du texte, dessinez, surlignez, signez et imprimez.
   setup:
-    title: KillerSetup
+    search: "configuration, installation, installer, programme d'installation, mise à jour, télécharger"
     description: "Un seul programme d'installation pour toutes les applications Killer sous Windows et Linux"
   killer-bench:
     title: KillerBench
