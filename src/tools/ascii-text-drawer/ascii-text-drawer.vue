@@ -602,8 +602,8 @@ function onSearchKeydown(e: KeyboardEvent) {
 }
 
 /* ── Light mode ── */
-html:not(.dark) .aa-copy-btn { background: rgba(13, 112, 51, 0.08); border-color: rgba(13, 112, 51, 0.30); color: #0b5c28; }
-html:not(.dark) .aa-copy-btn:hover { background: rgba(13, 112, 51, 0.15); border-color: #0d7033; color: #083d1a; }
+html:not(.dark) .aa-copy-btn { background: rgba(var(--kt-accent-rgb), 0.08); border-color: rgba(var(--kt-accent-rgb), 0.30); color: var(--kt-accent); }
+html:not(.dark) .aa-copy-btn:hover { background: rgba(var(--kt-accent-rgb), 0.15); border-color: var(--kt-accent); color: #083d1a; }
 
 html:not(.dark) .aa-pre { color: rgba(0, 0, 0, 0.82); }
 </style>

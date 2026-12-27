@@ -54,6 +54,8 @@ export const useStyleStore = defineStore('style', {
       d.setAttribute('data-kt-theme', ktTheme.value);
       d.setAttribute('data-kt-accent', activeAccent.value);
       d.setAttribute('data-kt-grain', ktGrain.value ? 'on' : 'off');
+      // landing-ink.js, shared with the apps' sites, draws its marker strokes while this is set
+      d.toggleAttribute('data-yellow-outline', ktTheme.value === 'light');
 
       const t = accentTriple(ktTheme.value, activeAccent.value);
       if (t) {

@@ -122,18 +122,18 @@ html:not(.dark) .ks-acronym          { color: var(--kt-accent); }
 html:not(.dark) .ks-btn-copy         { color: var(--kt-accent); border-color: rgba(var(--kt-accent-rgb),0.45); }
 html:not(.dark) .ks-btn-copy:hover   { background: rgba(var(--kt-accent-rgb),0.10); border-color: rgba(var(--kt-accent-rgb),0.70); }
 
-/* ── Systemic: every *-btn class → dark green text in light mode ────────────
+/* ── Systemic: every *-btn class → dark text in light mode ──────────────────
    var(--kt-accent) on a light gray background is ~2:1 contrast: unreadable.
    [0,2,1] beats every scoped [data-v-xxx].classname [0,2,0] without !important.
    App.vue !important overrides (ks-btn-dl etc.) still win over this.
    Catches kt-nav-btn, kt-search-btn, and any future [prefix]-btn button.   ── */
 html:not(.dark) [class*="-btn"] {
-  color: #083d1a !important;
+  color: var(--kt-accent) !important;
   border-color: rgba(var(--kt-accent-rgb),0.45) !important;
   background: rgba(var(--kt-accent-rgb),0.08) !important;
 }
 html:not(.dark) [class*="-btn"]:hover:not(:disabled) {
-  color: #052d12 !important;
+  color: var(--kt-accent) !important;
   border-color: rgba(var(--kt-accent-rgb),0.70) !important;
   background: rgba(var(--kt-accent-rgb),0.16) !important;
 }
@@ -212,8 +212,46 @@ html:not(.dark) [class*="-icon-btn"]:hover { color: rgba(0, 0, 0, 0.70) !importa
 
 /* ── Systemic: active pills/tabs use var(--kt-accent) !important in dark mode:
    override site-wide so every tool's active state is readable in light mode ── */
-html:not(.dark) [class*="-pill-active"] { color: #0b5c28 !important; }
-html:not(.dark) [class*="-tab-active"]  { color: #0b5c28 !important; border-color: rgba(var(--kt-accent-rgb),0.60) !important; }
+html.light[data-kt-theme]:not(.dark) :is(
+  [class*="-pill-active"],
+  [class*="-btn-active"]:not([class*="-dangerous-btn-active"]),
+  [class*="-chip-active"],
+  [class*="-choice-active"],
+  [class*="-unit-active"],
+  [class*="-sensor-active"],
+  [class*="-filter-active"],
+  [class*="-row-active"],
+  [class*="-toggle-on"],
+  [class*="-checkbox-on"]
+) {
+  color: var(--kt-accent) !important;
+  background: var(--kt-accent-sel) !important;
+  border-color: var(--kt-accent) !important;
+}
+html:not(.dark) [class*="-tab-active"]  { color: var(--kt-accent) !important; border-color: rgba(var(--kt-accent-rgb),0.60) !important; }
+
+/* ── Light's main buttons: flat ink, paler with a dark edge under the mouse, full ink when pressed ── */
+html.light[data-kt-theme]:not(.dark) :is([class*="-btn-primary"], [class*="-btn-accent"], .mcp-download) {
+  color: var(--kt-accent) !important;
+  background: var(--kt-accent-sel) !important;
+  border-color: var(--kt-accent-sel) !important;
+  filter: none !important;
+}
+html.light[data-kt-theme]:not(.dark) :is([class*="-btn-primary"], [class*="-btn-accent"], .mcp-download):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--kt-accent-sel) 70%, #fff) !important;
+  border-color: var(--kt-accent) !important;
+  box-shadow: inset 0 0 0 1px var(--kt-accent) !important;
+}
+html.light[data-kt-theme]:not(.dark) :is([class*="-btn-primary"], [class*="-btn-accent"], .mcp-download):active:not(:disabled) {
+  background: var(--kt-accent-sel) !important;
+  box-shadow: inset 0 0 0 2px var(--kt-accent) !important;
+}
+
+/* ── Light's small fills: badges, progress bars and the marks of what is selected ── */
+html.light[data-kt-theme]:not(.dark) :is(.tc-new, .mcp-action:hover, .dc-timer-prog-fill, .otp-progress-bar, .entropy-fill[style*="--kt-accent"]) {
+  color: var(--kt-accent) !important;
+  background: var(--kt-accent-sel) !important;
+}
 
 /* ── Systemic: floating dropdown menus (*-dd-menu and *-dropdown-menu) ──────
    Covers .erg-dd-menu, .sq-dropdown-menu, .mg-dropdown-menu, etc.         ── */
@@ -224,7 +262,7 @@ html:not(.dark) [class*="-dropdown-item"]         { color: rgba(0, 0, 0, 0.65) !
 html:not(.dark) [class*="-dd-option"]:hover,
 html:not(.dark) [class*="-dropdown-item"]:hover   { background: rgba(var(--kt-accent-rgb),0.10) !important; color: rgba(0, 0, 0, 0.88) !important; }
 html:not(.dark) [class*="-dd-option-active"],
-html:not(.dark) [class*="-dropdown-item-active"]  { color: #0b5c28 !important; background: rgba(var(--kt-accent-rgb),0.12) !important; }
+html:not(.dark) [class*="-dropdown-item-active"]  { color: var(--kt-accent) !important; background: var(--kt-accent-sel) !important; }
 
 /* ── Systemic: dropdown trigger buttons (*-dropdown-trigger) ─────────────────
    Covers .sq-dropdown-trigger, .mg-dropdown-trigger, etc.

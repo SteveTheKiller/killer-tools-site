@@ -39,6 +39,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Centered the KillerMCP landing logo within its content column.
 - Headers use Lacquer consistently across the site.
 - Added yellow and magenta neutral theme accents.
+- The Light theme's accents are highlighter inks. Headings and wordmarks stand on a marker stroke, and buttons and selected items are filled with the ink.
 - Replaced the top bar search field with a compact icon.
 - Replaced the typewriter heading font with Killer Sans and Freckle Face, set per heading type from one list of font roles.
 - Redrew the KillerTools and app wordmarks in the new fonts, including the yellow and magenta accents.

@@ -207,16 +207,16 @@ function copyId(id: number) {
 }
 
 /* ── Light mode ── */
-html:not(.dark) .wel-category-header { color: #0d7033 !important; border-bottom-color: rgba(13, 112, 51, 0.20) !important; }
+html:not(.dark) .wel-category-header { color: var(--kt-accent) !important; border-bottom-color: rgba(var(--kt-accent-rgb), 0.20) !important; }
 
 html:not(.dark) .wel-log-badge {
-  background: rgba(13, 112, 51, 0.10) !important;
-  color: #0b5c28 !important;
-  border-color: rgba(13, 112, 51, 0.35) !important;
+  background: rgba(var(--kt-accent-rgb), 0.10) !important;
+  color: var(--kt-accent) !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.35) !important;
 }
 
 html:not(.dark) .wel-id           { color: rgba(0, 0, 0, 0.85) !important; text-shadow: none; }
-html:not(.dark) .wel-name         { color: #0d7033 !important; }
+html:not(.dark) .wel-name         { color: var(--kt-accent) !important; }
 html:not(.dark) .wel-desc         { color: rgba(0, 0, 0, 0.60) !important; border-top-color: rgba(0, 0, 0, 0.08) !important; }
 
 html:not(.dark) .wel-sev-default  { background: rgba(0,0,0,0.06) !important; color: rgba(0,0,0,0.45) !important; border-color: rgba(0,0,0,0.12) !important; }

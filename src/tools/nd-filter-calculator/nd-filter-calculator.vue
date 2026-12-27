@@ -669,30 +669,30 @@ html:not(.dark) .nd-field-label { color: rgba(0, 0, 0, 0.4); }
 html:not(.dark) .nd-field-hint { color: rgba(0, 0, 0, 0.18); }
 html:not(.dark) .nd-divider { background: rgba(0,0,0,0.08); }
 html:not(.dark) .nd-dial-track { border-top-color: rgba(0,0,0,0.12); }
-html:not(.dark) .nd-dial-notch { border-top-color: rgba(13,112,51,0.7); }
+html:not(.dark) .nd-dial-notch { border-top-color: rgba(var(--kt-accent-rgb),0.7); }
 html:not(.dark) .nd-dial-tick { background: rgba(0,0,0,0.15); }
-html:not(.dark) .nd-dial-item.dial-active .nd-dial-tick { background: #0d7033; }
+html:not(.dark) .nd-dial-item.dial-active .nd-dial-tick { background: var(--kt-accent); }
 html:not(.dark) .nd-dial-label { color: rgba(0,0,0,0.3); }
-html:not(.dark) .nd-dial-item.dial-active .nd-dial-label { color: #0d7033; }
+html:not(.dark) .nd-dial-item.dial-active .nd-dial-label { color: var(--kt-accent); }
 html:not(.dark) .nd-dial-item:not(.dial-active):hover .nd-dial-label { color: rgba(0,0,0,0.6); }
 html:not(.dark) .nd-dial-item:not(.dial-active):hover .nd-dial-tick { background: rgba(0,0,0,0.35); }
-html:not(.dark) .nd-filter-btn { border-color: rgba(13,112,51,0.18); }
-html:not(.dark) .nd-filter-btn:hover { border-color: rgba(13,112,51,0.5); }
-html:not(.dark) .nd-filter-active { background: rgba(13,112,51,0.08) !important; border-color: rgba(13,112,51,0.7) !important; }
+html:not(.dark) .nd-filter-btn { border-color: rgba(var(--kt-accent-rgb),0.18); }
+html:not(.dark) .nd-filter-btn:hover { border-color: rgba(var(--kt-accent-rgb),0.5); }
+html:not(.dark) .nd-filter-active { background: rgba(var(--kt-accent-rgb),0.08) !important; border-color: rgba(var(--kt-accent-rgb),0.7) !important; }
 html:not(.dark) .nd-filter-name { color: rgba(0,0,0,0.6); }
 html:not(.dark) .nd-filter-stops { color: rgba(0,0,0,0.3); }
-html:not(.dark) .nd-filter-active .nd-filter-name { color: #0d7033 !important; }
-html:not(.dark) .nd-filter-active .nd-filter-stops { color: rgba(13,112,51,0.6) !important; }
-html:not(.dark) .nd-num { background: rgba(0,0,0,0.04); border-color: rgba(13,112,51,0.2); color: rgba(0,0,0,0.8); }
-html:not(.dark) .nd-num:focus { border-color: rgba(13,112,51,0.5); }
-html:not(.dark) .nd-result-time { color: #0d7033; }
+html:not(.dark) .nd-filter-active .nd-filter-name { color: var(--kt-accent) !important; }
+html:not(.dark) .nd-filter-active .nd-filter-stops { color: var(--kt-accent) !important; }
+html:not(.dark) .nd-num { background: rgba(0,0,0,0.04); border-color: rgba(var(--kt-accent-rgb),0.2); color: rgba(0,0,0,0.8); }
+html:not(.dark) .nd-num:focus { border-color: rgba(var(--kt-accent-rgb),0.5); }
+html:not(.dark) .nd-result-time { color: var(--kt-accent); }
 html:not(.dark) .nd-result-empty { color: rgba(0,0,0,0.15) !important; }
-html:not(.dark) .nd-result-sub { color: rgba(13,112,51,0.55); }
-html:not(.dark) .nd-copy-btn { border-color: rgba(13,112,51,0.25); color: rgba(13,112,51,0.55); }
-html:not(.dark) .nd-copy-btn:hover, html:not(.dark) .nd-copy-done { border-color: rgba(13,112,51,0.55) !important; color: rgba(13,112,51,0.9) !important; }
+html:not(.dark) .nd-result-sub { color: rgba(var(--kt-accent-rgb),0.55); }
+html:not(.dark) .nd-copy-btn { border-color: rgba(var(--kt-accent-rgb),0.25); color: rgba(var(--kt-accent-rgb),0.55); }
+html:not(.dark) .nd-copy-btn:hover, html:not(.dark) .nd-copy-done { border-color: rgba(var(--kt-accent-rgb),0.55) !important; color: rgba(var(--kt-accent-rgb),0.9) !important; }
 html:not(.dark) .nd-footnote { color: rgba(0,0,0,0.25); }
 html:not(.dark) .nd-footnote-formulas { color: rgba(0,0,0,0.6); }
 html:not(.dark) .nd-footnote-legend { color: rgba(0,0,0,0.5); }
-html:not(.dark) .nd-fn-sep { color: rgba(13,112,51,0.25); }
-html:not(.dark) .nd-footnote em { color: rgba(13,112,51,0.5); }
+html:not(.dark) .nd-fn-sep { color: rgba(var(--kt-accent-rgb),0.25); }
+html:not(.dark) .nd-footnote em { color: rgba(var(--kt-accent-rgb),0.5); }
 </style>

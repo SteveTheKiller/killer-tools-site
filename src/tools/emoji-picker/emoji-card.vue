@@ -106,8 +106,8 @@ html:not(.dark) .ec-card {
 }
 
 html:not(.dark) .ec-card:hover {
-  background: rgba(13, 112, 51, 0.08);
-  border-color: rgba(13, 112, 51, 0.35);
+  background: rgba(var(--kt-accent-rgb), 0.08);
+  border-color: rgba(var(--kt-accent-rgb), 0.35);
 }
 
 html:not(.dark) .ec-title {
@@ -119,6 +119,6 @@ html:not(.dark) .ec-code {
 }
 
 html:not(.dark) .ec-code:hover {
-  color: #0d7033;
+  color: var(--kt-accent);
 }
 </style>

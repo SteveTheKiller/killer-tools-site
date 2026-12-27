@@ -643,26 +643,26 @@ html:not(.dark) .ee-field-label { color: rgba(0, 0, 0, 0.4); }
 html:not(.dark) .ee-field-hint { color: rgba(0, 0, 0, 0.18); }
 html:not(.dark) .ee-divider { background: rgba(0,0,0,0.08); }
 html:not(.dark) .ee-dial-track { border-top-color: rgba(0,0,0,0.12); }
-html:not(.dark) .ee-dial-notch { border-top-color: rgba(13,112,51,0.7); }
+html:not(.dark) .ee-dial-notch { border-top-color: rgba(var(--kt-accent-rgb),0.7); }
 html:not(.dark) .ee-dial-tick { background: rgba(0,0,0,0.15); }
-html:not(.dark) .ee-dial-item.dial-active .ee-dial-tick { background: #0d7033; }
+html:not(.dark) .ee-dial-item.dial-active .ee-dial-tick { background: var(--kt-accent); }
 html:not(.dark) .ee-dial-label { color: rgba(0,0,0,0.3); }
-html:not(.dark) .ee-dial-item.dial-active .ee-dial-label { color: #0d7033; }
+html:not(.dark) .ee-dial-item.dial-active .ee-dial-label { color: var(--kt-accent); }
 html:not(.dark) .ee-dial-item:not(.dial-active):hover .ee-dial-label { color: rgba(0,0,0,0.6); }
 html:not(.dark) .ee-dial-item:not(.dial-active):hover .ee-dial-tick { background: rgba(0,0,0,0.35); }
-html:not(.dark) .ee-num { background: rgba(0,0,0,0.04); border-color: rgba(13,112,51,0.2); color: rgba(0,0,0,0.8); }
-html:not(.dark) .ee-num:focus { border-color: rgba(13,112,51,0.5); }
+html:not(.dark) .ee-num { background: rgba(0,0,0,0.04); border-color: rgba(var(--kt-accent-rgb),0.2); color: rgba(0,0,0,0.8); }
+html:not(.dark) .ee-num:focus { border-color: rgba(var(--kt-accent-rgb),0.5); }
 html:not(.dark) .ee-table th { color: rgba(0,0,0,0.35); }
 html:not(.dark) .ee-table td { border-bottom-color: rgba(0,0,0,0.05); }
 html:not(.dark) .ee-td-ap { color: rgba(0,0,0,0.45); }
 html:not(.dark) .ee-td-ss { color: rgba(0,0,0,0.8); }
 html:not(.dark) .ee-td-empty { color: rgba(0,0,0,0.2) !important; }
-html:not(.dark) .ee-row-active { background: rgba(13,112,51,0.06); }
-html:not(.dark) .ee-row-active .ee-td-ap { color: #0d7033; }
-html:not(.dark) .ee-row-active .ee-td-ss { color: #0d7033; }
+html:not(.dark) .ee-row-active { background: rgba(var(--kt-accent-rgb),0.06); }
+html:not(.dark) .ee-row-active .ee-td-ap { color: var(--kt-accent); }
+html:not(.dark) .ee-row-active .ee-td-ss { color: var(--kt-accent); }
 html:not(.dark) .ee-footnote { color: rgba(0,0,0,0.25); }
 html:not(.dark) .ee-footnote-formulas { color: rgba(0,0,0,0.28); }
 html:not(.dark) .ee-footnote-legend { color: rgba(0,0,0,0.2); }
-html:not(.dark) .ee-fn-sep { color: rgba(13,112,51,0.25); }
-html:not(.dark) .ee-footnote em { color: rgba(13,112,51,0.5); }
+html:not(.dark) .ee-fn-sep { color: rgba(var(--kt-accent-rgb),0.25); }
+html:not(.dark) .ee-footnote em { color: rgba(var(--kt-accent-rgb),0.5); }
 </style>

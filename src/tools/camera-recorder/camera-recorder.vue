@@ -705,7 +705,7 @@ function formatDate(d: Date) {
 /* ── Light mode ── */
 html:not(.dark) .cr-panel {
   background: var(--kt-term-bg) !important;
-  border-color: rgba(13, 112, 51, 0.25) !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.25) !important;
 }
 
 html:not(.dark) .cr-message {
@@ -713,7 +713,7 @@ html:not(.dark) .cr-message {
 }
 
 html:not(.dark) .cr-message-icon {
-  color: rgba(13, 112, 51, 0.5) !important;
+  color: rgba(var(--kt-accent-rgb), 0.5) !important;
 }
 
 html:not(.dark) .cr-unsupported {
@@ -721,21 +721,21 @@ html:not(.dark) .cr-unsupported {
 }
 
 html:not(.dark) .cr-btn {
-  border-color: rgba(13, 112, 51, 0.40) !important;
-  color: #0b5c28 !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.40) !important;
+  color: var(--kt-accent) !important;
 }
 html:not(.dark) .cr-btn:hover {
-  background: rgba(13, 112, 51, 0.10) !important;
-  border-color: rgba(13, 112, 51, 0.65) !important;
+  background: rgba(var(--kt-accent-rgb), 0.10) !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.65) !important;
   color: #083d1a !important;
 }
 html:not(.dark) .cr-btn-primary {
-  background: rgba(13, 112, 51, 0.12) !important;
-  border-color: rgba(13, 112, 51, 0.55) !important;
+  background: rgba(var(--kt-accent-rgb), 0.12) !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
   color: #083d1a !important;
 }
 html:not(.dark) .cr-btn-primary:hover {
-  background: rgba(13, 112, 51, 0.22) !important;
+  background: rgba(var(--kt-accent-rgb), 0.22) !important;
 }
 
 html:not(.dark) .cr-clear-btn {
@@ -745,7 +745,7 @@ html:not(.dark) .cr-clear-btn:hover { color: #b02020 !important; }
 
 html:not(.dark) .cr-media-card {
   background: rgba(0, 0, 0, 0.06) !important;
-  border-color: rgba(13, 112, 51, 0.20) !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.20) !important;
 }
 
 html:not(.dark) .cr-media-time {
@@ -754,17 +754,17 @@ html:not(.dark) .cr-media-time {
 
 html:not(.dark) .cr-media-badge {
   background: rgba(255, 255, 255, 0.75) !important;
-  border-color: rgba(13, 112, 51, 0.30) !important;
-  color: #0d7033 !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.30) !important;
+  color: var(--kt-accent) !important;
 }
 
 html:not(.dark) .cr-icon-btn {
-  border-color: rgba(13, 112, 51, 0.25) !important;
-  color: rgba(13, 112, 51, 0.55) !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.25) !important;
+  color: rgba(var(--kt-accent-rgb), 0.55) !important;
 }
 html:not(.dark) .cr-icon-btn:hover {
-  background: rgba(13, 112, 51, 0.10) !important;
-  border-color: rgba(13, 112, 51, 0.55) !important;
-  color: #0d7033 !important;
+  background: rgba(var(--kt-accent-rgb), 0.10) !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
+  color: var(--kt-accent) !important;
 }
 </style>

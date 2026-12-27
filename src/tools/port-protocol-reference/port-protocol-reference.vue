@@ -183,8 +183,8 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
 
 /* ── Light mode overrides ── */
 html:not(.dark) .ppr-proto-filter {
-  background: rgba(13, 112, 51, 0.06) !important;
-  border-color: rgba(13, 112, 51, 0.30) !important;
+  background: rgba(var(--kt-accent-rgb), 0.06) !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.30) !important;
 }
 
 html:not(.dark) .ppr-seg-btn {
@@ -192,13 +192,13 @@ html:not(.dark) .ppr-seg-btn {
 }
 
 html:not(.dark) .ppr-seg-btn:hover {
-  background: rgba(13, 112, 51, 0.10) !important;
+  background: rgba(var(--kt-accent-rgb), 0.10) !important;
   color: rgba(0, 0, 0, 0.75) !important;
 }
 
 html:not(.dark) .ppr-seg-btn-active {
-  background: rgba(13, 112, 51, 0.15) !important;
-  color: #0d7033 !important;
+  background: rgba(var(--kt-accent-rgb), 0.15) !important;
+  color: var(--kt-accent) !important;
 }
 
 .ppr-grid {

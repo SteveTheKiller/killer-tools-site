@@ -311,7 +311,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
 }
 
 /* ── Light mode ── */
-html:not(.dark) .rsa-key-text    { color: #0b5c28; }
-html:not(.dark) .rsa-generating  { color: rgba(13, 112, 51, 0.55); }
-html:not(.dark) .rsa-bits-input  { color: #0d7033 !important; background: transparent !important; }
+html:not(.dark) .rsa-key-text    { color: var(--kt-accent); }
+html:not(.dark) .rsa-generating  { color: rgba(var(--kt-accent-rgb), 0.55); }
+html:not(.dark) .rsa-bits-input  { color: var(--kt-accent) !important; background: transparent !important; }
 </style>

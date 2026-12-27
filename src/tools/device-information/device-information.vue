@@ -248,6 +248,6 @@ html:not(.dark) .di-label {
 }
 
 html:not(.dark) .di-value {
-  color: #0d7033;
+  color: var(--kt-accent);
 }
 </style>

@@ -24,10 +24,12 @@ export function accentFamilyOf(theme: KtThemeKey): KtAccentFamily | null {
 // comes from KillerUI Themes/TrashPolka.xaml and Themes/Accents/TrashPolka,
 // except Blue: the site uses a lighter #5E8EE8 (KillerUI keeps #3A6FD0) so
 // headings read over the ink. Steve chose site-only on 2026-11-24.
+// Light's accents are the family's highlighter inks: they fill things and never
+// color text or outlines (see accentTriple).
 export const ktAccents: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
   trashpolka: { red: '#D7263D', orange: '#EE7B22', yellow: '#EED500', green: '#7A9A3A', teal: '#1E9A96', blue: '#5E8EE8', purple: '#8A4CC2', magenta: '#E4588E' },
   dark: { red: '#DD504B', orange: '#E8962C', yellow: '#EAD900', green: '#1EA54C', teal: '#1FB8A8', blue: '#50AEE8', purple: '#B982E3', magenta: '#FF52C9' },
-  light: { red: '#931A1A', orange: '#C7710F', yellow: '#2B2A24', green: '#1B5E20', teal: '#0D827E', blue: '#18608E', purple: '#5A1690', magenta: '#A60070' },
+  light: { red: '#FF6F61', orange: '#FF9F33', yellow: '#FFE81A', green: '#6BE45C', teal: '#38DCCB', blue: '#5CC4FF', purple: '#BB80FF', magenta: '#FF7AD0' },
   black: { red: '#FF2929', orange: '#FF910A', yellow: '#FFEB00', green: '#00FF66', teal: '#0AFFE7', blue: '#298DFF', purple: '#B829FF', magenta: '#FF2BBD' },
 };
 
@@ -48,8 +50,11 @@ const ktAccentSel: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
   trashpolka: { red: '#4A1218', orange: '#55300E', yellow: '#EED500', green: '#303A1D', teal: '#153A39', blue: '#1D2D4A', purple: '#352346', magenta: '#502636' },
   dark: { red: '#5E1C1C', orange: '#5E3B16', yellow: '#2A2908', green: '#1C5E38', teal: '#1C5E5C', blue: '#1C3B5E', purple: '#411C5E', magenta: '#2A0D24' },
   black: { red: '#380000', orange: '#4E2900', yellow: '#2E2B00', green: '#003314', teal: '#003832', blue: '#0A2C50', purple: '#250038', magenta: '#2E0022' },
-  light: { red: '#931A1A', orange: '#C7710F', yellow: '#FFD94D', green: '#1B5E20', teal: '#0D827E', blue: '#18608E', purple: '#5A1690', magenta: '#A60070' },
+  light: ktAccents.light,
 };
+
+// What Light draws in place of the accent wherever something is thin, and the words on its inks
+const LIGHT_THIN = '#24231C';
 
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace('#', '');
@@ -82,6 +87,10 @@ export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): Acce
   const name: KtAccentKey = (accent && ktAccents[fam][accent]) ? accent as KtAccentKey : THEME_DEFAULT_ACCENT[theme]!;
   const base = ktAccents[fam][name];
   const sel = ktAccentSel[fam][name];
+  if (fam === 'light') {
+    // Text, icons and outlines are dark; sel is the ink that fills things
+    return { base: LIGHT_THIN, hover: LIGHT_THIN, pressed: LIGHT_THIN, sel, rgb: hexToRgb(LIGHT_THIN) };
+  }
   if (fam === 'trashpolka') {
     // KillerUI Trash Polka: hover and pressed are the base ink itself
     return { base, hover: base, pressed: base, sel, rgb: hexToRgb(base) };
@@ -260,8 +269,30 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
 }
 
 function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
-  const selectedText = t.sel === '#FFD94D' ? '#24231C' : '#ffffff';
+  const selectedText = LIGHT_THIN;
+  const paler = shade(t.sel, 0.3);
+  const edge = `1px solid ${LIGHT_THIN}`;
   return {
+    // Filled controls: flat ink with dark words, paler with a dark edge under the mouse
+    Button: {
+      colorPrimary: t.sel,
+      colorHoverPrimary: paler,
+      colorFocusPrimary: t.sel,
+      colorPressedPrimary: t.sel,
+      textColorPrimary: LIGHT_THIN,
+      textColorHoverPrimary: LIGHT_THIN,
+      textColorFocusPrimary: LIGHT_THIN,
+      textColorPressedPrimary: LIGHT_THIN,
+      borderPrimary: `1px solid ${t.sel}`,
+      borderHoverPrimary: edge,
+      borderFocusPrimary: edge,
+      borderPressedPrimary: edge,
+    },
+    Checkbox: { colorChecked: t.sel, checkMarkColor: LIGHT_THIN, borderChecked: edge },
+    Switch: { railColorActive: t.sel },
+    Slider: { fillColor: t.sel, fillColorHover: t.sel },
+    Progress: { fillColor: t.sel },
+
     common: {
       primaryColor: `${t.base}FF`,
       primaryColorHover: `${t.hover}FF`,
@@ -381,7 +412,7 @@ export interface KtThemeDef {
 
 export const ktThemes: KtThemeDef[] = [
   { key: 'dark', label: 'Dark', isDark: true, swatchBg: '#2b2b2b', swatchAccent: '#50AEE8' },
-  { key: 'light', label: 'Light', isDark: false, swatchBg: '#e8e8e8', swatchAccent: '#18608E' },
+  { key: 'light', label: 'Light', isDark: false, swatchBg: '#e8e8e8', swatchAccent: '#5CC4FF' },
   { key: 'black', label: 'Black', isDark: true, swatchBg: '#000000', swatchAccent: '#0AFFE7' },
   { key: 'blood', label: 'Blood', isDark: true, swatchBg: '#73000e', swatchAccent: '#f8c99e' },
   { key: 'greed', label: 'Greed', isDark: true, swatchBg: '#004d32', swatchAccent: '#e0d49a' },

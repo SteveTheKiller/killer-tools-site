@@ -376,7 +376,7 @@ html:not(.dark) .bf-input {
 }
 
 html:not(.dark) .bf-input::placeholder { color: rgba(0, 0, 0, 0.32); }
-html:not(.dark) .bf-input:focus { border-color: rgba(13, 112, 51, 0.55); }
+html:not(.dark) .bf-input:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 
 html:not(.dark) .bf-textarea {
   background: #f0f0f0;
@@ -385,22 +385,22 @@ html:not(.dark) .bf-textarea {
 }
 
 html:not(.dark) .bf-textarea::placeholder { color: rgba(0, 0, 0, 0.32); }
-html:not(.dark) .bf-textarea:focus { border-color: rgba(13, 112, 51, 0.55); }
-html:not(.dark) .bf-textarea-output { color: #0b5c28; }
+html:not(.dark) .bf-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
+html:not(.dark) .bf-textarea-output { color: var(--kt-accent); }
 
 html:not(.dark) .bf-dropzone {
   background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(13, 112, 51, 0.35);
+  border-color: rgba(var(--kt-accent-rgb), 0.35);
 }
 
 html:not(.dark) .bf-dropzone:hover {
-  background: rgba(13, 112, 51, 0.08);
-  border-color: rgba(13, 112, 51, 0.55);
+  background: rgba(var(--kt-accent-rgb), 0.08);
+  border-color: rgba(var(--kt-accent-rgb), 0.55);
 }
 
-html:not(.dark) .bf-drop-icon { color: rgba(13, 112, 51, 0.55); }
+html:not(.dark) .bf-drop-icon { color: rgba(var(--kt-accent-rgb), 0.55); }
 html:not(.dark) .bf-drop-hint { color: rgba(0, 0, 0, 0.50); }
-html:not(.dark) .bf-drop-filename { color: #0b5c28; }
+html:not(.dark) .bf-drop-filename { color: var(--kt-accent); }
 
 html:not(.dark) .bf-btn {
   background: rgba(0, 0, 0, 0.08);
@@ -410,17 +410,17 @@ html:not(.dark) .bf-btn {
 
 html:not(.dark) .bf-btn:not(:disabled):hover {
   background: rgba(0, 0, 0, 0.14);
-  border-color: rgba(13, 112, 51, 0.50);
+  border-color: rgba(var(--kt-accent-rgb), 0.50);
   color: rgba(0, 0, 0, 0.90);
 }
 
 html:not(.dark) .bf-btn-accent {
-  border-color: rgba(13, 112, 51, 0.55);
+  border-color: rgba(var(--kt-accent-rgb), 0.55);
   color: #083d1a;
 }
 
 html:not(.dark) .bf-btn-accent:not(:disabled):hover {
-  background: rgba(13, 112, 51, 0.14);
+  background: rgba(var(--kt-accent-rgb), 0.14);
   color: #052d12;
 }
 </style>

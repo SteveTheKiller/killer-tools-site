@@ -236,7 +236,7 @@ html:not(.dark) .color-swatch      { border-color: rgba(0, 0, 0, 0.18); }
    the scoped transparent bg. Match that specificity by repeating classes so this wins. */
 html:not(.dark) .color-terminal.color-terminal .color-row.color-row input.color-value-input {
   background: transparent !important;
-  color: #0d7033 !important;
+  color: var(--kt-accent) !important;
   border: none !important;
 }
 </style>

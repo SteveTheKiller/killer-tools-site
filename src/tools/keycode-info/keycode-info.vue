@@ -224,22 +224,22 @@ async function copyValue(label: string, value: string) {
 /* ── Light mode ── */
 html:not(.dark) .kc-display {
   background: var(--kt-term-bg, #cccccc);
-  border-color: rgba(13, 112, 51, 0.25);
+  border-color: rgba(var(--kt-accent-rgb), 0.25);
 }
 
 html:not(.dark) .kc-key-placeholder { color: rgba(0, 0, 0, 0.18); }
-html:not(.dark) .kc-key-char  { color: #0d7033; }
-html:not(.dark) .kc-key-name  { color: #0d7033; }
+html:not(.dark) .kc-key-char  { color: var(--kt-accent); }
+html:not(.dark) .kc-key-name  { color: var(--kt-accent); }
 html:not(.dark) .kc-hint      { color: rgba(0, 0, 0, 0.40); }
 
 html:not(.dark) .kc-terminal {
   background: var(--kt-term-bg, #cccccc) !important;
-  border-color: rgba(13, 112, 51, 0.25);
+  border-color: rgba(var(--kt-accent-rgb), 0.25);
 }
 
 html:not(.dark) .kc-label     { color: rgba(0, 0, 0, 0.50); }
-html:not(.dark) .kc-value     { color: #0d7033; }
-html:not(.dark) .kc-copy-icon { color: rgba(13, 112, 51, 0.35); }
-html:not(.dark) .kc-row:hover .kc-copy-icon { color: rgba(13, 112, 51, 0.75); }
-html:not(.dark) .kc-copy-done { color: #0d7033 !important; }
+html:not(.dark) .kc-value     { color: var(--kt-accent); }
+html:not(.dark) .kc-copy-icon { color: rgba(var(--kt-accent-rgb), 0.35); }
+html:not(.dark) .kc-row:hover .kc-copy-icon { color: rgba(var(--kt-accent-rgb), 0.75); }
+html:not(.dark) .kc-copy-done { color: var(--kt-accent) !important; }
 </style>

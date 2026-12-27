@@ -169,8 +169,8 @@ const rawJsonValidation = useValidation({
 html:not(.dark) .jv-control-label { color: rgba(0, 0, 0, 0.55); }
 
 html:not(.dark) .jv-stepper { background: #f0f0f0; border-color: rgba(0, 0, 0, 0.18); }
-html:not(.dark) .jv-step-btn { color: #0d7033; border-color: rgba(0, 0, 0, 0.10); }
+html:not(.dark) .jv-step-btn { color: var(--kt-accent); border-color: rgba(0, 0, 0, 0.10); }
 html:not(.dark) .jv-step-btn:last-child { border-color: rgba(0, 0, 0, 0.10); }
-html:not(.dark) .jv-step-btn:hover:not(:disabled) { background: rgba(13, 112, 51, 0.08); }
-html:not(.dark) .jv-step-val { color: #0d7033; }
+html:not(.dark) .jv-step-btn:hover:not(:disabled) { background: rgba(var(--kt-accent-rgb), 0.08); }
+html:not(.dark) .jv-step-val { color: var(--kt-accent); }
 </style>

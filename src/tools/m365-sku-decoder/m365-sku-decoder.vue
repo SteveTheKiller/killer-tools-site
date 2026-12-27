@@ -209,13 +209,13 @@ function copyValue(value: string) {
 
 /* ── Light mode ── */
 html:not(.dark) .sku-see-also       { color: rgba(0, 0, 0, 0.50) !important; }
-html:not(.dark) .sku-see-also-link  { color: #0d7033 !important; }
-html:not(.dark) .sku-category-header { color: #0d7033 !important; border-bottom-color: rgba(13, 112, 51, 0.25) !important; }
+html:not(.dark) .sku-see-also-link  { color: var(--kt-accent) !important; }
+html:not(.dark) .sku-category-header { color: var(--kt-accent) !important; border-bottom-color: rgba(var(--kt-accent-rgb), 0.25) !important; }
 html:not(.dark) .sku-name           { color: rgba(0, 0, 0, 0.85) !important; }
-html:not(.dark) .sku-string-id      { color: #0d7033 !important; }
+html:not(.dark) .sku-string-id      { color: var(--kt-accent) !important; }
 html:not(.dark) .sku-string-id:hover { color: #083d1a !important; }
 html:not(.dark) .sku-desc           { color: rgba(0, 0, 0, 0.65) !important; }
 html:not(.dark) .sku-tier-default   { background: rgba(0,0,0,0.06) !important; color: rgba(0,0,0,0.45) !important; border-color: rgba(0,0,0,0.12) !important; }
-html:not(.dark) .sku-tier-success   { color: #0d7033 !important; }
+html:not(.dark) .sku-tier-success   { color: var(--kt-accent) !important; }
 html:not(.dark) .sku-tier-error     { color: #b02020 !important; border-color: rgba(176,32,32,0.35) !important; background: rgba(176,32,32,0.10) !important; }
 </style>

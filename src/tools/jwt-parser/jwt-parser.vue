@@ -248,10 +248,10 @@ async function copyValue(key: string, value: string) {
 html:not(.dark) .jwt-textarea::placeholder { color: rgba(0, 0, 0, 0.25); }
 html:not(.dark) .jwt-claim-key { color: rgba(0, 0, 0, 0.80); }
 html:not(.dark) .jwt-claim-desc { color: rgba(0, 0, 0, 0.35); }
-html:not(.dark) .jwt-value { color: #0d7033; }
+html:not(.dark) .jwt-value { color: var(--kt-accent); }
 html:not(.dark) .jwt-friendly { color: rgba(0, 0, 0, 0.35); }
-html:not(.dark) .jwt-copy-icon { color: rgba(13, 112, 51, 0.35); }
-html:not(.dark) .jwt-row:hover { background: rgba(13, 112, 51, 0.08) !important; }
-html:not(.dark) .jwt-row:hover .jwt-copy-icon { color: rgba(13, 112, 51, 0.75); }
-html:not(.dark) .jwt-copy-done { color: #0d7033 !important; }
+html:not(.dark) .jwt-copy-icon { color: rgba(var(--kt-accent-rgb), 0.35); }
+html:not(.dark) .jwt-row:hover { background: rgba(var(--kt-accent-rgb), 0.08) !important; }
+html:not(.dark) .jwt-row:hover .jwt-copy-icon { color: rgba(var(--kt-accent-rgb), 0.75); }
+html:not(.dark) .jwt-copy-done { color: var(--kt-accent) !important; }
 </style>

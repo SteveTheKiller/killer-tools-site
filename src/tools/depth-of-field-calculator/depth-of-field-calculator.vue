@@ -751,34 +751,34 @@ html:not(.dark) .dof-field-hint { color: rgba(0, 0, 0, 0.18); }
 html:not(.dark) .dof-hf-label { color: rgba(0, 0, 0, 0.4); }
 html:not(.dark) .dof-stat-label { color: rgba(0, 0, 0, 0.35); }
 html:not(.dark) .dof-divider { background: rgba(0,0,0,0.08); }
-html:not(.dark) .dof-sensor-btn { border-color: rgba(13,112,51,0.18); }
-html:not(.dark) .dof-sensor-btn:hover { border-color: rgba(13,112,51,0.5); }
+html:not(.dark) .dof-sensor-btn { border-color: rgba(var(--kt-accent-rgb),0.18); }
+html:not(.dark) .dof-sensor-btn:hover { border-color: rgba(var(--kt-accent-rgb),0.5); }
 html:not(.dark) .dof-sensor-btn:hover .dof-sensor-name { color: rgba(0,0,0,0.85); }
 html:not(.dark) .dof-sensor-btn:hover .dof-sensor-sub { color: rgba(0,0,0,0.5); }
-html:not(.dark) .dof-sensor-active { background: rgba(13,112,51,0.08) !important; border-color: rgba(13,112,51,0.7) !important; }
-html:not(.dark) .dof-sensor-active .dof-sensor-name { color: #0d7033 !important; }
-html:not(.dark) .dof-sensor-active .dof-sensor-sub { color: rgba(13,112,51,0.6) !important; }
+html:not(.dark) .dof-sensor-active { background: rgba(var(--kt-accent-rgb),0.08) !important; border-color: rgba(var(--kt-accent-rgb),0.7) !important; }
+html:not(.dark) .dof-sensor-active .dof-sensor-name { color: var(--kt-accent) !important; }
+html:not(.dark) .dof-sensor-active .dof-sensor-sub { color: var(--kt-accent) !important; }
 html:not(.dark) .dof-sensor-name { color: rgba(0,0,0,0.6); }
 html:not(.dark) .dof-sensor-sub { color: rgba(0,0,0,0.3); }
 html:not(.dark) .dof-dial-track { border-top-color: rgba(0,0,0,0.12); }
-html:not(.dark) .dof-dial-notch { border-top-color: rgba(13,112,51,0.7); }
+html:not(.dark) .dof-dial-notch { border-top-color: rgba(var(--kt-accent-rgb),0.7); }
 html:not(.dark) .dof-dial-tick { background: rgba(0,0,0,0.15); }
-html:not(.dark) .dof-dial-item.dial-active .dof-dial-tick { background: #0d7033; }
+html:not(.dark) .dof-dial-item.dial-active .dof-dial-tick { background: var(--kt-accent); }
 html:not(.dark) .dof-dial-label { color: rgba(0,0,0,0.3); }
-html:not(.dark) .dof-dial-item.dial-active .dof-dial-label { color: #0d7033; }
+html:not(.dark) .dof-dial-item.dial-active .dof-dial-label { color: var(--kt-accent); }
 html:not(.dark) .dof-dial-item:not(.dial-active):hover .dof-dial-label { color: rgba(0,0,0,0.6); }
 html:not(.dark) .dof-dial-item:not(.dial-active):hover .dof-dial-tick { background: rgba(0,0,0,0.35); }
-html:not(.dark) .dof-num { background: rgba(0,0,0,0.04); border-color: rgba(13,112,51,0.2); color: rgba(0,0,0,0.8); }
-html:not(.dark) .dof-num:focus { border-color: rgba(13,112,51,0.5); }
-html:not(.dark) .dof-hf-value { color: #0d7033; }
-html:not(.dark) .dof-hf-hint { color: rgba(13,112,51,0.5); }
+html:not(.dark) .dof-num { background: rgba(0,0,0,0.04); border-color: rgba(var(--kt-accent-rgb),0.2); color: rgba(0,0,0,0.8); }
+html:not(.dark) .dof-num:focus { border-color: rgba(var(--kt-accent-rgb),0.5); }
+html:not(.dark) .dof-hf-value { color: var(--kt-accent); }
+html:not(.dark) .dof-hf-hint { color: rgba(var(--kt-accent-rgb),0.5); }
 html:not(.dark) .dof-stat-value { color: rgba(0,0,0,0.75); }
-html:not(.dark) .dof-infinity { color: #0d7033; }
-html:not(.dark) .dof-unit-btn { border-color: rgba(13,112,51,0.25); color: rgba(13,112,51,0.7); }
-html:not(.dark) .dof-unit-btn:hover { border-color: rgba(13,112,51,0.6); color: #0d7033; }
+html:not(.dark) .dof-infinity { color: var(--kt-accent); }
+html:not(.dark) .dof-unit-btn { border-color: rgba(var(--kt-accent-rgb),0.25); color: rgba(var(--kt-accent-rgb),0.7); }
+html:not(.dark) .dof-unit-btn:hover { border-color: rgba(var(--kt-accent-rgb),0.6); color: var(--kt-accent); }
 html:not(.dark) .dof-footnote { color: rgba(0,0,0,0.6); }
 html:not(.dark) .dof-footnote-formulas { color: rgba(0,0,0,0.6); }
 html:not(.dark) .dof-footnote-legend { color: rgba(0,0,0,0.6); }
-html:not(.dark) .dof-fn-sep { color: rgba(13,112,51,0.5); }
-html:not(.dark) .dof-footnote em { color: rgba(13,112,51,0.6); }
+html:not(.dark) .dof-fn-sep { color: rgba(var(--kt-accent-rgb),0.5); }
+html:not(.dark) .dof-footnote em { color: rgba(var(--kt-accent-rgb),0.6); }
 </style>

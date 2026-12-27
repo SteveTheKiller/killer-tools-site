@@ -333,7 +333,7 @@ html[dir='rtl'] .v-binder-follower-content { left: 0; }
    drives the content pane. data-kt-theme is set by the style store. ── */
 html[data-kt-theme='black']    { --kt-bg: #161616; --kt-chrome: #000000; --kt-chrome-border: #2a2a2a; --kt-panel: #000000; --kt-modal: #202020; --kt-accent: #0AFFE7; --kt-accent-2: #08CCB9; --kt-accent-sel: #003832; --kt-accent-rgb: 10, 255, 231; --kt-rail-text: #888888; --kt-grain-img: url('/grain-a17-highlights.png'); }
 html[data-kt-theme='dark']     { --kt-bg: #333333; --kt-chrome: #1c1c1c; --kt-chrome-border: #2e2e2e; --kt-panel: #3a3a3a; --kt-modal: #141414; --kt-accent: #50AEE8; --kt-accent-2: #3E93C9; --kt-accent-sel: #1C3B5E; --kt-accent-rgb: 80, 174, 232; --kt-rail-text: #9a9a9a; --kt-grain-img: url('/grain-a17.png'); }
-html[data-kt-theme='light']    { --kt-bg: #b8b8b8; --kt-chrome: #c8c8c8; --kt-chrome-border: #b0b0b0; --kt-panel: #d8d8d8; --kt-modal: #ffffff; --kt-accent: #18608E; --kt-accent-2: #124C73; --kt-accent-sel: #18608E; --kt-accent-rgb: 24, 96, 142; --kt-rail-text: #555555; --kt-grain-img: url('/grain-a28.png'); }
+html[data-kt-theme='light']    { --kt-bg: #b8b8b8; --kt-chrome: #c8c8c8; --kt-chrome-border: #b0b0b0; --kt-panel: #d8d8d8; --kt-modal: #ffffff; --kt-accent: #24231C; --kt-accent-2: #24231C; --kt-accent-sel: #5CC4FF; --kt-accent-rgb: 36, 35, 28; --kt-rail-text: #555555; --kt-grain-img: url('/grain-a28.png'); }
 /* Colored themes: accent = the warm family cream (KillerPDF voice), off-white
    #fffde8 is the TEXT tone (accent-2), never the accent */
 html[data-kt-theme='blood']    { --kt-bg: #4a1f20; --kt-chrome: #1e0a0b; --kt-chrome-border: #3a1a1d; --kt-panel: #321416; --kt-modal: #160607; --kt-accent: #f8c99e; --kt-accent-2: #fffde8; --kt-accent-sel: rgba(255, 255, 255, 0.27); --kt-accent-rgb: 248, 201, 158; --kt-rail-text: #b09e9c; --kt-grain-img: url('/grain-a17.png'); }
@@ -470,10 +470,45 @@ html:not(.dark) body {
   width: calc(100% - 16px) !important;
 }
 
-html[data-kt-theme='light'][data-kt-accent='yellow'] .n-menu-item-content--selected,
-html[data-kt-theme='light'][data-kt-accent='yellow'] .n-menu-item-content--selected:hover,
-html[data-kt-theme='light'][data-kt-accent='yellow'] .kts-opt-selected {
-  background-image: linear-gradient(180deg, #FFF5A3, #FFD43B) !important;
+/* ── Light: accents are highlighter inks. Thin things are dark (themes.ts), headings
+   stand on a marker stroke (public/landing-ink.js), filled things take the ink ── */
+html[data-kt-theme='light'] :is(.on-marker, .n-layout h2, .site-title, .home-all-tools, .home-newest) {
+  --marker: 1;
+  --accent: var(--kt-accent-sel);
+  width: fit-content;
+  padding: 1px 6px;
+  text-shadow: none !important;
+}
+
+html[data-kt-theme='light'] .tb-mcp-accent {
+  --marker: 1;
+  --accent: var(--kt-accent-sel);
+  padding: 0 3px;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+
+/* The stroke's right end needs room before the sort buttons */
+html[data-kt-theme='light'] .home-all-tools-row {
+  column-gap: 34px !important;
+}
+
+html[data-kt-theme='light'] .mcp-wordmark {
+  isolation: isolate;
+}
+
+html[data-kt-theme='light'] .killermcp-wordmark span {
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+html[data-kt-theme='light'] .mcp-wordmark .on-marker {
+  padding: 0 4px;
+  isolation: auto;
+}
+
+html[data-kt-theme='light'] .kts-opt-selected {
+  background: var(--kt-accent-sel) !important;
   color: #24231C !important;
 }
 
@@ -758,7 +793,7 @@ html:not(.dark) .dt-fmt-menu {
 }
 html:not(.dark) .dt-fmt-option { color: rgba(0, 0, 0, 0.65) !important; }
 html:not(.dark) .dt-fmt-option:hover { background: rgba(var(--kt-accent-rgb),0.10) !important; color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .dt-fmt-option-active { color: #0b5c28 !important; background: rgba(var(--kt-accent-rgb),0.12) !important; }
+html:not(.dark) .dt-fmt-option-active { color: var(--kt-accent) !important; background: rgba(var(--kt-accent-rgb),0.12) !important; }
 
 /* Subnet calculator: data table, not a terminal: light mode border fix */
 html:not(.dark) .subnet-results {
@@ -929,7 +964,7 @@ html:not(.dark) .kt-alert-info {
    ══════════════════════════════════════════════════════════════ */
 
 /* ── Domain Lookup ── */
-html:not(.dark) .whois-terminal-title { color: #0b5c28 !important; }
+html:not(.dark) .whois-terminal-title { color: var(--kt-accent) !important; }
 html:not(.dark) .whois-prompt       { color: rgba(var(--kt-accent-rgb),0.55) !important; }
 html:not(.dark) .whois-label        { color: rgba(0, 0, 0, 0.50) !important; }
 html:not(.dark) .whois-body-text    { color: rgba(0, 0, 0, 0.55) !important; }
@@ -955,7 +990,7 @@ html:not(.dark) .ndr-category-header,
 html:not(.dark) .hsc-category-header,
 html:not(.dark) .wec-category-header,
 html:not(.dark) .wel-category-header,
-html:not(.dark) .sku-category-header { color: #0b5c28 !important; border-bottom-color: rgba(11, 92, 40, 0.25) !important; }
+html:not(.dark) .sku-category-header { color: var(--kt-accent) !important; border-bottom-color: rgba(var(--kt-accent-rgb), 0.25) !important; }
 
 /* ── Group Policy Reference ── */
 html:not(.dark) .gpr-name           { color: rgba(0, 0, 0, 0.88) !important; }
@@ -1077,10 +1112,10 @@ html:not(.dark) .erg-tab         { background: rgba(0, 0, 0, 0.08) !important; b
 html:not(.dark) .erg-tab:hover   { background: rgba(0, 0, 0, 0.12) !important; border-color: rgba(var(--kt-accent-rgb),0.40) !important; color: rgba(0, 0, 0, 0.70) !important; }
 html:not(.dark) .erg-tab-active  { background: rgba(var(--kt-accent-rgb),0.18) !important; border-color: rgba(var(--kt-accent-rgb),0.65) !important; }
 html:not(.dark) .erg-pill        { border-color: rgba(var(--kt-accent-rgb),0.20) !important; background: rgba(var(--kt-accent-rgb),0.04) !important; }
-html:not(.dark) .erg-pill:hover  { color: #0b5c28 !important; border-color: rgba(var(--kt-accent-rgb),0.45) !important; background: rgba(var(--kt-accent-rgb),0.10) !important; }
+html:not(.dark) .erg-pill:hover  { color: var(--kt-accent) !important; border-color: rgba(var(--kt-accent-rgb),0.45) !important; background: rgba(var(--kt-accent-rgb),0.10) !important; }
 html:not(.dark) .erg-pill-active { background: rgba(var(--kt-accent-rgb),0.16) !important; border-color: rgba(var(--kt-accent-rgb),0.55) !important; }
 /* Record output text: should be dark green, not gray */
-html:not(.dark) .erg-record-text  { color: #0b5c28 !important; }
+html:not(.dark) .erg-record-text  { color: var(--kt-accent) !important; }
 html:not(.dark) .erg-record-label { color: rgba(var(--kt-accent-rgb),0.65) !important; }
 html:not(.dark) .erg-copy-hint    { color: rgba(var(--kt-accent-rgb),0.55) !important; }
 html:not(.dark) .erg-dd-caret     { color: rgba(var(--kt-accent-rgb),0.70) !important; }
@@ -1102,7 +1137,7 @@ html:not(.dark) .ehp-auth-grid      { background: rgba(var(--kt-accent-rgb),0.10
 /* Green accent elements inside terminals need !important to survive the broad * rule */
 html:not(.dark) .ehp-hop-key        { color: var(--kt-accent) !important; }
 html:not(.dark) .ehp-hop-num        { color: rgba(var(--kt-accent-rgb),0.70) !important; }
-html:not(.dark) .ehp-section-header { color: #0b5c28 !important; }
+html:not(.dark) .ehp-section-header { color: var(--kt-accent) !important; }
 /* Dim elements */
 html:not(.dark) .ehp-hop-ip         { color: rgba(0, 0, 0, 0.45) !important; }
 html:not(.dark) .ehp-hop-ts         { color: rgba(0, 0, 0, 0.42) !important; }

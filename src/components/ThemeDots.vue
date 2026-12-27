@@ -91,9 +91,6 @@ useEventListener(document, 'keydown', (e: KeyboardEvent) => {
 });
 
 function accentColor(name: KtAccentKey) {
-  if (name === 'yellow' && accentFamily.value === 'light') {
-    return '#FFD94D';
-  }
   return ktAccents[accentFamily.value][name];
 }
 
@@ -102,11 +99,7 @@ function themeDotAccent(theme: typeof ktThemes[number]) {
   if (!family) {
     return theme.swatchAccent;
   }
-  const accent = dotAccentFor(theme.key);
-  if (family === 'light' && accent === 'yellow') {
-    return '#FFD94D';
-  }
-  return ktAccents[family][accent];
+  return ktAccents[family][dotAccentFor(theme.key)];
 }
 
 // Trash Polka's swatch carries a crop of its own window ink in its accent, so it
@@ -282,7 +275,6 @@ function startDrag(e: PointerEvent) {
             v-for="name in ACCENT_ORDER"
             :key="name"
             class="acc"
-            :class="{ 'acc-yellow': name === 'yellow' }"
             :style="{ background: accentColor(name) }"
             :title="accentLabel(name)"
             :aria-label="t('components.themeDots.accentNamed', { name: accentLabel(name) })"
@@ -382,10 +374,6 @@ function startDrag(e: PointerEvent) {
   &[aria-pressed='true'] {
     box-shadow: 0 0 0 2px var(--kt-accent);
   }
-}
-
-html:not(.dark) .acc-yellow {
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
 }
 
 html:not(.dark) .swatch,

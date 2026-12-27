@@ -252,26 +252,26 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
 /* ── Light mode ── */
 html:not(.dark) .rn-sublabel { color: rgba(0, 0, 0, 0.55); }
 
-html:not(.dark) .rn-arrows { color: rgba(13, 112, 51, 0.45); }
+html:not(.dark) .rn-arrows { color: rgba(var(--kt-accent-rgb), 0.45); }
 
 /* .rn-input-wrap matches systemic [class*="-input"] → keep bg transparent (input inside gets f0f0f0) */
-html:not(.dark) .rn-input-wrap { background: transparent !important; border-color: rgba(13, 112, 51, 0.25); }
-html:not(.dark) .rn-input-wrap:focus-within { border-color: rgba(13, 112, 51, 0.55); }
+html:not(.dark) .rn-input-wrap { background: transparent !important; border-color: rgba(var(--kt-accent-rgb), 0.25); }
+html:not(.dark) .rn-input-wrap:focus-within { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 
 html:not(.dark) .rn-input {
   background: #f0f0f0;
-  color: #0d7033;
+  color: var(--kt-accent);
 }
 
 html:not(.dark) .rn-input::placeholder { color: rgba(0, 0, 0, 0.25); }
 
 html:not(.dark) .rn-copy-btn {
-  background: rgba(13, 112, 51, 0.08);
-  border-color: rgba(13, 112, 51, 0.30);
-  color: #0b5c28;
+  background: rgba(var(--kt-accent-rgb), 0.08);
+  border-color: rgba(var(--kt-accent-rgb), 0.30);
+  color: var(--kt-accent);
 }
 
 html:not(.dark) .rn-copy-btn:hover:not(:disabled) {
-  background: rgba(13, 112, 51, 0.15);
+  background: rgba(var(--kt-accent-rgb), 0.15);
 }
 </style>

@@ -268,7 +268,7 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
 /* ── Light mode ── */
 html:not(.dark) .tb-sublabel { color: rgba(0, 0, 0, 0.55); }
 
-html:not(.dark) .tb-arrows { color: rgba(13, 112, 51, 0.45); }
+html:not(.dark) .tb-arrows { color: rgba(var(--kt-accent-rgb), 0.45); }
 
 html:not(.dark) .tb-divider-label { color: rgba(0, 0, 0, 0.30); }
 
@@ -279,18 +279,18 @@ html:not(.dark) .tb-textarea {
 }
 
 html:not(.dark) .tb-textarea::placeholder { color: rgba(0, 0, 0, 0.25); }
-html:not(.dark) .tb-textarea:focus { border-color: rgba(13, 112, 51, 0.55); }
-html:not(.dark) .tb-textarea-binary { color: #0d7033; }
+html:not(.dark) .tb-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
+html:not(.dark) .tb-textarea-binary { color: var(--kt-accent); }
 
 html:not(.dark) .tb-copy-btn {
-  background: rgba(13, 112, 51, 0.08);
-  border-color: rgba(13, 112, 51, 0.30);
-  color: #0b5c28;
+  background: rgba(var(--kt-accent-rgb), 0.08);
+  border-color: rgba(var(--kt-accent-rgb), 0.30);
+  color: var(--kt-accent);
 }
 
 html:not(.dark) .tb-copy-btn:hover:not(:disabled) {
-  background: rgba(13, 112, 51, 0.18);
-  border-color: #0d7033;
-  color: #0d7033;
+  background: rgba(var(--kt-accent-rgb), 0.18);
+  border-color: var(--kt-accent);
+  color: var(--kt-accent);
 }
 </style>

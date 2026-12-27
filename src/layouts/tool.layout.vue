@@ -78,7 +78,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
     <div :class="isFullscreen ? 'tool-wrapper-fullscreen' : 'tool-wrapper'">
       <div v-if="isFullscreen && !noHeader" class="tool-header-compact">
         <div class="tool-header-compact-left">
-          <span class="tool-title-compact">{{ toolTitle }}</span>
+          <span class="tool-title-compact on-marker">{{ toolTitle }}</span>
           <span class="tool-desc-compact">{{ toolDescription }}</span>
         </div>
         <div id="tool-header-extra" class="tool-header-extra" />

@@ -302,16 +302,16 @@ function digitColor(n: number) {
 /* ── Light mode ── */
 html:not(.dark) .ch-panel {
   background: var(--kt-term-bg, #e0e0e0);
-  border-color: rgba(13, 112, 51, 0.25);
+  border-color: rgba(var(--kt-accent-rgb), 0.25);
 }
 
 html:not(.dark) .ch-grid {
-  border-bottom-color: rgba(13, 112, 51, 0.15);
+  border-bottom-color: rgba(var(--kt-accent-rgb), 0.15);
 }
 
 html:not(.dark) .ch-cell {
-  border-right-color: rgba(13, 112, 51, 0.10);
-  border-bottom-color: rgba(13, 112, 51, 0.10);
+  border-right-color: rgba(var(--kt-accent-rgb), 0.10);
+  border-bottom-color: rgba(var(--kt-accent-rgb), 0.10);
 }
 
 html:not(.dark) .ch-col-header {
@@ -320,38 +320,38 @@ html:not(.dark) .ch-col-header {
 }
 
 html:not(.dark) .ch-scope-name { color: rgba(0, 0, 0, 0.55); }
-html:not(.dark) .ch-scope-bit  { color: rgba(13, 112, 51, 0.55); }
+html:not(.dark) .ch-scope-bit  { color: rgba(var(--kt-accent-rgb), 0.55); }
 
 html:not(.dark) .ch-checkbox {
   background: rgba(0, 0, 0, 0.08);
-  border-color: rgba(13, 112, 51, 0.30);
+  border-color: rgba(var(--kt-accent-rgb), 0.30);
 }
 
 html:not(.dark) .ch-checkbox:hover {
-  background: rgba(13, 112, 51, 0.08);
-  border-color: rgba(13, 112, 51, 0.55);
+  background: rgba(var(--kt-accent-rgb), 0.08);
+  border-color: rgba(var(--kt-accent-rgb), 0.55);
 }
 
 html:not(.dark) .ch-checkbox-on {
-  background: rgba(13, 112, 51, 0.15);
-  border-color: #0d7033;
-  color: #0d7033;
+  background: rgba(var(--kt-accent-rgb), 0.15);
+  border-color: var(--kt-accent);
+  color: var(--kt-accent);
 }
 
-html:not(.dark) .ch-symbolic   { color: rgba(13, 112, 51, 0.70); }
+html:not(.dark) .ch-symbolic   { color: rgba(var(--kt-accent-rgb), 0.70); }
 
-html:not(.dark) .ch-cmd-wrap   { border-top-color: rgba(13, 112, 51, 0.15); }
+html:not(.dark) .ch-cmd-wrap   { border-top-color: rgba(var(--kt-accent-rgb), 0.15); }
 
-html:not(.dark) .ch-prompt     { color: rgba(13, 112, 51, 0.55); }
+html:not(.dark) .ch-prompt     { color: rgba(var(--kt-accent-rgb), 0.55); }
 
 html:not(.dark) .ch-copy-btn {
-  border-color: rgba(13, 112, 51, 0.25);
-  color: rgba(13, 112, 51, 0.60);
+  border-color: rgba(var(--kt-accent-rgb), 0.25);
+  color: rgba(var(--kt-accent-rgb), 0.60);
 }
 
 html:not(.dark) .ch-copy-btn:hover {
-  background: rgba(13, 112, 51, 0.10);
-  border-color: rgba(13, 112, 51, 0.55);
-  color: #0d7033;
+  background: rgba(var(--kt-accent-rgb), 0.10);
+  border-color: rgba(var(--kt-accent-rgb), 0.55);
+  color: var(--kt-accent);
 }
 </style>

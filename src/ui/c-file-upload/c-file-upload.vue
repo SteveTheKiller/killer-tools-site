@@ -126,8 +126,8 @@ html:not(.dark) .fu-browse-btn {
 }
 
 html:not(.dark) .fu-browse-btn:hover {
-  background: rgba(13, 112, 51, 0.18);
-  border-color: rgba(13, 112, 51, 0.70);
+  background: rgba(var(--kt-accent-rgb), 0.18);
+  border-color: rgba(var(--kt-accent-rgb), 0.70);
   color: #083d1a;
 }
 </style>

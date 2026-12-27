@@ -333,7 +333,7 @@ async function copyValue(label: string, value: string) {
 /* ── Light mode ── */
 html:not(.dark) .base-input-box {
   background: #f0f0f0;
-  border-color: rgba(13, 112, 51, 0.35);
+  border-color: rgba(var(--kt-accent-rgb), 0.35);
 }
 
 html:not(.dark) .base-input {
@@ -342,12 +342,12 @@ html:not(.dark) .base-input {
 
 html:not(.dark) .base-input::placeholder { color: rgba(0, 0, 0, 0.30); }
 
-html:not(.dark) .base-input-divider { background: rgba(13, 112, 51, 0.20); }
+html:not(.dark) .base-input-divider { background: rgba(var(--kt-accent-rgb), 0.20); }
 
 html:not(.dark) .base-stepper-label { color: rgba(0, 0, 0, 0.45); }
 
 html:not(.dark) .base-step-btn {
-  border-color: rgba(13, 112, 51, 0.35);
+  border-color: rgba(var(--kt-accent-rgb), 0.35);
   color: #083d1a;
 }
 
@@ -363,18 +363,18 @@ html:not(.dark) .base-section-header { color: rgba(0, 0, 0, 0.55) !important; }
 
 html:not(.dark) .base-label { color: rgba(0, 0, 0, 0.55); }
 
-html:not(.dark) .base-value { color: #0d7033; }
+html:not(.dark) .base-value { color: var(--kt-accent); }
 
 html:not(.dark) .base-mini-btn {
-  border-color: rgba(13, 112, 51, 0.30);
+  border-color: rgba(var(--kt-accent-rgb), 0.30);
   color: #083d1a;
 }
 
 html:not(.dark) .base-mini-val { color: #083d1a; }
 
-html:not(.dark) .base-copy { color: rgba(13, 112, 51, 0.35); }
-html:not(.dark) .base-row:hover .base-copy { color: rgba(13, 112, 51, 0.70); }
-html:not(.dark) .base-copy-done { color: #0d7033 !important; }
+html:not(.dark) .base-copy { color: rgba(var(--kt-accent-rgb), 0.35); }
+html:not(.dark) .base-row:hover .base-copy { color: rgba(var(--kt-accent-rgb), 0.70); }
+html:not(.dark) .base-copy-done { color: var(--kt-accent) !important; }
 
 /* Systemic [class*="-stepper"] rule applies #f0f0f0 to these; override to transparent */
 html:not(.dark) .base-stepper     { background: transparent !important; }

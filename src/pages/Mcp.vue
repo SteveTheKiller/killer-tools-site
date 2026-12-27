@@ -208,7 +208,7 @@ useHead({
       <div class="mcp-heading">
         <img class="mcp-mark" src="/brand/mcp.png?v=c11f3506" alt="" aria-hidden="true">
         <h1 class="mcp-wordmark">
-          Killer<span>MCP</span>
+          Killer<span class="on-marker">MCP</span>
         </h1>
       </div>
       <p class="mcp-lead">

@@ -313,11 +313,7 @@ html:not(.dark) .home-all-tools {
 html:not(.dark) .home-sort-btn.home-sort-btn-active {
   background: var(--kt-accent-sel) !important;
   border-color: var(--kt-accent-sel) !important;
-  color: #ffffff !important;
+  color: var(--kt-accent) !important;
   text-shadow: none;
-}
-
-html[data-kt-theme='light'][data-kt-accent='yellow'] .home-sort-btn.home-sort-btn-active {
-  color: #24231C !important;
 }
 </style>

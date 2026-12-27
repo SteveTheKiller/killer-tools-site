@@ -235,7 +235,7 @@ html:not(.dark) .nato-input {
   color: rgba(0, 0, 0, 0.85);
 }
 html:not(.dark) .nato-input::placeholder { color: rgba(0, 0, 0, 0.28); }
-html:not(.dark) .nato-input:focus { border-color: rgba(13, 112, 51, 0.55); }
+html:not(.dark) .nato-input:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 
 /* .nato-input-panel matched by systemic [class*="-panel"] → gets #cccccc bg, visible on page */
 html:not(.dark) .nato-input-panel { background: transparent !important; border: none !important; }
@@ -252,19 +252,19 @@ html:not(.dark) .nato-terminal-header {
 
 html:not(.dark) .nato-char { color: rgba(0, 0, 0, 0.75); }
 html:not(.dark) .nato-char-symbol { color: rgba(0, 0, 0, 0.35); }
-html:not(.dark) .nato-arrow { color: rgba(13, 112, 51, 0.40); }
-html:not(.dark) .nato-word { color: #0d7033; }
+html:not(.dark) .nato-arrow { color: rgba(var(--kt-accent-rgb), 0.40); }
+html:not(.dark) .nato-word { color: var(--kt-accent); }
 html:not(.dark) .nato-word-dim { color: rgba(0, 0, 0, 0.30); }
 
 html:not(.dark) .nato-copy-btn {
-  background: rgba(13, 112, 51, 0.08);
-  border-color: rgba(13, 112, 51, 0.30);
-  color: #0b5c28;
+  background: rgba(var(--kt-accent-rgb), 0.08);
+  border-color: rgba(var(--kt-accent-rgb), 0.30);
+  color: var(--kt-accent);
 }
 html:not(.dark) .nato-copy-btn:hover {
-  background: rgba(13, 112, 51, 0.18);
-  border-color: #0d7033;
-  color: #0d7033;
+  background: rgba(var(--kt-accent-rgb), 0.18);
+  border-color: var(--kt-accent);
+  color: var(--kt-accent);
 }
 
 /* ── Copy button ── */

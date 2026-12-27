@@ -433,7 +433,7 @@ const details = computed(() => [
   letter-spacing: 0.02em;
 }
 
-html:not(.dark) .qr-caption { color: #0b5c28; }
+html:not(.dark) .qr-caption { color: var(--kt-accent); }
 
 /* ── Open Key URI button: app Scan-button recipe (kt-search-btn family):
    dark translucent base, accent border + text, mono voice. Targets the

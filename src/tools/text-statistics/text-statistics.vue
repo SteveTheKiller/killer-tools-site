@@ -125,7 +125,7 @@ html:not(.dark) .ts-input {
   border-color: rgba(0, 0, 0, 0.15);
   color: rgba(0, 0, 0, 0.80);
 }
-html:not(.dark) .ts-input:focus       { border-color: rgba(13, 112, 51, 0.50); }
+html:not(.dark) .ts-input:focus       { border-color: rgba(var(--kt-accent-rgb), 0.50); }
 html:not(.dark) .ts-input::placeholder { color: rgba(0, 0, 0, 0.30); }
 
 html:not(.dark) .ts-stats {
@@ -133,7 +133,7 @@ html:not(.dark) .ts-stats {
   border-color: rgba(0, 0, 0, 0.12);
 }
 html:not(.dark) .ts-stat-label { color: rgba(0, 0, 0, 0.45); }
-html:not(.dark) .ts-stat-value { color: #0b5c28; }
+html:not(.dark) .ts-stat-value { color: var(--kt-accent); }
 html:not(.dark) .ts-divider    { background: rgba(0, 0, 0, 0.10); }
 
 /* ── Mobile: stack vertically ── */

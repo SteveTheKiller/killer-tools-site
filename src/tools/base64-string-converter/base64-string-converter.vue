@@ -274,13 +274,13 @@ html:not(.dark) .b6-pill {
 }
 
 html:not(.dark) .b6-pill:hover:not(.b6-pill-active) {
-  background: rgba(13, 112, 51, 0.08);
+  background: rgba(var(--kt-accent-rgb), 0.08);
   color: rgba(0, 0, 0, 0.75);
 }
 
 html:not(.dark) .b6-pill-active {
-  background: rgba(13, 112, 51, 0.18);
-  color: #0b5c28;
+  background: rgba(var(--kt-accent-rgb), 0.18);
+  color: var(--kt-accent);
 }
 
 html:not(.dark) .b6-textarea {
@@ -290,8 +290,8 @@ html:not(.dark) .b6-textarea {
 }
 
 html:not(.dark) .b6-textarea::placeholder { color: rgba(0, 0, 0, 0.32); }
-html:not(.dark) .b6-textarea:focus { border-color: rgba(13, 112, 51, 0.55); }
-html:not(.dark) .b6-textarea-output { color: #0b5c28; }
+html:not(.dark) .b6-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
+html:not(.dark) .b6-textarea-output { color: var(--kt-accent); }
 
 html:not(.dark) .b6-btn {
   background: rgba(0, 0, 0, 0.08);
@@ -301,17 +301,17 @@ html:not(.dark) .b6-btn {
 
 html:not(.dark) .b6-btn:hover {
   background: rgba(0, 0, 0, 0.14);
-  border-color: rgba(13, 112, 51, 0.50);
+  border-color: rgba(var(--kt-accent-rgb), 0.50);
   color: rgba(0, 0, 0, 0.90);
 }
 
 html:not(.dark) .b6-btn-accent {
-  border-color: rgba(13, 112, 51, 0.55);
+  border-color: rgba(var(--kt-accent-rgb), 0.55);
   color: #083d1a;
 }
 
 html:not(.dark) .b6-btn-accent:hover {
-  background: rgba(13, 112, 51, 0.14);
+  background: rgba(var(--kt-accent-rgb), 0.14);
   color: #052d12;
 }
 </style>

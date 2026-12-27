@@ -491,11 +491,11 @@ async function copy(val: string) {
 /* ── Light mode ── */
 html:not(.dark) .rc-select {
   background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(13, 112, 51, 0.2);
+  border-color: rgba(var(--kt-accent-rgb), 0.2);
   color: rgba(0, 0, 0, 0.8);
 }
 
-html:not(.dark) .rc-select:focus { border-color: rgba(13, 112, 51, 0.5); }
+html:not(.dark) .rc-select:focus { border-color: rgba(var(--kt-accent-rgb), 0.5); }
 
 html:not(.dark) .rc-panel-bar { color: rgba(0, 0, 0, 0.70) !important; }
 html:not(.dark) .rc-panel-bar .kt-terminal-bar-title { color: rgba(0, 0, 0, 0.70) !important; }
@@ -511,28 +511,28 @@ html:not(.dark) .rc-formatted { color: rgba(0, 0, 0, 0.35); }
 
 html:not(.dark) .rc-num {
   background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(13, 112, 51, 0.2);
+  border-color: rgba(var(--kt-accent-rgb), 0.2);
   color: rgba(0, 0, 0, 0.8);
 }
 
-html:not(.dark) .rc-num:focus { border-color: rgba(13, 112, 51, 0.5); }
+html:not(.dark) .rc-num:focus { border-color: rgba(var(--kt-accent-rgb), 0.5); }
 
-html:not(.dark) .rc-result-time { color: #0d7033; }
+html:not(.dark) .rc-result-time { color: var(--kt-accent); }
 html:not(.dark) .rc-result-empty { color: rgba(0, 0, 0, 0.15) !important; }
-html:not(.dark) .rc-result-sub { color: rgba(13, 112, 51, 0.55); }
+html:not(.dark) .rc-result-sub { color: rgba(var(--kt-accent-rgb), 0.55); }
 
 html:not(.dark) .rc-copy-btn {
-  border-color: rgba(13, 112, 51, 0.25);
-  color: rgba(13, 112, 51, 0.55);
+  border-color: rgba(var(--kt-accent-rgb), 0.25);
+  color: rgba(var(--kt-accent-rgb), 0.55);
 }
 
 html:not(.dark) .rc-copy-btn:hover,
 html:not(.dark) .rc-copy-done {
-  border-color: rgba(13, 112, 51, 0.55) !important;
-  color: rgba(13, 112, 51, 0.9) !important;
+  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
+  color: rgba(var(--kt-accent-rgb), 0.9) !important;
 }
 
-html:not(.dark) .rc-no-failure { color: #0d7033; }
+html:not(.dark) .rc-no-failure { color: var(--kt-accent); }
 
 html:not(.dark) .rc-alert-warn {
   background: rgba(180, 100, 0, 0.07);
@@ -540,8 +540,8 @@ html:not(.dark) .rc-alert-warn {
 }
 
 html:not(.dark) .rc-alert-info {
-  background: rgba(13, 112, 51, 0.06);
-  color: rgba(13, 112, 51, 0.8);
+  background: rgba(var(--kt-accent-rgb), 0.06);
+  color: rgba(var(--kt-accent-rgb), 0.8);
 }
 
 html:not(.dark) .rc-notes { color: rgba(0, 0, 0, 0.3); }

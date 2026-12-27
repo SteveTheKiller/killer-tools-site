@@ -251,17 +251,17 @@ html:not(.dark) .pc-text { color: rgba(0, 0, 0, 0.60); }
 
 html:not(.dark) .pc-result {
   background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(13, 112, 51, 0.15);
+  border-color: rgba(var(--kt-accent-rgb), 0.15);
 }
 
-html:not(.dark) .pc-result-active { border-color: rgba(13, 112, 51, 0.30); }
-html:not(.dark) .pc-result-active:hover { background: rgba(13, 112, 51, 0.06); border-color: rgba(13, 112, 51, 0.50); }
+html:not(.dark) .pc-result-active { border-color: rgba(var(--kt-accent-rgb), 0.30); }
+html:not(.dark) .pc-result-active:hover { background: rgba(var(--kt-accent-rgb), 0.06); border-color: rgba(var(--kt-accent-rgb), 0.50); }
 
-html:not(.dark) .pc-result-val { color: #0d7033; }
+html:not(.dark) .pc-result-val { color: var(--kt-accent); }
 html:not(.dark) .pc-result-negative .pc-result-val { color: #b02020; }
 
 html:not(.dark) .pc-result-empty { color: rgba(0, 0, 0, 0.25); }
 
-html:not(.dark) .pc-result-copy { color: rgba(13, 112, 51, 0.40); }
-html:not(.dark) .pc-result-active:hover .pc-result-copy { color: rgba(13, 112, 51, 0.75); }
+html:not(.dark) .pc-result-copy { color: rgba(var(--kt-accent-rgb), 0.40); }
+html:not(.dark) .pc-result-active:hover .pc-result-copy { color: rgba(var(--kt-accent-rgb), 0.75); }
 </style>

@@ -594,7 +594,7 @@ html:not(.dark) .qrg-tab-active {
   margin-top: 4px;
 }
 
-html:not(.dark) .qr-caption { color: #0b5c28; }
+html:not(.dark) .qr-caption { color: var(--kt-accent); }
 
 .qr-download {
   margin-top: 8px;

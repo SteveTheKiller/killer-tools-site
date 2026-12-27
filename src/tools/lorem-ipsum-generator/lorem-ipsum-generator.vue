@@ -408,43 +408,43 @@ html:not(.dark) .li-controls {
   border-color: rgba(0, 0, 0, 0.10);
 }
 html:not(.dark) .li-label    { color: rgba(0, 0, 0, 0.70); }
-html:not(.dark) .li-val      { color: #0d7033; }
+html:not(.dark) .li-val      { color: var(--kt-accent); }
 
 html:not(.dark) .li-dual-range::before {
   background: linear-gradient(
     to right,
-    rgba(13, 112, 51, 0.15) var(--min, 0%),
-    #0d7033 var(--min, 0%),
-    #0d7033 var(--max, 100%),
-    rgba(13, 112, 51, 0.15) var(--max, 100%)
+    rgba(var(--kt-accent-rgb), 0.15) var(--min, 0%),
+    var(--kt-accent-sel)var(--min, 0%),
+    var(--kt-accent-sel)var(--max, 100%),
+    rgba(var(--kt-accent-rgb), 0.15) var(--max, 100%)
   );
 }
 html:not(.dark) .li-dual-min::-webkit-slider-thumb,
-html:not(.dark) .li-dual-max::-webkit-slider-thumb { background: #0d7033; border-color: #fff; box-shadow: 0 0 0 3px rgba(13,112,51,0.25); }
+html:not(.dark) .li-dual-max::-webkit-slider-thumb { background: var(--kt-accent); border-color: #fff; box-shadow: 0 0 0 3px rgba(var(--kt-accent-rgb),0.25); }
 html:not(.dark) .li-dual-min::-moz-range-thumb,
-html:not(.dark) .li-dual-max::-moz-range-thumb { background: #0d7033; border-color: #fff; }
+html:not(.dark) .li-dual-max::-moz-range-thumb { background: var(--kt-accent); border-color: #fff; }
 
 html:not(.dark) .li-slider {
   background: linear-gradient(
     to right,
-    #0d7033 calc(var(--val, 50) * 1%),
-    rgba(13, 112, 51, 0.18) calc(var(--val, 50) * 1%)
+    var(--kt-accent-sel)calc(var(--val, 50) * 1%),
+    rgba(var(--kt-accent-rgb), 0.18) calc(var(--val, 50) * 1%)
   );
 }
-html:not(.dark) .li-slider::-webkit-slider-thumb { background: #0d7033; border-color: #fff; box-shadow: 0 0 0 3px rgba(13,112,51,0.25); }
-html:not(.dark) .li-slider::-moz-range-thumb     { background: #0d7033; border-color: #fff; }
+html:not(.dark) .li-slider::-webkit-slider-thumb { background: var(--kt-accent); border-color: #fff; box-shadow: 0 0 0 3px rgba(var(--kt-accent-rgb),0.25); }
+html:not(.dark) .li-slider::-moz-range-thumb     { background: var(--kt-accent); border-color: #fff; }
 
 html:not(.dark) .li-toggle {
   border-color: rgba(0, 0, 0, 0.15);
   color: rgba(0, 0, 0, 0.50);
 }
 html:not(.dark) .li-toggle-on {
-  border-color: #0d7033 !important;
-  background: rgba(13, 112, 51, 0.12) !important;
-  color: #0b5c28 !important;
+  border-color: var(--kt-accent) !important;
+  background: rgba(var(--kt-accent-rgb), 0.12) !important;
+  color: var(--kt-accent) !important;
 }
 
-html:not(.dark) .li-stat          { color: rgba(13, 112, 51, 0.70); }
+html:not(.dark) .li-stat          { color: rgba(var(--kt-accent-rgb), 0.70); }
 html:not(.dark) .li-stat-sep      { color: rgba(0, 0, 0, 0.25); }
 
 /* Match output terminal bg to controls panel so the rounded corners aren't gray.
@@ -455,8 +455,8 @@ html:not(.dark) .li-output-wrap.li-output-wrap.li-output-wrap.li-output-wrap.li-
   border-color: rgba(0, 0, 0, 0.10) !important;
 }
 html:not(.dark) .li-output.li-output { background: transparent !important; color: rgba(0, 0, 0, 0.75) !important; }
-html:not(.dark) .li-btn           { color: #0d7033; border-color: rgba(13, 112, 51, 0.35); }
-html:not(.dark) .li-btn:hover     { background: rgba(13, 112, 51, 0.08) !important; border-color: rgba(13,112,51,0.65); color: #0b5c28; }
-html:not(.dark) .li-btn-primary   { background: rgba(13, 112, 51, 0.10) !important; border-color: rgba(13,112,51,0.45); color: #0b5c28; }
-html:not(.dark) .li-btn-primary:hover { background: rgba(13, 112, 51, 0.18) !important; border-color: #0d7033; }
+html:not(.dark) .li-btn           { color: var(--kt-accent); border-color: rgba(var(--kt-accent-rgb), 0.35); }
+html:not(.dark) .li-btn:hover     { background: rgba(var(--kt-accent-rgb), 0.08) !important; border-color: rgba(var(--kt-accent-rgb),0.65); color: var(--kt-accent); }
+html:not(.dark) .li-btn-primary   { background: rgba(var(--kt-accent-rgb), 0.10) !important; border-color: rgba(var(--kt-accent-rgb),0.45); color: var(--kt-accent); }
+html:not(.dark) .li-btn-primary:hover { background: rgba(var(--kt-accent-rgb), 0.18) !important; border-color: var(--kt-accent); }
 </style>

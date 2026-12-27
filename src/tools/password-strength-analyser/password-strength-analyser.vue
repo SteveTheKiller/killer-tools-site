@@ -301,13 +301,13 @@ const details = computed(() => [
 /* ── Light mode ── */
 html:not(.dark) .ps-crack-block {
   background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(13, 112, 51, 0.20);
+  border-color: rgba(var(--kt-accent-rgb), 0.20);
 }
 
 html:not(.dark) .ps-bar-track { background: rgba(0, 0, 0, 0.12); }
 
-html:not(.dark) .ps-crack-time  { color: #0b5c28; }
-html:not(.dark) .ps-detail-value { color: #0d7033 !important; }
+html:not(.dark) .ps-crack-time  { color: var(--kt-accent); }
+html:not(.dark) .ps-detail-value { color: var(--kt-accent) !important; }
 html:not(.dark) .ps-note        { color: rgba(0, 0, 0, 0.40); }
 
 html:not(.dark) .ps-input       { color: rgba(0, 0, 0, 0.85) !important; }
