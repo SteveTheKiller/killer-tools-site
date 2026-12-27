@@ -1873,6 +1873,7 @@ pages:
     updatesTitle: "업데이트는 시스템에 맡기세요."
     updatesBody: ".deb나 .rpm을 설치한 뒤에는 KillerSetup과 앱이 시스템의 다른 소프트웨어와 함께 업데이트됩니다."
     folderTitle: "파일을 저장한 폴더에서 터미널로 설치"
+    unsignedNote: ".rpm 파일 자체는 서명되어 있지 않아서 zypper에 --allow-unsigned-rpm이 필요합니다. 체크섬은 릴리스의 서명된 목록인 SHA256SUMS.txt에 있습니다."
     sourceTitle: "패키지 소스를 직접 추가"
     sourceBody: ".deb와 .rpm은 이 작업을 대신해 줍니다. 다음 명령은 패키지 소스를 직접 추가하고 KillerSetup을 설치합니다."
     cliTitle: "Windows 명령줄"

@@ -1873,6 +1873,7 @@ pages:
     updatesTitle: "Biarkan sistem yang memperbarui."
     updatesBody: "Setelah .deb atau .rpm, KillerSetup dan aplikasinya diperbarui bersama semua yang lain di sistem Anda."
     folderTitle: "Instal file di terminal, dari folder tempat Anda menyimpannya"
+    unsignedNote: "File .rpm itu sendiri tidak bertanda tangan, jadi zypper memerlukan --allow-unsigned-rpm. Checksum-nya ada di daftar rilis yang bertanda tangan, SHA256SUMS.txt."
     sourceTitle: "Tambahkan sendiri sumber paketnya"
     sourceBody: ".deb dan .rpm melakukannya untuk Anda. Perintah ini menambahkannya secara manual dan menginstal KillerSetup."
     cliTitle: "Baris perintah di Windows"

@@ -1877,6 +1877,7 @@ pages:
     updatesTitle: "Để hệ thống lo việc cập nhật."
     updatesBody: "Sau khi cài .deb hoặc .rpm, KillerSetup và các ứng dụng được cập nhật cùng mọi thứ khác trên hệ thống."
     folderTitle: "Cài tệp trong terminal, từ thư mục bạn đã lưu tệp"
+    unsignedNote: "Bản thân tệp .rpm không được ký, nên zypper cần --allow-unsigned-rpm. Mã kiểm tra của tệp có trong danh sách đã ký của bản phát hành, SHA256SUMS.txt."
     sourceTitle: "Tự thêm nguồn gói"
     sourceBody: "Gói .deb và .rpm làm việc này giúp bạn. Các lệnh sau thêm nguồn gói bằng tay và cài KillerSetup."
     cliTitle: "Dòng lệnh trên Windows"

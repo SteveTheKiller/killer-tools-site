@@ -53,6 +53,11 @@ const apps = [
   { name: 'KillerShot', url: 'https://killershot.net', icon: 'kst-icon', wordmark: 'killershot', tag: 'pages.about.tagKillerShot' },
 ];
 
+// Each line of a command in parts. A narrow screen breaks it only between them, after a space or a slash, never inside a switch or a file name.
+function linesOf(command: string) {
+  return command.split('\n').map(line => line.split(/(?<= )|(?<=[^./]\/)(?!\/)/));
+}
+
 function copyCommand(command: string, label: string) {
   copy(command, { notificationMessage: t('pages.mcp.copy.copied', { label }) });
 }
@@ -141,18 +146,21 @@ useHead({
       <div class="setup-commands">
         <div v-for="item in fileCommands" :key="item.system" class="setup-command">
           <span class="setup-system">{{ item.system }}</span>
-          <pre dir="ltr"><code>{{ item.command }}</code></pre>
+          <code dir="ltr"><span v-for="line in linesOf(item.command)" :key="line.join('')"><template v-for="(part, at) in line" :key="at"><b>{{ part }}</b><wbr></template></span></code>
           <button type="button" class="setup-copy" @click="copyCommand(item.command, item.system)">
             {{ t('pages.mcp.actions.copyCommand') }}
           </button>
         </div>
       </div>
+      <p class="setup-exact">
+        {{ text('pages.setup.unsignedNote') }}
+      </p>
       <h3>{{ text('pages.setup.sourceTitle') }}</h3>
       <p>{{ text('pages.setup.sourceBody') }}</p>
       <div class="setup-commands">
         <div v-for="item in sourceCommands" :key="item.system" class="setup-command">
           <span class="setup-system">{{ item.system }}</span>
-          <pre dir="ltr"><code>{{ item.command }}</code></pre>
+          <code dir="ltr"><span v-for="line in linesOf(item.command)" :key="line.join('')"><template v-for="(part, at) in line" :key="at"><b>{{ part }}</b><wbr></template></span></code>
           <button type="button" class="setup-copy" @click="copyCommand(item.command, item.system)">
             {{ t('pages.mcp.actions.copyCommand') }}
           </button>
@@ -167,7 +175,7 @@ useHead({
       <p>{{ text('pages.setup.cliBody') }}</p>
       <div class="setup-commands">
         <div v-for="item in windowsCommands" :key="item.system" class="setup-command">
-          <pre dir="ltr"><code>{{ item.command }}</code></pre>
+          <code dir="ltr"><span v-for="line in linesOf(item.command)" :key="line.join('')"><template v-for="(part, at) in line" :key="at"><b>{{ part }}</b><wbr></template></span></code>
           <button type="button" class="setup-copy" @click="copyCommand(item.command, 'KillerSetup')">
             {{ t('pages.mcp.actions.copyCommand') }}
           </button>
@@ -242,9 +250,16 @@ html:not(.dark) .setup-file { color: var(--kt-text, #111) !important; }
 .setup-card > .setup-commands:last-child { margin-bottom: 0; }
 .setup-command { display: flex; flex-wrap: wrap; align-items: stretch; gap: 4px 10px; }
 .setup-system { flex: 1 0 100%; color: var(--kt-rail-text, #9a9a9a); font-size: 12px; }
-pre { flex: 1; min-width: 0; margin: 0; padding: 12px 14px; overflow-x: auto; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); font: inherit; font-size: 13px; line-height: 1.6; }
-code { color: var(--kt-accent); font: inherit; }
-:global(html[data-kt-theme='black'] .setup-page pre) { background: #000; }
+code { flex: 1; min-width: 0; padding: 12px 14px; color: var(--kt-accent); overflow-x: auto; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); font: inherit; font-size: 13px; line-height: 1.6; }
+/* The font joins two dashes or slashes into one sign. Here each is shown as it has to be typed. */
+code, .setup-exact { font-variant-ligatures: no-contextual; }
+/* What wraps is set in, so the start of the next command can be seen. */
+code span { display: block; padding-inline-start: 2ch; text-indent: -2ch; }
+code b { font-weight: inherit; white-space: nowrap; }
+@media (max-width: 359px) {
+  code { padding: 10px 8px; font-size: 11px; }
+}
+:global(html[data-kt-theme='black'] .setup-page code) { background: #000; }
 .setup-copy { align-self: flex-start; min-height: 43px; padding: 9px 16px; border: 1px solid var(--kt-accent); border-radius: 4px; background: transparent; color: var(--kt-accent); font: inherit; font-size: 13px; cursor: pointer; }
 .setup-copy:hover, .setup-copy:focus-visible { background: var(--kt-accent); color: var(--kt-modal, #0a0a0a); }
 .setup-copy:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }

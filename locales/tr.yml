@@ -1873,6 +1873,7 @@ pages:
     updatesTitle: "Güncellemeyi sisteminize bırakın."
     updatesBody: ".deb veya .rpm'den sonra KillerSetup ve uygulamalar, sisteminizdeki diğer her şeyle birlikte güncellenir."
     folderTitle: "Dosyayı, kaydettiğiniz klasörden terminalde yükleyin"
+    unsignedNote: ".rpm dosyasının kendisi imzalı değildir, bu yüzden zypper için --allow-unsigned-rpm gerekir. Sağlama toplamı, sürümün imzalı listesi olan SHA256SUMS.txt dosyasındadır."
     sourceTitle: "Paket kaynağını kendiniz ekleyin"
     sourceBody: ".deb ve .rpm bunu sizin yerinize yapar. Bu komutlar kaynağı elle ekler ve KillerSetup'ı yükler."
     cliTitle: "Windows'ta komut satırı"

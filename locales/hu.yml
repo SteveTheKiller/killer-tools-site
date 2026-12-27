@@ -1842,6 +1842,7 @@ pages:
     updatesTitle: "Bízza a frissítést a rendszerre."
     updatesBody: "A .deb vagy az .rpm után a KillerSetup és az alkalmazások a rendszer többi részével együtt frissülnek."
     folderTitle: "A fájl telepítése terminálban, abból a mappából, ahová mentette"
+    unsignedNote: "Maga az .rpm fájl nincs aláírva, ezért a zyppernek kell az --allow-unsigned-rpm kapcsoló. Az ellenőrzőösszege a kiadás aláírt listájában, a SHA256SUMS.txt fájlban van."
     sourceTitle: "A csomagforrás hozzáadása saját kezűleg"
     sourceBody: "A .deb és az .rpm ezt elvégzi Ön helyett. Ezek a parancsok kézzel adják hozzá, és telepítik a KillerSetupot."
     cliTitle: "Parancssor Windowson"

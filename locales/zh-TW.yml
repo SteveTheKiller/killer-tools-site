@@ -1873,6 +1873,7 @@ pages:
     updatesTitle: "把更新交給系統。"
     updatesBody: "安裝 .deb 或 .rpm 之後，KillerSetup 和應用程式會跟系統上的其他軟體一起更新。"
     folderTitle: "在儲存檔案的資料夾中，用終端機安裝"
+    unsignedNote: ".rpm 檔案本身沒有簽署，所以 zypper 需要 --allow-unsigned-rpm。它的總和檢查碼列在該版本已簽署的清單 SHA256SUMS.txt 中。"
     sourceTitle: "自行加入套件來源"
     sourceBody: ".deb 和 .rpm 會替你完成這件事。這些指令會手動加入套件來源，並安裝 KillerSetup。"
     cliTitle: "Windows 命令列"

@@ -1873,6 +1873,7 @@ pages:
     updatesTitle: "更新はシステムに任せます。"
     updatesBody: ".deb か .rpm を入れた後は、KillerSetup もアプリも、システムのほかのソフトと一緒に更新されます。"
     folderTitle: "ファイルを保存したフォルダーで、ターミナルからインストール"
+    unsignedNote: ".rpm ファイル自体には署名がないため、zypper には --allow-unsigned-rpm が必要です。チェックサムは、リリースの署名済みリスト SHA256SUMS.txt にあります。"
     sourceTitle: "パッケージソースを自分で追加"
     sourceBody: ".deb と .rpm なら自動で追加されます。手動で追加し、KillerSetup をインストールするコマンドは次のとおりです。"
     cliTitle: "Windows のコマンドライン"

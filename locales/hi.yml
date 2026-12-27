@@ -1873,6 +1873,7 @@ pages:
     updatesTitle: "अपडेट अपने सिस्टम पर छोड़ दें।"
     updatesBody: ".deb या .rpm के बाद KillerSetup और ऐप्स आपके सिस्टम की बाकी सभी चीज़ों के साथ अपडेट होते हैं।"
     folderTitle: "फ़ाइल को टर्मिनल में उसी फ़ोल्डर से इंस्टॉल करें जहाँ आपने उसे सहेजा है"
+    unsignedNote: ".rpm फ़ाइल खुद हस्ताक्षरित नहीं है, इसलिए zypper को --allow-unsigned-rpm चाहिए। उसका चेकसम रिलीज़ की हस्ताक्षरित सूची SHA256SUMS.txt में है।"
     sourceTitle: "पैकेज स्रोत खुद जोड़ें"
     sourceBody: ".deb और .rpm यह आपके लिए कर देते हैं। ये कमांड उसे हाथ से जोड़ते हैं और KillerSetup इंस्टॉल करते हैं।"
     cliTitle: "Windows पर कमांड लाइन"

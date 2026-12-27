@@ -1873,6 +1873,7 @@ pages:
     updatesTitle: "اپ ڈیٹس اپنے سسٹم پر چھوڑ دیں۔"
     updatesBody: ".deb یا .rpm کے بعد KillerSetup اور ایپس آپ کے سسٹم کی باقی ہر چیز کے ساتھ اپ ڈیٹ ہوتی ہیں۔"
     folderTitle: "فائل کو ٹرمینل میں اسی فولڈر سے انسٹال کریں جہاں آپ نے اسے محفوظ کیا ہے"
+    unsignedNote: "‏.rpm فائل خود دستخط شدہ نہیں ہے، اس لیے zypper کو ‎--allow-unsigned-rpm چاہیے۔ اس کا چیک سم ریلیز کی دستخط شدہ فہرست SHA256SUMS.txt میں ہے۔"
     sourceTitle: "پیکیج سورس خود شامل کریں"
     sourceBody: ".deb اور .rpm یہ کام آپ کے لیے کر دیتے ہیں۔ یہ کمانڈز اسے ہاتھ سے شامل کرتی ہیں اور KillerSetup انسٹال کرتی ہیں۔"
     cliTitle: "Windows پر کمانڈ لائن"

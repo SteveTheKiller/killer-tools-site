@@ -1877,6 +1877,7 @@ pages:
     updatesTitle: "Deixe o sistema atualizá-los."
     updatesBody: "Depois do .deb ou do .rpm, o KillerSetup e os aplicativos são atualizados com todo o resto do sistema."
     folderTitle: "Instale o arquivo em um terminal, na pasta em que você o salvou"
+    unsignedNote: "O arquivo .rpm em si não é assinado, por isso o zypper precisa de --allow-unsigned-rpm. A soma de verificação dele está na lista assinada da versão, SHA256SUMS.txt."
     sourceTitle: "Adicione você mesmo a fonte de pacotes"
     sourceBody: "O .deb e o .rpm fazem isso por você. Estes comandos adicionam a fonte manualmente e instalam o KillerSetup."
     cliTitle: "Linha de comando no Windows"

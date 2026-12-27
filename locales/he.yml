@@ -1873,6 +1873,7 @@ pages:
     updatesTitle: "תנו למערכת לעדכן אותן."
     updatesBody: "אחרי התקנת ה-.deb או ה-.rpm, האפליקציות ו-KillerSetup מתעדכנים יחד עם כל השאר במערכת."
     folderTitle: "התקנת הקובץ במסוף, מהתיקייה שבה שמרתם אותו"
+    unsignedNote: "קובץ ה-.rpm עצמו לא חתום, ולכן zypper צריך את האפשרות ‎--allow-unsigned-rpm. סכום הביקורת שלו נמצא ברשימה החתומה של הגרסה, SHA256SUMS.txt."
     sourceTitle: "הוספת מקור החבילות בעצמכם"
     sourceBody: "קובצי ה-.deb וה-.rpm עושים את זה בשבילכם. הפקודות האלה מוסיפות אותו ידנית ומתקינות את KillerSetup."
     cliTitle: "שורת הפקודה ב-Windows"

@@ -1874,6 +1874,7 @@ pages:
     updatesTitle: "دع نظامك يحدّثها."
     updatesBody: "بعد تثبيت .deb أو .rpm، يتحدّث KillerSetup والتطبيقات مع كل شيء آخر في نظامك."
     folderTitle: "ثبّت الملف من الطرفية، من المجلد الذي حفظته فيه"
+    unsignedNote: "ملف .rpm نفسه غير موقّع، لذا يحتاج zypper إلى الخيار ‎--allow-unsigned-rpm. يوجد المجموع الاختباري للملف في قائمة الإصدار الموقّعة SHA256SUMS.txt."
     sourceTitle: "أضف مصدر الحزم بنفسك"
     sourceBody: "تقوم حزمتا .deb و.rpm بذلك نيابةً عنك. تضيفه هذه الأوامر يدويًا وتثبّت KillerSetup."
     cliTitle: "سطر الأوامر في Windows"
