@@ -4,5 +4,5 @@
     "composite": true,
     "types": ["node", "vitest"]
   },
-  "include": ["vite.config.*", "playwright.config.*"]
+  "include": ["vite.config.*", "playwright.config.*", "src/first-look.ts", "src/themes.ts"]
 }

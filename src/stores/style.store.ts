@@ -3,7 +3,8 @@ import type { KtAccentKey, KtThemeKey } from '@/themes';
 import { useMediaQuery, useStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { computed, nextTick, watch, watchEffect } from 'vue';
-import { accentTriple, themeInputColor } from '@/themes';
+import { FIRST_LOOK } from '@/first-look';
+import { accentCache, accentTriple, themeInputColor } from '@/themes';
 import { grainTileUrl, parseColor } from '@/utils/grain-tile';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
 import { uiScale } from '@/utils/ui-scale';
@@ -13,15 +14,15 @@ const VALID_ACCENTS: (KtAccentKey | '')[] = ['', 'red', 'orange', 'yellow', 'gre
 
 export const useStyleStore = defineStore('style', {
   state: () => {
-    // Six-theme engine (Grunge port). Default = Dark(Teal); saved choice wins.
-    const ktTheme = useStorage('kt-theme', 'dark') as Ref<KtThemeKey>;
+    // Six-theme engine (Grunge port). A saved choice wins over the first look.
+    const ktTheme = useStorage('kt-theme', FIRST_LOOK.theme) as Ref<KtThemeKey>;
     if (!VALID_THEMES.includes(ktTheme.value)) {
-      ktTheme.value = 'dark';
+      ktTheme.value = FIRST_LOOK.theme;
     }
 
-    // Accent override for the neutral themes (Dark/Light/Black). Defaults to
-    // teal (site identity); empty string = the theme's own default accent.
-    const ktAccent = useStorage('kt-accent', 'teal') as Ref<KtAccentKey | ''>;
+    // Accent override for the neutral themes (Dark/Light/Black).
+    // Empty string = the theme's own default accent.
+    const ktAccent = useStorage('kt-accent', FIRST_LOOK.accent) as Ref<KtAccentKey | ''>;
     if (!VALID_ACCENTS.includes(ktAccent.value)) {
       ktAccent.value = '';
     }
@@ -65,7 +66,7 @@ export const useStyleStore = defineStore('style', {
         d.style.setProperty('--kt-accent-rgb', t.rgb.join(', '));
         // First-paint cache (read by the index.html inline script)
         try {
-          localStorage.setItem('kt-av', `${t.base}|${t.pressed}|${t.rgb.join(', ')}|${t.sel}`);
+          localStorage.setItem('kt-av', accentCache(ktTheme.value, activeAccent.value)!);
         }
         catch {}
       }

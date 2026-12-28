@@ -48,10 +48,12 @@
     (function () {
       var d = document.documentElement;
       var bg = { dark: '#333333', light: '#b8b8b8', black: '#161616', blood: '#4a1f20', greed: '#0a5234', cyanotic: '#0a4a6e', ectoplasm: '#293c3f', decay: '#403f3b', malaise: '#303638', sepulchre: '#3a352f', delirium: '#343344', mourning: '#554c5d', trashpolka: '#333333' };
-      var t = 'dark';
+      /* The build fills in the look of a first visit from src/first-look.ts */
+      var t = '%FIRST_THEME%';
+      var first = '%FIRST_ACCENT%';
       try {
         var s = localStorage.getItem('kt-theme');
-        if (s) { s = s.replace(/^"|"$/g, ''); if (bg[s]) { t = s; } }
+        if (s) { first = ''; s = s.replace(/^"|"$/g, ''); if (bg[s]) { t = s; } }
       }
       catch (e) {}
       d.setAttribute('data-kt-theme', t);
@@ -63,7 +65,7 @@
       /* Saved accent (neutral themes only), cached by the style store */
       if ({ dark: 1, light: 1, black: 1, trashpolka: 1 }[t]) {
         try {
-          var v = localStorage.getItem('kt-av');
+          var v = localStorage.getItem('kt-av') || first;
           if (v) {
             var s = v.split('|');
             d.style.setProperty('--kt-accent', s[0]);

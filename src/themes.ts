@@ -1,7 +1,7 @@
 import type { GlobalThemeOverrides } from 'naive-ui';
 
 // ── KillerTools Grunge theme engine: six family themes + per-theme accents,
-// ported from the apps/landing pages. Default = Black(Teal), the site identity.
+// ported from the apps/landing pages. What a first visit gets is in first-look.ts.
 // Neutral themes (Dark, Light, Black) support eight accent colors; the
 // colored themes (Blood, Greed, Cyanotic) have fixed palettes.
 
@@ -96,6 +96,12 @@ export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): Acce
     return { base, hover: base, pressed: base, sel, rgb: hexToRgb(base) };
   }
   return { base, hover: shade(base, 0.18), pressed: shade(base, -0.2), sel, rgb: hexToRgb(base) };
+}
+
+// The accent the way the first-paint script in index.html reads it
+export function accentCache(theme: KtThemeKey, accent?: KtAccentKey | ''): string | null {
+  const triple = accentTriple(theme, accent);
+  return triple && [triple.base, triple.pressed, triple.rgb.join(', '), triple.sel].join('|');
 }
 
 interface DarkPalette {
