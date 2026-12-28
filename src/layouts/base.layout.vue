@@ -9,26 +9,21 @@ import NavbarButtons from '@/components/NavbarButtons.vue';
 import ThemeDots from '@/components/ThemeDots.vue';
 import { config } from '@/config';
 import { useStyleStore } from '@/stores/style.store';
-import { NEUTRAL_THEMES, THEME_DEFAULT_ACCENT } from '@/themes';
+import { ACCENT_THEMES, THEME_DEFAULT_ACCENT } from '@/themes';
 import { useToolStore } from '@/tools/tools.store';
 import MenuLayout from '../components/MenuLayout.vue';
 
 const themeVars = useThemeVars();
 const styleStore = useStyleStore();
 
-// Generated wordmark art, following the live theme + accent (colored themes
-// fall back to the teal site identity)
+// Generated wordmark art. The marker stroke behind "Tools" is in the live accent,
+// or in the theme's own color where a theme has no accents.
 const wmSrc = computed(() => {
   const t = styleStore.ktTheme;
-  // Colored themes (blood/greed/cyanotic) use bespoke textured wordmarks
-  // with the warm theme-ink 'Tools' baked in.
-  // Trash Polka has no wordmark set of its own; it borrows Black's in the chosen accent
-  if (!NEUTRAL_THEMES.includes(t) && t !== 'trashpolka') {
+  if (!ACCENT_THEMES.includes(t)) {
     return `/brand/killertools-wordmark-${t}.png`;
   }
-  const accent = styleStore.activeAccent || THEME_DEFAULT_ACCENT[t] || 'teal';
-  const suffix = t === 'light' ? 'light' : t === 'black' || t === 'trashpolka' ? 'black' : 'dark';
-  return `/brand/killertools-wordmark-${accent}-${suffix}.png`;
+  return `/brand/killertools-wordmark-${styleStore.activeAccent || THEME_DEFAULT_ACCENT[t]}-${t}.png`;
 });
 
 const { t } = useI18n();
