@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Av- og påbryteren for policyen. 1 lar PowerShell-skript kjøre slik verdien ExecutionPolicy tillater, og 0 blokkerer alle skript.",
+  "Do not include drivers with Windows Updates": "Ikke ta med drivere i Windows-oppdateringer",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Beskytter pålogging med Eksternt skrivebord mot CVE-2018-0886. 0 avviser klienter og servere uten oppdateringen, 1 (Mitigated) slipper fortsatt inn klienter uten den, og 2 (Vulnerable) tillater angrepet. Bruk 0 når alle maskiner har oppdateringen.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Tillat ventemodustilstander (S1-S3) i hvilemodus (koblet til strøm)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Lar en datamaskin som er koblet til strøm, bruke ventemodustilstandene S1 til S3 når den går i hvilemodus. Sett den til 0 på servere og andre maskiner som må kunne nås hele tiden.",
+  "Enable insecure guest logons": "Aktiver usikre gjestepålogginger",
+  "Limit reservable bandwidth": "Begrens båndbredde som kan reserveres",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Angir hvor mange prosent av en tilkobling alle programmer til sammen kan reservere for seg selv. Uten policyen begrenser Windows det til 80 prosent.",
   "Account Policy - Password": "Kontoregler - Passord",
   "Minimum Password Length": "Minste passordlengde",
   "7 characters": "7 tegn",

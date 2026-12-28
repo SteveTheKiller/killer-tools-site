@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "اس پالیسی کو آن اور آف کرنے والی ویلیو۔ 1 پر PowerShell اسکرپٹس ExecutionPolicy ویلیو کی اجازت کے مطابق چلتی ہیں، اور 0 پر ہر اسکرپٹ بلاک ہو جاتی ہے۔",
+  "Do not include drivers with Windows Updates": "Windows اپ ڈیٹس میں ڈرائیورز شامل نہ کریں",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "ریموٹ ڈیسک ٹاپ سائن ان کو CVE-2018-0886 سے بچاتا ہے۔ 0 بغیر پیچ والے کلائنٹس اور سرورز کو مسترد کرتا ہے، 1 (Mitigated) بغیر پیچ والے کلائنٹس کو اب بھی آنے دیتا ہے، اور 2 (Vulnerable) حملے کی گنجائش چھوڑ دیتا ہے۔ جب تمام مشینوں پر پیچ لگ جائے تو 0 استعمال کریں۔",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "سلیپ کے دوران اسٹینڈ بائی حالتوں (S1-S3) کی اجازت دیں (پلگ ان)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "پلگ ان کمپیوٹر کو سلیپ کے دوران S1 سے S3 تک کی اسٹینڈ بائی حالتیں استعمال کرنے دیتا ہے۔ سرورز اور ایسی دوسری مشینوں پر اسے 0 رکھیں جن تک رسائی ہر وقت ضروری ہے۔",
+  "Enable insecure guest logons": "غیر محفوظ مہمان لاگ آنز فعال کریں",
+  "Limit reservable bandwidth": "محفوظ کی جا سکنے والی بینڈوڈتھ محدود کریں",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "طے کرتا ہے کہ تمام پروگرام مل کر کسی کنکشن کا کتنے فیصد اپنے لیے محفوظ کر سکتے ہیں۔ اس پالیسی کے بغیر Windows اسے 80 فیصد تک محدود رکھتا ہے۔",
   "0": "0",
   "1": "1",
   "2": "2",

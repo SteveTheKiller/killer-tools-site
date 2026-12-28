@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "Gönderen Etki Alanının Kimliği Doğrulanmadı",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Gönderen etki alanı gerekli kimlik doğrulama düzeyini karşılamadığı için Outlook.com, Hotmail ve Live iletiyi reddetti.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "From adresindeki etki alanı SPF, DKIM ve DMARC denetimlerini geçemiyor. Microsoft, kişisel posta kutularına günde 5.000'den fazla ileti gönderen etki alanlarından üçünü de ister. Geri dönen ileti hangisinin başarısız olduğunu gösterir.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "Gönderim yapan tüm hizmetleri kapsayan bir SPF kaydı yayımlayın, DKIM imzalamayı açın ve From etki alanıyla uyumlu, en az p=none içeren bir DMARC kaydı yayımlayın. Ardından yeniden gönderin.",
   "Authentication & Authorization (5.7.x)": "Kimlik Doğrulama ve Yetkilendirme (5.7.x)",
   "Delivery Not Authorized": "Teslimat Yetkilendirilmedi",
   "The sending address is not permitted to send to this recipient.": "Gönderen adresinin bu alıcıya gönderim yapmasına izin verilmiyor.",

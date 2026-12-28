@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Саясаттың қосқышы. 1 мәні PowerShell скрипттерін ExecutionPolicy мәні рұқсат еткендей іске қосуға мүмкіндік береді, ал 0 барлық скриптті бұғаттайды.",
+  "Do not include drivers with Windows Updates": "Windows жаңартуларына драйверлерді қоспау",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Қашықтағы жұмыс үстеліне кіруді CVE-2018-0886 осалдығынан қорғайды. 0 түзетуі жоқ клиенттер мен серверлерді қабылдамайды, 1 (Mitigated) түзетуі жоқ клиенттерді әлі де кіргізеді, ал 2 (Vulnerable) шабуылға жол береді. Барлық компьютерде түзету болғанда 0 мәнін қолданыңыз.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Ұйқы режимінде күту күйлеріне (S1-S3) рұқсат беру (желіге қосулы)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Желіге қосулы компьютерге ұйқы режимінде S1 мен S3 аралығындағы күту күйлерін пайдалануға мүмкіндік береді. Серверлер мен қолжетімді болып тұруы керек басқа компьютерлерде 0 мәнін қойыңыз.",
+  "Enable insecure guest logons": "Қауіпсіз емес қонақ кірулерін қосу",
+  "Limit reservable bandwidth": "Резервтелетін өткізу қабілетін шектеу",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Барлық бағдарлама бірге қосылымның қанша пайызын өзіне резервтей алатынын белгілейді. Бұл саясат болмаса, Windows оны 80 пайызбен шектейді.",
   "Info": "Ақпарат",
   "Warning": "Ескерту",
   "Critical": "Критикалық",

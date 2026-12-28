@@ -1,4 +1,6 @@
 {
+  "Per-device Intune license for devices without a user of their own, such as kiosks, dedicated devices, and phone-room devices. It has no Conditional Access or app protection policies.": "以裝置計費的 Intune 授權，適用於沒有專屬使用者的裝置，例如資訊站、專用裝置和電話間裝置。不含條件式存取和應用程式保護原則。",
+  "Team member add-on for Project Online: update tasks, issues, and risks, and submit timesheets in the browser. Microsoft retired Project Online on September 30, 2026.": "Project Online 的小組成員附加授權：在瀏覽器中更新工作、問題和風險，並提交時程表。Microsoft 已於 2026 年 9 月 30 日停用 Project Online。",
   "Web and mobile Office apps, Exchange, Teams, SharePoint, and 1TB OneDrive. No desktop Office apps. Max 300 users.": "網頁版與行動版 Office 應用程式、Exchange、Teams、SharePoint 以及 1 TB OneDrive。不含桌面版 Office 應用程式。最多 300 名使用者。",
   "Everything in Basic plus full desktop Office apps (Word, Excel, PowerPoint, etc.). Max 300 users.": "包含 Basic 的所有內容，並新增完整的桌面版 Office 應用程式（Word、Excel、PowerPoint 等）。最多 300 名使用者。",
   "Business Standard plus Intune, Entra ID P1, Defender for Business, and advanced security features. Max 300 users.": "Business Standard 加上 Intune、Entra ID P1、Defender for Business 以及進階安全功能。最多 300 名使用者。",

@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Vypínač této zásady. Hodnota 1 povolí skripty PowerShellu v rozsahu hodnoty ExecutionPolicy, hodnota 0 zablokuje všechny skripty.",
+  "Do not include drivers with Windows Updates": "Nezahrnovat ovladače do aktualizací Windows",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Chrání přihlašování přes Vzdálenou plochu před CVE-2018-0886. 0 odmítá klienty a servery bez opravy, 1 (Mitigated) klienty bez opravy ještě pustí dovnitř a 2 (Vulnerable) útok umožňuje. Jakmile mají opravu všechny počítače, použijte 0.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Povolit pohotovostní stavy (S1-S3) při spánku (napájení ze sítě)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Umožní počítači napájenému ze sítě používat při spánku pohotovostní stavy S1 až S3. Na serverech a dalších počítačích, které musí zůstat dostupné, nastavte 0.",
+  "Enable insecure guest logons": "Povolit nezabezpečená přihlášení typu host",
+  "Limit reservable bandwidth": "Omezit rezervovatelnou šířku pásma",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Určuje, kolik procent připojení si mohou všechny programy dohromady rezervovat. Bez této zásady to Windows omezuje na 80 procent.",
   "Info": "Informace",
   "Warning": "Varování",
   "Critical": "Kritické",

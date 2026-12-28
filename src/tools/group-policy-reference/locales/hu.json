@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "A házirend ki- és bekapcsolója. 1 esetén a PowerShell-parancsfájlok az ExecutionPolicy értéke szerint futhatnak, 0 esetén minden parancsfájl tiltva van.",
+  "Do not include drivers with Windows Updates": "Illesztőprogramok kihagyása a Windows-frissítésekből",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Védi a Távoli asztali bejelentkezéseket a CVE-2018-0886 ellen. A 0 elutasítja a javítás nélküli ügyfeleket és kiszolgálókat, az 1 (Mitigated) a javítás nélküli ügyfeleket még beengedi, a 2 (Vulnerable) pedig lehetővé teszi a támadást. Használja a 0 értéket, amint minden gépen megvan a javítás.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Készenléti állapotok (S1-S3) engedélyezése alvás közben (hálózati tápellátásnál)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Lehetővé teszi, hogy a hálózati áramról működő számítógép alváskor az S1-S3 készenléti állapotokat használja. Állítsa 0-ra a kiszolgálókon és minden olyan gépen, amelynek elérhetőnek kell maradnia.",
+  "Enable insecure guest logons": "Nem biztonságos vendégbejelentkezések engedélyezése",
+  "Limit reservable bandwidth": "Lefoglalható sávszélesség korlátozása",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Megadja, hogy az összes program együtt egy kapcsolat hány százalékát foglalhatja le magának. A házirend nélkül a Windows 80 százalékban korlátozza.",
   "Info": "Infó",
   "Warning": "Figyelmeztetés",
   "Critical": "Kritikus",

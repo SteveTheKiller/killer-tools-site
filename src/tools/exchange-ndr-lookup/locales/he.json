@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "דומיין השולח לא אומת",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Outlook.com, Hotmail ו-Live דחו את ההודעה כי דומיין השולח לא עומד ברמת האימות הנדרשת.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "הדומיין בכתובת From לא עובר SPF, DKIM ו-DMARC. Microsoft דורשת את שלושתם מדומיינים ששולחים יותר מ-5,000 הודעות ביום לתיבות הדואר הפרטיות שלה. הודעת ההחזרה מראה איזו בדיקה נכשלה.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "פרסמו רשומת SPF שמכסה את כל שירותי השליחה, הפעילו חתימת DKIM ופרסמו רשומת DMARC עם p=none לפחות שתואמת את דומיין From. אחר כך שלחו שוב.",
   "Authentication & Authorization (5.7.x)": "אימות והרשאה (5.7.x)",
   "Delivery Not Authorized": "המסירה אינה מורשית",
   "The sending address is not permitted to send to this recipient.": "כתובת השולח אינה מורשית לשלוח לנמען זה.",

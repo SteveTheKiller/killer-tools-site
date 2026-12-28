@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "İlkenin açma kapama anahtarı. 1, PowerShell betiklerinin ExecutionPolicy değerinin izin verdiği şekilde çalışmasını sağlar; 0 tüm betikleri engeller.",
+  "Do not include drivers with Windows Updates": "Sürücüleri Windows güncelleştirmelerine dahil etme",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Uzak Masaüstü oturum açmalarını CVE-2018-0886'ya karşı korur. 0, yaması olmayan istemcileri ve sunucuları reddeder; 1 (Mitigated) yaması olmayan istemcileri hâlâ içeri alır; 2 (Vulnerable) saldırıya izin verir. Tüm makinelerde yama olduğunda 0 kullanın.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Uyku sırasında bekleme durumlarına (S1-S3) izin ver (prize takılı)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Prize takılı bir bilgisayarın uykuya geçtiğinde S1 ile S3 arasındaki bekleme durumlarını kullanmasına izin verir. Sunucularda ve erişilebilir kalması gereken diğer makinelerde 0 yapın.",
+  "Enable insecure guest logons": "Güvenli olmayan konuk oturumlarını etkinleştir",
+  "Limit reservable bandwidth": "Ayrılabilir bant genişliğini sınırla",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Tüm programların birlikte bir bağlantının yüzde kaçını kendileri için ayırabileceğini belirler. İlke olmadan Windows bunu yüzde 80 ile sınırlar.",
   "Account Policy - Password": "Hesap İlkesi - Parola",
   "Minimum Password Length": "Minimum Parola Uzunluğu",
   "7 characters": "7 karakter",

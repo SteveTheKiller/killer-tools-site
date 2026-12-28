@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "Odesílající doména není ověřena",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Outlook.com, Hotmail a Live zprávu odmítly, protože odesílající doména nesplňuje požadovanou úroveň ověření.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "Doména v adrese From neprochází kontrolami SPF, DKIM a DMARC. Microsoft vyžaduje všechny tři od domén, které do jeho osobních schránek posílají více než 5 000 zpráv denně. Zpráva o nedoručení ukazuje, která selhala.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "Zveřejněte záznam SPF, který pokrývá všechny odesílající služby, zapněte podepisování DKIM a zveřejněte záznam DMARC alespoň s p=none, který odpovídá doméně From. Potom zprávu odešlete znovu.",
   "Authentication & Authorization (5.7.x)": "Ověřování a autorizace (5.7.x)",
   "Delivery Not Authorized": "Doručení není povoleno",
   "The sending address is not permitted to send to this recipient.": "Odesílající adresa nemá oprávnění odesílat zprávy tomuto příjemci.",

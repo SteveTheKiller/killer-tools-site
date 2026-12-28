@@ -1,4 +1,6 @@
 {
+  "Per-device Intune license for devices without a user of their own, such as kiosks, dedicated devices, and phone-room devices. It has no Conditional Access or app protection policies.": "רישיון Intune לפי מכשיר, למכשירים בלי משתמש משלהם, כמו קיוסקים, מכשירים ייעודיים ומכשירים בתאי טלפון. אין בו גישה מותנית או מדיניות הגנה על אפליקציות.",
+  "Team member add-on for Project Online: update tasks, issues, and risks, and submit timesheets in the browser. Microsoft retired Project Online on September 30, 2026.": "תוסף לחברי צוות ב-Project Online: עדכון משימות, בעיות וסיכונים והגשת דוחות שעות בדפדפן. Microsoft הוציאה את Project Online משימוש ב-30 בספטמבר 2026.",
   "Web and mobile Office apps, Exchange, Teams, SharePoint, and 1TB OneDrive. No desktop Office apps. Max 300 users.": "אפליקציות Office לאינטרנט ולנייד, Exchange, Teams, SharePoint ו-OneDrive בנפח 1TB. ללא אפליקציות Office לשולחן העבודה. עד 300 משתמשים.",
   "Everything in Basic plus full desktop Office apps (Word, Excel, PowerPoint, etc.). Max 300 users.": "כל מה שכלול ב-Basic, וכן אפליקציות Office מלאות לשולחן העבודה (Word, Excel, PowerPoint ועוד). עד 300 משתמשים.",
   "Business Standard plus Intune, Entra ID P1, Defender for Business, and advanced security features. Max 300 users.": "Business Standard וכן Intune, Entra ID P1, Defender for Business ותכונות אבטחה מתקדמות. עד 300 משתמשים.",

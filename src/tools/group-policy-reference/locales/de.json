@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Der Ein- und Ausschalter der Richtlinie. 1 lässt PowerShell-Skripts so laufen, wie es ihr Wert ExecutionPolicy erlaubt, und 0 blockiert jedes Skript.",
+  "Do not include drivers with Windows Updates": "Keine Treiber in Windows-Updates einschließen",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Schützt Remotedesktop-Anmeldungen vor CVE-2018-0886. 0 lehnt ungepatchte Clients und Server ab, 1 (Mitigated) lässt ungepatchte Clients noch herein, und 2 (Vulnerable) lässt den Angriff zu. Verwenden Sie 0, sobald jeder Rechner den Patch hat.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Standbyzustände (S1-S3) im Energiesparmodus zulassen (Netzbetrieb)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Lässt einen Computer im Netzbetrieb die Standbyzustände S1 bis S3 verwenden, wenn er in den Energiesparmodus geht. Setzen Sie den Wert auf Servern und anderen Rechnern, die erreichbar bleiben müssen, auf 0.",
+  "Enable insecure guest logons": "Unsichere Gastanmeldungen aktivieren",
+  "Limit reservable bandwidth": "Reservierbare Bandbreite einschränken",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Legt fest, wie viel Prozent einer Verbindung alle Programme zusammen für sich reservieren dürfen. Ohne die Richtlinie begrenzt Windows das auf 80 Prozent.",
   "Info": "Info",
   "Warning": "Warnung",
   "Critical": "Kritisch",

@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "مفتاح تشغيل النهج وإيقافه. القيمة 1 تتيح تشغيل برامج PowerShell النصية بحسب ما تسمح به قيمة ExecutionPolicy، والقيمة 0 تحظرها كلها.",
+  "Do not include drivers with Windows Updates": "عدم تضمين برامج التشغيل في تحديثات Windows",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "يحمي تسجيل الدخول عبر سطح المكتب البعيد من CVE-2018-0886. القيمة 0 ترفض الأجهزة العميلة والخوادم غير المصححة، والقيمة 1 (Mitigated) ما زالت تقبل الأجهزة العميلة غير المصححة، والقيمة 2 (Vulnerable) تتيح الهجوم. استخدم 0 بعد تثبيت التصحيح على كل الأجهزة.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "السماح بحالات الاستعداد (S1-S3) أثناء السكون (متصل بالكهرباء)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "يتيح للكمبيوتر المتصل بالكهرباء استخدام حالات الاستعداد من S1 إلى S3 أثناء السكون. اضبطه على 0 في الخوادم والأجهزة الأخرى التي يجب أن يبقى الوصول إليها ممكنًا.",
+  "Enable insecure guest logons": "تمكين عمليات تسجيل دخول الضيف غير الآمنة",
+  "Limit reservable bandwidth": "تقييد النطاق الترددي القابل للحجز",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "يحدد النسبة المئوية من الاتصال التي يمكن لكل البرامج مجتمعة حجزها لنفسها. من دون هذا النهج، يحدها Windows عند 80 بالمئة.",
   "0": "0",
   "1": "1",
   "2": "2",

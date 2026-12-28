@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "نطاق المرسل غير مصادق عليه",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "رفضت خدمات Outlook.com وHotmail وLive الرسالة لأن نطاق المرسل لا يستوفي مستوى المصادقة المطلوب.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "النطاق في عنوان From لا يجتاز SPF وDKIM وDMARC. تطلب Microsoft الثلاثة جميعها من النطاقات التي ترسل أكثر من 5,000 رسالة يوميًا إلى صناديق بريدها الشخصية. توضح رسالة الارتداد أيها فشل.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "انشر سجل SPF يشمل كل خدمات الإرسال، وفعّل توقيع DKIM، وانشر سجل DMARC بقيمة p=none على الأقل يتوافق مع نطاق From. ثم أعد الإرسال.",
   "Authentication & Authorization (5.7.x)": "المصادقة والتفويض (5.7.x)",
   "Delivery Not Authorized": "التسليم غير مصرّح به",
   "The sending address is not permitted to send to this recipient.": "عنوان المرسل غير مسموح له بالإرسال إلى هذا المستلم.",

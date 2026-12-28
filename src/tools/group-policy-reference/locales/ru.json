@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Выключатель этой политики. 1 разрешает запуск сценариев PowerShell так, как позволяет значение ExecutionPolicy, а 0 блокирует все сценарии.",
+  "Do not include drivers with Windows Updates": "Не включать драйверы в обновления Windows",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Защищает вход через удалённый рабочий стол от CVE-2018-0886. 0 отклоняет клиентов и серверы без исправления, 1 (Mitigated) ещё пускает клиентов без исправления, а 2 (Vulnerable) допускает атаку. Используйте 0, когда исправление есть на всех компьютерах.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Разрешить состояния ожидания (S1-S3) в спящем режиме (питание от сети)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Разрешает компьютеру с питанием от сети использовать в спящем режиме состояния ожидания от S1 до S3. На серверах и других компьютерах, которые должны оставаться доступными, задайте 0.",
+  "Enable insecure guest logons": "Включить небезопасный гостевой вход",
+  "Limit reservable bandwidth": "Ограничить резервируемую пропускную способность",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Задаёт, какую долю подключения в процентах могут зарезервировать для себя все программы вместе. Без этой политики Windows ограничивает её 80 процентами.",
   "Account Policy - Password": "Политика учетных записей - Пароль",
   "Minimum Password Length": "Минимальная длина пароля",
   "7 characters": "7 знаков",

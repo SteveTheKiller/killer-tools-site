@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Công tắc bật tắt của chính sách. 1 cho phép tập lệnh PowerShell chạy theo giá trị ExecutionPolicy, còn 0 chặn mọi tập lệnh.",
+  "Do not include drivers with Windows Updates": "Không đưa trình điều khiển vào bản cập nhật Windows",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Bảo vệ đăng nhập Remote Desktop trước CVE-2018-0886. 0 từ chối máy khách và máy chủ chưa vá, 1 (Mitigated) vẫn cho máy khách chưa vá vào, còn 2 (Vulnerable) để ngỏ cho cuộc tấn công. Dùng 0 khi mọi máy đã có bản vá.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Cho phép trạng thái chờ (S1-S3) khi ngủ (đang cắm điện)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Cho phép máy tính đang cắm điện dùng các trạng thái chờ từ S1 đến S3 khi ngủ. Đặt thành 0 trên máy chủ và các máy khác phải luôn truy cập được.",
+  "Enable insecure guest logons": "Bật đăng nhập khách không an toàn",
+  "Limit reservable bandwidth": "Giới hạn băng thông có thể dành riêng",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Đặt tỷ lệ phần trăm của một kết nối mà tất cả chương trình cộng lại được dành riêng cho mình. Nếu không có chính sách này, Windows giới hạn ở 80 phần trăm.",
   "Account Policy - Password": "Chính sách tài khoản - Mật khẩu",
   "Minimum Password Length": "Độ dài mật khẩu tối thiểu",
   "7 characters": "7 ký tự",

@@ -1,4 +1,6 @@
 {
+  "Per-device Intune license for devices without a user of their own, such as kiosks, dedicated devices, and phone-room devices. It has no Conditional Access or app protection policies.": "キオスク、専用デバイス、電話ブースのデバイスなど、特定のユーザーがいないデバイス向けのデバイス単位のIntuneライセンスです。条件付きアクセスとアプリ保護ポリシーは含まれません。",
+  "Team member add-on for Project Online: update tasks, issues, and risks, and submit timesheets in the browser. Microsoft retired Project Online on September 30, 2026.": "Project Onlineのチームメンバー向けアドオンです。ブラウザーでタスク、問題、リスクを更新し、タイムシートを提出できます。MicrosoftはProject Onlineを2026年9月30日に終了しました。",
   "Web and mobile Office apps, Exchange, Teams, SharePoint, and 1TB OneDrive. No desktop Office apps. Max 300 users.": "Web版およびモバイル版のOfficeアプリ、Exchange、Teams、SharePoint、1TBのOneDriveを含みます。デスクトップ版のOfficeアプリは含まれません。最大300ユーザーまで。",
   "Everything in Basic plus full desktop Office apps (Word, Excel, PowerPoint, etc.). Max 300 users.": "Basicのすべての機能に加え、デスクトップ版のOfficeアプリ(Word、Excel、PowerPointなど)がフルセットで含まれます。最大300ユーザーまで。",
   "Business Standard plus Intune, Entra ID P1, Defender for Business, and advanced security features. Max 300 users.": "Business Standardに加え、Intune、Entra ID P1、Defender for Business、高度なセキュリティ機能が含まれます。最大300ユーザーまで。",

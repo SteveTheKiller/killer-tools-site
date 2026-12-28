@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "Avsenderdomenet er ikke autentisert",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Outlook.com, Hotmail og Live avviste meldingen fordi avsenderdomenet ikke oppfyller det nødvendige autentiseringsnivået.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "Domenet i From-adressen består ikke SPF, DKIM og DMARC. Microsoft krever alle tre av domener som sender mer enn 5000 meldinger om dagen til de private postboksene deres. Returmeldingen viser hvilken som feilet.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "Publiser en SPF-oppføring som dekker alle tjenester som sender, slå på DKIM-signering, og publiser en DMARC-oppføring med minst p=none som stemmer med From-domenet. Send deretter på nytt.",
   "Authentication & Authorization (5.7.x)": "Autentisering og autorisasjon (5.7.x)",
   "Delivery Not Authorized": "Levering ikke tillatt",
   "The sending address is not permitted to send to this recipient.": "Avsenderadressen har ikke tillatelse til å sende til denne mottakeren.",

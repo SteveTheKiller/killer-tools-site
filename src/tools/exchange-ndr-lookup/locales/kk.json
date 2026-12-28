@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "Жіберуші домен аутентификациядан өтпеген",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Жіберуші домен талап етілетін аутентификация деңгейіне сай болмағандықтан, Outlook.com, Hotmail және Live хабарды қабылдамады.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "From мекенжайындағы домен SPF, DKIM және DMARC тексерулерінен өтпейді. Microsoft өзінің жеке пошта жәшіктеріне күніне 5000-нан көп хабар жіберетін домендерден үшеуін де талап етеді. Қайтарылған хабарда қайсысы өтпегені көрсетіледі.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "Барлық жіберуші қызметті қамтитын SPF жазбасын жариялаңыз, DKIM қолтаңбасын қосыңыз және From доменіне сәйкес келетін, кемінде p=none мәні бар DMARC жазбасын жариялаңыз. Содан кейін қайта жіберіңіз.",
   "Authentication & Authorization (5.7.x)": "Аутентификация және авторизация (5.7.x)",
   "Delivery Not Authorized": "Жеткізуге рұқсат етілмеген",
   "The sending address is not permitted to send to this recipient.": "Жіберуші мекенжайына осы алушыға хат жіберуге рұқсат етілмеген.",

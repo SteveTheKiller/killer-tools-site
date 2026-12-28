@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "Tên miền gửi chưa được xác thực",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Outlook.com, Hotmail và Live từ chối thư vì tên miền gửi không đạt mức xác thực bắt buộc.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "Tên miền trong địa chỉ From không vượt qua SPF, DKIM và DMARC. Microsoft yêu cầu cả ba đối với tên miền gửi hơn 5.000 thư mỗi ngày đến các hộp thư cá nhân của họ. Thư trả về cho biết mục nào không đạt.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "Công bố bản ghi SPF bao gồm mọi dịch vụ gửi thư, bật ký DKIM và công bố bản ghi DMARC với ít nhất p=none khớp với tên miền From. Sau đó gửi lại.",
   "Authentication & Authorization (5.7.x)": "Xác thực và Ủy quyền (5.7.x)",
   "Delivery Not Authorized": "Không được phép gửi",
   "The sending address is not permitted to send to this recipient.": "Địa chỉ gửi không được phép gửi đến người nhận này.",

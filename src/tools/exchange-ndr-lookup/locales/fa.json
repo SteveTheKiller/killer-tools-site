@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "دامنه فرستنده احراز هویت نشده است",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Outlook.com، Hotmail و Live پیام را رد کردند، چون دامنه فرستنده سطح احراز هویت لازم را ندارد.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "دامنه نشانی From از SPF، DKIM و DMARC عبور نمی‌کند. Microsoft هر سه را از دامنه‌هایی می‌خواهد که روزانه بیش از 5,000 پیام به صندوق‌های پستی شخصی‌اش می‌فرستند. پیام برگشتی نشان می‌دهد کدام یک ناموفق بوده است.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "یک رکورد SPF منتشر کنید که همه سرویس‌های ارسال را پوشش دهد، امضای DKIM را روشن کنید و یک رکورد DMARC با دست‌کم p=none منتشر کنید که با دامنه From هم‌خوان باشد. سپس دوباره بفرستید.",
   "Authentication & Authorization (5.7.x)": "احراز هویت و مجوزدهی (5.7.x)",
   "Delivery Not Authorized": "تحویل مجاز نیست",
   "The sending address is not permitted to send to this recipient.": "نشانی فرستنده اجازه ارسال به این گیرنده را ندارد.",

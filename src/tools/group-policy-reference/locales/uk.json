@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Вимикач цієї політики. 1 дозволяє запускати скрипти PowerShell так, як дозволяє значення ExecutionPolicy, а 0 блокує всі скрипти.",
+  "Do not include drivers with Windows Updates": "Не включати драйвери до оновлень Windows",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Захищає вхід через віддалений робочий стіл від CVE-2018-0886. 0 відхиляє клієнтів і сервери без виправлення, 1 (Mitigated) ще впускає клієнтів без виправлення, а 2 (Vulnerable) допускає атаку. Використовуйте 0, коли виправлення є на всіх комп'ютерах.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Дозволити стани очікування (S1-S3) у режимі сну (живлення від мережі)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Дозволяє комп'ютеру з живленням від мережі використовувати в режимі сну стани очікування від S1 до S3. На серверах та інших комп'ютерах, які мають залишатися доступними, задайте 0.",
+  "Enable insecure guest logons": "Увімкнути незахищений гостьовий вхід",
+  "Limit reservable bandwidth": "Обмежити резервовану пропускну здатність",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Визначає, який відсоток підключення можуть зарезервувати для себе всі програми разом. Без цієї політики Windows обмежує його 80 відсотками.",
   "Account Policy - Password": "Політика облікових записів - Пароль",
   "Minimum Password Length": "Мінімальна довжина пароля",
   "7 characters": "7 знаків",

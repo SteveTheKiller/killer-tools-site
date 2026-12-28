@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "Dominio remitente no autenticado",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Outlook.com, Hotmail y Live rechazaron el mensaje porque el dominio remitente no cumple el nivel de autenticación exigido.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "El dominio de la dirección From no supera SPF, DKIM y DMARC. Microsoft exige los tres a los dominios que envían más de 5000 mensajes al día a sus buzones personales. El mensaje de rechazo indica cuál falló.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "Publica un registro SPF que cubra todos los servicios de envío, activa la firma DKIM y publica un registro DMARC con al menos p=none que esté alineado con el dominio From. Después, vuelve a enviar.",
   "Authentication & Authorization (5.7.x)": "Autenticación y autorización (5.7.x)",
   "Delivery Not Authorized": "Entrega no autorizada",
   "The sending address is not permitted to send to this recipient.": "La dirección del remitente no tiene permiso para enviar a este destinatario.",

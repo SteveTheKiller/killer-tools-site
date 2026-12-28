@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Sakelar hidup dan mati kebijakan ini. 1 mengizinkan skrip PowerShell berjalan sesuai nilai ExecutionPolicy, dan 0 memblokir semua skrip.",
+  "Do not include drivers with Windows Updates": "Jangan sertakan driver dalam Pembaruan Windows",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Melindungi proses masuk Desktop Jarak Jauh dari CVE-2018-0886. 0 menolak klien dan server tanpa patch, 1 (Mitigated) masih menerima klien tanpa patch, dan 2 (Vulnerable) memungkinkan serangan. Gunakan 0 setelah semua komputer memiliki patch.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Izinkan status siaga (S1-S3) saat tidur (tersambung ke listrik)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Mengizinkan komputer yang tersambung ke listrik memakai status siaga S1 sampai S3 saat tidur. Atur ke 0 pada server dan komputer lain yang harus tetap dapat dijangkau.",
+  "Enable insecure guest logons": "Aktifkan logon tamu yang tidak aman",
+  "Limit reservable bandwidth": "Batasi bandwidth yang dapat dicadangkan",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Menetapkan persentase koneksi yang boleh dicadangkan oleh semua program secara keseluruhan. Tanpa kebijakan ini, Windows membatasinya pada 80 persen.",
   "0": "0",
   "1": "1",
   "2": "2",

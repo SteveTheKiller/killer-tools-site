@@ -1,4 +1,6 @@
 {
+  "Per-device Intune license for devices without a user of their own, such as kiosks, dedicated devices, and phone-room devices. It has no Conditional Access or app protection policies.": "키오스크, 전용 장치, 전화 부스 장치처럼 지정된 사용자가 없는 장치를 위한 장치별 Intune 라이선스입니다. 조건부 액세스와 앱 보호 정책은 포함되지 않습니다.",
+  "Team member add-on for Project Online: update tasks, issues, and risks, and submit timesheets in the browser. Microsoft retired Project Online on September 30, 2026.": "Project Online 팀원용 추가 기능입니다. 브라우저에서 작업, 문제, 위험을 업데이트하고 작업표를 제출합니다. Microsoft는 2026년 9월 30일에 Project Online을 종료했습니다.",
   "Web and mobile Office apps, Exchange, Teams, SharePoint, and 1TB OneDrive. No desktop Office apps. Max 300 users.": "웹 및 모바일 Office 앱, Exchange, Teams, SharePoint, 1TB OneDrive가 포함됩니다. 데스크톱 Office 앱은 없습니다. 최대 300명까지 사용할 수 있습니다.",
   "Everything in Basic plus full desktop Office apps (Word, Excel, PowerPoint, etc.). Max 300 users.": "Basic의 모든 기능에 전체 데스크톱 Office 앱(Word, Excel, PowerPoint 등)이 추가됩니다. 최대 300명까지 사용할 수 있습니다.",
   "Business Standard plus Intune, Entra ID P1, Defender for Business, and advanced security features. Max 300 users.": "Business Standard에 Intune, Entra ID P1, Defender for Business 및 고급 보안 기능이 추가됩니다. 최대 300명까지 사용할 수 있습니다.",

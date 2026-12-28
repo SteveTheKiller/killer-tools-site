@@ -181,6 +181,14 @@ export const ndrCategories: {
         severity: 'Error',
       },
       {
+        code: '5.7.515',
+        name: 'Sending Domain Not Authenticated',
+        description: 'Outlook.com, Hotmail, and Live refused the message because the sending domain doesn\'t meet the required authentication level.',
+        cause: 'The domain in the From address doesn\'t pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.',
+        fix: 'Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.',
+        severity: 'Error',
+      },
+      {
         code: '5.7.606',
         name: 'Access Denied - Banned Sending IP',
         description: 'The sending IP is on Microsoft block list.',

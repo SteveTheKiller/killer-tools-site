@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Stikalo za vklop in izklop pravilnika. 1 dovoli zagon skriptov PowerShell, kot določa vrednost ExecutionPolicy, 0 pa blokira vse skripte.",
+  "Do not include drivers with Windows Updates": "Ne vključuj gonilnikov v posodobitve sistema Windows",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Ščiti prijave prek oddaljenega namizja pred CVE-2018-0886. 0 zavrne odjemalce in strežnike brez popravka, 1 (Mitigated) odjemalce brez popravka še spusti noter, 2 (Vulnerable) pa napad dopušča. Ko imajo popravek vsi računalniki, uporabite 0.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Dovoli stanja pripravljenosti (S1-S3) med spanjem (priključeno na napajanje)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Računalniku, priključenemu na napajanje, dovoli uporabo stanj pripravljenosti od S1 do S3 med spanjem. Na strežnikih in drugih računalnikih, ki morajo ostati dosegljivi, nastavite 0.",
+  "Enable insecure guest logons": "Omogoči nezaščitene prijave gostov",
+  "Limit reservable bandwidth": "Omeji pasovno širino, ki jo je mogoče rezervirati",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Določa, kolikšen odstotek povezave si lahko rezervirajo vsi programi skupaj. Brez pravilnika Windows to omeji na 80 odstotkov.",
   "Info": "Informacija",
   "Warning": "Opozorilo",
   "Critical": "Kritično",

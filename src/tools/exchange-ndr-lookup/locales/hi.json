@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "भेजने वाला डोमेन प्रमाणित नहीं",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Outlook.com, Hotmail और Live ने संदेश अस्वीकार किया क्योंकि भेजने वाला डोमेन आवश्यक प्रमाणीकरण स्तर पूरा नहीं करता।",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "From पते का डोमेन SPF, DKIM और DMARC में पास नहीं होता। Microsoft उन डोमेन से तीनों माँगता है जो उसके निजी मेलबॉक्स में रोज़ 5,000 से अधिक संदेश भेजते हैं। लौटे हुए संदेश में दिखता है कि कौन सा विफल हुआ।",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "ऐसा SPF रिकॉर्ड प्रकाशित करें जिसमें भेजने वाली हर सेवा शामिल हो, DKIM हस्ताक्षर चालू करें, और कम से कम p=none वाला DMARC रिकॉर्ड प्रकाशित करें जो From डोमेन से मेल खाता हो। फिर दोबारा भेजें।",
   "Authentication & Authorization (5.7.x)": "प्रमाणीकरण और प्राधिकरण (5.7.x)",
   "Delivery Not Authorized": "डिलीवरी अधिकृत नहीं",
   "The sending address is not permitted to send to this recipient.": "भेजने वाले पते को इस प्राप्तकर्ता को भेजने की अनुमति नहीं है।",

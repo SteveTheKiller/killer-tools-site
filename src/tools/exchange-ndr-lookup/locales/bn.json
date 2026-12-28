@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "প্রেরক ডোমেইন অথেন্টিকেটেড নয়",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "প্রেরক ডোমেইন প্রয়োজনীয় অথেন্টিকেশন স্তর পূরণ করে না বলে Outlook.com, Hotmail ও Live বার্তাটি প্রত্যাখ্যান করেছে।",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "From ঠিকানার ডোমেইন SPF, DKIM ও DMARC পাস করে না। যেসব ডোমেইন Microsoft-এর ব্যক্তিগত মেইলবক্সে দিনে 5,000-এর বেশি বার্তা পাঠায়, তাদের কাছে Microsoft তিনটিই চায়। কোনটি ব্যর্থ হয়েছে তা ফেরত আসা বার্তায় দেখা যায়।",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "সব প্রেরণ পরিষেবা অন্তর্ভুক্ত করে এমন একটি SPF রেকর্ড প্রকাশ করুন, DKIM স্বাক্ষর চালু করুন, এবং From ডোমেইনের সঙ্গে মেলে এমন অন্তত p=none-সহ একটি DMARC রেকর্ড প্রকাশ করুন। তারপর আবার পাঠান।",
   "Authentication & Authorization (5.7.x)": "অথেন্টিকেশন ও অথরাইজেশন (5.7.x)",
   "Delivery Not Authorized": "ডেলিভারি অনুমোদিত নয়",
   "The sending address is not permitted to send to this recipient.": "প্রেরকের ঠিকানার এই প্রাপকের কাছে মেইল পাঠানোর অনুমতি নেই।",

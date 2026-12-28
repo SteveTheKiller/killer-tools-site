@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Włącznik tej zasady. 1 pozwala uruchamiać skrypty PowerShell w zakresie określonym przez wartość ExecutionPolicy, a 0 blokuje wszystkie skrypty.",
+  "Do not include drivers with Windows Updates": "Nie dołączaj sterowników do aktualizacji systemu Windows",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Chroni logowanie przez Pulpit zdalny przed CVE-2018-0886. 0 odrzuca klientów i serwery bez poprawki, 1 (Mitigated) nadal wpuszcza klientów bez poprawki, a 2 (Vulnerable) dopuszcza atak. Użyj 0, gdy wszystkie komputery mają już poprawkę.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "Zezwalaj na stany wstrzymania (S1-S3) podczas uśpienia (podłączony do sieci)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "Pozwala komputerowi podłączonemu do sieci używać stanów wstrzymania od S1 do S3 podczas uśpienia. Ustaw 0 na serwerach i innych komputerach, które muszą pozostać osiągalne.",
+  "Enable insecure guest logons": "Włącz niezabezpieczone logowania gościa",
+  "Limit reservable bandwidth": "Ogranicz przepustowość możliwą do zarezerwowania",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "Określa, jaki procent połączenia wszystkie programy razem mogą dla siebie zarezerwować. Bez tej zasady Windows ogranicza to do 80 procent.",
   "Account Policy - Password": "Zasady konta - Hasło",
   "Minimum Password Length": "Minimalna długość hasła",
   "7 characters": "7 znaków",

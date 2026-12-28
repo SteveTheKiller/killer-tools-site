@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "کلید روشن و خاموش این سیاست. مقدار 1 اجازه می‌دهد اسکریپت‌های PowerShell طبق مقدار ExecutionPolicy اجرا شوند و مقدار 0 همه اسکریپت‌ها را مسدود می‌کند.",
+  "Do not include drivers with Windows Updates": "درایورها را در به‌روزرسانی‌های Windows نگنجان",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "ورود با Remote Desktop را در برابر CVE-2018-0886 محافظت می‌کند. مقدار 0 کلاینت‌ها و سرورهای وصله‌نشده را رد می‌کند، مقدار 1 (Mitigated) هنوز کلاینت‌های وصله‌نشده را می‌پذیرد و مقدار 2 (Vulnerable) راه حمله را باز می‌گذارد. وقتی همه دستگاه‌ها وصله را داشتند، از 0 استفاده کنید.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "اجازه حالت‌های آماده‌به‌کار (S1-S3) هنگام خواب (متصل به برق)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "به رایانه متصل به برق اجازه می‌دهد هنگام خواب از حالت‌های آماده‌به‌کار S1 تا S3 استفاده کند. در سرورها و دستگاه‌های دیگری که باید در دسترس بمانند، آن را روی 0 بگذارید.",
+  "Enable insecure guest logons": "فعال کردن ورودهای مهمان ناامن",
+  "Limit reservable bandwidth": "محدود کردن پهنای باند قابل رزرو",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "تعیین می‌کند همه برنامه‌ها با هم چند درصد از یک اتصال را می‌توانند برای خود رزرو کنند. بدون این سیاست، Windows آن را به 80 درصد محدود می‌کند.",
   "0": "0",
   "1": "1",
   "2": "2",

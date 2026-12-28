@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "该策略的开关。1 表示按照其 ExecutionPolicy 值允许的方式运行 PowerShell 脚本，0 表示阻止所有脚本。",
+  "Do not include drivers with Windows Updates": "Windows 更新不包括驱动程序",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "保护远程桌面登录免受 CVE-2018-0886 攻击。0 拒绝未打补丁的客户端和服务器，1 (Mitigated) 仍允许未打补丁的客户端连入，2 (Vulnerable) 则让攻击有机可乘。所有计算机都打好补丁后，请使用 0。",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "睡眠时允许待机状态 (S1-S3)（接通电源）",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "允许接通电源的计算机在睡眠时使用 S1 到 S3 待机状态。在服务器和其他必须保持可访问的计算机上，请设为 0。",
+  "Enable insecure guest logons": "启用不安全的来宾登录",
+  "Limit reservable bandwidth": "限制可保留带宽",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "设置所有程序合计可为自己保留的连接带宽百分比。没有此策略时，Windows 将其限制为 80%。",
   "Account Policy - Password": "帐户策略 - 密码",
   "Minimum Password Length": "密码长度最小值",
   "7 characters": "7 个字符",

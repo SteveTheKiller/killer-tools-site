@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "보내는 도메인이 인증되지 않음",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "보내는 도메인이 필요한 인증 수준을 충족하지 않아 Outlook.com, Hotmail, Live에서 메시지를 거부했습니다.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "From 주소의 도메인이 SPF, DKIM, DMARC를 통과하지 못했습니다. Microsoft는 개인용 사서함으로 하루에 5,000개가 넘는 메시지를 보내는 도메인에 세 가지를 모두 요구합니다. 반송 메시지에 어느 것이 실패했는지 나와 있습니다.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "모든 발송 서비스를 포함하는 SPF 레코드를 게시하고, DKIM 서명을 켜고, From 도메인과 일치하는 p=none 이상의 DMARC 레코드를 게시하세요. 그런 다음 다시 보내세요.",
   "Authentication & Authorization (5.7.x)": "인증 및 권한 부여 (5.7.x)",
   "Delivery Not Authorized": "배달 권한 없음",
   "The sending address is not permitted to send to this recipient.": "보내는 주소가 이 받는 사람에게 메일을 보낼 수 없습니다.",

@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "Pošiljateljeva domena ni overjena",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Outlook.com, Hotmail in Live so sporočilo zavrnili, ker pošiljateljeva domena ne dosega zahtevane ravni overjanja.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "Domena v naslovu From ne prestane preverjanj SPF, DKIM in DMARC. Microsoft zahteva vsa tri od domen, ki v njegove osebne nabiralnike pošljejo več kot 5.000 sporočil na dan. Zavrnitveno sporočilo pokaže, katero ni uspelo.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "Objavite zapis SPF, ki zajema vse storitve za pošiljanje, vklopite podpisovanje DKIM in objavite zapis DMARC z vsaj p=none, ki se ujema z domeno From. Nato pošljite znova.",
   "Authentication & Authorization (5.7.x)": "Preverjanje pristnosti in pooblastil (5.7.x)",
   "Delivery Not Authorized": "Dostava ni dovoljena",
   "The sending address is not permitted to send to this recipient.": "Naslov pošiljatelja nima dovoljenja za pošiljanje temu prejemniku.",

@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "发件域未通过身份验证",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Outlook.com、Hotmail 和 Live 拒收了该邮件，因为发件域未达到要求的身份验证级别。",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "From 地址中的域未通过 SPF、DKIM 和 DMARC。对于每天向其个人邮箱发送超过 5,000 封邮件的域，Microsoft 要求三项全部通过。退信中会显示哪一项失败。",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "发布涵盖所有发送服务的 SPF 记录，启用 DKIM 签名，并发布至少为 p=none 且与 From 域对齐的 DMARC 记录。然后重新发送。",
   "Authentication & Authorization (5.7.x)": "身份验证和授权 (5.7.x)",
   "Delivery Not Authorized": "未获授权的传递",
   "The sending address is not permitted to send to this recipient.": "发件地址无权向此收件人发送邮件。",

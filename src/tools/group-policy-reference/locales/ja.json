@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "このポリシーのオンとオフを切り替える値です。1ではExecutionPolicyの値が許す範囲でPowerShellスクリプトを実行でき、0ではすべてのスクリプトがブロックされます。",
+  "Do not include drivers with Windows Updates": "Windows Updateからドライバーを除外する",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "リモートデスクトップのサインインをCVE-2018-0886から保護します。0は修正プログラムのないクライアントとサーバーを拒否し、1 (Mitigated) は修正プログラムのないクライアントをまだ受け入れ、2 (Vulnerable) は攻撃を許してしまいます。すべてのコンピューターに修正プログラムが入ったら0を使用してください。",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "スリープ時のスタンバイ状態 (S1-S3) を許可する (電源接続時)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "電源に接続されたコンピューターが、スリープ時にスタンバイ状態S1からS3を使えるようにします。サーバーなど、常に接続できる必要があるコンピューターでは0に設定してください。",
+  "Enable insecure guest logons": "安全でないゲストログオンを有効にする",
+  "Limit reservable bandwidth": "予約可能な帯域幅を制限する",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "すべてのプログラムが合計で接続の何パーセントまで予約できるかを設定します。このポリシーがない場合、Windowsは80パーセントに制限します。",
   "Info": "情報",
   "Warning": "警告",
   "Critical": "重大",

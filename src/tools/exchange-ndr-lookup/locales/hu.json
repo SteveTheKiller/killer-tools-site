@@ -1,4 +1,8 @@
 {
+  "Sending Domain Not Authenticated": "A küldő tartomány nincs hitelesítve",
+  "Outlook.com, Hotmail, and Live refused the message because the sending domain doesn't meet the required authentication level.": "Az Outlook.com, a Hotmail és a Live elutasította az üzenetet, mert a küldő tartomány nem éri el a megkövetelt hitelesítési szintet.",
+  "The domain in the From address doesn't pass SPF, DKIM, and DMARC. Microsoft asks all three of domains that send more than 5,000 messages a day to its consumer mailboxes. The bounce shows which one failed.": "A From cím tartománya nem felel meg az SPF, a DKIM és a DMARC ellenőrzésnek. A Microsoft mindhármat megköveteli azoktól a tartományoktól, amelyek naponta több mint 5000 üzenetet küldenek a lakossági postaládáiba. A visszapattanó üzenet megmutatja, melyik nem sikerült.",
+  "Publish an SPF record that covers every sending service, turn on DKIM signing, and publish a DMARC record with at least p=none that lines up with the From domain. Then send again.": "Tegyen közzé egy SPF-rekordot, amely minden küldő szolgáltatást lefed, kapcsolja be a DKIM-aláírást, és tegyen közzé egy legalább p=none értékű DMARC-rekordot, amely illeszkedik a From tartományhoz. Ezután küldje el újra.",
   "Authentication & Authorization (5.7.x)": "Hitelesítés és jogosultságkezelés (5.7.x)",
   "Delivery Not Authorized": "A kézbesítés nem engedélyezett",
   "The sending address is not permitted to send to this recipient.": "A küldő cím nem jogosult üzenetet küldeni ennek a címzettnek.",

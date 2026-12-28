@@ -1,4 +1,6 @@
 {
+  "Per-device Intune license for devices without a user of their own, such as kiosks, dedicated devices, and phone-room devices. It has no Conditional Access or app protection policies.": "Licenca Intune na napravo za naprave brez lastnega uporabnika, na primer kioske, namenske naprave in naprave v telefonskih kabinah. Ne vključuje pogojnega dostopa in pravilnikov za zaščito aplikacij.",
+  "Team member add-on for Project Online: update tasks, issues, and risks, and submit timesheets in the browser. Microsoft retired Project Online on September 30, 2026.": "Dodatek za člane ekipe v storitvi Project Online: posodabljanje opravil, težav in tveganj ter oddaja časovnic v brskalniku. Microsoft je Project Online ukinil 30. septembra 2026.",
   "Microsoft 365 Business": "Microsoft 365 Business",
   "Microsoft 365 Enterprise": "Microsoft 365 Enterprise",
   "Exchange": "Exchange",

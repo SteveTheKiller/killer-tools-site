@@ -1,4 +1,12 @@
 {
+  "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "이 정책을 켜고 끄는 값입니다. 1이면 ExecutionPolicy 값이 허용하는 대로 PowerShell 스크립트가 실행되고, 0이면 모든 스크립트가 차단됩니다.",
+  "Do not include drivers with Windows Updates": "Windows 업데이트에 드라이버 포함 안 함",
+  "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "원격 데스크톱 로그인을 CVE-2018-0886으로부터 보호합니다. 0은 패치되지 않은 클라이언트와 서버를 거부하고, 1 (Mitigated)은 패치되지 않은 클라이언트를 여전히 받아들이며, 2 (Vulnerable)는 공격을 허용합니다. 모든 컴퓨터에 패치가 설치되면 0을 사용하세요.",
+  "Allow standby states (S1-S3) when sleeping (plugged in)": "절전 시 대기 상태(S1-S3) 허용(전원 연결됨)",
+  "Lets a plugged-in computer use the standby states S1 to S3 when it sleeps. Set it to 0 on servers and other machines that have to stay reachable.": "전원에 연결된 컴퓨터가 절전 모드에서 S1부터 S3까지의 대기 상태를 사용하도록 허용합니다. 서버처럼 항상 연결할 수 있어야 하는 컴퓨터에서는 0으로 설정하세요.",
+  "Enable insecure guest logons": "안전하지 않은 게스트 로그온 사용",
+  "Limit reservable bandwidth": "예약 가능한 대역폭 제한",
+  "Sets the percentage of a connection that all programs together may reserve for themselves. Without the policy, Windows caps it at 80 percent.": "모든 프로그램이 합쳐서 연결의 몇 퍼센트까지 예약할 수 있는지 설정합니다. 이 정책이 없으면 Windows는 80퍼센트로 제한합니다.",
   "Info": "정보",
   "Warning": "경고",
   "Critical": "심각",
