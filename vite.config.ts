@@ -19,6 +19,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import sitemap from 'vite-plugin-sitemap';
 import svgLoader from 'vite-svg-loader';
 import { configDefaults } from 'vitest/config';
+import { accentTextPlugin } from './src/accent-text';
 import { withFirstLook } from './src/first-look';
 
 const baseUrl = process.env.BASE_URL ?? '/';
@@ -28,6 +29,7 @@ vueCompiler.registerTS(() => typescript6);
 export default defineConfig({
   plugins: [
     { name: 'first-look', transformIndexHtml: withFirstLook },
+    accentTextPlugin,
     VueI18n({
       runtimeOnly: true,
       strictMessage: false,

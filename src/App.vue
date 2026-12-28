@@ -355,6 +355,14 @@ html[data-kt-theme='mourning']  { --kt-bg: #554c5d; --kt-chrome: #3b3642; --kt-c
    style store (its own accent family, Red by default); the ink lives in kt-trash-polka.css */
 html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-chrome-border: #2e2e2e; --kt-panel: #3a3a3a; --kt-modal: #121212; --kt-accent: #D7263D; --kt-accent-2: #D7263D; --kt-accent-sel: #4A1218; --kt-accent-rgb: 215, 38, 61; --kt-rail-text: #bdbdbd; --kt-grain-img: url('/grain-a17.png'); }
 
+/* The wordmarks, and large text and icons (24px and up, or 18.66px and bold), keep the accent itself.
+   Everything smaller may get a lighter one (accent-text.ts). */
+:is(
+  .tool-title-compact, .site-title, .mcp-page h2, .mcp-wordmark span, .killermcp-wordmark span, .tb-mcp-accent, .km-title, .ks-acronym,
+  .bf-drop-icon, .cr-message-icon, .sig-dropzone-icon, .kc-key-char, .kc-key-name, .otp-token-digits, .ts-stat-value,
+  .dc-result-time, .dc-timer-countdown, .dc-timer-done-check, .dof-hf-value, .nd-result-time, .rc-result-time
+) { --kt-accent-text: var(--kt-accent); --kt-accent-text-rgb: var(--kt-accent-rgb); }
+
 /* Menu and flyout border: the apps' neutral MenuBorderBrush. Menus, flyouts
    and the accent bar never take an accent border. */
 html[data-kt-theme='black']     { --kt-menu-border: #303030; --kt-menu-hover: #333333; }

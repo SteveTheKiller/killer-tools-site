@@ -56,6 +56,9 @@ const ktAccentSel: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
 // What Light draws in place of the accent wherever something is thin, and the words on its inks
 const LIGHT_THIN = '#24231C';
 
+// Black's red has a contrast of 4.35 on its panels, so small text is this slightly lighter red (accent-text.ts)
+const BLACK_SMALL_RED = '#FF3535';
+
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace('#', '');
   return [Number.parseInt(h.slice(0, 2), 16), Number.parseInt(h.slice(2, 4), 16), Number.parseInt(h.slice(4, 6), 16)];
@@ -77,6 +80,8 @@ export interface AccentTriple {
   pressed: string
   sel: string
   rgb: [number, number, number]
+  // Small text, where it isn't the base
+  text?: string
 }
 
 export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): AccentTriple | null {
@@ -95,7 +100,20 @@ export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): Acce
     // KillerUI Trash Polka: hover and pressed are the base ink itself
     return { base, hover: base, pressed: base, sel, rgb: hexToRgb(base) };
   }
-  return { base, hover: shade(base, 0.18), pressed: shade(base, -0.2), sel, rgb: hexToRgb(base) };
+  const text = fam === 'black' && name === 'red' ? BLACK_SMALL_RED : undefined;
+  return { base, hover: shade(base, 0.18), pressed: shade(base, -0.2), sel, rgb: hexToRgb(base), text };
+}
+
+// The CSS variables of an accent. An undefined one is taken off the page.
+export function accentVars(t: AccentTriple | null): Record<string, string | undefined> {
+  return {
+    '--kt-accent': t?.base,
+    '--kt-accent-2': t?.pressed,
+    '--kt-accent-sel': t?.sel,
+    '--kt-accent-rgb': t?.rgb.join(', '),
+    '--kt-accent-text': t?.text,
+    '--kt-accent-text-rgb': t?.text && hexToRgb(t.text).join(', '),
+  };
 }
 
 // The accent the way the first-paint script in index.html reads it
@@ -123,6 +141,7 @@ interface DarkPalette {
   accentHover: string
   accentPressed: string
   accentSel: string
+  accentSmall: string
   text?: string
   text2?: string
   /* Warm cream text accent on colored themes (menu hover, highlights) */
@@ -194,10 +213,10 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
         InternalSelectMenu: {
           color: p.popup,
           optionTextColor: 'rgba(255, 255, 255, 0.75)',
-          optionTextColorActive: p.accentHex,
+          optionTextColorActive: p.accentSmall,
           optionColorActive: a(p.accent, 0.10),
           optionColorActivePending: a(p.accent, 0.18),
-          groupHeaderTextColor: a(p.accent, 0.60),
+          groupHeaderTextColor: a(hexToRgb(p.accentSmall), 0.60),
         },
       },
     },
@@ -214,11 +233,11 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
       itemIconColorActiveHover: p.selText ?? '#ffffff',
       /* Text accent, NOT the button color: colored themes (Blood/Greed/
          Cyanotic) use warm cream lettering while their buttons stay green/gold */
-      itemTextColorChildActive: p.textAccent ?? p.text ?? p.accentHex,
+      itemTextColorChildActive: p.textAccent ?? p.text ?? p.accentSmall,
       itemIconColorChildActive: p.textAccent ?? p.text ?? p.accentHex,
       itemColorHover: 'rgba(255, 255, 255, 0.07)',
       /* Hover: accent lettering on the gray bar (stroke added in CSS) */
-      itemTextColorHover: p.textAccent ?? p.text ?? p.accentHex,
+      itemTextColorHover: p.textAccent ?? p.text ?? p.accentSmall,
       itemIconColorHover: p.textAccent ?? p.text ?? p.accentHex,
     },
 
@@ -243,9 +262,9 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
       borderPressed: `1px solid ${a(p.accent, 0.65)}`,
       borderFocus: `1px solid ${a(p.accent, 0.45)}`,
       textColor: 'rgba(255, 255, 255, 0.6)',
-      textColorHover: p.accentHex,
+      textColorHover: p.accentSmall,
       textColorPressed: p.accentHover,
-      textColorFocus: p.accentHex,
+      textColorFocus: p.accentSmall,
       borderRadius: '12px',
       fontWeight: '500',
     },
@@ -357,7 +376,7 @@ function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
 }
 
 // Surface palettes for the dark-family themes (accent fields injected per call)
-const SURFACES: Record<Exclude<KtThemeKey, 'light'>, Omit<DarkPalette, 'accent' | 'accentHex' | 'accentHover' | 'accentPressed' | 'accentSel'>> = {
+const SURFACES: Record<Exclude<KtThemeKey, 'light'>, Omit<DarkPalette, 'accent' | 'accentHex' | 'accentHover' | 'accentPressed' | 'accentSel' | 'accentSmall'>> = {
   black: { bg: '#161616', chrome: '#000000', chromeBorder: '#1f1f1f', panel: '#000000', panelBorder: '#2a2a2a', input: '#000000', popup: '#202020', tableTd: '#161616', tableTh: '#161616', notif: '#202020' },
   dark: { bg: '#333333', chrome: '#1c1c1c', chromeBorder: '#2e2e2e', panel: '#3a3a3a', panelBorder: '#2e2e2e', input: '#2b2b2b', popup: '#141414', tableTd: '#2f2f2f', tableTh: '#262626', notif: '#141414' },
   blood: { bg: '#4a1f20', chrome: '#1e0a0b', chromeBorder: '#3a1a1d', panel: '#321416', panelBorder: '#3a1a1d', input: '#2a1012', popup: '#160607', tableTd: '#321416', tableTh: '#3a1a1d', notif: '#160607', text: '#fffde8', text2: '#b09e9c', textAccent: '#f8c99e' },
@@ -401,7 +420,7 @@ export function buildOverridesFor(theme: KtThemeKey, accent?: KtAccentKey | ''):
   }
   const s = SURFACES[theme as Exclude<KtThemeKey, 'light'>];
   const selText = theme === 'trashpolka' && t.sel === '#EED500' ? '#111111' : undefined;
-  return buildDarkOverrides({ ...s, accent: t.rgb, accentHex: t.base, accentHover: t.hover, accentPressed: t.pressed, accentSel: t.sel, selText });
+  return buildDarkOverrides({ ...s, accent: t.rgb, accentHex: t.base, accentHover: t.hover, accentPressed: t.pressed, accentSel: t.sel, accentSmall: t.text ?? t.base, selText });
 }
 
 // ── Back-compat exports (default accents) ──

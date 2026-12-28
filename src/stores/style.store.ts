@@ -4,7 +4,7 @@ import { useMediaQuery, useStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { computed, nextTick, watch, watchEffect } from 'vue';
 import { FIRST_LOOK } from '@/first-look';
-import { accentCache, accentTriple, themeInputColor } from '@/themes';
+import { accentCache, accentTriple, accentVars, themeInputColor } from '@/themes';
 import { grainTileUrl, parseColor } from '@/utils/grain-tile';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
 import { uiScale } from '@/utils/ui-scale';
@@ -59,23 +59,21 @@ export const useStyleStore = defineStore('style', {
       d.toggleAttribute('data-yellow-outline', ktTheme.value === 'light');
 
       const t = accentTriple(ktTheme.value, activeAccent.value);
+      // A colored theme has none of these and falls back to the static per-theme CSS table
+      for (const [name, value] of Object.entries(accentVars(t))) {
+        if (value) {
+          d.style.setProperty(name, value);
+        }
+        else {
+          d.style.removeProperty(name);
+        }
+      }
       if (t) {
-        d.style.setProperty('--kt-accent', t.base);
-        d.style.setProperty('--kt-accent-2', t.pressed);
-        d.style.setProperty('--kt-accent-sel', t.sel);
-        d.style.setProperty('--kt-accent-rgb', t.rgb.join(', '));
         // First-paint cache (read by the index.html inline script)
         try {
           localStorage.setItem('kt-av', accentCache(ktTheme.value, activeAccent.value)!);
         }
         catch {}
-      }
-      else {
-        // Colored theme: fall back to the static per-theme CSS table
-        d.style.removeProperty('--kt-accent');
-        d.style.removeProperty('--kt-accent-2');
-        d.style.removeProperty('--kt-accent-sel');
-        d.style.removeProperty('--kt-accent-rgb');
       }
 
       // Raw tool fields follow the theme's own input fill (Naive inputs already do)
