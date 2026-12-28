@@ -296,7 +296,7 @@ tools:
       unescapePlaceholder: O texto para desescapar...
       unescapedOutput: SAÍDA DESESCAPADA
     title: Escapar entidades HTML
-    description: Escape ou remova o escape de entidades HTML (substitua caracteres como <, >, &, " e \' por sua versão HTML)
+    description: Escape ou remova o escape de entidades HTML (substitua caracteres como <, >, &, " e ' por sua versão HTML)
   html-wysiwyg-editor:
     ui:
       bold: Negrito

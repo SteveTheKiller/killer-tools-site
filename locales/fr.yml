@@ -1007,7 +1007,7 @@ tools:
       unescapePlaceholder: La chaîne à déséchapper...
       unescapedOutput: SORTIE DÉSÉCHAPPÉE
     title: Échapper les entités HTML
-    description: Échappez ou déséchappez les entités HTML (remplacez des caractères comme <, >, &, " et \' par leur version HTML).
+    description: Échappez ou déséchappez les entités HTML (remplacez des caractères comme <, >, &, " et ' par leur version HTML).
   html-wysiwyg-editor:
     ui:
       bold: Gras

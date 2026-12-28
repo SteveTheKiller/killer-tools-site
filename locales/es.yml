@@ -1010,7 +1010,7 @@ tools:
       unescapePlaceholder: La cadena a desescapar...
       unescapedOutput: SALIDA DESESCAPADA
     title: Escapar entidades HTML
-    description: Escapa o desescapa entidades HTML (sustituye caracteres como <, >, &, " y \' por su versión HTML)
+    description: Escapa o desescapa entidades HTML (sustituye caracteres como <, >, &, " y ' por su versión HTML)
   html-wysiwyg-editor:
     ui:
       bold: Negrita
