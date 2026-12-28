@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Pratici strumenti online per sviluppatori e professionisti IT
-  homeDescription: Una raccolta gratuita e open source di pratici strumenti online per sviluppatori, sistemisti e professionisti IT. Convertitori, generatori, utilità di rete e altro ancora. Nessuna pubblicità, nessun tracciamento.
+  homeDescription: Una raccolta gratuita e open source di pratici strumenti online per sviluppatori, sistemisti e professionisti IT. Convertitori, generatori, utilità di rete e altro ancora.
   aboutTitle: Informazioni - Killer Tools
   aboutDescription: "Informazioni su Killer Tools: una raccolta gratuita e open source di pratici strumenti online per sviluppatori, sistemisti e professionisti IT."
   androidTitle: App Android - Killer Tools
@@ -36,12 +36,11 @@ about:
   content: |
     # killer-tools
 
-    I tecnici sul campo non hanno tempo per il superfluo. Ogni strumento qui esiste perché mi serviva sul lavoro e non trovavo nulla che funzionasse semplicemente, senza account, installazione o telemetria.
+    I tecnici sul campo non hanno tempo per il superfluo. Ogni strumento qui esiste perché mi serviva sul lavoro. Ognuno si apre nel tuo browser, pronto all'uso.
 
     Sono un tecnico sul campo in un MSP e mi occupo di reti, amministrazione di sistema e supporto agli endpoint. killer-tools è nato come fork dell'eccellente progetto [IT-Tools](https://github.com/CorentinTh/it-tools) ed è diventato qualcosa di pensato per il lavoro che faccio davvero. L'ho creato per cercare codici NDR nel mezzo di un ticket, scansionare la subnet di un cliente e decodificare un SafeLink prima di cliccarci sopra.
 
-    Tutto funziona nel tuo browser. Nulla viene tracciato. Nessun account è richiesto, mai.
-
+    Tutto funziona nel tuo browser.
     Creato e mantenuto da [Steve the Killer](https://thekiller.net). Se ti fa risparmiare tempo sul lavoro, [offrirmi un caffè](https://www.buymeacoffee.com/StevetheKiller) è apprezzato ma mai dovuto.
 
     ## Manca uno strumento? Hai trovato un bug?
@@ -1753,7 +1752,7 @@ tools:
     description: Blocco note cifrato per tecnici. Testo formattato, immagini inline, vere tabelle, ricerca istantanea, SQLCipher AES-256 e condivisione di file .knote.
   killendar:
     title: The Killendar
-    description: Calendario cifrato per Windows, Linux e Android. Viste mese, settimana, giorno, agenda e anno, categorie colorate, importazione ed esportazione iCalendar, e appuntamenti che restano in un unico file sul tuo computer. Nessun account, nessuna sincronizzazione, nessuna telemetria.
+    description: Calendario cifrato per Windows, Linux e Android. Viste mese, settimana, giorno, agenda e anno, categorie colorate, importazione ed esportazione iCalendar, e appuntamenti che restano in un unico file sul tuo computer.
 ui:
   diffEditor:
     originalLabel: ORIGINALE
@@ -1857,10 +1856,13 @@ layouts:
 pages:
   setup:
     lead: "Un solo programma di installazione per tutte le app Killer, su Windows e Linux."
-    status: "Gratuito e open source. Nessun account, nessuna telemetria."
-    winIntro: "È un solo file e non installa se stesso. A ogni avvio cerca l'ultima versione di ogni app, quindi per aggiornare un'app non devi mai scaricare di nuovo KillerSetup."
+    status: "Scegli le tue app, premi «Installa» e aggiornale allo stesso modo."
+    filmAlt: "La finestra di KillerSetup con diverse app selezionate"
+    filmPlay: "Riproduci il filmato"
+    filmPause: "Metti in pausa il filmato"
+    winIntro: "Installa una, alcune o tutte le app Killer in una volta sola. Aggiorna quelle che hai già. Prende sempre l'ultima versione di ogni app."
     winNeeds: "Windows 11, o Windows 10 versione 1903 o successiva, a 64 bit"
-    winNotes: "Se un'app richiede .NET 10 e manca, KillerSetup lo prende da Microsoft. Chiede prima di chiudere un'app aperta e lascia stare le copie portatili."
+    winNotes: "Prende .NET 10 da Microsoft se un'app ne ha bisogno. Chiede prima di chiudere un'app aperta. Lascia stare le copie portatili."
     pickTitle: "Scegli le tue app."
     pickBody: "Mostra quelle che hai e seleziona ogni app che ha un aggiornamento."
     whoTitle: "Scegli per chi."
@@ -1885,7 +1887,7 @@ pages:
     sourceTitle: "Aggiungi tu la sorgente di pacchetti"
     sourceBody: "Il .deb e l'.rpm lo fanno per te. Questi comandi la aggiungono a mano e installano KillerSetup."
     cliTitle: "Riga di comando"
-    cliIntro: "Questi comandi funzionano senza la finestra di KillerSetup, e per ogni app una riga dice com'è andata. Con --quiet non chiede mai un'autorizzazione, e ciò che ne avrebbe bisogno non riesce e lo segnala. Un'app aperta non viene mai chiusa."
+    cliIntro: "Installa e aggiorna le app da un terminale o da uno script. Per ogni app una riga dice com'è andata. Con --quiet non chiede mai un'autorizzazione, e ciò che ne avrebbe bisogno non riesce e lo segnala. Un'app aperta non viene mai chiusa."
     cliSome: "Installa le app che indichi"
     cliAll: "Installa tutte le app per tutti, senza domande"
     cliUpdate: "Aggiorna le app che hai"
@@ -1925,7 +1927,7 @@ pages:
     robotAttribution: Il robot Android è riprodotto o modificato da un'opera creata e condivisa da Google, utilizzata secondo i termini descritti nella licenza Creative Commons 3.0 Attribution.
     heading: Killer Tools per Android
     introBody1: 'L''intero toolbox di killertools.net come app per Android: ogni strumento, la libreria Killer Scripts e tutti i tuoi preferiti, a un tocco dalla schermata home.'
-    introBody2: Le stesse regole del sito. Quello che digiti resta sul tuo dispositivo, tranne che nei pochi strumenti che devono interrogare un servizio esterno. Nessun account. Se ti fa risparmiare un ciclo di ticket sul campo, ha fatto il suo lavoro.
+    introBody2: Le stesse regole del sito. Quello che digiti resta sul tuo dispositivo, tranne che nei pochi strumenti che devono interrogare un servizio esterno. Se ti fa risparmiare un ciclo di ticket sul campo, ha fatto il suo lavoro.
     betaStatusPrefix: L'app è attualmente in
     betaStatusStrong: beta chiusa su Google Play
     betaStatusSuffix: ', ed è qui che entri in gioco tu.'
@@ -1948,12 +1950,12 @@ pages:
     sortZA: Z - A
   about:
     heading: Informazioni su Killer Tools
-    intro: I tecnici sul campo non hanno tempo per il superfluo. Ogni strumento qui esiste perché mi serviva sul lavoro e non riuscivo a trovare qualcosa che funzionasse senza un account, un'installazione o la telemetria.
+    intro: I tecnici sul campo non hanno tempo per il superfluo. Ogni strumento qui esiste perché mi serviva sul lavoro. Ognuno si apre nel tuo browser, pronto all'uso.
     originPrefix: Ora costruisco strumenti nel team interno di ingegneria AI di un MSP, dopo sei anni di sviluppo full-stack e otto anni come tecnico sul campo in diverse aziende. KillerTools.net è nato come fork dell'eccellente
     originMid: progetto di
     originSuffix: ed è diventato qualcosa costruito per il tipo di lavoro che faccio davvero. L'ho creato per cercare le impostazioni dei Criteri di gruppo a metà ticket, calcolare la subnet di un cliente e recuperare i riferimenti alle porte senza uscire dal browser.
     scriptsLibrary: La libreria Killer Scripts copre i compiti che ricorrono in ogni ciclo di ticket. Ogni script funziona in PS 5.1, PS 7 e Kaseya LiveConnect senza dipendenze.
-    privacyBody: Quello che digiti resta nel tuo browser, tranne che nei pochi strumenti che devono interrogare un servizio esterno, come le ricerche di CVE, domini e GIF. Il sito conta le visualizzazioni di pagina con Umami e Cloudflare Web Analytics, che non usano cookie e non raccolgono nulla che ti identifichi. Nessun account è mai richiesto. Il sito applica una rigorosa Content Security Policy per bloccare attacchi alla catena delle dipendenze. Se un pacchetto npm compromesso finisse nel bundle, non potrebbe comunicare all'esterno ciò che hai incollato.
+    privacyBody: Quello che digiti resta nel tuo browser, tranne che nei pochi strumenti che devono interrogare un servizio esterno, come le ricerche di CVE, domini e GIF. Il sito conta le visualizzazioni di pagina con Umami e Cloudflare Web Analytics, che non usano cookie e non raccolgono nulla che ti identifichi. Il sito applica una rigorosa Content Security Policy per bloccare attacchi alla catena delle dipendenze. Se un pacchetto npm compromesso finisse nel bundle, non potrebbe comunicare all'esterno ciò che hai incollato.
     maintainedByPrefix: Creato e mantenuto da
     maintainedByMid: Se questo ti fa risparmiare tempo sul lavoro,
     buyMeCoffee: offrirmi un caffè

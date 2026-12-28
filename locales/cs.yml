@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Praktické online nástroje pro vývojáře a IT profesionály
-  homeDescription: Bezplatná open source sbírka praktických online nástrojů pro vývojáře, správce systémů a IT profesionály. Převodníky, generátory, síťové utility a další. Žádné reklamy, žádné sledování.
+  homeDescription: Bezplatná open source sbírka praktických online nástrojů pro vývojáře, správce systémů a IT profesionály. Převodníky, generátory, síťové utility a další.
   aboutTitle: O projektu - Killer Tools
   aboutDescription: "O Killer Tools: bezplatná open source sbírka praktických online nástrojů pro vývojáře, správce systémů a IT profesionály."
   androidTitle: Aplikace pro Android - Killer Tools
@@ -36,12 +36,11 @@ about:
   content: |
     # killer-tools
 
-    Technici v terénu nemají čas na zbytečnosti. Každý nástroj tady existuje proto, že jsem ho potřeboval v práci a nenašel nic, co by prostě fungovalo bez účtu, instalace nebo telemetrie.
+    Technici v terénu nemají čas na zbytečnosti. Každý nástroj tady existuje proto, že jsem ho potřeboval v práci. Každý se otevře v prohlížeči a hned se dá použít.
 
     Pracuji jako technik v terénu v MSP a starám se o sítě, správu systémů a podporu koncových zařízení. killer-tools vznikl jako fork skvělého projektu [IT-Tools](https://github.com/CorentinTh/it-tools) a vyrostl v něco vytvořeného pro práci, kterou skutečně dělám. Vytvořil jsem ho, abych mohl uprostřed tiketu vyhledat kódy NDR, proskenovat podsíť klienta a dekódovat SafeLink dřív, než na něj kliknu.
 
-    Všechno běží ve vašem prohlížeči. Nic se nesleduje. Účet není potřeba, nikdy.
-
+    Všechno běží ve vašem prohlížeči.
     Vytvořil a spravuje [Steve the Killer](https://thekiller.net). Pokud vám to v práci ušetří čas, [koupit mi kávu](https://www.buymeacoffee.com/StevetheKiller) potěší, ale nikdy se to neočekává.
 
     ## Chybí vám nástroj? Našli jste chybu?
@@ -1753,7 +1752,7 @@ tools:
     description: Šifrovaný poznámkový blok pro techniky. Formátovaný text, obrázky v textu, skutečné tabulky, okamžité vyhledávání, SQLCipher AES-256 a sdílení souborů .knote.
   killendar:
     title: The Killendar
-    description: Šifrovaný kalendář pro Windows, Linux a Android. Zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, import a export iCalendar a schůzky uložené v jediném souboru na vašem vlastním počítači. Bez účtu, bez synchronizace, bez telemetrie.
+    description: Šifrovaný kalendář pro Windows, Linux a Android. Zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, import a export iCalendar a schůzky uložené v jediném souboru na vašem vlastním počítači.
 components:
   localeSelector:
     language: Jazyk
@@ -1826,10 +1825,13 @@ layouts:
 pages:
   setup:
     lead: "Jeden instalátor pro všechny aplikace Killer ve Windows i Linuxu."
-    status: "Zdarma a s otevřeným zdrojovým kódem. Bez účtu, bez telemetrie."
-    winIntro: "Je to jeden soubor a sám se neinstaluje. Při každém spuštění vyhledá nejnovější vydání každé aplikace, takže kvůli aktualizaci aplikace nemusíte KillerSetup stahovat znovu."
+    status: "Vyberte si aplikace, stiskněte „Nainstalovat“ a stejně je i aktualizujte."
+    filmAlt: "Okno KillerSetupu s několika zaškrtnutými aplikacemi"
+    filmPlay: "Přehrát film"
+    filmPause: "Pozastavit film"
+    winIntro: "Nainstaluje kteroukoli z aplikací Killer nebo všechny najednou. Aktualizuje ty, které už máte. Vždy stáhne nejnovější vydání každé aplikace."
     winNeeds: "Windows 11 nebo Windows 10 verze 1903 či novější, 64bitové"
-    winNotes: "Když aplikace potřebuje .NET 10 a ten chybí, KillerSetup ho stáhne od Microsoftu. Než zavře otevřenou aplikaci, zeptá se, a přenosné kopie nechává být."
+    winNotes: "Stáhne .NET 10 od Microsoftu, když ho aplikace potřebuje. Než zavře otevřenou aplikaci, zeptá se. Přenosné kopie nechává být."
     pickTitle: "Vyberte si aplikace."
     pickBody: "Ukáže, co už máte, a zaškrtne každou aplikaci, která má aktualizaci."
     whoTitle: "Zvolte, pro koho budou."
@@ -1854,7 +1856,7 @@ pages:
     sourceTitle: "Přidejte zdroj balíčků sami"
     sourceBody: "Balíčky .deb a .rpm to udělají za vás. Tyto příkazy ho přidají ručně a nainstalují KillerSetup."
     cliTitle: "Příkazový řádek"
-    cliIntro: "Tyto příkazy fungují bez okna KillerSetupu a u každé aplikace vypíšou jeden řádek o tom, jak dopadla. S --quiet se nikdy neptá na oprávnění, a co by ho potřebovalo, selže a oznámí to. Otevřená aplikace se nikdy nezavře."
+    cliIntro: "Instaluje a aktualizuje aplikace z terminálu nebo skriptu. U každé aplikace vypíše jeden řádek o tom, jak dopadla. S --quiet se nikdy neptá na oprávnění, a co by ho potřebovalo, selže a oznámí to. Otevřená aplikace se nikdy nezavře."
     cliSome: "Nainstalovat aplikace, které uvedete"
     cliAll: "Nainstalovat všechny aplikace pro všechny a bez dotazů"
     cliUpdate: "Aktualizovat aplikace, které máte"
@@ -1894,7 +1896,7 @@ pages:
     robotAttribution: Android robot je reprodukován nebo upraven z díla vytvořeného a sdíleného společností Google a používán podle podmínek licence Creative Commons 3.0 Attribution.
     heading: KillerTools pro Android
     introBody1: 'Celá sada nástrojů killertools.net jako Android aplikace: každý nástroj, knihovna Killer Scripts a všechny vaše oblíbené, jedno klepnutí od plochy.'
-    introBody2: Stejná pravidla jako na webu. To, co napíšete, zůstává na vašem zařízení, s výjimkou několika nástrojů, které se musí dotázat externí služby. Žádný účet. Pokud vám ušetří jeden cyklus tiketu v terénu, splnila svůj účel.
+    introBody2: Stejná pravidla jako na webu. To, co napíšete, zůstává na vašem zařízení, s výjimkou několika nástrojů, které se musí dotázat externí služby. Pokud vám ušetří jeden cyklus tiketu v terénu, splnila svůj účel.
     betaStatusPrefix: 'Aplikace je momentálně v'
     betaStatusStrong: uzavřené beta verzi na Google Play
     betaStatusSuffix: ', a tady přicházíte na řadu vy.'
@@ -1917,12 +1919,12 @@ pages:
     sortZA: Z - A
   about:
     heading: O KillerTools
-    intro: Terénní technici nemají čas na balast. Každý nástroj tady existuje proto, že jsem ho potřeboval při práci a nenašel jsem nic, co by prostě fungovalo bez účtu, instalace nebo telemetrie.
+    intro: Terénní technici nemají čas na balast. Každý nástroj tady existuje proto, že jsem ho potřeboval při práci. Každý se otevře v prohlížeči a hned se dá použít.
     originPrefix: Nyní tvořím nástroje v interním AI inženýrském týmu MSP, po šesti letech full-stack vývoje a osmi letech jako terénní technik u několika firem. KillerTools.net začal jako fork vynikajícího
     originMid: projektu od
     originSuffix: a vyrostl v něco, co je postavené pro druh práce, kterou skutečně dělám. Postavil jsem ho, abych mohl uprostřed tiketu vyhledávat nastavení Group Policy, počítat podsíť klienta a hledat reference portů, aniž bych opustil prohlížeč.
     scriptsLibrary: Knihovna Killer Scripts pokrývá úkoly, které se objevují v každém cyklu tiketu. Každý skript běží v PS 5.1, PS 7 a Kaseya LiveConnect bez závislostí.
-    privacyBody: To, co napíšete, zůstává ve vašem prohlížeči, s výjimkou několika nástrojů, které se musí dotázat externí služby, například vyhledávání CVE, domén a GIFů. Web počítá zobrazení stránek pomocí nástrojů Umami a Cloudflare Web Analytics, které nepoužívají cookies a neshromažďují nic, co by vás identifikovalo. Účet není nikdy vyžadován. Web vynucuje přísnou Content Security Policy, aby blokoval útoky přes řetězec závislostí. Pokud by se kompromitovaný npm balíček někdy dostal do bundlu, nemůže odeslat ven to, co jste vložili.
+    privacyBody: To, co napíšete, zůstává ve vašem prohlížeči, s výjimkou několika nástrojů, které se musí dotázat externí služby, například vyhledávání CVE, domén a GIFů. Web počítá zobrazení stránek pomocí nástrojů Umami a Cloudflare Web Analytics, které nepoužívají cookies a neshromažďují nic, co by vás identifikovalo. Web vynucuje přísnou Content Security Policy, aby blokoval útoky přes řetězec závislostí. Pokud by se kompromitovaný npm balíček někdy dostal do bundlu, nemůže odeslat ven to, co jste vložili.
     maintainedByPrefix: 'Vytvořil a udržuje'
     maintainedByMid: Pokud vám to šetří čas v práci,
     buyMeCoffee: 'koupit mi kávu'

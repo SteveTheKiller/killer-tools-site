@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - 為開發人員與 IT 專業人員打造的實用線上工具
-  homeDescription: 一套免費開源的實用線上工具集合，適合開發人員、系統管理員與 IT 專業人員。包含轉換器、產生器、網路工具等。無廣告，無追蹤。
+  homeDescription: 一套免費開源的實用線上工具集合，適合開發人員、系統管理員與 IT 專業人員。包含轉換器、產生器、網路工具等。
   aboutTitle: 關於 - Killer Tools
   aboutDescription: 關於 Killer Tools：一套免費開源的實用線上工具集合，適合開發人員、系統管理員與 IT 專業人員。
   androidTitle: Android 應用程式 - Killer Tools
@@ -36,12 +36,11 @@ about:
   content: |
     # killer-tools
 
-    現場技術人員沒時間處理多餘的東西。這裡的每個工具之所以存在，都是因為我在工作上需要它，卻找不到不用帳號、不用安裝、也沒有遙測就能直接用的東西。
+    現場技術人員沒時間處理多餘的東西。這裡的每個工具之所以存在，都是因為我在工作上需要它。每個都在瀏覽器中開啟，馬上就能用。
 
     我是一家 MSP 的現場技術人員，負責網路、系統管理和端點支援。killer-tools 最初是優秀的 [IT-Tools](https://github.com/CorentinTh/it-tools) 專案的分支，後來發展成專為我實際工作而打造的工具。我做它是為了在處理工單時查詢 NDR 代碼、掃描客戶的子網路，以及在點擊之前解碼 SafeLink。
 
-    一切都在你的瀏覽器中執行。不追蹤任何東西。永遠不需要帳號。
-
+    一切都在你的瀏覽器中執行。
     由 [Steve the Killer](https://thekiller.net) 打造與維護。如果它幫你在工作上省下時間，[請我喝杯咖啡](https://www.buymeacoffee.com/StevetheKiller)我會很感謝，但絕不強求。
 
     ## 缺少某個工具？發現錯誤？
@@ -1753,7 +1752,7 @@ tools:
     description: 專為技術人員打造的加密記事本。支援格式化文字、內嵌圖片、真正的表格、即時搜尋、SQLCipher AES-256 與 .knote 分享。
   killendar:
     title: The Killendar
-    description: 適用於 Windows、Linux 和 Android 的加密行事曆。提供月、週、日、行程與年檢視，支援顏色分類、iCalendar 匯入匯出，所有行程都存放在你自己電腦上的單一檔案中。無需帳號，無同步，無遙測。
+    description: 適用於 Windows、Linux 和 Android 的加密行事曆。提供月、週、日、行程與年檢視，支援顏色分類、iCalendar 匯入匯出，所有行程都存放在你自己電腦上的單一檔案中。
 ui:
   diffEditor:
     originalLabel: 原始
@@ -1857,10 +1856,13 @@ layouts:
 pages:
   setup:
     lead: "一個安裝程式，裝好 Windows 和 Linux 上的所有 Killer 應用程式。"
-    status: "免費且開放原始碼。不需要帳號，也沒有遙測。"
-    winIntro: "它只有一個檔案，而且不會安裝自己。每次執行時，它都會尋找每個應用程式的最新版本，所以更新應用程式時，永遠不必重新下載 KillerSetup。"
+    status: "挑選應用程式，按下「安裝」，之後也用同樣的方式更新。"
+    filmAlt: "KillerSetup 視窗，已勾選多個應用程式"
+    filmPlay: "播放影片"
+    filmPause: "暫停影片"
+    winIntro: "一次安裝任意幾個或全部 Killer 應用程式。更新你已經有的應用程式。一律取得每個應用程式的最新版本。"
     winNeeds: "Windows 11，或 Windows 10 1903 版以上，64 位元"
-    winNotes: "如果應用程式需要 .NET 10 而電腦上沒有，KillerSetup 會從 Microsoft 取得。關閉開啟中的應用程式之前，它會先詢問，也不會動到可攜版。"
+    winNotes: "應用程式需要時，會從 Microsoft 取得 .NET 10。關閉開啟中的應用程式之前會先詢問。不會動到可攜版。"
     pickTitle: "挑選應用程式。"
     pickBody: "它會顯示你已經有的項目，並勾選每個有更新的應用程式。"
     whoTitle: "選擇要給誰使用。"
@@ -1885,7 +1887,7 @@ pages:
     sourceTitle: "自行加入套件來源"
     sourceBody: ".deb 和 .rpm 會替你完成這件事。這些指令會手動加入套件來源，並安裝 KillerSetup。"
     cliTitle: "命令列"
-    cliIntro: "這些指令不需要 KillerSetup 的視窗，每個應用程式都會用一行說明結果。加上 --quiet 就永遠不會要求權限，需要權限的項目會失敗並告訴你。開啟中的應用程式絕不會被關閉。"
+    cliIntro: "從終端機或指令碼安裝和更新應用程式。每個應用程式都會用一行說明結果。加上 --quiet 就永遠不會要求權限，需要權限的項目會失敗並告訴你。開啟中的應用程式絕不會被關閉。"
     cliSome: "安裝你指定的應用程式"
     cliAll: "為所有人安裝所有應用程式，不詢問任何問題"
     cliUpdate: "更新你已有的應用程式"
@@ -1925,7 +1927,7 @@ pages:
     robotAttribution: Android 機器人圖案改編或重製自 Google 創作並分享的作品，依照 Creative Commons 3.0 姓名標示授權條款使用。
     heading: Android 版 Killer Tools
     introBody1: killertools.net 的完整工具箱現已推出 Android 應用程式：每個工具、Killer Scripts 指令碼庫，以及您所有的收藏，主畫面輕點即可開啟。
-    introBody2: 規則與網站相同。您輸入的內容會留在您的裝置上，只有少數必須向外部服務查詢的工具例外。無需帳號。如果它能在現場為您省下一個工單週期，那它就完成了使命。
+    introBody2: 規則與網站相同。您輸入的內容會留在您的裝置上，只有少數必須向外部服務查詢的工具例外。如果它能在現場為您省下一個工單週期，那它就完成了使命。
     betaStatusPrefix: 該應用程式目前處於
     betaStatusStrong: Google Play 上的封閉測試階段
     betaStatusSuffix: ，而這正是需要您參與的地方。
@@ -1948,12 +1950,12 @@ pages:
     sortZA: Z - A
   about:
     heading: 關於 Killer Tools
-    intro: 現場技術人員沒有時間浪費在冗餘功能上。這裡的每個工具都源於我在工作中確實需要它，卻找不到無需帳號、安裝或遙測就能直接使用的方案。
+    intro: 現場技術人員沒有時間浪費在冗餘功能上。這裡的每個工具都源於我在工作中確實需要它。每個都在瀏覽器中開啟，馬上就能用。
     originPrefix: 我現在在一家 MSP 的內部 AI 工程團隊打造工具，先前有六年全端開發經驗和八年在多家公司擔任現場技術人員的經歷。KillerTools.net 最初只是優秀的
     originMid: 專案的一個分支，作者是
     originSuffix: ，後來發展成專為我實際所做的工作而打造的產品。我做它是為了在處理工單時查閱群組原則設定、計算客戶子網路，以及在不離開瀏覽器的情況下查詢連接埠參考資料。
     scriptsLibrary: Killer Scripts 指令碼庫涵蓋了每個工單週期都會遇到的任務。每個指令碼都可在 PS 5.1、PS 7 和 Kaseya LiveConnect 中執行，無需任何相依套件。
-    privacyBody: 您輸入的內容會留在您的瀏覽器中，只有少數必須向外部服務查詢的工具例外，例如 CVE、網域和 GIF 搜尋。本網站使用 Umami 和 Cloudflare Web Analytics 統計頁面瀏覽量，兩者都不使用 Cookie，也不收集任何可識別您個人身分的資訊。永遠不需要帳號。網站強制執行嚴格的內容安全政策（CSP），以阻止相依鏈攻擊。即使某個遭竄改的 npm 套件混入了建置包，它也無法把您貼上的內容傳回外部。
+    privacyBody: 您輸入的內容會留在您的瀏覽器中，只有少數必須向外部服務查詢的工具例外，例如 CVE、網域和 GIF 搜尋。本網站使用 Umami 和 Cloudflare Web Analytics 統計頁面瀏覽量，兩者都不使用 Cookie，也不收集任何可識別您個人身分的資訊。網站強制執行嚴格的內容安全政策（CSP），以阻止相依鏈攻擊。即使某個遭竄改的 npm 套件混入了建置包，它也無法把您貼上的內容傳回外部。
     maintainedByPrefix: 打造與維護者：
     maintainedByMid: 如果這為您節省了工作時間，
     buyMeCoffee: 請我喝杯咖啡

@@ -88,6 +88,13 @@ const sortedTools = computed(() => {
 <template>
   <div>
     <div class="grid-wrapper">
+      <!-- KillerSetup installs the desktop apps and is no tool of this site, so it stands above the tools -->
+      <RouterLink to="/setup" class="home-setup">
+        <img class="home-setup-mark" src="/brand/killersetup.png?v=71e9955f" alt="" width="28" height="28">
+        <img class="home-setup-wm on-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup" width="1099" height="260">
+        <img class="home-setup-wm on-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup" width="1099" height="260">
+        <span>{{ t('tools.setup.description') }}</span>
+      </RouterLink>
       <div class="grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
         <ColoredCard v-if="config.showBanner" :title="$t('home.follow.title')" :icon="IconHeart">
           {{ $t('home.follow.p1') }}
@@ -177,6 +184,66 @@ const sortedTools = computed(() => {
 </template>
 
 <style scoped lang="less">
+/* One slim row, so the tools stay on the first screen */
+.home-setup {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  margin-bottom: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--kt-chrome-border, #1f1f1f);
+  border-radius: 6px;
+  background: var(--kt-modal, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) 0 0 / 256px 256px repeat;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+  text-decoration: none;
+  transition: border-color 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--kt-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--kt-accent);
+    outline-offset: 2px;
+  }
+
+  span {
+    margin-inline-start: 10px;
+  }
+}
+
+html:not(.dark) .home-setup {
+  color: rgba(0, 0, 0, 0.82);
+}
+
+.home-setup-mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+
+/* The art has more room under the ink than above it, which the top margin evens out */
+.home-setup-wm {
+  flex: none;
+  width: 118px;
+  height: auto;
+  margin-top: 6px;
+}
+
+.home-setup-wm.on-light,
+html:not(.dark) .home-setup-wm.on-dark {
+  display: none;
+}
+
+html:not(.dark) .home-setup-wm.on-light {
+  display: block;
+}
+
 /* Section headings share the family voice ("All the tools" / "Newest tools") */
 .home-newest {
   margin: 0 0 10px;

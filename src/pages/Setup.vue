@@ -2,6 +2,8 @@
 import { useHead } from '@unhead/vue';
 import CommandRows from '@/components/CommandRows.vue';
 import PageTabs from '@/components/PageTabs.vue';
+import SetupFilm from '@/components/SetupFilm.vue';
+import TextLines from '@/components/TextLines.vue';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -187,7 +189,7 @@ useHead({
       <template #windows>
         <div class="setup-body setup-cols">
           <div>
-            <p>{{ text('pages.setup.winIntro') }}</p>
+            <TextLines list :text="text('pages.setup.winIntro')" />
             <a class="setup-download mcp-download" :href="`${downloadUrl}#windows`">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" /></svg>
               <span>{{ t('pages.mcp.setup.get') }}</span>
@@ -195,12 +197,12 @@ useHead({
             <p class="setup-small">
               {{ text('pages.setup.winNeeds') }}
             </p>
-            <p>{{ text('pages.setup.winNotes') }}</p>
+            <TextLines list :text="text('pages.setup.winNotes')" />
           </div>
           <ol class="setup-steps">
-            <li><strong>{{ text('pages.setup.pickTitle') }}</strong> {{ text('pages.setup.pickBody') }}</li>
-            <li><strong>{{ text('pages.setup.whoTitle') }}</strong> {{ text('pages.setup.whoBody') }}</li>
-            <li><strong>{{ text('pages.setup.installTitle') }}</strong> {{ text('pages.setup.installBody') }}</li>
+            <li><strong>{{ text('pages.setup.pickTitle') }}</strong> <TextLines :text="text('pages.setup.pickBody')" /></li>
+            <li><strong>{{ text('pages.setup.whoTitle') }}</strong> <TextLines :text="text('pages.setup.whoBody')" /></li>
+            <li><strong>{{ text('pages.setup.installTitle') }}</strong> <TextLines :text="text('pages.setup.installBody')" /></li>
           </ol>
         </div>
       </template>
@@ -209,7 +211,7 @@ useHead({
         <div class="setup-body">
           <div class="setup-cols">
             <div>
-              <p>{{ text('pages.setup.linuxIntro') }}</p>
+              <TextLines list :text="text('pages.setup.linuxIntro')" />
               <div class="setup-choices setup-files" role="radiogroup" aria-labelledby="tab-linux">
                 <label v-for="item in linuxFiles" :id="item.id" :key="item.id" class="setup-choice">
                   <input v-model="chosenFile" type="radio" name="setup-file" :value="item.id">
@@ -225,22 +227,22 @@ useHead({
               <p class="setup-small">
                 <bdi dir="ltr">{{ linuxFile.name }}</bdi>
               </p>
-              <p>{{ text('pages.setup.linuxNote') }}</p>
+              <TextLines list :text="text('pages.setup.linuxNote')" />
             </div>
             <ol class="setup-steps">
               <li v-for="step in linuxSteps" :key="step.title">
-                <strong>{{ step.title }}</strong> {{ step.body }}
+                <strong>{{ step.title }}</strong> <TextLines v-if="step.body" :text="step.body" />
               </li>
             </ol>
           </div>
           <h2>{{ text(linuxFile.id === 'appimage' ? 'pages.setup.appImageTitle' : 'pages.setup.folderTitle') }}</h2>
           <CommandRows :rows="linuxFile.install" />
           <p v-if="linuxFile.id === 'rpm'" class="setup-exact">
-            {{ text('pages.setup.unsignedNote') }}
+            <TextLines :text="text('pages.setup.unsignedNote')" />
           </p>
           <details v-if="linuxFile.source.length" class="setup-more">
             <summary>{{ text('pages.setup.sourceTitle') }}</summary>
-            <p>{{ text('pages.setup.sourceBody') }}</p>
+            <p><TextLines :text="text('pages.setup.sourceBody')" /></p>
             <CommandRows :rows="linuxFile.source" />
           </details>
         </div>
@@ -248,9 +250,7 @@ useHead({
 
       <template #command-line>
         <div class="setup-body">
-          <p class="setup-exact">
-            {{ text('pages.setup.cliIntro') }}
-          </p>
+          <TextLines class="setup-exact" list :text="text('pages.setup.cliIntro')" />
           <div class="setup-choices setup-systems" role="radiogroup" aria-labelledby="tab-command-line">
             <label v-for="(_, name) in commandLines" :key="name" class="setup-choice">
               <input v-model="chosenSystem" type="radio" name="setup-system" :value="name">
@@ -258,14 +258,12 @@ useHead({
             </label>
           </div>
           <CommandRows :rows="commandRows" />
-          <p class="setup-exact">
-            {{ text(commandLines[chosenSystem].note) }}
-          </p>
+          <TextLines class="setup-exact" list :text="text(commandLines[chosenSystem].note)" />
           <template v-if="chosenSystem === 'Windows'">
             <h2>{{ text('pages.setup.cliTick') }}</h2>
-            <p>{{ text('pages.setup.cliBody') }}</p>
+            <p><TextLines :text="text('pages.setup.cliBody')" /></p>
             <CommandRows :rows="tickCommands" />
-            <p>{{ text('pages.setup.cliName') }}</p>
+            <p><TextLines :text="text('pages.setup.cliName')" /></p>
           </template>
         </div>
       </template>
@@ -290,6 +288,8 @@ useHead({
         </div>
       </template>
     </PageTabs>
+
+    <SetupFilm />
   </main>
 </template>
 

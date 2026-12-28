@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Handy online tools for developers and IT pros
-  homeDescription: A free, open-source collection of handy online tools for developers, sysadmins, and IT pros. Converters, generators, network utilities, and more. No ads, no tracking.
+  homeDescription: A free, open-source collection of handy online tools for developers, sysadmins, and IT pros. Converters, generators, network utilities, and more.
   aboutTitle: About - Killer Tools
   aboutDescription: 'About Killer Tools: a free, open-source collection of handy online tools for developers, sysadmins, and IT pros.'
   androidTitle: Android App - Killer Tools
@@ -36,12 +36,11 @@ about:
   content: |
     # killer-tools
 
-    Field techs don't have time for bloat. Every tool here exists because I needed it on the job and couldn't find something that just worked without an account, an install, or telemetry.
+    Field techs don't have time for bloat. Every tool here exists because I needed it on the job. Each one opens in your browser, ready to use.
 
     I'm a field tech at an MSP handling networking, sysadmin work, and endpoint support. killer-tools started as a fork of the excellent [IT-Tools](https://github.com/CorentinTh/it-tools) project and grew into something built for the kind of work I actually do. I built it to look up NDR codes mid-ticket, scan a client's subnet, and decode a SafeLink before clicking it.
 
-    Everything runs in your browser. Nothing is tracked. No account is required, ever.
-
+    Everything runs in your browser.
     Built and maintained by [Steve the Killer](https://thekiller.net). If this saves you time on the job, [buying me a coffee](https://www.buymeacoffee.com/StevetheKiller) is appreciated but never expected.
 
     ## Missing a tool? Found a bug?
@@ -1753,7 +1752,7 @@ tools:
     description: Encrypted notepad for techs. Rich text, inline images, real tables, instant search, SQLCipher AES-256, and .knote sharing.
   killendar:
     title: The Killendar
-    description: Encrypted calendar for Windows, Linux, and Android. Month, week, day, agenda, and year views, color categories, iCalendar import and export, and appointments that stay in one file on your own machine. No account, no sync, no telemetry.
+    description: Encrypted calendar for Windows, Linux, and Android. Month, week, day, agenda, and year views, color categories, iCalendar import and export, and appointments that stay in one file on your own machine.
 components:
   localeSelector:
     language: Language
@@ -1857,10 +1856,13 @@ commandPalette:
 pages:
   setup:
     lead: "One installer for every Killer app, on Windows and Linux."
-    status: "Free and open source. No account, no telemetry."
-    winIntro: "It's one file, and it doesn't install itself. Each time it runs, it looks up the newest release of each app, so an app update never needs a new download of KillerSetup."
+    status: "Pick your apps, press Install, and update them the same way."
+    filmAlt: "KillerSetup's window with several apps ticked"
+    filmPlay: "Play the film"
+    filmPause: "Pause the film"
+    winIntro: "Installs any or all of the Killer apps in one go. Updates the ones you already have. Always gets the newest release of each app."
     winNeeds: "Windows 11, or Windows 10 version 1903 or newer, 64-bit"
-    winNotes: "If an app needs .NET 10 and it's missing, KillerSetup gets it from Microsoft. It asks before it closes an open app, and it leaves portable copies alone."
+    winNotes: "Gets .NET 10 from Microsoft if an app needs it. Asks before it closes an open app. Leaves portable copies alone."
     pickTitle: "Pick your apps."
     pickBody: "It shows what you have and ticks every app that has an update."
     whoTitle: "Choose who gets them."
@@ -1885,7 +1887,7 @@ pages:
     sourceTitle: "Add the package source yourself"
     sourceBody: "The .deb and .rpm do this for you. These commands add it by hand and install KillerSetup."
     cliTitle: "Command line"
-    cliIntro: "These commands work without KillerSetup's window, and each app gets one line that says what became of it. With --quiet it never asks for permission, and what would need it fails and says so. An open app is never closed."
+    cliIntro: "Installs and updates the apps from a terminal or a script. Each app gets one line that says what became of it. With --quiet it never asks for permission, and what would need it fails and says so. An open app is never closed."
     cliSome: "Install the apps you name"
     cliAll: "Install every app for everyone, with no questions"
     cliUpdate: "Update the apps you have"
@@ -1925,7 +1927,7 @@ pages:
     robotAttribution: The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
     heading: Killer Tools for Android
     introBody1: 'The whole killertools.net toolbox as an Android app: every tool, the Killer Scripts library, and all your favorites, one tap from your home screen.'
-    introBody2: Same rules as the site. What you type stays on your device, except in the few tools that have to ask an outside service. No account. If it saves you a ticket cycle in the field, it did its job.
+    introBody2: Same rules as the site. What you type stays on your device, except in the few tools that have to ask an outside service. If it saves you a ticket cycle in the field, it did its job.
     betaStatusPrefix: The app is currently in
     betaStatusStrong: closed beta on Google Play
     betaStatusSuffix: ', and this is where you come in.'
@@ -1948,12 +1950,12 @@ pages:
     sortZA: Z to A
   about:
     heading: About Killer Tools
-    intro: Field techs don't have time for bloat. Every tool here exists because I needed it on the job and couldn't find something that just worked without an account, an install, or telemetry.
+    intro: Field techs don't have time for bloat. Every tool here exists because I needed it on the job. Each one opens in your browser, ready to use.
     originPrefix: I build tools on an MSP's internal AI engineering team now, after six years of full-stack development and eight years as a field technician across several companies. KillerTools.net started as a fork of the excellent
     originMid: project by
     originSuffix: and grew into something built for the kind of work I actually do. I built it to look up Group Policy settings mid-ticket, work out a client's subnet, and pull port references without leaving the browser.
     scriptsLibrary: The Killer Scripts library covers the jobs that come up every ticket cycle. Every script runs in PS 5.1, PS 7, and Kaseya LiveConnect with no dependencies.
-    privacyBody: What you type stays in your browser, except in the few tools that have to ask an outside service, such as CVE, domain, and GIF searches. The site counts page views with Umami and Cloudflare Web Analytics, which use no cookies and collect nothing that identifies you. No account is required, ever. The site enforces a strict Content Security Policy to block dependency-chain attacks. If a compromised npm package ever ends up in the bundle, it can't phone home with what you pasted.
+    privacyBody: What you type stays in your browser, except in the few tools that have to ask an outside service, such as CVE, domain, and GIF searches. The site counts page views with Umami and Cloudflare Web Analytics, which use no cookies and collect nothing that identifies you. The site enforces a strict Content Security Policy to block dependency-chain attacks. If a compromised npm package ever ends up in the bundle, it can't phone home with what you pasted.
     maintainedByPrefix: Built and maintained by
     maintainedByMid: If this saves you time on the job,
     buyMeCoffee: buying me a coffee

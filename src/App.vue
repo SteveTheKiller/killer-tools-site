@@ -308,15 +308,14 @@ html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(he) body, 
 /* Arabic-script and Devanagari marks sit above and below the Latin line box. */
 html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(hi) body { line-height: 1.75; }
 /* Letter-spacing pulls joined Arabic letters apart and breaks Devanagari
-   clusters, so those scripts set it to normal everywhere but the KillerMCP
-   wordmark. */
-:is(html:lang(ar), html:lang(fa), html:lang(ur), html:lang(hi)) body :not(.tb-mcp-wordmark, .tb-mcp-wordmark *) {
+   clusters, so those scripts set it to normal everywhere. */
+:is(html:lang(ar), html:lang(fa), html:lang(ur), html:lang(hi)) body * {
   letter-spacing: normal !important;
 }
 /* Right to left: App.vue sets dir="rtl" on <html>, and flex and grid rows mirror
    on their own. Wordmarks, code and locale tags stay left to right, or the bidi
    algorithm reorders them. */
-html[dir='rtl'] :is(.tb-mcp-wordmark, code, pre, kbd, samp, .locale-code) {
+html[dir='rtl'] :is(code, pre, kbd, samp, .locale-code) {
   direction: ltr;
   unicode-bidi: isolate;
 }
@@ -358,7 +357,7 @@ html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-
 /* The wordmarks, and large text and icons (24px and up, or 18.66px and bold), keep the accent itself.
    Everything smaller may get a lighter one (accent-text.ts). */
 :is(
-  .tool-title-compact, .site-title, .mcp-page h2, .mcp-wordmark span, .killermcp-wordmark span, .tb-mcp-accent, .km-title, .ks-acronym,
+  .tool-title-compact, .site-title, .mcp-page h2, .mcp-wordmark span, .killermcp-wordmark span, .km-title, .ks-acronym,
   .bf-drop-icon, .cr-message-icon, .sig-dropzone-icon, .kc-key-char, .kc-key-name, .otp-token-digits, .ts-stat-value,
   .dc-result-time, .dc-timer-countdown, .dc-timer-done-check, .dof-hf-value, .nd-result-time, .rc-result-time
 ) { --kt-accent-text: var(--kt-accent); --kt-accent-text-rgb: var(--kt-accent-rgb); }
@@ -486,14 +485,6 @@ html[data-kt-theme='light'] :is(.on-marker, .n-layout h2, .site-title, .home-all
   width: fit-content;
   padding: 1px 6px;
   text-shadow: none !important;
-}
-
-html[data-kt-theme='light'] .tb-mcp-accent {
-  --marker: 1;
-  --accent: var(--kt-accent-sel);
-  padding: 0 3px;
-  text-shadow: none;
-  -webkit-text-stroke: 0;
 }
 
 /* The stroke's right end needs room before the sort buttons */

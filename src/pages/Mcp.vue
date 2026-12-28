@@ -2,6 +2,7 @@
 import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
 import PageTabs from '@/components/PageTabs.vue';
+import TextLines from '@/components/TextLines.vue';
 
 const endpoint = 'https://mcp.killertools.net';
 const codexCommand = `codex mcp add killertools --url ${endpoint}`;
@@ -146,7 +147,7 @@ useHead({
         </h1>
       </div>
       <p class="mcp-lead">
-        {{ t('pages.mcp.lead') }}
+        <TextLines :text="t('pages.mcp.lead')" />
       </p>
       <p class="mcp-status">
         {{ t('pages.mcp.status') }}
@@ -165,9 +166,7 @@ useHead({
                 <span class="mcp-install-word">{{ t('pages.mcp.install') }}</span> <span class="killermcp-wordmark">Killer<span>MCP</span></span>
               </h2>
             </div>
-            <p>
-              {{ t('pages.mcp.intro') }}
-            </p>
+            <TextLines list :text="t('pages.mcp.intro')" />
             <div class="mcp-setup-mark">
               <img src="/brand/killersetup.png?v=71e9955f" alt="" width="50" height="50">
               <img class="mcp-setup-wm on-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup" width="270" height="64">
@@ -226,7 +225,7 @@ useHead({
               </i18n-t>
             </div>
             <p>
-              {{ t('pages.mcp.setup.linuxIntro') }}
+              <TextLines :text="t('pages.mcp.setup.linuxIntro')" />
             </p>
             <a class="mcp-download" :href="`${setupBase}/KillerSetup-linux-amd64.deb`">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z" /></svg>
@@ -258,7 +257,7 @@ useHead({
                 </button>
               </div>
             </div>
-            <p>{{ t('pages.mcp.linux.limits') }}</p>
+            <TextLines list :text="t('pages.mcp.linux.limits')" />
           </div>
           <ol class="mcp-install-steps">
             <li><strong>{{ t('pages.mcp.setup.openTitle') }}</strong> {{ t('pages.mcp.setup.openBody') }}</li>
@@ -274,7 +273,7 @@ useHead({
           <h2 id="mcp-hosted-title">
             {{ t('pages.mcp.hostedTitle', 'Connect without installing') }}
           </h2>
-          <p>{{ t('pages.mcp.hostedBody') }}</p>
+          <TextLines list :text="t('pages.mcp.hostedBody')" />
           <div class="mcp-install-actions">
             <a class="mcp-action" :href="cursorInstallUrl">{{ t('pages.mcp.actions.cursor') }}</a>
             <a class="mcp-action" :href="vscodeInstallUrl">{{ t('pages.mcp.actions.vscode') }}</a>
@@ -309,11 +308,9 @@ useHead({
             <h2 id="mcp-examples-title">
               {{ t('pages.mcp.examples.title') }}
             </h2>
-            <i18n-t keypath="pages.mcp.examples.intro" tag="p">
-              <template #killer>
-                <code>killer</code>
-              </template>
-            </i18n-t>
+            <p>
+              <TextLines :text="t('pages.mcp.examples.intro', { killer: 'killer' })" code="killer" />
+            </p>
             <div class="mcp-example-grid">
               <code v-for="n in [1, 2, 3, 4, 6, 7]" :key="n">killer {{ t(`pages.mcp.examples.e${n}`) }}</code>
             </div>
@@ -323,7 +320,7 @@ useHead({
               {{ t('pages.mcp.can.title') }}
             </h2>
             <p>
-              {{ t('pages.mcp.can.intro') }}
+              <TextLines :text="t('pages.mcp.can.intro')" />
             </p>
             <ul>
               <li v-for="n in 10" :key="n">
@@ -336,7 +333,7 @@ useHead({
           <h2 id="mcp-apps-title">
             {{ t('pages.mcp.apps.title') }}
           </h2>
-          <p>{{ t('pages.mcp.apps.intro') }}</p>
+          <p><TextLines :text="t('pages.mcp.apps.intro')" /></p>
           <div class="mcp-app-grid">
             <div v-for="app in appPrompts" :key="app.name" class="mcp-app-item">
               <h3>
@@ -357,30 +354,14 @@ useHead({
             <h2>
               {{ t('pages.mcp.data.title') }}
             </h2>
-            <p>
-              {{ t('pages.mcp.data.local') }}
-            </p>
-            <p>
-              {{ t('pages.mcp.data.client') }}
-            </p>
-            <p>
-              {{ t('pages.mcp.data.online') }}
-            </p>
-            <p>
-              {{ t('pages.mcp.data.log') }}
-            </p>
-            <p>
-              {{ t('pages.mcp.data.p2') }}
-            </p>
+            <TextLines v-for="key in ['local', 'client', 'online', 'log', 'p2']" :key="key" list :text="t(`pages.mcp.data.${key}`)" />
             <p>
               <a href="https://github.com/SteveTheKiller/KillerMCP/blob/main/PRIVACY.md" target="_blank" rel="noopener">{{ t('pages.mcp.data.policy') }}</a>
             </p>
           </section>
           <section id="limits" class="mcp-card">
             <h2>{{ t('pages.mcp.limitsTitle') }}</h2>
-            <p>
-              {{ installerOpenSourceText }}
-            </p>
+            <TextLines list :text="installerOpenSourceText" />
           </section>
         </div>
       </template>
@@ -389,11 +370,11 @@ useHead({
         <section id="connections" class="mcp-card">
           <h2>{{ t('pages.mcp.cov.title') }}</h2>
           <div class="mcp-coverage-grid">
-            <p><strong>{{ t('pages.mcp.cov.hostedTitle') }}</strong><span>{{ t('pages.mcp.cov.hostedBody') }}</span></p>
-            <p><strong>{{ t('pages.mcp.cov.installedTitle') }}</strong><span>{{ t('pages.mcp.cov.installedBody') }}</span></p>
+            <p><strong>{{ t('pages.mcp.cov.hostedTitle') }}</strong><TextLines :text="t('pages.mcp.cov.hostedBody')" /></p>
+            <p><strong>{{ t('pages.mcp.cov.installedTitle') }}</strong><TextLines :text="t('pages.mcp.cov.installedBody')" /></p>
             <p><strong>{{ t('pages.mcp.cov.browserTitle') }}</strong><span>{{ t('pages.mcp.cov.browserBody') }}</span></p>
           </div>
-          <p>{{ t('pages.mcp.worker.p2') }}</p>
+          <TextLines list :text="t('pages.mcp.worker.p2')" />
           <p class="mcp-source-links">
             <a href="https://github.com/SteveTheKiller/killer-tools-site" target="_blank" rel="noopener">{{ t('pages.mcp.oss.ktLink') }}</a>
             <a href="https://github.com/SteveTheKiller/KillerMCP" target="_blank" rel="noopener">{{ t('pages.mcp.oss.kmLink') }}</a>
@@ -402,11 +383,7 @@ useHead({
         <div class="mcp-cols">
           <section id="discovery" class="mcp-card">
             <h2>{{ t('pages.mcp.find.title') }}</h2>
-            <i18n-t keypath="pages.mcp.find.body" tag="p">
-              <template #env>
-                <code dir="ltr">KILLERMCP_ALL_TOOLS=1</code>
-              </template>
-            </i18n-t>
+            <TextLines list :text="t('pages.mcp.find.body', { env: 'KILLERMCP_ALL_TOOLS=1' })" code="KILLERMCP_ALL_TOOLS=1" />
           </section>
           <section id="processes" class="mcp-card">
             <i18n-t v-if="te('pages.mcp.twice.title')" keypath="pages.mcp.twice.title" tag="h2">
@@ -417,7 +394,7 @@ useHead({
             <h2 v-else>
               Why <span class="killermcp-wordmark">Killer<span>MCP</span></span> runs twice
             </h2>
-            <p>{{ t('pages.mcp.twice.body', 'Claude Desktop starts each local MCP server twice. One copy serves the app\'s own chats, and the other serves Claude sessions that use this computer remotely. Seeing two KillerMCP.exe processes under Claude in Task Manager is normal. KillerMCP is not installed twice, and nothing needs to be fixed.') }}</p>
+            <TextLines list :text="t('pages.mcp.twice.body')" />
           </section>
         </div>
       </template>
@@ -541,6 +518,7 @@ html:not(.dark) .mcp-setup-mark .on-light { display: block; }
 .mcp-card p { margin: 0 0 14px; }
 .mcp-card p:last-child { margin-bottom: 0; }
 .mcp-card ul { margin: 0; padding-inline-start: 22px; }
+.mcp-card ul.text-list:not(:last-child) { margin-bottom: 14px; }
 .mcp-card li { margin-bottom: 4px; }
 .mcp-example-grid { display: grid; gap: 10px; }
 .mcp-example-grid code { display: block; padding: 12px 14px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); color: inherit; line-height: 1.5; }

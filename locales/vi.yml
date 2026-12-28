@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Công cụ trực tuyến tiện dụng cho lập trình viên và chuyên gia CNTT
-  homeDescription: Bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT. Trình chuyển đổi, trình tạo, tiện ích mạng và nhiều hơn nữa. Không quảng cáo, không theo dõi.
+  homeDescription: Bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT. Trình chuyển đổi, trình tạo, tiện ích mạng và nhiều hơn nữa.
   aboutTitle: Giới thiệu - Killer Tools
   aboutDescription: "Giới thiệu về Killer Tools: bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT."
   androidTitle: Ứng dụng Android - Killer Tools
@@ -40,12 +40,11 @@ about:
   content: |
     # killer-tools
 
-    Các kỹ thuật viên hiện trường không có thời gian cho những thứ rườm rà. Mỗi công cụ ở đây tồn tại vì tôi cần nó khi làm việc và không tìm được thứ gì chạy tốt mà không cần tài khoản, cài đặt hay thu thập dữ liệu từ xa.
+    Các kỹ thuật viên hiện trường không có thời gian cho những thứ rườm rà. Mỗi công cụ ở đây tồn tại vì tôi cần nó khi làm việc. Công cụ nào cũng mở ngay trong trình duyệt, sẵn sàng để dùng.
 
     Tôi là kỹ thuật viên hiện trường tại một MSP, phụ trách mạng, quản trị hệ thống và hỗ trợ thiết bị đầu cuối. killer-tools bắt đầu như một nhánh của dự án [IT-Tools](https://github.com/CorentinTh/it-tools) tuyệt vời và phát triển thành thứ được xây dựng cho đúng loại công việc tôi thực sự làm. Tôi xây dựng nó để tra cứu mã NDR giữa chừng một phiếu hỗ trợ, quét subnet của khách hàng và giải mã SafeLink trước khi nhấp vào.
 
-    Mọi thứ chạy ngay trong trình duyệt của bạn. Không có gì bị theo dõi. Không bao giờ cần tài khoản.
-
+    Mọi thứ chạy ngay trong trình duyệt của bạn.
     Được xây dựng và duy trì bởi [Steve the Killer](https://thekiller.net). Nếu công cụ này giúp bạn tiết kiệm thời gian khi làm việc, [mời tôi một ly cà phê](https://www.buymeacoffee.com/StevetheKiller) là điều tôi trân trọng nhưng không bao giờ mong đợi.
 
     ## Thiếu một công cụ? Phát hiện lỗi?
@@ -1757,7 +1756,7 @@ tools:
     description: Sổ tay được mã hóa dành cho kỹ thuật viên. Văn bản có định dạng, ảnh nội tuyến, bảng thực thụ, tìm kiếm tức thì, SQLCipher AES-256 và chia sẻ tệp .knote.
   killendar:
     title: The Killendar
-    description: Lịch được mã hóa cho Windows, Linux và Android. Chế độ xem tháng, tuần, ngày, lịch trình và năm, danh mục màu, nhập và xuất iCalendar, cùng các cuộc hẹn nằm trong một tệp duy nhất trên máy của bạn. Không tài khoản, không đồng bộ, không telemetry.
+    description: Lịch được mã hóa cho Windows, Linux và Android. Chế độ xem tháng, tuần, ngày, lịch trình và năm, danh mục màu, nhập và xuất iCalendar, cùng các cuộc hẹn nằm trong một tệp duy nhất trên máy của bạn.
 ui:
   diffEditor:
     originalLabel: BẢN GỐC
@@ -1861,10 +1860,13 @@ layouts:
 pages:
   setup:
     lead: "Một trình cài đặt cho mọi ứng dụng Killer, trên Windows và Linux."
-    status: "Miễn phí và mã nguồn mở. Không cần tài khoản, không thu thập dữ liệu."
-    winIntro: "Chỉ là một tệp và không tự cài chính nó. Mỗi lần chạy, KillerSetup tìm bản phát hành mới nhất của từng ứng dụng, nên bạn không bao giờ phải tải lại KillerSetup để cập nhật một ứng dụng."
+    status: "Chọn ứng dụng, nhấn “Cài đặt”, rồi cập nhật chúng theo cùng cách đó."
+    filmAlt: "Cửa sổ KillerSetup với nhiều ứng dụng được đánh dấu"
+    filmPlay: "Phát phim"
+    filmPause: "Tạm dừng phim"
+    winIntro: "Cài một, vài hoặc tất cả ứng dụng Killer trong một lần. Cập nhật những ứng dụng bạn đã có. Luôn lấy bản phát hành mới nhất của từng ứng dụng."
     winNeeds: "Windows 11, hoặc Windows 10 phiên bản 1903 trở lên, 64-bit"
-    winNotes: "Nếu một ứng dụng cần .NET 10 mà máy chưa có, KillerSetup sẽ lấy từ Microsoft. KillerSetup hỏi trước khi đóng một ứng dụng đang mở và không đụng đến các bản portable."
+    winNotes: "Lấy .NET 10 từ Microsoft nếu một ứng dụng cần đến. Hỏi trước khi đóng một ứng dụng đang mở. Không đụng đến các bản portable."
     pickTitle: "Chọn ứng dụng."
     pickBody: "KillerSetup cho thấy bạn đang có gì và đánh dấu mọi ứng dụng có bản cập nhật."
     whoTitle: "Chọn cài cho ai."
@@ -1889,7 +1891,7 @@ pages:
     sourceTitle: "Tự thêm nguồn gói"
     sourceBody: "Gói .deb và .rpm làm việc này giúp bạn. Các lệnh sau thêm nguồn gói bằng tay và cài KillerSetup."
     cliTitle: "Dòng lệnh"
-    cliIntro: "Các lệnh này chạy mà không cần cửa sổ của KillerSetup, và mỗi ứng dụng có một dòng cho biết kết quả. Với --quiet, KillerSetup không bao giờ xin quyền, việc nào cần quyền sẽ thất bại và báo rõ. Ứng dụng đang mở không bao giờ bị đóng."
+    cliIntro: "Cài đặt và cập nhật ứng dụng từ terminal hoặc script. Mỗi ứng dụng có một dòng cho biết kết quả. Với --quiet, KillerSetup không bao giờ xin quyền, việc nào cần quyền sẽ thất bại và báo rõ. Ứng dụng đang mở không bao giờ bị đóng."
     cliSome: "Cài các ứng dụng bạn nêu tên"
     cliAll: "Cài mọi ứng dụng cho mọi người, không hỏi gì"
     cliUpdate: "Cập nhật các ứng dụng bạn đang có"
@@ -1929,7 +1931,7 @@ pages:
     robotAttribution: Robot Android được tái tạo hoặc chỉnh sửa từ tác phẩm do Google tạo ra và chia sẻ, sử dụng theo các điều khoản mô tả trong Giấy phép Creative Commons 3.0 Attribution.
     heading: Killer Tools cho Android
     introBody1: 'Toàn bộ bộ công cụ killertools.net dưới dạng ứng dụng Android: mọi công cụ, thư viện Killer Scripts, và tất cả mục yêu thích của bạn, chỉ một chạm từ màn hình chính.'
-    introBody2: Cùng quy tắc như trên trang web. Những gì bạn nhập vẫn nằm trên thiết bị của bạn, trừ một số ít công cụ buộc phải truy vấn dịch vụ bên ngoài. Không cần tài khoản. Nếu nó giúp bạn tiết kiệm một vòng xử lý ticket ngoài hiện trường, thế là nó đã hoàn thành nhiệm vụ.
+    introBody2: Cùng quy tắc như trên trang web. Những gì bạn nhập vẫn nằm trên thiết bị của bạn, trừ một số ít công cụ buộc phải truy vấn dịch vụ bên ngoài. Nếu nó giúp bạn tiết kiệm một vòng xử lý ticket ngoài hiện trường, thế là nó đã hoàn thành nhiệm vụ.
     betaStatusPrefix: Ứng dụng hiện đang trong giai đoạn
     betaStatusStrong: beta kín trên Google Play
     betaStatusSuffix: ', và đây là lúc bạn tham gia.'
@@ -1952,12 +1954,12 @@ pages:
     sortZA: Z - A
   about:
     heading: Giới thiệu về Killer Tools
-    intro: Kỹ thuật viên hiện trường không có thời gian cho những thứ rườm rà. Mỗi công cụ ở đây tồn tại vì tôi cần nó trong công việc và không tìm được thứ gì hoạt động tốt mà không cần tài khoản, cài đặt, hay đo từ xa.
+    intro: Kỹ thuật viên hiện trường không có thời gian cho những thứ rườm rà. Mỗi công cụ ở đây tồn tại vì tôi cần nó trong công việc. Công cụ nào cũng mở ngay trong trình duyệt, sẵn sàng để dùng.
     originPrefix: Hiện tôi xây dựng công cụ trong đội kỹ thuật AI nội bộ của một MSP, sau sáu năm phát triển full-stack và tám năm làm kỹ thuật viên hiện trường tại nhiều công ty. KillerTools.net khởi đầu là một bản fork của dự án
     originMid: 'của'
     originSuffix: và phát triển thành thứ được xây dựng cho đúng loại công việc tôi thực sự làm. Tôi tạo ra nó để tra cứu cài đặt Group Policy ngay giữa lúc xử lý ticket, tính subnet của khách hàng, và tra cứu cổng mà không cần rời trình duyệt.
     scriptsLibrary: Thư viện Killer Scripts bao quát các công việc xuất hiện trong mọi chu kỳ ticket. Mỗi script chạy được trên PS 5.1, PS 7, và Kaseya LiveConnect mà không cần phụ thuộc nào.
-    privacyBody: Những gì bạn nhập vẫn nằm trong trình duyệt của bạn, trừ một số ít công cụ buộc phải truy vấn dịch vụ bên ngoài, chẳng hạn như tra cứu CVE, tên miền và tìm kiếm GIF. Trang web đếm lượt xem trang bằng Umami và Cloudflare Web Analytics, hai công cụ không dùng cookie và không thu thập bất kỳ thông tin nào nhận dạng được bạn. Không bao giờ cần tài khoản. Trang web áp dụng Content Security Policy nghiêm ngặt để chặn các cuộc tấn công qua chuỗi phụ thuộc. Nếu một gói npm bị xâm phạm lọt vào bản build, nó cũng không thể gửi về những gì bạn đã dán vào.
+    privacyBody: Những gì bạn nhập vẫn nằm trong trình duyệt của bạn, trừ một số ít công cụ buộc phải truy vấn dịch vụ bên ngoài, chẳng hạn như tra cứu CVE, tên miền và tìm kiếm GIF. Trang web đếm lượt xem trang bằng Umami và Cloudflare Web Analytics, hai công cụ không dùng cookie và không thu thập bất kỳ thông tin nào nhận dạng được bạn. Trang web áp dụng Content Security Policy nghiêm ngặt để chặn các cuộc tấn công qua chuỗi phụ thuộc. Nếu một gói npm bị xâm phạm lọt vào bản build, nó cũng không thể gửi về những gì bạn đã dán vào.
     maintainedByPrefix: Được xây dựng và duy trì bởi
     maintainedByMid: Nếu điều này giúp bạn tiết kiệm thời gian trong công việc,
     buyMeCoffee: mời tôi một tách cà phê

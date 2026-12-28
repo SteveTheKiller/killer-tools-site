@@ -101,10 +101,18 @@ const tools = computed<ToolCategory[]>(() => [
           <command-palette />
         </div>
 
-        <RouterLink to="/mcp" class="tb-mcp" aria-label="KillerMCP">
-          <img class="tb-mcp-mark" src="/brand/mcp.png?v=c11f3506" alt="" aria-hidden="true">
-          <span class="tb-mcp-wordmark"><span class="tb-mcp-killer">Killer</span><span class="tb-mcp-accent">MCP</span></span>
-        </RouterLink>
+        <c-tooltip class="tb-tip" :tooltip="t('tools.setup.description')" position="bottom">
+          <RouterLink to="/setup" class="tb-app tb-setup" aria-label="KillerSetup">
+            <img class="tb-app-mark" src="/brand/killersetup.png?v=71e9955f" alt="">
+            <img class="tb-setup-wm on-dark" src="/brand/killersetup-wordmark-dark.png" alt="" width="1099" height="260">
+            <img class="tb-setup-wm on-light" src="/brand/killersetup-wordmark-light.png" alt="" width="1099" height="260">
+          </RouterLink>
+        </c-tooltip>
+        <c-tooltip class="tb-tip" tooltip="KillerMCP" position="bottom">
+          <RouterLink to="/mcp" class="tb-app" aria-label="KillerMCP">
+            <img class="tb-app-mark" src="/brand/mcp.png?v=c11f3506" alt="">
+          </RouterLink>
+        </c-tooltip>
         <div class="tb-spacer" flex-1 />
         <ThemeDots />
         <NavbarButtons class="tb-about" />
@@ -140,71 +148,69 @@ const tools = computed<ToolCategory[]>(() => [
   margin-inline-start: 0;
 }
 
-.tb-mcp {
-  display: inline-flex;
+/* KillerSetup with its name, and KillerMCP as its icon, in frames of one height */
+.tb-tip,
+.tb-tip > :deep(div:first-child) {
+  display: flex;
+}
+
+.tb-app {
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  /* A brand lockup: mark then KillerMCP, even on right-to-left pages */
+  gap: 4px;
+  /* A brand lockup: mark then name, even on right-to-left pages */
   direction: ltr;
   /* Whole-pixel box: a fractional width or height blurs one side of the 1px border */
-  width: 146px;
+  width: 38px;
   height: 36px;
   box-sizing: border-box;
-  min-height: 36px;
-  padding: 3px 10px;
+  padding: 3px;
   border: 1px solid var(--kt-accent);
   border-radius: 6px;
-  background: transparent;
-  text-decoration: none;
-  white-space: nowrap;
-  font-family: var(--kt-font-ui);
-  font-size: 18px;
-  margin-left: 2px;
-  margin-right: 0;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
   transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
 }
 
-.tb-mcp:hover {
+.tb-app:hover {
   transform: translateY(-2px);
   border-color: var(--kt-accent-2);
   box-shadow: 0 7px 14px rgba(0, 0, 0, 0.4);
 }
 
-.tb-mcp-wordmark {
-  display: inline-flex;
-  align-items: baseline;
-  line-height: 1;
+.tb-app:focus-visible {
+  outline: 2px solid var(--kt-accent);
+  outline-offset: 2px;
 }
 
-.tb-mcp-killer {
-  font-family: var(--kt-font-wordmark);
-  color: var(--n-text-color);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
-}
-
-.tb-mcp-accent {
-  font-family: var(--kt-font-accent);
-  color: var(--kt-accent);
-  font-size: 1.28em;
-  position: relative;
-  top: 0;
-  -webkit-text-stroke: 0.35px rgba(0, 0, 0, 0.6);
-  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.6);
-}
-
-.tb-mcp:hover .tb-mcp-accent {
-  color: var(--kt-accent-2);
-}
-
-.tb-mcp-mark {
+.tb-app-mark {
+  flex: none;
   width: 28px;
   height: 28px;
 }
 
+.tb-setup {
+  width: 162px;
+}
+
+/* The art has more room under the ink than above it, which the top margin evens out */
+.tb-setup-wm {
+  width: 118px;
+  height: auto;
+  margin-top: 6px;
+}
+
+.tb-setup-wm.on-light,
+html:not(.dark) .tb-setup-wm.on-dark {
+  display: none;
+}
+
+html:not(.dark) .tb-setup-wm.on-light {
+  display: block;
+}
+
 /* One line at every width: as the bar narrows, controls collapse in steps
-   (KillerMCP to its icon, tighter right-hand buttons, no Android button,
+   (KillerSetup to its icon, tighter right-hand buttons, no Android button,
    no brand wordmark) instead of wrapping onto a second row. */
 .tb-row {
   position: relative;
@@ -228,15 +234,14 @@ const tools = computed<ToolCategory[]>(() => [
   flex-wrap: nowrap;
 }
 
-/* Step 1: KillerMCP keeps only its mark, still a framed button */
-@media (max-width: 660px) {
-  .tb-mcp {
+/* Step 1: KillerSetup keeps only its mark, still a framed button */
+@media (max-width: 720px) {
+  .tb-setup {
     width: 38px;
-    padding: 3px;
   }
 
-  .tb-mcp-wordmark {
-    display: none;
+  .tb-setup .tb-setup-wm {
+    display: none !important;
   }
 }
 
@@ -255,10 +260,6 @@ const tools = computed<ToolCategory[]>(() => [
 @media (max-width: 470px) {
   .tb-row {
     gap: 4px;
-  }
-
-  .tb-mcp {
-    margin-left: 0;
   }
 
   .tb-row > .chrome-pickers {
@@ -356,9 +357,9 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 
-/* Under 360px the wordmark no longer fits beside the buttons, so the icon
-   comes back in its place. */
-@media (max-width: 359px) {
+/* Under 412px the wordmark no longer fits beside the buttons at a size that
+   reads, so the icon comes back in its place. */
+@media (max-width: 411px) {
   .tb-row.sider-collapsed > .tb-brand {
     flex: 0 0 auto;
   }
@@ -371,6 +372,13 @@ const tools = computed<ToolCategory[]>(() => [
     display: block;
     width: 24px;
     height: 24px;
+  }
+}
+
+/* The smallest phones have no room for it. The way home is the logo in the menu. */
+@media (max-width: 345px) {
+  .tb-row.sider-collapsed > .tb-brand {
+    display: none;
   }
 }
 
@@ -436,7 +444,8 @@ html[dir='rtl'] .menu-chevron.collapsed {
     position: relative;
     z-index: 1;
     display: block;
-    width: 253px;
+    /* Leaves the menu's own margin on both sides */
+    width: 236px;
     height: auto;
   }
 }

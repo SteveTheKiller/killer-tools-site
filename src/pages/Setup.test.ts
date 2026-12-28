@@ -6,6 +6,7 @@ import { createMemoryHistory, createRouter } from 'vue-router';
 import Setup from './Setup.vue';
 
 vi.mock('@unhead/vue', () => ({ useHead: () => {} }));
+vi.mock('@/components/SetupFilm.vue', () => ({ default: { template: '<div />' } }));
 vi.mock('@/composable/copy', () => ({ useCopy: () => ({ copy: () => {} }) }));
 // Outside a browser, the pictures in public can't be loaded.
 vi.mock('/brand/killersetup-icon.png?v=2e20b531', () => ({ default: '' }));

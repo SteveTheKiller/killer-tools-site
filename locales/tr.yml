@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Geliştiriciler ve BT profesyonelleri için kullanışlı çevrimiçi araçlar
-  homeDescription: Geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon. Dönüştürücüler, oluşturucular, ağ araçları ve daha fazlası. Reklam yok, izleme yok.
+  homeDescription: Geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon. Dönüştürücüler, oluşturucular, ağ araçları ve daha fazlası.
   aboutTitle: Hakkında - Killer Tools
   aboutDescription: "Killer Tools hakkında: geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon."
   androidTitle: Android Uygulaması - Killer Tools
@@ -36,12 +36,11 @@ about:
   content: |
     # killer-tools
 
-    Saha teknisyenlerinin gereksiz şeylere ayıracak vakti yok. Buradaki her araç, işte ihtiyaç duyduğum ve hesap, kurulum ya da telemetri olmadan sadece çalışan bir şey bulamadığım için var.
+    Saha teknisyenlerinin gereksiz şeylere ayıracak vakti yok. Buradaki her araç, işte ihtiyaç duyduğum için var. Her biri tarayıcınızda açılır ve hemen kullanıma hazırdır.
 
     Bir MSP'de ağ, sistem yönetimi ve uç nokta desteğiyle ilgilenen bir saha teknisyeniyim. killer-tools, harika [IT-Tools](https://github.com/CorentinTh/it-tools) projesinin bir fork'u olarak başladı ve gerçekten yaptığım iş için tasarlanmış bir şeye dönüştü. Onu bir iş kaydının ortasında NDR kodlarına bakmak, bir müşterinin alt ağını taramak ve bir SafeLink'e tıklamadan önce çözmek için yaptım.
 
-    Her şey tarayıcında çalışır. Hiçbir şey takip edilmez. Hiçbir zaman hesap gerekmez.
-
+    Her şey tarayıcında çalışır.
     [Steve the Killer](https://thekiller.net) tarafından yapıldı ve sürdürülüyor. İşte sana zaman kazandırıyorsa [bana bir kahve ısmarlamak](https://www.buymeacoffee.com/StevetheKiller) makbule geçer ama asla beklenmez.
 
     ## Bir araç mı eksik? Hata mı buldun?
@@ -1753,7 +1752,7 @@ tools:
     description: Teknisyenler için şifreli not defteri. Zengin metin, satır içi görseller, gerçek tablolar, anında arama, SQLCipher AES-256 ve .knote paylaşımı.
   killendar:
     title: The Killendar
-    description: Windows, Linux ve Android için şifreli takvim. Ay, hafta, gün, ajanda ve yıl görünümleri, renk kategorileri, iCalendar içe ve dışa aktarma ve kendi bilgisayarınızda tek bir dosyada duran randevular. Hesap yok, eşitleme yok, telemetri yok.
+    description: Windows, Linux ve Android için şifreli takvim. Ay, hafta, gün, ajanda ve yıl görünümleri, renk kategorileri, iCalendar içe ve dışa aktarma ve kendi bilgisayarınızda tek bir dosyada duran randevular.
 ui:
   diffEditor:
     originalLabel: ORİJİNAL
@@ -1857,10 +1856,13 @@ layouts:
 pages:
   setup:
     lead: "Windows ve Linux'ta tüm Killer uygulamaları için tek bir yükleyici."
-    status: "Ücretsiz ve açık kaynak. Hesap yok, telemetri yok."
-    winIntro: "Tek bir dosyadır ve kendini yüklemez. Her çalıştığında her uygulamanın en yeni sürümünü bulur, bu yüzden bir uygulamayı güncellemek için KillerSetup'ı yeniden indirmeniz gerekmez."
+    status: "Uygulamalarınızı seçin, “Yükle” düğmesine basın ve aynı şekilde güncelleyin."
+    filmAlt: "Birkaç uygulamanın işaretli olduğu KillerSetup penceresi"
+    filmPlay: "Filmi oynat"
+    filmPause: "Filmi duraklat"
+    winIntro: "Killer uygulamalarının istediğiniz kadarını veya tümünü tek seferde yükler. Zaten sahip olduklarınızı günceller. Her zaman her uygulamanın en yeni sürümünü alır."
     winNeeds: "Windows 11 ya da Windows 10 sürüm 1903 veya üstü, 64 bit"
-    winNotes: "Bir uygulama .NET 10 gerektiriyorsa ve yüklü değilse KillerSetup onu Microsoft'tan alır. Açık bir uygulamayı kapatmadan önce sorar, taşınabilir kopyalara dokunmaz."
+    winNotes: "Bir uygulama gerektiriyorsa .NET 10'u Microsoft'tan alır. Açık bir uygulamayı kapatmadan önce sorar. Taşınabilir kopyalara dokunmaz."
     pickTitle: "Uygulamalarınızı seçin."
     pickBody: "Sizde olanları gösterir ve güncellemesi olan her uygulamayı işaretler."
     whoTitle: "Kimin için yükleneceğini seçin."
@@ -1885,7 +1887,7 @@ pages:
     sourceTitle: "Paket kaynağını kendiniz ekleyin"
     sourceBody: ".deb ve .rpm bunu sizin yerinize yapar. Bu komutlar kaynağı elle ekler ve KillerSetup'ı yükler."
     cliTitle: "Komut satırı"
-    cliIntro: "Bu komutlar KillerSetup'ın penceresi olmadan çalışır ve her uygulama için ne olduğunu tek satırda bildirir. --quiet ile hiçbir zaman izin istemez, izin gerektiren işlem başarısız olur ve bunu bildirir. Açık bir uygulama asla kapatılmaz."
+    cliIntro: "Uygulamaları terminalden veya bir betikten yükler ve günceller. Her uygulama için ne olduğunu tek satırda bildirir. --quiet ile hiçbir zaman izin istemez, izin gerektiren işlem başarısız olur ve bunu bildirir. Açık bir uygulama asla kapatılmaz."
     cliSome: "Adını verdiğiniz uygulamaları yükleyin"
     cliAll: "Tüm uygulamaları herkes için, soru sormadan yükleyin"
     cliUpdate: "Sizde olan uygulamaları güncelleyin"
@@ -1925,7 +1927,7 @@ pages:
     robotAttribution: Android robotu, Google tarafından oluşturulup paylaşılan çalışmadan üretilmiş veya değiştirilmiştir ve Creative Commons 3.0 Attribution Lisansı'nda açıklanan koşullara göre kullanılmaktadır.
     heading: Android için Killer Tools
     introBody1: 'killertools.net araç kutusunun tamamı bir Android uygulaması olarak: her araç, Killer Scripts kütüphanesi ve tüm favorileriniz, ana ekranınızdan tek dokunuşla.'
-    introBody2: Sitedekiyle aynı kurallar. Yazdıklarınız cihazınızda kalır; tek istisna, dış bir hizmete sorması gereken birkaç araç. Hesap yok. Sahada sizi fazladan bir destek talebi turundan kurtarıyorsa görevini yapmış demektir.
+    introBody2: Sitedekiyle aynı kurallar. Yazdıklarınız cihazınızda kalır; tek istisna, dış bir hizmete sorması gereken birkaç araç. Sahada sizi fazladan bir destek talebi turundan kurtarıyorsa görevini yapmış demektir.
     betaStatusPrefix: Uygulama şu anda
     betaStatusStrong: Google Play'de kapalı beta aşamasında
     betaStatusSuffix: ', ve burada devreye siz giriyorsunuz.'
@@ -1948,12 +1950,12 @@ pages:
     sortZA: Z - A
   about:
     heading: Killer Tools Hakkında
-    intro: Saha teknisyenlerinin gereksiz şeylere ayıracak vakti yok. Buradaki her araç, işte ihtiyacım olduğu ve hesap, kurulum veya telemetri gerektirmeden gerçekten çalışan bir şey bulamadığım için var.
+    intro: Saha teknisyenlerinin gereksiz şeylere ayıracak vakti yok. Buradaki her araç, işte ihtiyacım olduğu için var. Her biri tarayıcınızda açılır ve hemen kullanıma hazırdır.
     originPrefix: Şu anda bir MSP'nin dahili yapay zeka mühendisliği ekibinde araçlar geliştiriyorum; bundan önce altı yıl full-stack geliştirme ve birkaç şirkette sekiz yıl saha teknisyenliği yaptım. KillerTools.net, mükemmel bir
     originMid: projenin bir forku olarak başladı, bu projeyi yapan
     originSuffix: ', ve gerçekten yaptığım türden iş için tasarlanmış bir şeye dönüştü. Bir destek talebini çözerken Group Policy ayarlarına bakmak, bir müşterinin alt ağını hesaplamak ve tarayıcıdan çıkmadan port referanslarına ulaşmak için oluşturdum.'
     scriptsLibrary: Killer Scripts kütüphanesi her destek talebinde karşılaşılan işleri kapsar. Her betik, bağımlılık gerektirmeden PS 5.1, PS 7 ve Kaseya LiveConnect üzerinde çalışır.
-    privacyBody: Yazdıklarınız tarayıcınızda kalır; tek istisna CVE, alan adı ve GIF aramaları gibi, dış bir hizmete sorması gereken birkaç araç. Site sayfa görüntülemelerini Umami ve Cloudflare Web Analytics ile sayar; ikisi de çerez kullanmaz ve kimliğinizi belirleyen hiçbir şey toplamaz. Hiçbir zaman hesap gerekmez. Site, bağımlılık zinciri saldırılarını engellemek için sıkı bir İçerik Güvenliği Politikası uygular. Ele geçirilmiş bir npm paketi bir gün pakete karışsa bile, yapıştırdığınız verileri dışarıya gönderemez.
+    privacyBody: Yazdıklarınız tarayıcınızda kalır; tek istisna CVE, alan adı ve GIF aramaları gibi, dış bir hizmete sorması gereken birkaç araç. Site sayfa görüntülemelerini Umami ve Cloudflare Web Analytics ile sayar; ikisi de çerez kullanmaz ve kimliğinizi belirleyen hiçbir şey toplamaz. Site, bağımlılık zinciri saldırılarını engellemek için sıkı bir İçerik Güvenliği Politikası uygular. Ele geçirilmiş bir npm paketi bir gün pakete karışsa bile, yapıştırdığınız verileri dışarıya gönderemez.
     maintainedByPrefix: 'Geliştiren ve sürdüren:'
     maintainedByMid: Bu, işte size zaman kazandırıyorsa,
     buyMeCoffee: bana bir kahve ısmarlamak

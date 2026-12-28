@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Praktiske nettverktøy for utviklere og IT-folk
-  homeDescription: En gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk. Konverterere, generatorer, nettverksverktøy og mer. Ingen reklame, ingen sporing.
+  homeDescription: En gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk. Konverterere, generatorer, nettverksverktøy og mer.
   aboutTitle: Om - Killer Tools
   aboutDescription: "Om Killer Tools: en gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk."
   androidTitle: Android-app - Killer Tools
@@ -40,12 +40,11 @@ about:
   content: |
     # killer-tools
 
-    Feltteknikere har ikke tid til overflødig funksjonalitet. Hvert verktøy her finnes fordi jeg trengte det på jobb og ikke fant noe som bare fungerte uten konto, installasjon eller telemetri.
+    Feltteknikere har ikke tid til overflødig funksjonalitet. Hvert verktøy her finnes fordi jeg trengte det på jobb. Hvert av dem åpnes i nettleseren, klart til bruk.
 
     Jeg er felttekniker hos en MSP og jobber med nettverk, systemadministrasjon og støtte for endepunkter. killer-tools startet som en fork av det utmerkede prosjektet [IT-Tools](https://github.com/CorentinTh/it-tools) og vokste til noe bygget for den typen arbeid jeg faktisk gjør. Jeg bygde det for å slå opp NDR-koder midt i en sak, skanne en klients subnett og dekode en SafeLink før jeg klikker på den.
 
-    Alt kjører i nettleseren din. Ingenting spores. Ingen konto kreves noensinne.
-
+    Alt kjører i nettleseren din.
     Bygget og vedlikeholdt av [Steve the Killer](https://thekiller.net). Hvis dette sparer deg tid på jobb, setter jeg pris på at du [spanderer en kaffe på meg](https://www.buymeacoffee.com/StevetheKiller), men det forventes aldri.
 
     ## Mangler du et verktøy? Funnet en feil?
@@ -1757,7 +1756,7 @@ tools:
     description: Kryptert notatblokk for teknikere. Rik tekst, bilder i teksten, ekte tabeller, umiddelbart søk, SQLCipher AES-256 og deling av .knote-filer.
   killendar:
     title: The Killendar
-    description: Kryptert kalender for Windows, Linux og Android. Måneds-, uke-, dags-, agenda- og årsvisning, fargekategorier, import og eksport av iCalendar, og avtaler som ligger i én fil på din egen maskin. Ingen konto, ingen synkronisering, ingen telemetri.
+    description: Kryptert kalender for Windows, Linux og Android. Måneds-, uke-, dags-, agenda- og årsvisning, fargekategorier, import og eksport av iCalendar, og avtaler som ligger i én fil på din egen maskin.
 ui:
   diffEditor:
     originalLabel: ORIGINAL
@@ -1861,10 +1860,13 @@ layouts:
 pages:
   setup:
     lead: "Ett installasjonsprogram for alle Killer-appene, på Windows og Linux."
-    status: "Gratis og åpen kildekode. Ingen konto, ingen telemetri."
-    winIntro: "Det er én fil, og den installerer ikke seg selv. Hver gang den kjøres, finner den den nyeste utgivelsen av hver app. Du trenger derfor aldri å laste ned KillerSetup på nytt for å oppdatere en app."
+    status: "Velg appene dine, trykk på «Installer», og oppdater dem på samme måte."
+    filmAlt: "Vinduet til KillerSetup med flere apper krysset av"
+    filmPlay: "Spill av filmen"
+    filmPause: "Sett filmen på pause"
+    winIntro: "Installerer én, flere eller alle Killer-appene på én gang. Oppdaterer dem du allerede har. Henter alltid den nyeste utgivelsen av hver app."
     winNeeds: "Windows 11, eller Windows 10 versjon 1903 eller nyere, 64-biters"
-    winNotes: "Hvis en app trenger .NET 10 og det mangler, henter KillerSetup det fra Microsoft. Det spør før det lukker en åpen app, og lar bærbare kopier være i fred."
+    winNotes: "Henter .NET 10 fra Microsoft hvis en app trenger det. Spør før det lukker en åpen app. Lar bærbare kopier være i fred."
     pickTitle: "Velg appene dine."
     pickBody: "Det viser hva du har, og krysser av for alle apper som har en oppdatering."
     whoTitle: "Velg hvem de er for."
@@ -1889,7 +1891,7 @@ pages:
     sourceTitle: "Legg til pakkekilden selv"
     sourceBody: ".deb og .rpm gjør dette for deg. Disse kommandoene legger den til for hånd og installerer KillerSetup."
     cliTitle: "Kommandolinje"
-    cliIntro: "Disse kommandoene virker uten vinduet til KillerSetup, og hver app får én linje som sier hvordan det gikk. Med --quiet ber det aldri om tillatelse, og det som ville trengt den, mislykkes og sier fra. En åpen app blir aldri lukket."
+    cliIntro: "Installerer og oppdaterer appene fra en terminal eller et skript. Hver app får én linje som sier hvordan det gikk. Med --quiet ber det aldri om tillatelse, og det som ville trengt den, mislykkes og sier fra. En åpen app blir aldri lukket."
     cliSome: "Installer appene du nevner"
     cliAll: "Installer alle appene for alle, uten spørsmål"
     cliUpdate: "Oppdater appene du har"
@@ -1929,7 +1931,7 @@ pages:
     robotAttribution: Android-roboten er gjengitt eller endret fra arbeid skapt og delt av Google, og brukt i henhold til vilkårene beskrevet i Creative Commons 3.0 Attribution License.
     heading: Killer Tools for Android
     introBody1: 'Hele killertools.net-verktøykassen som en Android-app: hvert verktøy, Killer Scripts-biblioteket og alle favorittene dine, ett trykk unna på hjemskjermen.'
-    introBody2: Samme regler som nettstedet. Det du skriver inn, blir på enheten din, bortsett fra i de få verktøyene som må spørre en ekstern tjeneste. Ingen konto. Hvis det sparer deg en ekstra runde med en sak ute i felt, har det gjort jobben sin.
+    introBody2: Samme regler som nettstedet. Det du skriver inn, blir på enheten din, bortsett fra i de få verktøyene som må spørre en ekstern tjeneste. Hvis det sparer deg en ekstra runde med en sak ute i felt, har det gjort jobben sin.
     betaStatusPrefix: Appen er for øyeblikket i
     betaStatusStrong: lukket betaversjon på Google Play
     betaStatusSuffix: ', og her kommer du inn i bildet.'
@@ -1952,12 +1954,12 @@ pages:
     sortZA: Å - A
   about:
     heading: Om Killer Tools
-    intro: Feltteknikere har ikke tid til overflødig funksjonalitet. Hvert verktøy her finnes fordi jeg trengte det på jobb og ikke fant noe som bare fungerte uten konto, installasjon eller telemetri.
+    intro: Feltteknikere har ikke tid til overflødig funksjonalitet. Hvert verktøy her finnes fordi jeg trengte det på jobb. Hvert av dem åpnes i nettleseren, klart til bruk.
     originPrefix: Jeg bygger nå verktøy i det interne AI-ingeniørteamet til en MSP, etter seks år med full-stack-utvikling og åtte år som feltekniker i flere selskaper. KillerTools.net startet som en fork av det utmerkede
     originMid: prosjektet av
     originSuffix: og vokste til noe bygget for den typen arbeid jeg faktisk gjør. Jeg bygde det for å slå opp gruppepolicyinnstillinger midt i en sak, regne ut subnettet til en kunde, og hente frem portreferanser uten å forlate nettleseren.
     scriptsLibrary: Killer Scripts-biblioteket dekker oppgavene som dukker opp i hver eneste sak. Hvert skript kjører i PS 5.1, PS 7 og Kaseya LiveConnect uten avhengigheter.
-    privacyBody: Det du skriver inn, blir i nettleseren din, bortsett fra i de få verktøyene som må spørre en ekstern tjeneste, for eksempel ved søk etter CVE-er, domener og GIF-er. Nettstedet teller sidevisninger med Umami og Cloudflare Web Analytics, som ikke bruker informasjonskapsler og ikke samler inn noe som identifiserer deg. Ingen konto kreves noensinne. Nettstedet håndhever en streng Content Security Policy for å blokkere angrep gjennom avhengighetskjeden. Hvis en kompromittert npm-pakke havner i pakken, kan den ikke sende ut det du limte inn.
+    privacyBody: Det du skriver inn, blir i nettleseren din, bortsett fra i de få verktøyene som må spørre en ekstern tjeneste, for eksempel ved søk etter CVE-er, domener og GIF-er. Nettstedet teller sidevisninger med Umami og Cloudflare Web Analytics, som ikke bruker informasjonskapsler og ikke samler inn noe som identifiserer deg. Nettstedet håndhever en streng Content Security Policy for å blokkere angrep gjennom avhengighetskjeden. Hvis en kompromittert npm-pakke havner i pakken, kan den ikke sende ut det du limte inn.
     maintainedByPrefix: Bygget og vedlikeholdt av
     maintainedByMid: Hvis dette sparer deg tid på jobben,
     buyMeCoffee: å kjøpe meg en kaffe

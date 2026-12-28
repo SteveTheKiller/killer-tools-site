@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - 개발자와 IT 전문가를 위한 유용한 온라인 도구
-  homeDescription: 개발자, 시스템 관리자, IT 전문가를 위한 무료 오픈 소스 온라인 도구 모음입니다. 변환기, 생성기, 네트워크 유틸리티 등을 제공합니다. 광고도 추적도 없습니다.
+  homeDescription: 개발자, 시스템 관리자, IT 전문가를 위한 무료 오픈 소스 온라인 도구 모음입니다. 변환기, 생성기, 네트워크 유틸리티 등을 제공합니다.
   aboutTitle: 소개 - Killer Tools
   aboutDescription: 'Killer Tools 소개: 개발자, 시스템 관리자, IT 전문가를 위한 무료 오픈 소스 온라인 도구 모음입니다.'
   androidTitle: Android 앱 - Killer Tools
@@ -36,12 +36,11 @@ about:
   content: |
     # killer-tools
 
-    현장 기술자에게는 군더더기에 쓸 시간이 없습니다. 여기 있는 모든 도구는 제가 업무 중에 필요했지만 계정, 설치, 원격 분석 없이 바로 동작하는 것을 찾지 못해서 만든 것입니다.
+    현장 기술자에게는 군더더기에 쓸 시간이 없습니다. 여기 있는 모든 도구는 제가 업무 중에 필요해서 만든 것입니다. 모두 브라우저에서 열려 바로 쓸 수 있습니다.
 
     저는 MSP에서 네트워킹, 시스템 관리, 엔드포인트 지원을 담당하는 현장 기술자입니다. killer-tools는 훌륭한 [IT-Tools](https://github.com/CorentinTh/it-tools) 프로젝트의 포크로 시작해, 제가 실제로 하는 일에 맞춘 도구로 성장했습니다. 티켓 처리 중에 NDR 코드를 조회하고, 고객의 서브넷을 스캔하고, SafeLink를 클릭하기 전에 디코딩하려고 만들었습니다.
 
-    모든 것은 브라우저에서 실행됩니다. 아무것도 추적하지 않습니다. 계정은 절대 필요하지 않습니다.
-
+    모든 것은 브라우저에서 실행됩니다.
     [Steve the Killer](https://thekiller.net)가 만들고 관리합니다. 업무 시간을 아끼는 데 도움이 되었다면 [커피 한 잔](https://www.buymeacoffee.com/StevetheKiller)은 감사히 받겠지만, 결코 기대하지는 않습니다.
 
     ## 원하는 도구가 없나요? 버그를 발견했나요?
@@ -1753,7 +1752,7 @@ tools:
     description: 기술자를 위한 암호화 메모장입니다. 서식 있는 텍스트, 인라인 이미지, 실제 표, 즉시 검색, SQLCipher AES-256, .knote 공유를 지원합니다.
   killendar:
     title: The Killendar
-    description: Windows, Linux 및 Android용 암호화 캘린더입니다. 월, 주, 일, 일정 목록, 연간 보기, 색상 범주, iCalendar 가져오기와 내보내기를 지원하며, 약속은 내 컴퓨터의 파일 하나에 저장됩니다. 계정, 동기화, 원격 분석이 없습니다.
+    description: Windows, Linux 및 Android용 암호화 캘린더입니다. 월, 주, 일, 일정 목록, 연간 보기, 색상 범주, iCalendar 가져오기와 내보내기를 지원하며, 약속은 내 컴퓨터의 파일 하나에 저장됩니다.
 components:
   localeSelector:
     language: 언어
@@ -1857,10 +1856,13 @@ commandPalette:
 pages:
   setup:
     lead: "Windows와 Linux에서 모든 Killer 앱을 설치하는 단 하나의 설치 프로그램입니다."
-    status: "무료 오픈 소스입니다. 계정도 원격 측정도 없습니다."
-    winIntro: "파일 하나로 되어 있고 자신은 설치하지 않습니다. 실행할 때마다 각 앱의 최신 릴리스를 찾으므로, 앱이 업데이트되어도 KillerSetup을 다시 다운로드할 필요가 없습니다."
+    status: "앱을 선택하고 “설치”를 누르세요. 업데이트도 같은 방법으로 하면 됩니다."
+    filmAlt: "여러 앱에 체크한 KillerSetup 창"
+    filmPlay: "영상 재생"
+    filmPause: "영상 일시 정지"
+    winIntro: "Killer 앱을 원하는 만큼, 또는 모두 한 번에 설치합니다. 이미 있는 앱을 업데이트합니다. 항상 각 앱의 최신 릴리스를 받아 옵니다."
     winNeeds: "Windows 11 또는 Windows 10 버전 1903 이상, 64비트"
-    winNotes: "앱에 필요한 .NET 10이 없으면 KillerSetup이 Microsoft에서 받아 옵니다. 열려 있는 앱을 닫기 전에 먼저 묻고, 포터블 사본은 건드리지 않습니다."
+    winNotes: "앱에 필요하면 .NET 10을 Microsoft에서 받아 옵니다. 열려 있는 앱을 닫기 전에 먼저 묻습니다. 포터블 사본은 건드리지 않습니다."
     pickTitle: "앱을 선택하세요."
     pickBody: "설치된 앱을 보여 주고 업데이트가 있는 앱에 모두 체크합니다."
     whoTitle: "누구를 위해 설치할지 선택하세요."
@@ -1885,7 +1887,7 @@ pages:
     sourceTitle: "패키지 소스를 직접 추가"
     sourceBody: ".deb와 .rpm은 이 작업을 대신해 줍니다. 다음 명령은 패키지 소스를 직접 추가하고 KillerSetup을 설치합니다."
     cliTitle: "명령줄"
-    cliIntro: "이 명령은 KillerSetup 창 없이 작동하며, 앱마다 결과를 한 줄로 알려 줍니다. --quiet를 붙이면 권한을 요청하지 않으며, 권한이 필요한 작업은 실패하고 그 사실을 알려 줍니다. 열려 있는 앱은 절대 닫지 않습니다."
+    cliIntro: "터미널이나 스크립트에서 앱을 설치하고 업데이트합니다. 앱마다 결과를 한 줄로 알려 줍니다. --quiet를 붙이면 권한을 요청하지 않으며, 권한이 필요한 작업은 실패하고 그 사실을 알려 줍니다. 열려 있는 앱은 절대 닫지 않습니다."
     cliSome: "이름을 적은 앱 설치"
     cliAll: "모든 사용자용으로 모든 앱을 묻지 않고 설치"
     cliUpdate: "설치된 앱 업데이트"
@@ -1925,7 +1927,7 @@ pages:
     robotAttribution: Android 로봇은 Google이 제작하고 공유한 저작물을 복제하거나 수정한 것이며, Creative Commons 3.0 저작자 표시 라이선스에 설명된 조건에 따라 사용됩니다.
     heading: Android용 Killer Tools
     introBody1: 'killertools.net의 모든 도구를 Android 앱으로 제공합니다. 모든 도구, Killer Scripts 라이브러리, 즐겨찾기를 홈 화면에서 탭 한 번으로 사용할 수 있습니다.'
-    introBody2: 규칙은 사이트와 같습니다. 입력한 내용은 기기에 남습니다. 외부 서비스에 요청을 보내야 하는 몇몇 도구만 예외입니다. 계정은 필요 없습니다. 현장에서 티켓 처리 한 번이라도 줄여 준다면 제 역할을 한 것입니다.
+    introBody2: 규칙은 사이트와 같습니다. 입력한 내용은 기기에 남습니다. 외부 서비스에 요청을 보내야 하는 몇몇 도구만 예외입니다. 현장에서 티켓 처리 한 번이라도 줄여 준다면 제 역할을 한 것입니다.
     betaStatusPrefix: 이 앱은 현재
     betaStatusStrong: Google Play 비공개 베타
     betaStatusSuffix: ' 중이며, 여기서 여러분의 도움이 필요합니다.'
@@ -1948,12 +1950,12 @@ pages:
     sortZA: Z - A
   about:
     heading: Killer Tools 소개
-    intro: 현장 기술자에게는 군더더기에 쓸 시간이 없습니다. 여기 있는 모든 도구는 제가 업무 중에 필요했지만 계정, 설치, 원격 분석 없이 바로 동작하는 것을 찾지 못해서 만든 것입니다.
+    intro: 현장 기술자에게는 군더더기에 쓸 시간이 없습니다. 여기 있는 모든 도구는 제가 업무 중에 필요해서 만든 것입니다. 모두 브라우저에서 열려 바로 쓸 수 있습니다.
     originPrefix: 저는 6년간의 풀스택 개발과 여러 회사에서 8년간 현장 기술자로 일한 뒤, 지금은 MSP의 사내 AI 엔지니어링 팀에서 도구를 만들고 있습니다. KillerTools.net은 다음의 훌륭한
     originMid: 프로젝트(제작자
     originSuffix: )의 포크로 시작해, 제가 실제로 하는 일에 맞춘 도구로 성장했습니다. 티켓 처리 중에 그룹 정책 설정을 조회하고, 고객의 서브넷을 계산하고, 브라우저를 떠나지 않고 포트 참조를 찾으려고 만들었습니다.
     scriptsLibrary: Killer Scripts 라이브러리는 티켓 처리 때마다 반복되는 작업을 다룹니다. 모든 스크립트는 의존성 없이 PS 5.1, PS 7, Kaseya LiveConnect에서 실행됩니다.
-    privacyBody: 입력한 내용은 브라우저에 남습니다. CVE 조회, 도메인 조회, GIF 검색처럼 외부 서비스에 요청을 보내야 하는 몇몇 도구만 예외입니다. 사이트는 Umami와 Cloudflare Web Analytics로 페이지 조회수를 집계합니다. 둘 다 쿠키를 사용하지 않으며 개인을 식별할 수 있는 정보를 수집하지 않습니다. 계정은 절대 필요하지 않습니다. 사이트는 엄격한 Content Security Policy를 적용해 의존성 체인 공격을 차단합니다. 손상된 npm 패키지가 번들에 들어오더라도, 붙여 넣은 내용을 외부로 보낼 수 없습니다.
+    privacyBody: 입력한 내용은 브라우저에 남습니다. CVE 조회, 도메인 조회, GIF 검색처럼 외부 서비스에 요청을 보내야 하는 몇몇 도구만 예외입니다. 사이트는 Umami와 Cloudflare Web Analytics로 페이지 조회수를 집계합니다. 둘 다 쿠키를 사용하지 않으며 개인을 식별할 수 있는 정보를 수집하지 않습니다. 사이트는 엄격한 Content Security Policy를 적용해 의존성 체인 공격을 차단합니다. 손상된 npm 패키지가 번들에 들어오더라도, 붙여 넣은 내용을 외부로 보낼 수 없습니다.
     maintainedByPrefix: 만들고 관리하는 사람
     maintainedByMid: 업무 시간을 아끼는 데 도움이 되었다면,
     buyMeCoffee: 커피 한 잔

@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Alat online praktis untuk developer dan profesional IT
-  homeDescription: Kumpulan alat online praktis yang gratis dan open source untuk developer, sysadmin, dan profesional IT. Konverter, generator, utilitas jaringan, dan banyak lagi. Tanpa iklan, tanpa pelacakan.
+  homeDescription: Kumpulan alat online praktis yang gratis dan open source untuk developer, sysadmin, dan profesional IT. Konverter, generator, utilitas jaringan, dan banyak lagi.
   aboutTitle: Tentang - Killer Tools
   aboutDescription: 'Tentang Killer Tools: kumpulan alat online praktis yang gratis dan open source untuk developer, sysadmin, dan profesional IT.'
   androidTitle: Aplikasi Android - Killer Tools
@@ -36,12 +36,11 @@ about:
   content: |
     # killer-tools
 
-    Teknisi lapangan tidak punya waktu untuk perangkat lunak yang membengkak. Setiap alat di sini ada karena saya membutuhkannya di lapangan dan tidak menemukan yang langsung berfungsi tanpa akun, instalasi, atau telemetri.
+    Teknisi lapangan tidak punya waktu untuk perangkat lunak yang membengkak. Setiap alat di sini ada karena saya membutuhkannya di lapangan. Masing-masing terbuka di browser Anda, siap dipakai.
 
     Saya teknisi lapangan di sebuah MSP yang menangani jaringan, administrasi sistem, dan dukungan endpoint. killer-tools bermula sebagai fork dari proyek [IT-Tools](https://github.com/CorentinTh/it-tools) yang luar biasa, lalu berkembang menjadi sesuatu yang dibuat untuk jenis pekerjaan yang benar-benar saya lakukan. Saya membuatnya untuk mencari kode NDR di tengah tiket, memindai subnet klien, dan mendekode SafeLink sebelum mengkliknya.
 
-    Semuanya berjalan di browser Anda. Tidak ada yang dilacak. Tidak perlu akun, selamanya.
-
+    Semuanya berjalan di browser Anda.
     Dibuat dan dikelola oleh [Steve the Killer](https://thekiller.net). Jika ini menghemat waktu Anda di lapangan, [traktiran kopi](https://www.buymeacoffee.com/StevetheKiller) sangat dihargai, tetapi tidak pernah diharuskan.
 
     ## Kurang satu alat? Menemukan bug?
@@ -1753,7 +1752,7 @@ tools:
     description: Buku catatan terenkripsi untuk teknisi. Teks kaya, gambar sebaris, tabel sungguhan, pencarian instan, SQLCipher AES-256, dan berbagi .knote.
   killendar:
     title: The Killendar
-    description: Kalender terenkripsi untuk Windows, Linux, dan Android. Tampilan bulan, minggu, hari, agenda, dan tahun, kategori warna, impor dan ekspor iCalendar, serta janji temu yang tersimpan dalam satu file di komputer Anda sendiri. Tanpa akun, tanpa sinkronisasi, tanpa telemetri.
+    description: Kalender terenkripsi untuk Windows, Linux, dan Android. Tampilan bulan, minggu, hari, agenda, dan tahun, kategori warna, impor dan ekspor iCalendar, serta janji temu yang tersimpan dalam satu file di komputer Anda sendiri.
 components:
   localeSelector:
     language: Bahasa
@@ -1857,10 +1856,13 @@ commandPalette:
 pages:
   setup:
     lead: "Satu penginstal untuk semua aplikasi Killer, di Windows dan Linux."
-    status: "Gratis dan sumber terbuka. Tanpa akun, tanpa telemetri."
-    winIntro: "Hanya satu file, dan tidak menginstal dirinya sendiri. Setiap kali dijalankan, KillerSetup mencari rilis terbaru setiap aplikasi, jadi pembaruan aplikasi tidak pernah mengharuskan Anda mengunduh KillerSetup lagi."
+    status: "Pilih aplikasi Anda, tekan “Instal”, dan perbarui dengan cara yang sama."
+    filmAlt: "Jendela KillerSetup dengan beberapa aplikasi dicentang"
+    filmPlay: "Putar film"
+    filmPause: "Jeda film"
+    winIntro: "Menginstal satu, beberapa, atau semua aplikasi Killer sekaligus. Memperbarui aplikasi yang sudah Anda miliki. Selalu mengambil rilis terbaru setiap aplikasi."
     winNeeds: "Windows 11, atau Windows 10 versi 1903 atau lebih baru, 64-bit"
-    winNotes: "Jika sebuah aplikasi memerlukan .NET 10 dan belum ada, KillerSetup mengambilnya dari Microsoft. KillerSetup bertanya sebelum menutup aplikasi yang terbuka, dan tidak menyentuh salinan portabel."
+    winNotes: "Mengambil .NET 10 dari Microsoft jika sebuah aplikasi memerlukannya. Bertanya sebelum menutup aplikasi yang terbuka. Tidak menyentuh salinan portabel."
     pickTitle: "Pilih aplikasi Anda."
     pickBody: "KillerSetup menampilkan yang sudah Anda miliki dan mencentang setiap aplikasi yang punya pembaruan."
     whoTitle: "Pilih untuk siapa."
@@ -1885,7 +1887,7 @@ pages:
     sourceTitle: "Tambahkan sendiri sumber paketnya"
     sourceBody: ".deb dan .rpm melakukannya untuk Anda. Perintah ini menambahkannya secara manual dan menginstal KillerSetup."
     cliTitle: "Baris perintah"
-    cliIntro: "Perintah ini bekerja tanpa jendela KillerSetup, dan setiap aplikasi mendapat satu baris yang menyebutkan hasilnya. Dengan --quiet, KillerSetup tidak pernah meminta izin, dan yang memerlukan izin akan gagal dan melaporkannya. Aplikasi yang terbuka tidak pernah ditutup."
+    cliIntro: "Menginstal dan memperbarui aplikasi dari terminal atau skrip. Setiap aplikasi mendapat satu baris yang menyebutkan hasilnya. Dengan --quiet, KillerSetup tidak pernah meminta izin, dan yang memerlukan izin akan gagal dan melaporkannya. Aplikasi yang terbuka tidak pernah ditutup."
     cliSome: "Instal aplikasi yang Anda sebutkan"
     cliAll: "Instal semua aplikasi untuk semua orang, tanpa pertanyaan"
     cliUpdate: "Perbarui aplikasi yang Anda miliki"
@@ -1925,7 +1927,7 @@ pages:
     robotAttribution: Robot Android direproduksi atau dimodifikasi dari karya yang dibuat dan dibagikan oleh Google dan digunakan sesuai ketentuan yang dijelaskan dalam Lisensi Atribusi Creative Commons 3.0.
     heading: Killer Tools untuk Android
     introBody1: 'Seluruh kotak peralatan killertools.net sebagai aplikasi Android: setiap alat, pustaka Killer Scripts, dan semua favorit Anda, hanya satu ketukan dari layar utama.'
-    introBody2: Aturannya sama dengan situs. Apa yang Anda ketik tetap berada di perangkat Anda, kecuali pada beberapa alat yang harus meminta data dari layanan luar. Tanpa akun. Jika ini menghemat satu siklus tiket di lapangan, berarti tugasnya selesai.
+    introBody2: Aturannya sama dengan situs. Apa yang Anda ketik tetap berada di perangkat Anda, kecuali pada beberapa alat yang harus meminta data dari layanan luar. Jika ini menghemat satu siklus tiket di lapangan, berarti tugasnya selesai.
     betaStatusPrefix: Aplikasi ini saat ini dalam
     betaStatusStrong: beta tertutup di Google Play
     betaStatusSuffix: ', dan di sinilah Anda berperan.'
@@ -1948,12 +1950,12 @@ pages:
     sortZA: Z ke A
   about:
     heading: Tentang Killer Tools
-    intro: Teknisi lapangan tidak punya waktu untuk perangkat lunak yang membengkak. Setiap alat di sini ada karena saya membutuhkannya di lapangan dan tidak menemukan yang langsung berfungsi tanpa akun, instalasi, atau telemetri.
+    intro: Teknisi lapangan tidak punya waktu untuk perangkat lunak yang membengkak. Setiap alat di sini ada karena saya membutuhkannya di lapangan. Masing-masing terbuka di browser Anda, siap dipakai.
     originPrefix: Kini saya membuat alat di tim rekayasa AI internal sebuah MSP, setelah enam tahun pengembangan full-stack dan delapan tahun sebagai teknisi lapangan di beberapa perusahaan. KillerTools.net bermula sebagai fork dari proyek
     originMid: yang luar biasa, karya
     originSuffix: lalu berkembang menjadi sesuatu yang dibuat untuk jenis pekerjaan yang benar-benar saya lakukan. Saya membuatnya untuk mencari pengaturan Group Policy di tengah tiket, menghitung subnet klien, dan melihat referensi port tanpa meninggalkan browser.
     scriptsLibrary: Pustaka Killer Scripts mencakup pekerjaan yang muncul di setiap siklus tiket. Setiap skrip berjalan di PS 5.1, PS 7, dan Kaseya LiveConnect tanpa dependensi.
-    privacyBody: Apa yang Anda ketik tetap berada di browser Anda, kecuali pada beberapa alat yang harus meminta data dari layanan luar, seperti pencarian CVE, domain, dan GIF. Situs ini menghitung tampilan halaman dengan Umami dan Cloudflare Web Analytics, yang tidak menggunakan cookie dan tidak mengumpulkan apa pun yang dapat mengidentifikasi Anda. Tidak perlu akun, selamanya. Situs ini menerapkan Content Security Policy yang ketat untuk memblokir serangan rantai dependensi. Jika paket npm yang telah disusupi pernah masuk ke dalam bundle, paket itu tidak dapat mengirim apa yang Anda tempel ke luar.
+    privacyBody: Apa yang Anda ketik tetap berada di browser Anda, kecuali pada beberapa alat yang harus meminta data dari layanan luar, seperti pencarian CVE, domain, dan GIF. Situs ini menghitung tampilan halaman dengan Umami dan Cloudflare Web Analytics, yang tidak menggunakan cookie dan tidak mengumpulkan apa pun yang dapat mengidentifikasi Anda. Situs ini menerapkan Content Security Policy yang ketat untuk memblokir serangan rantai dependensi. Jika paket npm yang telah disusupi pernah masuk ke dalam bundle, paket itu tidak dapat mengirim apa yang Anda tempel ke luar.
     maintainedByPrefix: Dibuat dan dikelola oleh
     maintainedByMid: Jika ini menghemat waktu Anda di lapangan,
     buyMeCoffee: traktiran kopi

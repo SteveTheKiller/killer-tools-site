@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Praktikus online eszközök fejlesztőknek és IT-szakembereknek
-  homeDescription: Ingyenes, nyílt forráskódú praktikus online eszközgyűjtemény fejlesztőknek, rendszergazdáknak és IT-szakembereknek. Átalakítók, generátorok, hálózati segédprogramok és még sok más. Nincsenek hirdetések, nincs követés.
+  homeDescription: Ingyenes, nyílt forráskódú praktikus online eszközgyűjtemény fejlesztőknek, rendszergazdáknak és IT-szakembereknek. Átalakítók, generátorok, hálózati segédprogramok és még sok más.
   aboutTitle: Névjegy - Killer Tools
   aboutDescription: "A Killer Tools névjegye: ingyenes, nyílt forráskódú praktikus online eszközgyűjtemény fejlesztőknek, rendszergazdáknak és IT-szakembereknek."
   androidTitle: Android alkalmazás - Killer Tools
@@ -36,12 +36,11 @@ about:
   content: |
     # killer-tools
 
-    A terepen dolgozó technikusoknak nincs idejük a felesleges körítésre. Minden eszköz azért van itt, mert szükségem volt rá munka közben, és nem találtam olyat, ami fiók, telepítés vagy telemetria nélkül egyszerűen működött volna.
+    A terepen dolgozó technikusoknak nincs idejük a felesleges körítésre. Minden eszköz azért van itt, mert szükségem volt rá munka közben. Mindegyik a böngészőben nyílik meg, használatra készen.
 
     Terepen dolgozó technikus vagyok egy MSP-nél, hálózatokkal, rendszergazdai munkával és végponttámogatással foglalkozom. A killer-tools a kiváló [IT-Tools](https://github.com/CorentinTh/it-tools) projekt forkjaként indult, és olyasmivé nőtte ki magát, ami arra a munkára készült, amit ténylegesen végzek. Azért készítettem, hogy egy jegy közepén kikereshessem az NDR-kódokat, átvizsgálhassam egy ügyfél alhálózatát, és dekódolhassak egy SafeLinket, mielőtt rákattintok.
 
-    Minden a böngésződben fut. Nincs semmilyen nyomon követés. Fiókra soha nincs szükség.
-
+    Minden a böngésződben fut.
     Készítette és karbantartja: [Steve the Killer](https://thekiller.net). Ha ez időt spórol neked a munkában, [egy kávé](https://www.buymeacoffee.com/StevetheKiller) jólesik, de soha nem elvárás.
 
     ## Hiányzik egy eszköz? Hibát találtál?
@@ -1753,7 +1752,7 @@ tools:
     description: Titkosított jegyzettömb technikusoknak. Formázott szöveg, beágyazott képek, valódi táblázatok, azonnali keresés, SQLCipher AES-256 és .knote megosztás.
   killendar:
     title: The Killendar
-    description: Titkosított naptár Windowsra, Linuxra és Androidra. Hónap, hét, nap, napirend és év nézet, színes kategóriák, iCalendar import és export, és a találkozók egyetlen fájlban maradnak a saját gépén. Fiók, szinkronizálás és telemetria nélkül.
+    description: Titkosított naptár Windowsra, Linuxra és Androidra. Hónap, hét, nap, napirend és év nézet, színes kategóriák, iCalendar import és export, és a találkozók egyetlen fájlban maradnak a saját gépén.
 components:
   localeSelector:
     language: Nyelv
@@ -1826,10 +1825,13 @@ layouts:
 pages:
   setup:
     lead: "Egyetlen telepítő az összes Killer alkalmazáshoz, Windowsra és Linuxra."
-    status: "Ingyenes és nyílt forráskódú. Nincs fiók, nincs telemetria."
-    winIntro: "Egyetlen fájl, és önmagát nem telepíti. Minden indításkor megkeresi az egyes alkalmazások legújabb kiadását, így egy alkalmazás frissítéséhez soha nem kell újra letöltenie a KillerSetupot."
+    status: "Válassza ki az alkalmazásokat, nyomja meg a „Telepítés” gombot, és frissítse őket ugyanígy."
+    filmAlt: "A KillerSetup ablaka több kijelölt alkalmazással"
+    filmPlay: "Film lejátszása"
+    filmPause: "Film szüneteltetése"
+    winIntro: "Egy menetben telepít bármennyi Killer alkalmazást, akár mindet. Frissíti azokat, amelyek már megvannak. Mindig az egyes alkalmazások legújabb kiadását tölti le."
     winNeeds: "Windows 11, vagy Windows 10 1903-as vagy újabb verzió, 64 bites"
-    winNotes: "Ha egy alkalmazásnak .NET 10 kell, és az hiányzik, a KillerSetup letölti a Microsofttól. Mielőtt bezár egy megnyitott alkalmazást, megkérdezi, a hordozható példányokhoz pedig nem nyúl."
+    winNotes: "Letölti a .NET 10-et a Microsofttól, ha egy alkalmazásnak szüksége van rá. Kérdez, mielőtt bezár egy megnyitott alkalmazást. A hordozható példányokhoz nem nyúl."
     pickTitle: "Válassza ki az alkalmazásokat."
     pickBody: "Megmutatja, mi van már meg, és bejelöli az összes alkalmazást, amelyhez van frissítés."
     whoTitle: "Válassza ki, kinek szól."
@@ -1854,7 +1856,7 @@ pages:
     sourceTitle: "A csomagforrás hozzáadása saját kezűleg"
     sourceBody: "A .deb és az .rpm ezt elvégzi Ön helyett. Ezek a parancsok kézzel adják hozzá, és telepítik a KillerSetupot."
     cliTitle: "Parancssor"
-    cliIntro: "Ezek a parancsok a KillerSetup ablaka nélkül működnek, és minden alkalmazásról egy sorban kiírják, mi lett vele. A --quiet kapcsolóval soha nem kér engedélyt, és amihez engedély kellene, az sikertelen lesz, és ezt jelzi is. Megnyitott alkalmazást soha nem zár be."
+    cliIntro: "Terminálból vagy szkriptből telepíti és frissíti az alkalmazásokat. Minden alkalmazásról egy sorban kiírja, mi lett vele. A --quiet kapcsolóval soha nem kér engedélyt, és amihez engedély kellene, az sikertelen lesz, és ezt jelzi is. Megnyitott alkalmazást soha nem zár be."
     cliSome: "A megnevezett alkalmazások telepítése"
     cliAll: "Minden alkalmazás telepítése mindenkinek, kérdések nélkül"
     cliUpdate: "A meglévő alkalmazások frissítése"
@@ -1894,7 +1896,7 @@ pages:
     robotAttribution: Az Android robot a Google által létrehozott és megosztott munkából készült vagy módosított reprodukció, a Creative Commons 3.0 Attribution License feltételei szerint használva.
     heading: KillerTools Androidra
     introBody1: 'A teljes killertools.net eszköztár Android alkalmazásként: minden eszköz, a Killer Scripts könyvtár és az összes kedvence, egyetlen érintésre a kezdőképernyőről.'
-    introBody2: Ugyanazok a szabályok, mint az oldalon. Amit beír, az a készülékén marad, kivéve annál a néhány eszköznél, amelynek külső szolgáltatáshoz kell fordulnia. Nincs fiók. Ha megspórol egy ticketciklust a terepen, betöltötte a feladatát.
+    introBody2: Ugyanazok a szabályok, mint az oldalon. Amit beír, az a készülékén marad, kivéve annál a néhány eszköznél, amelynek külső szolgáltatáshoz kell fordulnia. Ha megspórol egy ticketciklust a terepen, betöltötte a feladatát.
     betaStatusPrefix: 'Az alkalmazás jelenleg'
     betaStatusStrong: zárt bétában van a Google Play-en
     betaStatusSuffix: ', és itt jön a képbe ön.'
@@ -1917,12 +1919,12 @@ pages:
     sortZA: Z - A
   about:
     heading: 'A KillerTools névjegye'
-    intro: 'A terepi technikusoknak nincs idejük a felesleges ballasztra. Minden eszköz azért létezik itt, mert szükségem volt rá munka közben, és nem találtam olyat, ami egyszerűen működött fiók, telepítés vagy telemetria nélkül.'
+    intro: 'A terepi technikusoknak nincs idejük a felesleges ballasztra. Minden eszköz azért létezik itt, mert szükségem volt rá munka közben. Mindegyik a böngészőben nyílik meg, használatra készen.'
     originPrefix: Jelenleg egy MSP belső AI mérnöki csapatában építek eszközöket, hat év full-stack fejlesztés és nyolc év terepi technikusként, több cégnél szerzett tapasztalat után. A KillerTools.net a kiváló
     originMid: 'projekt forkjaként indult, amelyet'
     originSuffix: készített, és olyan valamivé növekedett, ami az általam végzett munkához készült. Azért építettem, hogy egy ticket közepén Group Policy beállításokat nézhessek meg, kiszámolhassam egy ügyfél alhálózatát, és port referenciákat kereshessek ki a böngésző elhagyása nélkül.
     scriptsLibrary: A Killer Scripts könyvtár lefedi azokat a feladatokat, amelyek minden ticketciklusban felmerülnek. Minden szkript fut PS 5.1, PS 7 és Kaseya LiveConnect alatt, függőségek nélkül.
-    privacyBody: Amit beír, az a böngészőjében marad, kivéve annál a néhány eszköznél, amelynek külső szolgáltatáshoz kell fordulnia, például a CVE-, domain- és GIF-keresésnél. Az oldal az oldalmegtekintéseket az Umami és a Cloudflare Web Analytics segítségével számolja, amelyek nem használnak sütiket, és semmi olyat nem gyűjtenek, ami alapján Önt azonosítani lehetne. Fiókra soha nincs szükség. Az oldal szigorú Content Security Policy-t kényszerít ki, hogy blokkolja a függőségi lánc mentén érkező támadásokat. Ha egy kompromittált npm csomag valaha bekerülne a csomagba, nem tudná kiküldeni azt, amit beillesztett.
+    privacyBody: Amit beír, az a böngészőjében marad, kivéve annál a néhány eszköznél, amelynek külső szolgáltatáshoz kell fordulnia, például a CVE-, domain- és GIF-keresésnél. Az oldal az oldalmegtekintéseket az Umami és a Cloudflare Web Analytics segítségével számolja, amelyek nem használnak sütiket, és semmi olyat nem gyűjtenek, ami alapján Önt azonosítani lehetne. Az oldal szigorú Content Security Policy-t kényszerít ki, hogy blokkolja a függőségi lánc mentén érkező támadásokat. Ha egy kompromittált npm csomag valaha bekerülne a csomagba, nem tudná kiküldeni azt, amit beillesztett.
     maintainedByPrefix: 'Készítette és karbantartja'
     maintainedByMid: Ha ez időt spórol önnek a munkában,
     buyMeCoffee: 'vegyen nekem egy kávét'

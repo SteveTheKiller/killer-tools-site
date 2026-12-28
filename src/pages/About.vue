@@ -1,7 +1,13 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue';
+import TextLines from '@/components/TextLines.vue';
+import { sentences } from '@/utils/sentences';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+
+// The origin story has links in its middle sentence, so its lines are put together here.
+const originStart = computed(() => sentences(t('pages.about.originPrefix'), locale.value));
+const originEnd = computed(() => sentences(t('pages.about.originSuffix'), locale.value));
 
 const aboutTitle = computed(() => t('metadata.aboutTitle'));
 const aboutDescription = computed(() => t('metadata.aboutDescription'));
@@ -41,27 +47,33 @@ useHead({
               <h1 class="site-title killer-font">{{ t('pages.about.heading') }}</h1>
             </div>
             <p>
-              {{ t('pages.about.intro') }}
+              <TextLines :text="t('pages.about.intro')" />
             </p>
             <p>
-              {{ t('pages.about.originPrefix') }}
-              <a href="https://github.com/CorentinTh/it-tools" target="_blank" rel="noopener" style="white-space: nowrap">IT-Tools</a>
-              {{ t('pages.about.originMid') }}
-              <a href="https://github.com/CorentinTh" target="_blank" rel="noopener">Corentin Thomasset</a>
-              {{ t('pages.about.originSuffix') }}
+              <span v-for="line in originStart.slice(0, -1)" :key="line" class="line">{{ line }}</span>
+              <span class="line">
+                {{ originStart[originStart.length - 1] }}
+                <a href="https://github.com/CorentinTh/it-tools" target="_blank" rel="noopener" style="white-space: nowrap">IT-Tools</a>
+                {{ t('pages.about.originMid') }}
+                <a href="https://github.com/CorentinTh" target="_blank" rel="noopener">Corentin Thomasset</a>
+                {{ originEnd[0] }}
+              </span>
+              <span v-for="line in originEnd.slice(1)" :key="line" class="line">{{ line }}</span>
             </p>
             <p>
-              {{ t('pages.about.scriptsLibrary') }}
+              <TextLines :text="t('pages.about.scriptsLibrary')" />
             </p>
-            <p>
-              {{ t('pages.about.privacyBody') }}
-            </p>
+            <TextLines class="about-list" list :text="t('pages.about.privacyBody')" />
             <p class="last">
-              {{ t('pages.about.maintainedByPrefix') }}
-              <a href="https://thekiller.net" target="_blank" rel="noopener">Steve the Killer</a>.
-              {{ t('pages.about.maintainedByMid') }}
-              <a href="https://www.buymeacoffee.com/StevetheKiller" target="_blank" rel="noopener">{{ t('pages.about.buyMeCoffee') }}</a>
-              {{ t('pages.about.maintainedBySuffix') }}
+              <span class="line">
+                {{ t('pages.about.maintainedByPrefix') }}
+                <a href="https://thekiller.net" target="_blank" rel="noopener">Steve the Killer</a>.
+              </span>
+              <span class="line">
+                {{ t('pages.about.maintainedByMid') }}
+                <a href="https://www.buymeacoffee.com/StevetheKiller" target="_blank" rel="noopener">{{ t('pages.about.buyMeCoffee') }}</a>
+                {{ t('pages.about.maintainedBySuffix') }}
+              </span>
             </p>
           </div>
         </div>
@@ -281,6 +293,9 @@ useHead({
 
 p { margin: 0 0 10px 0; }
 p.last { margin-bottom: 0; }
+.line { display: block; }
+.line + .line { margin-top: 5px; }
+.about-list { margin-bottom: 10px; line-height: 1.65; }
 
 a { color: var(--kt-accent); text-decoration: none; transition: color 0.15s; }
 a:hover { color: var(--kt-accent-2); text-decoration: underline; }

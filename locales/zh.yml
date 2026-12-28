@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - 面向开发者和 IT 专业人员的实用在线工具
-  homeDescription: 一套免费开源的实用在线工具集合，面向开发者、系统管理员和 IT 专业人员。包含转换器、生成器、网络工具等。无广告，无跟踪。
+  homeDescription: 一套免费开源的实用在线工具集合，面向开发者、系统管理员和 IT 专业人员。包含转换器、生成器、网络工具等。
   aboutTitle: 关于 - Killer Tools
   aboutDescription: 关于 Killer Tools：一套免费开源的实用在线工具集合，面向开发者、系统管理员和 IT 专业人员。
   androidTitle: Android 应用 - Killer Tools
@@ -1752,7 +1752,7 @@ tools:
     description: 面向技术人员的加密记事本。支持富文本、内嵌图片、真正的表格、即时搜索、SQLCipher AES-256 和 .knote 分享。
   killendar:
     title: The Killendar
-    description: 适用于 Windows、Linux 和 Android 的加密日历。提供月、周、日、日程和年视图，支持颜色分类、iCalendar 导入导出，所有日程都保存在你自己电脑上的一个文件中。无需账户，无同步，无遥测。
+    description: 适用于 Windows、Linux 和 Android 的加密日历。提供月、周、日、日程和年视图，支持颜色分类、iCalendar 导入导出，所有日程都保存在你自己电脑上的一个文件中。
 ui:
   diffEditor:
     originalLabel: 原始
@@ -1856,10 +1856,13 @@ layouts:
 pages:
   setup:
     lead: "一个安装程序，装好 Windows 和 Linux 上的所有 Killer 应用。"
-    status: "免费开源。无需账户，没有遥测。"
-    winIntro: "它只有一个文件，而且不会安装自己。每次运行时，它都会查找每个应用的最新版本，所以更新应用时永远不必重新下载 KillerSetup。"
+    status: "选择应用，按“安装”，之后也用同样的方式更新。"
+    filmAlt: "KillerSetup 窗口，已勾选多个应用"
+    filmPlay: "播放影片"
+    filmPause: "暂停影片"
+    winIntro: "一次安装任意几个或全部 Killer 应用。更新你已有的应用。始终获取每个应用的最新版本。"
     winNeeds: "Windows 11，或 Windows 10 1903 及更高版本，64 位"
-    winNotes: "如果应用需要 .NET 10 而电脑上没有，KillerSetup 会从 Microsoft 获取。关闭打开的应用之前，它会先询问，也不会动便携版。"
+    winNotes: "应用需要时，会从 Microsoft 获取 .NET 10。关闭打开的应用之前会先询问。不会动便携版。"
     pickTitle: "选择应用。"
     pickBody: "它会显示你已有的应用，并勾选每个有更新的应用。"
     whoTitle: "选择给谁使用。"
@@ -1884,7 +1887,7 @@ pages:
     sourceTitle: "自行添加软件源"
     sourceBody: ".deb 和 .rpm 会替你完成这一步。这些命令会手动添加软件源，并安装 KillerSetup。"
     cliTitle: "命令行"
-    cliIntro: "这些命令不需要 KillerSetup 的窗口，每个应用都会用一行说明结果。加上 --quiet 就永远不会请求权限，需要权限的项目会失败并告诉你。打开的应用绝不会被关闭。"
+    cliIntro: "从终端或脚本安装和更新应用。每个应用都会用一行说明结果。加上 --quiet 就永远不会请求权限，需要权限的项目会失败并告诉你。打开的应用绝不会被关闭。"
     cliSome: "安装你指定的应用"
     cliAll: "为所有人安装所有应用，不询问任何问题"
     cliUpdate: "更新你已有的应用"
@@ -1924,7 +1927,7 @@ pages:
     robotAttribution: Android 机器人图案改编或复制自 Google 创作并分享的作品，依照知识共享 3.0 署名许可协议的条款使用。
     heading: Android 版 Killer Tools
     introBody1: killertools.net 的完整工具箱现已推出 Android 应用：每个工具、Killer Scripts 脚本库以及您所有的收藏，主屏幕轻点即可打开。
-    introBody2: 规则与网站相同。您输入的内容保留在您的设备上，只有少数必须查询外部服务的工具除外。无需账号。如果它能在现场为您省下一个工单周期，那它就完成了使命。
+    introBody2: 规则与网站相同。您输入的内容保留在您的设备上，只有少数必须查询外部服务的工具除外。如果它能在现场为您省下一个工单周期，那它就完成了使命。
     betaStatusPrefix: 该应用目前处于
     betaStatusStrong: Google Play 上的封闭测试阶段
     betaStatusSuffix: ，而这正是需要您参与的地方。
@@ -1947,12 +1950,12 @@ pages:
     sortZA: Z - A
   about:
     heading: 关于 Killer Tools
-    intro: 现场技术人员没有时间浪费在冗余功能上。这里的每个工具都源于我在工作中确实需要它，却找不到无需账号、安装或遥测就能直接使用的方案。
+    intro: 现场技术人员没有时间浪费在冗余功能上。这里的每个工具都源于我在工作中确实需要它。每个工具都在浏览器中打开，马上就能用。
     originPrefix: 我现在在一家 MSP 的内部 AI 工程团队构建工具，此前有六年全栈开发经验和八年在多家公司担任现场技术人员的经历。KillerTools.net 最初是优秀的
     originMid: 项目的一个分支，作者是
     originSuffix: ，后来发展成专为我实际所做的工作而打造的产品。我做它是为了在处理工单时查阅组策略设置、计算客户子网，以及在不离开浏览器的情况下查询端口参考。
     scriptsLibrary: Killer Scripts 脚本库涵盖了每个工单周期都会遇到的任务。每个脚本都可在 PS 5.1、PS 7 和 Kaseya LiveConnect 中运行，无需任何依赖。
-    privacyBody: 您输入的内容保留在您的浏览器中，只有少数必须查询外部服务的工具除外，例如 CVE、域名和 GIF 搜索。本网站使用 Umami 和 Cloudflare Web Analytics 统计页面浏览量，两者都不使用 Cookie，也不收集任何可识别您身份的信息。永远不需要账号。网站强制执行严格的内容安全策略（CSP），以阻止依赖链攻击。即使某个被篡改的 npm 包混入了构建包，它也无法把您粘贴的内容传回外部。
+    privacyBody: 您输入的内容保留在您的浏览器中，只有少数必须查询外部服务的工具除外，例如 CVE、域名和 GIF 搜索。本网站使用 Umami 和 Cloudflare Web Analytics 统计页面浏览量，两者都不使用 Cookie，也不收集任何可识别您身份的信息。网站强制执行严格的内容安全策略（CSP），以阻止依赖链攻击。即使某个被篡改的 npm 包混入了构建包，它也无法把您粘贴的内容传回外部。
     maintainedByPrefix: 构建与维护者：
     maintainedByMid: 如果这为您节省了工作时间，
     buyMeCoffee: 请我喝杯咖啡

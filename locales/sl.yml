@@ -5,7 +5,7 @@
   backHome: Nazaj na domačo stran
 metadata:
   homeTitle: Killer Tools | Priročna spletna orodja za razvijalce in strokovnjake IT
-  homeDescription: Brezplačna odprtokodna zbirka priročnih spletnih orodij za razvijalce, sistemske skrbnike in strokovnjake IT. Pretvorniki, generatorji, omrežna orodja in drugo. Brez oglasov in sledenja.
+  homeDescription: Brezplačna odprtokodna zbirka priročnih spletnih orodij za razvijalce, sistemske skrbnike in strokovnjake IT. Pretvorniki, generatorji, omrežna orodja in drugo.
   aboutTitle: O aplikaciji | Killer Tools
   aboutDescription: 'O Killer Tools: brezplačna odprtokodna zbirka priročnih spletnih orodij za razvijalce, sistemske skrbnike in strokovnjake IT.'
   androidTitle: Aplikacija za Android | Killer Tools
@@ -41,12 +41,11 @@ about:
   content: |
     # killer-tools
 
-    Terenski tehniki nimamo časa za navlako. Vsako orodje tukaj obstaja, ker sem ga potreboval pri delu in nisem našel rešitve, ki bi preprosto delovala brez računa, namestitve ali telemetrije.
+    Terenski tehniki nimamo časa za navlako. Vsako orodje tukaj obstaja, ker sem ga potreboval pri delu. Vsako se odpre v brskalniku in je takoj pripravljeno za uporabo.
 
     Sem terenski tehnik pri ponudniku upravljanih storitev IT, kjer skrbim za omrežja, sistemsko administracijo in podporo končnim napravam. killer-tools je nastal kot izpeljanka odličnega projekta [IT-Tools](https://github.com/CorentinTh/it-tools) in se razvil v zbirko za delo, ki ga dejansko opravljam. Ustvaril sem ga za iskanje kod NDR med reševanjem zahtevka, pregled strankinega podomrežja in dekodiranje povezave SafeLink pred klikom.
 
-    Vse se izvaja v vašem brskalniku. Nič se ne sledi. Račun ni nikoli potreben.
-
+    Vse se izvaja v vašem brskalniku.
     Ustvarja in vzdržuje [Steve the Killer](https://thekiller.net). Če vam prihrani čas pri delu, bom hvaležen, če mi [častite kavo](https://www.buymeacoffee.com/StevetheKiller), vendar tega nikoli ne pričakujem.
 
     ## Pogrešate orodje? Ste našli napako?
@@ -1753,7 +1752,7 @@ tools:
     description: Šifrirana beležnica za tehnike. Obogateno besedilo, vstavljene slike, prave tabele, takojšnje iskanje, SQLCipher AES-256 in deljenje datotek .knote.
   killendar:
     title: The Killendar
-    description: Šifriran koledar za Windows, Linux in Android. Mesečni, tedenski, dnevni in letni pogled ter dnevni red, barvne kategorije, uvoz in izvoz iCalendar ter sestanki, shranjeni v eni datoteki na vašem računalniku. Brez računa, sinhronizacije ali telemetrije.
+    description: Šifriran koledar za Windows, Linux in Android. Mesečni, tedenski, dnevni in letni pogled ter dnevni red, barvne kategorije, uvoz in izvoz iCalendar ter sestanki, shranjeni v eni datoteki na vašem računalniku.
 components:
   localeSelector:
     language: Jezik
@@ -1857,10 +1856,13 @@ commandPalette:
 pages:
   setup:
     lead: "En namestitveni program za vse programe Killer v sistemih Windows in Linux."
-    status: "Brezplačno in z odprto kodo. Brez računa in brez telemetrije."
-    winIntro: "Je ena sama datoteka in se ne namesti sama. Ob vsakem zagonu poišče najnovejšo izdajo vsakega programa, zato vam za posodobitev programa nikoli ni treba znova prenesti KillerSetup."
+    status: "Izberite programe, pritisnite »Namesti« in jih enako tudi posodabljajte."
+    filmAlt: "Okno programa KillerSetup z več izbranimi programi"
+    filmPlay: "Predvajaj film"
+    filmPause: "Začasno ustavi film"
+    winIntro: "Namesti poljubne ali vse programe Killer naenkrat. Posodobi tiste, ki jih že imate. Vedno prenese najnovejšo izdajo vsakega programa."
     winNeeds: "Windows 11 ali Windows 10 različice 1903 ali novejše, 64-bitni"
-    winNotes: "Če program potrebuje .NET 10 in ta manjka, ga KillerSetup prenese od Microsofta. Preden zapre odprt program, vas vpraša, prenosnih kopij pa se ne dotika."
+    winNotes: "Prenese .NET 10 od Microsofta, če ga program potrebuje. Vpraša, preden zapre odprt program. Prenosnih kopij se ne dotika."
     pickTitle: "Izberite programe."
     pickBody: "Pokaže, kaj že imate, in označi vsak program, ki ima posodobitev."
     whoTitle: "Izberite, za koga bodo."
@@ -1885,7 +1887,7 @@ pages:
     sourceTitle: "Sami dodajte vir paketov"
     sourceBody: "Paketa .deb in .rpm to naredita namesto vas. Ti ukazi ga dodajo ročno in namestijo KillerSetup."
     cliTitle: "Ukazna vrstica"
-    cliIntro: "Ti ukazi delujejo brez okna programa KillerSetup, za vsak program pa se v eni vrstici izpiše, kaj se je zgodilo z njim. Z možnostjo --quiet nikoli ne prosi za dovoljenje, kar bi ga potrebovalo, pa ne uspe in to sporoči. Odprt program se nikoli ne zapre."
+    cliIntro: "Namešča in posodablja programe iz terminala ali skripta. Za vsak program se v eni vrstici izpiše, kaj se je zgodilo z njim. Z možnostjo --quiet nikoli ne prosi za dovoljenje, kar bi ga potrebovalo, pa ne uspe in to sporoči. Odprt program se nikoli ne zapre."
     cliSome: "Namestitev programov, ki jih navedete"
     cliAll: "Namestitev vseh programov za vse, brez vprašanj"
     cliUpdate: "Posodobitev programov, ki jih imate"
@@ -1925,7 +1927,7 @@ pages:
     robotAttribution: Robot Android je reproduciran ali prilagojen iz dela, ki ga je ustvaril in delil Google, ter uporabljen skladno s pogoji licence Creative Commons 3.0 Priznanje avtorstva.
     heading: Killer Tools za Android
     introBody1: "Celotna zbirka killertools.net kot aplikacija za Android: vsa orodja, knjižnica Killer Scripts in vse vaše priljubljene vsebine, en dotik od začetnega zaslona."
-    introBody2: Enaka pravila kot na spletnem mestu. Kar vnesete, ostane v vaši napravi, razen pri nekaj orodjih, ki morajo poizvedovati pri zunanji storitvi. Brez računa. Če vam na terenu prihrani en servisni postopek, je opravila svoje delo.
+    introBody2: Enaka pravila kot na spletnem mestu. Kar vnesete, ostane v vaši napravi, razen pri nekaj orodjih, ki morajo poizvedovati pri zunanji storitvi. Če vam na terenu prihrani en servisni postopek, je opravila svoje delo.
     betaStatusPrefix: Aplikacija je trenutno v fazi
     betaStatusStrong: zaprtega beta preizkusa v Googlu Play
     betaStatusSuffix: ", in tu pridete na vrsto vi."
@@ -1948,12 +1950,12 @@ pages:
     sortZA: Od Z do A
   about:
     heading: O zbirki Killer Tools
-    intro: Terenski tehniki nimamo časa za odvečno navlako. Vsako orodje tukaj obstaja, ker sem ga potreboval pri delu in nisem našel rešitve, ki bi preprosto delovala brez računa, namestitve ali telemetrije.
+    intro: Terenski tehniki nimamo časa za odvečno navlako. Vsako orodje tukaj obstaja, ker sem ga potreboval pri delu. Vsako se odpre v brskalniku in je takoj pripravljeno za uporabo.
     originPrefix: Po šestih letih razvoja celotnih spletnih rešitev in osmih letih terenskega dela v več podjetjih zdaj razvijam orodja v interni ekipi za umetno inteligenco pri ponudniku upravljanih storitev. KillerTools.net je nastal kot izpeljanka odličnega
     originMid: projekta avtorja
     originSuffix: in zrasel v nekaj, prilagojeno mojemu dejanskemu delu. Ustvaril sem ga za iskanje nastavitev pravilnikov skupine med reševanjem zahtevka, izračun strankinega podomrežja in iskanje podatkov o vratih, ne da bi zapustil brskalnik.
     scriptsLibrary: Knjižnica Killer Scripts pokriva opravila, ki se ponavljajo pri servisnih zahtevkih. Vsak skript deluje v PS 5.1, PS 7 in Kaseya LiveConnect brez odvisnosti.
-    privacyBody: Kar vnesete, ostane v vašem brskalniku, razen pri nekaj orodjih, ki morajo poizvedovati pri zunanji storitvi, kot so iskanja CVE, domen in GIF-ov. Spletno mesto šteje oglede strani z orodjema Umami in Cloudflare Web Analytics, ki ne uporabljata piškotkov in ne zbirata ničesar, kar bi vas identificiralo. Račun nikoli ni potreben. Spletno mesto uveljavlja strog pravilnik Content Security Policy za preprečevanje napadov prek verige odvisnosti. Če bi se v paketu znašel ogrožen paket npm, prilepljenih podatkov ne bi mogel poslati napadalcu.
+    privacyBody: Kar vnesete, ostane v vašem brskalniku, razen pri nekaj orodjih, ki morajo poizvedovati pri zunanji storitvi, kot so iskanja CVE, domen in GIF-ov. Spletno mesto šteje oglede strani z orodjema Umami in Cloudflare Web Analytics, ki ne uporabljata piškotkov in ne zbirata ničesar, kar bi vas identificiralo. Spletno mesto uveljavlja strog pravilnik Content Security Policy za preprečevanje napadov prek verige odvisnosti. Če bi se v paketu znašel ogrožen paket npm, prilepljenih podatkov ne bi mogel poslati napadalcu.
     maintainedByPrefix: Razvija in vzdržuje
     maintainedByMid: Če vam to prihrani čas pri delu,
     buyMeCoffee: mi lahko kupite kavo

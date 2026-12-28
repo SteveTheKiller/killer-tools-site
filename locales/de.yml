@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Praktische Online-Tools für Entwickler und IT-Profis
-  homeDescription: Eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis. Konverter, Generatoren, Netzwerk-Utilities und mehr. Keine Werbung, kein Tracking.
+  homeDescription: Eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis. Konverter, Generatoren, Netzwerk-Utilities und mehr.
   aboutTitle: Über - Killer Tools
   aboutDescription: "Über Killer Tools: eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis."
   androidTitle: Android-App - Killer Tools
@@ -45,7 +45,7 @@ about:
   content: |
     # killer-tools
 
-    Techniker im Außendienst haben keine Zeit für Ballast. Jedes Werkzeug hier gibt es, weil ich es im Einsatz brauchte und nichts gefunden habe, das einfach funktioniert, ohne Konto, ohne Installation und ohne Telemetrie.
+    Techniker im Außendienst haben keine Zeit für Ballast. Jedes Werkzeug hier gibt es, weil ich es im Einsatz brauchte. Jedes öffnet sich im Browser und ist sofort einsatzbereit.
 
     Ich bin Field Tech bei einem MSP und kümmere mich um Netzwerke, Systemadministration und Endpunkt-Support. killer-tools begann als Fork des hervorragenden Projekts [IT-Tools](https://github.com/CorentinTh/it-tools) und wuchs zu etwas heran, das für die Arbeit gebaut ist, die ich tatsächlich mache. Ich habe es gebaut, um mitten im Ticket NDR-Codes nachzuschlagen, das Subnetz eines Kunden zu scannen und einen SafeLink zu dekodieren, bevor ich darauf klicke.
 
@@ -1757,7 +1757,7 @@ tools:
     description: Verschlüsselter Notizblock für Techniker. Rich Text, Bilder im Text, echte Tabellen, sofortige Suche, SQLCipher AES-256 und .knote-Freigabe.
   killendar:
     title: The Killendar
-    description: Verschlüsselter Kalender für Windows, Linux und Android. Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, Farbkategorien, iCalendar-Import und -Export und Termine, die in einer einzigen Datei auf Ihrem eigenen Rechner bleiben. Kein Konto, keine Synchronisierung, keine Telemetrie.
+    description: Verschlüsselter Kalender für Windows, Linux und Android. Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, Farbkategorien, iCalendar-Import und -Export und Termine, die in einer einzigen Datei auf Ihrem eigenen Rechner bleiben.
 components:
   localeSelector:
     language: Sprache
@@ -1830,10 +1830,13 @@ layouts:
 pages:
   setup:
     lead: "Ein Installationsprogramm für alle Killer-Apps, unter Windows und Linux."
-    status: "Kostenlos und Open Source. Kein Konto, keine Telemetrie."
-    winIntro: "Es ist eine einzige Datei und installiert sich nicht selbst. Bei jedem Start sucht es die neueste Version jeder App. Für ein App-Update müssen Sie KillerSetup also nie neu herunterladen."
+    status: "Wählen Sie Ihre Apps aus, drücken Sie auf „Installieren“ und aktualisieren Sie sie genauso."
+    filmAlt: "Das Fenster von KillerSetup mit mehreren ausgewählten Apps"
+    filmPlay: "Film abspielen"
+    filmPause: "Film anhalten"
+    winIntro: "Installiert einzelne oder alle Killer-Apps in einem Durchgang. Aktualisiert die Apps, die Sie schon haben. Holt immer die neueste Version jeder App."
     winNeeds: "Windows 11 oder Windows 10 ab Version 1903, 64 Bit"
-    winNotes: "Braucht eine App .NET 10 und es fehlt, holt KillerSetup es von Microsoft. Es fragt, bevor es eine geöffnete App schließt, und lässt portable Kopien in Ruhe."
+    winNotes: "Holt .NET 10 von Microsoft, wenn eine App es braucht. Fragt, bevor es eine geöffnete App schließt. Lässt portable Kopien in Ruhe."
     pickTitle: "Wählen Sie Ihre Apps aus."
     pickBody: "Es zeigt, was Sie haben, und setzt bei jeder App mit Update ein Häkchen."
     whoTitle: "Wählen Sie, für wen."
@@ -1858,7 +1861,7 @@ pages:
     sourceTitle: "Die Paketquelle selbst einrichten"
     sourceBody: "Die .deb und die .rpm erledigen das für Sie. Diese Befehle richten sie von Hand ein und installieren KillerSetup."
     cliTitle: "Befehlszeile"
-    cliIntro: "Diese Befehle kommen ohne das Fenster von KillerSetup aus und melden zu jeder App in einer Zeile, was daraus geworden ist. Mit --quiet fragt es nie nach einer Berechtigung, und was eine bräuchte, schlägt fehl und wird gemeldet. Eine geöffnete App wird nie geschlossen."
+    cliIntro: "Installiert und aktualisiert die Apps aus einem Terminal oder Skript. Meldet zu jeder App in einer Zeile, was daraus geworden ist. Mit --quiet fragt es nie nach einer Berechtigung, und was eine bräuchte, schlägt fehl und wird gemeldet. Eine geöffnete App wird nie geschlossen."
     cliSome: "Die genannten Apps installieren"
     cliAll: "Alle Apps für alle installieren, ohne Rückfragen"
     cliUpdate: "Ihre vorhandenen Apps aktualisieren"
@@ -1898,7 +1901,7 @@ pages:
     robotAttribution: Der Android-Roboter wird aus Arbeiten reproduziert oder verändert, die von Google erstellt und geteilt wurden, gemäß den Bedingungen der Creative Commons 3.0 Attribution License.
     heading: 'Killer Tools für Android'
     introBody1: 'Die gesamte killertools.net-Werkzeugkiste als Android-App: jedes Werkzeug, die Killer-Scripts-Bibliothek und alle Ihre Favoriten, nur einen Fingertipp vom Startbildschirm entfernt.'
-    introBody2: Gleiche Regeln wie auf der Website. Was Sie eingeben, bleibt auf Ihrem Gerät, außer bei den wenigen Tools, die einen externen Dienst abfragen müssen. Kein Konto. Wenn es Ihnen einen Ticketzyklus im Einsatz spart, hat es seinen Zweck erfüllt.
+    introBody2: Gleiche Regeln wie auf der Website. Was Sie eingeben, bleibt auf Ihrem Gerät, außer bei den wenigen Tools, die einen externen Dienst abfragen müssen. Wenn es Ihnen einen Ticketzyklus im Einsatz spart, hat es seinen Zweck erfüllt.
     betaStatusPrefix: Die App befindet sich derzeit in einer
     betaStatusStrong: geschlossenen Beta auf Google Play
     betaStatusSuffix: ', und hier kommen Sie ins Spiel.'
@@ -1921,12 +1924,12 @@ pages:
     sortZA: Z - A
   about:
     heading: 'Über KillerTools'
-    intro: Vor-Ort-Techniker haben keine Zeit für Ballast. Jedes Werkzeug hier existiert, weil ich es bei der Arbeit brauchte und nichts fand, das einfach funktionierte, ohne Konto, Installation oder Tracking.
+    intro: Vor-Ort-Techniker haben keine Zeit für Ballast. Jedes Werkzeug hier existiert, weil ich es bei der Arbeit brauchte. Jedes öffnet sich im Browser und ist sofort einsatzbereit.
     originPrefix: Ich baue jetzt Werkzeuge im internen KI-Engineering-Team eines MSP, nach sechs Jahren Full-Stack-Entwicklung und acht Jahren als Vor-Ort-Techniker bei mehreren Unternehmen. KillerTools.net begann als Fork des ausgezeichneten
     originMid: Projekts von
     originSuffix: und wuchs zu etwas, das für die Art von Arbeit gebaut wurde, die ich tatsächlich mache. Ich habe es gebaut, um mitten im Ticket Gruppenrichtlinieneinstellungen nachzuschlagen, das Subnetz eines Kunden zu berechnen und Portreferenzen abzurufen, ohne den Browser zu verlassen.
     scriptsLibrary: Die Killer-Scripts-Bibliothek deckt die Aufgaben ab, die in jedem Ticketzyklus vorkommen. Jedes Skript läuft in PS 5.1, PS 7 und Kaseya LiveConnect ohne Abhängigkeiten.
-    privacyBody: Was Sie eingeben, bleibt in Ihrem Browser, außer bei den wenigen Tools, die einen externen Dienst abfragen müssen, etwa bei der CVE-, Domain- und GIF-Suche. Die Website zählt Seitenaufrufe mit Umami und Cloudflare Web Analytics, die keine Cookies verwenden und nichts erfassen, was Sie identifiziert. Es ist nie ein Konto erforderlich. Die Website erzwingt eine strenge Content Security Policy, um Angriffe über die Abhängigkeitskette zu blockieren. Sollte ein kompromittiertes npm-Paket jemals ins Bundle gelangen, kann es nicht nach Hause telefonieren mit dem, was Sie eingefügt haben.
+    privacyBody: Was Sie eingeben, bleibt in Ihrem Browser, außer bei den wenigen Tools, die einen externen Dienst abfragen müssen, etwa bei der CVE-, Domain- und GIF-Suche. Die Website zählt Seitenaufrufe mit Umami und Cloudflare Web Analytics, die keine Cookies verwenden und nichts erfassen, was Sie identifiziert. Die Website erzwingt eine strenge Content Security Policy, um Angriffe über die Abhängigkeitskette zu blockieren. Sollte ein kompromittiertes npm-Paket jemals ins Bundle gelangen, kann es nicht nach Hause telefonieren mit dem, was Sie eingefügt haben.
     maintainedByPrefix: Erstellt und gepflegt von
     maintainedByMid: Wenn dies Ihnen Zeit bei der Arbeit spart,
     buyMeCoffee: mir einen Kaffee spendieren

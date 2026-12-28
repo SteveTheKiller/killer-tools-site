@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Praktiska onlineverktyg för utvecklare och IT-proffs
-  homeDescription: En kostnadsfri samling praktiska onlineverktyg med öppen källkod för utvecklare, systemadministratörer och IT-proffs. Konverterare, generatorer, nätverksverktyg och mer. Inga annonser, ingen spårning.
+  homeDescription: En kostnadsfri samling praktiska onlineverktyg med öppen källkod för utvecklare, systemadministratörer och IT-proffs. Konverterare, generatorer, nätverksverktyg och mer.
   aboutTitle: Om - Killer Tools
   aboutDescription: 'Om Killer Tools: en kostnadsfri samling praktiska onlineverktyg med öppen källkod för utvecklare, systemadministratörer och IT-proffs.'
   androidTitle: Android-app - Killer Tools
@@ -36,12 +36,11 @@ about:
   content: |
     # killer-tools
 
-    Fälttekniker har inte tid med onödigt krångel. Varje verktyg här finns för att jag behövde det i jobbet och inte hittade något som bara fungerade utan konto, installation eller telemetri.
+    Fälttekniker har inte tid med onödigt krångel. Varje verktyg här finns för att jag behövde det i jobbet. Vart och ett öppnas i webbläsaren, redo att användas.
 
     Jag är fälttekniker på en MSP och arbetar med nätverk, systemadministration och klientsupport. killer-tools började som en fork av det utmärkta projektet [IT-Tools](https://github.com/CorentinTh/it-tools) och växte till något byggt för det arbete jag faktiskt gör. Jag byggde det för att slå upp NDR-koder mitt i ett ärende, skanna en kunds subnät och avkoda en SafeLink innan jag klickar på den.
 
-    Allt körs i din webbläsare. Ingenting spåras. Inget konto krävs, aldrig.
-
+    Allt körs i din webbläsare.
     Byggt och underhållet av [Steve the Killer](https://thekiller.net). Om det här sparar dig tid i jobbet uppskattas det om du [bjuder mig på en kaffe](https://www.buymeacoffee.com/StevetheKiller), men det förväntas aldrig.
 
     ## Saknar du ett verktyg? Hittat en bugg?
@@ -1753,7 +1752,7 @@ tools:
     description: Krypterat anteckningsblock för tekniker. Formaterad text, infogade bilder, riktiga tabeller, direktsökning, SQLCipher AES-256 och delning via .knote.
   killendar:
     title: The Killendar
-    description: Krypterad kalender för Windows, Linux och Android. Vyer för månad, vecka, dag, agenda och år, färgkategorier, import och export av iCalendar, och möten som ligger i en enda fil på din egen dator. Inget konto, ingen synkning, ingen telemetri.
+    description: Krypterad kalender för Windows, Linux och Android. Vyer för månad, vecka, dag, agenda och år, färgkategorier, import och export av iCalendar, och möten som ligger i en enda fil på din egen dator.
 components:
   localeSelector:
     language: Språk
@@ -1857,10 +1856,13 @@ commandPalette:
 pages:
   setup:
     lead: "Ett enda installationsprogram för alla Killer-appar, på Windows och Linux."
-    status: "Gratis och öppen källkod. Inget konto, ingen telemetri."
-    winIntro: "Det är en enda fil och den installerar inte sig själv. Varje gång den körs letar den upp den senaste versionen av varje app, så du behöver aldrig ladda ner KillerSetup igen för att uppdatera en app."
+    status: "Välj dina appar, tryck på ”Installera” och uppdatera dem på samma sätt."
+    filmAlt: "KillerSetups fönster med flera appar markerade"
+    filmPlay: "Spela filmen"
+    filmPause: "Pausa filmen"
+    winIntro: "Installerar en, flera eller alla Killer-appar på en gång. Uppdaterar dem du redan har. Hämtar alltid den senaste versionen av varje app."
     winNeeds: "Windows 11, eller Windows 10 version 1903 eller senare, 64-bitars"
-    winNotes: "Om en app behöver .NET 10 och det saknas hämtar KillerSetup det från Microsoft. Det frågar innan det stänger en öppen app och låter portabla kopior vara."
+    winNotes: "Hämtar .NET 10 från Microsoft om en app behöver det. Frågar innan det stänger en öppen app. Låter portabla kopior vara."
     pickTitle: "Välj dina appar."
     pickBody: "Det visar vad du har och bockar för varje app som har en uppdatering."
     whoTitle: "Välj vem de är till för."
@@ -1885,7 +1887,7 @@ pages:
     sourceTitle: "Lägg till paketkällan själv"
     sourceBody: ".deb och .rpm gör det åt dig. De här kommandona lägger till den för hand och installerar KillerSetup."
     cliTitle: "Kommandorad"
-    cliIntro: "De här kommandona fungerar utan KillerSetups fönster, och varje app får en rad som säger hur det gick. Med --quiet ber det aldrig om behörighet, och det som skulle behöva den misslyckas och säger det. En öppen app stängs aldrig."
+    cliIntro: "Installerar och uppdaterar apparna från en terminal eller ett skript. Varje app får en rad som säger hur det gick. Med --quiet ber det aldrig om behörighet, och det som skulle behöva den misslyckas och säger det. En öppen app stängs aldrig."
     cliSome: "Installera de appar du anger"
     cliAll: "Installera alla appar för alla, utan frågor"
     cliUpdate: "Uppdatera de appar du har"
@@ -1925,7 +1927,7 @@ pages:
     robotAttribution: Android-roboten är återgiven eller modifierad från verk som skapats och delats av Google och används enligt villkoren i Creative Commons 3.0 Attribution License.
     heading: Killer Tools för Android
     introBody1: 'Hela verktygslådan från killertools.net som en Android-app: alla verktyg, biblioteket Killer Scripts och alla dina favoriter, ett tryck bort från hemskärmen.'
-    introBody2: Samma regler som på webbplatsen. Det du skriver stannar på din enhet, förutom i de få verktyg som måste fråga en extern tjänst. Inget konto. Om den sparar dig en ärenderunda ute på fältet har den gjort sitt jobb.
+    introBody2: Samma regler som på webbplatsen. Det du skriver stannar på din enhet, förutom i de få verktyg som måste fråga en extern tjänst. Om den sparar dig en ärenderunda ute på fältet har den gjort sitt jobb.
     betaStatusPrefix: Appen är just nu i
     betaStatusStrong: sluten beta på Google Play
     betaStatusSuffix: ', och det är här du kommer in.'
@@ -1948,12 +1950,12 @@ pages:
     sortZA: Ö till A
   about:
     heading: Om Killer Tools
-    intro: Fälttekniker har inte tid med onödigt krångel. Varje verktyg här finns för att jag behövde det i jobbet och inte hittade något som bara fungerade utan konto, installation eller telemetri.
+    intro: Fälttekniker har inte tid med onödigt krångel. Varje verktyg här finns för att jag behövde det i jobbet. Vart och ett öppnas i webbläsaren, redo att användas.
     originPrefix: Numera bygger jag verktyg i en MSP:s interna AI-utvecklingsteam, efter sex år som fullstackutvecklare och åtta år som fälttekniker på flera olika företag. KillerTools.net började som en fork av det utmärkta projektet
     originMid: av
     originSuffix: och växte till något byggt för det arbete jag faktiskt gör. Jag byggde det för att slå upp grupprinciper mitt i ett ärende, räkna ut en kunds subnät och ta fram portreferenser utan att lämna webbläsaren.
     scriptsLibrary: Biblioteket Killer Scripts täcker de jobb som dyker upp i varje ärenderunda. Alla skript körs i PS 5.1, PS 7 och Kaseya LiveConnect utan beroenden.
-    privacyBody: Det du skriver stannar i din webbläsare, förutom i de få verktyg som måste fråga en extern tjänst, till exempel vid sökningar efter CVE:er, domäner och GIF-bilder. Webbplatsen räknar sidvisningar med Umami och Cloudflare Web Analytics, som inte använder cookies och inte samlar in något som identifierar dig. Inget konto krävs, aldrig. Webbplatsen tillämpar en strikt Content Security Policy för att blockera attacker via beroendekedjan. Om ett komprometterat npm-paket någon gång hamnar i paketet kan det inte skicka iväg det du har klistrat in.
+    privacyBody: Det du skriver stannar i din webbläsare, förutom i de få verktyg som måste fråga en extern tjänst, till exempel vid sökningar efter CVE:er, domäner och GIF-bilder. Webbplatsen räknar sidvisningar med Umami och Cloudflare Web Analytics, som inte använder cookies och inte samlar in något som identifierar dig. Webbplatsen tillämpar en strikt Content Security Policy för att blockera attacker via beroendekedjan. Om ett komprometterat npm-paket någon gång hamnar i paketet kan det inte skicka iväg det du har klistrat in.
     maintainedByPrefix: Byggt och underhållet av
     maintainedByMid: Om det här sparar dig tid i jobbet
     buyMeCoffee: uppskattas det om du bjuder mig på en kaffe

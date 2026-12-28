@@ -1,6 +1,6 @@
 metadata:
   homeTitle: Killer Tools - Des outils en ligne pratiques pour les développeurs et les pros de l'informatique
-  homeDescription: Une collection gratuite et open source d'outils en ligne pratiques pour les développeurs, les administrateurs système et les pros de l'informatique. Convertisseurs, générateurs, utilitaires réseau et plus encore. Sans publicité, sans suivi.
+  homeDescription: Une collection gratuite et open source d'outils en ligne pratiques pour les développeurs, les administrateurs système et les pros de l'informatique. Convertisseurs, générateurs, utilitaires réseau et plus encore.
   aboutTitle: À propos - Killer Tools
   aboutDescription: "À propos de Killer Tools : une collection gratuite et open source d'outils en ligne pratiques pour les développeurs, les administrateurs système et les pros de l'informatique."
   androidTitle: Application Android - Killer Tools
@@ -40,12 +40,11 @@ about:
   content: |
     # killer-tools
 
-    Les techniciens de terrain n'ont pas de temps à perdre avec des outils surchargés. Chaque outil ici existe parce que j'en avais besoin sur le terrain et que je ne trouvais rien qui fonctionne simplement, sans compte, sans installation ni télémétrie.
+    Les techniciens de terrain n'ont pas de temps à perdre avec des outils surchargés. Chaque outil ici existe parce que j'en avais besoin sur le terrain. Chacun s'ouvre dans votre navigateur, prêt à l'emploi.
 
     Je suis technicien de terrain dans un MSP, et je m'occupe de réseau, d'administration système et de support des postes de travail. killer-tools a commencé comme un fork de l'excellent projet [IT-Tools](https://github.com/CorentinTh/it-tools) avant de devenir un site conçu pour le type de travail que je fais réellement. Je l'ai créé pour consulter des codes NDR en plein ticket, scanner le sous-réseau d'un client et décoder un SafeLink avant de cliquer dessus.
 
-    Tout s'exécute dans votre navigateur. Rien n'est suivi. Aucun compte n'est requis, jamais.
-
+    Tout s'exécute dans votre navigateur.
     Créé et maintenu par [Steve the Killer](https://thekiller.net). Si cela vous fait gagner du temps au travail, [m'offrir un café](https://www.buymeacoffee.com/StevetheKiller) est apprécié mais jamais attendu.
 
     ## Un outil manque ? Un bug trouvé ?
@@ -1754,7 +1753,7 @@ tools:
     description: Bloc-notes chiffré pour les techniciens. Texte enrichi, images intégrées, vrais tableaux, recherche instantanée, SQLCipher AES-256 et partage de fichiers .knote.
   killendar:
     title: The Killendar
-    description: Calendrier chiffré pour Windows, Linux et Android. Vues mois, semaine, jour, agenda et année, catégories de couleur, import et export iCalendar, et rendez-vous conservés dans un seul fichier sur votre propre machine. Sans compte, sans synchronisation, sans télémétrie.
+    description: Calendrier chiffré pour Windows, Linux et Android. Vues mois, semaine, jour, agenda et année, catégories de couleur, import et export iCalendar, et rendez-vous conservés dans un seul fichier sur votre propre machine.
 components:
   localeSelector:
     language: Langue
@@ -1827,10 +1826,13 @@ layouts:
 pages:
   setup:
     lead: "Un seul programme d'installation pour toutes les applications Killer, sous Windows et Linux."
-    status: "Gratuit et open source. Sans compte ni télémétrie."
-    winIntro: "C'est un seul fichier, et il ne s'installe pas lui-même. À chaque lancement, il cherche la dernière version de chaque application. Une mise à jour d'application ne vous oblige donc jamais à retélécharger KillerSetup."
+    status: "Choisissez vos applications, cliquez sur « Installer » et mettez-les à jour de la même façon."
+    filmAlt: "La fenêtre de KillerSetup avec plusieurs applications cochées"
+    filmPlay: "Lire le film"
+    filmPause: "Mettre le film en pause"
+    winIntro: "Installe une, plusieurs ou toutes les applications Killer en une fois. Met à jour celles que vous avez déjà. Récupère toujours la dernière version de chaque application."
     winNeeds: "Windows 11, ou Windows 10 version 1903 ou ultérieure, 64 bits"
-    winNotes: "Si une application a besoin de .NET 10 et qu'il manque, KillerSetup le récupère chez Microsoft. Il demande avant de fermer une application ouverte et ne touche pas aux copies portables."
+    winNotes: "Récupère .NET 10 chez Microsoft si une application en a besoin. Demande avant de fermer une application ouverte. Ne touche pas aux copies portables."
     pickTitle: "Choisissez vos applications."
     pickBody: "Il montre ce que vous avez et coche chaque application qui a une mise à jour."
     whoTitle: "Choisissez pour qui."
@@ -1855,7 +1857,7 @@ pages:
     sourceTitle: "Ajouter la source de paquets vous-même"
     sourceBody: "Le .deb et le .rpm le font pour vous. Ces commandes l'ajoutent à la main et installent KillerSetup."
     cliTitle: "Ligne de commande"
-    cliIntro: "Ces commandes fonctionnent sans la fenêtre de KillerSetup, et chaque application a droit à une ligne qui dit ce qu'il en est. Avec --quiet, il ne demande jamais d'autorisation, et ce qui en aurait besoin échoue et le dit. Une application ouverte n'est jamais fermée."
+    cliIntro: "Installe et met à jour les applications depuis un terminal ou un script. Chaque application a droit à une ligne qui dit ce qu'il en est. Avec --quiet, il ne demande jamais d'autorisation, et ce qui en aurait besoin échoue et le dit. Une application ouverte n'est jamais fermée."
     cliSome: "Installer les applications que vous nommez"
     cliAll: "Installer toutes les applications pour tous, sans aucune question"
     cliUpdate: "Mettre à jour les applications que vous avez"
@@ -1895,7 +1897,7 @@ pages:
     robotAttribution: Le robot Android est reproduit ou modifié à partir d'un travail créé et partagé par Google, utilisé selon les termes de la licence Creative Commons 3.0 Attribution.
     heading: KillerTools pour Android
     introBody1: 'Toute la boîte à outils killertools.net en application Android : chaque outil, la bibliothèque Killer Scripts et tous vos favoris, à portée de doigt depuis votre écran d''accueil.'
-    introBody2: Mêmes règles que sur le site. Ce que vous saisissez reste sur votre appareil, sauf pour les quelques outils qui doivent interroger un service externe. Pas de compte. Si cela vous fait gagner un cycle de ticket sur le terrain, l'objectif est atteint.
+    introBody2: Mêmes règles que sur le site. Ce que vous saisissez reste sur votre appareil, sauf pour les quelques outils qui doivent interroger un service externe. Si cela vous fait gagner un cycle de ticket sur le terrain, l'objectif est atteint.
     betaStatusPrefix: L'application est actuellement en
     betaStatusStrong: bêta fermée sur Google Play
     betaStatusSuffix: ', et c''est là que vous intervenez.'
@@ -1918,12 +1920,12 @@ pages:
     sortZA: Z - A
   about:
     heading: A propos de KillerTools
-    intro: Les techniciens de terrain n'ont pas de temps à perdre avec du superflu. Chaque outil ici existe parce que j'en avais besoin sur le terrain et que je ne trouvais rien qui fonctionne simplement, sans compte, sans installation ni télémétrie.
+    intro: Les techniciens de terrain n'ont pas de temps à perdre avec du superflu. Chaque outil ici existe parce que j'en avais besoin sur le terrain. Chacun s'ouvre dans votre navigateur, prêt à l'emploi.
     originPrefix: Je construis maintenant des outils au sein de l'équipe d'ingénierie IA interne d'un MSP, après six ans de développement full-stack et huit ans comme technicien de terrain dans plusieurs entreprises. KillerTools.net a commencé comme un fork de l'excellent
     originMid: projet de
     originSuffix: et est devenu quelque chose de conçu pour le type de travail que je fais réellement. Je l'ai construit pour consulter des paramètres de Group Policy en plein ticket, calculer le sous-réseau d'un client et rechercher des références de ports sans quitter le navigateur.
     scriptsLibrary: La bibliothèque Killer Scripts couvre les tâches qui reviennent à chaque cycle de ticket. Chaque script fonctionne sous PS 5.1, PS 7 et Kaseya LiveConnect sans dépendances.
-    privacyBody: Ce que vous saisissez reste dans votre navigateur, sauf pour les quelques outils qui doivent interroger un service externe, comme les recherches de CVE, de domaines et de GIF. Le site compte les pages vues avec Umami et Cloudflare Web Analytics, qui n'utilisent aucun cookie et ne collectent rien qui permette de vous identifier. Aucun compte n'est jamais requis. Le site applique une Content Security Policy stricte pour bloquer les attaques par chaîne de dépendances. Si un paquet npm compromis venait à se retrouver dans le bundle, il ne pourrait pas renvoyer ce que vous avez collé.
+    privacyBody: Ce que vous saisissez reste dans votre navigateur, sauf pour les quelques outils qui doivent interroger un service externe, comme les recherches de CVE, de domaines et de GIF. Le site compte les pages vues avec Umami et Cloudflare Web Analytics, qui n'utilisent aucun cookie et ne collectent rien qui permette de vous identifier. Le site applique une Content Security Policy stricte pour bloquer les attaques par chaîne de dépendances. Si un paquet npm compromis venait à se retrouver dans le bundle, il ne pourrait pas renvoyer ce que vous avez collé.
     maintainedByPrefix: 'Créé et maintenu par'
     maintainedByMid: Si cela vous fait gagner du temps au travail,
     buyMeCoffee: 'm''offrir un café'
