@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPrivateMacAddress } from './macAddress';
+import { isPrivateMacAddress } from './privateMac';
 
 describe('private MAC addresses', () => {
   it.each(['02:00:00:00:00:00', 'DA-A1-19-00-00-01', 'fe0000', '3E00.0000.0001', ' 76:00:00:00:00:00'])('%s is private', (address) => {

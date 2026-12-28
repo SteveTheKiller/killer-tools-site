@@ -179,6 +179,8 @@ assert.equal(color.name.toLowerCase(), 'red');
 assert.equal((await call('convert_color', { color: 'not a color' })).isError, true);
 assert.ok(JSON.parse((await call('describe_cron', { expression: '40 * * * *' })).content[0].text).description.length > 0);
 assert.equal((await call('describe_cron', { expression: 'bad cron' })).isError, true);
+assert.match((await call('describe_cron', { expression: '99 99 * * *' })).content[0].text, /minute field can't be 99/);
+assert.ok(JSON.parse((await call('describe_cron', { expression: '@daily' })).content[0].text).description.includes('00:00'));
 assert.equal(JSON.parse((await call('markdown_to_html', { markdown: '# Hello' })).content[0].text).text, '<h1>Hello</h1>\n');
 assert.ok(JSON.parse((await call('format_sql', { sql: 'select a from t' })).content[0].text).text.includes('SELECT'));
 const placeholder = JSON.parse((await call('generate_svg_placeholder', { width: 100, height: 50, customText: '<hello>' })).content[0].text);
@@ -211,6 +213,9 @@ assert.ok(JSON.parse((await call('search_powershell_cmdlets', { query: 'Get-ADUs
 assert.equal(JSON.parse((await call('get_powershell_cmdlet', { cmdlet: 'Get-ADUser' })).content[0].text).module, 'ActiveDirectory');
 assert.equal(JSON.parse((await call('build_powershell_command', { cmdlet: 'Get-ADUser', parameters: { Identity: 'O\'Brien' } })).content[0].text).command, 'Get-ADUser -Identity \'O\'\'Brien\'');
 assert.equal((await call('build_powershell_command', { cmdlet: 'Get-ADUser', parameters: { Unknown: 'value' } })).isError, true);
+for (const value of [true, false]) {
+  assert.match((await call('build_powershell_command', { cmdlet: 'Get-ADUser', parameters: { Identity: value } })).content[0].text, /^-Identity takes text, such as /);
+}
 const qr = JSON.parse((await call('generate_qr_code', { mode: 'text', text: 'https://killertools.net' })).content[0].text);
 assert.ok(qr.svg.startsWith('<svg'));
 assert.equal((await call('generate_qr_code', { mode: 'wifi', wifi: { ssid: 'Example', password: 'secret', encryption: 'WPA' } })).isError, undefined);
@@ -256,7 +261,11 @@ assert.ok(JSON.parse((await call('lookup_exchange_ndr', { query: '5.7.1' })).con
 assert.ok(JSON.parse((await call('lookup_group_policy', { query: 'Minimum Password Length' })).content[0].text).length > 0);
 assert.ok(JSON.parse((await call('lookup_m365_sku', { query: 'O365_BUSINESS_ESSENTIALS' })).content[0].text).length > 0);
 assert.ok(JSON.parse((await call('lookup_mac_vendor', { macAddress: '20:37:06:12:34:56' })).content[0].text).details);
+assert.match(JSON.parse((await call('lookup_mac_vendor', { macAddress: '02:00:00:00:00:00' })).content[0].text).note, /private address/);
 assert.equal(JSON.parse((await call('lookup_port_protocol', { query: '443' })).content[0].text)[0].port, 443);
+assert.equal(JSON.parse((await call('lookup_port_protocol', { query: '80' })).content[0].text)[0].port, 80);
+assert.equal(JSON.parse((await call('lookup_windows_event', { query: '41' })).content[0].text)[0].id, 41);
+assert.equal(JSON.parse((await call('lookup_windows_error', { query: '5' })).content[0].text)[0].decimal, 5);
 assert.equal((await call('lookup_http_status', { query: '404', limit: 0 })).isError, true);
 
 const invalid = await call('decode_base64', { encoded: '!invalid!' });

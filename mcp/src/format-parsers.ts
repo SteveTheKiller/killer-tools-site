@@ -4,9 +4,9 @@ import cmykPlugin from 'colord/plugins/cmyk';
 import hwbPlugin from 'colord/plugins/hwb';
 import lchPlugin from 'colord/plugins/lch';
 import namesPlugin from 'colord/plugins/names';
-import { isValidCron } from 'cron-validator';
 import cronstrue from 'cronstrue';
 import { z } from 'zod';
+import { readCronSchedule } from '../../src/utils/cronSchedule';
 
 extend([cmykPlugin, hwbPlugin, lchPlugin, namesPlugin]);
 
@@ -44,11 +44,15 @@ export function registerFormatParsers(server: McpServer) {
       dayOfWeekStartIndexZero: z.boolean().default(true),
     },
   }, async ({ expression, use24HourTimeFormat, dayOfWeekStartIndexZero }) => {
-    if (!isValidCron(expression, { allowBlankDay: true, alias: true, seconds: true })) {
-      return { content: [{ type: 'text' as const, text: 'Invalid cron expression' }], isError: true };
+    let schedule: string;
+    try {
+      schedule = readCronSchedule(expression, dayOfWeekStartIndexZero);
+    }
+    catch (error) {
+      return { content: [{ type: 'text' as const, text: (error as Error).message }], isError: true };
     }
     try {
-      return result({ description: cronstrue.toString(expression, {
+      return result({ description: cronstrue.toString(schedule, {
         verbose: true,
         dayOfWeekStartIndexZero,
         use24HourTimeFormat,
@@ -56,7 +60,7 @@ export function registerFormatParsers(server: McpServer) {
       }) });
     }
     catch {
-      return { content: [{ type: 'text' as const, text: 'Cannot describe cron expression' }], isError: true };
+      return { content: [{ type: 'text' as const, text: 'Invalid cron expression.' }], isError: true };
     }
   });
 }

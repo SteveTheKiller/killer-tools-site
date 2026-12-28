@@ -1,4 +1,5 @@
 import type { McpServer } from '@modelcontextprotocol/server';
+import type { PSParameter } from '../../src/tools/powershell-builder/powershell-builder.data';
 import { z } from 'zod';
 import { cmdlets } from '../../src/tools/powershell-builder/powershell-builder.data';
 
@@ -15,6 +16,16 @@ function error(message: string) {
 
 function quoteLiteral(value: string): string {
   return `'${value.replace(/'/g, '\u0027\u0027')}'`;
+}
+
+// The catalog's own description names the accepted values where a parameter has a fixed set of them.
+function takes({ name, type, placeholder, description }: PSParameter): string {
+  const kinds: Partial<Record<PSParameter['type'], string>> = {
+    'int': 'a whole number, written as text',
+    'scriptblock': 'a script block, written as text',
+    'string[]': 'text, with commas between items',
+  };
+  return `-${name} takes ${kinds[type] ?? 'text'}${placeholder ? `, such as ${placeholder}` : ''}. ${description}`;
 }
 
 export function registerPowerShellBuilder(server: McpServer) {
@@ -57,18 +68,21 @@ export function registerPowerShellBuilder(server: McpServer) {
     const parts = [item.cmdlet];
     for (const parameter of item.parameters) {
       const value = Object.entries(parameters).find(([name]) => name.toLowerCase() === parameter.name.toLowerCase())?.[1];
-      if (value === undefined || value === '' || value === false) {
+      if (value === undefined || value === '') {
         continue;
       }
       if (parameter.type === 'switch') {
+        if (value === false) {
+          continue;
+        }
         if (value !== true) {
-          return error(`-${parameter.name} must be a switch`);
+          return error(`-${parameter.name} is a switch. Set it to true or false`);
         }
         parts.push(`-${parameter.name}`);
       }
       else {
         if (typeof value !== 'string') {
-          return error(`-${parameter.name} requires text`);
+          return error(takes(parameter));
         }
         const trimmed = value.trim();
         if (!trimmed) {

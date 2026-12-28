@@ -7,6 +7,7 @@ import { skusByCategory } from '../../src/tools/m365-sku-decoder/m365-sku-decode
 import { portCategories } from '../../src/tools/port-protocol-reference/port-protocol-reference.constants';
 import { errorsByCategory } from '../../src/tools/windows-error-codes/windows-error-codes.constants';
 import { eventsByCategory } from '../../src/tools/windows-event-lookup/windows-event-lookup.constants';
+import { codesFirst } from '../../src/utils/codesFirst';
 
 const querySchema = { query: z.string().trim().min(1).max(128), limit: z.number().int().min(1).max(20).default(10) };
 
@@ -24,9 +25,9 @@ export function registerReferenceLookups(server: McpServer) {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Search the Exchange non-delivery report reference shown on KillerTools.',
     inputSchema: querySchema,
-  }, async ({ query, limit }) => result(ndrCategories.flatMap(group =>
+  }, async ({ query, limit }) => result(codesFirst(ndrCategories.flatMap(group =>
     group.codes.filter(code => matches(query, code.code, code.name, code.description, code.cause, code.fix))
-      .map(code => ({ category: group.category, ...code }))).slice(0, limit)));
+      .map(code => ({ category: group.category, ...code }))), query, code => [code.code]).slice(0, limit)));
 
   server.registerTool('lookup_group_policy', {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
@@ -48,31 +49,31 @@ export function registerReferenceLookups(server: McpServer) {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Search the Microsoft 365 SKU reference shown on KillerTools.',
     inputSchema: querySchema,
-  }, async ({ query, limit }) => result(skusByCategory.flatMap(group =>
+  }, async ({ query, limit }) => result(codesFirst(skusByCategory.flatMap(group =>
     group.skus.filter(sku => matches(query, sku.guid, sku.stringId, sku.name, sku.description))
-      .map(sku => ({ category: group.category, ...sku }))).slice(0, limit)));
+      .map(sku => ({ category: group.category, ...sku }))), query, sku => [sku.guid, sku.stringId]).slice(0, limit)));
 
   server.registerTool('lookup_port_protocol', {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Search the port and protocol reference shown on KillerTools.',
     inputSchema: querySchema,
-  }, async ({ query, limit }) => result(portCategories.flatMap(group =>
+  }, async ({ query, limit }) => result(codesFirst(portCategories.flatMap(group =>
     group.ports.filter(port => matches(query, port.port, port.protocol, port.service, port.description))
-      .map(port => ({ category: group.category, ...port }))).slice(0, limit)));
+      .map(port => ({ category: group.category, ...port }))), query, port => [port.port]).slice(0, limit)));
 
   server.registerTool('lookup_windows_error', {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Search the Windows error code reference shown on KillerTools.',
     inputSchema: querySchema,
-  }, async ({ query, limit }) => result(errorsByCategory.flatMap(group =>
+  }, async ({ query, limit }) => result(codesFirst(errorsByCategory.flatMap(group =>
     group.errors.filter(error => matches(query, error.decimal, error.hex, error.name, error.description))
-      .map(error => ({ category: group.category, ...error }))).slice(0, limit)));
+      .map(error => ({ category: group.category, ...error }))), query, error => [error.decimal, error.hex, error.name]).slice(0, limit)));
 
   server.registerTool('lookup_windows_event', {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Search the Windows Event ID reference shown on KillerTools.',
     inputSchema: querySchema,
-  }, async ({ query, limit }) => result(eventsByCategory.flatMap(group =>
+  }, async ({ query, limit }) => result(codesFirst(eventsByCategory.flatMap(group =>
     group.events.filter(event => matches(query, event.id, event.name, event.description))
-      .map(event => ({ category: group.category, log: group.log, ...event }))).slice(0, limit)));
+      .map(event => ({ category: group.category, log: group.log, ...event }))), query, event => [event.id]).slice(0, limit)));
 }

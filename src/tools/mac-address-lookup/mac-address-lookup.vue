@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import db from 'oui-data';
-import { isPrivateMacAddress, macAddressValidationRules } from '@/utils/macAddress';
+import { macAddressValidationRules } from '@/utils/macAddress';
+import { isPrivateMacAddress } from '@/utils/privateMac';
 
 const { t } = useI18n();
 

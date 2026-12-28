@@ -1,12 +1,8 @@
 <script setup lang="ts">
-import { isValidCron } from 'cron-validator';
 import cronstrue from 'cronstrue';
 import { useStyleStore } from '@/stores/style.store';
+import { readCronSchedule } from '@/utils/cronSchedule';
 import 'cronstrue/locales/sl';
-
-function isCronValid(v: string) {
-  return isValidCron(v, { allowBlankDay: true, alias: true, seconds: true });
-}
 
 const styleStore = useStyleStore();
 const { t, locale } = useI18n();
@@ -46,16 +42,20 @@ const helpers = computed(() => [
   })),
 ]);
 
-const cronString = computed(() => {
-  if (isCronValid(cron.value)) {
-    return cronstrue.toString(cron.value, { ...cronstrueConfig, locale: locale.value === 'sl' ? 'sl' : 'en' });
+function describe(expression: string) {
+  try {
+    return cronstrue.toString(readCronSchedule(expression, cronstrueConfig.dayOfWeekStartIndexZero), { ...cronstrueConfig, locale: locale.value === 'sl' ? 'sl' : 'en' });
   }
-  return ' ';
-});
+  catch {
+    return undefined;
+  }
+}
+
+const cronString = computed(() => describe(cron.value) ?? ' ');
 
 const cronValidationRules = computed(() => [
   {
-    validator: (value: string) => isCronValid(value),
+    validator: (value: string) => describe(value) !== undefined,
     message: t('tools.crontab-generator.ui.invalidCron'),
   },
 ]);
