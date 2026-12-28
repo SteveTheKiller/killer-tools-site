@@ -34,8 +34,6 @@ defineProps<{ iconsUnder: 'words' | 'window' }>();
 .page-top-words :slotted(h1) { margin: 0; }
 .page-top-words :slotted(.page-line) { margin: 20px 0; color: var(--kt-text, #fff); font-size: 24px; line-height: 1.5; text-wrap: balance; }
 .page-top-words :slotted(.page-get) { padding: 15px 30px; font-size: 20px; }
-/* The icon is taller than the letters, and the button keeps its height. */
-.page-top-words :slotted(.page-get img) { flex: none; width: 1.8em; height: 1.8em; margin-block: -.3em; object-fit: contain; }
 .page-top-words :slotted(.page-small) { margin: 12px 0 0; color: var(--kt-rail-text, #9a9a9a); font-size: 13px; line-height: 1.5; }
 .page-top-words :slotted(.page-other) { margin: 14px 0 0; font-size: 15px; }
 .page-top-facts :slotted(ul) { display: grid; gap: 12px; margin: 24px 0 0; padding: 0; color: var(--kt-text, #fff); font-size: 16px; line-height: 1.5; list-style: none; }

@@ -196,7 +196,7 @@ useHead({
         {{ text('pages.setup.otherSystem') }}
       </p>
       <a class="page-get setup-download mcp-download" :href="`${downloadUrl}#${onLinux ? linuxFile.id : 'windows'}`">
-        <img src="/brand/killersetup-icon.png?v=2e20b531" alt="" width="256" height="256">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="onLinux ? 'M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM4 18h16v2H4v-2z' : 'M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z'" /></svg>
         <span>{{ t('pages.mcp.setup.get') }}</span>
       </a>
       <p class="page-small">
