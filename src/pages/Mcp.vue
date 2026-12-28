@@ -1,18 +1,23 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue';
 import { useI18n } from 'vue-i18n';
+import CommandRows from '@/components/CommandRows.vue';
 import PageTabs from '@/components/PageTabs.vue';
 import TextLines from '@/components/TextLines.vue';
 
 const endpoint = 'https://mcp.killertools.net';
 const codexCommand = `codex mcp add killertools --url ${endpoint}`;
 const claudeCodeCommand = `claude mcp add --transport http killertools ${endpoint}`;
-const wingetCommand = 'winget install killermcp';
-const chocoCommand = 'choco install killermcp';
+const windowsRows = [
+  { name: 'WinGet', text: 'WinGet', command: 'winget install killermcp' },
+  { name: 'Chocolatey', text: 'Chocolatey', command: 'choco install killermcp' },
+];
 const linuxBase = 'https://github.com/SteveTheKiller/KillerMCP/releases/latest/download';
 const setupBase = 'https://github.com/SteveTheKiller/KillerSetup/releases/latest/download';
-const aptCommand = 'sudo apt install ./KillerSetup-linux-amd64.deb';
-const dnfCommand = 'sudo dnf install ./KillerSetup-linux-x86_64.rpm';
+const linuxRows = [
+  { name: 'apt', text: 'Ubuntu, Debian', command: 'sudo apt install ./KillerSetup-linux-amd64.deb' },
+  { name: 'dnf', text: 'Fedora', command: 'sudo dnf install ./KillerSetup-linux-x86_64.rpm' },
+];
 const cursorInstallUrl = `cursor://anysphere.cursor-deeplink/mcp/install?name=killertools&config=${encodeURIComponent(btoa(JSON.stringify({ url: endpoint })))}`;
 const vscodeInstallUrl = `vscode:mcp/install?${encodeURIComponent(JSON.stringify({ name: 'killertools', type: 'http', url: endpoint }))}`;
 const { t, te } = useI18n();
@@ -190,20 +195,7 @@ useHead({
             <div class="mcp-installer-meta">
               <span v-if="installerRelease">{{ t('pages.mcp.meta.version', { version: installerRelease.version }) }}</span><span v-if="installerRelease">{{ installerRelease.size }}</span><span>.NET 10</span><span>{{ t('pages.mcp.meta.signed') }}</span><a :href="installerReleaseUrl" target="_blank" rel="noopener">{{ t('pages.mcp.meta.hosted') }}</a>
             </div>
-            <div class="mcp-package-commands">
-              <div class="mcp-copy-row">
-                <code class="mcp-value">{{ wingetCommand }}</code>
-                <button type="button" class="mcp-action" @click="copyText(wingetCommand, 'WinGet')">
-                  {{ t('pages.mcp.actions.copyCommand') }}
-                </button>
-              </div>
-              <div class="mcp-copy-row">
-                <code class="mcp-value">{{ chocoCommand }}</code>
-                <button type="button" class="mcp-action" @click="copyText(chocoCommand, 'Chocolatey')">
-                  {{ t('pages.mcp.actions.copyCommand') }}
-                </button>
-              </div>
-            </div>
+            <CommandRows :rows="windowsRows" />
           </div>
           <ol class="mcp-install-steps">
             <li><strong>{{ t('pages.mcp.setup.winTitle') }}</strong> {{ t('pages.mcp.setup.winBody') }}</li>
@@ -243,20 +235,7 @@ useHead({
             <p class="mcp-only">
               <span>{{ t('pages.mcp.setup.only') }}</span><a :href="`${linuxBase}/KillerMCP-linux-amd64.deb`"><bdi dir="ltr">.deb</bdi></a><a :href="`${linuxBase}/KillerMCP-linux-x86_64.rpm`"><bdi dir="ltr">.rpm</bdi></a><a :href="`${linuxBase}/KillerMCP-linux-x86_64.tar.gz`"><bdi dir="ltr">.tar.gz</bdi></a>
             </p>
-            <div class="mcp-package-commands mcp-linux-commands">
-              <div class="mcp-copy-row">
-                <code class="mcp-value">{{ aptCommand }}</code>
-                <button type="button" class="mcp-action" @click="copyText(aptCommand, 'apt')">
-                  {{ t('pages.mcp.actions.copyCommand') }}
-                </button>
-              </div>
-              <div class="mcp-copy-row">
-                <code class="mcp-value">{{ dnfCommand }}</code>
-                <button type="button" class="mcp-action" @click="copyText(dnfCommand, 'dnf')">
-                  {{ t('pages.mcp.actions.copyCommand') }}
-                </button>
-              </div>
-            </div>
+            <CommandRows :rows="linuxRows" />
             <TextLines list :text="t('pages.mcp.linux.limits')" />
           </div>
           <ol class="mcp-install-steps">
@@ -290,12 +269,7 @@ useHead({
           <p>
             {{ t('pages.mcp.otherClient') }}
           </p>
-          <div class="mcp-copy-row">
-            <code class="mcp-value">{{ endpoint }}</code>
-            <button type="button" class="mcp-action" @click="copyText(endpoint, t('pages.mcp.labels.serverUrl'))">
-              {{ t('pages.mcp.actions.copyUrl') }}
-            </button>
-          </div>
+          <CommandRows :rows="[{ command: endpoint, name: t('pages.mcp.labels.serverUrl') }]" :copy-label="t('pages.mcp.actions.copyUrl')" />
           <p v-if="copyStatus" class="mcp-feedback" role="status" aria-live="polite">
             {{ copyStatus }}
           </p>
@@ -438,7 +412,7 @@ html:not(.dark) .mcp-surface:hover {
 .mcp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; align-items: start; }
 /* The install section runs across the page above the rest: download on the left, steps on the right. */
 .mcp-install-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 32px; align-items: start; }
-.mcp-install-card > .mcp-install-steps { align-self: center; padding-inline-start: 32px; border-inline-start: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); }
+.mcp-install-card > .mcp-install-steps { padding-inline-start: 32px; border-inline-start: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); }
 .mcp-title-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .mcp-title-row h2 { margin: 0; }
 .mcp-github { position: absolute; top: 18px; inset-inline-end: 20px; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; color: inherit; border-radius: 50%; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .42)); transition: transform .12s, color .12s, filter .12s; }
@@ -471,27 +445,23 @@ html:not(.dark) .mcp-install-word { color: var(--kt-text, #111); }
 .mcp-connect p { font-size: 13px; line-height: 1.6; }
 .mcp-connect p:not(.mcp-eyebrow):not(.mcp-feedback) { margin: 0 0 10px; }
 .mcp-install-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
-.mcp-copy-row { display: flex; align-items: stretch; gap: 10px; }
-.mcp-package-commands { display: grid; gap: 10px; margin: 0 0 14px; }
-.mcp-linux-commands { margin-top: 14px; }
-.mcp-value { display: block; overflow-wrap: anywhere; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); padding: 12px 14px; font-size: 13px; }
-.mcp-value { flex: 1; }
-.mcp-action { display: inline-flex; align-items: center; justify-content: center; min-height: 43px; padding: 9px 16px; border: 1px solid var(--kt-accent); border-radius: 4px; background: transparent; color: var(--kt-accent); font: inherit; font-size: 13px; cursor: pointer; text-align: center; text-decoration: none; }
+.mcp-action { display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 5px 12px; border: 1px solid var(--kt-accent); border-radius: 4px; background: transparent; color: var(--kt-accent); font: inherit; font-size: 13px; cursor: pointer; text-align: center; text-decoration: none; }
 .mcp-action:hover, .mcp-action:focus-visible { background: var(--kt-accent); color: var(--kt-modal, #0a0a0a); }
 .mcp-action:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
 .mcp-feedback { margin: 8px 0 0; color: var(--kt-accent); }
-.mcp-download { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 2px; padding: 12px 18px; border-radius: 6px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a) !important; font-size: 15px; font-weight: 700; transition: filter .15s; }
+.mcp-download { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin-top: 2px; padding: 7px 14px; border: 1px solid transparent; border-radius: 4px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a) !important; font-size: 14px; font-weight: 700; transition: filter .15s; }
 .mcp-download:hover, .mcp-download:focus-visible { filter: brightness(1.18); }
 .mcp-download:active { filter: brightness(.92); }
 .mcp-download:focus-visible { outline: 2px solid var(--kt-text, #fff); outline-offset: 3px; }
-.mcp-download svg { width: 18px; height: 18px; fill: currentColor; }
-.mcp-setup-mark { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 2px 0 10px; direction: ltr; }
+.mcp-page :is(.mcp-download, .mcp-store) { text-decoration: none; }
+.mcp-download svg { width: 15px; height: 15px; fill: currentColor; }
+.mcp-setup-mark { display: flex; align-items: center; gap: 4px; margin: 2px 0 10px; direction: ltr; }
 .mcp-setup-mark img { flex: none; width: 50px; height: 50px; }
 /* The art has empty room under the ink, which the margin takes back. */
 .mcp-setup-mark .mcp-setup-wm { flex: 0 1 auto; width: 100%; max-width: 270px; min-width: 0; height: auto; margin-bottom: -10px; }
 .mcp-setup-mark .on-light, html:not(.dark) .mcp-setup-mark .on-dark { display: none; }
 html:not(.dark) .mcp-setup-mark .on-light { display: block; }
-.mcp-setup { padding: 9px 16px; text-align: center; }
+.mcp-setup { text-align: center; }
 .mcp-setup b, .mcp-setup small { display: block; color: inherit; line-height: 1.2; }
 .mcp-setup b { font-size: 1.12em; font-weight: inherit; }
 .mcp-setup small { margin-top: 2px; font-size: 12px; opacity: .86; }
@@ -500,15 +470,15 @@ html:not(.dark) .mcp-setup-mark .on-light { display: block; }
 .mcp-only a { color: var(--kt-accent); white-space: nowrap; }
 .mcp-more a { white-space: normal; }
 .mcp-only a:not(:last-child)::after { content: "\00B7"; display: inline-block; margin: 0 7px; color: var(--kt-rail-text, #9a9a9a); }
-.mcp-store { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 8px; padding: 11px 18px; border: 1px solid var(--kt-accent); border-radius: 6px; background: transparent; color: var(--kt-text, #fff) !important; font-size: 15px; font-weight: 700; transition: border-color .12s; }
+.mcp-store { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin-top: 8px; padding: 7px 14px; border: 1px solid var(--kt-accent); border-radius: 4px; background: transparent; color: var(--kt-text, #fff) !important; font-size: 14px; font-weight: 700; transition: border-color .12s; }
 .mcp-store:hover, .mcp-store:focus-visible { border-color: color-mix(in srgb, var(--kt-accent) 72%, var(--kt-text, #fff)); }
 .mcp-store:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
-.mcp-store svg { width: 20px; height: 20px; fill: currentColor; flex: 0 0 auto; }
+.mcp-store svg { width: 16px; height: 16px; fill: currentColor; flex: 0 0 auto; }
 .mcp-installer-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 14px; color: var(--kt-rail-text, #9a9a9a); font: 11.5px/1.45 Consolas, monospace; }
 .mcp-installer-meta a { color: var(--kt-accent); font-weight: 400; }
 .mcp-install-steps { margin: 0; padding: 0; list-style: none; counter-reset: install; display: grid; gap: 10px; }
-.mcp-install-steps li { position: relative; min-height: 40px; padding-block: 7px; padding-inline: 50px 10px; font-size: 13px; line-height: 1.6; }
-.mcp-install-steps li::before { counter-increment: install; content: counter(install); position: absolute; inset-inline-start: 0; top: 3px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--kt-accent); border-radius: 50%; color: var(--kt-accent); font-size: 18px; }
+.mcp-install-steps li { position: relative; padding-inline-start: 24px; font-size: 13px; line-height: 1.6; }
+.mcp-install-steps li::before { counter-increment: install; content: counter(install) "."; position: absolute; inset-inline-start: 0; color: var(--kt-accent); }
 .mcp-source-links { display: flex; flex-wrap: wrap; gap: 6px 24px; }
 .mcp-coverage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin-bottom: 16px; }
 .mcp-coverage-grid p { margin: 0; }
@@ -520,13 +490,12 @@ html:not(.dark) .mcp-setup-mark .on-light { display: block; }
 .mcp-card ul { margin: 0; padding-inline-start: 22px; }
 .mcp-card ul.text-list:not(:last-child) { margin-bottom: 14px; }
 .mcp-card li { margin-bottom: 4px; }
-.mcp-example-grid { display: grid; gap: 10px; }
-.mcp-example-grid code { display: block; padding: 12px 14px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); color: inherit; line-height: 1.5; }
+.mcp-example-grid { display: grid; justify-items: start; gap: 6px; }
+.mcp-example-grid code { display: block; padding: 5px 10px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); color: inherit; line-height: 1.5; }
 .mcp-app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.mcp-app-item { display: grid; align-content: start; gap: 8px; }
+.mcp-app-item { display: grid; align-content: start; justify-items: start; gap: 6px; }
 .mcp-app-item h3 { margin: 0; color: var(--kt-text, #fff); font-size: 15px; }
-.mcp-app-item code { display: block; padding: 12px 14px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); color: inherit; font-size: 12px; line-height: 1.5; }
-:global(html[data-kt-theme='black'] .mcp-value),
+.mcp-app-item code { display: block; padding: 5px 10px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); color: inherit; font-size: 12px; line-height: 1.5; }
 :global(html[data-kt-theme='black'] .mcp-example-grid code),
 :global(html[data-kt-theme='black'] .mcp-app-item code) { background: #000; }
 :global(html[dir='rtl'] .mcp-example-grid code),
@@ -549,7 +518,6 @@ code { color: var(--kt-accent); overflow-wrap: anywhere; }
   .mcp-hero { padding: 20px; }
   .mcp-setup small { font-size: 11px; }
   #mcp-connect-title, #mcp-linux-title { font-size: 27px; }
-  .mcp-copy-row { flex-direction: column; }
   .mcp-hero { --mcp-heading-size: clamp(30px, 8vw, 44px); }
   /* No room beside the wordmark on phones: the GitHub link sits centered above the eyebrow. */
   .mcp-github { position: static; width: 44px; height: 44px; margin: -6px auto 6px; }

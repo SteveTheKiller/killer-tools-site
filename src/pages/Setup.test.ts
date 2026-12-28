@@ -7,7 +7,8 @@ import Setup from './Setup.vue';
 
 vi.mock('@unhead/vue', () => ({ useHead: () => {} }));
 vi.mock('@/components/SetupFilm.vue', () => ({ default: { template: '<div />' } }));
-vi.mock('@/composable/copy', () => ({ useCopy: () => ({ copy: () => {} }) }));
+const copied = vi.hoisted((): string[] => []);
+vi.mock('@/composable/copy', () => ({ useCopy: () => ({ copy: (text: string) => copied.push(text) }) }));
 // Outside a browser, the pictures in public can't be loaded.
 vi.mock('/brand/killersetup-icon.png?v=2e20b531', () => ({ default: '' }));
 vi.mock('/brand/killersetup-wordmark-dark.png', () => ({ default: '' }));
@@ -79,9 +80,18 @@ describe('setup page', () => {
 
   it('shows the command line of the chosen system only', async () => {
     const page = await open('/setup#command-line');
-    expect(commands(page, 'command-line').every(command => command.startsWith('.\\KillerSetup.exe'))).toBe(true);
+    expect(commands(page, 'command-line').filter(command => command.startsWith('.\\KillerSetup.exe'))).toHaveLength(4);
     await page.find('#command-line input[value=Linux]').setValue();
-    expect(commands(page, 'command-line').join()).not.toContain('.exe');
+    expect(commands(page, 'command-line').join()).not.toMatch(/\.exe|--app|--everyone/);
+  });
+
+  it('copies the Windows commands with the pipe that makes PowerShell wait', async () => {
+    const page = await open('/setup#command-line');
+    await page.find('#command-line .command-copy').trigger('click');
+    expect(copied.pop()).toBe('.\\KillerSetup.exe install KillerPDF KillerScan | Out-Host');
+    await page.find('#command-line input[value=Linux]').setValue();
+    await page.find('#command-line .command-copy').trigger('click');
+    expect(copied.pop()).toBe('killersetup install KillerPDF KillerScan');
   });
 
   it('marks the likely file only when the system is known', async () => {

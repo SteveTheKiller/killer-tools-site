@@ -22,7 +22,7 @@ describe('sentences', () => {
 
   it.each(languages)('gives the setup page the same lines in %s', (language) => {
     const texts = setupTexts(language);
-    for (const key of ['winIntro', 'winNotes', 'whoBody', 'linuxIntro', 'linuxNote', 'unsignedNote', 'sourceBody', 'cliIntro', 'cliWindows', 'cliBody']) {
+    for (const key of ['winIntro', 'winNotes', 'whoBody', 'linuxIntro', 'linuxNote', 'unsignedNote', 'sourceBody', 'cliIntro', 'cliWindows', 'cliQuiet', 'cliEveryone', 'cliBody']) {
       expect(sentences(texts[key], language), key).toHaveLength(sentences(english[key], 'en').length);
     }
   });

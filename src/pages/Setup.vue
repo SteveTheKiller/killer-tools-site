@@ -4,14 +4,19 @@ import CommandRows from '@/components/CommandRows.vue';
 import PageTabs from '@/components/PageTabs.vue';
 import SetupFilm from '@/components/SetupFilm.vue';
 import TextLines from '@/components/TextLines.vue';
+import { sentences } from '@/utils/sentences';
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const route = useRoute();
 
 // In right-to-left languages the dot of .NET, .deb and .rpm needs a mark, or it lands behind the word.
 function text(key: string) {
   return t(key).replace(/\.(?=NET|deb|rpm)/g, '\u200E.');
 }
+
+// The first sentence of a tab's text stands under its heading, and the others go with the details.
+const lead = (key: string) => sentences(text(key), locale.value)[0];
+const details = (key: string) => sentences(text(key), locale.value).slice(1);
 
 const tabs = computed(() => [
   { id: 'windows', label: 'Windows' },
@@ -55,19 +60,19 @@ sudo apt install killersetup`,
     name: 'KillerSetup-linux-x86_64.rpm',
     systems: 'Fedora, openSUSE',
     install: [
-      { name: 'Fedora', label: 'Fedora', command: 'sudo dnf install ./KillerSetup-linux-x86_64.rpm' },
-      { name: 'openSUSE', label: 'openSUSE', command: 'sudo zypper install --allow-unsigned-rpm ./KillerSetup-linux-x86_64.rpm' },
+      { name: 'Fedora', text: 'Fedora', command: 'sudo dnf install ./KillerSetup-linux-x86_64.rpm' },
+      { name: 'openSUSE', text: 'openSUSE', command: 'sudo zypper install --allow-unsigned-rpm ./KillerSetup-linux-x86_64.rpm' },
     ],
     source: [
       {
         name: 'Fedora',
-        label: 'Fedora',
+        text: 'Fedora',
         command: `sudo curl -fsSL -o /etc/yum.repos.d/killertools.repo https://packages.killertools.net/killertools.repo
 sudo dnf install killersetup`,
       },
       {
         name: 'openSUSE',
-        label: 'openSUSE',
+        text: 'openSUSE',
         command: `sudo zypper addrepo -f https://packages.killertools.net/killertools.repo
 sudo zypper --gpg-auto-import-keys refresh killertools
 sudo zypper install killersetup`,
@@ -110,33 +115,42 @@ const linuxSteps = computed(() => chosenFile.value === 'appimage'
       { title: text('pages.setup.updatesTitle'), body: text('pages.setup.updatesBody') },
     ]);
 
-// From KillerSetup's README, "Command line".
-const commandLines: Record<string, { note: string, commands: { label: string, command: string }[] }> = {
+// From KillerSetup's README, "Command line", and its own help. KillerSetup.exe is a windowed program, so PowerShell doesn't
+// wait for it and gets no exit code. A pipe makes it wait, and "after" puts it on what is copied.
+interface Row { text: string, command: string }
+const commandLines: Record<string, { note: string, after: string, commands: Row[], options: Row[] }> = {
   Windows: {
     note: 'pages.setup.cliWindows',
+    after: ' | Out-Host',
     commands: [
-      { label: 'pages.setup.cliSome', command: '.\\KillerSetup.exe install KillerPDF KillerScan | Out-Host' },
-      { label: 'pages.setup.cliAll', command: '.\\KillerSetup.exe install all --everyone --quiet | Out-Host' },
-      { label: 'pages.setup.cliUpdate', command: '.\\KillerSetup.exe update | Out-Host' },
-      { label: 'pages.setup.cliList', command: '.\\KillerSetup.exe list | Out-Host' },
+      { command: '.\\KillerSetup.exe install KillerPDF KillerScan', text: 'pages.setup.cliSome' },
+      { command: '.\\KillerSetup.exe install all --everyone --quiet', text: 'pages.setup.cliAll' },
+      { command: '.\\KillerSetup.exe update', text: 'pages.setup.cliUpdate' },
+      { command: '.\\KillerSetup.exe list', text: 'pages.setup.cliList' },
+    ],
+    options: [
+      { command: '--quiet', text: 'pages.setup.cliQuiet' },
+      { command: '--everyone', text: 'pages.setup.cliEveryone' },
+      { command: '--app KillerPDF\n--app All', text: 'pages.setup.cliBody' },
+      { command: 'KillerSetup-KillerPDF.exe', text: 'pages.setup.cliName' },
     ],
   },
   Linux: {
     note: 'pages.setup.cliLinux',
+    after: '',
     commands: [
-      { label: 'pages.setup.cliSome', command: 'killersetup install KillerPDF KillerScan' },
-      { label: 'pages.setup.cliAll', command: 'sudo killersetup install all --quiet' },
-      { label: 'pages.setup.cliUpdate', command: 'killersetup update' },
-      { label: 'pages.setup.cliList', command: 'killersetup list' },
+      { command: 'killersetup install KillerPDF KillerScan', text: 'pages.setup.cliSome' },
+      { command: 'sudo killersetup install all --quiet', text: 'pages.setup.cliAll' },
+      { command: 'killersetup update', text: 'pages.setup.cliUpdate' },
+      { command: 'killersetup list', text: 'pages.setup.cliList' },
     ],
+    options: [{ command: '--quiet', text: 'pages.setup.cliQuiet' }],
   },
 };
 const chosenSystem = ref(onLinux ? 'Linux' : 'Windows');
-const commandRows = computed(() => commandLines[chosenSystem.value].commands.map(({ label, command }) => ({ name: chosenSystem.value, label: text(label), command })));
-const tickCommands = [
-  { name: 'KillerSetup', command: '.\\KillerSetup.exe --app KillerPDF' },
-  { name: 'KillerSetup', command: '.\\KillerSetup.exe --app All' },
-];
+const commandLine = computed(() => commandLines[chosenSystem.value]);
+const commandRows = computed(() => commandLine.value.commands.map(row => ({ command: row.command, text: text(row.text), name: 'KillerSetup', copy: row.command + commandLine.value.after })));
+const optionRows = computed(() => commandLine.value.options.map(row => ({ command: row.command, text: text(row.text) })));
 
 const apps = [
   { name: 'KillerPDF', url: 'https://killerpdf.net', icon: 'kp-icon', wordmark: 'killerpdf', tag: 'pages.about.tagKillerPdf' },
@@ -187,33 +201,37 @@ useHead({
 
     <PageTabs label="KillerSetup" :tabs="tabs" :initial="onLinux ? 'linux' : 'windows'">
       <template #windows>
-        <div class="setup-body setup-cols">
-          <div>
-            <TextLines list :text="text('pages.setup.winIntro')" />
-            <a class="setup-download mcp-download" :href="`${downloadUrl}#windows`">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" /></svg>
-              <span>{{ t('pages.mcp.setup.get') }}</span>
-            </a>
-            <p class="setup-small">
-              {{ text('pages.setup.winNeeds') }}
-            </p>
-            <TextLines list :text="text('pages.setup.winNotes')" />
+        <div class="setup-body">
+          <h2>{{ text('pages.setup.winHeading') }}</h2>
+          <p>{{ lead('pages.setup.winIntro') }}</p>
+          <div class="setup-cols">
+            <div>
+              <a class="setup-download mcp-download" :href="`${downloadUrl}#windows`">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" /></svg>
+                <span>{{ t('pages.mcp.setup.get') }}</span>
+              </a>
+              <p class="setup-small">
+                {{ text('pages.setup.winNeeds') }}
+              </p>
+              <TextLines list :text="[...details('pages.setup.winIntro'), text('pages.setup.winNotes')].join(' ')" />
+            </div>
+            <ol class="setup-steps">
+              <li><strong>{{ text('pages.setup.pickTitle') }}</strong> <TextLines :text="text('pages.setup.pickBody')" /></li>
+              <li><strong>{{ text('pages.setup.whoTitle') }}</strong> <TextLines :text="text('pages.setup.whoBody')" /></li>
+              <li><strong>{{ text('pages.setup.installTitle') }}</strong> <TextLines :text="text('pages.setup.installBody')" /></li>
+            </ol>
           </div>
-          <ol class="setup-steps">
-            <li><strong>{{ text('pages.setup.pickTitle') }}</strong> <TextLines :text="text('pages.setup.pickBody')" /></li>
-            <li><strong>{{ text('pages.setup.whoTitle') }}</strong> <TextLines :text="text('pages.setup.whoBody')" /></li>
-            <li><strong>{{ text('pages.setup.installTitle') }}</strong> <TextLines :text="text('pages.setup.installBody')" /></li>
-          </ol>
         </div>
       </template>
 
       <template #linux>
         <div class="setup-body">
+          <h2>{{ text('pages.setup.linuxHeading') }}</h2>
+          <p>{{ lead('pages.setup.linuxIntro') }}</p>
           <div class="setup-cols">
             <div>
-              <TextLines list :text="text('pages.setup.linuxIntro')" />
-              <div class="setup-choices setup-files" role="radiogroup" aria-labelledby="tab-linux">
-                <label v-for="item in linuxFiles" :id="item.id" :key="item.id" class="setup-choice">
+              <div class="setup-switch setup-files" role="radiogroup" aria-labelledby="tab-linux">
+                <label v-for="item in linuxFiles" :id="item.id" :key="item.id">
                   <input v-model="chosenFile" type="radio" name="setup-file" :value="item.id">
                   <b><bdi dir="ltr">{{ item.file }}</bdi></b>
                   <small>{{ item.systems || text('pages.setup.appImageFor') }}</small>
@@ -227,7 +245,7 @@ useHead({
               <p class="setup-small">
                 <bdi dir="ltr">{{ linuxFile.name }}</bdi>
               </p>
-              <TextLines list :text="text('pages.setup.linuxNote')" />
+              <TextLines list :text="[...details('pages.setup.linuxIntro'), text('pages.setup.linuxNote')].join(' ')" />
             </div>
             <ol class="setup-steps">
               <li v-for="step in linuxSteps" :key="step.title">
@@ -235,7 +253,7 @@ useHead({
               </li>
             </ol>
           </div>
-          <h2>{{ text(linuxFile.id === 'appimage' ? 'pages.setup.appImageTitle' : 'pages.setup.folderTitle') }}</h2>
+          <h3>{{ text(linuxFile.id === 'appimage' ? 'pages.setup.appImageTitle' : 'pages.setup.folderTitle') }}</h3>
           <CommandRows :rows="linuxFile.install" />
           <p v-if="linuxFile.id === 'rpm'" class="setup-exact">
             <TextLines :text="text('pages.setup.unsignedNote')" />
@@ -250,21 +268,19 @@ useHead({
 
       <template #command-line>
         <div class="setup-body">
-          <TextLines class="setup-exact" list :text="text('pages.setup.cliIntro')" />
-          <div class="setup-choices setup-systems" role="radiogroup" aria-labelledby="tab-command-line">
-            <label v-for="(_, name) in commandLines" :key="name" class="setup-choice">
-              <input v-model="chosenSystem" type="radio" name="setup-system" :value="name">
-              <b>{{ name }}</b>
-            </label>
-          </div>
-          <CommandRows :rows="commandRows" />
-          <TextLines class="setup-exact" list :text="text(commandLines[chosenSystem].note)" />
-          <template v-if="chosenSystem === 'Windows'">
-            <h2>{{ text('pages.setup.cliTick') }}</h2>
-            <p><TextLines :text="text('pages.setup.cliBody')" /></p>
-            <CommandRows :rows="tickCommands" />
-            <p><TextLines :text="text('pages.setup.cliName')" /></p>
-          </template>
+          <h2>{{ text('pages.setup.cliHeading') }}</h2>
+          <p>{{ lead('pages.setup.cliIntro') }}</p>
+          <CommandRows :rows="commandRows">
+            <div class="setup-switch" role="radiogroup" aria-labelledby="tab-command-line">
+              <label v-for="(_, name) in commandLines" :key="name">
+                <input v-model="chosenSystem" type="radio" name="setup-system" :value="name">
+                <b>{{ name }}</b>
+              </label>
+            </div>
+          </CommandRows>
+          <TextLines class="setup-exact" list :text="[text(commandLine.note), ...details('pages.setup.cliIntro')].join(' ')" />
+          <h3>{{ text('pages.setup.cliOptions') }}</h3>
+          <CommandRows :rows="optionRows" />
         </div>
       </template>
 
@@ -304,8 +320,9 @@ h1 { flex: 0 1 7.6em; min-width: 0; margin: 0 0 -.3em; font-size: 1em; line-heig
 h1 img { width: 100%; height: auto; }
 h1 .on-light, html:not(.dark) h1 .on-dark { display: none; }
 html:not(.dark) h1 .on-light { display: inline; }
-h2 { margin: 20px 0 6px; color: var(--kt-text, #fff); font-size: 15px; }
-html:not(.dark) h2 { color: var(--kt-text, #111); }
+h2 { margin: 0 0 8px; color: var(--kt-accent); font-family: var(--kt-font-page-title); font-size: 24px; font-weight: normal; }
+h3 { margin: 18px 0 6px; color: var(--kt-text, #fff); font-size: 13px; font-weight: 700; }
+html:not(.dark) h3 { color: var(--kt-text, #111); }
 p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, .85); }
 html:not(.dark) p { color: rgba(0, 0, 0, .82); }
 .setup-lead { max-width: 640px; margin: 16px auto 10px; font-size: 16px; }
@@ -318,35 +335,34 @@ html:not(.dark) p { color: rgba(0, 0, 0, .82); }
 .setup-body { padding: 22px 0; }
 .setup-body > :last-child, .setup-body > .setup-cols p:last-child { margin-bottom: 0; }
 .setup-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; align-items: start; }
-.setup-steps { display: grid; gap: 10px; align-self: center; margin: 0; padding: 0; padding-inline-start: 32px; border-inline-start: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); list-style: none; counter-reset: step; }
-.setup-steps li { position: relative; min-height: 40px; padding-block: 7px; padding-inline-start: 50px; font-size: 13px; line-height: 1.6; }
-.setup-steps li::before { counter-increment: step; content: counter(step); position: absolute; inset-inline-start: 0; top: 3px; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--kt-accent); border-radius: 50%; color: var(--kt-accent); font-size: 18px; }
+.setup-steps { display: grid; gap: 10px; margin: 0; padding: 0; padding-inline-start: 32px; border-inline-start: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); list-style: none; counter-reset: step; }
+.setup-steps li { position: relative; padding-inline-start: 24px; font-size: 13px; line-height: 1.6; }
+.setup-steps li::before { counter-increment: step; content: counter(step) "."; position: absolute; inset-inline-start: 0; color: var(--kt-accent); }
 
-.setup-download { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; margin: 2px 0 8px; padding: 14px 18px; border-radius: 6px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a) !important; font-size: 17px; font-weight: 700; text-align: center; text-decoration: none; transition: filter .15s; }
-.setup-download svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
+.setup-download { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin: 2px 0 8px; padding: 7px 14px; border-radius: 4px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a) !important; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; transition: filter .15s; }
+.setup-download svg { flex: none; width: 15px; height: 15px; fill: currentColor; }
 .setup-download:hover, .setup-download:focus-visible { filter: brightness(1.18); }
 .setup-download:active { filter: brightness(.92); }
 .setup-download:focus-visible { outline: 2px solid var(--kt-text, #fff); outline-offset: 3px; }
 html:not(.dark) .setup-download:focus-visible { outline-color: var(--kt-text, #111); }
 
-.setup-choices { display: grid; gap: 8px; margin: 2px 0 12px; }
-.setup-files { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.setup-systems { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }
-.setup-choice { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 10px 8px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 6px; color: var(--kt-text, #fff); line-height: 1.3; text-align: center; cursor: pointer; transition: background .12s, border-color .12s; }
-html:not(.dark) .setup-choice { color: var(--kt-text, #111); }
-/* The whole box is the control. The browser's own circle lies over it, unseen. */
-.setup-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.setup-choice b { font-size: 16px; }
-.setup-choice small { color: var(--kt-rail-text, #9a9a9a); font-size: 12px; }
-.setup-choice .setup-likely { color: var(--kt-accent); font-weight: 700; }
-.setup-choice:hover { border-color: var(--kt-accent); }
-.setup-choice:has(:checked) { border-color: var(--kt-accent); background: color-mix(in srgb, var(--kt-accent) 16%, transparent); box-shadow: inset 0 0 0 1px var(--kt-accent); }
-.setup-choice:has(:focus-visible) { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
-html[data-kt-theme='light'] .setup-choice:has(:checked) { background: var(--kt-accent-sel); }
-html[data-kt-theme='light'] .setup-choice:has(:checked) small { color: #24231c; }
+/* A choice in a line of text: the chosen word is underlined. */
+.setup-switch { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 13px; line-height: 1.5; }
+.setup-switch label { position: relative; padding: 2px 0; border-bottom: 2px solid transparent; color: var(--kt-rail-text, #9a9a9a); cursor: pointer; }
+/* The browser's own circle lies over the words, unseen. */
+.setup-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.setup-switch b { font-weight: inherit; }
+.setup-switch small { margin-inline-start: 6px; font-size: 12px; }
+.setup-switch .setup-likely { color: var(--kt-accent); }
+.setup-switch label:hover, .setup-switch label:has(:checked) { color: var(--kt-text, #fff); }
+html:not(.dark) .setup-switch label:hover, html:not(.dark) .setup-switch label:has(:checked) { color: var(--kt-text, #111); }
+.setup-switch label:has(:checked) { border-bottom-color: var(--kt-accent); }
+.setup-switch label:has(:checked) b { font-weight: 700; }
+.setup-switch label:has(:focus-visible) { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
+.setup-files { margin: 2px 0 12px; }
 
 .setup-more { margin-top: 16px; }
-.setup-more summary { width: fit-content; color: var(--kt-accent); font-size: 14px; cursor: pointer; }
+.setup-more summary { width: fit-content; color: var(--kt-accent); font-size: 13px; cursor: pointer; }
 .setup-more summary:hover { text-decoration: underline; }
 .setup-more summary:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
 .setup-more p { margin-top: 10px; }
@@ -374,8 +390,9 @@ html[data-kt-theme='light'] .setup-app-name span { --accent: #ff7ad0; padding: 0
 @media (max-width: 720px) {
   .setup-hero { padding: 20px 16px; }
   .setup-body { padding: 16px 0; }
-  .setup-files, .setup-apps { grid-template-columns: minmax(0, 1fr); }
-  .setup-files .setup-choice { flex-flow: row wrap; gap: 2px 10px; }
+  .setup-apps { grid-template-columns: minmax(0, 1fr); }
+  .setup-switch label { padding-block: 8px; }
+  .setup-files { flex-direction: column; align-items: flex-start; }
   .setup-app-wordmark { max-height: 42px; }
   .setup-app-name { font-size: 26px; line-height: 38px; }
 }
