@@ -4,13 +4,15 @@
   maybe: Morda težavo povzroča predpomnilnik. Poskusite prisilno osvežiti stran.
   backHome: Nazaj na domačo stran
 metadata:
-  homeTitle: Killer Tools | Priročna spletna orodja za razvijalce in strokovnjake IT
+  homeTitle: Brezplačna orodja za tehnike IT
+  mcpTitle: En strežnik MCP za Killer Tools
+  setupTitle: Namestite aplikacije Killer
   homeDescription: Brezplačna odprtokodna zbirka priročnih spletnih orodij za razvijalce, sistemske skrbnike in strokovnjake IT. Pretvorniki, generatorji, omrežna orodja in drugo.
-  aboutTitle: O aplikaciji | Killer Tools
+  aboutTitle: O aplikaciji
   aboutDescription: 'O Killer Tools: brezplačna odprtokodna zbirka priročnih spletnih orodij za razvijalce, sistemske skrbnike in strokovnjake IT.'
-  androidTitle: Aplikacija za Android | Killer Tools
+  androidTitle: Aplikacija za Android
   androidDescription: 'Killer Tools za Android: celotna zbirka orodij killertools.net kot aplikacija. Trenutno v zaprtem beta preizkusu v Google Play. Iščejo se preizkuševalci.'
-  privacyTitle: Pravilnik o zasebnosti | Killer Tools
+  privacyTitle: Zasebnost
   privacyDescription: Pravilnik o zasebnosti Killer Tools. Brez sledenja, piškotkov in zbiranja podatkov. Vsa obdelava v orodjih poteka v vašem brskalniku.
 home:
   categories:

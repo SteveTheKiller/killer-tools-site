@@ -9,7 +9,7 @@ const { t, locale } = useI18n();
 const originStart = computed(() => sentences(t('pages.about.originPrefix'), locale.value));
 const originEnd = computed(() => sentences(t('pages.about.originSuffix'), locale.value));
 
-const aboutTitle = computed(() => t('metadata.aboutTitle'));
+const aboutTitle = computed(() => `Killer Tools | ${t('metadata.aboutTitle')}`);
 const aboutDescription = computed(() => t('metadata.aboutDescription'));
 const aboutUrl = 'https://killertools.net/about';
 useHead({

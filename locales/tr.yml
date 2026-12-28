@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - Geliştiriciler ve BT profesyonelleri için kullanışlı çevrimiçi araçlar
+  homeTitle: BT teknisyenleri için ücretsiz araçlar
+  mcpTitle: Killer Tools için tek MCP sunucusu
+  setupTitle: Killer uygulamalarını yükleyin
   homeDescription: Geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon. Dönüştürücüler, oluşturucular, ağ araçları ve daha fazlası.
-  aboutTitle: Hakkında - Killer Tools
+  aboutTitle: Hakkında
   aboutDescription: "Killer Tools hakkında: geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon."
-  androidTitle: Android Uygulaması - Killer Tools
+  androidTitle: Android Uygulaması
   androidDescription: "Android için Killer Tools: killertools.net araç kutusunun tamamı bir uygulama olarak. Şu anda Google Play üzerinde kapalı beta aşamasında, test kullanıcıları aranıyor."
-  privacyTitle: Gizlilik Politikası - Killer Tools
+  privacyTitle: Gizlilik
   privacyDescription: Killer Tools gizlilik politikası. İzleme yok, çerez yok, veri toplama yok. Tüm araç işlemleri tarayıcınızda gerçekleşir.
 home:
   categories:

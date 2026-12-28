@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - 개발자와 IT 전문가를 위한 유용한 온라인 도구
+  homeTitle: IT 기술자를 위한 무료 도구
+  mcpTitle: Killer Tools를 위한 하나의 MCP 서버
+  setupTitle: Killer 앱 설치
   homeDescription: 개발자, 시스템 관리자, IT 전문가를 위한 무료 오픈 소스 온라인 도구 모음입니다. 변환기, 생성기, 네트워크 유틸리티 등을 제공합니다.
-  aboutTitle: 소개 - Killer Tools
+  aboutTitle: 소개
   aboutDescription: 'Killer Tools 소개: 개발자, 시스템 관리자, IT 전문가를 위한 무료 오픈 소스 온라인 도구 모음입니다.'
-  androidTitle: Android 앱 - Killer Tools
+  androidTitle: Android 앱
   androidDescription: 'Android용 Killer Tools: killertools.net의 모든 도구를 앱으로 제공합니다. 현재 Google Play에서 비공개 베타 중이며 테스터를 모집하고 있습니다.'
-  privacyTitle: 개인정보 처리방침 - Killer Tools
+  privacyTitle: 개인정보 보호
   privacyDescription: Killer Tools의 개인정보 처리방침입니다. 추적, 쿠키, 데이터 수집이 없습니다. 모든 도구 처리는 브라우저에서 이루어집니다.
 home:
   categories:

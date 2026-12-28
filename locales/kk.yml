@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - Әзірлеушілер мен IT мамандарына арналған ыңғайлы онлайн құралдар
+  homeTitle: IT мамандарына арналған тегін құралдар
+  mcpTitle: Killer Tools үшін бір MCP сервері
+  setupTitle: Killer қолданбаларын орнату
   homeDescription: Әзірлеушілерге, жүйе әкімшілеріне және IT мамандарына арналған ыңғайлы онлайн құралдардың тегін, ашық бастапқы кодты жинағы. Түрлендіргіштер, генераторлар, желі утилиталары және тағы басқалар.
-  aboutTitle: Туралы - Killer Tools
+  aboutTitle: Туралы
   aboutDescription: "Killer Tools туралы: әзірлеушілерге, жүйе әкімшілеріне және IT мамандарына арналған ыңғайлы онлайн құралдардың тегін, ашық бастапқы кодты жинағы."
-  androidTitle: Android қолданбасы - Killer Tools
+  androidTitle: Android қолданбасы
   androidDescription: "Android үшін Killer Tools: killertools.net құралдар жинағының бәрі қолданба ретінде. Қазір Google Play-де жабық бета сынақта, тестілеушілер қажет."
-  privacyTitle: Құпиялылық саясаты - Killer Tools
+  privacyTitle: Құпиялылық
   privacyDescription: Killer Tools құпиялылық саясаты. Бақылау жоқ, cookie жоқ, деректер жиналмайды. Құралдардың барлық өңдеуі браузеріңізде орындалады.
 home:
   categories:

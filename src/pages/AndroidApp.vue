@@ -3,7 +3,7 @@ import { useHead } from '@unhead/vue';
 
 const { t } = useI18n();
 
-const pageTitle = computed(() => t('metadata.androidTitle'));
+const pageTitle = computed(() => `Killer Tools | ${t('metadata.androidTitle')}`);
 const pageDescription = computed(() => t('metadata.androidDescription'));
 const pageUrl = 'https://killertools.net/android';
 useHead({

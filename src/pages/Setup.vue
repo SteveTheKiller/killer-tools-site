@@ -162,7 +162,7 @@ const apps = [
   { name: 'KillerShot', url: 'https://killershot.net', icon: 'kst-icon', wordmark: 'killershot', tag: 'pages.about.tagKillerShot' },
 ];
 
-const pageTitle = 'KillerSetup';
+const pageTitle = computed(() => `KillerSetup | ${text('metadata.setupTitle')}`);
 const pageDescription = computed(() => `${text('pages.setup.lead')} ${text('pages.setup.status')}`);
 const pageUrl = 'https://killertools.net/setup';
 useHead({
@@ -174,6 +174,8 @@ useHead({
     { property: 'og:description', content: pageDescription },
     { property: 'og:url', content: pageUrl },
     { property: 'og:type', content: 'website' },
+    { name: 'twitter:title', content: pageTitle },
+    { name: 'twitter:description', content: pageDescription },
   ],
 });
 </script>

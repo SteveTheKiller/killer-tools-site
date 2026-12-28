@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - ابزارهای کاربردی آنلاین برای توسعه‌دهندگان و متخصصان IT
+  homeTitle: ابزارهای رایگان برای تکنسین‌های IT
+  mcpTitle: یک سرور MCP برای Killer Tools
+  setupTitle: نصب برنامه‌های Killer
   homeDescription: مجموعه‌ای رایگان و متن‌باز از ابزارهای کاربردی آنلاین برای توسعه‌دهندگان، مدیران سیستم و متخصصان IT. مبدل‌ها، تولیدکننده‌ها، ابزارهای شبکه و بیشتر.
-  aboutTitle: درباره - Killer Tools
+  aboutTitle: درباره
   aboutDescription: 'درباره Killer Tools: مجموعه‌ای رایگان و متن‌باز از ابزارهای کاربردی آنلاین برای توسعه‌دهندگان، مدیران سیستم و متخصصان IT.'
-  androidTitle: برنامه Android - Killer Tools
+  androidTitle: برنامه Android
   androidDescription: 'Killer Tools برای Android: کل جعبه‌ابزار killertools.net به‌صورت یک برنامه. در حال حاضر در مرحله بتای بسته در Google Play است و به آزمایشگر نیاز دارد.'
-  privacyTitle: سیاست حفظ حریم خصوصی - Killer Tools
+  privacyTitle: حریم خصوصی
   privacyDescription: سیاست حفظ حریم خصوصی Killer Tools. بدون ردیابی، بدون کوکی و بدون جمع‌آوری داده. تمام پردازش ابزارها در مرورگر شما انجام می‌شود.
 home:
   categories:

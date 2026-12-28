@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - Praktiska onlineverktyg för utvecklare och IT-proffs
+  homeTitle: Gratis verktyg för IT-tekniker
+  mcpTitle: En MCP-server för Killer Tools
+  setupTitle: Installera Killer-apparna
   homeDescription: En kostnadsfri samling praktiska onlineverktyg med öppen källkod för utvecklare, systemadministratörer och IT-proffs. Konverterare, generatorer, nätverksverktyg och mer.
-  aboutTitle: Om - Killer Tools
+  aboutTitle: Om
   aboutDescription: 'Om Killer Tools: en kostnadsfri samling praktiska onlineverktyg med öppen källkod för utvecklare, systemadministratörer och IT-proffs.'
-  androidTitle: Android-app - Killer Tools
+  androidTitle: Android-app
   androidDescription: 'Killer Tools för Android: hela verktygslådan från killertools.net som en app. Just nu i sluten beta på Google Play, och testare behövs.'
-  privacyTitle: Integritetspolicy - Killer Tools
+  privacyTitle: Integritet
   privacyDescription: Integritetspolicy för Killer Tools. Ingen spårning, inga cookies, ingen datainsamling. All bearbetning i verktygen sker i din webbläsare.
 home:
   categories:

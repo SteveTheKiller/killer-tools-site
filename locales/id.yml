@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - Alat online praktis untuk developer dan profesional IT
+  homeTitle: Alat Gratis untuk Teknisi IT
+  mcpTitle: Satu Server MCP untuk Killer Tools
+  setupTitle: Instal Aplikasi Killer
   homeDescription: Kumpulan alat online praktis yang gratis dan open source untuk developer, sysadmin, dan profesional IT. Konverter, generator, utilitas jaringan, dan banyak lagi.
-  aboutTitle: Tentang - Killer Tools
+  aboutTitle: Tentang
   aboutDescription: 'Tentang Killer Tools: kumpulan alat online praktis yang gratis dan open source untuk developer, sysadmin, dan profesional IT.'
-  androidTitle: Aplikasi Android - Killer Tools
+  androidTitle: Aplikasi Android
   androidDescription: 'Killer Tools untuk Android: seluruh kotak peralatan killertools.net sebagai aplikasi. Saat ini dalam beta tertutup di Google Play dan masih membutuhkan penguji.'
-  privacyTitle: Kebijakan Privasi - Killer Tools
+  privacyTitle: Privasi
   privacyDescription: Kebijakan privasi Killer Tools. Tanpa pelacakan, tanpa cookie, tanpa pengumpulan data. Seluruh pemrosesan alat berlangsung di browser Anda.
 home:
   categories:

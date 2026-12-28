@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - Praktische Online-Tools für Entwickler und IT-Profis
+  homeTitle: Kostenlose Tools für IT-Techniker
+  mcpTitle: Ein MCP-Server für Killer Tools
+  setupTitle: Die Killer-Apps installieren
   homeDescription: Eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis. Konverter, Generatoren, Netzwerk-Utilities und mehr.
-  aboutTitle: Über - Killer Tools
+  aboutTitle: Über
   aboutDescription: "Über Killer Tools: eine kostenlose Open-Source-Sammlung praktischer Online-Tools für Entwickler, Sysadmins und IT-Profis."
-  androidTitle: Android-App - Killer Tools
+  androidTitle: Android-App
   androidDescription: "Killer Tools für Android: die gesamte Toolbox von killertools.net als App. Derzeit in der geschlossenen Beta auf Google Play, Tester werden gesucht."
-  privacyTitle: Datenschutzerklärung - Killer Tools
+  privacyTitle: Datenschutz
   privacyDescription: Datenschutzerklärung für Killer Tools. Kein Tracking, keine Cookies, keine Datenerhebung. Die gesamte Verarbeitung der Tools findet in Ihrem Browser statt.
 '404':
   notFound: 404 Nicht gefunden

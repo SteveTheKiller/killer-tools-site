@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - כלים מועילים ברשת למפתחים ולאנשי IT
+  homeTitle: כלים חינמיים לטכנאי IT
+  mcpTitle: שרת MCP אחד ל-Killer Tools
+  setupTitle: התקנת אפליקציות Killer
   homeDescription: אוסף חינמי בקוד פתוח של כלים מועילים ברשת למפתחים, למנהלי מערכות ולאנשי IT. ממירים, מחוללים, כלי רשת ועוד.
-  aboutTitle: אודות - Killer Tools
+  aboutTitle: אודות
   aboutDescription: 'אודות Killer Tools: אוסף חינמי בקוד פתוח של כלים מועילים ברשת למפתחים, למנהלי מערכות ולאנשי IT.'
-  androidTitle: יישום Android - Killer Tools
+  androidTitle: יישום Android
   androidDescription: 'Killer Tools ל-Android: כל ארגז הכלים של killertools.net כיישום. כרגע בבטא סגורה ב-Google Play, ודרושים בודקים.'
-  privacyTitle: מדיניות פרטיות - Killer Tools
+  privacyTitle: פרטיות
   privacyDescription: מדיניות הפרטיות של Killer Tools. בלי מעקב, בלי עוגיות ובלי איסוף נתונים. כל עיבוד הנתונים בכלים מתבצע בדפדפן שלכם.
 home:
   categories:

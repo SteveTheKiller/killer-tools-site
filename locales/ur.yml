@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - ڈیولپرز اور آئی ٹی ماہرین کے لیے کارآمد آن لائن ٹولز
+  homeTitle: آئی ٹی ٹیکنیشنز کے لیے مفت ٹولز
+  mcpTitle: Killer Tools کے لیے ایک MCP سرور
+  setupTitle: Killer ایپس انسٹال کریں
   homeDescription: ڈیولپرز، سسٹم ایڈمنسٹریٹرز اور آئی ٹی ماہرین کے لیے کارآمد آن لائن ٹولز کا مفت اور اوپن سورس مجموعہ۔ کنورٹرز، جنریٹرز، نیٹ ورک یوٹیلیٹیز اور بہت کچھ۔
-  aboutTitle: تعارف - Killer Tools
+  aboutTitle: تعارف
   aboutDescription: 'Killer Tools کا تعارف: ڈیولپرز، سسٹم ایڈمنسٹریٹرز اور آئی ٹی ماہرین کے لیے کارآمد آن لائن ٹولز کا مفت اور اوپن سورس مجموعہ۔'
-  androidTitle: اینڈرائیڈ ایپ - Killer Tools
+  androidTitle: اینڈرائیڈ ایپ
   androidDescription: 'اینڈرائیڈ کے لیے Killer Tools: پورا killertools.net ٹول باکس ایک ایپ کی صورت میں۔ فی الحال Google Play پر بند بیٹا میں ہے اور ٹیسٹرز کی ضرورت ہے۔'
-  privacyTitle: پرائیویسی پالیسی - Killer Tools
+  privacyTitle: پرائیویسی
   privacyDescription: Killer Tools کی پرائیویسی پالیسی۔ کوئی ٹریکنگ نہیں، کوئی کوکیز نہیں، کوئی ڈیٹا اکٹھا نہیں کیا جاتا۔ تمام ٹولز کی پروسیسنگ آپ کے براؤزر میں ہوتی ہے۔
 home:
   categories:

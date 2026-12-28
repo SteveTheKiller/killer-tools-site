@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - Praktikus online eszközök fejlesztőknek és IT-szakembereknek
+  homeTitle: Ingyenes eszközök IT-technikusoknak
+  mcpTitle: Egy MCP-szerver a Killer Toolshoz
+  setupTitle: A Killer alkalmazások telepítése
   homeDescription: Ingyenes, nyílt forráskódú praktikus online eszközgyűjtemény fejlesztőknek, rendszergazdáknak és IT-szakembereknek. Átalakítók, generátorok, hálózati segédprogramok és még sok más.
-  aboutTitle: Névjegy - Killer Tools
+  aboutTitle: Névjegy
   aboutDescription: "A Killer Tools névjegye: ingyenes, nyílt forráskódú praktikus online eszközgyűjtemény fejlesztőknek, rendszergazdáknak és IT-szakembereknek."
-  androidTitle: Android alkalmazás - Killer Tools
+  androidTitle: Android alkalmazás
   androidDescription: "Killer Tools Androidra: a teljes killertools.net eszköztár alkalmazásként. Jelenleg zárt bétában a Google Play-en, tesztelőkre van szükség."
-  privacyTitle: Adatvédelmi irányelvek - Killer Tools
+  privacyTitle: Adatvédelem
   privacyDescription: A Killer Tools adatvédelmi irányelvei. Nincs követés, nincsenek sütik, nincs adatgyűjtés. Az eszközök minden feldolgozása a böngészőben történik.
 home:
   categories:

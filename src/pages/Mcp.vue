@@ -119,7 +119,7 @@ const appPrompts = [
   { name: 'KillerShot', url: 'https://killershot.net/mcp', keys: ['shot2', 'shot4'] },
 ];
 
-const pageTitle = 'KillerMCP';
+const pageTitle = computed(() => `KillerMCP | ${t('metadata.mcpTitle')}`);
 const pageDescription = computed(() => t('pages.mcp.description'));
 const pageUrl = 'https://killertools.net/mcp';
 
@@ -132,6 +132,8 @@ useHead({
     { property: 'og:description', content: pageDescription },
     { property: 'og:url', content: pageUrl },
     { property: 'og:type', content: 'website' },
+    { name: 'twitter:title', content: pageTitle },
+    { name: 'twitter:description', content: pageDescription },
   ],
 });
 </script>

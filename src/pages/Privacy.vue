@@ -3,7 +3,7 @@ import { useHead } from '@unhead/vue';
 
 const { t } = useI18n();
 
-const privacyTitle = computed(() => t('metadata.privacyTitle'));
+const privacyTitle = computed(() => `Killer Tools | ${t('metadata.privacyTitle')}`);
 const privacyDescription = computed(() => t('metadata.privacyDescription'));
 const privacyUrl = 'https://killertools.net/privacy';
 useHead({

@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - 面向开发者和 IT 专业人员的实用在线工具
+  homeTitle: 面向 IT 技术人员的免费工具
+  mcpTitle: 适用于 Killer Tools 的 MCP 服务器
+  setupTitle: 安装 Killer 应用
   homeDescription: 一套免费开源的实用在线工具集合，面向开发者、系统管理员和 IT 专业人员。包含转换器、生成器、网络工具等。
-  aboutTitle: 关于 - Killer Tools
+  aboutTitle: 关于
   aboutDescription: 关于 Killer Tools：一套免费开源的实用在线工具集合，面向开发者、系统管理员和 IT 专业人员。
-  androidTitle: Android 应用 - Killer Tools
+  androidTitle: Android 应用
   androidDescription: Killer Tools for Android：把 killertools.net 的整套工具箱做成应用。目前在 Google Play 上进行封闭测试，正在招募测试人员。
-  privacyTitle: 隐私政策 - Killer Tools
+  privacyTitle: 隐私
   privacyDescription: Killer Tools 隐私政策。无跟踪，无 Cookie，不收集数据。所有工具的处理都在你的浏览器中完成。
 home:
   categories:

@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - Công cụ trực tuyến tiện dụng cho lập trình viên và chuyên gia CNTT
+  homeTitle: Công cụ miễn phí cho kỹ thuật viên CNTT
+  mcpTitle: Một máy chủ MCP cho Killer Tools
+  setupTitle: Cài đặt các ứng dụng Killer
   homeDescription: Bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT. Trình chuyển đổi, trình tạo, tiện ích mạng và nhiều hơn nữa.
-  aboutTitle: Giới thiệu - Killer Tools
+  aboutTitle: Giới thiệu
   aboutDescription: "Giới thiệu về Killer Tools: bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT."
-  androidTitle: Ứng dụng Android - Killer Tools
+  androidTitle: Ứng dụng Android
   androidDescription: "Killer Tools cho Android: toàn bộ bộ công cụ của killertools.net dưới dạng ứng dụng. Hiện đang thử nghiệm beta kín trên Google Play và cần người thử nghiệm."
-  privacyTitle: Chính sách quyền riêng tư - Killer Tools
+  privacyTitle: Quyền riêng tư
   privacyDescription: Chính sách quyền riêng tư của Killer Tools. Không theo dõi, không cookie, không thu thập dữ liệu. Mọi xử lý của công cụ đều diễn ra trong trình duyệt của bạn.
 home:
   categories:

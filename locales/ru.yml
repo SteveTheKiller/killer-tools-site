@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - Полезные онлайн-инструменты для разработчиков и IT-специалистов
+  homeTitle: Бесплатные инструменты для IT-специалистов
+  mcpTitle: Один MCP-сервер для Killer Tools
+  setupTitle: Установка приложений Killer
   homeDescription: Бесплатная коллекция полезных онлайн-инструментов с открытым исходным кодом для разработчиков, системных администраторов и IT-специалистов. Конвертеры, генераторы, сетевые утилиты и многое другое.
-  aboutTitle: О проекте - Killer Tools
+  aboutTitle: О проекте
   aboutDescription: "О Killer Tools: бесплатная коллекция полезных онлайн-инструментов с открытым исходным кодом для разработчиков, системных администраторов и IT-специалистов."
-  androidTitle: Приложение для Android - Killer Tools
+  androidTitle: Приложение для Android
   androidDescription: "Killer Tools для Android: весь набор инструментов killertools.net в виде приложения. Сейчас идёт закрытое бета-тестирование в Google Play, нужны тестировщики."
-  privacyTitle: Политика конфиденциальности - Killer Tools
+  privacyTitle: Конфиденциальность
   privacyDescription: Политика конфиденциальности Killer Tools. Без слежки, без файлов cookie, без сбора данных. Вся обработка в инструментах выполняется в вашем браузере.
 home:
   categories:

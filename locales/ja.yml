@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - 開発者とIT担当者のための便利なオンラインツール
+  homeTitle: IT技術者のための無料ツール
+  mcpTitle: Killer Tools用のMCPサーバー
+  setupTitle: Killerアプリをインストール
   homeDescription: 開発者、システム管理者、IT担当者のための便利なオンラインツールを集めた、無料のオープンソースコレクションです。変換ツール、ジェネレーター、ネットワークユーティリティなどがあります。
-  aboutTitle: 概要 - Killer Tools
+  aboutTitle: 概要
   aboutDescription: "Killer Toolsについて: 開発者、システム管理者、IT担当者のための便利なオンラインツールを集めた、無料のオープンソースコレクションです。"
-  androidTitle: Androidアプリ - Killer Tools
+  androidTitle: Androidアプリ
   androidDescription: "Android版Killer Tools: killertools.netのツールボックス全体をアプリで。現在Google Playでクローズドベータ中で、テスターを募集しています。"
-  privacyTitle: プライバシーポリシー - Killer Tools
+  privacyTitle: プライバシー
   privacyDescription: Killer Toolsのプライバシーポリシーです。トラッキングなし、Cookieなし、データ収集なし。ツールの処理はすべてブラウザー内で行われます。
 home:
   categories:

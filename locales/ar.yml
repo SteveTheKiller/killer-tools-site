@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - أدوات عملية عبر الإنترنت للمطورين ومحترفي تقنية المعلومات
+  homeTitle: أدوات مجانية لفنيي تقنية المعلومات
+  mcpTitle: خادم MCP واحد لـ Killer Tools
+  setupTitle: ثبّت تطبيقات Killer
   homeDescription: مجموعة مجانية ومفتوحة المصدر من الأدوات العملية عبر الإنترنت للمطورين ومسؤولي الأنظمة ومحترفي تقنية المعلومات. محولات ومولدات وأدوات شبكات وغيرها.
-  aboutTitle: حول - Killer Tools
+  aboutTitle: حول
   aboutDescription: 'حول Killer Tools: مجموعة مجانية ومفتوحة المصدر من الأدوات العملية للمطورين ومسؤولي الأنظمة ومحترفي تقنية المعلومات.'
-  androidTitle: تطبيق Android - Killer Tools
+  androidTitle: تطبيق Android
   androidDescription: 'Killer Tools لنظام Android: صندوق أدوات killertools.net بالكامل كتطبيق. التطبيق حاليًا في نسخة تجريبية مغلقة على Google Play، والمطلوب مختبرون.'
-  privacyTitle: سياسة الخصوصية - Killer Tools
+  privacyTitle: الخصوصية
   privacyDescription: سياسة الخصوصية في Killer Tools. بلا تتبع وبلا ملفات تعريف ارتباط وبلا جمع للبيانات. تتم معالجة جميع الأدوات داخل متصفحك.
 home:
   categories:

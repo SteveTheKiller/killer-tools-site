@@ -1,11 +1,13 @@
 metadata:
-  homeTitle: Killer Tools - Przydatne narzędzia online dla programistów i specjalistów IT
+  homeTitle: Darmowe narzędzia dla techników IT
+  mcpTitle: Jeden serwer MCP dla Killer Tools
+  setupTitle: Zainstaluj aplikacje Killer
   homeDescription: Bezpłatny zbiór przydatnych narzędzi online o otwartym kodzie źródłowym dla programistów, administratorów i specjalistów IT. Konwertery, generatory, narzędzia sieciowe i nie tylko.
-  aboutTitle: O projekcie - Killer Tools
+  aboutTitle: O projekcie
   aboutDescription: "O Killer Tools: bezpłatny zbiór przydatnych narzędzi online o otwartym kodzie źródłowym dla programistów, administratorów i specjalistów IT."
-  androidTitle: Aplikacja na Androida - Killer Tools
+  androidTitle: Aplikacja na Androida
   androidDescription: "Killer Tools na Androida: cały zestaw narzędzi z killertools.net jako aplikacja. Obecnie w zamkniętej wersji beta w Google Play, potrzebni testerzy."
-  privacyTitle: Polityka prywatności - Killer Tools
+  privacyTitle: Prywatność
   privacyDescription: Polityka prywatności Killer Tools. Bez śledzenia, bez plików cookie, bez zbierania danych. Całe przetwarzanie w narzędziach odbywa się w Twojej przeglądarce.
 home:
   categories:

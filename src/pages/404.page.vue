@@ -3,7 +3,7 @@ import { useHead } from '@unhead/vue';
 
 const { t } = useI18n();
 
-useHead({ title: computed(() => `${t('404.notFound')} | Killer Tools`) });
+useHead({ title: computed(() => `Killer Tools | ${t('404.notFound')}`) });
 </script>
 
 <template>

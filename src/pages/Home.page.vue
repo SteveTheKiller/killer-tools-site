@@ -13,7 +13,8 @@ import ToolCard from '../components/ToolCard.vue';
 const toolStore = useToolStore();
 const { t } = useI18n();
 
-const homeTitle = computed(() => t('metadata.homeTitle'));
+// The bar stays out of the language files, because vue-i18n reads one there as a plural and cuts the text.
+const homeTitle = computed(() => `Killer Tools | ${t('metadata.homeTitle')}`);
 const homeDescription = computed(() => t('metadata.homeDescription'));
 const homeUrl = 'https://killertools.net/';
 useHead({
