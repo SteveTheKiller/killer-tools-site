@@ -11,6 +11,7 @@ vi.mock('@unhead/vue', () => ({ useHead: () => {} }));
 vi.mock('@/composable/copy', () => ({ useCopy: () => ({ copy: () => {} }) }));
 // Outside a browser, the pictures in public can't be loaded.
 vi.mock('/brand/mcp.png?v=c11f3506', () => ({ default: '' }));
+vi.mock('/brand/killersetup-icon.png?v=2e20b531', () => ({ default: '' }));
 vi.mock('/brand/killermcp-setup.webp', () => ({ default: '' }));
 
 const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
