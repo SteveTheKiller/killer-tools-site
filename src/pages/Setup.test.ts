@@ -1,8 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
 import { createMemoryHistory, createRouter } from 'vue-router';
+import { parse } from 'yaml';
+import { sentences } from '@/utils/sentences';
 import Setup from './Setup.vue';
 
 vi.mock('@unhead/vue', () => ({ useHead: () => {} }));
@@ -34,38 +36,61 @@ async function open(address: string, agent = WINDOWS) {
 }
 
 type Page = Awaited<ReturnType<typeof open>>;
-const openTab = (page: Page) => page.find('[role=tab][aria-selected=true]').attributes('aria-controls');
+const button = (page: Page) => page.find('.page-get').attributes('href')!.split('#')[1];
 const chosen = (page: Page, panel: string) => (page.find(`#${panel} input:checked`).element as HTMLInputElement).value;
 const commands = (page: Page, panel: string) => page.findAll(`#${panel} code`).map(code => code.text());
+
+const scrolledTo: string[] = [];
 
 describe('setup page', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
-    Element.prototype.scrollIntoView = () => {};
-    Element.prototype.scrollBy = () => {};
+    scrolledTo.length = 0;
+    Element.prototype.scrollIntoView = function () {
+      scrolledTo.push(this.id);
+    };
   });
   afterEach(() => vi.restoreAllMocks());
 
   it.each([
     ['/setup', WINDOWS, 'windows', 'deb', 'Windows'],
-    ['/setup', LINUX, 'linux', 'deb', 'Linux'],
-    ['/setup', FEDORA, 'linux', 'rpm', 'Linux'],
+    ['/setup', LINUX, 'deb', 'deb', 'Linux'],
+    ['/setup', FEDORA, 'rpm', 'rpm', 'Linux'],
     ['/setup', MAC, 'windows', 'deb', 'Windows'],
     ['/setup', ANDROID, 'windows', 'deb', 'Windows'],
-    ['/setup?system=ubuntu', LINUX, 'linux', 'deb', 'Linux'],
-    ['/setup?system=opensuse', LINUX, 'linux', 'rpm', 'Linux'],
+    ['/setup?system=ubuntu', LINUX, 'deb', 'deb', 'Linux'],
+    ['/setup?system=opensuse', LINUX, 'rpm', 'rpm', 'Linux'],
     ['/setup?system=other', MAC, 'windows', 'deb', 'Windows'],
-    ['/setup#deb', WINDOWS, 'linux', 'deb', 'Windows'],
-    ['/setup#rpm', WINDOWS, 'linux', 'rpm', 'Windows'],
-    ['/setup#appimage', FEDORA, 'linux', 'appimage', 'Linux'],
-    ['/setup#windows', LINUX, 'windows', 'deb', 'Linux'],
-    ['/setup#command-line', LINUX, 'command-line', 'deb', 'Linux'],
-    ['/setup#apps', WINDOWS, 'apps', 'deb', 'Windows'],
-  ])('%s opened with %s', async (address, agent, tab, file, commandLine) => {
+    ['/setup#deb', WINDOWS, 'windows', 'deb', 'Windows'],
+    ['/setup#rpm', WINDOWS, 'windows', 'rpm', 'Windows'],
+    ['/setup#appimage', FEDORA, 'appimage', 'appimage', 'Linux'],
+  ])('%s opened with %s', async (address, agent, download, file, commandLine) => {
     const page = await open(address, agent);
-    expect(openTab(page)).toBe(tab);
+    expect(button(page)).toBe(download);
     expect(chosen(page, 'linux')).toBe(file);
     expect(chosen(page, 'command-line')).toBe(commandLine);
+  });
+
+  it.each(['windows', 'linux', 'command-line', 'apps', 'deb', 'rpm', 'appimage'])('goes to #%s when the address names it', async (id) => {
+    await open(`/setup#${id}`);
+    expect(scrolledTo).toEqual([id]);
+  });
+
+  it('stays at the top when the address names nothing', async () => {
+    await open('/setup');
+    expect(scrolledTo).toEqual([]);
+  });
+
+  it('offers the other system as a link', async () => {
+    expect((await open('/setup')).find('.page-other a').attributes('href')).toBe('/setup#linux');
+    expect((await open('/setup', LINUX)).find('.page-other a').attributes('href')).toBe('https://killertools.net/setup/download#windows');
+  });
+
+  // The three facts are sentences taken from longer texts by their place, so every language needs the same sentences.
+  it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('has every fact in %s', (file) => {
+    const { setup } = parse(readFileSync(`locales/${file}`, 'utf8')).pages;
+    const count = (key: string) => sentences(setup[key], file.slice(0, -4)).length;
+    expect(['winIntro', 'winNotes', 'linuxIntro', 'linuxNote'].map(count)).toEqual([3, 3, 2, 2]);
   });
 
   it('shows the commands of the chosen file only', async () => {
@@ -106,8 +131,8 @@ describe('setup page', () => {
       if (file !== 'windows') {
         await page.find(`#${file} input`).setValue();
       }
-      const button = page.find(`#${file === 'windows' ? 'windows' : 'linux'} .setup-download`);
-      expect(button.attributes('href')).toBe(`https://killertools.net/setup/download#${file}`);
+      const download = page.find(`#${file === 'windows' ? 'windows' : 'linux'} .setup-download`);
+      expect(download.attributes('href')).toBe(`https://killertools.net/setup/download#${file}`);
       expect(forward).toContain(`id="${file}" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup`);
     }
   });

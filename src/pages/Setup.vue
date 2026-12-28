@@ -1,37 +1,30 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue';
+import AppIcons from '@/components/AppIcons.vue';
 import CommandRows from '@/components/CommandRows.vue';
-import PageTabs from '@/components/PageTabs.vue';
+import PageTop from '@/components/PageTop.vue';
 import SetupFilm from '@/components/SetupFilm.vue';
 import TextLines from '@/components/TextLines.vue';
+import { useHashScroll } from '@/composable/hashScroll';
+import { linuxOf } from '@/utils/linuxSystem';
 import { sentences } from '@/utils/sentences';
 
 const { t, locale } = useI18n();
 const route = useRoute();
+useHashScroll();
 
 // In right-to-left languages the dot of .NET, .deb and .rpm needs a mark, or it lands behind the word.
 function text(key: string) {
   return t(key).replace(/\.(?=NET|deb|rpm)/g, '\u200E.');
 }
 
-// The first sentence of a tab's text stands under its heading, and the others go with the details.
-const lead = (key: string) => sentences(text(key), locale.value)[0];
+// The first sentence of a section's text stands under its heading, and the others go with the details.
+const sentence = (key: string, at: number) => sentences(text(key), locale.value)[at];
+const lead = (key: string) => sentence(key, 0);
 const details = (key: string) => sentences(text(key), locale.value).slice(1);
-
-const tabs = computed(() => [
-  { id: 'windows', label: 'Windows' },
-  { id: 'linux', label: 'Linux' },
-  { id: 'command-line', label: text('pages.setup.cliTitle') },
-  { id: 'apps', label: text('pages.setup.appsTitle') },
-]);
 
 // killertools.net/setup/download sends everyone but Windows here, with what the browser says about the system.
 // An address that says nothing gets the same look at the browser.
-function linuxOf(agent: string) {
-  return /Linux/.test(agent) && !/Android/.test(agent)
-    ? (/Ubuntu|Debian|Fedora|openSUSE/i.exec(agent) ?? ['linux'])[0].toLowerCase()
-    : '';
-}
 const system = String(route.query.system ?? '') || linuxOf(navigator.userAgent);
 const onLinux = ['linux', 'ubuntu', 'debian', 'fedora', 'opensuse'].includes(system);
 
@@ -103,6 +96,11 @@ watch(() => route.hash, (hash) => {
   }
 }, { immediate: true });
 
+// Three facts about the version for the visitor's system.
+const facts = computed(() => onLinux
+  ? [sentence('pages.setup.winIntro', 2), sentence('pages.setup.linuxIntro', 1), sentence('pages.setup.linuxNote', 0)]
+  : [sentence('pages.setup.winIntro', 2), sentence('pages.setup.winNotes', 1), sentence('pages.setup.winNotes', 0)]);
+
 const linuxSteps = computed(() => chosenFile.value === 'appimage'
   ? [
       { title: text('pages.setup.appImageOpen'), body: '' },
@@ -153,13 +151,14 @@ const commandRows = computed(() => commandLine.value.commands.map(row => ({ comm
 const optionRows = computed(() => commandLine.value.options.map(row => ({ command: row.command, text: text(row.text) })));
 
 const apps = [
-  { name: 'KillerPDF', url: 'https://killerpdf.net', icon: 'kp-icon', wordmark: 'killerpdf', tag: 'pages.about.tagKillerPdf' },
-  { name: 'KillerNotes', url: 'https://killernotes.net', icon: 'kn-icon', wordmark: 'killernotes', tag: 'pages.about.tagKillerNotes' },
-  { name: 'KillerScan', url: 'https://killerscan.net', icon: 'ks-icon', wordmark: 'killerscan', tag: 'pages.about.tagKillerScan' },
-  { name: 'KillerShell', url: 'https://killershell.net', icon: 'ksh-icon', wordmark: 'killershell', tag: 'pages.about.tagKillerShell' },
-  { name: 'The Killendar', url: 'https://killendar.net', icon: 'kd-icon', wordmark: 'killendar', tag: 'pages.about.tagKillendar' },
-  { name: 'KillerBench', url: 'https://killerbench.net', icon: 'kb-icon', wordmark: 'killerbench', tag: 'pages.about.tagKillerBench' },
-  { name: 'KillerShot', url: 'https://killershot.net', icon: 'kst-icon', wordmark: 'killershot', tag: 'pages.about.tagKillerShot' },
+  { name: 'KillerPDF', url: 'https://killerpdf.net', icon: 'kp-icon.png' },
+  { name: 'KillerNotes', url: 'https://killernotes.net', icon: 'kn-icon.png' },
+  { name: 'KillerScan', url: 'https://killerscan.net', icon: 'ks-icon.png' },
+  { name: 'KillerShell', url: 'https://killershell.net', icon: 'ksh-icon.png' },
+  { name: 'The Killendar', url: 'https://killendar.net', icon: 'kd-icon.png' },
+  { name: 'KillerBench', url: 'https://killerbench.net', icon: 'kb-icon.png' },
+  { name: 'KillerShot', url: 'https://killershot.net', icon: 'kst-icon.png' },
+  { name: 'KillerMCP', url: '/mcp', icon: 'mcp.png?v=c11f3506' },
 ];
 
 const pageTitle = computed(() => `KillerSetup | ${text('metadata.setupTitle')}`);
@@ -182,7 +181,7 @@ useHead({
 
 <template>
   <main class="setup-page">
-    <section class="setup-hero">
+    <PageTop id="windows" icons-under="words">
       <div class="setup-heading">
         <img class="setup-mark" src="/brand/killersetup-icon.png?v=2e20b531" alt="" width="256" height="256">
         <h1>
@@ -190,167 +189,140 @@ useHead({
           <img class="on-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup" width="1099" height="260">
         </h1>
       </div>
-      <p class="setup-lead">
+      <p class="page-line">
         {{ text('pages.setup.lead') }}
-      </p>
-      <p class="setup-status">
-        {{ text('pages.setup.status') }}
       </p>
       <p v-if="system === 'other'" class="setup-other">
         {{ text('pages.setup.otherSystem') }}
       </p>
-    </section>
+      <a class="page-get setup-download mcp-download" :href="`${downloadUrl}#${onLinux ? linuxFile.id : 'windows'}`">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="onLinux ? 'M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM4 18h16v2H4v-2z' : 'M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z'" /></svg>
+        <span>{{ t('pages.mcp.setup.get') }}</span>
+      </a>
+      <p class="page-small">
+        {{ onLinux ? lead('pages.setup.linuxIntro') : text('pages.setup.winNeeds') }}
+      </p>
+      <p class="page-other">
+        <a v-if="onLinux" :href="`${downloadUrl}#windows`">{{ text('pages.setup.winHeading') }}</a>
+        <RouterLink v-else :to="{ query: route.query, hash: '#linux' }">
+          {{ text('pages.setup.linuxHeading') }}
+        </RouterLink>
+      </p>
+      <template #window>
+        <SetupFilm />
+      </template>
+      <template #facts>
+        <ul>
+          <li v-for="fact in facts" :key="fact">
+            {{ fact }}
+          </li>
+        </ul>
+      </template>
+      <template #icons>
+        <AppIcons id="apps" :apps="apps" :label="text('pages.setup.appsTitle')" />
+      </template>
+    </PageTop>
 
-    <PageTabs label="KillerSetup" :tabs="tabs" :initial="onLinux ? 'linux' : 'windows'">
-      <template #windows>
-        <div class="setup-body">
-          <h2>{{ text('pages.setup.winHeading') }}</h2>
-          <p>{{ lead('pages.setup.winIntro') }}</p>
-          <div class="setup-cols">
-            <div>
-              <a class="setup-download mcp-download" :href="`${downloadUrl}#windows`">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" /></svg>
-                <span>{{ t('pages.mcp.setup.get') }}</span>
-              </a>
-              <p class="setup-small">
-                {{ text('pages.setup.winNeeds') }}
-              </p>
-              <TextLines list :text="[...details('pages.setup.winIntro'), text('pages.setup.winNotes')].join(' ')" />
-            </div>
-            <ol class="setup-steps">
-              <li><strong>{{ text('pages.setup.pickTitle') }}</strong> <TextLines :text="text('pages.setup.pickBody')" /></li>
-              <li><strong>{{ text('pages.setup.whoTitle') }}</strong> <TextLines :text="text('pages.setup.whoBody')" /></li>
-              <li><strong>{{ text('pages.setup.installTitle') }}</strong> <TextLines :text="text('pages.setup.installBody')" /></li>
-            </ol>
+    <div class="setup-two">
+      <section id="linux" aria-labelledby="setup-linux-title">
+        <h2 id="setup-linux-title">
+          {{ text('pages.setup.linuxHeading') }}
+        </h2>
+        <p>{{ lead('pages.setup.linuxIntro') }}</p>
+        <div class="setup-switch setup-files" role="radiogroup" aria-labelledby="setup-linux-title">
+          <label v-for="item in linuxFiles" :id="item.id" :key="item.id">
+            <input v-model="chosenFile" type="radio" name="setup-file" :value="item.id">
+            <b><bdi dir="ltr">{{ item.file }}</bdi></b>
+            <small>{{ item.systems || text('pages.setup.appImageFor') }}</small>
+            <small v-if="isLikely(item.systems)" class="setup-likely">{{ text('pages.setup.likely') }}</small>
+          </label>
+        </div>
+        <a class="setup-download setup-quiet" :href="`${downloadUrl}#${linuxFile.id}`">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM4 18h16v2H4v-2z" /></svg>
+          <span>{{ t('pages.mcp.setup.get') }}</span>
+        </a>
+        <p class="setup-small">
+          <bdi dir="ltr">{{ linuxFile.name }}</bdi>
+        </p>
+        <TextLines list :text="[...details('pages.setup.linuxIntro'), text('pages.setup.linuxNote')].join(' ')" />
+        <ol class="setup-steps">
+          <li v-for="step in linuxSteps" :key="step.title">
+            <strong>{{ step.title }}</strong> <TextLines v-if="step.body" :text="step.body" />
+          </li>
+        </ol>
+        <h3>{{ text(linuxFile.id === 'appimage' ? 'pages.setup.appImageTitle' : 'pages.setup.folderTitle') }}</h3>
+        <CommandRows :rows="linuxFile.install" />
+        <p v-if="linuxFile.id === 'rpm'" class="setup-exact">
+          <TextLines :text="text('pages.setup.unsignedNote')" />
+        </p>
+        <details v-if="linuxFile.source.length" class="setup-more">
+          <summary>{{ text('pages.setup.sourceTitle') }}</summary>
+          <p><TextLines :text="text('pages.setup.sourceBody')" /></p>
+          <CommandRows :rows="linuxFile.source" />
+        </details>
+      </section>
+
+      <section id="command-line" aria-labelledby="setup-cli-title">
+        <h2 id="setup-cli-title">
+          {{ text('pages.setup.cliHeading') }}
+        </h2>
+        <p>{{ lead('pages.setup.cliIntro') }}</p>
+        <CommandRows :rows="commandRows">
+          <div class="setup-switch" role="radiogroup" aria-labelledby="setup-cli-title">
+            <label v-for="(_, name) in commandLines" :key="name">
+              <input v-model="chosenSystem" type="radio" name="setup-system" :value="name">
+              <b>{{ name }}</b>
+            </label>
           </div>
-        </div>
-      </template>
-
-      <template #linux>
-        <div class="setup-body">
-          <h2>{{ text('pages.setup.linuxHeading') }}</h2>
-          <p>{{ lead('pages.setup.linuxIntro') }}</p>
-          <div class="setup-cols">
-            <div>
-              <div class="setup-switch setup-files" role="radiogroup" aria-labelledby="tab-linux">
-                <label v-for="item in linuxFiles" :id="item.id" :key="item.id">
-                  <input v-model="chosenFile" type="radio" name="setup-file" :value="item.id">
-                  <b><bdi dir="ltr">{{ item.file }}</bdi></b>
-                  <small>{{ item.systems || text('pages.setup.appImageFor') }}</small>
-                  <small v-if="isLikely(item.systems)" class="setup-likely">{{ text('pages.setup.likely') }}</small>
-                </label>
-              </div>
-              <a class="setup-download mcp-download" :href="`${downloadUrl}#${linuxFile.id}`">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM4 18h16v2H4v-2z" /></svg>
-                <span>{{ t('pages.mcp.setup.get') }}</span>
-              </a>
-              <p class="setup-small">
-                <bdi dir="ltr">{{ linuxFile.name }}</bdi>
-              </p>
-              <TextLines list :text="[...details('pages.setup.linuxIntro'), text('pages.setup.linuxNote')].join(' ')" />
-            </div>
-            <ol class="setup-steps">
-              <li v-for="step in linuxSteps" :key="step.title">
-                <strong>{{ step.title }}</strong> <TextLines v-if="step.body" :text="step.body" />
-              </li>
-            </ol>
-          </div>
-          <h3>{{ text(linuxFile.id === 'appimage' ? 'pages.setup.appImageTitle' : 'pages.setup.folderTitle') }}</h3>
-          <CommandRows :rows="linuxFile.install" />
-          <p v-if="linuxFile.id === 'rpm'" class="setup-exact">
-            <TextLines :text="text('pages.setup.unsignedNote')" />
-          </p>
-          <details v-if="linuxFile.source.length" class="setup-more">
-            <summary>{{ text('pages.setup.sourceTitle') }}</summary>
-            <p><TextLines :text="text('pages.setup.sourceBody')" /></p>
-            <CommandRows :rows="linuxFile.source" />
-          </details>
-        </div>
-      </template>
-
-      <template #command-line>
-        <div class="setup-body">
-          <h2>{{ text('pages.setup.cliHeading') }}</h2>
-          <p>{{ lead('pages.setup.cliIntro') }}</p>
-          <CommandRows :rows="commandRows">
-            <div class="setup-switch" role="radiogroup" aria-labelledby="tab-command-line">
-              <label v-for="(_, name) in commandLines" :key="name">
-                <input v-model="chosenSystem" type="radio" name="setup-system" :value="name">
-                <b>{{ name }}</b>
-              </label>
-            </div>
-          </CommandRows>
-          <TextLines class="setup-exact" list :text="[text(commandLine.note), ...details('pages.setup.cliIntro')].join(' ')" />
-          <h3>{{ text('pages.setup.cliOptions') }}</h3>
-          <CommandRows :rows="optionRows" />
-        </div>
-      </template>
-
-      <template #apps>
-        <div class="setup-body setup-apps">
-          <a v-for="app in apps" :key="app.name" class="setup-app" :href="app.url" target="_blank" rel="noopener">
-            <img class="setup-app-icon" :src="`/brand/${app.icon}.png`" alt="" width="66" height="66">
-            <span class="setup-app-body">
-              <img class="setup-app-wordmark on-dark" :src="`/brand/${app.wordmark}-wordmark-dark.png`" :alt="app.name">
-              <img class="setup-app-wordmark on-light" :src="`/brand/${app.wordmark}-wordmark-light.png`" :alt="app.name">
-              <span class="setup-app-tag">{{ t(app.tag) }}</span>
-            </span>
-          </a>
-          <RouterLink class="setup-app" to="/mcp">
-            <img class="setup-app-icon" src="/brand/mcp.png?v=c11f3506" alt="" width="66" height="66">
-            <span class="setup-app-body">
-              <span class="setup-app-name">Killer<span class="on-marker">MCP</span></span>
-              <span class="setup-app-tag">{{ text('pages.setup.tagKillerMcp') }}</span>
-            </span>
-          </RouterLink>
-        </div>
-      </template>
-    </PageTabs>
-
-    <SetupFilm />
+        </CommandRows>
+        <TextLines class="setup-exact" list :text="[text(commandLine.note), ...details('pages.setup.cliIntro')].join(' ')" />
+        <h3>{{ text('pages.setup.cliOptions') }}</h3>
+        <CommandRows :rows="optionRows" />
+      </section>
+    </div>
   </main>
 </template>
 
 <style scoped>
-/* The header card, buttons and steps are the MCP page's. */
-.setup-page { display: flex; flex-direction: column; gap: 20px; width: min(100%, 1360px); margin: 0 auto; padding: 14px 0 32px; font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
-.setup-hero { padding: 22px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 6px; background: var(--kt-grain-img, url('/grain-a12.png')) 0 0 / 256px 256px repeat, var(--kt-modal, #0a0a0a); text-align: center; }
-.setup-heading { display: flex; align-items: center; justify-content: center; gap: .24em; font-size: clamp(34px, calc(5vw / var(--ui-scale)), 58px); direction: ltr; }
+.setup-page { width: min(100%, 1420px); margin: 0 auto; padding: 24px 0 40px; font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+.setup-page a { color: var(--kt-accent); }
+.setup-heading { display: flex; align-items: center; gap: .16em; margin-top: -10px; font-size: clamp(34px, calc(3.4vw / var(--ui-scale)), 64px); direction: ltr; }
 .setup-mark { flex: none; width: 1.62em; height: 1.62em; object-fit: contain; }
 /* The art has empty room under the ink, which the margin takes back. */
 h1 { flex: 0 1 7.6em; min-width: 0; margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
 h1 img { width: 100%; height: auto; }
 h1 .on-light, html:not(.dark) h1 .on-dark { display: none; }
 html:not(.dark) h1 .on-light { display: inline; }
+/* The name reads left to right everywhere, and stands on the side where the words start. */
+:global(html[dir='rtl'] .setup-heading) { justify-content: flex-end; }
 h2 { margin: 0 0 8px; color: var(--kt-accent); font-family: var(--kt-font-page-title); font-size: 24px; font-weight: normal; }
 h3 { margin: 18px 0 6px; color: var(--kt-text, #fff); font-size: 13px; font-weight: 700; }
 html:not(.dark) h3 { color: var(--kt-text, #111); }
-p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, .85); }
-html:not(.dark) p { color: rgba(0, 0, 0, .82); }
-.setup-lead { max-width: 640px; margin: 16px auto 10px; font-size: 16px; }
-.setup-page .setup-status { margin: 0; color: var(--kt-accent); font-size: 15px; }
-.setup-page .setup-other { width: fit-content; max-width: 640px; margin: 14px auto 0; padding: 10px 16px; border: 1px solid var(--kt-accent); border-radius: 6px; font-size: 14px; }
-.setup-page .setup-small { color: var(--kt-rail-text, #9a9a9a); font-size: 12px; }
+.setup-two p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, .85); }
+html:not(.dark) .setup-two p { color: rgba(0, 0, 0, .82); }
+.setup-other { width: fit-content; margin: 0 0 16px; padding: 10px 16px; border: 1px solid var(--kt-accent); border-radius: 6px; font-size: 14px; line-height: 1.5; }
+.setup-two .setup-small { color: var(--kt-rail-text, #9a9a9a); font-size: 12px; }
 /* The font joins two dashes into one sign. Here each is shown as it has to be typed. */
 .setup-exact { font-variant-ligatures: no-contextual; }
 
-.setup-body { padding: 22px 0; }
-.setup-body > :last-child, .setup-body > .setup-cols p:last-child { margin-bottom: 0; }
-.setup-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; align-items: start; }
-.setup-steps { display: grid; gap: 10px; margin: 0; padding: 0; padding-inline-start: 32px; border-inline-start: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); list-style: none; counter-reset: step; }
+.setup-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); }
+.setup-two > section { min-width: 0; scroll-margin-top: 12px; }
+.setup-two > section > :last-child { margin-bottom: 0; }
+.setup-steps { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: step; }
 .setup-steps li { position: relative; padding-inline-start: 24px; font-size: 13px; line-height: 1.6; }
 .setup-steps li::before { counter-increment: step; content: counter(step) "."; position: absolute; inset-inline-start: 0; color: var(--kt-accent); }
 
-.setup-download { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; margin: 2px 0 8px; padding: 7px 14px; border-radius: 4px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a) !important; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; transition: filter .15s; }
-.setup-download svg { flex: none; width: 15px; height: 15px; fill: currentColor; }
-.setup-download:hover, .setup-download:focus-visible { filter: brightness(1.18); }
+.setup-download { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; border-radius: 4px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a) !important; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; transition: filter .15s; }
+.setup-download svg { flex: none; width: 1.05em; height: 1.05em; fill: currentColor; }
+.setup-download:hover, .setup-download:focus-visible { filter: brightness(1.18); text-decoration: none; }
 .setup-download:active { filter: brightness(.92); }
 .setup-download:focus-visible { outline: 2px solid var(--kt-text, #fff); outline-offset: 3px; }
 html:not(.dark) .setup-download:focus-visible { outline-color: var(--kt-text, #111); }
+.setup-quiet { margin: 2px 0 8px; padding: 7px 14px; border: 1px solid var(--kt-accent); background: transparent; color: var(--kt-accent) !important; }
 
 /* A choice in a line of text: the chosen word is underlined. */
 .setup-switch { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 13px; line-height: 1.5; }
-.setup-switch label { position: relative; padding: 2px 0; border-bottom: 2px solid transparent; color: var(--kt-rail-text, #9a9a9a); cursor: pointer; }
+.setup-switch label { position: relative; padding: 2px 0; border-bottom: 2px solid transparent; color: var(--kt-rail-text, #9a9a9a); cursor: pointer; scroll-margin-top: 90px; }
 /* The browser's own circle lies over the words, unseen. */
 .setup-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .setup-switch b { font-weight: inherit; }
@@ -369,33 +341,15 @@ html:not(.dark) .setup-switch label:hover, html:not(.dark) .setup-switch label:h
 .setup-more summary:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
 .setup-more p { margin-top: 10px; }
 
-.setup-apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
-.setup-app { display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 6px; color: inherit; text-decoration: none; transition: background .15s; }
-.setup-app:hover { background: color-mix(in srgb, var(--kt-accent) 10%, transparent); text-decoration: none; }
-.setup-app:focus-visible { outline: 2px solid var(--kt-accent); }
-.setup-app-icon { flex: none; width: 66px; height: 66px; object-fit: contain; }
-.setup-app-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; min-width: 0; }
-.setup-app-wordmark { display: block; width: auto; max-width: 100%; height: auto; max-height: 50px; margin: -1px 0 -3px; }
-.setup-app-wordmark.on-light, html:not(.dark) .setup-app-wordmark.on-dark { display: none; }
-html:not(.dark) .setup-app-wordmark.on-light { display: block; }
-.setup-app-name { display: inline-block; direction: ltr; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-size: 31px; line-height: 44px; white-space: nowrap; }
-.setup-app-name span { color: #ff2bbd; font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; }
-html:not(.dark) .setup-app-name { color: var(--kt-text, #111); }
-html[data-kt-theme='light'] .setup-app-name { isolation: isolate; }
-html[data-kt-theme='light'] .setup-app-name span { --accent: #ff7ad0; padding: 0 2px; color: #24231c; isolation: auto; }
-.setup-app-tag { color: var(--kt-rail-text, #9a9a9a); font-size: 12.5px; }
-
+@media (max-width: 1099px) {
+  .setup-two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
 @media (max-width: 892px) {
-  .setup-cols { grid-template-columns: minmax(0, 1fr); }
-  .setup-steps { margin-top: 8px; padding: 16px 0 0; border-top: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); border-inline-start: 0; }
+  .setup-heading { font-size: clamp(34px, 11vw, 54px); }
 }
 @media (max-width: 720px) {
-  .setup-hero { padding: 20px 16px; }
-  .setup-body { padding: 16px 0; }
-  .setup-apps { grid-template-columns: minmax(0, 1fr); }
+  .setup-page { padding: 14px 0 32px; }
   .setup-switch label { padding-block: 8px; }
   .setup-files { flex-direction: column; align-items: flex-start; }
-  .setup-app-wordmark { max-height: 42px; }
-  .setup-app-name { font-size: 26px; line-height: 38px; }
 }
 </style>
