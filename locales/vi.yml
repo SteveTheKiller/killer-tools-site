@@ -455,6 +455,7 @@ tools:
       copiedTitle: ✓ đã sao chép
       vendorInfoTitle: Thông tin nhà sản xuất
       unknownVendor: Không rõ nhà sản xuất cho địa chỉ này
+      privateAddress: "Đây là địa chỉ riêng tư, thường là địa chỉ ngẫu nhiên mà điện thoại hoặc máy tính dùng cho Wi-Fi. Địa chỉ này không có nhà sản xuất đã đăng ký."
   lorem-ipsum-generator:
     title: Máy tạo văn bản Lorem ipsum
     description: 'Tạo văn bản lorem ipsum giữ chỗ cho bản mẫu và công việc thiết kế.'

@@ -456,6 +456,7 @@ tools:
       copiedTitle: ✓ kopiert
       vendorInfoTitle: Herstellerinfos
       unknownVendor: Hersteller für diese Adresse unbekannt
+      privateAddress: "Das ist eine private Adresse, oft eine zufällige, die ein Telefon oder Computer für WLAN verwendet. Sie hat keinen eingetragenen Hersteller."
   lorem-ipsum-generator:
     title: Lorem Ipsum Generator
     description: 'Generiere Platzhaltertext (Lorem Ipsum) für Mockups und Designarbeiten.'

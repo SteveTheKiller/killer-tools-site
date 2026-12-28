@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ zkopírováno
       vendorInfoTitle: Informace o výrobci
       unknownVendor: Výrobce pro tuto adresu není znám
+      privateAddress: "Toto je soukromá adresa, často náhodná, kterou telefon nebo počítač používá pro Wi-Fi. Nemá registrovaného výrobce."
   lorem-ipsum-generator:
     title: Generátor lorem ipsum
     description: Generujte zástupný text lorem ipsum pro makety a grafickou práci.

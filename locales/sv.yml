@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ kopierat
       vendorInfoTitle: Tillverkarinfo
       unknownVendor: Okänd tillverkare för den här adressen
+      privateAddress: "Det här är en privat adress, ofta en slumpmässig som en telefon eller dator använder för Wi-Fi. Den har ingen registrerad tillverkare."
   lorem-ipsum-generator:
     title: Lorem ipsum-generator
     description: Generera lorem ipsum-platshållartext för skisser och designarbete.

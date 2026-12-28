@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ کاپی ہو گیا
       vendorInfoTitle: وینڈر کی معلومات
       unknownVendor: اس ایڈریس کا وینڈر نامعلوم ہے
+      privateAddress: "یہ ایک نجی ایڈریس ہے، اکثر بے ترتیب، جسے فون یا کمپیوٹر Wi-Fi کے لیے استعمال کرتا ہے۔ اس کا کوئی رجسٹرڈ وینڈر نہیں۔"
   lorem-ipsum-generator:
     title: Lorem ipsum جنریٹر
     description: موک اپس اور ڈیزائن کے کام کے لیے پلیس ہولڈر lorem ipsum متن بنائیں۔

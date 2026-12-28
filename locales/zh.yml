@@ -451,6 +451,7 @@ tools:
       copiedTitle: ✓ 已复制
       vendorInfoTitle: 厂商信息
       unknownVendor: 此地址的厂商未知
+      privateAddress: "这是私有地址，通常是手机或电脑用于 Wi-Fi 的随机地址，没有注册的厂商。"
   lorem-ipsum-generator:
     title: Lorem ipsum生成器
     description: '生成用于样稿和设计工作的 Lorem ipsum 占位文本。'

@@ -695,6 +695,7 @@ tools:
       copiedTitle: ✓ تم النسخ
       vendorInfoTitle: معلومات المورّد
       unknownVendor: مورّد غير معروف لهذا العنوان
+      privateAddress: "هذا عنوان خاص، وغالبًا ما يكون عشوائيًا يستخدمه هاتف أو كمبيوتر لشبكة Wi-Fi. ليس له مورّد مسجّل."
   lorem-ipsum-generator:
     title: مولد Lorem ipsum
     description: أنشئ نص lorem ipsum النائب للنماذج الأولية وأعمال التصميم.

@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ kopyalandı
       vendorInfoTitle: Üretici Bilgisi
       unknownVendor: Bu adres için üretici bilinmiyor
+      privateAddress: "Bu özel bir adres, çoğu zaman bir telefonun veya bilgisayarın Wi-Fi için kullandığı rastgele bir adres. Kayıtlı bir üreticisi yok."
   lorem-ipsum-generator:
     title: Lorem ipsum oluşturucu
     description: Maketler ve tasarım işleri için lorem ipsum yer tutucu metni oluştur.

@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ másolva
       vendorInfoTitle: Gyártói adatok
       unknownVendor: Ismeretlen gyártó ehhez a címhez
+      privateAddress: "Ez egy privát cím, gyakran véletlenszerű, amelyet egy telefon vagy számítógép Wi-Fi-hez használ. Nincs bejegyzett gyártója."
   lorem-ipsum-generator:
     title: Lorem ipsum generátor
     description: Lorem ipsum helyőrző szöveg generálása látványtervekhez és grafikai munkához.

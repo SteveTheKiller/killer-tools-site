@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ skopiowano
       vendorInfoTitle: Informacje o producencie
       unknownVendor: Nieznany producent dla tego adresu
+      privateAddress: "To adres prywatny, często losowy, którego telefon lub komputer używa do Wi-Fi. Nie ma zarejestrowanego producenta."
   lorem-ipsum-generator:
     title: Generator lorem ipsum
     description: Generuj tekst zastępczy lorem ipsum do makiet i prac projektowych.

@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ 복사됨
       vendorInfoTitle: 공급업체 정보
       unknownVendor: 이 주소의 공급업체를 알 수 없습니다
+      privateAddress: "개인 주소입니다. 대개 휴대폰이나 컴퓨터가 Wi-Fi에 쓰는 무작위 주소이며, 등록된 공급업체가 없습니다."
   lorem-ipsum-generator:
     title: Lorem ipsum 생성기
     description: 목업과 디자인 작업에 쓸 lorem ipsum 더미 텍스트를 생성합니다.

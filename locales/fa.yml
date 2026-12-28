@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ کپی شد
       vendorInfoTitle: اطلاعات فروشنده
       unknownVendor: فروشنده این آدرس ناشناخته است
+      privateAddress: "این یک آدرس خصوصی است، اغلب آدرسی تصادفی که گوشی یا رایانه برای Wi-Fi به کار می‌برد. فروشنده ثبت‌شده‌ای ندارد."
   lorem-ipsum-generator:
     title: تولیدکننده lorem ipsum
     description: متن جایگزین lorem ipsum را برای طرح‌های اولیه و کارهای طراحی تولید کنید.

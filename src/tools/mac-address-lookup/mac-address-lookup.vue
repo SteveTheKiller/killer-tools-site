@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import db from 'oui-data';
-import { macAddressValidationRules } from '@/utils/macAddress';
+import { isPrivateMacAddress, macAddressValidationRules } from '@/utils/macAddress';
 
 const { t } = useI18n();
 
@@ -61,7 +61,7 @@ async function copyVendor() {
         </div>
       </template>
       <div v-else class="kt-row mac-row">
-        <code class="kt-fallback">{{ t('tools.mac-address-lookup.ui.unknownVendor') }}</code>
+        <code class="kt-fallback">{{ t(isPrivateMacAddress(macAddress) ? 'tools.mac-address-lookup.ui.privateAddress' : 'tools.mac-address-lookup.ui.unknownVendor') }}</code>
       </div>
     </div>
   </div>

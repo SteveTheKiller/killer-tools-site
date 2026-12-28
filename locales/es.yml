@@ -701,6 +701,7 @@ tools:
       copiedTitle: ✓ copiado
       vendorInfoTitle: Información del fabricante
       unknownVendor: Fabricante desconocido para esta dirección
+      privateAddress: "Es una dirección privada, a menudo aleatoria, que un teléfono u ordenador usa para la Wi-Fi. No tiene fabricante registrado."
     title: Búsqueda de dirección MAC
     description: Encuentra el proveedor y fabricante de un dispositivo a partir de su dirección MAC.
   markdown-to-html:

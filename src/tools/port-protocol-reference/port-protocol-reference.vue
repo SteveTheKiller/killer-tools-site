@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useDataI18n } from '@/composable/dataI18n';
+import { codeRank, codesFirst } from '@/utils/codesFirst';
 import { portCategories } from './port-protocol-reference.constants';
 
 const { t } = useI18n();
@@ -20,7 +21,7 @@ function copyValue(value: string) {
 
 const filtered = computed(() => {
   const q = search.value.toLowerCase().trim();
-  return portCategories
+  const groups = portCategories
     .map(({ category, ports }) => ({
       category,
       ports: ports.filter((p) => {
@@ -44,6 +45,13 @@ const filtered = computed(() => {
       }),
     }))
     .filter(({ ports }) => ports.length > 0);
+  if (!q) {
+    return groups;
+  }
+  // The port with that number first in its group, and the group that has it above the others.
+  return groups
+    .map(({ category, ports }) => ({ category, ports: codesFirst(ports, q, ({ port }) => [port]) }))
+    .sort((a, b) => codeRank(q, [a.ports[0].port]) - codeRank(q, [b.ports[0].port]));
 });
 
 const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.ports.length, 0));

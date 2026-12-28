@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ কপি হয়েছে
       vendorInfoTitle: ভেন্ডর তথ্য
       unknownVendor: এই অ্যাড্রেসের জন্য ভেন্ডর অজানা
+      privateAddress: "এটি একটি ব্যক্তিগত অ্যাড্রেস, প্রায়ই ফোন বা কম্পিউটার Wi-Fi-এর জন্য এলোমেলোভাবে বানায়। এর কোনো নিবন্ধিত ভেন্ডর নেই।"
   lorem-ipsum-generator:
     title: Lorem ipsum জেনারেটর
     description: মকআপ ও ডিজাইনের কাজের জন্য lorem ipsum প্লেসহোল্ডার টেক্সট তৈরি করুন।

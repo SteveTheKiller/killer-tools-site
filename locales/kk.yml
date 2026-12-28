@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ көшірілді
       vendorInfoTitle: Өндіруші туралы ақпарат
       unknownVendor: Бұл мекенжай үшін өндіруші белгісіз
+      privateAddress: "Бұл жеке мекенжай, көбіне телефон не компьютер Wi-Fi үшін қолданатын кездейсоқ мекенжай. Оның тіркелген өндірушісі жоқ."
   lorem-ipsum-generator:
     title: Lorem ipsum генераторы
     description: Макеттер мен дизайн жұмысына арналған lorem ipsum толтырғыш мәтінін жасаңыз.

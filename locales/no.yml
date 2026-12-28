@@ -455,6 +455,7 @@ tools:
       copiedTitle: ✓ kopiert
       vendorInfoTitle: Leverandørinfo
       unknownVendor: Ukjent leverandør for denne adressen
+      privateAddress: "Dette er en privat adresse, ofte en tilfeldig en som en telefon eller datamaskin bruker til Wi-Fi. Den har ingen registrert leverandør."
   lorem-ipsum-generator:
     title: Lorem ipsum-generator
     description: 'Generer plassholdertekst med lorem ipsum til mockuper og designarbeid.'

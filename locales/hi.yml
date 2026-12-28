@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ कॉपी हो गया
       vendorInfoTitle: विक्रेता की जानकारी
       unknownVendor: इस एड्रेस के लिए विक्रेता अज्ञात है
+      privateAddress: "यह एक निजी एड्रेस है, अक्सर रैंडम, जिसे फ़ोन या कंप्यूटर Wi-Fi के लिए इस्तेमाल करता है। इसका कोई पंजीकृत विक्रेता नहीं है।"
   lorem-ipsum-generator:
     title: Lorem ipsum जनरेटर
     description: मॉकअप और डिज़ाइन कार्य के लिए प्लेसहोल्डर lorem ipsum टेक्स्ट बनाएँ।

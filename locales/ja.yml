@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ コピー済み
       vendorInfoTitle: ベンダー情報
       unknownVendor: このアドレスのベンダーは不明です
+      privateAddress: "これはプライベートアドレスです。多くの場合、スマートフォンやコンピューターが Wi-Fi 用に使うランダムなアドレスで、登録されたベンダーはありません。"
   lorem-ipsum-generator:
     title: Lorem ipsum生成
     description: モックアップやデザイン作業用のプレースホルダーテキスト（lorem ipsum）を生成します。

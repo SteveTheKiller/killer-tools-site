@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ tersalin
       vendorInfoTitle: Info Vendor
       unknownVendor: Vendor tidak dikenal untuk alamat ini
+      privateAddress: "Ini alamat pribadi, sering kali acak, yang dipakai ponsel atau komputer untuk Wi-Fi. Alamat ini tidak punya vendor terdaftar."
   lorem-ipsum-generator:
     title: Generator lorem ipsum
     description: Buat teks placeholder lorem ipsum untuk mockup dan pekerjaan desain.

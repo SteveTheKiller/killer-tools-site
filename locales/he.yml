@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ הועתק
       vendorInfoTitle: פרטי יצרן
       unknownVendor: יצרן לא ידוע לכתובת הזו
+      privateAddress: "זו כתובת פרטית, לרוב אקראית, שטלפון או מחשב משתמש בה ל-Wi-Fi. אין לה יצרן רשום."
   lorem-ipsum-generator:
     title: מחולל Lorem ipsum
     description: יצירת טקסט מציין מקום מסוג lorem ipsum לדוגמאות ולעבודות עיצוב.

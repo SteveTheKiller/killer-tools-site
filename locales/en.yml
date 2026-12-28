@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ copied
       vendorInfoTitle: Vendor Info
       unknownVendor: Unknown vendor for this address
+      privateAddress: "This is a private address, often a random one that a phone or computer uses for Wi-Fi. It has no registered vendor."
   lorem-ipsum-generator:
     title: Lorem ipsum generator
     description: Generate placeholder lorem ipsum text for mockups and design work.

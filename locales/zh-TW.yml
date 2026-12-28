@@ -694,6 +694,7 @@ tools:
       copiedTitle: ✓ 已複製
       vendorInfoTitle: 廠商資訊
       unknownVendor: 此位址的廠商未知
+      privateAddress: "這是私人位址，通常是手機或電腦用於 Wi-Fi 的隨機位址，沒有註冊的廠商。"
   lorem-ipsum-generator:
     title: Lorem ipsum 產生器
     description: 為模型稿與設計工作產生 lorem ipsum 假文。
