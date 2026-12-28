@@ -1,0 +1,67 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { flushPromises, mount } from '@vue/test-utils';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { createI18n } from 'vue-i18n';
+import { createMemoryHistory, createRouter } from 'vue-router';
+import { parse } from 'yaml';
+import { sentences } from '@/utils/sentences';
+import Mcp from './Mcp.vue';
+
+vi.mock('@unhead/vue', () => ({ useHead: () => {} }));
+vi.mock('@/composable/copy', () => ({ useCopy: () => ({ copy: () => {} }) }));
+// Outside a browser, the pictures in public can't be loaded.
+vi.mock('/brand/mcp.png?v=c11f3506', () => ({ default: '' }));
+vi.mock('/brand/killermcp-setup.webp', () => ({ default: '' }));
+
+const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
+const FEDORA = 'Mozilla/5.0 (X11; Fedora; Linux x86_64; rv:150.0) Gecko/20100101 Firefox/150.0';
+const LINUX = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36';
+const scrolledTo: string[] = [];
+
+async function open(address: string, agent = WINDOWS) {
+  vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(agent);
+  const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/setup', component: {} }, { path: '/mcp', component: {} }] });
+  await router.push(address);
+  const page = mount(Mcp, {
+    attachTo: document.body,
+    global: { plugins: [router, createI18n({ legacy: false, locale: 'en', missingWarn: false, fallbackWarn: false })] },
+  });
+  await flushPromises();
+  return page;
+}
+
+describe('mcp page', () => {
+  beforeEach(() => {
+    document.body.innerHTML = '';
+    scrolledTo.length = 0;
+    vi.stubGlobal('fetch', async () => ({ ok: false }));
+    Element.prototype.scrollIntoView = function () {
+      scrolledTo.push(this.id);
+    };
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    [WINDOWS, 'KillerSetup-KillerMCP.exe'],
+    [LINUX, 'KillerSetup-linux-amd64.deb'],
+    [FEDORA, 'KillerSetup-linux-x86_64.rpm'],
+  ])('offers the file for %s', async (agent, file) => {
+    expect((await open('/mcp', agent)).find('.page-get').attributes('href')).toMatch(new RegExp(`/${file}$`));
+  });
+
+  // People have links to these, from the time when the page had tabs.
+  it.each(['install', 'windows', 'linux', 'hosted', 'connections', 'tools', 'apps', 'privacy', 'data', 'limits', 'architecture', 'discovery', 'processes'])('goes to #%s when the address names it', async (id) => {
+    await open(`/mcp#${id}`);
+    expect(scrolledTo).toEqual([id]);
+  });
+
+  // The top of the page uses the first sentence of longer texts.
+  it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('has the first sentences in %s', (file) => {
+    const { mcp } = parse(readFileSync(`locales/${file}`, 'utf8')).pages;
+    const count = (text: string) => sentences(text, file.slice(0, -4)).length;
+    expect([mcp.description, mcp.data.local, mcp.cov.installedBody, mcp.setup.linuxIntro].map(count)).toEqual([2, 2, 3, 2]);
+  });
+});
