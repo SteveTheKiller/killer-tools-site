@@ -1,7 +1,9 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { flushPromises, mount } from '@vue/test-utils';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
 import { createMemoryHistory, createRouter } from 'vue-router';
+import { parse } from 'yaml';
 import PageTabs from './PageTabs.vue';
 
 const scrolledTo = vi.fn();
@@ -30,7 +32,6 @@ describe('page tabs', () => {
     Element.prototype.scrollIntoView = function () {
       scrolledTo(this.id);
     };
-    Element.prototype.scrollBy = () => {};
   });
 
   it('opens the first tab, or the one the page asks for', async () => {
@@ -82,5 +83,43 @@ describe('page tabs', () => {
     const { wrapper } = await open('/page');
     await wrapper.find('[role=tablist]').trigger('keydown', { key: 'ArrowRight', altKey: true });
     expect(openTab(wrapper)).toEqual(['First']);
+  });
+
+  describe('on a narrow page', () => {
+    const size = (name: 'clientWidth' | 'offsetWidth', value: number) => vi.spyOn(HTMLElement.prototype, name, 'get').mockReturnValue(value);
+    const rows = (page: Page) => page.findAll('[role=tab]').map(tab => tab.classes().includes('upper') ? 'upper' : 'lower');
+    afterEach(() => {
+      vi.restoreAllMocks();
+    });
+
+    it('keeps one row while all tabs fit', async () => {
+      size('offsetWidth', 100);
+      size('clientWidth', 300);
+      const { wrapper } = await open('/page');
+      expect(wrapper.find('[role=tablist]').classes()).not.toContain('two-rows');
+      expect(rows(wrapper)).toEqual(['lower', 'lower', 'lower']);
+    });
+
+    it('takes two rows when they do not fit, with the open tab in the one on the pane', async () => {
+      size('offsetWidth', 100);
+      size('clientWidth', 299);
+      const { wrapper } = await open('/page');
+      expect(wrapper.find('[role=tablist]').classes()).toContain('two-rows');
+      expect(rows(wrapper)).toEqual(['lower', 'lower', 'upper']);
+      await wrapper.findAll('[role=tab]')[2].trigger('click');
+      await flushPromises();
+      expect(rows(wrapper)).toEqual(['upper', 'upper', 'lower']);
+      expect(wrapper.findAll('[role=tab]').map(tab => tab.text())).toEqual(['First', 'Second', 'Third']);
+    });
+
+    // A 320 px phone leaves 282 px for two columns. Labels break between words only, so the longest words decide.
+    // At 13 px a letter takes about 8 px, and a Chinese, Japanese, or Korean one about 14.
+    it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('has room for the longest words of both pages on a 320 px phone: %s', (file) => {
+      const { setup, mcp } = parse(readFileSync(`locales/${file}`, 'utf8')).pages;
+      const width = (word: string) => [...word].reduce((sum, letter) => sum + (/[\u3000-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(letter) ? 14 : 8), 0);
+      const column = (...labels: string[]) => 18 + Math.max(...labels.flatMap(label => label.split(/[\s\u200B]+/)).map(width));
+      expect(column('Windows', setup.cliTitle) + column('Linux', setup.appsTitle)).toBeLessThanOrEqual(282);
+      expect(column(mcp.tabs.install, mcp.tabs.privacy) + column(mcp.tabs.tools, mcp.tabs.architecture)).toBeLessThanOrEqual(282);
+    });
   });
 });
