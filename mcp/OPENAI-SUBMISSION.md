@@ -19,8 +19,8 @@ The Killer Tools directory listing describes the hosted connection's actual capa
 From `mcp`, run `pnpm typecheck` and `pnpm coverage`. Start `pnpm exec wrangler dev --port 8792 --local` in a separate terminal. Then run:
 
 ```powershell
-node scripts/review-plugin.mjs C:\Users\steve\code\tmp\killermcp-review-local.json
-python scripts/build-openai-plugin.py C:\Users\steve\scratch\openai-submission\killer-tools-openai-0.5.0.zip
+node scripts/review-plugin.mjs "$env:TEMP\killermcp-review-local.json"
+python scripts/build-openai-plugin.py "$env:TEMP\killer-tools-openai-0.5.0.zip"
 pnpm exec wrangler deploy --dry-run
 ```
 
