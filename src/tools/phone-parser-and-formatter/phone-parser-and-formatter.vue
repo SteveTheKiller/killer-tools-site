@@ -99,8 +99,7 @@ async function copyValue(key: string, value: string) {
         <label class="ph-input-label">{{ t('tools.phone-parser-and-formatter.ui.phoneNumber') }}</label>
         <c-input-text
           v-model:value="rawPhone"
-          :validation-status="validation.isValid ? undefined : 'error'"
-          :validation-message="validation.message"
+          :validation="validation"
           placeholder="+1 800 555 0199"
           raw-text
           autofocus
@@ -194,16 +193,6 @@ async function copyValue(key: string, value: string) {
 
 .ph-input::placeholder {
   color: rgba(255, 255, 255, 0.2);
-}
-
-.ph-input-error {
-  color: #e05555;
-}
-
-.ph-error-msg {
-  font-size: 0.67rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: #e05555;
 }
 
 .ph-empty-state {

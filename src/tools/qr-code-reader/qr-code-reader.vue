@@ -151,7 +151,7 @@ onBeforeUnmount(() => {
       {{ t('tools.qrcode-reader.reading') }}
     </p>
     <p v-if="status === 'error'" role="alert">
-      {{ t('tools.qrcode-reader.error') }}
+      <ErrorText>{{ t('tools.qrcode-reader.error') }}</ErrorText>
     </p>
     <p v-if="status === 'done' && !codes.length" role="status">
       {{ t('tools.qrcode-reader.none') }}

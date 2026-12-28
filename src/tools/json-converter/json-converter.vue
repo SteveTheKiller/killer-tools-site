@@ -68,9 +68,9 @@ function copyOutput() {
           raw-text
           font-mono
         />
-        <div v-if="!isValid" class="mt-1 text-xs" style="color: var(--error-color, #e03131);">
+        <ErrorText v-if="!isValid" class="mt-1">
           {{ t('tools.json-converter.ui.invalidJson') }}
-        </div>
+        </ErrorText>
       </div>
 
       <div>

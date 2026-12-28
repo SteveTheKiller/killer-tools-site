@@ -74,9 +74,9 @@ watch(jsonValue, (val) => {
           raw-text
           font-mono
         />
-        <div v-if="xmlError" class="mt-1 text-xs" style="color: var(--error-color, #e03131);">
+        <ErrorText v-if="xmlError" class="mt-1">
           {{ xmlError }}
-        </div>
+        </ErrorText>
       </div>
 
       <div>
@@ -91,9 +91,9 @@ watch(jsonValue, (val) => {
           raw-text
           font-mono
         />
-        <div v-if="jsonError" class="mt-1 text-xs" style="color: var(--error-color, #e03131);">
+        <ErrorText v-if="jsonError" class="mt-1">
           {{ jsonError }}
-        </div>
+        </ErrorText>
       </div>
     </div>
   </div>

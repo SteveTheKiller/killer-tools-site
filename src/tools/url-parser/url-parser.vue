@@ -75,7 +75,9 @@ async function copyValue(key: string, value: string) {
           spellcheck="false"
           autofocus
         />
-        <span v-if="isError" class="url-error-msg">{{ t('tools.url-parser.ui.invalidUrl') }}</span>
+        <ErrorText v-if="isError">
+          {{ t('tools.url-parser.ui.invalidUrl') }}
+        </ErrorText>
       </div>
     </div>
 
@@ -173,12 +175,6 @@ async function copyValue(key: string, value: string) {
 
 .url-textarea::placeholder { color: rgba(255, 255, 255, 0.2); }
 .url-textarea-error { color: #e05555; }
-
-.url-error-msg {
-  font-size: 0.67rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: #e05555;
-}
 
 /* ── Section card grid ── */
 .url-grid {

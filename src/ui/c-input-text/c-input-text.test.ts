@@ -7,6 +7,7 @@ import { useValidation } from '@/composable/validation';
 import CInputText from './c-input-text.vue';
 
 config.global.plugins = [createI18n({ legacy: false, locale: 'en', messages: { en: {} } })];
+config.global.stubs = { ErrorText: false };
 
 describe('cInputText', () => {
   beforeEach(() => {

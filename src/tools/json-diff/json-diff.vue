@@ -37,7 +37,9 @@ const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing((
             :style="isLight ? 'background: #f0f0f0 !important; color: rgba(0,0,0,0.85) !important' : 'background: #121212 !important; color: rgba(255,255,255,0.85) !important'"
           />
         </div>
-        <span v-if="rawLeftJson && !leftIsValid" class="jd-error-msg">{{ t('tools.json-diff.ui.invalidJson') }}</span>
+        <ErrorText v-if="rawLeftJson && !leftIsValid">
+          {{ t('tools.json-diff.ui.invalidJson') }}
+        </ErrorText>
       </div>
 
       <!-- Right input -->
@@ -55,7 +57,9 @@ const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing((
             :style="isLight ? 'background: #f0f0f0 !important; color: rgba(0,0,0,0.85) !important' : 'background: #121212 !important; color: rgba(255,255,255,0.85) !important'"
           />
         </div>
-        <span v-if="rawRightJson && !rightIsValid" class="jd-error-msg">{{ t('tools.json-diff.ui.invalidJson') }}</span>
+        <ErrorText v-if="rawRightJson && !rightIsValid">
+          {{ t('tools.json-diff.ui.invalidJson') }}
+        </ErrorText>
       </div>
     </div>
 
@@ -124,12 +128,6 @@ const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing((
 
 .jd-textarea::placeholder {
   color: rgba(255, 255, 255, 0.2);
-}
-
-.jd-error-msg {
-  font-size: 0.67rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: #e05555;
 }
 
 /* Light mode */

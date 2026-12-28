@@ -114,7 +114,7 @@ onBeforeUnmount(() => fitObserver?.disconnect());
     </div>
 
     <div v-else-if="error" class="kt-alert kt-alert-error" style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
-      <span>{{ t('tools.killer-scripts.ui.loadError') }}</span>
+      <ErrorText>{{ t('tools.killer-scripts.ui.loadError') }}</ErrorText>
       <button class="kt-pill" style="color: inherit; border-color: currentColor;" @click="loadScripts">
         {{ t('tools.killer-scripts.ui.retry') }}
       </button>

@@ -56,7 +56,9 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
             +
           </button>
         </div>
-        <span v-if="bitsValidation.message" class="rsa-error-msg">{{ bitsValidation.message }}</span>
+        <ErrorText v-if="bitsValidation.message">
+          {{ bitsValidation.message }}
+        </ErrorText>
       </div>
 
       <button class="rsa-btn rsa-btn-primary" @click="refreshCerts()">
@@ -196,12 +198,6 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
 .rsa-bits-input::-webkit-inner-spin-button,
 .rsa-bits-input::-webkit-outer-spin-button {
   -webkit-appearance: none;
-}
-
-.rsa-error-msg {
-  font-size: 0.67rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: #e05555;
 }
 
 /* ── Buttons ── */

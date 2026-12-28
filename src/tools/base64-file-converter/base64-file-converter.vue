@@ -112,7 +112,9 @@ function onDrop(e: DragEvent) {
             rows="6"
             spellcheck="false"
           />
-          <span v-if="!b64IsValid" class="bf-error-msg">{{ t('tools.base64-file-converter.ui.invalidBase64') }}</span>
+          <ErrorText v-if="!b64IsValid">
+            {{ t('tools.base64-file-converter.ui.invalidBase64') }}
+          </ErrorText>
         </div>
 
         <div id="bf-preview" class="bf-preview-container" />
@@ -285,12 +287,6 @@ function onDrop(e: DragEvent) {
 .bf-textarea::placeholder { color: rgba(255, 255, 255, 0.2); }
 .bf-textarea-output { color: var(--kt-accent); cursor: default; resize: none; }
 .bf-textarea-error { border-color: rgba(200, 50, 50, 0.5) !important; }
-
-.bf-error-msg {
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.7rem;
-  color: #e05555;
-}
 
 /* ── Drop zone ── */
 .bf-dropzone {

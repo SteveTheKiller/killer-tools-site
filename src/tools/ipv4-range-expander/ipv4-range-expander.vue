@@ -99,7 +99,7 @@ async function copyValue(label: string, value: string | undefined) {
 
     <div v-if="invalidCombination" class="kt-alert kt-alert-error" mb-3>
       <div class="kt-alert-title">
-        {{ t('tools.ipv4-range-expander.ui.invalidCombinationTitle') }}
+        <ErrorText>{{ t('tools.ipv4-range-expander.ui.invalidCombinationTitle') }}</ErrorText>
       </div>
       <div style="opacity: 0.8; margin-bottom: 12px;">
         {{ t('tools.ipv4-range-expander.ui.invalidCombinationDescription') }}

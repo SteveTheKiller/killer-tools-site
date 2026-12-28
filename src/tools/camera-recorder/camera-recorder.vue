@@ -147,9 +147,9 @@ function formatDate(d: Date) {
     <div v-else-if="!permissionGranted" class="cr-panel cr-message">
       <icon-mdi-lock class="cr-message-icon" />
       <p>{{ t('tools.camera-recorder.ui.accessRequired') }}</p>
-      <div v-if="permissionCannotBePrompted" class="cr-alert">
+      <ErrorText v-if="permissionCannotBePrompted" class="cr-alert">
         {{ t('tools.camera-recorder.ui.permissionBlocked') }}
-      </div>
+      </ErrorText>
       <button v-else class="cr-btn cr-btn-primary" @click="requestPermissions()">
         <icon-mdi-lock-open />
         {{ t('tools.camera-recorder.ui.grantPermission') }}
@@ -248,7 +248,9 @@ function formatDate(d: Date) {
                 {{ t('tools.camera-recorder.ui.stop') }}
               </button>
             </template>
-            <span v-else class="cr-unsupported">{{ t('tools.camera-recorder.ui.recordingNotSupported') }}</span>
+            <ErrorText v-else>
+              {{ t('tools.camera-recorder.ui.recordingNotSupported') }}
+            </ErrorText>
           </div>
         </div>
       </div>
@@ -323,7 +325,6 @@ function formatDate(d: Date) {
 
 .cr-alert {
   font-size: 0.75rem;
-  color: #e05555;
   background: rgba(224,85,85,0.1);
   border: 1px solid rgba(224,85,85,0.25);
   border-radius: 5px;
@@ -526,13 +527,6 @@ function formatDate(d: Date) {
   align-items: center;
 }
 
-.cr-unsupported {
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.72rem;
-  color: rgba(255,255,255,0.3);
-  font-style: italic;
-}
-
 /* ── Buttons ── */
 .cr-btn {
   display: inline-flex;
@@ -714,10 +708,6 @@ html:not(.dark) .cr-message {
 
 html:not(.dark) .cr-message-icon {
   color: rgba(var(--kt-accent-rgb), 0.5) !important;
-}
-
-html:not(.dark) .cr-unsupported {
-  color: rgba(0, 0, 0, 0.40) !important;
 }
 
 html:not(.dark) .cr-btn {

@@ -99,9 +99,9 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
             spellcheck="false"
             data-test-id="binary-to-text-input"
           />
-          <span v-if="binary && !binaryValid" class="tb-error-msg">
+          <ErrorText v-if="binary && !binaryValid">
             {{ t('tools.text-to-binary.ui.invalidBinary') }}
-          </span>
+          </ErrorText>
         </div>
       </div>
     </div>
@@ -213,13 +213,6 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   text-align: center;
   line-height: 1.4;
-}
-
-/* ── Error ── */
-.tb-error-msg {
-  font-size: 0.67rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: #e05555;
 }
 
 /* ── Copy button ── */

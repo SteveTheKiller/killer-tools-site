@@ -63,7 +63,9 @@ async function copyValue(key: string, value: string) {
           :style="isLight ? 'background: #f0f0f0 !important; color: rgba(0,0,0,0.85) !important' : 'background: #121212 !important; color: rgba(255,255,255,0.85) !important'"
         />
       </div>
-      <span v-if="rawJwt && !isValid" class="jwt-error-msg">{{ t('tools.jwt-parser.ui.invalidJwt') }}</span>
+      <ErrorText v-if="rawJwt && !isValid">
+        {{ t('tools.jwt-parser.ui.invalidJwt') }}
+      </ErrorText>
     </div>
 
     <!-- Decoded terminal -->
@@ -143,12 +145,6 @@ async function copyValue(key: string, value: string) {
 
 .jwt-textarea::placeholder {
   color: rgba(255, 255, 255, 0.2);
-}
-
-.jwt-error-msg {
-  font-size: 0.67rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: #e05555;
 }
 
 /* ── Terminal ── */

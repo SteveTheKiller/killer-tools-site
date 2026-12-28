@@ -488,10 +488,10 @@ async function runLookup() {
 
     <!-- Alerts -->
     <div v-if="whoisError" class="kt-alert kt-alert-error" style="margin-bottom: 16px;">
-      {{ whoisError }}
+      <ErrorText>{{ whoisError }}</ErrorText>
     </div>
     <div v-if="emailChecked && overallEmailStatus === 'fail'" class="kt-alert kt-alert-error" style="margin-bottom: 16px;">
-      {{ overallEmailMessage.fail }}
+      <ErrorText>{{ overallEmailMessage.fail }}</ErrorText>
     </div>
     <div
       v-if="whoisResult && expiryAlertType"
@@ -672,7 +672,12 @@ async function runLookup() {
               </div>
             </template>
             <div v-else-if="emailResults.mx.raw" class="whois-body-text">
-              {{ emailResults.mx.raw }}
+              <ErrorText v-if="emailResults.mx.raw === t('tools.domain-lookup.ui.dnsFailed')">
+                {{ emailResults.mx.raw }}
+              </ErrorText>
+              <template v-else>
+                {{ emailResults.mx.raw }}
+              </template>
             </div>
           </div>
         </div>
@@ -694,7 +699,12 @@ async function runLookup() {
               </c-button>
             </div>
             <div v-else-if="emailResults.spf.raw" class="whois-body-text">
-              {{ emailResults.spf.raw }}
+              <ErrorText v-if="emailResults.spf.raw === t('tools.domain-lookup.ui.dnsFailed')">
+                {{ emailResults.spf.raw }}
+              </ErrorText>
+              <template v-else>
+                {{ emailResults.spf.raw }}
+              </template>
             </div>
             <div v-for="(issue, i) in emailResults.spf.value" :key="i" class="whois-warn-line">
               {{ issue }}
@@ -715,7 +725,12 @@ async function runLookup() {
               </div>
             </template>
             <div v-else-if="emailResults.dkim.raw" class="whois-body-text">
-              {{ emailResults.dkim.raw }}
+              <ErrorText v-if="emailResults.dkim.raw === t('tools.domain-lookup.ui.dnsFailed')">
+                {{ emailResults.dkim.raw }}
+              </ErrorText>
+              <template v-else>
+                {{ emailResults.dkim.raw }}
+              </template>
             </div>
           </div>
         </div>
@@ -737,7 +752,12 @@ async function runLookup() {
               </c-button>
             </div>
             <div v-else-if="emailResults.dmarc.raw" class="whois-body-text">
-              {{ emailResults.dmarc.raw }}
+              <ErrorText v-if="emailResults.dmarc.raw === t('tools.domain-lookup.ui.dnsFailed')">
+                {{ emailResults.dmarc.raw }}
+              </ErrorText>
+              <template v-else>
+                {{ emailResults.dmarc.raw }}
+              </template>
             </div>
             <div v-for="(issue, i) in emailResults.dmarc.value" :key="i" class="whois-warn-line">
               {{ issue }}

@@ -89,7 +89,10 @@ async function copyValue(key: string, value: string) {
         :class="{ 'color-row-error': formats[key].validation.attrs.validationStatus === 'error' }"
       >
         <span class="color-prompt">&gt;_</span>
-        <span class="color-label">{{ formats[key].label }}</span>
+        <span class="color-label">
+          {{ formats[key].label }}
+          <ErrorText v-if="formats[key].validation.attrs.validationStatus === 'error'" :name="formats[key].validation.attrs.feedback" />
+        </span>
         <input
           v-model="formats[key].value.value"
           class="color-value-input"

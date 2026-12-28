@@ -164,9 +164,9 @@ onClickOutside(fmtMenuRef, () => {
           </div>
         </div>
       </div>
-      <div v-if="inputDate && !validation.isValid" class="dt-error">
+      <ErrorText v-if="inputDate && !validation.isValid">
         {{ t('tools.date-time-converter.ui.invalidDate') }}
-      </div>
+      </ErrorText>
     </div>
 
     <div class="dt-terminal">
@@ -245,11 +245,6 @@ onClickOutside(fmtMenuRef, () => {
 .dt-input:focus { border-color: rgba(var(--kt-accent-rgb), 0.7); }
 .dt-input::placeholder { color: rgba(255, 255, 255, 0.2); }
 .dt-input-error { border-color: rgba(224, 85, 85, 0.5); color: #e05555; }
-
-.dt-error {
-  font-size: 0.7rem;
-  color: #e05555;
-}
 
 /* ── Format dropdown ── */
 .dt-format-wrap {

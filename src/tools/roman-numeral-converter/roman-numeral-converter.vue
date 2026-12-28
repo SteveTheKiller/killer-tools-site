@@ -73,9 +73,9 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
               spellcheck="false"
             >
           </div>
-          <span v-if="arabic && !arabicValid" class="rn-error-msg">
+          <ErrorText v-if="arabic && !arabicValid">
             {{ t('tools.roman-numeral-converter.ui.arabicRangeError', { min: MIN_ARABIC_TO_ROMAN, max: MAX_ARABIC_TO_ROMAN.toLocaleString() }) }}
-          </span>
+          </ErrorText>
           <button class="rn-copy-btn" :disabled="!arabicValid" @click="copyArabic()">
             <span v-if="copiedArabic">✓ {{ t('tools.roman-numeral-converter.ui.copied') }}</span>
             <template v-else>
@@ -101,9 +101,9 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
               spellcheck="false"
             >
           </div>
-          <span v-if="roman && !romanValid" class="rn-error-msg">
+          <ErrorText v-if="roman && !romanValid">
             {{ t('tools.roman-numeral-converter.ui.invalidRoman') }}
-          </span>
+          </ErrorText>
           <button class="rn-copy-btn" :disabled="!romanValid" @click="copyRoman()">
             <span v-if="copiedRoman">✓ {{ t('tools.roman-numeral-converter.ui.copied') }}</span>
             <template v-else>
@@ -212,13 +212,6 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
   font-size: 1.2rem;
   color: rgba(var(--kt-accent-rgb), 0.35);
   user-select: none;
-}
-
-/* ── Error ── */
-.rn-error-msg {
-  font-size: 0.67rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: #e05555;
 }
 
 /* ── Copy button ── */

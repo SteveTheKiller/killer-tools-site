@@ -68,9 +68,9 @@ async function copyValue(label: string, value: string) {
           </button>
         </div>
       </div>
-      <div v-if="error" class="base-error">
+      <ErrorText v-if="error">
         {{ error }}
-      </div>
+      </ErrorText>
     </div>
 
     <div class="base-terminal">
@@ -222,11 +222,6 @@ async function copyValue(label: string, value: string) {
   font-size: 0.82rem;
   color: var(--kt-accent);
   padding: 0 4px;
-}
-
-.base-error {
-  font-size: 0.72rem;
-  color: #e05555;
 }
 
 /* ── Section header ── */

@@ -246,10 +246,9 @@ function onSearchKeydown(e: KeyboardEvent) {
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.ascii-text-drawer.ui.output') }}</span>
         </div>
-        <div class="aa-error">
-          <icon-mdi-alert-circle />
+        <ErrorText class="aa-error">
           {{ t('tools.ascii-text-drawer.ui.error') }}
-        </div>
+        </ErrorText>
       </div>
 
       <!-- Output -->
@@ -570,13 +569,8 @@ function onSearchKeydown(e: KeyboardEvent) {
 }
 
 .aa-error {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   padding: 10px 12px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;
-  color: #e05555;
 }
 
 /* ── Copy button ── */

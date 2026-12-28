@@ -209,7 +209,9 @@ defineExpose({
         </c-button>
         <slot name="suffix" />
       </div>
-      <span v-if="!validation.isValid" class="feedback"> {{ validation.message }} </span>
+      <ErrorText v-if="!validation.isValid" class="feedback">
+        {{ validation.message }}
+      </ErrorText>
     </div>
   </div>
 </template>

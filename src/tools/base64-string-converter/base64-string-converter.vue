@@ -103,7 +103,9 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
             rows="5"
             spellcheck="false"
           />
-          <span v-if="!b64IsValid" class="b6-error-msg">{{ t('tools.base64-string-converter.ui.invalidBase64') }}</span>
+          <ErrorText v-if="!b64IsValid">
+            {{ t('tools.base64-string-converter.ui.invalidBase64') }}
+          </ErrorText>
         </div>
 
         <div class="b6-field">
@@ -227,12 +229,6 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
 .b6-textarea::placeholder { color: rgba(255, 255, 255, 0.38); }
 .b6-textarea-output { color: var(--kt-accent); cursor: default; resize: none; }
 .b6-textarea-error { border-color: rgba(200, 50, 50, 0.5) !important; }
-
-.b6-error-msg {
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.7rem;
-  color: #e05555;
-}
 
 .b6-actions {
   display: flex;

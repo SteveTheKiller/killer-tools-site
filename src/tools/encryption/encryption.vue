@@ -140,10 +140,9 @@ function closeOnBlur(set: (val: boolean) => void) {
             </div>
           </div>
         </div>
-        <div v-if="decryptError" class="en-error">
-          <icon-mdi-alert-circle class="en-error-icon" />
-          <span>{{ decryptError }}</span>
-        </div>
+        <ErrorText v-if="decryptError" class="en-error">
+          {{ decryptError }}
+        </ErrorText>
         <div v-else class="en-field">
           <span class="en-label">{{ t('tools.encryption.ui.decryptedOutput') }}</span>
           <textarea class="en-textarea en-textarea-output" :value="decryptOutput" rows="3" readonly spellcheck="false" />
@@ -330,17 +329,10 @@ function closeOnBlur(set: (val: boolean) => void) {
 
 /* Error */
 .en-error {
-  display: flex;
-  align-items: center;
-  gap: 8px;
   padding: 10px 12px;
   background: rgba(200, 50, 50, 0.1);
   border: 1px solid rgba(200, 50, 50, 0.3);
   border-radius: 5px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;
-  color: #e05555;
 }
-
-.en-error-icon { flex-shrink: 0; }
 </style>

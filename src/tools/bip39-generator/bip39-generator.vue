@@ -158,7 +158,9 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
               <icon-mdi-content-copy />
             </button>
           </div>
-          <span v-if="entropyValidation.message" class="bip-error-msg">{{ entropyValidation.message }}</span>
+          <ErrorText v-if="entropyValidation.message">
+            {{ entropyValidation.message }}
+          </ErrorText>
         </div>
 
         <!-- Passphrase -->
@@ -177,7 +179,9 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
               <icon-mdi-content-copy />
             </button>
           </div>
-          <span v-if="mnemonicValidation.message" class="bip-error-msg">{{ mnemonicValidation.message }}</span>
+          <ErrorText v-if="mnemonicValidation.message">
+            {{ mnemonicValidation.message }}
+          </ErrorText>
         </div>
 
         <!-- Word chips -->
@@ -423,13 +427,6 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
 .bip-icon-btn:hover {
   background: rgba(var(--kt-accent-rgb), 0.1);
   color: var(--kt-accent);
-}
-
-.bip-error-msg {
-  font-size: 0.68rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: #e05555;
-  padding-left: 2px;
 }
 
 /* ── Word chips ── */

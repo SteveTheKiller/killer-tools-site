@@ -111,7 +111,9 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
             placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
             spellcheck="false"
           >
-          <span v-if="!namespaceValid" class="uu-error-msg">{{ t('tools.uuid-generator.ui.invalidUuid') }}</span>
+          <ErrorText v-if="!namespaceValid">
+            {{ t('tools.uuid-generator.ui.invalidUuid') }}
+          </ErrorText>
         </div>
 
         <div class="uu-field">
@@ -277,12 +279,6 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 
 .uu-input-error {
   border-color: rgba(224, 85, 85, 0.5) !important;
-}
-
-.uu-error-msg {
-  font-size: 0.67rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: #e05555;
 }
 
 /* ── Output ── */

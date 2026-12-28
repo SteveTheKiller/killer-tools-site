@@ -90,7 +90,7 @@ async function copyGif(gif: GifResult) {
       <button class="kt-alert-close" @click="error = ''">
         ✕
       </button>
-      {{ error }}
+      <ErrorText>{{ error }}</ErrorText>
     </div>
 
     <div v-if="searched && results.length === 0 && !loading" py-10 text-center op-50>

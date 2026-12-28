@@ -118,7 +118,7 @@ const sections = computed(() => {
         <span class="kt-terminal-bar-title">{{ t('tools.user-agent-parser.ui.error') }}</span>
       </div>
       <div style="padding: 12px 16px;">
-        <span class="ua-fallback">{{ t('tools.user-agent-parser.ui.parseError') }}</span>
+        <ErrorText>{{ t('tools.user-agent-parser.ui.parseError') }}</ErrorText>
       </div>
     </div>
   </div>
