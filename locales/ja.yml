@@ -1895,7 +1895,7 @@ pages:
     cliTick: "Windows でアプリにチェックを付けて KillerSetup を開く"
     cliBody: "KillerPDF、またはすべてのアプリにチェックが付いた状態で KillerSetup が開きます。「インストール」を押すまで、何もインストールされません。"
     cliName: "ファイル名でも指定できます。KillerSetup-KillerPDF.exe は KillerPDF に、KillerSetup-All.exe はすべてのアプリにチェックを付けます。"
-    appsTitle: "インストールできる\u200Bアプリ"
+    appsTitle: "インストールできるアプリ"
     tagKillerMcp: "1 つのローカル MCP サーバーで AI エージェントを Killer アプリに接続"
   notFound:
     noSuchFile: 指定されたファイルまたはディレクトリはありません

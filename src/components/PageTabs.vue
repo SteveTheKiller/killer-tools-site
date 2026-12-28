@@ -15,7 +15,7 @@ const firstTab = () => props.initial ?? props.tabs[0].id;
 const activeTab = ref(firstTab());
 const stage = ref<HTMLElement>();
 const strip = ref<HTMLElement>();
-const twoRows = ref(false);
+const asList = ref(false);
 const activeAt = computed(() => props.tabs.findIndex(({ id }) => id === activeTab.value));
 
 async function openFromHash() {
@@ -50,21 +50,16 @@ function onTabKeydown(event: KeyboardEvent) {
   strip.value?.querySelector<HTMLElement>(`#tab-${id}`)?.focus();
 }
 
-// Tabs that don't fit side by side take two rows of two. The open tab's row is always the one on the pane.
+// When the tabs don't all fit side by side, a dropdown takes their place, like on the app sites.
+// The strip stays in the page unseen and keeps its width, so it can tell when they fit again.
 function fitTabs() {
   const el = strip.value;
   if (!el) {
     return;
   }
-  // The tabs only have their full width in one row, so they are measured that way.
-  el.classList.remove('two-rows');
   const wide = [...el.children].reduce((sum, tab) => sum + (tab as HTMLElement).offsetWidth, 0);
-  const fits = wide <= el.clientWidth;
-  el.classList.toggle('two-rows', !fits);
-  twoRows.value = !fits;
+  asList.value = wide > el.clientWidth;
 }
-
-const inUpperRow = (at: number) => twoRows.value && Math.floor(at / 2) !== Math.floor(activeAt.value / 2);
 
 useResizeObserver(strip, fitTabs);
 // Another language changes the width of the tabs, but not the width of the strip.
@@ -79,15 +74,20 @@ onMounted(() => {
 
 <template>
   <div class="page-tabbed">
-    <div ref="strip" class="page-tabs" :class="{ 'two-rows': twoRows }" role="tablist" :aria-label="label" @keydown="onTabKeydown">
+    <select v-if="asList" class="page-pick" :aria-label="label" :value="activeTab" @change="selectTab(($event.target as HTMLSelectElement).value)">
+      <option v-for="tab in tabs" :key="tab.id" :value="tab.id">
+        {{ tab.label }}
+      </option>
+    </select>
+    <div ref="strip" class="page-tabs" :class="{ unseen: asList }" role="tablist" :aria-label="label" @keydown="onTabKeydown">
       <button
-        v-for="(tab, at) in tabs" :id="`tab-${tab.id}`" :key="tab.id" type="button" class="page-tab" :class="{ upper: inUpperRow(at) }" role="tab"
+        v-for="tab in tabs" :id="`tab-${tab.id}`" :key="tab.id" type="button" class="page-tab" role="tab"
         :aria-controls="tab.id" :aria-selected="activeTab === tab.id" :tabindex="activeTab === tab.id ? 0 : -1" @click="selectTab(tab.id)"
       >
         {{ tab.label }}
       </button>
     </div>
-    <div ref="stage" class="page-stage" :class="{ 'start-on': twoRows ? activeAt % 2 === 0 : activeAt === 0, 'end-on': twoRows && activeAt % 2 === 1 }">
+    <div ref="stage" class="page-stage" :class="{ 'start-on': !asList && activeAt === 0 }">
       <div v-for="tab in tabs" v-show="activeTab === tab.id" :id="tab.id" :key="tab.id" role="tabpanel" :aria-labelledby="`tab-${tab.id}`">
         <slot :name="tab.id" />
       </div>
@@ -100,9 +100,20 @@ onMounted(() => {
 .page-tabbed { --tab-line: color-mix(in srgb, var(--kt-text, #fff) 26%, var(--kt-modal, #0a0a0a)); }
 html:not(.dark) .page-tabbed { --tab-line: color-mix(in srgb, var(--kt-text, #111) 26%, var(--kt-modal, #fff)); }
 .page-tabs { position: relative; z-index: 2; display: flex; margin-bottom: -1px; }
-.page-tabs.two-rows { display: grid; grid-template-columns: repeat(2, auto); }
-.two-rows .page-tab { order: 1; padding-inline: 8px; white-space: normal; word-break: keep-all; }
-.two-rows .page-tab.upper { order: 0; }
+.page-tabs.unseen { height: 0; margin: 0; overflow: hidden; visibility: hidden; }
+/* The dropdown is the app sites' own (landing-side-tabs.css). The site's Light rule for every select is !important, so this is too. */
+.page-pick {
+  display: block; box-sizing: border-box; width: 100%; min-height: 46px; margin: 0 0 10px; padding: 10px 14px; padding-inline-end: 40px;
+  appearance: none; border: 1px solid var(--tab-line); border-radius: 7px; color: var(--kt-text, #fff); font: inherit; font-size: 16px; text-overflow: ellipsis; cursor: pointer;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--kt-accent) 50%) calc(100% - 21px) 50% / 6px 6px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--kt-accent) 50%) calc(100% - 15px) 50% / 6px 6px no-repeat,
+    var(--kt-modal, #0a0a0a) !important;
+}
+.page-pick:dir(rtl) { background-position: 15px 50%, 21px 50%, 0 0 !important; }
+.page-pick:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 2px; }
+.page-pick option { background: var(--kt-modal, #0a0a0a); color: var(--kt-text, #fff); }
+html:not(.dark) .page-pick, html:not(.dark) .page-pick option { color: var(--kt-text, #111); }
 .page-tab { position: relative; flex: 0 0 auto; padding: 9px 16px 11px; border: 1px solid transparent; border-bottom: 0; border-radius: 6px 6px 0 0; background: transparent; color: var(--kt-rail-text, #9a9a9a); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
 .page-tab:hover { color: var(--kt-text, #fff); }
 html:not(.dark) .page-tab:hover { color: var(--kt-text, #111); }
@@ -120,12 +131,9 @@ html:not(.dark) .page-tab[aria-selected='true'] { color: var(--kt-text, #111); }
 .page-tab[aria-selected='true']::before, .page-tab[aria-selected='true']::after { content: ''; position: absolute; bottom: 0; width: 7px; height: 7px; }
 .page-tab[aria-selected='true']::after { right: -7px; background: radial-gradient(circle at 100% 0, transparent 6px, var(--tab-line) 6px, var(--tab-line) 7px, var(--kt-modal, #0a0a0a) 7px); }
 .page-tab[aria-selected='true']::before { left: -7px; background: radial-gradient(circle at 0 0, transparent 6px, var(--tab-line) 6px, var(--tab-line) 7px, var(--kt-modal, #0a0a0a) 7px); }
-.page-tab:first-child:dir(ltr)::before, .page-tab:first-child:dir(rtl)::after,
-.two-rows .page-tab:nth-child(odd):dir(ltr)::before, .two-rows .page-tab:nth-child(odd):dir(rtl)::after,
-.two-rows .page-tab:nth-child(even):dir(ltr)::after, .two-rows .page-tab:nth-child(even):dir(rtl)::before { content: none !important; }
+.page-tab:first-child:dir(ltr)::before, .page-tab:first-child:dir(rtl)::after { content: none !important; }
 .page-stage { padding: 0 22px; border: 1px solid var(--tab-line); border-radius: 6px; background: var(--kt-grain-img, url('/grain-a12.png')) 0 0 / 256px 256px repeat fixed, var(--kt-modal, #0a0a0a); }
 .page-stage.start-on { border-start-start-radius: 0; }
-.page-stage.end-on { border-start-end-radius: 0; }
 .page-stage [role='tabpanel']:deep(> * + *) { border-top: 1px solid var(--kt-chrome-border, #1f1f1f); }
 .page-stage :deep([id]) { scroll-margin-top: 12px; }
 

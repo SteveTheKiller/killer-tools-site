@@ -1983,7 +1983,7 @@ pages:
     tabs:
       install: Установить
       tools: Что он может сделать
-      privacy: Безопасность и ограничения
+      privacy: Безопасность и лимиты
       architecture: Как это работает
     limitsTitle: Текущие лимиты
     find:

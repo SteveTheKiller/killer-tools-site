@@ -87,39 +87,64 @@ describe('page tabs', () => {
 
   describe('on a narrow page', () => {
     const size = (name: 'clientWidth' | 'offsetWidth', value: number) => vi.spyOn(HTMLElement.prototype, name, 'get').mockReturnValue(value);
-    const rows = (page: Page) => page.findAll('[role=tab]').map(tab => tab.classes().includes('upper') ? 'upper' : 'lower');
+    const list = (page: Page) => page.find<HTMLSelectElement>('select');
+    async function narrow(address = '/page', initial?: string) {
+      size('offsetWidth', 100);
+      size('clientWidth', 299);
+      return open(address, initial);
+    }
     afterEach(() => {
       vi.restoreAllMocks();
     });
 
-    it('keeps one row while all tabs fit', async () => {
+    it('keeps the tabs while all of them fit', async () => {
       size('offsetWidth', 100);
       size('clientWidth', 300);
       const { wrapper } = await open('/page');
-      expect(wrapper.find('[role=tablist]').classes()).not.toContain('two-rows');
-      expect(rows(wrapper)).toEqual(['lower', 'lower', 'lower']);
+      expect(list(wrapper).exists()).toBe(false);
+      expect(wrapper.find('[role=tablist]').classes()).not.toContain('unseen');
     });
 
-    it('takes two rows when they do not fit, with the open tab in the one on the pane', async () => {
-      size('offsetWidth', 100);
-      size('clientWidth', 299);
-      const { wrapper } = await open('/page');
-      expect(wrapper.find('[role=tablist]').classes()).toContain('two-rows');
-      expect(rows(wrapper)).toEqual(['lower', 'lower', 'upper']);
-      await wrapper.findAll('[role=tab]')[2].trigger('click');
+    it('shows a named dropdown when they do not fit, with every tab and the open one picked', async () => {
+      const { wrapper } = await narrow('/page#two', 'three');
+      expect(wrapper.find('[role=tablist]').classes()).toContain('unseen');
+      expect(list(wrapper).attributes('aria-label')).toBe('Page');
+      expect(list(wrapper).findAll('option').map(option => option.text())).toEqual(['First', 'Second', 'Third']);
+      expect(list(wrapper).element.value).toBe('two');
+    });
+
+    it('opens the picked tab and puts it into the address', async () => {
+      const { router, wrapper } = await narrow('/page?system=ubuntu');
+      await list(wrapper).setValue('three');
       await flushPromises();
-      expect(rows(wrapper)).toEqual(['upper', 'upper', 'lower']);
-      expect(wrapper.findAll('[role=tab]').map(tab => tab.text())).toEqual(['First', 'Second', 'Third']);
+      expect(shown(wrapper)).toEqual(['three']);
+      expect(router.currentRoute.value.fullPath).toBe('/page?system=ubuntu#three');
     });
 
-    // A 320 px phone leaves 282 px for two columns. Labels break between words only, so the longest words decide.
-    // At 13 px a letter takes about 8 px, and a Chinese, Japanese, or Korean one about 14.
-    it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('has room for the longest words of both pages on a 320 px phone: %s', (file) => {
+    it('follows a link to a section inside another tab', async () => {
+      const { router, wrapper } = await narrow();
+      await router.push('/page#inside-two');
+      await flushPromises();
+      expect(list(wrapper).element.value).toBe('two');
+      expect(shown(wrapper)).toEqual(['two']);
+    });
+
+    it('goes back to tabs once new labels fit', async () => {
+      const { wrapper } = await narrow();
+      size('offsetWidth', 90);
+      await wrapper.setProps({ tabs: [{ id: 'one', label: '1' }, { id: 'two', label: '2' }, { id: 'three', label: '3' }] });
+      await flushPromises();
+      expect(list(wrapper).exists()).toBe(false);
+    });
+
+    // On a 320 px phone the dropdown is 282 px wide, and its edges and arrow take 56 of that.
+    // At 16 px a letter takes about 9.4 px, and a Chinese, Japanese, or Korean one 16.
+    it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('has room for every tab of both pages on a 320 px phone: %s', (file) => {
       const { setup, mcp } = parse(readFileSync(`locales/${file}`, 'utf8')).pages;
-      const width = (word: string) => [...word].reduce((sum, letter) => sum + (/[\u3000-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(letter) ? 14 : 8), 0);
-      const column = (...labels: string[]) => 18 + Math.max(...labels.flatMap(label => label.split(/[\s\u200B]+/)).map(width));
-      expect(column('Windows', setup.cliTitle) + column('Linux', setup.appsTitle)).toBeLessThanOrEqual(282);
-      expect(column(mcp.tabs.install, mcp.tabs.privacy) + column(mcp.tabs.tools, mcp.tabs.architecture)).toBeLessThanOrEqual(282);
+      const width = (label: string) => [...label].reduce((sum, letter) => sum + (/[\u3000-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(letter) ? 16 : 9.4), 0);
+      for (const label of [setup.cliTitle, setup.appsTitle, ...Object.values<string>(mcp.tabs)]) {
+        expect(width(label), label).toBeLessThanOrEqual(226);
+      }
     });
   });
 });
