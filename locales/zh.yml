@@ -2,7 +2,7 @@ metadata:
   homeTitle: 面向 IT 技术人员的免费工具
   mcpTitle: 适用于 Killer Tools 的 MCP 服务器
   setupTitle: 安装 Killer 应用
-  homeDescription: 一套免费开源的实用在线工具集合，面向开发者、系统管理员和 IT 专业人员。包含转换器、生成器、网络工具等。
+  homeDescription: 面向 IT 专业人员的免费在线工具箱，提供 80 多款工具，涵盖 Windows 管理、网络、电子邮件、安全和开发。错误代码、子网、DNS 记录和 PowerShell 命令等日常工作，都能在一处完成。
   aboutTitle: 关于
   aboutDescription: 关于 Killer Tools：一套免费开源的实用在线工具集合，面向开发者、系统管理员和 IT 专业人员。
   androidTitle: Android 应用
@@ -427,7 +427,7 @@ tools:
       output: 输出
   html-entities:
     title: 转义html实体
-    description: 转义或unescape html实体（将<、>、&、“和\'替换为其html版本）
+    description: 转义或unescape html实体（将<、>、&、“和'替换为其html版本）
     ui:
       yourString: 您的字符串
       escapePlaceholder: 要转义的字符串...

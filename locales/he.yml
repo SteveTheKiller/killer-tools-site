@@ -2,7 +2,7 @@ metadata:
   homeTitle: כלים חינמיים לטכנאי IT
   mcpTitle: שרת MCP אחד ל-Killer Tools
   setupTitle: התקנת אפליקציות Killer
-  homeDescription: אוסף חינמי בקוד פתוח של כלים מועילים ברשת למפתחים, למנהלי מערכות ולאנשי IT. ממירים, מחוללים, כלי רשת ועוד.
+  homeDescription: ארגז כלים חינמי ברשת לאנשי IT, עם יותר מ-80 כלים לניהול Windows, לרשתות, לדואר אלקטרוני, לאבטחה ולפיתוח. הוא מכסה את העבודה היומיומית, כמו קודי שגיאה, רשתות משנה, רשומות DNS ופקודות PowerShell, הכול במקום אחד.
   aboutTitle: אודות
   aboutDescription: 'אודות Killer Tools: אוסף חינמי בקוד פתוח של כלים מועילים ברשת למפתחים, למנהלי מערכות ולאנשי IT.'
   androidTitle: יישום Android
@@ -670,7 +670,7 @@ tools:
       output: פלט
   html-entities:
     title: מילוט ישויות HTML
-    description: מילוט או ביטול מילוט של ישויות HTML (החלפת תווים כמו <,>, &, " ו-\' בגרסת ה-HTML שלהם)
+    description: מילוט או ביטול מילוט של ישויות HTML (החלפת תווים כמו <,>, &, " ו-' בגרסת ה-HTML שלהם)
     ui:
       yourString: המחרוזת שלכם
       escapePlaceholder: המחרוזת למילוט...

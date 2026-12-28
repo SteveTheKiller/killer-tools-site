@@ -2,7 +2,7 @@ metadata:
   homeTitle: Ingyenes eszközök IT-technikusoknak
   mcpTitle: Egy MCP-szerver a Killer Toolshoz
   setupTitle: A Killer alkalmazások telepítése
-  homeDescription: Ingyenes, nyílt forráskódú praktikus online eszközgyűjtemény fejlesztőknek, rendszergazdáknak és IT-szakembereknek. Átalakítók, generátorok, hálózati segédprogramok és még sok más.
+  homeDescription: Ingyenes online eszköztár IT-szakembereknek, több mint 80 eszközzel Windows-felügyelethez, hálózatokhoz, e-mailhez, biztonsághoz és fejlesztéshez. Lefedi a mindennapi munkát, például a hibakódokat, alhálózatokat, DNS-rekordokat és PowerShell-parancsokat, mindezt egy helyen.
   aboutTitle: Névjegy
   aboutDescription: "A Killer Tools névjegye: ingyenes, nyílt forráskódú praktikus online eszközgyűjtemény fejlesztőknek, rendszergazdáknak és IT-szakembereknek."
   androidTitle: Android alkalmazás
@@ -670,7 +670,7 @@ tools:
       output: KIMENET
   html-entities:
     title: HTML entitások escape-elése
-    description: HTML entitások escape-elése vagy visszaalakítása (a <,>, &, " és \' karaktereket HTML változatukra cseréli)
+    description: HTML entitások escape-elése vagy visszaalakítása (a <,>, &, " és ' karaktereket HTML változatukra cseréli)
     ui:
       yourString: AZ ÖN SZÖVEGE
       escapePlaceholder: Az escapelendő szöveg...

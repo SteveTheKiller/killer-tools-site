@@ -2,7 +2,7 @@ metadata:
   homeTitle: Công cụ miễn phí cho kỹ thuật viên CNTT
   mcpTitle: Một máy chủ MCP cho Killer Tools
   setupTitle: Cài đặt các ứng dụng Killer
-  homeDescription: Bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT. Trình chuyển đổi, trình tạo, tiện ích mạng và nhiều hơn nữa.
+  homeDescription: Bộ công cụ trực tuyến miễn phí cho chuyên gia CNTT, với hơn 80 công cụ về quản trị Windows, mạng, email, bảo mật và phát triển. Bộ công cụ đáp ứng công việc hằng ngày như mã lỗi, mạng con, bản ghi DNS và lệnh PowerShell, tất cả ở một nơi.
   aboutTitle: Giới thiệu
   aboutDescription: "Giới thiệu về Killer Tools: bộ sưu tập miễn phí, mã nguồn mở gồm các công cụ trực tuyến tiện dụng cho lập trình viên, quản trị viên hệ thống và chuyên gia CNTT."
   androidTitle: Ứng dụng Android
@@ -431,7 +431,7 @@ tools:
       output: KẾT QUẢ
   html-entities:
     title: Thay thế các ký tự HTML
-    description: 'Escape hoặc unescape các thực thể HTML (thay thế <,>, &, " và \'' thành phiên bản HTML tương ứng)'
+    description: 'Escape hoặc unescape các thực thể HTML (thay thế <,>, &, " và '' thành phiên bản HTML tương ứng)'
     ui:
       yourString: CHUỖI CỦA BẠN
       escapePlaceholder: Chuỗi cần thoát ký tự...

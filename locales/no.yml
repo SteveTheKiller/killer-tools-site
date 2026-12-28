@@ -2,7 +2,7 @@ metadata:
   homeTitle: Gratis verktøy for IT-teknikere
   mcpTitle: Én MCP-server for Killer Tools
   setupTitle: Installer Killer-appene
-  homeDescription: En gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk. Konverterere, generatorer, nettverksverktøy og mer.
+  homeDescription: Gratis verktøykasse på nett for IT-folk, med mer enn 80 verktøy for Windows-administrasjon, nettverk, e-post, sikkerhet og utvikling. Den dekker hverdagsarbeid som feilkoder, subnett, DNS-oppføringer og PowerShell-kommandoer, alt på ett sted.
   aboutTitle: Om
   aboutDescription: "Om Killer Tools: en gratis samling praktiske nettverktøy med åpen kildekode for utviklere, systemadministratorer og IT-folk."
   androidTitle: Android-app
@@ -431,7 +431,7 @@ tools:
       output: UTDATA
   html-entities:
     title: 'Escape HTML-entiteter'
-    description: 'Escape eller unescape HTML-entiteter (erstatt tegn som <,>, &, " og \'' med deres HTML-versjon).'
+    description: 'Escape eller unescape HTML-entiteter (erstatt tegn som <,>, &, " og '' med deres HTML-versjon).'
     ui:
       yourString: DIN STRENG
       escapePlaceholder: Strengen som skal escapes...

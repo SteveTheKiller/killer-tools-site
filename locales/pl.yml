@@ -2,7 +2,7 @@ metadata:
   homeTitle: Darmowe narzędzia dla techników IT
   mcpTitle: Jeden serwer MCP dla Killer Tools
   setupTitle: Zainstaluj aplikacje Killer
-  homeDescription: Bezpłatny zbiór przydatnych narzędzi online o otwartym kodzie źródłowym dla programistów, administratorów i specjalistów IT. Konwertery, generatory, narzędzia sieciowe i nie tylko.
+  homeDescription: Darmowy zestaw narzędzi online dla specjalistów IT, z ponad 80 narzędziami do administracji systemem Windows, sieci, poczty e-mail, bezpieczeństwa i programowania. Obejmuje codzienną pracę, taką jak kody błędów, podsieci, rekordy DNS i polecenia PowerShell, wszystko w jednym miejscu.
   aboutTitle: O projekcie
   aboutDescription: "O Killer Tools: bezpłatny zbiór przydatnych narzędzi online o otwartym kodzie źródłowym dla programistów, administratorów i specjalistów IT."
   androidTitle: Aplikacja na Androida
@@ -670,7 +670,7 @@ tools:
       output: WYNIK
   html-entities:
     title: Escapowanie encji HTML
-    description: Escapuj lub odescapuj encje HTML (zastępuje znaki takie jak <,>, &, " i \' ich wersją HTML)
+    description: Escapuj lub odescapuj encje HTML (zastępuje znaki takie jak <,>, &, " i ' ich wersją HTML)
     ui:
       yourString: TWÓJ CIĄG
       escapePlaceholder: Ciąg do zakodowania...

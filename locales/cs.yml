@@ -2,7 +2,7 @@ metadata:
   homeTitle: Bezplatné nástroje pro IT techniky
   mcpTitle: Jeden MCP server pro Killer Tools
   setupTitle: Nainstalujte aplikace Killer
-  homeDescription: Bezplatná open source sbírka praktických online nástrojů pro vývojáře, správce systémů a IT profesionály. Převodníky, generátory, síťové utility a další.
+  homeDescription: Bezplatná online sada pro IT profesionály s více než 80 nástroji pro správu Windows, sítě, e-mail, zabezpečení a vývoj. Pokrývá každodenní práci, jako jsou chybové kódy, podsítě, záznamy DNS a příkazy PowerShellu, vše na jednom místě.
   aboutTitle: O projektu
   aboutDescription: "O Killer Tools: bezplatná open source sbírka praktických online nástrojů pro vývojáře, správce systémů a IT profesionály."
   androidTitle: Aplikace pro Android
@@ -670,7 +670,7 @@ tools:
       output: VÝSTUP
   html-entities:
     title: Escapování entit HTML
-    description: Escapujte nebo zrušte escapování entit HTML (nahradí znaky jako <,>, &, " a \' jejich HTML verzí)
+    description: Escapujte nebo zrušte escapování entit HTML (nahradí znaky jako <,>, &, " a ' jejich HTML verzí)
     ui:
       yourString: VÁŠ ŘETĚZEC
       escapePlaceholder: Řetězec k escapování...

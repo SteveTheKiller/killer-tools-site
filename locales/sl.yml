@@ -7,7 +7,7 @@ metadata:
   homeTitle: Brezplačna orodja za tehnike IT
   mcpTitle: En strežnik MCP za Killer Tools
   setupTitle: Namestite aplikacije Killer
-  homeDescription: Brezplačna odprtokodna zbirka priročnih spletnih orodij za razvijalce, sistemske skrbnike in strokovnjake IT. Pretvorniki, generatorji, omrežna orodja in drugo.
+  homeDescription: Brezplačna spletna zbirka za strokovnjake IT z več kot 80 orodji za upravljanje sistema Windows, omrežja, e-pošto, varnost in razvoj. Pokriva vsakdanje delo, kot so kode napak, podomrežja, zapisi DNS in ukazi PowerShell, vse na enem mestu.
   aboutTitle: O aplikaciji
   aboutDescription: 'O Killer Tools: brezplačna odprtokodna zbirka priročnih spletnih orodij za razvijalce, sistemske skrbnike in strokovnjake IT.'
   androidTitle: Aplikacija za Android
@@ -670,7 +670,7 @@ tools:
       output: REZULTAT
   html-entities:
     title: Ubežni zapisi HTML
-    description: Pretvorite znake v entitete HTML ali nazaj (zamenjajte znake, kot so <, >, &, " in \', z njihovim zapisom HTML)
+    description: Pretvorite znake v entitete HTML ali nazaj (zamenjajte znake, kot so <, >, &, " in ', z njihovim zapisom HTML)
     ui:
       yourString: VAŠ NIZ
       escapePlaceholder: Niz za pretvorbo v ubežni zapis...

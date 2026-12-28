@@ -2,7 +2,7 @@ metadata:
   homeTitle: Free Tools for IT Techs
   mcpTitle: One MCP Server for Killer Tools
   setupTitle: Install the Killer Apps
-  homeDescription: A free, open-source collection of handy online tools for developers, sysadmins, and IT pros. Converters, generators, network utilities, and more.
+  homeDescription: Free online toolkit for IT professionals, with more than 80 tools for Windows administration, networking, email, security, and development. It covers everyday work such as error codes, subnets, DNS records, and PowerShell commands, all in one place.
   aboutTitle: About
   aboutDescription: 'About Killer Tools: a free, open-source collection of handy online tools for developers, sysadmins, and IT pros.'
   androidTitle: Android App
@@ -670,7 +670,7 @@ tools:
       output: OUTPUT
   html-entities:
     title: Escape HTML entities
-    description: Escape or unescape HTML entities (replace characters like <,>, &, " and \' with their HTML version)
+    description: Escape or unescape HTML entities (replace characters like <,>, &, " and ' with their HTML version)
     ui:
       yourString: YOUR STRING
       escapePlaceholder: The string to escape...

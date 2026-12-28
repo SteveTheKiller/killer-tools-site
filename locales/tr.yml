@@ -2,7 +2,7 @@ metadata:
   homeTitle: BT teknisyenleri için ücretsiz araçlar
   mcpTitle: Killer Tools için tek MCP sunucusu
   setupTitle: Killer uygulamalarını yükleyin
-  homeDescription: Geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon. Dönüştürücüler, oluşturucular, ağ araçları ve daha fazlası.
+  homeDescription: BT profesyonelleri için Windows yönetimi, ağ, e-posta, güvenlik ve geliştirme alanlarında 80'den fazla araç içeren ücretsiz çevrimiçi araç seti. Hata kodları, alt ağlar, DNS kayıtları ve PowerShell komutları gibi günlük işleri tek bir yerde toplar.
   aboutTitle: Hakkında
   aboutDescription: "Killer Tools hakkında: geliştiriciler, sistem yöneticileri ve BT profesyonelleri için kullanışlı çevrimiçi araçlardan oluşan ücretsiz, açık kaynaklı bir koleksiyon."
   androidTitle: Android Uygulaması
@@ -670,7 +670,7 @@ tools:
       output: ÇIKTI
   html-entities:
     title: HTML varlıklarını kaçışla
-    description: HTML varlıklarını kaçışla veya kaçışı kaldır (<,>, &, " ve \' gibi karakterleri HTML karşılıklarıyla değiştirir)
+    description: HTML varlıklarını kaçışla veya kaçışı kaldır (<,>, &, " ve ' gibi karakterleri HTML karşılıklarıyla değiştirir)
     ui:
       yourString: METNİNİZ
       escapePlaceholder: Kaçış uygulanacak metin...

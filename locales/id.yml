@@ -2,7 +2,7 @@ metadata:
   homeTitle: Alat Gratis untuk Teknisi IT
   mcpTitle: Satu Server MCP untuk Killer Tools
   setupTitle: Instal Aplikasi Killer
-  homeDescription: Kumpulan alat online praktis yang gratis dan open source untuk developer, sysadmin, dan profesional IT. Konverter, generator, utilitas jaringan, dan banyak lagi.
+  homeDescription: Perangkat alat online gratis untuk profesional IT, dengan lebih dari 80 alat untuk administrasi Windows, jaringan, email, keamanan, dan pengembangan. Mencakup pekerjaan sehari-hari seperti kode kesalahan, subnet, catatan DNS, dan perintah PowerShell, semuanya di satu tempat.
   aboutTitle: Tentang
   aboutDescription: 'Tentang Killer Tools: kumpulan alat online praktis yang gratis dan open source untuk developer, sysadmin, dan profesional IT.'
   androidTitle: Aplikasi Android
@@ -670,7 +670,7 @@ tools:
       output: KELUARAN
   html-entities:
     title: Escape entitas HTML
-    description: Escape atau unescape entitas HTML (ganti karakter seperti <,>, &, " dan \' dengan versi HTML-nya)
+    description: Escape atau unescape entitas HTML (ganti karakter seperti <,>, &, " dan ' dengan versi HTML-nya)
     ui:
       yourString: STRING ANDA
       escapePlaceholder: String yang akan di-escape...
