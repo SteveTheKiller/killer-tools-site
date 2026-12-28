@@ -1820,7 +1820,7 @@ components:
       magenta: أرجواني
 layouts:
   menuLayout:
-    eggMessage: 80 أداة. صفر اشتراكات. فني ميداني واحد ناقم.
+    eggMessage: 82أداة. صفر اشتراكات. فني ميداني واحد ناقم.
     clickMe: انقر هنا
     sourceOnGithub: المصدر على GitHub
   base:

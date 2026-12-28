@@ -1819,7 +1819,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 tools. Zero subscriptions. One spiteful field tech.
+    eggMessage: 82tools. Zero subscriptions. One spiteful field tech.
     clickMe: click me
     sourceOnGithub: Source on Github
   base:

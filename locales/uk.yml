@@ -1854,7 +1854,7 @@ components:
       magenta: Маджента
 layouts:
   menuLayout:
-    eggMessage: 80 інструментів. Нуль підписок. Один злопам'ятний польовий технік.
+    eggMessage: 82 інструменти. Нуль підписок. Один злопам'ятний польовий технік.
     clickMe: натисни сюди
     sourceOnGithub: Вихідний код на Github
   base:

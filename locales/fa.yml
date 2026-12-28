@@ -1819,7 +1819,7 @@ components:
       magenta: ارغوانی
 layouts:
   menuLayout:
-    eggMessage: 80 ابزار. صفر اشتراک. یک تکنسین میدانی کینه‌ای.
+    eggMessage: 82ابزار. صفر اشتراک. یک تکنسین میدانی کینه‌ای.
     clickMe: مرا کلیک کن
     sourceOnGithub: کد منبع در Github
   base:

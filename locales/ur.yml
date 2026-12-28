@@ -1819,7 +1819,7 @@ components:
       magenta: میجنٹا
 layouts:
   menuLayout:
-    eggMessage: 80 ٹولز۔ صفر سبسکرپشنز۔ ایک کینہ پرور فیلڈ ٹیکنیشن۔
+    eggMessage: 82ٹولز۔ صفر سبسکرپشنز۔ ایک کینہ پرور فیلڈ ٹیکنیشن۔
     clickMe: مجھے کلک کریں
     sourceOnGithub: GitHub پر سورس
   base:

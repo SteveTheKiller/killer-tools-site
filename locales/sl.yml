@@ -1819,7 +1819,7 @@ components:
       magenta: Škrlatna
 layouts:
   menuLayout:
-    eggMessage: 80 orodij. Brez naročnin. En trmast terenski tehnik.
+    eggMessage: 82orodij. Brez naročnin. En trmast terenski tehnik.
     clickMe: klikni me
     sourceOnGithub: Izvorna koda na GitHubu
   base:

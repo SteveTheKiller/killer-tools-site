@@ -1850,7 +1850,7 @@ components:
       magenta: 洋紅色
 layouts:
   menuLayout:
-    eggMessage: 80 款工具。零訂閱。一位滿腹牢騷的現場技術員。
+    eggMessage: 82款工具。零訂閱。一位滿腹牢騷的現場技術員。
     clickMe: 點我
     sourceOnGithub: 在 Github 上查看原始碼
   base:

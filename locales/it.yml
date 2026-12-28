@@ -1850,7 +1850,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 strumenti. Zero abbonamenti. Un tecnico sul campo vendicativo.
+    eggMessage: 82strumenti. Zero abbonamenti. Un tecnico sul campo vendicativo.
     clickMe: clicca qui
     sourceOnGithub: Codice sorgente su Github
   base:

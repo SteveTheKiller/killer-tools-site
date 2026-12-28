@@ -1819,7 +1819,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 eszköz. Nulla előfizetés. Egy bosszúszomjas terepszerelő.
+    eggMessage: 82eszköz. Nulla előfizetés. Egy bosszúszomjas terepszerelő.
     clickMe: kattints ide
     sourceOnGithub: 'Forráskód a Githubon'
   base:

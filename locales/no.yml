@@ -1854,7 +1854,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 verktøy. Null abonnementer. Én hevngjerrig feltekniker.
+    eggMessage: 82verktøy. Null abonnementer. Én hevngjerrig feltekniker.
     clickMe: klikk her
     sourceOnGithub: Kildekode på Github
   base:

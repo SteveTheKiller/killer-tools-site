@@ -1819,7 +1819,7 @@ components:
       magenta: मैजेंटा
 layouts:
   menuLayout:
-    eggMessage: 80 टूल। शून्य सब्सक्रिप्शन। एक कुढ़ता हुआ फ़ील्ड टेक्नीशियन।
+    eggMessage: 82टूल। शून्य सब्सक्रिप्शन। एक कुढ़ता हुआ फ़ील्ड टेक्नीशियन।
     clickMe: मुझे क्लिक करें
     sourceOnGithub: GitHub पर सोर्स
   base:

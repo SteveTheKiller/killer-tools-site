@@ -1823,7 +1823,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 herramientas. Cero suscripciones. Un técnico de campo rencoroso.
+    eggMessage: 82herramientas. Cero suscripciones. Un técnico de campo rencoroso.
     clickMe: 'haz clic aquí'
     sourceOnGithub: 'Código fuente en Github'
   base:

@@ -1819,7 +1819,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 alat. Nol langganan. Satu teknisi lapangan yang pendendam.
+    eggMessage: 82alat. Nol langganan. Satu teknisi lapangan yang pendendam.
     clickMe: klik saya
     sourceOnGithub: Sumber di Github
   base:

@@ -1819,7 +1819,7 @@ components:
       magenta: 자홍
 layouts:
   menuLayout:
-    eggMessage: 도구 80개. 구독 0개. 앙심 품은 현장 기술자 한 명.
+    eggMessage: 도구 82개. 구독 0개. 앙심 품은 현장 기술자 한 명.
     clickMe: 클릭해 보세요
     sourceOnGithub: GitHub의 소스
   base:

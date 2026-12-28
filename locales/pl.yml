@@ -1850,7 +1850,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 narzędzi. Zero subskrypcji. Jeden mściwy technik terenowy.
+    eggMessage: 82 narzędzia. Zero subskrypcji. Jeden mściwy technik terenowy.
     clickMe: kliknij mnie
     sourceOnGithub: Kod źródłowy na Github
   base:

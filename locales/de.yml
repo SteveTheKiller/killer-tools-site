@@ -1824,7 +1824,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 Tools. Keine Abos. Ein zorniger Field Tech.
+    eggMessage: 82Tools. Keine Abos. Ein zorniger Field Tech.
     clickMe: klick mich
     sourceOnGithub: Quelltext auf Github
   base:

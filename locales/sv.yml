@@ -1819,7 +1819,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 verktyg. Noll prenumerationer. En trotsig fälttekniker.
+    eggMessage: 82verktyg. Noll prenumerationer. En trotsig fälttekniker.
     clickMe: klicka på mig
     sourceOnGithub: Källkod på GitHub
   base:

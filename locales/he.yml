@@ -1819,7 +1819,7 @@ components:
       magenta: מג'נטה
 layouts:
   menuLayout:
-    eggMessage: 80 כלים. אפס מנויים. טכנאי שטח אחד ונקמני.
+    eggMessage: 82כלים. אפס מנויים. טכנאי שטח אחד ונקמני.
     clickMe: לחצו עליי
     sourceOnGithub: קוד המקור ב-Github
   base:

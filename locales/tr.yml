@@ -1850,7 +1850,7 @@ components:
       magenta: Macenta
 layouts:
   menuLayout:
-    eggMessage: 80 araç. Sıfır abonelik. Bir kinci saha teknisyeni.
+    eggMessage: 82araç. Sıfır abonelik. Bir kinci saha teknisyeni.
     clickMe: tıkla
     sourceOnGithub: Github'da kaynak kodu
   base:

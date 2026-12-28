@@ -1819,7 +1819,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 nástrojů. Žádná předplatná. Jeden zatrpklý terénní technik.
+    eggMessage: 82nástrojů. Žádná předplatná. Jeden zatrpklý terénní technik.
     clickMe: 'klikni na mě'
     sourceOnGithub: 'Zdrojový kód na GitHubu'
   base:

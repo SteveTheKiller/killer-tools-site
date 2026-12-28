@@ -1850,7 +1850,7 @@ components:
       magenta: Маджента
 layouts:
   menuLayout:
-    eggMessage: 80 құрал. Нөлдік жазылым. Бір өшпенді далалық техник.
+    eggMessage: 82құрал. Нөлдік жазылым. Бір өшпенді далалық техник.
     clickMe: мұнда басыңыз
     sourceOnGithub: Github-тағы бастапқы код
   base:

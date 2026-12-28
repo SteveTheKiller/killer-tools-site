@@ -1854,7 +1854,7 @@ components:
       magenta: Magenta
 layouts:
   menuLayout:
-    eggMessage: 80 ferramentas. Zero assinaturas. Um técnico de campo rancoroso.
+    eggMessage: 82ferramentas. Zero assinaturas. Um técnico de campo rancoroso.
     clickMe: clique aqui
     sourceOnGithub: Código-fonte no Github
   base:

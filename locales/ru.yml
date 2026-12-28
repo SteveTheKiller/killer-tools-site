@@ -1850,7 +1850,7 @@ components:
       magenta: Маджента
 layouts:
   menuLayout:
-    eggMessage: 80 инструментов. Ноль подписок. Один злопамятный полевой техник.
+    eggMessage: 82 инструмента. Ноль подписок. Один злопамятный полевой техник.
     clickMe: нажмите сюда
     sourceOnGithub: Исходный код на Github
   base:

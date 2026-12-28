@@ -1819,7 +1819,7 @@ components:
       magenta: ম্যাজেন্টা
 layouts:
   menuLayout:
-    eggMessage: ৮০টি টুল। কোনো সাবস্ক্রিপশন নেই। একজন বদমেজাজি ফিল্ড টেক।
+    eggMessage: ৮২টি টুল। কোনো সাবস্ক্রিপশন নেই। একজন বদমেজাজি ফিল্ড টেক।
     clickMe: এখানে ক্লিক করুন
     sourceOnGithub: GitHub-এ সোর্স
   base:

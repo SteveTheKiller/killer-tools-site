@@ -1850,7 +1850,7 @@ components:
       magenta: マゼンタ
 layouts:
   menuLayout:
-    eggMessage: 80個のツール。サブスクリプションはゼロ。意地悪なフィールド技術者が1人。
+    eggMessage: 82個のツール。サブスクリプションはゼロ。意地悪なフィールド技術者が1人。
     clickMe: クリックしてね
     sourceOnGithub: Githubでソースコードを見る
   base:
