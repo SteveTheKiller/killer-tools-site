@@ -1757,7 +1757,7 @@ tools:
     description: Kryptert notatblokk for teknikere. Rik tekst, bilder i teksten, ekte tabeller, umiddelbart søk, SQLCipher AES-256 og deling av .knote-filer.
   killendar:
     title: The Killendar
-    description: Kryptert kalender for Windows, Linux og Android. Måneds-, uke-, dags-, agenda- og årsvisning, fargekategorier, import og eksport av iCalendar, og avtaler som ligger i én fil på din egen maskin.
+    description: Kryptert kalender for Windows, Linux og Android. Måneds-, uke-, dags-, agenda- og årsvisning, fargekategorier, import og eksport av iCalendar, og avtaler som ligger i én fil på din egen maskin, uten konto.
 ui:
   diffEditor:
     originalLabel: ORIGINAL

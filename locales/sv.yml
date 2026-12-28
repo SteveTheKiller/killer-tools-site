@@ -1753,7 +1753,7 @@ tools:
     description: Krypterat anteckningsblock för tekniker. Formaterad text, infogade bilder, riktiga tabeller, direktsökning, SQLCipher AES-256 och delning via .knote.
   killendar:
     title: The Killendar
-    description: Krypterad kalender för Windows, Linux och Android. Vyer för månad, vecka, dag, agenda och år, färgkategorier, import och export av iCalendar, och möten som ligger i en enda fil på din egen dator.
+    description: Krypterad kalender för Windows, Linux och Android. Vyer för månad, vecka, dag, agenda och år, färgkategorier, import och export av iCalendar, och möten som ligger i en enda fil på din egen dator, utan konto.
 components:
   localeSelector:
     language: Språk

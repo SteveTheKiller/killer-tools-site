@@ -1753,7 +1753,7 @@ tools:
     description: Šifrovaný poznámkový blok pro techniky. Formátovaný text, obrázky v textu, skutečné tabulky, okamžité vyhledávání, SQLCipher AES-256 a sdílení souborů .knote.
   killendar:
     title: The Killendar
-    description: Šifrovaný kalendář pro Windows, Linux a Android. Zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, import a export iCalendar a schůzky uložené v jediném souboru na vašem vlastním počítači.
+    description: Šifrovaný kalendář pro Windows, Linux a Android. Zobrazení měsíce, týdne, dne, agendy a roku, barevné kategorie, import a export iCalendar a schůzky uložené bez účtu v jediném souboru na vašem vlastním počítači.
 components:
   localeSelector:
     language: Jazyk

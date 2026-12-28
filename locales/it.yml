@@ -1753,7 +1753,7 @@ tools:
     description: Blocco note cifrato per tecnici. Testo formattato, immagini inline, vere tabelle, ricerca istantanea, SQLCipher AES-256 e condivisione di file .knote.
   killendar:
     title: The Killendar
-    description: Calendario cifrato per Windows, Linux e Android. Viste mese, settimana, giorno, agenda e anno, categorie colorate, importazione ed esportazione iCalendar, e appuntamenti che restano in un unico file sul tuo computer.
+    description: Calendario cifrato per Windows, Linux e Android. Viste mese, settimana, giorno, agenda e anno, categorie colorate, importazione ed esportazione iCalendar, e appuntamenti che restano in un unico file sul tuo computer, senza bisogno di un account.
 ui:
   diffEditor:
     originalLabel: ORIGINALE

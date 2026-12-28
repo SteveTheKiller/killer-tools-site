@@ -1753,7 +1753,7 @@ tools:
     description: Teknisyenler için şifreli not defteri. Zengin metin, satır içi görseller, gerçek tablolar, anında arama, SQLCipher AES-256 ve .knote paylaşımı.
   killendar:
     title: The Killendar
-    description: Windows, Linux ve Android için şifreli takvim. Ay, hafta, gün, ajanda ve yıl görünümleri, renk kategorileri, iCalendar içe ve dışa aktarma ve kendi bilgisayarınızda tek bir dosyada duran randevular.
+    description: Windows, Linux ve Android için şifreli takvim. Ay, hafta, gün, ajanda ve yıl görünümleri, renk kategorileri, iCalendar içe ve dışa aktarma ve hesap gerektirmeden kendi bilgisayarınızda tek bir dosyada duran randevular.
 ui:
   diffEditor:
     originalLabel: ORİJİNAL

@@ -1757,7 +1757,7 @@ tools:
     description: Sổ tay được mã hóa dành cho kỹ thuật viên. Văn bản có định dạng, ảnh nội tuyến, bảng thực thụ, tìm kiếm tức thì, SQLCipher AES-256 và chia sẻ tệp .knote.
   killendar:
     title: The Killendar
-    description: Lịch được mã hóa cho Windows, Linux và Android. Chế độ xem tháng, tuần, ngày, lịch trình và năm, danh mục màu, nhập và xuất iCalendar, cùng các cuộc hẹn nằm trong một tệp duy nhất trên máy của bạn.
+    description: Lịch được mã hóa cho Windows, Linux và Android. Chế độ xem tháng, tuần, ngày, lịch trình và năm, danh mục màu, nhập và xuất iCalendar, cùng các cuộc hẹn nằm trong một tệp duy nhất trên máy của bạn, không cần tài khoản.
 ui:
   diffEditor:
     originalLabel: BẢN GỐC

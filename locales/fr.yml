@@ -1754,7 +1754,7 @@ tools:
     description: Bloc-notes chiffré pour les techniciens. Texte enrichi, images intégrées, vrais tableaux, recherche instantanée, SQLCipher AES-256 et partage de fichiers .knote.
   killendar:
     title: The Killendar
-    description: Calendrier chiffré pour Windows, Linux et Android. Vues mois, semaine, jour, agenda et année, catégories de couleur, import et export iCalendar, et rendez-vous conservés dans un seul fichier sur votre propre machine.
+    description: Calendrier chiffré pour Windows, Linux et Android. Vues mois, semaine, jour, agenda et année, catégories de couleur, import et export iCalendar, et rendez-vous conservés dans un seul fichier sur votre propre machine, sans compte.
 components:
   localeSelector:
     language: Langue

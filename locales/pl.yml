@@ -1753,7 +1753,7 @@ tools:
     description: Szyfrowany notatnik dla techników. Tekst sformatowany, obrazy w tekście, prawdziwe tabele, błyskawiczne wyszukiwanie, SQLCipher AES-256 i udostępnianie plików .knote.
   killendar:
     title: The Killendar
-    description: Szyfrowany kalendarz dla Windows, Linuksa i Androida. Widoki miesiąca, tygodnia, dnia, agendy i roku, kategorie kolorów, import i eksport iCalendar oraz wydarzenia przechowywane w jednym pliku na Twoim komputerze.
+    description: Szyfrowany kalendarz dla Windows, Linuksa i Androida. Widoki miesiąca, tygodnia, dnia, agendy i roku, kategorie kolorów, import i eksport iCalendar oraz wydarzenia przechowywane bez konta, w jednym pliku na Twoim komputerze.
 ui:
   diffEditor:
     originalLabel: ORYGINAŁ

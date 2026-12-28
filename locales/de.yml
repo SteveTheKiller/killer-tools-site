@@ -1758,7 +1758,7 @@ tools:
     description: Verschlüsselter Notizblock für Techniker. Rich Text, Bilder im Text, echte Tabellen, sofortige Suche, SQLCipher AES-256 und .knote-Freigabe.
   killendar:
     title: The Killendar
-    description: Verschlüsselter Kalender für Windows, Linux und Android. Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, Farbkategorien, iCalendar-Import und -Export und Termine, die in einer einzigen Datei auf Ihrem eigenen Rechner bleiben.
+    description: Verschlüsselter Kalender für Windows, Linux und Android. Monats-, Wochen-, Tages-, Agenda- und Jahresansicht, Farbkategorien, iCalendar-Import und -Export und Termine, die ohne Konto in einer einzigen Datei auf Ihrem eigenen Rechner bleiben.
 components:
   localeSelector:
     language: Sprache

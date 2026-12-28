@@ -1754,7 +1754,7 @@ tools:
     description: دفتر ملاحظات مشفّر للفنيين. نص منسق وصور مضمنة وجداول حقيقية وبحث فوري وتشفير SQLCipher AES-256 ومشاركة بصيغة .knote.
   killendar:
     title: The Killendar
-    description: تقويم مشفّر لأنظمة Windows وLinux وAndroid. عروض الشهر والأسبوع واليوم وجدول الأعمال والسنة، وفئات لونية، واستيراد iCalendar وتصديره، ومواعيد تبقى في ملف واحد على جهازك.
+    description: تقويم مشفّر لأنظمة Windows وLinux وAndroid. عروض الشهر والأسبوع واليوم وجدول الأعمال والسنة، وفئات لونية، واستيراد iCalendar وتصديره، ومواعيد تبقى في ملف واحد على جهازك بلا حساب.
 components:
   localeSelector:
     language: اللغة

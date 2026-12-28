@@ -1753,7 +1753,7 @@ tools:
     description: 技術者向けの暗号化メモ帳です。リッチテキスト、インライン画像、本物の表、即時検索、SQLCipher AES-256、.knote共有に対応しています。
   killendar:
     title: The Killendar
-    description: Windows、Linux、Android向けの暗号化カレンダーです。月、週、日、予定リスト、年の表示、色分けカテゴリ、iCalendarのインポートとエクスポートに対応し、予定はお使いの端末上の1つのファイルに保存されます。
+    description: Windows、Linux、Android向けの暗号化カレンダーです。月、週、日、予定リスト、年の表示、色分けカテゴリ、iCalendarのインポートとエクスポートに対応し、予定はアカウントなしで、お使いの端末上の1つのファイルに保存されます。
 ui:
   diffEditor:
     originalLabel: オリジナル

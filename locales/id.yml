@@ -1753,7 +1753,7 @@ tools:
     description: Buku catatan terenkripsi untuk teknisi. Teks kaya, gambar sebaris, tabel sungguhan, pencarian instan, SQLCipher AES-256, dan berbagi .knote.
   killendar:
     title: The Killendar
-    description: Kalender terenkripsi untuk Windows, Linux, dan Android. Tampilan bulan, minggu, hari, agenda, dan tahun, kategori warna, impor dan ekspor iCalendar, serta janji temu yang tersimpan dalam satu file di komputer Anda sendiri.
+    description: Kalender terenkripsi untuk Windows, Linux, dan Android. Tampilan bulan, minggu, hari, agenda, dan tahun, kategori warna, impor dan ekspor iCalendar, serta janji temu yang tersimpan dalam satu file di komputer Anda sendiri, tanpa akun.
 components:
   localeSelector:
     language: Bahasa

@@ -1757,7 +1757,7 @@ tools:
     description: Bloco de notas criptografado para técnicos. Texto formatado, imagens no texto, tabelas reais, busca instantânea, SQLCipher AES-256 e compartilhamento de arquivos .knote.
   killendar:
     title: The Killendar
-    description: Calendário criptografado para Windows, Linux e Android. Visões de mês, semana, dia, agenda e ano, categorias de cores, importação e exportação de iCalendar e compromissos guardados em um único arquivo na sua própria máquina.
+    description: Calendário criptografado para Windows, Linux e Android. Visões de mês, semana, dia, agenda e ano, categorias de cores, importação e exportação de iCalendar e compromissos guardados em um único arquivo na sua própria máquina, sem precisar de conta.
 ui:
   diffEditor:
     originalLabel: ORIGINAL

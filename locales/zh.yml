@@ -1753,7 +1753,7 @@ tools:
     description: 面向技术人员的加密记事本。支持富文本、内嵌图片、真正的表格、即时搜索、SQLCipher AES-256 和 .knote 分享。
   killendar:
     title: The Killendar
-    description: 适用于 Windows、Linux 和 Android 的加密日历。提供月、周、日、日程和年视图，支持颜色分类、iCalendar 导入导出，所有日程都保存在你自己电脑上的一个文件中。
+    description: 适用于 Windows、Linux 和 Android 的加密日历。提供月、周、日、日程和年视图，支持颜色分类、iCalendar 导入导出，所有日程都保存在你自己电脑上的一个文件中，无需账户。
 ui:
   diffEditor:
     originalLabel: 原始

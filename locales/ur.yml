@@ -1753,7 +1753,7 @@ tools:
     description: ٹیکنیشنز کے لیے انکرپٹڈ نوٹ پیڈ۔ رچ ٹیکسٹ، ان لائن تصاویر، حقیقی ٹیبلز، فوری تلاش، SQLCipher AES-256 اور .knote شیئرنگ۔
   killendar:
     title: The Killendar
-    description: Windows، Linux اور Android کے لیے انکرپٹڈ کیلنڈر۔ مہینہ، ہفتہ، دن، ایجنڈا اور سال ویوز، رنگین زمرے، iCalendar امپورٹ اور ایکسپورٹ، اور ملاقاتیں جو آپ کی اپنی مشین پر ایک ہی فائل میں رہتی ہیں۔
+    description: Windows، Linux اور Android کے لیے انکرپٹڈ کیلنڈر۔ مہینہ، ہفتہ، دن، ایجنڈا اور سال ویوز، رنگین زمرے، iCalendar امپورٹ اور ایکسپورٹ، اور ملاقاتیں جو بغیر اکاؤنٹ کے آپ کی اپنی مشین پر ایک ہی فائل میں رہتی ہیں۔
 components:
   localeSelector:
     language: زبان

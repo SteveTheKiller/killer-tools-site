@@ -1753,7 +1753,7 @@ tools:
     description: Titkosított jegyzettömb technikusoknak. Formázott szöveg, beágyazott képek, valódi táblázatok, azonnali keresés, SQLCipher AES-256 és .knote megosztás.
   killendar:
     title: The Killendar
-    description: Titkosított naptár Windowsra, Linuxra és Androidra. Hónap, hét, nap, napirend és év nézet, színes kategóriák, iCalendar import és export, és a találkozók egyetlen fájlban maradnak a saját gépén.
+    description: Titkosított naptár Windowsra, Linuxra és Androidra. Hónap, hét, nap, napirend és év nézet, színes kategóriák, iCalendar import és export, és a találkozók fiók nélkül, egyetlen fájlban maradnak a saját gépén.
 components:
   localeSelector:
     language: Nyelv

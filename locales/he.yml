@@ -1753,7 +1753,7 @@ tools:
     description: פנקס רשימות מוצפן לטכנאים. טקסט עשיר, תמונות בשורה, טבלאות אמיתיות, חיפוש מיידי, SQLCipher AES-256 ושיתוף קובצי knote.
   killendar:
     title: The Killendar
-    description: לוח שנה מוצפן ל-Windows, ל-Linux ול-Android. תצוגות חודש, שבוע, יום, סדר יום ושנה, קטגוריות צבע, ייבוא וייצוא iCalendar ופגישות שנשארות בקובץ אחד במחשב שלכם.
+    description: לוח שנה מוצפן ל-Windows, ל-Linux ול-Android. תצוגות חודש, שבוע, יום, סדר יום ושנה, קטגוריות צבע, ייבוא וייצוא iCalendar ופגישות שנשארות בקובץ אחד במחשב שלכם, בלי חשבון.
 components:
   localeSelector:
     language: שפה
