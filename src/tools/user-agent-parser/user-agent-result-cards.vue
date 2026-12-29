@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { UAParser } from 'ua-parser-js';
 import type { UserAgentResultSection } from './user-agent-parser.types';
+import { px } from '@/utils/px';
 
 const props = defineProps<{
   userAgentInfo?: UAParser.IResult
@@ -11,7 +12,7 @@ const { userAgentInfo, sections } = toRefs(props);
 
 <template>
   <div>
-    <n-grid :x-gap="12" :y-gap="8" cols="1 s:2" responsive="screen">
+    <n-grid :x-gap="px(12, 'gap')" :y-gap="px(8, 'gap')" cols="1 s:2" responsive="screen">
       <n-gi v-for="{ heading, icon, content } in sections" :key="heading">
         <c-card h-full>
           <div flex items-center gap-3>

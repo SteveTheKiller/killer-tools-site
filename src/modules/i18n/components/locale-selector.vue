@@ -111,14 +111,13 @@ function localeRank(code: string) {
 
 const localeOptions = computed(() =>
   [...availableLocales].sort((a, b) => localeRank(a) - localeRank(b)).map(code => ({
-    label: () => h('span', { style: 'display: flex; justify-content: space-between; gap: 12px; min-width: 138px;' }, [
+    label: () => h('span', { class: 'locale-menu-name' }, [
       h('span', `${localesLong[displayKey(code)] ?? code}${code === locale.value ? ' ✓' : ''}`),
       h('span', { class: 'locale-code', style: 'opacity: 0.6;' }, localeCodes[code] ?? code),
     ]),
     icon: () => h('span', {
       'class': 'locale-menu-flag',
       'aria-hidden': 'true',
-      'style': 'display: block; width: 18px; height: 18px; overflow: hidden; border-radius: 50%; line-height: 0; border: 1px solid rgba(255, 255, 255, 0.25);',
       'innerHTML': (flags[displayKey(code)] ?? flags.en).replace('<svg ', '<svg width="100%" height="100%" '),
     }),
     key: code,
@@ -169,12 +168,14 @@ function selectLocale(code: string) {
    past the bottom of the window: it scrolls on its own without dragging the page.
    One column of 28 rows is about 970px tall, so any window shorter than 1080px
    (phones and most desktop windows alike) gets two columns at half the height.
-   Desktop windows draw it at 85%, so there the limit is 918px.
+   Desktop windows show it at 85% of that size, so there the limit is 918px.
    Sides use logical properties so the divider and insets mirror in right to left
    languages. */
+.locale-menu-name { display: flex; justify-content: space-between; gap: 12px; min-width: 138px; }
+.locale-menu-flag { display: block; width: 18px; height: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; line-height: 0; }
 .locale-menu.n-dropdown-menu {
-  max-width: calc(100vw / var(--ui-scale) - 16px);
-  max-height: calc(100dvh / var(--ui-scale) - 80px);
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 80px);
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;

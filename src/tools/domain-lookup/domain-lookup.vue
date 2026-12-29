@@ -511,7 +511,7 @@ async function runLookup() {
             <div class="grid grid-cols-1 gap-8px">
               <div v-for="i in 5" :key="i" class="rounded p-2" style="background: rgba(255,255,255,0.05)">
                 <div class="skeleton-line" style="width: 30%; height: 10px; margin-bottom: 6px;" />
-                <div class="skeleton-line" :style="`width: ${55 + (i * 7) % 30}%; height: 12px;`" />
+                <div class="skeleton-line" :style="`width: ${55 + (i * 7) % 30}%`" />
               </div>
             </div>
           </c-card>
@@ -520,7 +520,7 @@ async function runLookup() {
           <c-card v-for="i in 4" :key="i">
             <div class="skeleton-line" style="width: 35%; height: 18px; margin-bottom: 16px;" />
             <div v-for="j in 2" :key="j" class="mb-1 rounded p-2" style="background: rgba(255,255,255,0.05)">
-              <div class="skeleton-line" :style="`width: ${50 + (j * 11) % 35}%; height: 12px;`" />
+              <div class="skeleton-line" :style="`width: ${50 + (j * 11) % 35}%`" />
             </div>
           </c-card>
         </div>
@@ -802,6 +802,7 @@ async function runLookup() {
 }
 
 .skeleton-line {
+  height: 12px;
   border-radius: 4px;
   background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.05) 75%);
   background-size: 200% 100%;

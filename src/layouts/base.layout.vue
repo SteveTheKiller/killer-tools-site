@@ -11,6 +11,7 @@ import { config } from '@/config';
 import { useStyleStore } from '@/stores/style.store';
 import { ACCENT_THEMES, THEME_DEFAULT_ACCENT } from '@/themes';
 import { useToolStore } from '@/tools/tools.store';
+import { picture } from '@/utils/px';
 import MenuLayout from '../components/MenuLayout.vue';
 
 const themeVars = useThemeVars();
@@ -54,9 +55,9 @@ const tools = computed<ToolCategory[]>(() => [
         </button>
         <RouterLink to="/" class="sider-logo" :aria-label="t('layouts.base.homeLabel')">
           <!-- Brand icon: large behind the wordmark, fading toward the bottom -->
-          <img class="wm-bg" src="/app-icon-512.png" alt="" aria-hidden="true">
+          <img class="wm-bg" v-bind="picture('/app-icon-512.png', 150)" alt="" aria-hidden="true">
           <!-- Generated beveled wordmark art (per-accent files) -->
-          <img class="wm" :src="wmSrc" alt="KillerTOOLS">
+          <img class="wm" v-bind="picture(wmSrc, 236)" alt="KillerTOOLS">
         </RouterLink>
 
         <CollapsibleToolMenu :tools-by-category="tools" />
@@ -103,14 +104,14 @@ const tools = computed<ToolCategory[]>(() => [
 
         <c-tooltip class="tb-tip" :tooltip="t('tools.setup.description')" position="bottom">
           <RouterLink to="/setup" class="tb-app tb-setup" aria-label="KillerSetup">
-            <img class="tb-app-mark" src="/brand/killersetup.png?v=71e9955f" alt="">
-            <img class="tb-setup-wm on-dark" src="/brand/killersetup-wordmark-dark.png" alt="" width="1099" height="260">
-            <img class="tb-setup-wm on-light" src="/brand/killersetup-wordmark-light.png" alt="" width="1099" height="260">
+            <img class="tb-app-mark" v-bind="picture('/brand/killersetup.png?v=71e9955f', 28)" alt="">
+            <img class="tb-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 126)" alt="">
+            <img class="tb-setup-wm on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 126)" alt="">
           </RouterLink>
         </c-tooltip>
         <c-tooltip class="tb-tip" tooltip="KillerMCP" position="bottom">
           <RouterLink to="/mcp" class="tb-app" aria-label="KillerMCP">
-            <img class="tb-app-mark" src="/brand/mcp.png?v=c11f3506" alt="">
+            <img class="tb-app-mark" v-bind="picture('/brand/mcp.png?v=c11f3506', 28)" alt="">
             <span class="tb-mcp-wm mcp-wordmark" aria-hidden="true">Killer<span class="on-marker">MCP</span></span>
           </RouterLink>
         </c-tooltip>
@@ -529,5 +530,11 @@ html:not(.dark) .sider-collapse {
       font-size: 16px;
     }
   }
+}
+
+/* Centered by hand, so that no picture lies between two pixels */
+@media (min-width: 766px) {
+  .tb-app { height: 30PX; }
+  .sider-logo .wm-bg { left: 46PX; transform: none; }
 }
 </style>

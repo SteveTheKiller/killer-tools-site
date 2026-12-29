@@ -175,6 +175,10 @@ function copyValue(value: string) {
   cursor: pointer;
   transition: background 0.1s;
 }
+/* A pixel less at the sides than 85% gives, so that no line of a card breaks earlier for it */
+@media (min-width: 766px) {
+  .sku-body { padding-inline: 13PX; }
+}
 .sku-body-copied {
   background: rgba(var(--kt-accent-rgb), 0.12) !important;
 }

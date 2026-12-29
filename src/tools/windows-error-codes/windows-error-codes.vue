@@ -178,6 +178,10 @@ html:not(.dark) .wec-hex {
   flex-direction: column;
   gap: 6px;
 }
+/* A pixel less at the sides than 85% gives, so that no line of a card breaks earlier for it */
+@media (min-width: 766px) {
+  .wec-body { padding-inline: 13PX; }
+}
 
 .wec-name {
   font-size: 0.88rem;

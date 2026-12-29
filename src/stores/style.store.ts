@@ -6,8 +6,8 @@ import { computed, nextTick, watch, watchEffect } from 'vue';
 import { FIRST_LOOK } from '@/first-look';
 import { accentCache, accentTriple, accentVars, selectionVars, themeInputColor } from '@/themes';
 import { grainTileUrl, parseColor } from '@/utils/grain-tile';
+import { SCALE } from '@/utils/real-sizes';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
-import { uiScale } from '@/utils/ui-scale';
 
 const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka'];
 const VALID_ACCENTS: (KtAccentKey | '')[] = ['', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'];
@@ -39,7 +39,7 @@ export const useStyleStore = defineStore('style', {
     const ktGrain = useStorage('kt-grain', true) as Ref<boolean>;
 
     const isDarkTheme = computed(() => ktTheme.value !== 'light');
-    // Ends where App.vue starts the 85% page scale, so a small screen is always at full size.
+    // Ends where the desktop sizes of utils/real-sizes.ts start, so a small screen always has the full ones.
     const isSmallScreen = useMediaQuery('(max-width: 765px)');
     const isMenuCollapsed = useStorage('isMenuCollapsed', isSmallScreen.value) as Ref<boolean>;
 
@@ -106,7 +106,7 @@ export const useStyleStore = defineStore('style', {
 
       // Trash Polka ink, drawn in the chosen accent (KillerUI TrashPolkaInk port)
       if (ktTheme.value === 'trashpolka' && t) {
-        void applyTrashPolka(t.base, isSmallScreen.value ? 1 : uiScale());
+        void applyTrashPolka(t.base, isSmallScreen.value ? 1 : SCALE);
       }
       else {
         clearTrashPolka();

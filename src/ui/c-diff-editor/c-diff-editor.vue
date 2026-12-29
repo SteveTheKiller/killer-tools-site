@@ -2,6 +2,7 @@
 import * as monaco from 'monaco-editor';
 import EditorWorker from 'monaco-editor/editor/editor.worker.js?worker';
 import { useStyleStore } from '@/stores/style.store';
+import { px } from '@/utils/px';
 
 const props = withDefaults(defineProps<{ options?: monaco.editor.IDiffEditorOptions }>(), { options: () => ({}) });
 const { options } = toRefs(props);
@@ -57,7 +58,7 @@ useResizeObserver(wrapperRef, (entries) => {
     return;
   }
 
-  const narrow = w < 500;
+  const narrow = w < px(500);
   if (narrow !== isNarrow.value) {
     if (narrow && editor) {
       originalText.value = editor.getOriginalEditor().getValue();
@@ -87,6 +88,7 @@ onMounted(() => {
     originalEditable: true,
     renderSideBySide: true,
     minimap: { enabled: false },
+    fontSize: px(14, 'font'),
   });
 
   editor.setModel({

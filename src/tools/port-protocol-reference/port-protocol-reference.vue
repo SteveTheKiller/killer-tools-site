@@ -333,4 +333,10 @@ html:not(.dark) .ppr-port {
   color: #ca8a04;
   border: 1px solid rgba(234, 179, 8, 0.2);
 }
+
+/* A little less than 85% gives, so that no line of a card breaks earlier for it */
+@media (min-width: 766px) {
+  .ppr-body { padding-inline: 13PX; }
+  .ppr-notes { font-size: 9.5PX; }
+}
 </style>

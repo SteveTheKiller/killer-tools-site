@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { IconBrandReddit } from '@tabler/icons-vue';
 import { useStyleStore } from '@/stores/style.store';
+import { px } from '@/utils/px';
 
 const { t } = useI18n();
 const styleStore = useStyleStore();
@@ -8,7 +9,7 @@ const { isMenuCollapsed, isSmallScreen } = toRefs(styleStore);
 const siderPosition = computed(() => (isSmallScreen.value ? 'absolute' : 'static'));
 // Footer starts at the sider's right edge so it never sits under the sidebar
 // (0 when the sider is collapsed or overlaid on a small screen)
-const footerLeft = computed(() => (isMenuCollapsed.value || isSmallScreen.value ? '0px' : '260px'));
+const footerLeft = computed(() => (isMenuCollapsed.value || isSmallScreen.value ? '0px' : `${px(260)}px`));
 
 // KillerUI ShadowScrollViewer: an edge cue shows only while more content lies
 // past that edge (ScrollEdgeVisibilityConverter, 0.5px threshold).
@@ -63,7 +64,7 @@ onBeforeUnmount(() => {
         id="kt-sider"
         collapse-mode="transform"
         :collapsed-width="0"
-        :width="260"
+        :width="px(260)"
         :collapsed="isMenuCollapsed"
         :show-trigger="false"
         :native-scrollbar="false"
@@ -92,7 +93,7 @@ onBeforeUnmount(() => {
          under the sidebar (the sider runs full height to own the corner) -->
     <div class="kt-statusbar" :style="{ marginInlineStart: footerLeft }">
       <a class="sb-link reddit-community" href="https://www.reddit.com/r/KillerTools/" aria-label="r/KillerTools" target="_blank" rel="noopener noreferrer">
-        <IconBrandReddit :size="16" :stroke-width="1.8" aria-hidden="true" />
+        <IconBrandReddit :size="px(16)" :stroke-width="1.8" aria-hidden="true" />
         <span>r/KillerTools</span>
       </a>
       <span class="sb-right">
@@ -166,7 +167,7 @@ onBeforeUnmount(() => {
 /* Frame column: main row (sider + content) on top, statusbar rail across the
    full width underneath - the sidebar is enclosed by the frame like the apps */
 .kt-frame {
-  height: calc(100vh / var(--ui-scale));
+  height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -175,7 +176,7 @@ onBeforeUnmount(() => {
 .kt-main-row {
   flex: 1 1 auto;
   min-height: 0;
-  height: calc(100vh / var(--ui-scale) - 25px);
+  height: calc(100vh - 25px);
   /* Above the statusbar in paint order, so the pane's shadow lands ON the
      footer; overflow released on the wrapper AND its scroll container so
      the shadow is never clipped */
@@ -287,7 +288,7 @@ html:not(.dark) .content {
      --kt-chrome-bg is a gradient on the grunge themes, painted fixed at
      viewport size so all the rails show one aligned gradient. */
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000));
-  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale));
+  background-size: 256px 256px, 100vw 100vh;
   background-attachment: scroll, fixed;
   position: relative;
   flex-shrink: 0;
@@ -322,7 +323,7 @@ html:not(.dark) .content {
   gap: 16px;
   padding: 0 16px;
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000));
-  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale));
+  background-size: 256px 256px, 100vw 100vh;
   background-attachment: scroll, fixed;
   position: relative;
   transition: margin-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -495,7 +496,7 @@ html:not(.dark) .kt-egg-toast {
 }
 @keyframes kt-dripfall {
   to {
-    transform: translateY(calc(112vh / var(--ui-scale)));
+    transform: translateY(112vh);
   }
 }
 </style>

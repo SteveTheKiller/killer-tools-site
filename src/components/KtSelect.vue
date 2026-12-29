@@ -4,7 +4,7 @@
 // CLOSED control steps the selection, wheel over the OPEN list scrolls it,
 // and there are no native title tooltips to cut across the menu.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { pageRect, toPagePx } from '@/utils/ui-scale';
+import { px } from '@/utils/px';
 
 interface KtOption { label: string, value: string | number, disabled?: boolean }
 interface KtGroup { type: 'group', label: string, key?: string, children: KtOption[] }
@@ -60,19 +60,19 @@ function reposition() {
   if (!t) {
     return;
   }
-  const r = pageRect(t);
-  const windowHeight = toPagePx(window.innerHeight);
-  const spaceBelow = windowHeight - r.bottom - 12;
-  const openUp = spaceBelow < 180 && r.top > spaceBelow;
+  const r = t.getBoundingClientRect();
+  const gap = px(4, 'gap');
+  const spaceBelow = window.innerHeight - r.bottom - px(12, 'gap');
+  const openUp = spaceBelow < px(180) && r.top > spaceBelow;
   menuStyle.value = {
     position: 'fixed',
     left: `${r.left}px`,
     width: `${r.width}px`,
     zIndex: '2000',
     ...(openUp
-      ? { bottom: `${windowHeight - r.top + 4}px` }
-      : { top: `${r.bottom + 4}px` }),
-    maxHeight: `${Math.max(140, Math.min(280, (openUp ? r.top : spaceBelow) - 4))}px`,
+      ? { bottom: `${window.innerHeight - r.top + gap}px` }
+      : { top: `${r.bottom + gap}px` }),
+    maxHeight: `${Math.max(px(140), Math.min(px(280), (openUp ? r.top : spaceBelow) - gap))}px`,
   };
 }
 

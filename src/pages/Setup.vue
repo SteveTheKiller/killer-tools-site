@@ -7,6 +7,7 @@ import SetupFilm from '@/components/SetupFilm.vue';
 import TextLines from '@/components/TextLines.vue';
 import { useHashScroll } from '@/composable/hashScroll';
 import { linuxOf } from '@/utils/linuxSystem';
+import { picture } from '@/utils/px';
 import { sentences } from '@/utils/sentences';
 import { windowsLine } from '@/utils/setupFile';
 import { setupForLinux } from '@/utils/setupForLinux';
@@ -188,10 +189,10 @@ useHead({
     <PageTop id="windows" :download="`${downloadUrl}#${onLinux ? linuxFile.id : 'windows'}`" :download-line="onLinux ? linuxFile.name : windowsLine" :facts="facts" class="setup-top">
       <template #name>
         <div class="setup-heading">
-          <img class="setup-mark" src="/brand/killersetup-icon.png?v=2e20b531" alt="" width="256" height="256">
+          <img class="setup-mark" v-bind="picture('/brand/killersetup-icon.png?v=2e20b531', 162)" alt="">
           <h1>
-            <img class="on-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup" width="1099" height="260">
-            <img class="on-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup" width="1099" height="260">
+            <img class="on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 441)" alt="KillerSetup">
+            <img class="on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 441)" alt="KillerSetup">
           </h1>
         </div>
       </template>
@@ -285,10 +286,10 @@ html:not(.dark) .setup-page { color: rgba(0, 0, 0, .75); }
 h3 { margin: 18px 0 6px; font-size: inherit; font-weight: 700; }
 
 /* The name is as high as on the apps' sites: the box 162px, and "Killer" in the wordmark as big as there. */
-.setup-heading { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: min(58px, calc(8.4vw / var(--ui-scale))); direction: ltr; }
-.setup-mark { flex: none; width: 2.8em; height: 2.8em; object-fit: contain; }
+.setup-heading { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: min(58px, 8.4vw); direction: ltr; }
+.setup-mark { flex: none; width: min(162px, 23.5vw); height: min(162px, 23.5vw); object-fit: contain; }
 /* The art has empty room under the ink, which the margin takes back. */
-h1 { width: 7.6em; margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
+h1 { width: min(441px, 63.8vw); margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
 h1 img { width: 100%; height: auto; }
 h1 .on-light, html:not(.dark) h1 .on-dark { display: none; }
 html:not(.dark) h1 .on-light { display: inline; }

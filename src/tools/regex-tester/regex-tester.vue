@@ -385,7 +385,7 @@ const cheatsheet = [
   flex-shrink: 0;
   position: sticky;
   top: 16px;
-  max-height: calc(100vh / var(--ui-scale) - 80px);
+  max-height: calc(100vh - 80px);
   overflow-y: auto;
 }
 

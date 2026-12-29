@@ -196,6 +196,11 @@ html:not(.dark) .gpr-category {
   flex-direction: column;
   gap: 6px;
 }
+/* A pixel less at the sides than 85% gives, so that no line of a card breaks earlier for it */
+@media (min-width: 766px) {
+  .gpr-body { padding-inline: 13PX; }
+  .gpr-bar { padding-inline: 13PX !important; }
+}
 
 .gpr-path {
   font-size: 0.75rem;

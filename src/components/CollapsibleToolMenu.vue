@@ -4,6 +4,7 @@ import { useStorage } from '@vueuse/core';
 import { useThemeVars } from 'naive-ui';
 import { RouterLink, useRoute } from 'vue-router';
 import { useStyleStore } from '@/stores/style.store';
+import { picture, px } from '@/utils/px';
 import MenuIconItem from './MenuIconItem.vue';
 
 const props = withDefaults(defineProps<{ toolsByCategory?: ToolCategory[] }>(), { toolsByCategory: () => [] });
@@ -27,8 +28,8 @@ function makeLabel(tool: Tool) {
     const brand = APP_BRAND[tool.path];
     if (brand) {
       return h(RouterLink, { to: tool.path }, { default: () => [
-        h('img', { class: 'wm-menu wm-menu-dark', src: `/brand/${brand.wm}-wordmark-dark.png`, alt: tool.name }),
-        h('img', { class: 'wm-menu wm-menu-light', src: `/brand/${brand.wm}-wordmark-light.png`, alt: tool.name }),
+        h('img', { class: 'wm-menu wm-menu-dark', ...picture(`/brand/${brand.wm}-wordmark-dark.png`, 26, 'h'), alt: tool.name }),
+        h('img', { class: 'wm-menu wm-menu-light', ...picture(`/brand/${brand.wm}-wordmark-light.png`, 26, 'h'), alt: tool.name }),
       ] });
     }
     return h(RouterLink, { to: tool.path }, { default: () => tool.name });
@@ -107,10 +108,11 @@ function onMenuSelect() {
         <n-menu
           class="menu"
           :value="route.path"
-          :collapsed-width="64"
-          :collapsed-icon-size="22"
+          :collapsed-width="px(64)"
+          :collapsed-icon-size="px(22)"
+          :icon-size="px(20)"
           :options="tools"
-          :indent="8"
+          :indent="px(8, 'gap')"
           :default-expand-all="true"
           @update:value="onMenuSelect"
         />
@@ -264,5 +266,15 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
       opacity: 0.5;
     }
   }
+}
+
+@media (min-width: 766px) {
+  /* Centered by hand, so that the arrow doesn't lie between two pixels */
+  .cat-name { line-height: 25PX; }
+  .cat-arrow { display: flex; }
+  .cat-arrow :deep(svg) { width: 17PX; height: 17PX; }
+  /* Two gaps that Naive UI has in its styles and not in its theme */
+  .menu :deep(.n-menu-item-content) { padding-inline-end: 15PX !important; }
+  .menu :deep(.n-menu-item-content__icon) { margin-inline-end: 7PX !important; }
 }
 </style>

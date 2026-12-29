@@ -189,6 +189,10 @@ function copyId(id: number) {
   flex-direction: column;
   gap: 6px;
 }
+/* A pixel less at the sides than 85% gives, so that no line of a card breaks earlier for it */
+@media (min-width: 766px) {
+  .wel-body { padding-inline: 13PX; }
+}
 
 .wel-name {
   font-size: 0.88rem;

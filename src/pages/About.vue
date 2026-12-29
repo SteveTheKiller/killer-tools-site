@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue';
 import TextLines from '@/components/TextLines.vue';
+import { picture } from '@/utils/px';
 import { sentences } from '@/utils/sentences';
 
 const { t, locale } = useI18n();
@@ -43,7 +44,7 @@ useHead({
         <div class="g-card">
           <div class="terminal-body">
             <div class="prompt-line">
-              <img class="site-icon" src="/app-icon-512.png" alt="">
+              <img class="site-icon" v-bind="picture('/app-icon-512.png', 44)" alt="">
               <h1 class="site-title killer-font">{{ t('pages.about.heading') }}</h1>
             </div>
             <p>
@@ -98,58 +99,58 @@ useHead({
           <h2 class="also-heading killer-font">{{ t('pages.about.alsoTryHeading') }}</h2>
           <div class="app-cards">
             <a class="app-card" href="https://killerscan.net" target="_blank" rel="noopener">
-              <img class="app-icon" src="/brand/ks-icon.png" alt="KillerScan" width="66" height="66">
+              <img class="app-icon" v-bind="picture('/brand/ks-icon.png', 66)" alt="KillerScan">
               <span class="app-body">
-                <img class="app-wm wm-dark" src="/brand/killerscan-wordmark-dark.png" alt="KillerScan">
-                <img class="app-wm wm-light" src="/brand/killerscan-wordmark-light.png" alt="KillerScan">
+                <img class="app-wm wm-dark" v-bind="picture('/brand/killerscan-wordmark-dark.png', 50, 'h')" alt="KillerScan">
+                <img class="app-wm wm-light" v-bind="picture('/brand/killerscan-wordmark-light.png', 50, 'h')" alt="KillerScan">
                 <span class="app-tag">{{ t('pages.about.tagKillerScan') }}</span>
               </span>
             </a>
             <a class="app-card" href="https://killerpdf.net" target="_blank" rel="noopener">
-              <img class="app-icon" src="/brand/kp-icon.png" alt="KillerPDF" width="66" height="66">
+              <img class="app-icon" v-bind="picture('/brand/kp-icon.png', 66)" alt="KillerPDF">
               <span class="app-body">
-                <img class="app-wm wm-dark" src="/brand/killerpdf-wordmark-dark.png" alt="KillerPDF">
-                <img class="app-wm wm-light" src="/brand/killerpdf-wordmark-light.png" alt="KillerPDF">
+                <img class="app-wm wm-dark" v-bind="picture('/brand/killerpdf-wordmark-dark.png', 50, 'h')" alt="KillerPDF">
+                <img class="app-wm wm-light" v-bind="picture('/brand/killerpdf-wordmark-light.png', 50, 'h')" alt="KillerPDF">
                 <span class="app-tag">{{ t('pages.about.tagKillerPdf') }}</span>
               </span>
             </a>
             <a class="app-card" href="https://killershell.net" target="_blank" rel="noopener">
-              <img class="app-icon" src="/brand/ksh-icon.png" alt="KillerShell" width="66" height="66">
+              <img class="app-icon" v-bind="picture('/brand/ksh-icon.png', 66)" alt="KillerShell">
               <span class="app-body">
-                <img class="app-wm wm-dark" src="/brand/killershell-wordmark-dark.png" alt="KillerShell">
-                <img class="app-wm wm-light" src="/brand/killershell-wordmark-light.png" alt="KillerShell">
+                <img class="app-wm wm-dark" v-bind="picture('/brand/killershell-wordmark-dark.png', 50, 'h')" alt="KillerShell">
+                <img class="app-wm wm-light" v-bind="picture('/brand/killershell-wordmark-light.png', 50, 'h')" alt="KillerShell">
                 <span class="app-tag">{{ t('pages.about.tagKillerShell') }}</span>
               </span>
             </a>
             <a class="app-card" href="https://killernotes.net" target="_blank" rel="noopener">
-              <img class="app-icon" src="/brand/kn-icon.png" alt="KillerNotes" width="66" height="66">
+              <img class="app-icon" v-bind="picture('/brand/kn-icon.png', 66)" alt="KillerNotes">
               <span class="app-body">
-                <img class="app-wm wm-dark" src="/brand/killernotes-wordmark-dark.png" alt="KillerNotes">
-                <img class="app-wm wm-light" src="/brand/killernotes-wordmark-light.png" alt="KillerNotes">
+                <img class="app-wm wm-dark" v-bind="picture('/brand/killernotes-wordmark-dark.png', 50, 'h')" alt="KillerNotes">
+                <img class="app-wm wm-light" v-bind="picture('/brand/killernotes-wordmark-light.png', 50, 'h')" alt="KillerNotes">
                 <span class="app-tag">{{ t('pages.about.tagKillerNotes') }}</span>
               </span>
             </a>
             <a class="app-card" href="https://killendar.net" target="_blank" rel="noopener">
-              <img class="app-icon" src="/brand/kd-icon.png" alt="The Killendar" width="66" height="66">
+              <img class="app-icon" v-bind="picture('/brand/kd-icon.png', 66)" alt="The Killendar">
               <span class="app-body">
-                <img class="app-wm wm-dark" src="/brand/killendar-wordmark-dark.png" alt="The Killendar">
-                <img class="app-wm wm-light" src="/brand/killendar-wordmark-light.png" alt="The Killendar">
+                <img class="app-wm wm-dark" v-bind="picture('/brand/killendar-wordmark-dark.png', 50, 'h')" alt="The Killendar">
+                <img class="app-wm wm-light" v-bind="picture('/brand/killendar-wordmark-light.png', 50, 'h')" alt="The Killendar">
                 <span class="app-tag">{{ t('pages.about.tagKillendar') }}</span>
               </span>
             </a>
             <a class="app-card" href="https://killerbench.net" target="_blank" rel="noopener">
-              <img class="app-icon" src="/brand/kb-icon.png" alt="KillerBench" width="66" height="66">
+              <img class="app-icon" v-bind="picture('/brand/kb-icon.png', 66)" alt="KillerBench">
               <span class="app-body">
-                <img class="app-wm wm-dark" src="/brand/killerbench-wordmark-dark.png" alt="KillerBench">
-                <img class="app-wm wm-light" src="/brand/killerbench-wordmark-light.png" alt="KillerBench">
+                <img class="app-wm wm-dark" v-bind="picture('/brand/killerbench-wordmark-dark.png', 50, 'h')" alt="KillerBench">
+                <img class="app-wm wm-light" v-bind="picture('/brand/killerbench-wordmark-light.png', 50, 'h')" alt="KillerBench">
                 <span class="app-tag">{{ t('pages.about.tagKillerBench') }}</span>
               </span>
             </a>
             <a class="app-card" href="https://killershot.net" target="_blank" rel="noopener">
-              <img class="app-icon" src="/brand/kst-icon.png" alt="KillerShot" width="66" height="66">
+              <img class="app-icon" v-bind="picture('/brand/kst-icon.png', 66)" alt="KillerShot">
               <span class="app-body">
-                <img class="app-wm wm-dark" src="/brand/killershot-wordmark-dark.png" alt="KillerShot">
-                <img class="app-wm wm-light" src="/brand/killershot-wordmark-light.png" alt="KillerShot">
+                <img class="app-wm wm-dark" v-bind="picture('/brand/killershot-wordmark-dark.png', 50, 'h')" alt="KillerShot">
+                <img class="app-wm wm-light" v-bind="picture('/brand/killershot-wordmark-light.png', 50, 'h')" alt="KillerShot">
                 <span class="app-tag">{{ t('pages.about.tagKillerShot') }}</span>
               </span>
             </a>
@@ -334,9 +335,8 @@ a:hover { color: var(--kt-accent-2); text-decoration: underline; }
    drip reaches the bottom, and it stops just above the tagline. At 50px the block is as tall as
    the icon. One height for every app keeps "Killer" the same size in all rows: where the widest
    wordmark, The Killendar (1229 x 260), doesn't fit at 50px, they all shrink to the height at
-   which it does, but not below 37px. Only phones measure that with cqi: from 766px up the page
-   is scaled (App.vue), and Safari applies that scale to cqi twice. There the list is too narrow
-   for 50px only where its two-column layout starts, and 45px fits. */
+   which it does, but not below 37px. Only phones measure that with cqi. From 766px up the list is
+   too narrow for 50px only where its two-column layout starts, and 45px fits. */
 .app-wm { width: auto; height: auto; max-width: 100%; max-height: max(37px, min(50px, 21.15cqi)); margin: -1px 0 -3px; display: block; }
 @media (min-width: 766px) { .app-wm { max-height: 50px; } }
 @media (min-width: 892.02px) { .app-wm { max-height: 45px; } }

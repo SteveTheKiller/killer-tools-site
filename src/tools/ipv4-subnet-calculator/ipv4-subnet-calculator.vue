@@ -672,7 +672,7 @@ const rangeBar = computed(() => {
   flex-shrink: 0;
   position: sticky;
   top: 16px;
-  max-height: calc(100vh / var(--ui-scale) - 80px);
+  max-height: calc(100vh - 80px);
   gap: 8px;
 }
 
@@ -730,7 +730,7 @@ const rangeBar = computed(() => {
 .cs-panel {
   width: 360px;
   overflow-y: auto;
-  max-height: calc(100vh / var(--ui-scale) - 80px);
+  max-height: calc(100vh - 80px);
   border-radius: 8px;
   padding: 14px;
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;

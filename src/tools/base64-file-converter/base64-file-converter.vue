@@ -6,6 +6,7 @@ import { useCopy } from '@/composable/copy';
 import { getExtensionFromMimeType, getMimeTypeFromBase64, previewImageFromBase64, useDownloadFileFromBase64Refs } from '@/composable/downloadBase64';
 import { useSaveFile } from '@/composable/saveFile';
 import { isValidBase64 } from '@/utils/base64';
+import { px } from '@/utils/px';
 
 const { t } = useI18n();
 
@@ -33,7 +34,7 @@ function previewImage() {
   try {
     const image = previewImageFromBase64(base64Input.value);
     image.style.maxWidth = '100%';
-    image.style.maxHeight = '400px';
+    image.style.maxHeight = `${px(400)}px`;
     const container = document.getElementById('bf-preview');
     if (container) {
       container.innerHTML = '';

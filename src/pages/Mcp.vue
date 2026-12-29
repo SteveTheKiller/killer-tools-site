@@ -7,6 +7,7 @@ import PageTop from '@/components/PageTop.vue';
 import TextLines from '@/components/TextLines.vue';
 import { useHashScroll } from '@/composable/hashScroll';
 import { linuxOf } from '@/utils/linuxSystem';
+import { picture } from '@/utils/px';
 import { sentences } from '@/utils/sentences';
 import { windowsLine } from '@/utils/setupFile';
 import { setupForLinux } from '@/utils/setupForLinux';
@@ -170,7 +171,7 @@ useHead({
     <PageTop id="install" :download="mainDownload" :download-line="linux ? linuxPackage.file : windowsLine" :facts="facts">
       <template #name>
         <div class="mcp-heading">
-          <img class="mcp-mark" src="/brand/mcp.png?v=c11f3506" alt="" aria-hidden="true">
+          <img class="mcp-mark" v-bind="picture('/brand/mcp.png?v=c11f3506', 162)" alt="" aria-hidden="true">
           <h1 class="mcp-wordmark">
             Killer<span class="on-marker">MCP</span>
           </h1>
@@ -372,8 +373,8 @@ html:not(.dark) .mcp-page { color: rgba(0, 0, 0, .75); }
 .mcp-page a { color: var(--kt-accent); }
 .mcp-page p { margin: 0 0 10px; }
 /* The name is as high as on the apps' sites: the mark 162px, and "Killer" in the wordmark as big as there. */
-.mcp-heading { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: min(64px, calc(9.4vw / var(--ui-scale))); direction: ltr; }
-.mcp-mark { flex: none; width: 2.53em; height: 2.53em; object-fit: contain; }
+.mcp-heading { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: min(64px, 9.4vw); direction: ltr; }
+.mcp-mark { flex: none; width: min(162px, 23.8vw); height: min(162px, 23.8vw); object-fit: contain; }
 .mcp-wordmark { display: flex; align-items: baseline; margin: 0; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-size: 1em; font-weight: normal; }
 .mcp-wordmark span { position: relative;font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; }
 .killermcp-wordmark { display: inline-block; direction: ltr; unicode-bidi: isolate; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-weight: normal; white-space: nowrap; }

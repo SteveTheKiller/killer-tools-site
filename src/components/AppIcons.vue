@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { picture } from '@/utils/px';
+
 // The Killer apps as one row of icons with their names. An address on this site opens here, and an app's own site in a new tab.
 defineProps<{ apps: { name: string, icon: string, url: string }[], label: string }>();
 </script>
@@ -6,7 +8,7 @@ defineProps<{ apps: { name: string, icon: string, url: string }[], label: string
 <template>
   <nav class="app-icons" :aria-label="label">
     <component :is="app.url.startsWith('/') ? 'RouterLink' : 'a'" v-for="app in apps" :key="app.name" v-bind="app.url.startsWith('/') ? { to: app.url } : { href: app.url, target: '_blank', rel: 'noopener' }">
-      <img :src="`/brand/${app.icon}`" alt="" width="44" height="44">
+      <img v-bind="picture(`/brand/${app.icon}`, 44)" alt="">
       <span dir="ltr">{{ app.name }}</span>
     </component>
   </nav>

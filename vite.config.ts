@@ -23,6 +23,8 @@ import svgLoader from 'vite-svg-loader';
 import { configDefaults } from 'vitest/config';
 import { accentTextPlugin } from './src/accent-text';
 import { withFirstLook } from './src/first-look';
+import { realSizesPlugin } from './src/utils/real-sizes.postcss';
+import { realSizesInTemplates } from './src/utils/real-sizes.template';
 
 const baseUrl = process.env.BASE_URL ?? '/';
 vueCompiler.registerTS(() => typescript6);
@@ -33,6 +35,7 @@ export default defineConfig({
   plugins: [
     { name: 'first-look', transformIndexHtml: withFirstLook },
     accentTextPlugin,
+    realSizesInTemplates,
     VueI18n({
       runtimeOnly: true,
       strictMessage: false,
@@ -242,6 +245,8 @@ export default defineConfig({
     }),
     Unocss(),
   ],
+  // Desktop pages get their sizes here, as whole pixels: src/utils/real-sizes.ts
+  css: { postcss: { plugins: [realSizesPlugin()] } },
   base: baseUrl,
   resolve: {
     alias: {

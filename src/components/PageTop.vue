@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { picture } from '@/utils/px';
+
 // The first area of a page about a program, laid out like the apps' own sites: the name over both columns,
 // the words, the buttons and the facts on the left, the program's window on the right, and a row of icons across.
 defineProps<{ download: string, downloadLine: string, facts: string[] }>();
@@ -14,7 +16,7 @@ const { t } = useI18n();
       <div class="page-top-words">
         <slot />
         <a class="page-get setup-download mcp-download" :href="download" target="_blank" rel="noopener">
-          <img src="/brand/killersetup.png?v=71e9955f" alt="" width="38" height="38">
+          <img v-bind="picture('/brand/killersetup.png?v=71e9955f', 38)" alt="">
           <span><b>{{ t('pages.mcp.setup.get') }}</b><small dir="ltr">{{ downloadLine }}</small></span>
         </a>
         <!-- The site's outlined buttons (kt-search-btn) -->
@@ -44,7 +46,7 @@ const { t } = useI18n();
 
 /* The site has no filled button, so this is the one from the apps' sites, in the site's button font. */
 .page-get { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: var(--button-width, 400px); min-height: 62px; margin: 18px 0 10px; padding: 10px 14px; border-radius: 6px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a); font-family: var(--kt-font-menu); line-height: 1.25; text-decoration: none; transition: filter .15s; }
-.page-get img { flex: none; }
+.page-get img { flex: none; width: 38px; height: 38px; }
 .page-get b, .page-get small { display: block; }
 .page-get b { font-size: 17px; }
 .page-get small { font-size: 13px; }
@@ -62,5 +64,9 @@ li::marker { color: var(--kt-accent); }
   .page-top-columns { flex-direction: column; gap: 24px; }
   .page-top-words { flex: none; }
   .page-top-window { flex: none; width: min(100%, var(--window-width, 602px)); margin: 0 auto; }
+}
+/* An even height, so that the icon in the middle doesn't lie between two pixels */
+@media (min-width: 766px) {
+  .page-get { min-height: 52PX; }
 }
 </style>

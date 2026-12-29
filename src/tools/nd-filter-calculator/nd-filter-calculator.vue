@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { pageRect, toPagePx } from '@/utils/ui-scale';
-
 const { t } = useI18n();
 
 const filterOptions = [
@@ -62,8 +60,8 @@ function scrollDialToActive(track: HTMLElement | null, behavior: ScrollBehavior 
   if (!active) {
     return;
   }
-  const trackRect = pageRect(track);
-  const activeRect = pageRect(active);
+  const trackRect = track.getBoundingClientRect();
+  const activeRect = active.getBoundingClientRect();
   const target = track.scrollLeft + (activeRect.left - trackRect.left) - (trackRect.width / 2) + (activeRect.width / 2);
   track.scrollTo({ left: target, behavior });
 }
@@ -112,7 +110,7 @@ function speedPointerMove(e: PointerEvent) {
   if (!t) {
     return;
   }
-  const dx = toPagePx(e.clientX - speedDrag.startX);
+  const dx = e.clientX - speedDrag.startX;
   if (Math.abs(dx) > 4) {
     speedDrag.moved = true;
   }
@@ -489,6 +487,10 @@ async function copy(val: string) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
   gap: 6px;
+}
+/* 68px, which is 85%, would just let another one into each row */
+@media (min-width: 766px) {
+  .nd-filter-grid { grid-template-columns: repeat(auto-fill, minmax(69PX, 1fr)); }
 }
 
 .nd-filter-btn {

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { pageRect, toPagePx } from '@/utils/ui-scale';
-
 const { t } = useI18n();
 
 const shutterOptions = [
@@ -83,8 +81,8 @@ function scrollDialToActive(track: HTMLElement | null, behavior: ScrollBehavior 
   if (!active) {
     return;
   }
-  const trackRect = pageRect(track);
-  const activeRect = pageRect(active);
+  const trackRect = track.getBoundingClientRect();
+  const activeRect = active.getBoundingClientRect();
   const target = track.scrollLeft + (activeRect.left - trackRect.left) - (trackRect.width / 2) + (activeRect.width / 2);
   track.scrollTo({ left: target, behavior });
 }
@@ -133,7 +131,7 @@ function shutterPointerMove(e: PointerEvent) {
   if (!t) {
     return;
   }
-  const dx = toPagePx(e.clientX - shutterDrag.startX);
+  const dx = e.clientX - shutterDrag.startX;
   if (Math.abs(dx) > 4) {
     shutterDrag.moved = true;
   }
@@ -193,7 +191,7 @@ function aperturePointerMove(e: PointerEvent) {
   if (!t) {
     return;
   }
-  const dx = toPagePx(e.clientX - apertureDrag.startX);
+  const dx = e.clientX - apertureDrag.startX;
   if (Math.abs(dx) > 4) {
     apertureDrag.moved = true;
   }

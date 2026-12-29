@@ -38,17 +38,19 @@ export function clearTrashPolka() {
 }
 
 /**
- * Draws the ink for an accent and points the --kt-tp-* layers at it. The layers are
- * sized in page pixels, and a screen holds more of those when the page is scaled down.
+ * Draws the ink for an accent and points the --kt-tp-* layers at it, as large as the screen.
+ * Desktop pages have the piece's strokes at 85% (size), so more of it fits on the screen.
  */
-export async function applyTrashPolka(accentHex: string, scale: number) {
+export async function applyTrashPolka(accentHex: string, size: number) {
   const rgb = hexRgb(accentHex);
   if (!rgb) {
     return;
   }
-  const w = Math.ceil(Math.max(window.screen.width, window.innerWidth) / scale);
-  const h = Math.ceil(Math.max(window.screen.height, window.innerHeight) / scale);
-  const dpr = Math.min(window.devicePixelRatio || 1, 2) * scale;
+  const screenW = Math.max(window.screen.width, window.innerWidth);
+  const screenH = Math.max(window.screen.height, window.innerHeight);
+  const w = Math.ceil(screenW / size);
+  const h = Math.ceil(screenH / size);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2) * size;
   const key = `${accentHex}|${w}x${h}@${dpr}`;
   if (key === current) {
     return;
@@ -89,7 +91,7 @@ export async function applyTrashPolka(accentHex: string, scale: number) {
   for (const [k, v] of values) {
     d.style.setProperty(k, v);
   }
-  d.style.setProperty('--kt-tp-size', `${w}px ${h}px`);
+  d.style.setProperty('--kt-tp-size', `${screenW}px ${screenH}px`);
   urls.forEach(u => URL.revokeObjectURL(u));
   urls = next;
 }

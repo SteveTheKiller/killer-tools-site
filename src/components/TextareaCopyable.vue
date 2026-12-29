@@ -9,6 +9,7 @@ import sqlHljs from 'highlight.js/lib/languages/sql';
 import xmlHljs from 'highlight.js/lib/languages/xml';
 import yamlHljs from 'highlight.js/lib/languages/yaml';
 import { useCopy } from '@/composable/copy';
+import { px } from '@/utils/px';
 
 const props = withDefaults(
   defineProps<{
@@ -49,7 +50,7 @@ const tooltipText = computed(() => isJustCopied.value ? t('components.textareaCo
       <n-scrollbar
         x-scrollable
         trigger="none"
-        :style="height ? `min-height: ${height - 40 /* card padding */ + 10 /* negative margin compensation */}px` : ''"
+        :style="height ? `min-height: ${height - px(40, 'gap') /* card padding */ + px(10, 'gap') /* negative margin compensation */}px` : ''"
       >
         <n-config-provider :hljs="hljs">
           <n-code :code="value" :language="language" :trim="false" data-test-id="area-content" />

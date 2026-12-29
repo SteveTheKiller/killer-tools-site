@@ -7,6 +7,7 @@ import Draggable from 'vuedraggable';
 import { config } from '@/config';
 import popularity from '@/data/tool-popularity.json';
 import { useToolStore } from '@/tools/tools.store';
+import { picture } from '@/utils/px';
 import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
 
@@ -91,9 +92,9 @@ const sortedTools = computed(() => {
     <div class="grid-wrapper">
       <!-- KillerSetup installs the desktop apps and is no tool of this site, so it stands above the tools -->
       <RouterLink to="/setup" class="home-setup">
-        <img class="home-setup-mark" src="/brand/killersetup.png?v=71e9955f" alt="" width="28" height="28">
-        <img class="home-setup-wm on-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup" width="1099" height="260">
-        <img class="home-setup-wm on-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup" width="1099" height="260">
+        <img class="home-setup-mark" v-bind="picture('/brand/killersetup.png?v=71e9955f', 28)" alt="">
+        <img class="home-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 118)" alt="KillerSetup">
+        <img class="home-setup-wm on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 118)" alt="KillerSetup">
         <span>{{ t('tools.setup.description') }}</span>
       </RouterLink>
       <div class="grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">

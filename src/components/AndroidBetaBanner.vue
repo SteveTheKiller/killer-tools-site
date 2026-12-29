@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useRoute } from 'vue-router';
+import { picture } from '@/utils/px';
 
 const route = useRoute();
 const { t } = useI18n();
@@ -17,7 +18,7 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
 <template>
   <div v-if="visible" class="beta-banner" role="complementary" :aria-label="t('components.androidBetaBanner.announcement')">
     <RouterLink class="beta-body" to="/android" @click="dismissed = true">
-      <img class="beta-icon" src="/android-chrome-192x192.png" alt="">
+      <img class="beta-icon" v-bind="picture('/android-chrome-192x192.png', 38)" alt="">
       <span class="beta-text">
         <strong class="beta-title killer-font">{{ t('components.androidBetaBanner.title') }}</strong>
         <span class="beta-sub">{{ t('components.androidBetaBanner.subtitle') }}</span>

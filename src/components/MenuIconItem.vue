@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Tool } from '@/tools/tools.types';
 import { useThemeVars } from 'naive-ui';
+import { picture } from '@/utils/px';
 
 // `src` is the Killer app entries' own brand icon. They render an <img> instead of the
 // tool's vicon, but they still have to go through this component rather than around it -
@@ -14,7 +15,7 @@ const theme = useThemeVars();
 
 <template>
   <div class="menu-icon-item">
-    <img v-if="src" class="menu-app-icon" :src="src" alt="">
+    <img v-if="src" class="menu-app-icon" v-bind="picture(src, 21)" alt="">
     <n-icon v-else :component="tool.icon" />
     <div v-if="tool.isNew" class="badge" />
   </div>

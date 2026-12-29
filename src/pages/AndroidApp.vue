@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue';
+import { picture } from '@/utils/px';
 
 const { t } = useI18n();
 
@@ -40,7 +41,7 @@ useHead({
       <div class="g-card">
         <div class="card-body">
           <div class="prompt-line">
-            <img class="site-icon" src="/android-chrome-192x192.png" alt="">
+            <img class="site-icon" v-bind="picture('/android-chrome-192x192.png', 44)" alt="">
             <h1 class="site-title killer-font">{{ t('pages.androidApp.heading') }}</h1>
           </div>
           <p>

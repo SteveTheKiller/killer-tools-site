@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Tool } from '@/tools/tools.types';
+import { picture } from '@/utils/px';
 import FavoriteButton from './FavoriteButton.vue';
 
 const props = defineProps<{ tool: Tool & { category: string } }>();
@@ -25,9 +26,9 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
       <div class="kt-terminal-bar tc-bar">
         <div class="tc-bar-left">
           <template v-if="brand">
-            <img class="tc-icon-img" :src="brand.icon" alt="">
-            <img class="tc-wm tc-wm-dark" :src="`/brand/${brand.wm}-wordmark-dark.png`" :alt="tool.name">
-            <img class="tc-wm tc-wm-light" :src="`/brand/${brand.wm}-wordmark-light.png`" :alt="tool.name">
+            <img class="tc-icon-img" v-bind="picture(brand.icon, 34)" alt="">
+            <img class="tc-wm tc-wm-dark" v-bind="picture(`/brand/${brand.wm}-wordmark-dark.png`, 24.5, 'h')" :alt="tool.name">
+            <img class="tc-wm tc-wm-light" v-bind="picture(`/brand/${brand.wm}-wordmark-light.png`, 24.5, 'h')" :alt="tool.name">
           </template>
           <template v-else>
             <n-icon class="tc-icon" size="34" :component="tool.icon" />

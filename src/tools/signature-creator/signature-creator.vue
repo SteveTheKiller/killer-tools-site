@@ -476,7 +476,7 @@ onUnmounted(() => {
   }
   .sig-canvas-frame {
     min-height: 260px;
-    height: calc(50vw / var(--ui-scale));
+    height: 50vw;
     max-height: 420px;
   }
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PaletteOption } from '../command-palette.types';
+import { picture } from '@/utils/px';
 
 const props = withDefaults(defineProps<{ option: PaletteOption, selected?: boolean }>(), {
   selected: false,
@@ -36,11 +37,11 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
     @click="() => emit('activated', option)"
   >
     <template v-if="brand">
-      <img :src="brand.icon" alt="" mr-3 h-30px w-30px shrink-0>
+      <img v-bind="picture(brand.icon, 30)" alt="" mr-3 h-30px w-30px shrink-0>
 
       <div flex-1 overflow-hidden>
-        <img class="cp-wm cp-wm-dark" :src="`/brand/${brand.wm}-wordmark-dark.png`" :alt="option.name">
-        <img class="cp-wm cp-wm-light" :src="`/brand/${brand.wm}-wordmark-light.png`" :alt="option.name">
+        <img class="cp-wm cp-wm-dark" v-bind="picture(`/brand/${brand.wm}-wordmark-dark.png`, 30, 'h')" :alt="option.name">
+        <img class="cp-wm cp-wm-light" v-bind="picture(`/brand/${brand.wm}-wordmark-light.png`, 30, 'h')" :alt="option.name">
 
         <div v-if="option.description" truncate lh-tight op-60>
           {{ option.description }}

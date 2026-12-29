@@ -42,14 +42,18 @@ import { RouterView, useRoute } from 'vue-router';
 import { layouts } from './layouts';
 import { useStyleStore } from './stores/style.store';
 import { buildOverridesFor } from './themes';
-import { toPagePx } from './utils/ui-scale';
+import { isDesktop } from './utils/px';
+import { realNaive } from './utils/real-naive';
 
 const route = useRoute();
 const layout = computed(() => route?.meta?.layout ?? layouts.base);
 const styleStore = useStyleStore();
 
 const theme = computed(() => (styleStore.isDarkTheme ? darkTheme : null));
-const themeOverrides = computed(() => buildOverridesFor(styleStore.ktTheme, styleStore.activeAccent));
+const themeOverrides = computed(() => {
+  const own = buildOverridesFor(styleStore.ktTheme, styleStore.activeAccent);
+  return isDesktop.value ? realNaive(own) : own;
+});
 
 const { availableLocales, locale } = useI18n({ useScope: 'global' });
 const componentLocale = computed(() => locale.value === 'sl' ? slSI : undefined);
@@ -171,13 +175,11 @@ const bevelDepth = ref(1);
 let dprQuery: MediaQueryList | null = null;
 function watchDpr() {
   dprQuery?.removeEventListener('change', watchDpr);
-  bevelDepth.value = toPagePx(1 / (window.devicePixelRatio || 1));
+  bevelDepth.value = 1 / (window.devicePixelRatio || 1);
   dprQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
   dprQuery.addEventListener('change', watchDpr);
 }
 onMounted(watchDpr);
-// The page scale changes at the same width as the small-screen layout.
-watch(() => styleStore.isSmallScreen, watchDpr);
 </script>
 
 <template>
@@ -217,22 +219,20 @@ watch(() => styleStore.isSmallScreen, watchDpr);
 </template>
 
 <style>
-/* Desktop pages draw at 85%, the way they look with the browser zoomed out to 85%.
-   Phones stay at full size, so every breakpoint above the phone range sits at 85% of
-   the width it was designed for and none falls below 766px, where the scale starts.
-   Viewport units still measure the real screen: divide vh and vw by --ui-scale.
-   Script converts through utils/ui-scale.ts. */
-:root { --ui-scale: 1; }
+/* Every size in these styles is the one phones show. Desktop pages, from 766px up, are 85% of that: the build
+   works out the real whole-pixel sizes and writes them into the CSS (utils/real-sizes.ts). Never size the page with
+   zoom or a transform, or every letter and line lands between two pixels and blurs. */
 @media (min-width: 766px) {
-  :root { --ui-scale: 0.85; }
-  html { zoom: 0.85; }
+  /* Naive UI has these sizes in its own code, not in its theme. First the bar under a picture shown large. */
+  .n-image-preview-container .n-image-preview-toolbar { bottom: 34PX; height: 41PX; padding: 0 10PX; }
+  .n-image-preview-container .n-image-preview-toolbar .n-base-icon { padding: 0 7PX; font-size: 24PX; }
+  /* The color picker. Its round handles stay at 12px, which its script counts with. */
+  .n-color-picker-panel.n-color-picker-panel { width: 204PX; }
+  .n-color-picker-panel .n-color-picker-control { padding: 10PX; }
+  .n-color-picker-panel .n-color-picker-pallete { height: 153PX; margin-bottom: 7PX; }
+  .n-color-picker-panel .n-color-picker-slider { margin-bottom: 7PX; }
+  .n-color-picker-panel .n-color-picker-input__mode { width: 61PX; }
 }
-/* Naive UI places popovers and the image preview in screen pixels. Those layers drop
-   the page scale and what they hold takes it back. */
-.v-binder-follower-container,
-.n-image-preview-container { zoom: calc(1 / var(--ui-scale)); }
-.v-binder-follower-content > *,
-.n-image-preview-toolbar { zoom: var(--ui-scale); }
 
 body {
   min-height: 100%;
@@ -450,11 +450,11 @@ html:not(.dark) .tool-header-link:hover    { color: rgba(0, 0, 0, 0.88) !importa
    shows the same aligned gradient (landing-page --chrome-bg mechanism) ── */
 #kt-sider {
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000)) !important;
-  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale)) !important;
+  background-size: 256px 256px, 100vw 100vh !important;
   background-attachment: scroll, fixed !important;
   /* Run full height so the sider owns the bottom-left corner; the statusbar is
      offset right (MenuLayout) so the footer never sits under the sidebar. */
-  height: calc(100vh / var(--ui-scale)) !important;
+  height: 100vh !important;
 }
 
 /* ── Body: grain texture in light mode ── */
@@ -1298,7 +1298,7 @@ html.dark .n-layout-scroll-container {
 html.dark .n-layout.content-col,
 html:not(.dark) .n-layout.content-col {
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000)) !important;
-  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale)) !important;
+  background-size: 256px 256px, 100vw 100vh !important;
   background-attachment: scroll, fixed !important;
 }
 
@@ -1413,7 +1413,7 @@ html:not(.dark) .grid-wrapper a:hover .c-card {
 
 html.dark .n-layout-sider {
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000)) !important;
-  background-size: 256px 256px, calc(100vw / var(--ui-scale)) calc(100vh / var(--ui-scale)) !important;
+  background-size: 256px 256px, 100vw 100vh !important;
   background-attachment: scroll, fixed !important;
 }
 
