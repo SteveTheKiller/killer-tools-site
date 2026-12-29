@@ -58,6 +58,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Replaced the top bar search field with a compact icon.
 - Replaced the typewriter heading font with Killer Sans and Freckle Face, set per heading type from one list of font roles.
 - Redrew the KillerTools and app wordmarks in the new fonts, including the yellow and magenta accents.
+- The menu's text is sharper in Firefox on Windows.
 - Phones keep the KillerTools wordmark in the top bar and drop the icon instead, as the app landing pages do. Below 360px the icon returns.
 
 ### MCP

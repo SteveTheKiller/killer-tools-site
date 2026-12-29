@@ -473,6 +473,26 @@ html:not(.dark) body {
   background-color: transparent !important;
 }
 
+/* ── Sidebar in Firefox: the scrolling menu repeats the sider's background, because
+   Firefox draws ClearType only where the layer that scrolls is solid. Chrome doesn't
+   need it, and with it draws the text of the page without ClearType ── */
+@supports (-moz-appearance: none) {
+  #kt-sider .n-scrollbar,
+  #kt-sider .n-scrollbar-container,
+  #kt-sider .n-scrollbar-content {
+    background: inherit !important;
+  }
+
+  /* A gradient pinned to the window doesn't count as solid. The gradients run from
+     left to right only, so they look the same when they scroll with the menu. */
+  html:not([data-kt-theme='trashpolka']) #kt-sider .n-scrollbar-content {
+    background-attachment: scroll, scroll !important;
+  }
+  html[dir='rtl']:not([data-kt-theme='trashpolka']) #kt-sider .n-scrollbar-content {
+    background-position: 0 0, right 0 top 0 !important;
+  }
+}
+
 /* ── Sidebar: active: inset pill style (selected only, not hover) ── */
 .dark .n-menu-item-content--selected,
 .dark .n-menu-item-content--selected:hover {
