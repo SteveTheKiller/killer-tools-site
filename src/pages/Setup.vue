@@ -294,6 +294,10 @@ html:not(.dark) h1 .on-light { display: inline; }
 
 /* The film is as high as the pictures on the apps' sites, and its shape makes it this wide. */
 .setup-top { --window-width: 430px; }
+/* The words are as wide as the film, and the two stand together in the middle. */
+@media (min-width: 893px) {
+  .setup-top { --words-flex: 0 1 430px; --columns-gap: 72px; --columns-align: center; --button-width: none; }
+}
 .kt-search-btn svg { flex: none; width: 1.3em; height: 1.3em; fill: currentColor; }
 /* The site's outlined button is made for one short word. Here it is as wide as its text. */
 .setup-two .kt-search-btn { width: fit-content; max-width: 100%; margin-bottom: 8px; text-decoration: none; }
