@@ -1,13 +1,16 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import {
+  baseTime,
   calcDilutionVolumes,
   developers,
   filmStocks,
   fitsDeveloper,
   formatTime,
+  isShortTime,
   pushPullAdjust,
   tempAdjust,
+  timeSource,
 } from '../../src/tools/dev-calculator/dev-calculator.data';
 
 function result(value: unknown) {
@@ -30,7 +33,7 @@ export function registerFilmDevelopment(server: McpServer) {
 
   server.registerTool('calculate_film_development', {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
-    description: 'Calculate film development time and dilution volumes using KillerTools.',
+    description: 'Calculate film development time and dilution volumes using KillerTools. Times are from the makers\' data sheets, and the answer names the sheet.',
     inputSchema: {
       filmName: z.string().min(1).max(128),
       developerId: z.string().min(1).max(32),
@@ -53,9 +56,16 @@ export function registerFilmDevelopment(server: McpServer) {
     if (!dilution) {
       return invalid('Invalid dilution index');
     }
-    const base = baseSeconds ?? film.times[developerId];
-    if (base == null) {
-      return invalid('A base development time is required for this combination');
+    const advice = film.notRecommended?.includes(developerId) ? [`The maker of ${film.name} advises against ${developer.name}.`] : [];
+    const base = baseSeconds ?? baseTime(film, developerId, developer.dilutions.indexOf(dilution));
+    if (base === null) {
+      const others = developer.dilutions.filter((_, index) => baseTime(film, developerId, index) !== null).map(({ label }) => label);
+      return invalid([
+        `No data sheet has a time for ${film.name} in ${developer.name}, ${dilution.label}.`,
+        ...advice,
+        ...(others.length ? [`There is a time for ${others.join(' and ')}.`] : []),
+        'A base development time is required for this combination.',
+      ].join(' '));
     }
     const temperatureAdjustedSeconds = tempAdjust(base, temperatureC ?? film.baseTemp ?? 20, film.baseTemp ?? 20);
     const finalSeconds = pushPullAdjust(temperatureAdjustedSeconds, pushPullStops);
@@ -67,6 +77,8 @@ export function registerFilmDevelopment(server: McpServer) {
       dilution: dilution.label,
       ...calcDilutionVolumes(tankMl, dilution),
       process: film.process ?? 'bw',
+      source: baseSeconds === undefined ? timeSource(film, developerId) : null,
+      warnings: [...advice, ...(isShortTime(film, finalSeconds) ? ['Development times under 5 minutes can be uneven.'] : [])],
     });
   });
 }

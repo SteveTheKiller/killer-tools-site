@@ -1131,7 +1131,9 @@ tools:
       mixWater: vann
       noDataWarning: Ingen data for {film} + {developer}. Angi grunntid manuelt.
       pushPullEstimate: Push/pull-tider er anslag. Testrull anbefales.
-      sourceNote: Grunntider hentet fra Massive Dev Chart og produsentenes datablader.
+      sourceNote: 'Kilde for grunntiden: {source}'
+      shortTime: Fremkallingstider under 5 minutter kan gi ujevnt resultat.
+      notRecommended: Produsenten av {film} fraråder {developer}.
       processTimer: PROSESSTIMER
       devComplete: Fremkalling fullført
       devCompleteHint: Heng til tørk og nyt negativene dine.

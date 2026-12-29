@@ -336,7 +336,9 @@ tools:
       mixWater: voda
       noDataWarning: Ni podatkov za {film} + {developer}. Osnovni čas vnesite ročno.
       pushPullEstimate: Časi podaljšanega in skrajšanega razvijanja so ocenjeni. Priporočljiv je poskusni film.
-      sourceNote: Osnovni časi so povzeti po zbirki Massive Dev Chart in podatkih proizvajalcev.
+      sourceNote: 'Vir osnovnega časa: {source}'
+      shortTime: Pri času razvijanja pod 5 minutami je rezultat lahko neenakomeren.
+      notRecommended: Proizvajalec filma {film} odsvetuje {developer}.
       processTimer: ČASOVNIK POSTOPKA
       devComplete: Razvijanje je končano
       devCompleteHint: Film obesite, da se posuši, in uživajte v svojih negativih.

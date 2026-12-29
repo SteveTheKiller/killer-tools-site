@@ -336,7 +336,9 @@ tools:
       mixWater: su
       noDataWarning: '{film} + {developer} için veri yok. Temel süreyi elle girin.'
       pushPullEstimate: Push/pull süreleri tahminidir. Test film önerilir.
-      sourceNote: Temel süreler Massive Dev Chart ve üretici veri sayfalarından alınmıştır.
+      sourceNote: 'Temel sürenin kaynağı: {source}'
+      shortTime: 5 dakikanın altındaki geliştirme süreleri düzensiz sonuç verebilir.
+      notRecommended: '{film} üreticisi {developer} kullanımını önermiyor.'
       processTimer: İŞLEM ZAMANLAYICISI
       devComplete: Banyo tamamlandı
       devCompleteHint: Kurumaya asın ve negatiflerinizin keyfini çıkarın.

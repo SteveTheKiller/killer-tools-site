@@ -336,7 +336,9 @@ tools:
       mixWater: voda
       noDataWarning: Žádná data pro {film} + {developer}. Zadejte základní čas ručně.
       pushPullEstimate: Časy push/pull jsou odhady. Doporučuje se zkušební film.
-      sourceNote: Základní časy převzaty z Massive Dev Chart a datových listů výrobců.
+      sourceNote: 'Zdroj základního času: {source}'
+      shortTime: Vyvolávací časy pod 5 minut mohou dát nerovnoměrný výsledek.
+      notRecommended: Výrobce filmu {film} nedoporučuje {developer}.
       processTimer: ČASOVAČ PROCESU
       devComplete: Vyvolávání dokončeno
       devCompleteHint: Pověste k usušení a užijte si své negativy.

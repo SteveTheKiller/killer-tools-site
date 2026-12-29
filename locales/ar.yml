@@ -337,7 +337,9 @@ tools:
       mixWater: ماء
       noDataWarning: لا توجد بيانات لـ {film} + {developer}. أدخل الزمن الأساسي يدويًا.
       pushPullEstimate: أزمنة الرفع والخفض تقديرية. يوصى بتجربة لفة اختبار.
-      sourceNote: الأزمنة الأساسية مأخوذة من Massive Dev Chart وصحائف بيانات الشركات المصنعة.
+      sourceNote: 'مصدر الزمن الأساسي: {source}'
+      shortTime: أزمنة التظهير الأقل من 5 دقائق قد تعطي نتيجة غير متجانسة.
+      notRecommended: الشركة المصنعة لفيلم {film} لا تنصح باستخدام {developer}.
       processTimer: مؤقت المعالجة
       devComplete: اكتمل التحميض
       devCompleteHint: علّق الفيلم ليجف واستمتع بالنيجاتيف الخاص بك.

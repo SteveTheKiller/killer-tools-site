@@ -336,7 +336,9 @@ tools:
       mixWater: víz
       noDataWarning: 'Nincs adat ehhez: {film} + {developer}. Adja meg az alapidőt manuálisan.'
       pushPullEstimate: A push/pull idők becslések. Próbatekercs ajánlott.
-      sourceNote: Az alapidők forrása a Massive Dev Chart és a gyártói adatlapok.
+      sourceNote: 'Az alapidő forrása: {source}'
+      shortTime: Az 5 percnél rövidebb hívási idő egyenetlen eredményt adhat.
+      notRecommended: 'A(z) {film} gyártója nem ajánlja ezt a hívót: {developer}.'
       processTimer: FOLYAMATIDŐZÍTŐ
       devComplete: 'Az előhívás befejeződött'
       devCompleteHint: Akassza fel száradni, és élvezze a negatívjait.

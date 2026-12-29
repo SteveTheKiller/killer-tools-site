@@ -336,7 +336,9 @@ tools:
       mixWater: پانی
       noDataWarning: '{film} + {developer} کے لیے ڈیٹا موجود نہیں۔ بنیادی وقت خود درج کریں۔'
       pushPullEstimate: پش/پل ٹائمز تخمینی ہیں۔ ٹیسٹ رول کی سفارش کی جاتی ہے۔
-      sourceNote: بنیادی اوقات Massive Dev Chart اور بنانے والوں کی ڈیٹا شیٹس سے لیے گئے ہیں۔
+      sourceNote: 'بنیادی وقت کا ماخذ: {source}'
+      shortTime: 5 منٹ سے کم ڈیولپمنٹ وقت میں نتیجہ غیر یکساں ہو سکتا ہے۔
+      notRecommended: '{film} بنانے والا {developer} استعمال نہ کرنے کا مشورہ دیتا ہے۔'
       processTimer: پروسیس ٹائمر
       devComplete: ڈیولپمنٹ مکمل ہو گئی
       devCompleteHint: سوکھنے کے لیے لٹکائیں اور اپنے نیگیٹوز سے لطف اٹھائیں۔

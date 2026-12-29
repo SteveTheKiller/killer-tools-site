@@ -336,7 +336,9 @@ tools:
       mixWater: air
       noDataWarning: Tidak ada data untuk {film} + {developer}. Masukkan waktu dasar secara manual.
       pushPullEstimate: Waktu push/pull hanyalah perkiraan. Disarankan menguji dengan satu rol.
-      sourceNote: Waktu dasar bersumber dari Massive Dev Chart dan lembar data produsen.
+      sourceNote: 'Sumber waktu dasar: {source}'
+      shortTime: Waktu pengembangan di bawah 5 menit dapat memberi hasil yang tidak merata.
+      notRecommended: Produsen {film} tidak menyarankan {developer}.
       processTimer: TIMER PROSES
       devComplete: Pengembangan selesai
       devCompleteHint: Gantung hingga kering dan nikmati negatif Anda.

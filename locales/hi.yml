@@ -336,7 +336,9 @@ tools:
       mixWater: पानी
       noDataWarning: '{film} + {developer} के लिए डेटा नहीं है। बेस समय मैन्युअल रूप से दर्ज करें।'
       pushPullEstimate: पुश/पुल समय अनुमानित हैं। टेस्ट रोल की सिफ़ारिश की जाती है।
-      sourceNote: बेस समय Massive Dev Chart और निर्माताओं की डेटाशीट से लिए गए हैं।
+      sourceNote: 'बेस समय का स्रोत: {source}'
+      shortTime: 5 मिनट से कम के डेवलपमेंट समय में परिणाम असमान हो सकता है।
+      notRecommended: '{film} के निर्माता {developer} का उपयोग न करने की सलाह देते हैं।'
       processTimer: प्रोसेस टाइमर
       devComplete: डेवलपमेंट पूरा हुआ
       devCompleteHint: सूखने के लिए लटका दें और अपने नेगेटिव का आनंद लें।

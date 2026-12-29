@@ -336,7 +336,9 @@ tools:
       mixWater: water
       noDataWarning: No data for {film} + {developer}. Enter a base time manually.
       pushPullEstimate: Push/pull times are estimates. Test roll recommended.
-      sourceNote: Base times sourced from Massive Dev Chart and manufacturer datasheets.
+      sourceNote: 'Base time from: {source}'
+      shortTime: Development times under 5 minutes can be uneven.
+      notRecommended: The maker of {film} advises against {developer}.
       processTimer: PROCESS TIMER
       devComplete: Development complete
       devCompleteHint: Hang to dry and enjoy your negatives.

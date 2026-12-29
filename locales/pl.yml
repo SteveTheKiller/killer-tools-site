@@ -336,7 +336,9 @@ tools:
       mixWater: woda
       noDataWarning: Brak danych dla {film} + {developer}. Wprowadź czas bazowy ręcznie.
       pushPullEstimate: Czasy push/pull są szacunkowe. Zalecana rolka testowa.
-      sourceNote: Czasy bazowe pochodzą z Massive Dev Chart i kart danych producentów.
+      sourceNote: 'Źródło czasu bazowego: {source}'
+      shortTime: Czas wywoływania poniżej 5 minut może dać nierówny wynik.
+      notRecommended: Producent filmu {film} odradza {developer}.
       processTimer: STOPER PROCESU
       devComplete: Wywoływanie zakończone
       devCompleteHint: Powieś do wyschnięcia i ciesz się negatywami.

@@ -336,7 +336,9 @@ tools:
       mixWater: آب
       noDataWarning: برای {film} + {developer} داده‌ای وجود ندارد. زمان پایه را دستی وارد کنید.
       pushPullEstimate: زمان‌های پوش/پول تخمینی هستند. یک رول آزمایشی توصیه می‌شود.
-      sourceNote: زمان‌های پایه از Massive Dev Chart و برگه‌های داده سازندگان گرفته شده‌اند.
+      sourceNote: 'منبع زمان پایه: {source}'
+      shortTime: زمان‌های ظهور کمتر از ۵ دقیقه ممکن است نتیجه‌ای ناهمگون بدهند.
+      notRecommended: سازنده {film} استفاده از {developer} را توصیه نمی‌کند.
       processTimer: زمان‌سنج فرایند
       devComplete: ظهور کامل شد
       devCompleteHint: برای خشک شدن آویزان کنید و از نگاتیوهایتان لذت ببرید.

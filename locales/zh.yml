@@ -1520,7 +1520,9 @@ tools:
       mixWater: 水
       noDataWarning: 没有{film} + {developer}的数据,请手动输入基准时间。
       pushPullEstimate: 增感/减感时间为估算值,建议先试冲一卷。
-      sourceNote: 基准时间来自Massive Dev Chart和厂商数据表。
+      sourceNote: 基准时间来源:{source}
+      shortTime: 显影时间少于5分钟可能导致显影不均。
+      notRecommended: '{film}的厂商不建议使用{developer}。'
       processTimer: 冲洗计时器
       devComplete: 显影完成
       devCompleteHint: 挂起晾干,享受你的底片吧。

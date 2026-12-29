@@ -4,17 +4,23 @@ import { computed, onUnmounted, ref, watch } from 'vue';
 import KtSelect from '@/components/KtSelect.vue';
 import { useDataI18n } from '@/composable/dataI18n';
 import {
+  baseTime,
+  baseTimeRange,
   calcDilutionVolumes,
   developers,
   filmStocks,
   fitsDeveloper,
   formatTime,
+  hasTimes,
+  isShortTime,
   pushPullAdjust,
   pushPullStops,
+  startDilution,
   tankVolumes,
   tempAdjust,
   tempMax,
   tempMin,
+  timeSource,
 } from './dev-calculator.data';
 
 const { t } = useI18n();
@@ -22,9 +28,9 @@ const tr = useDataI18n(import.meta.glob('./locales/*.json'));
 
 // ---- State ----
 // The page opens with a pair that has a time.
-const firstDeveloper = developers.find(({ id }) => fitsDeveloper(filmStocks[0], id) && filmStocks[0].times[id])!;
+const firstDeveloper = developers.find(({ id }) => hasTimes(filmStocks[0], id))!;
 const selectedDevId = ref<string>(firstDeveloper.id);
-const selectedDilutionIdx = ref<number>(firstDeveloper.defaultDilution);
+const selectedDilutionIdx = ref<number>(startDilution(filmStocks[0], firstDeveloper));
 const selectedFilmName = ref<string>(filmStocks[0].name);
 const customBaseSeconds = ref<number | null>(null);
 const tempC = ref<number>(20);
@@ -69,9 +75,11 @@ const film = computed<FilmEntry>(() => filmStocks.find(f => f.name === selectedF
 const filmBaseTemp = computed<number>(() => film.value.baseTemp ?? 20);
 const isColorProcess = computed(() => film.value.process === 'C41' || film.value.process === 'E6');
 
-const dbBaseSeconds = computed<number | null>(() => {
-  const t = film.value.times[selectedDevId.value];
-  return t ?? null;
+const dbBaseSeconds = computed<number | null>(() => baseTime(film.value, selectedDevId.value, selectedDilutionIdx.value));
+
+const dbBaseText = computed(() => {
+  const range = baseTimeRange(film.value, selectedDevId.value, selectedDilutionIdx.value);
+  return range ? range.map(formatTime).join('-') : formatTime(dbBaseSeconds.value ?? 0);
 });
 
 const baseSeconds = computed<number | null>(() => {
@@ -104,20 +112,22 @@ const dilutionVolumes = computed(() => calcDilutionVolumes(effectiveTankVol.valu
 const hasData = computed(() => dbBaseSeconds.value !== null);
 const isCustomBase = computed(() => customBaseSeconds.value !== null && customBaseSeconds.value > 0);
 
-// Reset custom base when film/dev changes
-watch([selectedDevId, selectedFilmName], () => {
+// Reset custom base when the film, developer or dilution changes
+watch([selectedDevId, selectedFilmName, selectedDilutionIdx], () => {
   customBaseSeconds.value = null;
 });
 
-// Reset dilution to default when developer changes; auto-switch film if current has no data
+// Color developers need color film
 watch(selectedDevId, (newId) => {
-  const dev = developers.find(d => d.id === newId)!;
-  selectedDilutionIdx.value = dev.defaultDilution;
-  if (film.value.times[newId] === undefined) {
-    const first = filmStocks.find(f => f.times[newId] !== undefined);
-    if (first) {
-      selectedFilmName.value = first.name;
-    }
+  if (!fitsDeveloper(film.value, newId)) {
+    selectedFilmName.value = filmStocks.find(f => hasTimes(f, newId))!.name;
+  }
+});
+
+// A new developer starts at a dilution that has a time. A new film keeps the dilution if it has a time there
+watch([selectedDevId, selectedFilmName], ([dev], [oldDev]) => {
+  if (dev !== oldDev || baseTime(film.value, dev, selectedDilutionIdx.value) === null) {
+    selectedDilutionIdx.value = startDilution(film.value, developer.value);
   }
 });
 
@@ -132,17 +142,17 @@ watch(film, (newFilm) => {
     selectedDevId.value = 'e6';
   }
   else if (!fitsDeveloper(newFilm, selectedDevId.value)) {
-    selectedDevId.value = developers.find(dev => fitsDeveloper(newFilm, dev.id) && newFilm.times[dev.id])!.id;
+    selectedDevId.value = developers.find(dev => hasTimes(newFilm, dev.id))!.id;
   }
 });
 
 // n-select options: group by whether the film has data for the current developer
 const filmOptions = computed(() => {
   const withData = filmStocks
-    .filter(f => f.times[selectedDevId.value] !== undefined)
+    .filter(f => hasTimes(f, selectedDevId.value))
     .map(f => ({ label: f.name, value: f.name }));
   const withoutData = filmStocks
-    .filter(f => f.times[selectedDevId.value] === undefined)
+    .filter(f => !hasTimes(f, selectedDevId.value))
     .map(f => ({ label: f.name, value: f.name }));
   const groups: { type: 'group', label: string, key: string, children: typeof withData }[] = [];
   if (withData.length) {
@@ -410,7 +420,7 @@ onUnmounted(() => {
         </div>
         <div class="dc-base-row">
           <span class="dc-base-db" :class="{ 'dc-base-none': !hasData }">
-            {{ hasData ? formatTime(dbBaseSeconds!) : t('tools.dev-calculator.ui.noData') }}
+            {{ hasData ? dbBaseText : t('tools.dev-calculator.ui.noData') }}
           </span>
           <span class="dc-base-sep">|</span>
           <input
@@ -561,7 +571,13 @@ onUnmounted(() => {
 
           <!-- Warnings -->
           <div v-if="!hasData && !isCustomBase" class="dc-alert dc-alert-warn">
-            {{ t('tools.dev-calculator.ui.noDataWarning', { film: film.name, developer: tr(developer.name) }) }}
+            {{ t('tools.dev-calculator.ui.noDataWarning', { film: film.name, developer: `${tr(developer.name)} ${tr(dilution.label)}` }) }}
+          </div>
+          <div v-if="film.notRecommended?.includes(selectedDevId)" class="dc-alert dc-alert-warn">
+            {{ t('tools.dev-calculator.ui.notRecommended', { film: film.name, developer: tr(developer.name) }) }}
+          </div>
+          <div v-if="finalSeconds !== null && isShortTime(film, finalSeconds)" class="dc-alert dc-alert-warn">
+            {{ t('tools.dev-calculator.ui.shortTime') }}
           </div>
           <div v-if="tempWarning" class="dc-alert dc-alert-warn">
             {{ tempWarning }}
@@ -570,8 +586,8 @@ onUnmounted(() => {
             {{ t('tools.dev-calculator.ui.pushPullEstimate') }}
           </div>
 
-          <div class="dc-source-note">
-            {{ t('tools.dev-calculator.ui.sourceNote') }}
+          <div v-if="hasData && !isCustomBase" class="dc-source-note">
+            {{ t('tools.dev-calculator.ui.sourceNote', { source: timeSource(film, selectedDevId) }) }}
           </div>
         </div>
       </div>

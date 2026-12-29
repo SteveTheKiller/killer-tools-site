@@ -336,7 +336,9 @@ tools:
       mixWater: מים
       noDataWarning: אין נתונים עבור {film} + {developer}. הזינו זמן בסיס ידנית.
       pushPullEstimate: זמני push/pull הם הערכות. מומלץ לבצע גליל ניסיון.
-      sourceNote: זמני הבסיס נלקחו מ-Massive Dev Chart ומגיליונות הנתונים של היצרנים.
+      sourceNote: 'מקור זמן הבסיס: {source}'
+      shortTime: זמני פיתוח קצרים מ-5 דקות עלולים לתת תוצאה לא אחידה.
+      notRecommended: היצרן של {film} ממליץ לא להשתמש ב-{developer}.
       processTimer: טיימר תהליך
       devComplete: הפיתוח הסתיים
       devCompleteHint: תלו לייבוש ותיהנו מהנגטיבים שלכם.

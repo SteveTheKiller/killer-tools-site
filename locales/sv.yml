@@ -336,7 +336,9 @@ tools:
       mixWater: vatten
       noDataWarning: Ingen data för {film} + {developer}. Ange en grundtid manuellt.
       pushPullEstimate: Push/pull-tider är uppskattningar. En testrulle rekommenderas.
-      sourceNote: Grundtiderna kommer från Massive Dev Chart och tillverkarnas datablad.
+      sourceNote: 'Källa för grundtiden: {source}'
+      shortTime: Framkallningstider under 5 minuter kan ge ojämnt resultat.
+      notRecommended: Tillverkaren av {film} avråder från {developer}.
       processTimer: PROCESSTIMER
       devComplete: Framkallningen är klar
       devCompleteHint: Häng upp på tork och njut av dina negativ.

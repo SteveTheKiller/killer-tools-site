@@ -1522,7 +1522,9 @@ tools:
       mixWater: Wasser
       noDataWarning: Keine Daten für {film} + {developer}. Basiszeit manuell eingeben.
       pushPullEstimate: Push/Pull-Zeiten sind Schätzungen. Testfilm empfohlen.
-      sourceNote: Basiszeiten stammen aus der Massive Dev Chart und Herstellerdatenblättern.
+      sourceNote: 'Quelle der Basiszeit: {source}'
+      shortTime: Entwicklungszeiten unter 5 Minuten können ungleichmäßig ausfallen.
+      notRecommended: Der Hersteller von {film} rät von {developer} ab.
       processTimer: PROZESSTIMER
       devComplete: Entwicklung abgeschlossen
       devCompleteHint: Zum Trocknen aufhängen und Ihre Negative genießen.

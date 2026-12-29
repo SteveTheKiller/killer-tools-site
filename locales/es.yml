@@ -1358,7 +1358,9 @@ tools:
       mixWater: agua
       noDataWarning: Sin datos para {film} + {developer}. Introduzca el tiempo base manualmente.
       pushPullEstimate: Los tiempos de push/pull son estimaciones. Se recomienda un carrete de prueba.
-      sourceNote: Tiempos base obtenidos de Massive Dev Chart y las fichas técnicas del fabricante.
+      sourceNote: 'Fuente del tiempo base: {source}'
+      shortTime: Los tiempos de revelado de menos de 5 minutos pueden dar un resultado irregular.
+      notRecommended: El fabricante de {film} desaconseja {developer}.
       processTimer: TEMPORIZADOR DE PROCESO
       devComplete: Revelado completado
       devCompleteHint: Cuelgue para secar y disfrute de sus negativos.

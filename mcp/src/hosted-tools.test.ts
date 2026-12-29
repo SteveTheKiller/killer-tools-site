@@ -120,6 +120,21 @@ describe('calculate_film_development', () => {
     expect(answer.isError).toBe(true);
     expect(answer.content[0].text).toContain('Ilford HP5 Plus is black and white film');
   });
+
+  it('has the time of the data sheet for each dilution', async () => {
+    const film = (args: object) => call(registerFilmDevelopment, 'calculate_film_development', { filmName: 'Ilford HP5 Plus', pushPullStops: 0, tankMl: 500, ...args });
+    const stock = JSON.parse((await film({ developerId: 'd76' })).content[0].text);
+    const diluted = JSON.parse((await film({ developerId: 'd76', dilutionIndex: 1 })).content[0].text);
+    const short = JSON.parse((await film({ developerId: 'hc110', dilutionIndex: 2 })).content[0].text);
+    const none = await film({ developerId: 'hc110', dilutionIndex: 1 });
+
+    expect([stock.baseSeconds, diluted.baseSeconds, short.baseSeconds]).toEqual([450, 660, 150]);
+    expect(stock.source).toBe('Ilford HP5 Plus technical information, November 2018');
+    expect(stock.warnings).toEqual([]);
+    expect(short.warnings).toEqual(['Development times under 5 minutes can be uneven.']);
+    expect(none.isError).toBe(true);
+    expect(none.content[0].text).toContain('There is a time for Dil. B (1+31) and Dil. A (1+15).');
+  });
 });
 
 describe('evaluate_math', () => {

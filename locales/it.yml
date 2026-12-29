@@ -336,7 +336,9 @@ tools:
       mixWater: acqua
       noDataWarning: Nessun dato per {film} + {developer}. Inserisci un tempo base manualmente.
       pushPullEstimate: I tempi di push/pull sono stime. Si consiglia un rullino di prova.
-      sourceNote: Tempi base tratti da Massive Dev Chart e dalle schede tecniche dei produttori.
+      sourceNote: 'Fonte del tempo base: {source}'
+      shortTime: Tempi di sviluppo inferiori a 5 minuti possono dare un risultato irregolare.
+      notRecommended: Il produttore di {film} sconsiglia {developer}.
       processTimer: TIMER DI PROCESSO
       devComplete: Sviluppo completato
       devCompleteHint: Appendi ad asciugare e goditi i tuoi negativi.

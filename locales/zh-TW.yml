@@ -336,7 +336,9 @@ tools:
       mixWater: 水
       noDataWarning: 沒有{film} + {developer}的數據,請手動輸入基準時間。
       pushPullEstimate: 增感/減感時間為估算值,建議先試沖一卷。
-      sourceNote: 基準時間來自Massive Dev Chart與廠商數據表。
+      sourceNote: 基準時間來源:{source}
+      shortTime: 顯影時間少於5分鐘可能導致顯影不均。
+      notRecommended: '{film}的廠商不建議使用{developer}。'
       processTimer: 沖洗計時器
       devComplete: 顯影完成
       devCompleteHint: 掛起晾乾,享受你的底片吧。

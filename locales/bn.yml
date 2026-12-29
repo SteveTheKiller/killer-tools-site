@@ -336,7 +336,9 @@ tools:
       mixWater: পানি
       noDataWarning: '{film} + {developer} এর জন্য কোনো ডেটা নেই। বেস টাইম ম্যানুয়ালি লিখুন।'
       pushPullEstimate: পুশ/পুল সময়গুলো আনুমানিক। টেস্ট রোল করার পরামর্শ দেওয়া হয়।
-      sourceNote: বেস টাইম Massive Dev Chart এবং প্রস্তুতকারকের ডেটাশিট থেকে নেওয়া।
+      sourceNote: 'বেস টাইমের উৎস: {source}'
+      shortTime: ৫ মিনিটের কম ডেভেলপমেন্ট সময়ে ফল অসমান হতে পারে।
+      notRecommended: '{film} এর প্রস্তুতকারক {developer} ব্যবহার না করার পরামর্শ দেয়।'
       processTimer: প্রসেস টাইমার
       devComplete: ডেভেলপমেন্ট সম্পন্ন হয়েছে
       devCompleteHint: শুকানোর জন্য ঝুলিয়ে রাখুন এবং আপনার নেগেটিভ উপভোগ করুন।

@@ -336,7 +336,9 @@ tools:
       mixWater: 水
       noDataWarning: '{film} + {developer}のデータがありません。基準時間を手動で入力してください。'
       pushPullEstimate: プッシュ/プルの時間は目安です。テスト現像をおすすめします。
-      sourceNote: 基準時間はMassive Dev Chartおよびメーカーのデータシートを参照しています。
+      sourceNote: '基準時間の出典: {source}'
+      shortTime: 現像時間が5分未満だと、ムラが出ることがあります。
+      notRecommended: '{film}のメーカーは{developer}を推奨していません。'
       processTimer: プロセスタイマー
       devComplete: 現像完了
       devCompleteHint: 吊るして乾燥させ、ネガを楽しんでください。

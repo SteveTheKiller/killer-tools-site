@@ -1324,7 +1324,9 @@ tools:
       mixWater: вода
       noDataWarning: Немає даних для {film} + {developer}. Введіть базовий час вручну.
       pushPullEstimate: Час push/pull є орієнтовним. Рекомендується тестова плівка.
-      sourceNote: Базовий час взято з Massive Dev Chart і даних виробників.
+      sourceNote: 'Джерело базового часу: {source}'
+      shortTime: За часу проявлення менше 5 хвилин результат може бути нерівномірним.
+      notRecommended: Виробник {film} не радить використовувати {developer}.
       processTimer: ТАЙМЕР ПРОЦЕСУ
       devComplete: Проявлення завершено
       devCompleteHint: Повісьте сушитися й насолоджуйтесь негативами.

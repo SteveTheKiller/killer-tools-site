@@ -1225,7 +1225,9 @@ tools:
       mixWater: nước
       noDataWarning: Không có dữ liệu cho {film} + {developer}. Hãy nhập thời gian cơ bản thủ công.
       pushPullEstimate: Thời gian push/pull chỉ là ước tính. Nên thử trên một cuộn phim thử.
-      sourceNote: Thời gian cơ bản lấy từ Massive Dev Chart và tài liệu của nhà sản xuất.
+      sourceNote: 'Nguồn của thời gian cơ bản: {source}'
+      shortTime: Thời gian tráng dưới 5 phút có thể cho kết quả không đều.
+      notRecommended: Nhà sản xuất {film} khuyên không nên dùng {developer}.
       processTimer: BỘ ĐẾM GIỜ QUY TRÌNH
       devComplete: Đã tráng xong
       devCompleteHint: Treo cho khô và tận hưởng phim âm bản của bạn.
