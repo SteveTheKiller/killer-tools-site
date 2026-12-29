@@ -1,6 +1,46 @@
-/* The pages that forward to a download. They have no sentences, so they need no translation. */
-body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 100vh; margin: 0; background: #0f0f0f url('/grain-a12.png'); background-size: 256px 256px; color: #e0e0e0; font: 16px/1.5 'Cascadia Code', 'Fira Code', Consolas, monospace; }
-a { color: #37d06d; font-size: 18px; text-align: center; text-decoration: none; }
-a small { display: block; color: #9a9a9a; font-size: 13px; }
-a:hover, a:focus-visible { text-decoration: underline; }
-a.back { color: #9a9a9a; font-size: 14px; }
+/* The pages below /setup that lead to a download, in the look of the site. The colors are those of src/App.vue
+   (SetupDownload.test.ts compares them), and forward.js puts the saved theme and accent on <html>. */
+@font-face { font-family: 'KtKiller'; src: url('/brand/KillerSans-Regular.ttf') format('truetype'); font-display: swap; size-adjust: 110%; }
+@font-face { font-family: 'KtAccent'; src: url('/brand/Lacquer-Regular.ttf') format('truetype'); font-display: swap; }
+
+/* What a first visit gets (src/first-look.ts) */
+:root { --bg: #161616; --accent: #FF2929; --accent-rgb: 255, 41, 41; --rail-text: #888888; --grain: url('/grain-a17-highlights.png'); --text: rgba(255, 255, 255, .85); --button: rgba(0, 0, 0, .35); --button-hover: rgba(10, 10, 12, .95); --script: 'Courier New', monospace; }
+html[data-kt-theme='black'] { --bg: #161616; --accent: #0AFFE7; --accent-rgb: 10, 255, 231; --rail-text: #888888; --grain: url('/grain-a17-highlights.png'); }
+html[data-kt-theme='dark'] { --bg: #333333; --accent: #50AEE8; --accent-rgb: 80, 174, 232; --rail-text: #9a9a9a; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='light'] { --bg: #e0e0e0; --accent: #24231C; --accent-rgb: 36, 35, 28; --rail-text: #555555; --grain: url('/grain-a28.png'); --ink: #5CC4FF; --text: rgba(0, 0, 0, .8); --button: rgba(36, 35, 28, .08); --button-hover: rgba(36, 35, 28, .16); }
+html[data-kt-theme='blood'] { --bg: #4c2328; --accent: #f8c99e; --accent-rgb: 248, 201, 158; --rail-text: #b09e9c; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='greed'] { --bg: #00462d; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #a6a99a; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='cyanotic'] { --bg: #003a5a; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #9ba3ac; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='ectoplasm'] { --bg: #293c3f; --accent: #ead900; --accent-rgb: 234, 217, 0; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='decay'] { --bg: #403f3b; --accent: #d1c8aa; --accent-rgb: 209, 200, 170; --rail-text: #b5ad9e; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='malaise'] { --bg: #303638; --accent: #ffb199; --accent-rgb: 255, 177, 153; --rail-text: #b6ad9e; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='sepulchre'] { --bg: #3a352f; --accent: #8ccac8; --accent-rgb: 140, 202, 200; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='delirium'] { --bg: #343344; --accent: #f29200; --accent-rgb: 242, 146, 0; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='mourning'] { --bg: #554c5d; --accent: #ffa9bd; --accent-rgb: 255, 169, 189; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='trashpolka'] { --bg: #333333; --accent: #D7263D; --accent-rgb: 215, 38, 61; --rail-text: #bdbdbd; --grain: url('/grain-a17.png'); }
+html[data-kt-grain='off'] { --grain: none; }
+html:lang(ar), html:lang(fa), html:lang(ur) { --script: 'Segoe UI', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif; }
+html:lang(he) { --script: 'Segoe UI', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, sans-serif; }
+html:lang(hi) { --script: 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', Mangal, sans-serif; }
+
+* { box-sizing: border-box; }
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 100vh; margin: 0; padding: 24px 16px; background: var(--bg) var(--grain); background-size: 256px 256px; color: var(--text); font: 15px/1.6 'Cascadia Code', 'Fira Code', Consolas, monospace; text-align: center; }
+html:is(:lang(ar), :lang(fa), :lang(ur), :lang(he), :lang(hi)) body { font-family: var(--script); }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none; }
+p, h1, h2 { margin: 0; }
+h1 { color: var(--accent); font: normal 30px/1.3 'KtAccent', 'KtKiller', var(--script); text-wrap: balance; }
+h2 { margin-top: 22px; color: var(--rail-text); font: normal 14px/1.5 'KtKiller', var(--script); }
+html[data-kt-theme='light'] h1 { --marker: 1; --accent: var(--ink); position: relative; isolation: isolate; padding: 1px 6px; color: #24231C; }
+small { display: block; color: var(--rail-text); font-size: 12px; }
+
+/* The site's outlined buttons */
+.files { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.files a, body > a:not(.back) { min-width: 128px; padding: 6px 14px; border: 1px solid rgba(var(--accent-rgb), .45); border-radius: 6px; background: var(--button); font: 14px/1.5 'KtKiller', var(--script); text-decoration: none; transition: background .12s, border-color .12s; }
+.files a:hover, body > a:not(.back):hover { border-color: rgba(var(--accent-rgb), .75); background: var(--button-hover); }
+.back { color: var(--rail-text); font-size: 13px; }
+
+/* The words of the download page come from forward.js. The last line has its place from the start and is seen later. */
+html:not([data-file]) .picked { display: none; }
+html[data-file]:not([data-ready]) body, html:not([data-waited]) #retry { visibility: hidden; }

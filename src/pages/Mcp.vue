@@ -19,11 +19,12 @@ const windowsRows = [
   { name: 'Chocolatey', text: 'Chocolatey', command: 'choco install killermcp' },
 ];
 const linuxBase = 'https://github.com/SteveTheKiller/KillerMCP/releases/latest/download';
-const setupBase = 'https://github.com/SteveTheKiller/KillerSetup/releases/latest/download';
+// Starts the newest file and says so (public/setup/download). #killermcp is the Windows file with KillerMCP ticked.
+const setupDownload = 'https://killertools.net/setup/download';
 const arrow = 'M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z';
 const linuxPackages = [
-  { name: '.deb', file: 'KillerSetup-linux-amd64.deb' },
-  { name: '.rpm', file: 'KillerSetup-linux-x86_64.rpm' },
+  { id: 'deb', name: '.deb', file: 'KillerSetup-linux-amd64.deb' },
+  { id: 'rpm', name: '.rpm', file: 'KillerSetup-linux-x86_64.rpm' },
 ];
 const linuxRows = [
   { name: 'apt', text: 'Ubuntu, Debian', command: 'sudo apt install ./KillerSetup-linux-amd64.deb' },
@@ -37,8 +38,9 @@ useHashScroll();
 const sentence = (key: string, at: number) => sentences(t(key), locale.value)[at];
 
 const linux = linuxOf(navigator.userAgent);
-const windowsDownload = `${setupBase}/KillerSetup-KillerMCP.exe`;
-const mainDownload = linux ? `${setupBase}/${linuxPackages[['fedora', 'opensuse'].includes(linux) ? 1 : 0].file}` : windowsDownload;
+const linuxPackage = linuxPackages[['fedora', 'opensuse'].includes(linux) ? 1 : 0];
+const windowsDownload = `${setupDownload}#killermcp`;
+const mainDownload = linux ? `${setupDownload}#${linuxPackage.id}` : windowsDownload;
 
 // Two facts about the version for the visitor's system.
 const facts = computed(() => [
@@ -165,7 +167,7 @@ useHead({
 
 <template>
   <main class="mcp-page">
-    <PageTop id="install" :download="mainDownload" :download-line="linux ? mainDownload.split('/').pop()! : windowsLine" :facts="facts">
+    <PageTop id="install" :download="mainDownload" :download-line="linux ? linuxPackage.file : windowsLine" :facts="facts">
       <template #name>
         <div class="mcp-heading">
           <img class="mcp-mark" src="/brand/mcp.png?v=c11f3506" alt="" aria-hidden="true">
@@ -178,7 +180,7 @@ useHead({
         {{ sentence('pages.mcp.description', 0) }}
       </p>
       <template #others>
-        <a v-if="linux" class="kt-search-btn" :href="windowsDownload">{{ t('pages.setup.winHeading') }}</a>
+        <a v-if="linux" class="kt-search-btn" :href="windowsDownload" target="_blank" rel="noopener">{{ t('pages.setup.winHeading') }}</a>
         <RouterLink v-else class="kt-search-btn" :to="{ query: route.query, hash: '#linux' }">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
           {{ setupForLinux[locale] ?? setupForLinux.en }}
@@ -224,7 +226,7 @@ useHead({
           <TextLines :text="t('pages.mcp.setup.linuxIntro')" />
         </p>
         <div class="mcp-row">
-          <a v-for="item in linuxPackages" :key="item.name" class="kt-search-btn" :href="`${setupBase}/${item.file}`">
+          <a v-for="item in linuxPackages" :key="item.name" class="kt-search-btn" :href="`${setupDownload}#${item.id}`" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM4 18h16v2H4v-2z" /></svg>
             <bdi dir="ltr">KillerSetup {{ item.name }}</bdi>
           </a>

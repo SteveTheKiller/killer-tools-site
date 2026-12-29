@@ -46,11 +46,18 @@ describe('mcp page', () => {
   });
 
   it.each([
-    [WINDOWS, 'KillerSetup-KillerMCP.exe'],
-    [LINUX, 'KillerSetup-linux-amd64.deb'],
-    [FEDORA, 'KillerSetup-linux-x86_64.rpm'],
-  ])('offers the file for %s', async (agent, file) => {
-    expect((await open('/mcp', agent)).find('.page-get').attributes('href')).toMatch(new RegExp(`/${file}$`));
+    [WINDOWS, 'killermcp', 'Windows 10/11 x64'],
+    [LINUX, 'deb', 'KillerSetup-linux-amd64.deb'],
+    [FEDORA, 'rpm', 'KillerSetup-linux-x86_64.rpm'],
+  ])('offers the file for %s in a new tab', async (agent, file, line) => {
+    const page = await open('/mcp', agent);
+    expect(page.find('.page-get').attributes('href')).toBe(`https://killertools.net/setup/download#${file}`);
+    expect(page.find('.page-get').text()).toContain(line);
+    const downloads = page.findAll('a').filter(link => link.attributes('href')?.includes('/setup/download'));
+    expect(downloads).toHaveLength(agent === WINDOWS ? 3 : 4);
+    for (const link of downloads) {
+      expect(link.attributes()).toMatchObject({ target: '_blank', rel: 'noopener' });
+    }
   });
 
   // People have links to these, from the time when the page had tabs.

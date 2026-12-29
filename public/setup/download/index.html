@@ -5,26 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>KillerSetup</title>
-  <link rel="stylesheet" href="/setup/forward.css">
+  <link rel="stylesheet" href="/setup/forward.css?v=2">
+  <!-- Starts the file that the address names, or Windows' file on Windows. Without scripts, the links below are the page. -->
+  <script src="/setup/forward.js?v=1"></script>
+  <script defer src="/landing-ink.js?v=1"></script>
 </head>
 <body>
-  <img src="/brand/killersetup-icon.png" alt="KillerSetup" width="96" height="96">
+  <img src="/brand/killersetup-icon.png?v=2e20b531" alt="KillerSetup" width="112" height="112">
+  <h1 id="started" class="picked"></h1>
+  <p class="picked"><bdi id="name" dir="ltr"></bdi><small id="system"></small></p>
+  <p id="retry" class="picked" aria-live="polite"></p>
+  <h2 id="others" class="picked"></h2>
   <!-- When a file moves, change its address here, and only here. The links people have stay the same. -->
-  <a id="windows" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup.exe">KillerSetup.exe<small>Windows</small></a>
-  <a id="deb" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-linux-amd64.deb">.deb<small>Ubuntu, Debian</small></a>
-  <a id="rpm" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-linux-x86_64.rpm">.rpm<small>Fedora, openSUSE</small></a>
-  <a id="appimage" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-x86_64.AppImage">AppImage<small>Linux</small></a>
+  <div class="files" dir="ltr">
+    <a id="windows" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup.exe">.exe<small>Windows</small></a>
+    <a id="deb" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-linux-amd64.deb">.deb<small>Ubuntu, Debian</small></a>
+    <a id="rpm" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-linux-x86_64.rpm">.rpm<small>Fedora, openSUSE</small></a>
+    <a id="appimage" href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-x86_64.AppImage">AppImage<small>Linux</small></a>
+  </div>
+  <!-- The KillerMCP page's file: the same program, and its name makes it open with KillerMCP ticked. -->
+  <a id="killermcp" hidden href="https://github.com/SteveTheKiller/KillerSetup/releases/latest/download/KillerSetup-KillerMCP.exe">.exe<small>Windows</small></a>
   <a class="back" href="/setup">killertools.net/setup</a>
-  <script>
-    // Windows gets the file. Everything else goes to the page, which is told what the browser says about the system.
-    // An address that names a file, like #windows or #deb, always gets that file. Without scripts, the links above are the page.
-    (function () {
-      var agent = navigator.userAgent;
-      var file = /^#(windows|deb|rpm|appimage)$/.test(location.hash) ? location.hash.slice(1) : /Windows NT/.test(agent) ? 'windows' : '';
-      var system = 'other';
-      if (/Linux/.test(agent) && !/Android/.test(agent)) system = (/Ubuntu|Debian|Fedora|openSUSE/i.exec(agent) || ['linux'])[0].toLowerCase();
-      location.replace(file ? document.getElementById(file).href : '/setup/?system=' + system);
-    })();
-  </script>
 </body>
 </html>
