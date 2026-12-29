@@ -1442,6 +1442,41 @@ tools:
       organization: 'Kuruluş'
       email: E-posta
       phone: Telefon
+  ip-lookup:
+    title: "IP sorgulama"
+    description: "Bir IP adresinin kime ait olduğunu veya kendi adresinizi ve sağlayıcınızı gösterir."
+    ui:
+      address: "IP adresi"
+      lookUp: "Sorgula"
+      showOwn: "Adresimi göster"
+      busy: "Sorgulanıyor..."
+      invalid: "8.8.8.8 gibi bir IPv4 veya IPv6 adresi girin."
+      notFound: "Kayıt kuruluşunda bu adresle ilgili kayıt yok."
+      failed: "Kayıt kuruluşu yanıt vermedi. Bir dakika sonra yeniden deneyin."
+      ownFailed: "Adresiniz okunamadı. Bir dakika sonra yeniden deneyin."
+      provider: "Sağlayıcı"
+      city: "Şehir"
+      region: "Bölge"
+      country: "Ülke"
+      owner: "Sahibi"
+      network: "Ağ"
+      range: "Aralık"
+      registry: "Kayıt kuruluşu"
+      registered: "Kayıt tarihi"
+      changed: "Değişiklik tarihi"
+      abuse: "Kötüye kullanım bildirimi"
+      noCity: "Bu adresin şehri bilinmiyor."
+      aboutOwn: "Şehir, Cloudflare'in tahminidir. Yanlış veya eksik olabilir ve VPN bu bilgilerin hepsini değiştirir."
+      aboutOwner: "Bu, kayıt kuruluşuna göre adresin sahibidir. Çoğunlukla bir internet sağlayıcısıdır, adresi kullanan kişi değildir. Kayıt kuruluşları şehir vermez."
+      kinds:
+        private: "Bu özel bir adrestir. Ev ve ofis ağları kullanır ve sahibi yoktur."
+        shared: "Bu paylaşılan bir adrestir. İnternet sağlayıcıları kendileriyle müşterileri arasında kullanır."
+        loopback: "Bu bir geri döngü adresidir. Her zaman bilgisayarın kendisini gösterir."
+        link-local: "Bu bir yerel bağlantı adresidir. Hiçbir sunucu adres vermediğinde cihaz bunu kendisine atar."
+        documentation: "Bu adres belgelerdeki örnekler için ayrılmıştır."
+        testing: "Bu adres ağ testleri için ayrılmıştır."
+        multicast: "Bu bir çok noktaya yayın adresidir. Tek bir sahibe değil, bir cihaz grubuna ulaşır."
+        reserved: "Bu adres ayrılmıştır ve sahibi yoktur."
   speed-test:
     title: "Hız testi"
     description: "Cloudflare'in en yakın sunucusuna indirme, yükleme ve gecikmeyi ölçer."
@@ -2082,7 +2117,7 @@ pages:
       pickTitle: "KillerMCP'yi seçip Yükle'ye basın."
       pickBody: "KillerSetup onu hesabınızdaki yapay zeka uygulamalarına bağlar."
     hostedTitle: Yüklemeden bağlanın
-    hostedBody: "Genel Cloudflare sunucusu, HTTP bağlantısıyla 64 web için güvenli KillerTools yardımcı programı sunar. Dosyalarınızı veya kurulu Killer uygulamalarını göremez. KillerMCP'deki diğer 17 yardımcı program ve tüm masaüstü uygulaması komutları için KillerMCP'nin kurulu olması gerekir."
+    hostedBody: "Genel Cloudflare sunucusu, HTTP bağlantısıyla 65 web için güvenli KillerTools yardımcı programı sunar. Dosyalarınızı veya kurulu Killer uygulamalarını göremez. KillerMCP'deki diğer 17 yardımcı program ve tüm masaüstü uygulaması komutları için KillerMCP'nin kurulu olması gerekir."
     actions:
       cursor: Cursor'a ekle
       vscode: VS Code'a ekle
@@ -2162,7 +2197,7 @@ pages:
     cov:
       title: Hangi bağlantı neler sunar?
       hostedTitle: Cloudflare sunucusu
-      hostedBody: 75 işlem sunan, web üzerinde güvenle çalışan 64 araç. HTTP üzerinden uzaktan çalışır ve yükleme gerektirmez. Yerel uygulamalara veya dosyalara erişemez.
+      hostedBody: 76 işlem sunan, web üzerinde güvenle çalışan 65 araç. HTTP üzerinden uzaktan çalışır ve yükleme gerektirmez. Yerel uygulamalara veya dosyalara erişemez.
       installedTitle: "Windows ve Linux kurulumu"
       installedBody: "Windows'ta 94 işlemli 81 KillerTools yardımcı programının tamamı ve desteklenen kurulu Killer uygulamalarının komutları. Linux'ta aynı bağlantı vardır, birkaç araç eksiktir. Yerel MCP bağlantısı olarak çalışır."
       browserTitle: Tarayıcı yardımcıları

@@ -1442,6 +1442,41 @@ tools:
       organization: Szervezet
       email: E-mail
       phone: Telefon
+  ip-lookup:
+    title: "IP-keresés"
+    description: "Megmutatja, kihez tartozik egy IP-cím, vagy az Ön saját címét és szolgáltatóját."
+    ui:
+      address: "IP-cím"
+      lookUp: "Keresés"
+      showOwn: "Saját címem"
+      busy: "Keresés..."
+      invalid: "Adjon meg egy IPv4- vagy IPv6-címet, például 8.8.8.8."
+      notFound: "A nyilvántartásban nincs bejegyzés erről a címről."
+      failed: "A nyilvántartás nem válaszolt. Próbálja újra egy perc múlva."
+      ownFailed: "Az Ön címét nem sikerült beolvasni. Próbálja újra egy perc múlva."
+      provider: "Szolgáltató"
+      city: "Város"
+      region: "Régió"
+      country: "Ország"
+      owner: "Tulajdonos"
+      network: "Hálózat"
+      range: "Tartomány"
+      registry: "Nyilvántartás"
+      registered: "Bejegyezve"
+      changed: "Módosítva"
+      abuse: "Visszaélés bejelentése"
+      noCity: "Ehhez a címhez nem ismert a város."
+      aboutOwn: "A város a Cloudflare becslése. Lehet hibás vagy hiányozhat, és egy VPN mindezt megváltoztatja."
+      aboutOwner: "Ez a nyilvántartás szerinti tulajdonos, többnyire egy internetszolgáltató, nem a címet használó személy. A nyilvántartások nem adnak meg várost."
+      kinds:
+        private: "Ez egy privát cím. Otthoni és irodai hálózatok használják, és nincs tulajdonosa."
+        shared: "Ez egy megosztott cím. Az internetszolgáltatók használják maguk és ügyfeleik között."
+        loopback: "Ez egy visszacsatolási cím. Mindig magát a számítógépet jelenti."
+        link-local: "Ez egy kapcsolatszintű cím. Az eszköz saját magának adja, ha egyik kiszolgáló sem oszt ki neki."
+        documentation: "Ez a cím dokumentációs példáknak van fenntartva."
+        testing: "Ez a cím hálózatok teszteléséhez van fenntartva."
+        multicast: "Ez egy multicast cím. Eszközök egy csoportját éri el, nem egy tulajdonost."
+        reserved: "Ez a cím fenntartott, és nincs tulajdonosa."
   speed-test:
     title: "Sebességteszt"
     description: "Méri a letöltést, a feltöltést és a késleltetést a Cloudflare legközelebbi kiszolgálójáig."
@@ -2051,7 +2086,7 @@ pages:
       pickTitle: "Jelölje ki a KillerMCP-t, és nyomja meg a Telepítés gombot."
       pickBody: "A KillerSetup összekapcsolja a fiókjában lévő MI-alkalmazásokkal."
     hostedTitle: Csatlakozás telepítés nélkül
-    hostedBody: "A nyilvános Cloudflare-kiszolgáló 64 webbiztos KillerTools segédprogramot kínál HTTP-kapcsolaton át. Nem látja a fájljait és a telepített Killer alkalmazásokat. A KillerMCP másik 17 segédprogramja és minden asztali alkalmazásparancs telepített KillerMCP-t igényel."
+    hostedBody: "A nyilvános Cloudflare-kiszolgáló 65 webbiztos KillerTools segédprogramot kínál HTTP-kapcsolaton át. Nem látja a fájljait és a telepített Killer alkalmazásokat. A KillerMCP másik 17 segédprogramja és minden asztali alkalmazásparancs telepített KillerMCP-t igényel."
     actions:
       cursor: Hozzáadás a Cursorhoz
       vscode: Hozzáadás a VS Code-hoz
@@ -2131,7 +2166,7 @@ pages:
     cov:
       title: Melyik kapcsolat mire képes?
       hostedTitle: Cloudflare-kiszolgáló
-      hostedBody: 64 weben használható segédprogram 75 művelettel. Távolról, HTTP-n keresztül működik, telepítés nélkül. Nem fér hozzá helyi alkalmazásokhoz vagy fájlokhoz.
+      hostedBody: 65 weben használható segédprogram 76 művelettel. Távolról, HTTP-n keresztül működik, telepítés nélkül. Nem fér hozzá helyi alkalmazásokhoz vagy fájlokhoz.
       installedTitle: "Telepítés Windowsra és Linuxra"
       installedBody: "Mind a 81 KillerTools segédprogram 94 művelettel Windowson, valamint a támogatott telepített Killer alkalmazások parancsai. Linuxon ugyanez a kapcsolat érhető el, néhány eszköz nélkül. Helyi MCP-kapcsolatként fut."
       browserTitle: Böngészőkiegészítők

@@ -1442,6 +1442,41 @@ tools:
       organization: Organisation
       email: E-post
       phone: Telefon
+  ip-lookup:
+    title: "IP-sökning"
+    description: "Visar vem en IP-adress tillhör, eller din egen adress och leverantör."
+    ui:
+      address: "IP-adress"
+      lookUp: "Sök"
+      showOwn: "Visa min adress"
+      busy: "Söker..."
+      invalid: "Ange en IPv4- eller IPv6-adress, till exempel 8.8.8.8."
+      notFound: "Registret har ingen post om adressen."
+      failed: "Registret svarade inte. Försök igen om en minut."
+      ownFailed: "Din adress kunde inte läsas. Försök igen om en minut."
+      provider: "Leverantör"
+      city: "Stad"
+      region: "Region"
+      country: "Land"
+      owner: "Ägare"
+      network: "Nätverk"
+      range: "Intervall"
+      registry: "Register"
+      registered: "Registrerad"
+      changed: "Ändrad"
+      abuse: "Anmäl missbruk till"
+      noCity: "Staden är inte känd för den här adressen."
+      aboutOwn: "Staden är en uppskattning från Cloudflare. Den kan vara fel eller saknas, och en VPN ändrar alla de här uppgifterna."
+      aboutOwner: "Det här är ägaren enligt registret, oftast en internetleverantör och inte personen som använder adressen. Registren anger ingen stad."
+      kinds:
+        private: "Det här är en privat adress. Hem- och kontorsnätverk använder den, och ingen äger den."
+        shared: "Det här är en delad adress. Internetleverantörer använder den mellan sig och sina kunder."
+        loopback: "Det här är en loopback-adress. Den betyder alltid datorn själv."
+        link-local: "Det här är en länklokal adress. En enhet ger sig själv en sådan när ingen server delar ut någon."
+        documentation: "Adressen är reserverad för exempel i dokumentation."
+        testing: "Adressen är reserverad för nätverkstester."
+        multicast: "Det här är en multicast-adress. Den når en grupp enheter, inte en ägare."
+        reserved: "Adressen är reserverad, och ingen äger den."
   speed-test:
     title: "Hastighetstest"
     description: "Mäter nedladdning, uppladdning och svarstid till Cloudflares närmaste server."
@@ -2082,7 +2117,7 @@ pages:
       pickTitle: "Markera KillerMCP och tryck på Installera."
       pickBody: "KillerSetup ansluter det till AI-apparna på ditt konto."
     hostedTitle: Anslut utan installation
-    hostedBody: "Den publika Cloudflare-servern erbjuder 64 webbsäkra KillerTools-verktyg via en HTTP-anslutning. Den kan inte se dina filer eller installerade Killer-appar. De övriga 17 verktygen i KillerMCP och alla kommandon för skrivbordsappar kräver installerat KillerMCP."
+    hostedBody: "Den publika Cloudflare-servern erbjuder 65 webbsäkra KillerTools-verktyg via en HTTP-anslutning. Den kan inte se dina filer eller installerade Killer-appar. De övriga 17 verktygen i KillerMCP och alla kommandon för skrivbordsappar kräver installerat KillerMCP."
     actions:
       cursor: Lägg till i Cursor
       vscode: Lägg till i VS Code
@@ -2179,7 +2214,7 @@ pages:
     cov:
       title: Vilken anslutning gör vad?
       hostedTitle: Cloudflare-server
-      hostedBody: 64 webbsäkra verktyg med 75 operationer. Körs på distans via HTTP och behöver ingen installation. Har inte åtkomst till lokala appar eller filer.
+      hostedBody: 65 webbsäkra verktyg med 76 operationer. Körs på distans via HTTP och behöver ingen installation. Har inte åtkomst till lokala appar eller filer.
       installedTitle: "Installation på Windows och Linux"
       installedBody: "Alla 81 KillerTools-verktyg med 94 operationer på Windows, plus kommandon från installerade Killer-appar som stöds. Linux har samma anslutning, med några verktyg färre. Körs som en lokal MCP-anslutning."
       browserTitle: Webbläsarkompanjoner

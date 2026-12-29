@@ -93,6 +93,7 @@ declare module '@vicons/tabler' {
   export const MailOpened: Component;
   export const Markdown: Component;
   export const Math: Component;
+  export const MapPin: Component;
   export const Menu2: Component;
   export const MoodSmile: Component;
   export const Notes: Component;

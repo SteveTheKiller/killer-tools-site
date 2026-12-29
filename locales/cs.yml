@@ -1442,6 +1442,41 @@ tools:
       organization: Organizace
       email: E-mail
       phone: Telefon
+  ip-lookup:
+    title: "Vyhledání IP"
+    description: "Ukáže, komu patří IP adresa, nebo vaši vlastní adresu a poskytovatele."
+    ui:
+      address: "IP adresa"
+      lookUp: "Vyhledat"
+      showOwn: "Ukázat moji adresu"
+      busy: "Vyhledávám..."
+      invalid: "Zadejte adresu IPv4 nebo IPv6, například 8.8.8.8."
+      notFound: "Registr nemá o této adrese žádný záznam."
+      failed: "Registr neodpověděl. Zkuste to znovu za minutu."
+      ownFailed: "Vaši adresu se nepodařilo přečíst. Zkuste to znovu za minutu."
+      provider: "Poskytovatel"
+      city: "Město"
+      region: "Kraj"
+      country: "Země"
+      owner: "Vlastník"
+      network: "Síť"
+      range: "Rozsah"
+      registry: "Registr"
+      registered: "Registrováno"
+      changed: "Změněno"
+      abuse: "Nahlásit zneužití na"
+      noCity: "Město této adresy není známé."
+      aboutOwn: "Město je odhad od Cloudflare. Může být chybné nebo chybět a VPN všechny tyto údaje změní."
+      aboutOwner: "Toto je vlastník podle registru, většinou poskytovatel internetu, ne člověk, který adresu používá. Registry město neuvádějí."
+      kinds:
+        private: "Toto je soukromá adresa. Používají ji domácí a kancelářské sítě a nikomu nepatří."
+        shared: "Toto je sdílená adresa. Poskytovatelé internetu ji používají mezi sebou a zákazníky."
+        loopback: "Toto je adresa zpětné smyčky. Vždy znamená samotný počítač."
+        link-local: "Toto je místní adresa linky. Zařízení si ji přidělí samo, když žádnou nedostane od serveru."
+        documentation: "Tato adresa je vyhrazená pro příklady v dokumentaci."
+        testing: "Tato adresa je vyhrazená pro testování sítí."
+        multicast: "Toto je multicastová adresa. Dosáhne na skupinu zařízení, ne na jednoho vlastníka."
+        reserved: "Tato adresa je vyhrazená a nikomu nepatří."
   speed-test:
     title: "Test rychlosti"
     description: "Měří stahování, odesílání a odezvu k nejbližšímu serveru Cloudflare."
@@ -2051,7 +2086,7 @@ pages:
       pickTitle: "Vyberte KillerMCP a stiskněte Nainstalovat."
       pickBody: "KillerSetup ho připojí k aplikacím AI ve vašem účtu."
     hostedTitle: Připojte se bez instalace
-    hostedBody: "Veřejný server Cloudflare nabízí 64 webově bezpečných nástrojů KillerTools přes připojení HTTP. Nevidí vaše soubory ani nainstalované aplikace Killer. Dalších 17 nástrojů v KillerMCP a všechny příkazy desktopových aplikací vyžadují nainstalovaný KillerMCP."
+    hostedBody: "Veřejný server Cloudflare nabízí 65 webově bezpečných nástrojů KillerTools přes připojení HTTP. Nevidí vaše soubory ani nainstalované aplikace Killer. Dalších 17 nástrojů v KillerMCP a všechny příkazy desktopových aplikací vyžadují nainstalovaný KillerMCP."
     actions:
       cursor: Přidat do Cursoru
       vscode: Přidat do VS Code
@@ -2131,7 +2166,7 @@ pages:
     cov:
       title: Co umí jednotlivá připojení?
       hostedTitle: Server Cloudflare
-      hostedBody: 64 nástrojů použitelných na webu se 75 operacemi. Funguje vzdáleně přes HTTP bez instalace. Nemá přístup k místním aplikacím ani souborům.
+      hostedBody: 65 nástrojů použitelných na webu se 76 operacemi. Funguje vzdáleně přes HTTP bez instalace. Nemá přístup k místním aplikacím ani souborům.
       installedTitle: "Instalace ve Windows a Linuxu"
       installedBody: "Všech 81 nástrojů KillerTools s 94 operacemi ve Windows a příkazy podporovaných nainstalovaných aplikací Killer. Linux má stejné připojení, jen s několika chybějícími nástroji. Běží jako místní připojení MCP."
       browserTitle: Doplňky prohlížeče

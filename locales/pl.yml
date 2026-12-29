@@ -1442,6 +1442,41 @@ tools:
       organization: Organizacja
       email: E-mail
       phone: Telefon
+  ip-lookup:
+    title: "Wyszukiwanie IP"
+    description: "Pokazuje, do kogo należy adres IP, albo Twój własny adres i dostawcę."
+    ui:
+      address: "Adres IP"
+      lookUp: "Wyszukaj"
+      showOwn: "Pokaż mój adres"
+      busy: "Wyszukiwanie..."
+      invalid: "Wpisz adres IPv4 lub IPv6, np. 8.8.8.8."
+      notFound: "Rejestr nie ma wpisu o tym adresie."
+      failed: "Rejestr nie odpowiedział. Spróbuj ponownie za minutę."
+      ownFailed: "Nie udało się odczytać Twojego adresu. Spróbuj ponownie za minutę."
+      provider: "Dostawca"
+      city: "Miasto"
+      region: "Region"
+      country: "Kraj"
+      owner: "Właściciel"
+      network: "Sieć"
+      range: "Zakres"
+      registry: "Rejestr"
+      registered: "Zarejestrowano"
+      changed: "Zmieniono"
+      abuse: "Zgłaszanie nadużyć"
+      noCity: "Miasto tego adresu nie jest znane."
+      aboutOwn: "Miasto to przybliżenie podane przez Cloudflare. Może być błędne lub go brakować, a VPN zmienia wszystkie te dane."
+      aboutOwner: "To właściciel według rejestru, zwykle dostawca internetu, a nie osoba używająca adresu. Rejestry nie podają miasta."
+      kinds:
+        private: "To adres prywatny. Używają go sieci domowe i biurowe i do nikogo nie należy."
+        shared: "To adres współdzielony. Dostawcy internetu używają go między sobą a klientami."
+        loopback: "To adres pętli zwrotnej. Zawsze oznacza sam komputer."
+        link-local: "To adres lokalny łącza. Urządzenie nadaje go sobie samo, gdy nie dostanie adresu od serwera."
+        documentation: "Ten adres jest zarezerwowany dla przykładów w dokumentacji."
+        testing: "Ten adres jest zarezerwowany do testowania sieci."
+        multicast: "To adres multicast. Dociera do grupy urządzeń, a nie do jednego właściciela."
+        reserved: "Ten adres jest zarezerwowany i do nikogo nie należy."
   speed-test:
     title: "Test prędkości"
     description: "Mierzy pobieranie, wysyłanie i opóźnienie do najbliższego serwera Cloudflare."
@@ -2082,7 +2117,7 @@ pages:
       pickTitle: "Zaznacz KillerMCP i naciśnij Zainstaluj."
       pickBody: "KillerSetup łączy go z aplikacjami AI na Twoim koncie."
     hostedTitle: Połącz się bez instalacji
-    hostedBody: "Publiczny serwer Cloudflare udostępnia 64 narzędzia KillerTools bezpieczne dla sieci przez połączenie HTTP. Nie widzi Twoich plików ani zainstalowanych aplikacji Killer. Pozostałe 17 narzędzi w KillerMCP i wszystkie polecenia aplikacji desktopowych wymagają zainstalowanego KillerMCP."
+    hostedBody: "Publiczny serwer Cloudflare udostępnia 65 narzędzia KillerTools bezpieczne dla sieci przez połączenie HTTP. Nie widzi Twoich plików ani zainstalowanych aplikacji Killer. Pozostałe 17 narzędzi w KillerMCP i wszystkie polecenia aplikacji desktopowych wymagają zainstalowanego KillerMCP."
     actions:
       cursor: Dodaj do Cursor
       vscode: Dodaj do VS Code
@@ -2162,7 +2197,7 @@ pages:
     cov:
       title: Co oferuje każde połączenie?
       hostedTitle: Serwer Cloudflare
-      hostedBody: 64 narzędzia internetowe z 75 operacjami. Działa zdalnie przez HTTP bez instalacji. Nie ma dostępu do lokalnych aplikacji ani plików.
+      hostedBody: 65 narzędzia internetowe z 76 operacjami. Działa zdalnie przez HTTP bez instalacji. Nie ma dostępu do lokalnych aplikacji ani plików.
       installedTitle: "Instalacja w systemie Windows i Linux"
       installedBody: "Wszystkie 81 narzędzi KillerTools z 94 operacjami w systemie Windows oraz polecenia obsługiwanych zainstalowanych aplikacji Killer. Linux ma to samo połączenie, ale bez kilku narzędzi. Działa jako lokalne połączenie MCP."
       browserTitle: Towarzysze przeglądarki

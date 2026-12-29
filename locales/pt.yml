@@ -1059,6 +1059,41 @@ tools:
       phone: Telefone
     title: Consulta de domínio
     description: "Dados de registro WHOIS, verificações de DNS de e-mail (MX, SPF, DKIM, DMARC) e um registro DNS comparado entre Cloudflare e Google."
+  ip-lookup:
+    title: "Consulta de IP"
+    description: "Mostra a quem pertence um endereço IP, ou o seu próprio endereço e provedor."
+    ui:
+      address: "Endereço IP"
+      lookUp: "Consultar"
+      showOwn: "Mostrar meu endereço"
+      busy: "Consultando..."
+      invalid: "Digite um endereço IPv4 ou IPv6, como 8.8.8.8."
+      notFound: "O registro não tem dados sobre este endereço."
+      failed: "O registro não respondeu. Tente de novo em um minuto."
+      ownFailed: "Não foi possível ler seu endereço. Tente de novo em um minuto."
+      provider: "Provedor"
+      city: "Cidade"
+      region: "Região"
+      country: "País"
+      owner: "Titular"
+      network: "Rede"
+      range: "Intervalo"
+      registry: "Registro"
+      registered: "Registrado"
+      changed: "Alterado"
+      abuse: "Denunciar abuso para"
+      noCity: "A cidade deste endereço não é conhecida."
+      aboutOwn: "A cidade é uma estimativa da Cloudflare. Ela pode estar errada ou faltar, e uma VPN muda todos estes dados."
+      aboutOwner: "Este é o titular segundo o registro, quase sempre um provedor de internet e não a pessoa que usa o endereço. Os registros não informam a cidade."
+      kinds:
+        private: "Este é um endereço privado. Redes domésticas e de escritório o usam, e ele não pertence a ninguém."
+        shared: "Este é um endereço compartilhado. Provedores de internet o usam entre eles e seus clientes."
+        loopback: "Este é um endereço de loopback. Ele sempre significa o próprio computador."
+        link-local: "Este é um endereço de link local. Um dispositivo o atribui a si mesmo quando nenhum servidor fornece um."
+        documentation: "Este endereço é reservado para exemplos em documentação."
+        testing: "Este endereço é reservado para testes de rede."
+        multicast: "Este é um endereço multicast. Ele alcança um grupo de dispositivos, não um titular."
+        reserved: "Este endereço é reservado e não pertence a ninguém."
   speed-test:
     title: "Teste de velocidade"
     description: "Mede download, upload e latência até o servidor mais próximo da Cloudflare."
@@ -2086,7 +2121,7 @@ pages:
       pickTitle: "Escolha o KillerMCP e pressione Instalar."
       pickBody: "O KillerSetup o conecta aos aplicativos de IA da sua conta."
     hostedTitle: Conecte-se sem instalar
-    hostedBody: "O servidor público da Cloudflare oferece 64 utilitários do KillerTools adequados à web por uma conexão HTTP. Ele não vê seus arquivos nem os aplicativos Killer instalados. Os outros 17 utilitários do KillerMCP e todos os comandos de aplicativos de desktop exigem o KillerMCP instalado."
+    hostedBody: "O servidor público da Cloudflare oferece 65 utilitários do KillerTools adequados à web por uma conexão HTTP. Ele não vê seus arquivos nem os aplicativos Killer instalados. Os outros 17 utilitários do KillerMCP e todos os comandos de aplicativos de desktop exigem o KillerMCP instalado."
     actions:
       cursor: Adicionar ao Cursor
       vscode: Adicionar ao VS Code
@@ -2166,7 +2201,7 @@ pages:
     cov:
       title: O que cada conexão oferece?
       hostedTitle: Servidor Cloudflare
-      hostedBody: 64 utilitários para a web com 75 operações. Funciona remotamente por HTTP sem instalação. Não pode acessar aplicativos nem arquivos locais.
+      hostedBody: 65 utilitários para a web com 76 operações. Funciona remotamente por HTTP sem instalação. Não pode acessar aplicativos nem arquivos locais.
       installedTitle: "Instalação no Windows e no Linux"
       installedBody: "Todos os 81 utilitários do KillerTools com 94 operações no Windows, além dos comandos dos aplicativos Killer compatíveis instalados. O Linux tem a mesma conexão, com algumas ferramentas a menos. Funciona como conexão MCP local."
       browserTitle: Complementos de navegador

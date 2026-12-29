@@ -49,6 +49,7 @@ import { registerEmoji } from './emoji';
 import { registerFilmDevelopment } from './film-development';
 import { registerFormatParsers } from './format-parsers';
 import { registerGifSearch } from './gif-search';
+import { registerIpLookup } from './ip-lookup';
 import { registerIpv6Ula } from './ipv6-ula';
 import { registerKillerModules } from './killer-modules';
 import { registerKillerScripts } from './killer-scripts';
@@ -182,6 +183,7 @@ const toolTitles: Record<string, string> = {
   lookup_exchange_ndr: 'Look Up Exchange NDR Code',
   lookup_group_policy: 'Look Up Group Policy',
   lookup_http_status: 'Look Up HTTP Status',
+  lookup_ip_address: 'Look Up IP Address',
   lookup_m365_sku: 'Look Up Microsoft 365 SKU',
   lookup_mac_vendor: 'Look Up MAC Vendor',
   lookup_port_protocol: 'Look Up Port or Protocol',
@@ -219,6 +221,7 @@ export function createServer(name = 'KillerTools MCP') {
   registerCveLookup(server);
   registerDateTime(server);
   registerDomainLookup(server);
+  registerIpLookup(server);
   registerDocumentTools(server);
   registerEmailRecords(server);
   registerEmailHeaders(server);

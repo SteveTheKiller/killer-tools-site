@@ -18,6 +18,7 @@ All notable changes to this project will be documented in this file. See [standa
 ### Tools
 
 - Added Speed Test, which measures download, upload and latency to Cloudflare's nearest server.
+- Added IP Lookup, which shows who an address belongs to, or your own address and provider.
 - Domain Lookup compares a DNS record between Cloudflare and Google, with the time left in each cache.
 - Added KillerBench to the app sidebar, search and launch shortcuts.
 - Added a local QR image reader with the shared KillerTools decoder and private link scanner, explanations for hidden destinations and disguised downloads, confirmation before opening flagged links, and Wi-Fi password copying. Images and decoded content stay in the browser; destinations are never visited during scanning. Reading stops after about two seconds on a busy image without a code.
@@ -40,6 +41,7 @@ All notable changes to this project will be documented in this file. See [standa
 - The old addresses of merged tools, such as WHOIS Checker and JSON to YAML, open the tool that has them now, and the sitemap no longer lists a page that's gone.
 - TOML Converter writes dates and times as the TOML has them, keeping the time zone offset, and accepts them without an offset in arrays, inline tables and before another line. It also accepts comments in files with Windows line endings.
 - YAML Prettify and the JSON and TOML converters write YAML that keeps multi-line text starting with spaces or tabs unchanged, and YAML Prettify offers indent sizes 2 to 9.
+- Film Development Calculator takes its times from the makers' data sheets and names the sheet, has a time for each dilution, warns under five minutes, and drops 16 films that no maker's sheet has a usable time for.
 - Password Strength Analyser rates well-known passwords and rows of keys as weak, whatever is added to them.
 - Reciprocity Calculator never shortens an exposure below one second.
 - Email Record Generator refuses invalid IP addresses, and Email Header Parser shows an ARC result only where there is one.
@@ -78,11 +80,11 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### MCP
 
-- Added the KillerMCP directory package, tool annotations, hosted privacy and terms pages, domain verification, directory endpoints that serve the same 75 tools as the main connection, and support through the KillerMCP repository.
+- Added the KillerMCP directory package, tool annotations, hosted privacy and terms pages, domain verification, directory endpoints that serve the same 76 tools as the main connection, and support through the KillerMCP repository.
 - Named the hosted OpenAI listing Killer Tools, retained Steve the Killer as publisher, and separated its version from the installable KillerMCP plugin.
 - Added the MCP page and logo, top bar link, and first local server tools.
 - The local MCP server reads QR codes from PNG, JPEG and BMP files, including progressive JPEG photos, with the same decoder and link checks as QR Code Reader.
-- Added `compare_dns_resolvers`, which compares a DNS record between Cloudflare and Google.
+- Added `compare_dns_resolvers`, which compares a DNS record between Cloudflare and Google, and `lookup_ip_address`, which names an address's owner.
 - Added a Microsoft Store button under the KillerMCP download button.
 - The KillerMCP install card runs across the page above the other cards, with the download on the left and the setup steps on the right. On phones the GitHub link sits above the heading instead of over it.
 - The hosted server's CVE search returns the newest CVEs with their CVSS 2 severity, and its domain lookup says when a domain isn't registered.

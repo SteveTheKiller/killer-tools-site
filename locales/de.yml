@@ -1284,6 +1284,41 @@ tools:
       phone: Telefon
     title: Domain-Abfrage
     description: "WHOIS-Registrierungsdaten, DNS-Prüfungen für E-Mail (MX, SPF, DKIM, DMARC) und ein DNS-Eintrag im Vergleich zwischen Cloudflare und Google."
+  ip-lookup:
+    title: "IP-Suche"
+    description: "Zeigt, wem eine IP-Adresse gehört, oder deine eigene Adresse und deinen Anbieter."
+    ui:
+      address: "IP-Adresse"
+      lookUp: "Suchen"
+      showOwn: "Meine Adresse zeigen"
+      busy: "Suche läuft..."
+      invalid: "Gib eine IPv4- oder IPv6-Adresse wie 8.8.8.8 ein."
+      notFound: "Die Registrierungsstelle hat keinen Eintrag zu dieser Adresse."
+      failed: "Die Registrierungsstelle hat nicht geantwortet. Versuche es in einer Minute noch einmal."
+      ownFailed: "Deine Adresse konnte nicht gelesen werden. Versuche es in einer Minute noch einmal."
+      provider: "Anbieter"
+      city: "Stadt"
+      region: "Region"
+      country: "Land"
+      owner: "Inhaber"
+      network: "Netzwerk"
+      range: "Bereich"
+      registry: "Registrierungsstelle"
+      registered: "Registriert"
+      changed: "Geändert"
+      abuse: "Missbrauch melden an"
+      noCity: "Die Stadt ist für diese Adresse nicht bekannt."
+      aboutOwn: "Die Stadt ist eine Schätzung von Cloudflare. Sie kann falsch sein oder fehlen, und ein VPN ändert alle diese Angaben."
+      aboutOwner: "Das ist der Inhaber laut Registrierungsstelle, meist ein Internetanbieter und nicht die Person, die die Adresse nutzt. Registrierungsstellen kennen keine Stadt."
+      kinds:
+        private: "Das ist eine private Adresse. Heim- und Büronetze nutzen sie, und sie gehört niemandem."
+        shared: "Das ist eine gemeinsam genutzte Adresse. Internetanbieter verwenden sie zwischen sich und ihren Kunden."
+        loopback: "Das ist eine Loopback-Adresse. Sie meint immer den Computer selbst."
+        link-local: "Das ist eine Link-Local-Adresse. Ein Gerät gibt sie sich selbst, wenn kein Server eine vergibt."
+        documentation: "Diese Adresse ist für Beispiele in Dokumentationen reserviert."
+        testing: "Diese Adresse ist für Netzwerktests reserviert."
+        multicast: "Das ist eine Multicast-Adresse. Sie erreicht eine Gruppe von Geräten, nicht einen Inhaber."
+        reserved: "Diese Adresse ist reserviert und gehört niemandem."
   speed-test:
     title: "Geschwindigkeitstest"
     description: "Misst Download, Upload und Latenz zum nächsten Server von Cloudflare."
@@ -2056,7 +2091,7 @@ pages:
       pickTitle: "Wählen Sie KillerMCP aus und drücken Sie auf „Installieren“."
       pickBody: "KillerSetup verbindet es mit den KI-Apps in Ihrem Konto."
     hostedTitle: Ohne Installation verbinden
-    hostedBody: "Der öffentliche Cloudflare-Server bietet 64 webtaugliche KillerTools-Dienstprogramme über eine HTTP-Verbindung. Er kann weder Ihre Dateien noch installierte Killer-Apps sehen. Die anderen 17 Dienstprogramme in KillerMCP und alle Desktop-App-Befehle erfordern die Installation von KillerMCP."
+    hostedBody: "Der öffentliche Cloudflare-Server bietet 65 webtaugliche KillerTools-Dienstprogramme über eine HTTP-Verbindung. Er kann weder Ihre Dateien noch installierte Killer-Apps sehen. Die anderen 17 Dienstprogramme in KillerMCP und alle Desktop-App-Befehle erfordern die Installation von KillerMCP."
     actions:
       cursor: Zu Cursor hinzufügen
       vscode: Zu VS Code hinzufügen
@@ -2153,7 +2188,7 @@ pages:
     cov:
       title: Was bietet welche Verbindung?
       hostedTitle: Cloudflare-Server
-      hostedBody: 64 webtaugliche Dienstprogramme mit 75 Vorgängen. Läuft ohne Installation über HTTP auf dem Server. Kein Zugriff auf lokale Apps oder Dateien.
+      hostedBody: 65 webtaugliche Dienstprogramme mit 76 Vorgängen. Läuft ohne Installation über HTTP auf dem Server. Kein Zugriff auf lokale Apps oder Dateien.
       installedTitle: "Installation unter Windows und Linux"
       installedBody: "Unter Windows alle 81 KillerTools-Dienstprogramme mit 94 Operationen, dazu Befehle unterstützter installierter Killer-Apps. Linux bietet dieselbe Verbindung, einige Tools fehlen dort. Läuft als lokale MCP-Verbindung."
       browserTitle: Browser-Begleiter

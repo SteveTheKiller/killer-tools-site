@@ -7,7 +7,7 @@
   </a>
 </p>
 
-[KillerTools.net](https://killertools.net) is a free, open-source site with 83 tools for IT work, in 28 languages. I built it as a field tech, and every tool opens in your browser, ready to use.
+[KillerTools.net](https://killertools.net) is a free, open-source site with 84 tools for IT work, in 28 languages. I built it as a field tech, and every tool opens in your browser, ready to use.
 
 ## Features
 

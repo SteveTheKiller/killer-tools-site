@@ -1442,6 +1442,41 @@ tools:
       organization: 組織
       email: 電子郵件
       phone: 電話
+  ip-lookup:
+    title: "IP 查詢"
+    description: "顯示 IP 位址屬於誰，或顯示你自己的位址和電信業者。"
+    ui:
+      address: "IP 位址"
+      lookUp: "查詢"
+      showOwn: "顯示我的位址"
+      busy: "正在查詢..."
+      invalid: "請輸入 IPv4 或 IPv6 位址，例如 8.8.8.8。"
+      notFound: "註冊機構沒有此位址的記錄。"
+      failed: "註冊機構沒有回應。請一分鐘後再試。"
+      ownFailed: "無法讀取你的位址。請一分鐘後再試。"
+      provider: "電信業者"
+      city: "城市"
+      region: "地區"
+      country: "國家"
+      owner: "擁有者"
+      network: "網路"
+      range: "範圍"
+      registry: "註冊機構"
+      registered: "註冊日期"
+      changed: "變更日期"
+      abuse: "檢舉濫用"
+      noCity: "此位址的城市未知。"
+      aboutOwn: "城市是 Cloudflare 的估計，可能有誤或缺少，使用 VPN 時這些資訊都會改變。"
+      aboutOwner: "這是註冊機構登記的擁有者，通常是網際網路業者，而不是使用該位址的人。註冊機構不提供城市。"
+      kinds:
+        private: "這是私人位址。家用和辦公室網路使用它，它不屬於任何人。"
+        shared: "這是共用位址。網際網路業者在自己與客戶之間使用它。"
+        loopback: "這是回送位址。它一律指電腦本身。"
+        link-local: "這是連結本機位址。沒有伺服器分配位址時，裝置會自行使用它。"
+        documentation: "此位址保留用於文件中的範例。"
+        testing: "此位址保留用於網路測試。"
+        multicast: "這是多點傳送位址。它到達一組裝置，而不是一個擁有者。"
+        reserved: "此位址為保留位址，不屬於任何人。"
   speed-test:
     title: "速度測試"
     description: "測量到最近的 Cloudflare 伺服器的下載、上傳與延遲。"
@@ -2082,7 +2117,7 @@ pages:
       pickTitle: "選取 KillerMCP 並按下「安裝」。"
       pickBody: "KillerSetup 會將它連接到你帳號中的 AI 應用程式。"
     hostedTitle: 無須安裝即可連線
-    hostedBody: "公用 Cloudflare 伺服器透過 HTTP 連線提供 64 個對網頁安全的 KillerTools 公用程式。它看不到你的檔案和已安裝的 Killer 應用程式。KillerMCP 中的其餘 17 個公用程式和所有桌面應用程式指令都需要已安裝的 KillerMCP。"
+    hostedBody: "公用 Cloudflare 伺服器透過 HTTP 連線提供 65 個對網頁安全的 KillerTools 公用程式。它看不到你的檔案和已安裝的 Killer 應用程式。KillerMCP 中的其餘 17 個公用程式和所有桌面應用程式指令都需要已安裝的 KillerMCP。"
     actions:
       cursor: 新增到 Cursor
       vscode: 新增到 VS Code
@@ -2162,7 +2197,7 @@ pages:
     cov:
       title: 兩種連線方式各能做什麼？
       hostedTitle: Cloudflare 伺服器
-      hostedBody: 64 款適合在網頁端執行的工具，共 75 項操作。透過 HTTP 遠端執行，無須安裝。無法存取本機應用程式或檔案。
+      hostedBody: 65 款適合在網頁端執行的工具，共 76 項操作。透過 HTTP 遠端執行，無須安裝。無法存取本機應用程式或檔案。
       installedTitle: "Windows 和 Linux 安裝"
       installedBody: "在 Windows 上提供全部 81 個 KillerTools 公用程式和 94 項操作，以及支援的已安裝 Killer 應用程式的指令。Linux 使用相同的連線，但少了幾個工具。以本機 MCP 連線執行。"
       browserTitle: '瀏覽器配套工具'

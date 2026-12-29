@@ -29,6 +29,7 @@ import { tool as htmlEntities } from './html-entities';
 import { tool as htmlWysiwygEditor } from './html-wysiwyg-editor';
 import { tool as httpStatusCodes } from './http-status-codes';
 import { tool as baseConverter } from './integer-base-converter';
+import { tool as ipLookup } from './ip-lookup';
 import { tool as ipv4RangeExpander } from './ipv4-range-expander';
 import { tool as ipv4SubnetCalculator } from './ipv4-subnet-calculator';
 import { tool as ipv6UlaGenerator } from './ipv6-ula-generator';
@@ -125,6 +126,7 @@ export const toolsByCategory: ToolCategory[] = [
       domainLookup,
       emailHeaderParser,
       emailRecordGenerator,
+      ipLookup,
       ipv4RangeExpander,
       ipv4SubnetCalculator,
       ipv6UlaGenerator,

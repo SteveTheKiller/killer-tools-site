@@ -1726,6 +1726,41 @@ tools:
       phone: 电话
     title: 域名查询
     description: "查看 WHOIS 注册信息、电子邮件 DNS 检查（MX、SPF、DKIM、DMARC），并比较 Cloudflare 与 Google 的 DNS 记录。"
+  ip-lookup:
+    title: "IP 查询"
+    description: "显示 IP 地址属于谁，或显示你自己的地址和运营商。"
+    ui:
+      address: "IP 地址"
+      lookUp: "查询"
+      showOwn: "显示我的地址"
+      busy: "正在查询..."
+      invalid: "请输入 IPv4 或 IPv6 地址，例如 8.8.8.8。"
+      notFound: "注册机构没有此地址的记录。"
+      failed: "注册机构没有回应。请一分钟后重试。"
+      ownFailed: "无法读取你的地址。请一分钟后重试。"
+      provider: "运营商"
+      city: "城市"
+      region: "地区"
+      country: "国家"
+      owner: "所有者"
+      network: "网络"
+      range: "范围"
+      registry: "注册机构"
+      registered: "注册日期"
+      changed: "更改日期"
+      abuse: "举报滥用"
+      noCity: "此地址的城市未知。"
+      aboutOwn: "城市是 Cloudflare 的估计，可能有误或缺失，使用 VPN 时这些信息都会改变。"
+      aboutOwner: "这是注册机构登记的所有者，通常是互联网运营商，而不是使用该地址的人。注册机构不提供城市。"
+      kinds:
+        private: "这是私有地址。家庭和办公网络使用它，它不属于任何人。"
+        shared: "这是共享地址。互联网运营商在自己与客户之间使用它。"
+        loopback: "这是环回地址。它始终指计算机本身。"
+        link-local: "这是链路本地地址。没有服务器分配地址时，设备会自行使用它。"
+        documentation: "此地址保留用于文档中的示例。"
+        testing: "此地址保留用于网络测试。"
+        multicast: "这是多播地址。它到达一组设备，而不是一个所有者。"
+        reserved: "此地址为保留地址，不属于任何人。"
   speed-test:
     title: "速度测试"
     description: "测量到最近的 Cloudflare 服务器的下载、上传和延迟。"
@@ -2082,7 +2117,7 @@ pages:
       pickTitle: "选中 KillerMCP 并按“安装”。"
       pickBody: "KillerSetup 会将它连接到你账户中的 AI 应用。"
     hostedTitle: 无需安装即可连接
-    hostedBody: "公共 Cloudflare 服务器通过 HTTP 连接提供 64 个对网页安全的 KillerTools 实用工具。它看不到你的文件和已安装的 Killer 应用。KillerMCP 中的其余 17 个实用工具和所有桌面应用命令都需要已安装的 KillerMCP。"
+    hostedBody: "公共 Cloudflare 服务器通过 HTTP 连接提供 65 个对网页安全的 KillerTools 实用工具。它看不到你的文件和已安装的 Killer 应用。KillerMCP 中的其余 17 个实用工具和所有桌面应用命令都需要已安装的 KillerMCP。"
     actions:
       cursor: 添加到 Cursor
       vscode: 添加到 VS Code
@@ -2179,7 +2214,7 @@ pages:
     cov:
       title: 两种连接方式分别能做什么？
       hostedTitle: Cloudflare 服务器
-      hostedBody: 64 款适合在网页端运行的工具，共 75 项操作。通过 HTTP 远程运行，无需安装。无法访问本地应用或文件。
+      hostedBody: 65 款适合在网页端运行的工具，共 76 项操作。通过 HTTP 远程运行，无需安装。无法访问本地应用或文件。
       installedTitle: "Windows 和 Linux 安装"
       installedBody: "在 Windows 上提供全部 81 个 KillerTools 实用工具和 94 项操作，以及受支持的已安装 Killer 应用的命令。Linux 使用相同的连接，但少了几个工具。作为本地 MCP 连接运行。"
       browserTitle: 浏览器配套功能

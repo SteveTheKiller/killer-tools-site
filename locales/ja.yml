@@ -1442,6 +1442,41 @@ tools:
       organization: 組織
       email: メール
       phone: 電話
+  ip-lookup:
+    title: "IPアドレス検索"
+    description: "IPアドレスの所有者、またはご自身のアドレスとプロバイダーを表示します。"
+    ui:
+      address: "IPアドレス"
+      lookUp: "検索"
+      showOwn: "自分のアドレスを表示"
+      busy: "検索中..."
+      invalid: "8.8.8.8 のようなIPv4またはIPv6アドレスを入力してください。"
+      notFound: "レジストリにこのアドレスの記録はありません。"
+      failed: "レジストリが応答しませんでした。1分後にもう一度お試しください。"
+      ownFailed: "アドレスを読み取れませんでした。1分後にもう一度お試しください。"
+      provider: "プロバイダー"
+      city: "都市"
+      region: "地域"
+      country: "国"
+      owner: "所有者"
+      network: "ネットワーク"
+      range: "範囲"
+      registry: "レジストリ"
+      registered: "登録日"
+      changed: "変更日"
+      abuse: "不正利用の報告先"
+      noCity: "このアドレスの都市は不明です。"
+      aboutOwn: "都市はCloudflareによる推定です。誤っている場合や表示されない場合があり、VPNを使うとこれらの情報はすべて変わります。"
+      aboutOwner: "これはレジストリに登録された所有者で、多くはインターネットプロバイダーであり、アドレスの利用者ではありません。レジストリに都市の情報はありません。"
+      kinds:
+        private: "これはプライベートアドレスです。家庭や会社のネットワークで使われ、所有者はいません。"
+        shared: "これは共有アドレスです。インターネットプロバイダーが顧客との間で使います。"
+        loopback: "これはループバックアドレスです。常にそのコンピューター自身を指します。"
+        link-local: "これはリンクローカルアドレスです。サーバーからアドレスが配られないとき、機器が自分に割り当てます。"
+        documentation: "このアドレスは文書中の例のために予約されています。"
+        testing: "このアドレスはネットワークのテスト用に予約されています。"
+        multicast: "これはマルチキャストアドレスです。1人の所有者ではなく、機器のグループに届きます。"
+        reserved: "このアドレスは予約されており、所有者はいません。"
   speed-test:
     title: "速度テスト"
     description: "最も近いCloudflareサーバーまでのダウンロード、アップロード、遅延を測定します。"
@@ -2082,7 +2117,7 @@ pages:
       pickTitle: "KillerMCP を選び、「インストール」を押します。"
       pickBody: "KillerSetup がお使いのアカウントの AI アプリに接続します。"
     hostedTitle: インストールせずに接続
-    hostedBody: "公開 Cloudflare サーバーは、HTTP 接続で 64 個の Web で安全な KillerTools ユーティリティを提供します。あなたのファイルやインストール済みの Killer アプリは見えません。KillerMCP の残りの 17 個のユーティリティとすべてのデスクトップアプリコマンドには、インストール済みの KillerMCP が必要です。"
+    hostedBody: "公開 Cloudflare サーバーは、HTTP 接続で 65 個の Web で安全な KillerTools ユーティリティを提供します。あなたのファイルやインストール済みの Killer アプリは見えません。KillerMCP の残りの 17 個のユーティリティとすべてのデスクトップアプリコマンドには、インストール済みの KillerMCP が必要です。"
     actions:
       cursor: Cursorに追加
       vscode: VS Codeに追加
@@ -2162,7 +2197,7 @@ pages:
     cov:
       title: 接続方法ごとにできること
       hostedTitle: Cloudflareサーバー
-      hostedBody: 75個の操作を持つ64個のWebで安全に使えるユーティリティ。HTTP経由でリモート実行され、インストールは不要です。ローカルのアプリやファイルにはアクセスできません。
+      hostedBody: 76個の操作を持つ65個のWebで安全に使えるユーティリティ。HTTP経由でリモート実行され、インストールは不要です。ローカルのアプリやファイルにはアクセスできません。
       installedTitle: "Windows と Linux へのインストール"
       installedBody: "Windows では 94 の操作を持つ 81 個すべての KillerTools ユーティリティと、対応するインストール済み Killer アプリのコマンドが使えます。Linux でも同じ接続ですが、一部のツールはありません。ローカル MCP 接続として動作します。"
       browserTitle: ブラウザ連携機能

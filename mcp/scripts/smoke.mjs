@@ -88,6 +88,7 @@ assert.deepEqual(listed.tools.map(tool => tool.name).sort(), [
   'lookup_cve',
   'lookup_domain_dns',
   'lookup_domain_rdap',
+  'lookup_ip_address',
   'lookup_group_policy',
   'lookup_http_status',
   'lookup_m365_sku',
@@ -319,6 +320,8 @@ if (process.env.MCP_LIVE_NETWORK === '1') {
   assert.ok(compared.resolvers[0].answers.some(answer => answer.data));
   const rdap = JSON.parse((await call('lookup_domain_rdap', { domain: 'example.com' })).content[0].text);
   assert.equal(rdap.domain.toLowerCase(), 'example.com');
+  const address = JSON.parse((await call('lookup_ip_address', { address: '8.8.8.8' })).content[0].text);
+  assert.equal(address.registry, 'ARIN');
 }
 
 console.log('MCP initialization, discovery, calls, errors, limits, and concurrency passed.');

@@ -143,7 +143,7 @@ describe('evaluate_math', () => {
       const { content } = await call(registerMathEvaluator, 'evaluate_math', { expression });
       expect(JSON.parse(content[0].text).value, expression).toBe(value);
     }
-    for (const expression of ['5 % 0','2^-13', '2^--13', '2^13']) {
+    for (const expression of ['5 % 0', '2^-13', '2^--13', '2^13']) {
       expect((await call(registerMathEvaluator, 'evaluate_math', { expression })).isError, expression).toBe(true);
     }
   });

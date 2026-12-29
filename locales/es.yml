@@ -538,6 +538,41 @@ tools:
       phone: Teléfono
     title: Búsqueda de dominio
     description: "Datos de registro WHOIS, comprobaciones DNS de correo (MX, SPF, DKIM, DMARC) y un registro DNS comparado entre Cloudflare y Google."
+  ip-lookup:
+    title: "Consulta de IP"
+    description: "Muestra a quién pertenece una dirección IP, o tu propia dirección y tu proveedor."
+    ui:
+      address: "Dirección IP"
+      lookUp: "Buscar"
+      showOwn: "Mostrar mi dirección"
+      busy: "Buscando..."
+      invalid: "Escribe una dirección IPv4 o IPv6, como 8.8.8.8."
+      notFound: "El registro no tiene datos de esta dirección."
+      failed: "El registro no respondió. Inténtalo de nuevo en un minuto."
+      ownFailed: "No se pudo leer tu dirección. Inténtalo de nuevo en un minuto."
+      provider: "Proveedor"
+      city: "Ciudad"
+      region: "Región"
+      country: "País"
+      owner: "Titular"
+      network: "Red"
+      range: "Rango"
+      registry: "Registro"
+      registered: "Registrada"
+      changed: "Modificada"
+      abuse: "Denunciar abusos a"
+      noCity: "No se conoce la ciudad de esta dirección."
+      aboutOwn: "La ciudad es una estimación de Cloudflare. Puede ser incorrecta o faltar, y una VPN cambia todos estos datos."
+      aboutOwner: "Este es el titular según el registro, casi siempre un proveedor de internet y no la persona que usa la dirección. Los registros no indican la ciudad."
+      kinds:
+        private: "Es una dirección privada. La usan redes domésticas y de oficina, y no pertenece a nadie."
+        shared: "Es una dirección compartida. Los proveedores de internet la usan entre ellos y sus clientes."
+        loopback: "Es una dirección de bucle invertido. Siempre significa el propio equipo."
+        link-local: "Es una dirección de enlace local. Un dispositivo se la asigna a sí mismo cuando ningún servidor le da una."
+        documentation: "Esta dirección está reservada para ejemplos en documentación."
+        testing: "Esta dirección está reservada para probar redes."
+        multicast: "Es una dirección de multidifusión. Llega a un grupo de dispositivos, no a un titular."
+        reserved: "Esta dirección está reservada y no pertenece a nadie."
   speed-test:
     title: "Prueba de velocidad"
     description: "Mide la descarga, la subida y la latencia hasta el servidor más cercano de Cloudflare."
@@ -2055,7 +2090,7 @@ pages:
       pickTitle: "Elige KillerMCP y pulsa Instalar."
       pickBody: "KillerSetup lo conecta con las aplicaciones de IA de tu cuenta."
     hostedTitle: Conéctese sin instalar nada
-    hostedBody: "El servidor público de Cloudflare ofrece 64 utilidades de KillerTools aptas para la web mediante una conexión HTTP. No puede ver tus archivos ni las aplicaciones Killer instaladas. Las otras 17 utilidades de KillerMCP y todos los comandos de aplicaciones de escritorio requieren KillerMCP instalado."
+    hostedBody: "El servidor público de Cloudflare ofrece 65 utilidades de KillerTools aptas para la web mediante una conexión HTTP. No puede ver tus archivos ni las aplicaciones Killer instaladas. Las otras 17 utilidades de KillerMCP y todos los comandos de aplicaciones de escritorio requieren KillerMCP instalado."
     actions:
       cursor: Agregar a Cursor
       vscode: Agregar a VS Code
@@ -2135,7 +2170,7 @@ pages:
     cov:
       title: ¿Qué ofrece cada conexión?
       hostedTitle: Servidor de Cloudflare
-      hostedBody: 64 utilidades web con 75 operaciones. Funciona de forma remota por HTTP y no requiere instalación. No puede acceder a aplicaciones ni archivos locales.
+      hostedBody: 65 utilidades web con 76 operaciones. Funciona de forma remota por HTTP y no requiere instalación. No puede acceder a aplicaciones ni archivos locales.
       installedTitle: "Instalación en Windows y Linux"
       installedBody: "Las 81 utilidades de KillerTools con 94 operaciones en Windows, además de los comandos de las aplicaciones Killer compatibles instaladas. Linux tiene la misma conexión, sin algunas herramientas. Se ejecuta como conexión MCP local."
       browserTitle: Complementos del navegador

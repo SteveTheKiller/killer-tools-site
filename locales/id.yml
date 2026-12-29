@@ -1442,6 +1442,41 @@ tools:
       organization: Organisasi
       email: Email
       phone: Telepon
+  ip-lookup:
+    title: "Pencarian IP"
+    description: "Menampilkan pemilik sebuah alamat IP, atau alamat dan penyedia Anda sendiri."
+    ui:
+      address: "Alamat IP"
+      lookUp: "Cari"
+      showOwn: "Tampilkan alamat saya"
+      busy: "Mencari..."
+      invalid: "Masukkan alamat IPv4 atau IPv6, seperti 8.8.8.8."
+      notFound: "Registri tidak punya catatan tentang alamat ini."
+      failed: "Registri tidak menjawab. Coba lagi dalam satu menit."
+      ownFailed: "Alamat Anda tidak dapat dibaca. Coba lagi dalam satu menit."
+      provider: "Penyedia"
+      city: "Kota"
+      region: "Wilayah"
+      country: "Negara"
+      owner: "Pemilik"
+      network: "Jaringan"
+      range: "Rentang"
+      registry: "Registri"
+      registered: "Terdaftar"
+      changed: "Diubah"
+      abuse: "Laporkan penyalahgunaan ke"
+      noCity: "Kota untuk alamat ini tidak diketahui."
+      aboutOwn: "Kota ini perkiraan dari Cloudflare. Bisa salah atau tidak ada, dan VPN mengubah semua data ini."
+      aboutOwner: "Ini pemilik menurut registri, biasanya penyedia internet dan bukan orang yang memakai alamat ini. Registri tidak mencantumkan kota."
+      kinds:
+        private: "Ini alamat privat. Jaringan rumah dan kantor memakainya, dan tidak ada pemiliknya."
+        shared: "Ini alamat bersama. Penyedia internet memakainya di antara mereka dan pelanggan."
+        loopback: "Ini alamat loopback. Artinya selalu komputer itu sendiri."
+        link-local: "Ini alamat link-local. Perangkat memberikannya kepada dirinya sendiri jika tidak ada server yang memberi alamat."
+        documentation: "Alamat ini dicadangkan untuk contoh dalam dokumentasi."
+        testing: "Alamat ini dicadangkan untuk pengujian jaringan."
+        multicast: "Ini alamat multicast. Alamat ini menjangkau sekelompok perangkat, bukan satu pemilik."
+        reserved: "Alamat ini dicadangkan, dan tidak ada pemiliknya."
   speed-test:
     title: "Uji kecepatan"
     description: "Mengukur unduhan, unggahan, dan latensi ke server Cloudflare terdekat."
@@ -2082,7 +2117,7 @@ pages:
       pickTitle: "Pilih KillerMCP dan tekan Instal."
       pickBody: "KillerSetup menghubungkannya ke aplikasi AI di akun Anda."
     hostedTitle: Terhubung tanpa menginstal
-    hostedBody: "Server Cloudflare publik menawarkan 64 utilitas KillerTools yang aman untuk web melalui koneksi HTTP. Server ini tidak dapat melihat berkas Anda atau aplikasi Killer yang terinstal. 17 utilitas lainnya di KillerMCP dan semua perintah aplikasi desktop memerlukan KillerMCP yang terinstal."
+    hostedBody: "Server Cloudflare publik menawarkan 65 utilitas KillerTools yang aman untuk web melalui koneksi HTTP. Server ini tidak dapat melihat berkas Anda atau aplikasi Killer yang terinstal. 17 utilitas lainnya di KillerMCP dan semua perintah aplikasi desktop memerlukan KillerMCP yang terinstal."
     actions:
       cursor: Tambahkan ke Cursor
       vscode: Tambahkan ke VS Code
@@ -2179,7 +2214,7 @@ pages:
     cov:
       title: Koneksi mana yang melakukan apa?
       hostedTitle: Server Cloudflare
-      hostedBody: 64 utilitas yang aman untuk web dengan 75 operasi. Berjalan dari jarak jauh melalui HTTP dan tidak perlu instalasi. Tidak dapat mengakses aplikasi atau file lokal.
+      hostedBody: 65 utilitas yang aman untuk web dengan 76 operasi. Berjalan dari jarak jauh melalui HTTP dan tidak perlu instalasi. Tidak dapat mengakses aplikasi atau file lokal.
       installedTitle: "Instalasi Windows dan Linux"
       installedBody: "Semua 81 utilitas KillerTools dengan 94 operasi di Windows, ditambah perintah dari aplikasi Killer terinstal yang didukung. Linux memiliki koneksi yang sama, dengan beberapa alat yang belum ada. Berjalan sebagai koneksi MCP lokal."
       browserTitle: Pendamping browser

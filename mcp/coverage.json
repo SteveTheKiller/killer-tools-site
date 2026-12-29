@@ -29,6 +29,7 @@
   "html-wysiwyg-editor": ["get_browser_html_local"],
   "http-status-codes": ["lookup_http_status"],
   "integer-base-converter": ["convert_integer_base"],
+  "ip-lookup": ["lookup_ip_address"],
   "ipv4-range-expander": ["expand_ipv4_range"],
   "ipv4-subnet-calculator": ["calculate_ipv4_subnet"],
   "ipv6-ula-generator": ["generate_ipv6_ula"],

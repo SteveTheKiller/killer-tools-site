@@ -1442,6 +1442,41 @@ tools:
       organization: Organizzazione
       email: Email
       phone: Telefono
+  ip-lookup:
+    title: "Ricerca IP"
+    description: "Mostra a chi appartiene un indirizzo IP, oppure il tuo indirizzo e il tuo provider."
+    ui:
+      address: "Indirizzo IP"
+      lookUp: "Cerca"
+      showOwn: "Mostra il mio indirizzo"
+      busy: "Ricerca..."
+      invalid: "Inserisci un indirizzo IPv4 o IPv6, come 8.8.8.8."
+      notFound: "Il registro non ha dati su questo indirizzo."
+      failed: "Il registro non ha risposto. Riprova tra un minuto."
+      ownFailed: "Non è stato possibile leggere il tuo indirizzo. Riprova tra un minuto."
+      provider: "Provider"
+      city: "Città"
+      region: "Regione"
+      country: "Paese"
+      owner: "Titolare"
+      network: "Rete"
+      range: "Intervallo"
+      registry: "Registro"
+      registered: "Registrato"
+      changed: "Modificato"
+      abuse: "Segnala abusi a"
+      noCity: "La città di questo indirizzo non è nota."
+      aboutOwn: "La città è una stima di Cloudflare. Può essere sbagliata o mancare, e una VPN cambia tutti questi dati."
+      aboutOwner: "Questo è il titolare secondo il registro, quasi sempre un provider internet e non la persona che usa l'indirizzo. I registri non indicano la città."
+      kinds:
+        private: "È un indirizzo privato. Lo usano le reti di casa e d'ufficio e non appartiene a nessuno."
+        shared: "È un indirizzo condiviso. I provider internet lo usano tra sé e i loro clienti."
+        loopback: "È un indirizzo di loopback. Indica sempre il computer stesso."
+        link-local: "È un indirizzo link-local. Un dispositivo se lo assegna da solo quando nessun server ne fornisce uno."
+        documentation: "Questo indirizzo è riservato agli esempi nella documentazione."
+        testing: "Questo indirizzo è riservato ai test di rete."
+        multicast: "È un indirizzo multicast. Raggiunge un gruppo di dispositivi, non un titolare."
+        reserved: "Questo indirizzo è riservato e non appartiene a nessuno."
   speed-test:
     title: "Test di velocità"
     description: "Misura download, upload e latenza verso il server Cloudflare più vicino."
@@ -2082,7 +2117,7 @@ pages:
       pickTitle: "Scegli KillerMCP e premi Installa."
       pickBody: "KillerSetup lo collega alle app di IA del tuo account."
     hostedTitle: Connettiti senza installare nulla
-    hostedBody: "Il server Cloudflare pubblico offre 64 utilità KillerTools adatte al web tramite una connessione HTTP. Non può vedere i tuoi file né le app Killer installate. Le altre 17 utilità di KillerMCP e tutti i comandi delle app desktop richiedono KillerMCP installato."
+    hostedBody: "Il server Cloudflare pubblico offre 65 utilità KillerTools adatte al web tramite una connessione HTTP. Non può vedere i tuoi file né le app Killer installate. Le altre 17 utilità di KillerMCP e tutti i comandi delle app desktop richiedono KillerMCP installato."
     actions:
       cursor: Aggiungi a Cursor
       vscode: Aggiungi a VS Code
@@ -2162,7 +2197,7 @@ pages:
     cov:
       title: Cosa offre ogni connessione?
       hostedTitle: Server Cloudflare
-      hostedBody: 64 utilità utilizzabili sul web con 75 operazioni. Funziona da remoto tramite HTTP senza installazione. Non può accedere ad app o file locali.
+      hostedBody: 65 utilità utilizzabili sul web con 76 operazioni. Funziona da remoto tramite HTTP senza installazione. Non può accedere ad app o file locali.
       installedTitle: "Installazione su Windows e Linux"
       installedBody: "Tutte le 81 utilità KillerTools con 94 operazioni su Windows, più i comandi delle app Killer supportate installate. Linux ha la stessa connessione, con alcuni strumenti in meno. Funziona come connessione MCP locale."
       browserTitle: Compagni del browser

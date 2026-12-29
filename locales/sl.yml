@@ -1442,6 +1442,41 @@ tools:
       organization: Organizacija
       email: E-pošta
       phone: Telefon
+  ip-lookup:
+    title: "Iskanje IP"
+    description: "Pokaže, komu pripada naslov IP, ali vaš lastni naslov in ponudnika."
+    ui:
+      address: "Naslov IP"
+      lookUp: "Poišči"
+      showOwn: "Pokaži moj naslov"
+      busy: "Iščem..."
+      invalid: "Vnesite naslov IPv4 ali IPv6, na primer 8.8.8.8."
+      notFound: "Register nima zapisa o tem naslovu."
+      failed: "Register ni odgovoril. Poskusite znova čez minuto."
+      ownFailed: "Vašega naslova ni bilo mogoče prebrati. Poskusite znova čez minuto."
+      provider: "Ponudnik"
+      city: "Mesto"
+      region: "Regija"
+      country: "Država"
+      owner: "Lastnik"
+      network: "Omrežje"
+      range: "Obseg"
+      registry: "Register"
+      registered: "Registrirano"
+      changed: "Spremenjeno"
+      abuse: "Prijava zlorabe"
+      noCity: "Mesto za ta naslov ni znano."
+      aboutOwn: "Mesto je ocena podjetja Cloudflare. Lahko je napačno ali manjka, VPN pa spremeni vse te podatke."
+      aboutOwner: "To je lastnik po podatkih registra, večinoma ponudnik interneta in ne oseba, ki naslov uporablja. Registri mesta ne navajajo."
+      kinds:
+        private: "To je zasebni naslov. Uporabljajo ga domača in pisarniška omrežja in ne pripada nikomur."
+        shared: "To je deljeni naslov. Ponudniki interneta ga uporabljajo med seboj in svojimi strankami."
+        loopback: "To je povratni naslov. Vedno pomeni računalnik sam."
+        link-local: "To je naslov lokalne povezave. Naprava si ga dodeli sama, kadar ga ne dobi od strežnika."
+        documentation: "Ta naslov je rezerviran za primere v dokumentaciji."
+        testing: "Ta naslov je rezerviran za preizkušanje omrežij."
+        multicast: "To je naslov multicast. Doseže skupino naprav, ne enega lastnika."
+        reserved: "Ta naslov je rezerviran in ne pripada nikomur."
   speed-test:
     title: "Preizkus hitrosti"
     description: "Meri prenos, nalaganje in zakasnitev do najbližjega strežnika Cloudflare."
@@ -2082,7 +2117,7 @@ pages:
       pickTitle: "Izberite KillerMCP in pritisnite Namesti."
       pickBody: "KillerSetup ga poveže s programi UI v vašem računu."
     hostedTitle: Povežite se brez namestitve
-    hostedBody: "Javni strežnik Cloudflare ponuja 64 spletno varnih orodij KillerTools prek povezave HTTP. Ne vidi vaših datotek ali nameščenih aplikacij Killer. Preostalih 17 orodij v KillerMCP in vsi ukazi namiznih aplikacij zahtevajo nameščen KillerMCP."
+    hostedBody: "Javni strežnik Cloudflare ponuja 65 spletno varnih orodij KillerTools prek povezave HTTP. Ne vidi vaših datotek ali nameščenih aplikacij Killer. Preostalih 17 orodij v KillerMCP in vsi ukazi namiznih aplikacij zahtevajo nameščen KillerMCP."
     actions:
       cursor: Dodaj v Cursor
       vscode: Dodaj v VS Code
@@ -2179,7 +2214,7 @@ pages:
     cov:
       title: Kaj omogoča posamezna povezava?
       hostedTitle: Strežnik Cloudflare
-      hostedBody: 64 orodij, primernih za spletno uporabo, s 75 operacijami. Deluje oddaljeno prek HTTP brez namestitve. Nima dostopa do lokalnih aplikacij ali datotek.
+      hostedBody: 65 orodij, primernih za spletno uporabo, s 76 operacijami. Deluje oddaljeno prek HTTP brez namestitve. Nima dostopa do lokalnih aplikacij ali datotek.
       installedTitle: "Namestitev v sistemu Windows in Linux"
       installedBody: "Vseh 81 orodij KillerTools s 94 operacijami v sistemu Windows ter ukazi podprtih nameščenih aplikacij Killer. Linux ima isto povezavo, a brez nekaj orodij. Deluje kot lokalna povezava MCP."
       browserTitle: Spremljevalne strani v brskalniku

@@ -7,7 +7,7 @@ export const dnsName = z.string().trim().toLowerCase().min(4).max(253).regex(/^(
 let bootstrap: Map<string, string> | undefined;
 let bootstrapExpires = 0;
 
-async function boundedJson(response: Response, maxBytes: number): Promise<unknown> {
+export async function boundedJson(response: Response, maxBytes: number): Promise<unknown> {
   if (!response.ok || !response.body) {
     throw new Error('Lookup unavailable');
   }

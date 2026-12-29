@@ -97,6 +97,7 @@ export default defineConfig({
         '/html-wysiwyg-editor',
         '/http-status-codes',
         '/base-converter',
+        '/ip-lookup',
         '/ipv4-range-expander',
         '/ipv4-subnet-calculator',
         '/ipv6-ula-generator',

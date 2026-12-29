@@ -535,6 +535,41 @@ tools:
       phone: Téléphone
     title: Recherche de domaine
     description: "Informations WHOIS, vérifications DNS de la messagerie (MX, SPF, DKIM, DMARC) et un enregistrement DNS comparé entre Cloudflare et Google."
+  ip-lookup:
+    title: "Recherche d'IP"
+    description: "Indique à qui appartient une adresse IP, ou votre propre adresse et votre fournisseur."
+    ui:
+      address: "Adresse IP"
+      lookUp: "Rechercher"
+      showOwn: "Afficher mon adresse"
+      busy: "Recherche..."
+      invalid: "Saisissez une adresse IPv4 ou IPv6, comme 8.8.8.8."
+      notFound: "Le registre n'a aucune donnée sur cette adresse."
+      failed: "Le registre n'a pas répondu. Réessayez dans une minute."
+      ownFailed: "Votre adresse n'a pas pu être lue. Réessayez dans une minute."
+      provider: "Fournisseur"
+      city: "Ville"
+      region: "Région"
+      country: "Pays"
+      owner: "Titulaire"
+      network: "Réseau"
+      range: "Plage"
+      registry: "Registre"
+      registered: "Enregistrée"
+      changed: "Modifiée"
+      abuse: "Signaler un abus à"
+      noCity: "La ville de cette adresse n'est pas connue."
+      aboutOwn: "La ville est une estimation de Cloudflare. Elle peut être fausse ou manquer, et un VPN change toutes ces données."
+      aboutOwner: "C'est le titulaire selon le registre, le plus souvent un fournisseur d'accès et non la personne qui utilise l'adresse. Les registres n'indiquent pas la ville."
+      kinds:
+        private: "C'est une adresse privée. Les réseaux domestiques et de bureau l'utilisent, et elle n'appartient à personne."
+        shared: "C'est une adresse partagée. Les fournisseurs d'accès l'utilisent entre eux et leurs clients."
+        loopback: "C'est une adresse de bouclage. Elle désigne toujours l'ordinateur lui-même."
+        link-local: "C'est une adresse de liaison locale. Un appareil se l'attribue quand aucun serveur ne lui en donne une."
+        documentation: "Cette adresse est réservée aux exemples dans la documentation."
+        testing: "Cette adresse est réservée aux tests de réseau."
+        multicast: "C'est une adresse de multidiffusion. Elle atteint un groupe d'appareils, pas un titulaire."
+        reserved: "Cette adresse est réservée et n'appartient à personne."
   speed-test:
     title: "Test de débit"
     description: "Mesure le téléchargement, l'envoi et la latence vers le serveur Cloudflare le plus proche."
@@ -2052,7 +2087,7 @@ pages:
       pickTitle: "Choisissez KillerMCP et cliquez sur Installer."
       pickBody: "KillerSetup le connecte aux applications d'IA de votre compte."
     hostedTitle: Connectez-vous sans installation
-    hostedBody: "Le serveur Cloudflare public propose 64 utilitaires KillerTools adaptés au web via une connexion HTTP. Il ne voit ni vos fichiers ni les applications Killer installées. Les 17 autres utilitaires de KillerMCP et toutes les commandes des applications de bureau exigent KillerMCP installé."
+    hostedBody: "Le serveur Cloudflare public propose 65 utilitaires KillerTools adaptés au web via une connexion HTTP. Il ne voit ni vos fichiers ni les applications Killer installées. Les 17 autres utilitaires de KillerMCP et toutes les commandes des applications de bureau exigent KillerMCP installé."
     actions:
       cursor: Ajouter à Cursor
       vscode: Ajouter à VS Code
@@ -2132,7 +2167,7 @@ pages:
     cov:
       title: Que permet chaque connexion ?
       hostedTitle: Serveur Cloudflare
-      hostedBody: 64 utilitaires utilisables sur le Web avec 75 opérations. Fonctionne à distance via HTTP sans installation. Aucun accès aux applications ni aux fichiers locaux.
+      hostedBody: 65 utilitaires utilisables sur le Web avec 76 opérations. Fonctionne à distance via HTTP sans installation. Aucun accès aux applications ni aux fichiers locaux.
       installedTitle: "Installation sous Windows et Linux"
       installedBody: "Les 81 utilitaires KillerTools avec 94 opérations sous Windows, plus les commandes des applications Killer prises en charge installées. Linux offre la même connexion, avec quelques outils en moins. S'exécute comme connexion MCP locale."
       browserTitle: Compléments navigateur

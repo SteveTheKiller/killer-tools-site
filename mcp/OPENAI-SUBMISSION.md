@@ -1,6 +1,6 @@
 # Killer Tools directory package
 
-This package presents the hosted KillerTools utilities as Killer Tools, published by Steve the Killer. KillerMCP is the separate installable app and local connection. The hosted directory endpoint is `https://mcp.killertools.net/openai`. The directory endpoint exposes the same 75 public operations as the root endpoint. The QR operation encodes a Wi-Fi password only when the user supplies one; it never asks for one.
+This package presents the hosted KillerTools utilities as Killer Tools, published by Steve the Killer. KillerMCP is the separate installable app and local connection. The hosted directory endpoint is `https://mcp.killertools.net/openai`. The directory endpoint exposes the same 76 public operations as the root endpoint. The QR operation encodes a Wi-Fi password only when the user supplies one; it never asks for one.
 
 The hosted Killer Tools package has its own version, currently 0.5.0. Only the installable KillerMCP plugin follows the KillerMCP app version. Changing this source or rebuilding its ZIP does not update the OpenAI submission or deploy the hosted server.
 
@@ -26,7 +26,7 @@ pnpm exec wrangler deploy --dry-run
 
 The builder validates the portable schemas, listing limits, public author and developer name, all eight review cases, icon dimensions and ZIP contents. It copies the existing brand icon byte for byte. It never uploads, installs or publishes. Use a new output filename when rebuilding.
 
-The protocol check runs five positive tool calls, checks 75 annotations, confirms the root and OpenAI routes expose the same tools, and verifies rejected inputs and legal routes. It does not test a model's selection or refusal behavior. Run the five positive and three negative prompts from `openai-plugin/plugin.json` in a connected ChatGPT or Codex client before submission.
+The protocol check runs five positive tool calls, checks 76 annotations, confirms the root and OpenAI routes expose the same tools, and verifies rejected inputs and legal routes. It does not test a model's selection or refusal behavior. Run the five positive and three negative prompts from `openai-plugin/plugin.json` in a connected ChatGPT or Codex client before submission.
 
 ## Remaining submission steps
 

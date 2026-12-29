@@ -1452,6 +1452,41 @@ tools:
       phone: Telefon
     title: Domeneoppslag
     description: "WHOIS-registreringsdetaljer, DNS-sjekker for e-post (MX, SPF, DKIM, DMARC) og en DNS-post sammenlignet mellom Cloudflare og Google."
+  ip-lookup:
+    title: "IP-oppslag"
+    description: "Viser hvem en IP-adresse tilhører, eller din egen adresse og leverandør."
+    ui:
+      address: "IP-adresse"
+      lookUp: "Slå opp"
+      showOwn: "Vis adressen min"
+      busy: "Slår opp..."
+      invalid: "Skriv inn en IPv4- eller IPv6-adresse, for eksempel 8.8.8.8."
+      notFound: "Registeret har ingen oppføring om denne adressen."
+      failed: "Registeret svarte ikke. Prøv igjen om et minutt."
+      ownFailed: "Adressen din kunne ikke leses. Prøv igjen om et minutt."
+      provider: "Leverandør"
+      city: "By"
+      region: "Region"
+      country: "Land"
+      owner: "Eier"
+      network: "Nettverk"
+      range: "Område"
+      registry: "Register"
+      registered: "Registrert"
+      changed: "Endret"
+      abuse: "Meld misbruk til"
+      noCity: "Byen er ikke kjent for denne adressen."
+      aboutOwn: "Byen er et anslag fra Cloudflare. Den kan være feil eller mangle, og en VPN endrer alle disse opplysningene."
+      aboutOwner: "Dette er eieren ifølge registeret, oftest en internettleverandør og ikke personen som bruker adressen. Registrene oppgir ingen by."
+      kinds:
+        private: "Dette er en privat adresse. Hjemme- og kontornettverk bruker den, og ingen eier den."
+        shared: "Dette er en delt adresse. Internettleverandører bruker den mellom seg og kundene sine."
+        loopback: "Dette er en loopback-adresse. Den betyr alltid selve datamaskinen."
+        link-local: "Dette er en lenkelokal adresse. En enhet gir seg selv en slik når ingen server deler ut en."
+        documentation: "Denne adressen er reservert for eksempler i dokumentasjon."
+        testing: "Denne adressen er reservert for nettverkstesting."
+        multicast: "Dette er en multicast-adresse. Den når en gruppe enheter, ikke én eier."
+        reserved: "Denne adressen er reservert, og ingen eier den."
   speed-test:
     title: "Hastighetstest"
     description: "Måler nedlasting, opplasting og forsinkelse til Cloudflares nærmeste server."
@@ -2086,7 +2121,7 @@ pages:
       pickTitle: "Velg KillerMCP og trykk på Installer."
       pickBody: "KillerSetup kobler det til KI-appene på kontoen din."
     hostedTitle: Koble til uten å installere
-    hostedBody: "Den offentlige Cloudflare-serveren tilbyr 64 nettsikre KillerTools-verktøy over en HTTP-tilkobling. Den kan ikke se filene dine eller installerte Killer-apper. De andre 17 verktøyene i KillerMCP og alle kommandoer for skrivebordsapper krever installert KillerMCP."
+    hostedBody: "Den offentlige Cloudflare-serveren tilbyr 65 nettsikre KillerTools-verktøy over en HTTP-tilkobling. Den kan ikke se filene dine eller installerte Killer-apper. De andre 17 verktøyene i KillerMCP og alle kommandoer for skrivebordsapper krever installert KillerMCP."
     actions:
       cursor: Legg til i Cursor
       vscode: Legg til i VS Code
@@ -2183,7 +2218,7 @@ pages:
     cov:
       title: Hva kan hver tilkobling gjøre?
       hostedTitle: Cloudflare-server
-      hostedBody: 64 nettbaserte verktøy med 75 operasjoner. Kjører eksternt over HTTP uten installasjon. Har ikke tilgang til lokale apper eller filer.
+      hostedBody: 65 nettbaserte verktøy med 76 operasjoner. Kjører eksternt over HTTP uten installasjon. Har ikke tilgang til lokale apper eller filer.
       installedTitle: "Installasjon på Windows og Linux"
       installedBody: "Alle 81 KillerTools-verktøy med 94 operasjoner på Windows, pluss kommandoer fra installerte, støttede Killer-apper. Linux har den samme tilkoblingen, med noen færre verktøy. Kjører som en lokal MCP-tilkobling."
       browserTitle: Nettleserledsagere
