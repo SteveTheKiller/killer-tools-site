@@ -31,9 +31,6 @@ importers:
       '@it-tools/bip39':
         specifier: ^0.0.4
         version: 0.0.4
-      '@it-tools/oggen':
-        specifier: ^1.3.0
-        version: 1.3.0
       '@regexper/render':
         specifier: ^1.0.0
         version: 1.0.0
@@ -1426,9 +1423,6 @@ packages:
 
   '@it-tools/bip39@0.0.4':
     resolution: {integrity: sha512-0PWO7VKi6VALiFcm8z2WgxzSZ5wAko0OctBZ0I5+jjtSIXm3t1d54yrrHfgFOZDTyMpCXi638oLpzqexcfRtbA==}
-
-  '@it-tools/oggen@1.3.0':
-    resolution: {integrity: sha512-hvPn0mDkbJvA6jDxV3Xw+MIermq+QyrQpUq86KkZXaWLfCIDnLVp3hBmdxpxU4NIckXj5/7eeVg5CvW0kpQBTw==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -7386,8 +7380,6 @@ snapshots:
     dependencies:
       js-sha256: 0.9.0
       nanoid: 3.3.20
-
-  '@it-tools/oggen@1.3.0': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

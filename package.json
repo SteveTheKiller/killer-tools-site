@@ -43,7 +43,6 @@
     "@capacitor/core": "^8.6.3",
     "@imgly/background-removal": "^1.7.0",
     "@it-tools/bip39": "^0.0.4",
-    "@it-tools/oggen": "^1.3.0",
     "@regexper/render": "^1.0.0",
     "@sindresorhus/slugify": "^4.0.1",
     "@tabler/icons-vue": "^3.57.0",

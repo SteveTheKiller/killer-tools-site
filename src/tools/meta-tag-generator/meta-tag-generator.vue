@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import type { OGSchemaType, OGSchemaTypeElementSelect } from './OGSchemaType.type';
-import { generateMeta } from '@it-tools/oggen';
-import _ from 'lodash';
 import { useCopy } from '@/composable/copy';
+import { generateMetaTags } from './meta-tag-generator.service';
 import { image, ogSchemas, twitter, website } from './og-schemas';
 
 const { t } = useI18n();
@@ -34,14 +33,7 @@ const sections = computed(() => {
   return secs;
 });
 
-const metaTags = computed(() => {
-  const twitterMeta = _.chain(metadata.value)
-    .pickBy((_value, k) => k.startsWith('twitter:'))
-    .mapKeys((_value, k) => k.replace(/^twitter:/, ''))
-    .value();
-  const otherMeta = _.pickBy(metadata.value, (_value, k) => !k.startsWith('twitter:'));
-  return generateMeta({ ...otherMeta, twitter: twitterMeta }, { generateTwitterCompatibleMeta: true });
-});
+const metaTags = computed(() => generateMetaTags(metadata.value));
 
 const { copy, isJustCopied: copied } = useCopy({ source: metaTags, text: t('tools.meta-tag-generator.ui.copiedSuccess') });
 
@@ -86,16 +78,16 @@ function closeOnBlur(key: string) {
   };
 }
 
-function getSelectLabel(element: OGSchemaTypeElementSelect): string {
+function getSelectLabel(key: string, element: Pick<OGSchemaTypeElementSelect, 'options'>): string {
   const opts = element.options as any[];
   for (const opt of opts) {
     if (opt.children) {
-      const child = opt.children.find((c: any) => c.value === metadata.value[element.key]);
+      const child = opt.children.find((c: any) => c.value === metadata.value[key]);
       if (child) {
         return child.label;
       }
     }
-    else if (opt.value === metadata.value[element.key]) {
+    else if (opt.value === metadata.value[key]) {
       return opt.label;
     }
   }
@@ -127,7 +119,7 @@ function getSelectLabel(element: OGSchemaTypeElementSelect): string {
 
             <!-- Text input -->
             <input
-              v-if="type === 'input'"
+              v-if="type === 'input' || type === 'input-multiple'"
               v-model="metadata[key]"
               class="mg-input"
               :placeholder="placeholder"
@@ -147,7 +139,7 @@ function getSelectLabel(element: OGSchemaTypeElementSelect): string {
                 class="mg-dropdown-trigger"
                 @click="toggleDropdown(key)"
               >
-                <span>{{ getSelectLabel(element as OGSchemaTypeElementSelect) || placeholder }}</span>
+                <span>{{ getSelectLabel(key, element as OGSchemaTypeElementSelect) || placeholder }}</span>
                 <icon-mdi-chevron-down
                   class="mg-chevron"
                   :class="{ 'mg-chevron-open': openDropdowns[key] }"
