@@ -1865,8 +1865,6 @@ pages:
     lead: "Ett installasjonsprogram for alle Killer-appene, på Windows og Linux."
     status: "Velg appene dine, trykk på «Installer», og oppdater dem på samme måte."
     filmAlt: "Vinduet til KillerSetup med flere apper krysset av"
-    filmPlay: "Spill av filmen"
-    filmPause: "Sett filmen på pause"
     winIntro: "Installerer én, flere eller alle Killer-appene på én gang. Oppdaterer dem du allerede har. Henter alltid den nyeste utgivelsen av hver app."
     winNeeds: "Windows 11, eller Windows 10 versjon 1903 eller nyere, 64-biters"
     winNotes: "Henter .NET 10 fra Microsoft hvis en app trenger det. Spør før det lukker en åpen app. Lar bærbare kopier være i fred."

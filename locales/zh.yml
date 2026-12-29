@@ -1861,8 +1861,6 @@ pages:
     lead: "一个安装程序，装好 Windows 和 Linux 上的所有 Killer 应用。"
     status: "选择应用，按“安装”，之后也用同样的方式更新。"
     filmAlt: "KillerSetup 窗口，已勾选多个应用"
-    filmPlay: "播放影片"
-    filmPause: "暂停影片"
     winIntro: "一次安装任意几个或全部 Killer 应用。更新你已有的应用。始终获取每个应用的最新版本。"
     winNeeds: "Windows 11，或 Windows 10 1903 及更高版本，64 位"
     winNotes: "应用需要时，会从 Microsoft 获取 .NET 10。关闭打开的应用之前会先询问。不会动便携版。"

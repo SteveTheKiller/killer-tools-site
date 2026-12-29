@@ -30,16 +30,8 @@ async function openInView(reducedMotion = false) {
 }
 
 describe('setup film', () => {
-  beforeEach(() => {
-    localStorage.clear();
-    // jsdom has no player.
-    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
-    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue();
-  });
-  afterEach(() => {
-    vi.restoreAllMocks();
-    vi.unstubAllGlobals();
-  });
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.unstubAllGlobals());
 
   it('loads the film only when it comes into view', async () => {
     const frame = await open();
@@ -50,51 +42,30 @@ describe('setup film', () => {
     expect(frame.find('video').exists()).toBe(true);
   });
 
-  it.each([false, true])('plays by itself, with animations turned off in the system: %s', async (reducedMotion) => {
+  it.each([false, true])('loops by itself without a button, with animations turned off in the system: %s', async (reducedMotion) => {
     const frame = await openInView(reducedMotion);
-    expect(frame.find('video').attributes('autoplay')).toBeDefined();
-    expect(frame.find('button').exists()).toBe(true);
+    expect(frame.find('video').attributes()).toHaveProperty('autoplay');
+    expect(frame.find('video').attributes()).toHaveProperty('loop');
+    expect(frame.find('button').exists()).toBe(false);
   });
 
-  it('remembers that a visitor paused it, until they play it again', async () => {
-    const first = await openInView();
-    await first.find('video').trigger('playing');
-    await first.find('button').trigger('click');
-    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledOnce();
-
-    const second = await openInView();
-    expect(second.find('video').attributes('autoplay')).toBeUndefined();
-    await second.find('button').trigger('click');
-    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledOnce();
-
-    expect((await openInView()).find('video').attributes('autoplay')).toBeDefined();
+  // The film had a pause button once, and the browser may still have its setting.
+  it('plays for a visitor who paused it before', async () => {
+    localStorage.setItem('kt-setup-film', 'false');
+    expect((await openInView()).find('video').attributes()).toHaveProperty('autoplay');
   });
 
-  it('names the button after what it does', async () => {
-    const frame = await openInView();
-    expect(frame.find('button').attributes('aria-label')).toBe('pages.setup.filmPlay');
-    await frame.find('video').trigger('playing');
-    expect(frame.find('button').attributes('aria-label')).toBe('pages.setup.filmPause');
-  });
-
-  it('hides its symbol while the film starts and plays, and shows it when paused', async () => {
-    const frame = await openInView();
-    const button = frame.find('button');
-    expect(button.classes()).toEqual(['starting']);
-    await frame.find('video').trigger('playing');
-    expect(button.classes()).toEqual(['playing']);
-    await button.trigger('click');
-    await frame.find('video').trigger('pause');
-    expect(button.classes()).toEqual([]);
-
-    expect((await openInView()).find('button').classes()).toEqual([]);
+  it('covers the still picture only once it plays', async () => {
+    const film = (await openInView()).find('video');
+    expect(film.classes()).toEqual([]);
+    await film.trigger('playing');
+    expect(film.classes()).toEqual(['started']);
   });
 
   it('stays a still picture when the film is missing', async () => {
     const frame = await openInView();
     await frame.findAll('source')[1].trigger('error');
     expect(frame.find('video').exists()).toBe(false);
-    expect(frame.find('button').exists()).toBe(false);
     expect(frame.find('img').exists()).toBe(true);
   });
 });

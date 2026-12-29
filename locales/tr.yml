@@ -1861,8 +1861,6 @@ pages:
     lead: "Windows ve Linux'ta tüm Killer uygulamaları için tek bir yükleyici."
     status: "Uygulamalarınızı seçin, “Yükle” düğmesine basın ve aynı şekilde güncelleyin."
     filmAlt: "Birkaç uygulamanın işaretli olduğu KillerSetup penceresi"
-    filmPlay: "Filmi oynat"
-    filmPause: "Filmi duraklat"
     winIntro: "Killer uygulamalarının istediğiniz kadarını veya tümünü tek seferde yükler. Zaten sahip olduklarınızı günceller. Her zaman her uygulamanın en yeni sürümünü alır."
     winNeeds: "Windows 11 ya da Windows 10 sürüm 1903 veya üstü, 64 bit"
     winNotes: "Bir uygulama gerektiriyorsa .NET 10'u Microsoft'tan alır. Açık bir uygulamayı kapatmadan önce sorar. Taşınabilir kopyalara dokunmaz."

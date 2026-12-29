@@ -1861,8 +1861,6 @@ pages:
     lead: "One installer for every Killer app, on Windows and Linux."
     status: "Pick your apps, press Install, and update them the same way."
     filmAlt: "KillerSetup's window with several apps ticked"
-    filmPlay: "Play the film"
-    filmPause: "Pause the film"
     winIntro: "Installs any or all of the Killer apps in one go. Updates the ones you already have. Always gets the newest release of each app."
     winNeeds: "Windows 11, or Windows 10 version 1903 or newer, 64-bit"
     winNotes: "Gets .NET 10 from Microsoft if an app needs it. Asks before it closes an open app. Leaves portable copies alone."

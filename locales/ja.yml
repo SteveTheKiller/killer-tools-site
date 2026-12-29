@@ -1861,8 +1861,6 @@ pages:
     lead: "Windows でも Linux でも、すべての Killer アプリをこれ 1 つでインストールできます。"
     status: "アプリを選んで「インストール」を押すだけ。更新も同じ手順です。"
     filmAlt: "いくつかのアプリにチェックを付けた KillerSetup のウィンドウ"
-    filmPlay: "動画を再生"
-    filmPause: "動画を一時停止"
     winIntro: "Killer アプリを好きなだけ、または全部まとめてインストールします。すでにあるアプリを更新します。いつも各アプリの最新リリースを取得します。"
     winNeeds: "Windows 11、または Windows 10 バージョン 1903 以降、64 ビット"
     winNotes: "アプリに必要なら、.NET 10 を Microsoft から取得します。開いているアプリを閉じる前に確認します。ポータブル版には触れません。"

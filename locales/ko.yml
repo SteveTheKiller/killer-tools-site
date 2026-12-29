@@ -1861,8 +1861,6 @@ pages:
     lead: "Windows와 Linux에서 모든 Killer 앱을 설치하는 단 하나의 설치 프로그램입니다."
     status: "앱을 선택하고 “설치”를 누르세요. 업데이트도 같은 방법으로 하면 됩니다."
     filmAlt: "여러 앱에 체크한 KillerSetup 창"
-    filmPlay: "영상 재생"
-    filmPause: "영상 일시 정지"
     winIntro: "Killer 앱을 원하는 만큼, 또는 모두 한 번에 설치합니다. 이미 있는 앱을 업데이트합니다. 항상 각 앱의 최신 릴리스를 받아 옵니다."
     winNeeds: "Windows 11 또는 Windows 10 버전 1903 이상, 64비트"
     winNotes: "앱에 필요하면 .NET 10을 Microsoft에서 받아 옵니다. 열려 있는 앱을 닫기 전에 먼저 묻습니다. 포터블 사본은 건드리지 않습니다."

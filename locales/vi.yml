@@ -1865,8 +1865,6 @@ pages:
     lead: "Một trình cài đặt cho mọi ứng dụng Killer, trên Windows và Linux."
     status: "Chọn ứng dụng, nhấn “Cài đặt”, rồi cập nhật chúng theo cùng cách đó."
     filmAlt: "Cửa sổ KillerSetup với nhiều ứng dụng được đánh dấu"
-    filmPlay: "Phát phim"
-    filmPause: "Tạm dừng phim"
     winIntro: "Cài một, vài hoặc tất cả ứng dụng Killer trong một lần. Cập nhật những ứng dụng bạn đã có. Luôn lấy bản phát hành mới nhất của từng ứng dụng."
     winNeeds: "Windows 11, hoặc Windows 10 phiên bản 1903 trở lên, 64-bit"
     winNotes: "Lấy .NET 10 từ Microsoft nếu một ứng dụng cần đến. Hỏi trước khi đóng một ứng dụng đang mở. Không đụng đến các bản portable."

@@ -1861,8 +1861,6 @@ pages:
     lead: "En namestitveni program za vse programe Killer v sistemih Windows in Linux."
     status: "Izberite programe, pritisnite »Namesti« in jih enako tudi posodabljajte."
     filmAlt: "Okno programa KillerSetup z več izbranimi programi"
-    filmPlay: "Predvajaj film"
-    filmPause: "Začasno ustavi film"
     winIntro: "Namesti poljubne ali vse programe Killer naenkrat. Posodobi tiste, ki jih že imate. Vedno prenese najnovejšo izdajo vsakega programa."
     winNeeds: "Windows 11 ali Windows 10 različice 1903 ali novejše, 64-bitni"
     winNotes: "Prenese .NET 10 od Microsofta, če ga program potrebuje. Vpraša, preden zapre odprt program. Prenosnih kopij se ne dotika."

@@ -1861,8 +1861,6 @@ pages:
     lead: "Un solo programma di installazione per tutte le app Killer, su Windows e Linux."
     status: "Scegli le tue app, premi «Installa» e aggiornale allo stesso modo."
     filmAlt: "La finestra di KillerSetup con diverse app selezionate"
-    filmPlay: "Riproduci il filmato"
-    filmPause: "Metti in pausa il filmato"
     winIntro: "Installa una, alcune o tutte le app Killer in una volta sola. Aggiorna quelle che hai già. Prende sempre l'ultima versione di ogni app."
     winNeeds: "Windows 11, o Windows 10 versione 1903 o successiva, a 64 bit"
     winNotes: "Prende .NET 10 da Microsoft se un'app ne ha bisogno. Chiede prima di chiudere un'app aperta. Lascia stare le copie portatili."

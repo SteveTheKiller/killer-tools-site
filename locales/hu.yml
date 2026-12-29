@@ -1830,8 +1830,6 @@ pages:
     lead: "Egyetlen telepítő az összes Killer alkalmazáshoz, Windowsra és Linuxra."
     status: "Válassza ki az alkalmazásokat, nyomja meg a „Telepítés” gombot, és frissítse őket ugyanígy."
     filmAlt: "A KillerSetup ablaka több kijelölt alkalmazással"
-    filmPlay: "Film lejátszása"
-    filmPause: "Film szüneteltetése"
     winIntro: "Egy menetben telepít bármennyi Killer alkalmazást, akár mindet. Frissíti azokat, amelyek már megvannak. Mindig az egyes alkalmazások legújabb kiadását tölti le."
     winNeeds: "Windows 11, vagy Windows 10 1903-as vagy újabb verzió, 64 bites"
     winNotes: "Letölti a .NET 10-et a Microsofttól, ha egy alkalmazásnak szüksége van rá. Kérdez, mielőtt bezár egy megnyitott alkalmazást. A hordozható példányokhoz nem nyúl."

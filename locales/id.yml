@@ -1861,8 +1861,6 @@ pages:
     lead: "Satu penginstal untuk semua aplikasi Killer, di Windows dan Linux."
     status: "Pilih aplikasi Anda, tekan “Instal”, dan perbarui dengan cara yang sama."
     filmAlt: "Jendela KillerSetup dengan beberapa aplikasi dicentang"
-    filmPlay: "Putar film"
-    filmPause: "Jeda film"
     winIntro: "Menginstal satu, beberapa, atau semua aplikasi Killer sekaligus. Memperbarui aplikasi yang sudah Anda miliki. Selalu mengambil rilis terbaru setiap aplikasi."
     winNeeds: "Windows 11, atau Windows 10 versi 1903 atau lebih baru, 64-bit"
     winNotes: "Mengambil .NET 10 dari Microsoft jika sebuah aplikasi memerlukannya. Bertanya sebelum menutup aplikasi yang terbuka. Tidak menyentuh salinan portabel."

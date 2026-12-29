@@ -1830,8 +1830,6 @@ pages:
     lead: "Jeden instalátor pro všechny aplikace Killer ve Windows i Linuxu."
     status: "Vyberte si aplikace, stiskněte „Nainstalovat“ a stejně je i aktualizujte."
     filmAlt: "Okno KillerSetupu s několika zaškrtnutými aplikacemi"
-    filmPlay: "Přehrát film"
-    filmPause: "Pozastavit film"
     winIntro: "Nainstaluje kteroukoli z aplikací Killer nebo všechny najednou. Aktualizuje ty, které už máte. Vždy stáhne nejnovější vydání každé aplikace."
     winNeeds: "Windows 11 nebo Windows 10 verze 1903 či novější, 64bitové"
     winNotes: "Stáhne .NET 10 od Microsoftu, když ho aplikace potřebuje. Než zavře otevřenou aplikaci, zeptá se. Přenosné kopie nechává být."
