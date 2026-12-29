@@ -698,6 +698,7 @@ tools:
       stateOrProvinceName: Bundesland oder Provinz
       viewPemCert: PEM-Zertifikat anzeigen
       uploadPrompt: PDF-Datei hierher ziehen oder klicken, um eine Datei auszuwählen
+      changedAfterSigning: Nach der letzten Signatur wurde diesem PDF etwas hinzugefügt.
       noSignaturesFound: In der angegebenen Datei wurden keine Signaturen gefunden.
       signatureCertificatesLabel: 'Zertifikate der Signatur {number}:'
   json-minify:
@@ -931,6 +932,7 @@ tools:
       parseButton: Header analysieren
       parseAnother: Weitere analysieren
       messageDetails: Nachrichtendetails
+      otherDomain: Die {header}-Adresse gehört zu einer anderen Domäne als From.
       senderMismatch: Die Absenderdomäne unterscheidet sich von der From-Domäne. Dies kann auf Spoofing oder delegierten Versand hindeuten.
       deliveryHops: Zustellstationen
       oldestFirst: älteste zuerst

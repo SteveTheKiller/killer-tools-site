@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: Nama negara bagian atau provinsi
       viewPemCert: Lihat sertifikat PEM
       uploadPrompt: Seret dan lepas file PDF di sini, atau klik untuk memilih file
+      changedAfterSigning: Ada yang ditambahkan ke PDF ini setelah tanda tangan terakhirnya.
       noSignaturesFound: Tidak ada tanda tangan yang ditemukan pada file yang diberikan.
       signatureCertificatesLabel: 'Sertifikat tanda tangan {number} :'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: Uraikan Header
       parseAnother: Uraikan Lainnya
       messageDetails: Detail Pesan
+      otherDomain: Alamat {header} berada di domain yang berbeda dari From.
       senderMismatch: Domain pengirim berbeda dari domain From. Ini bisa menandakan spoofing atau pengiriman terdelegasi.
       deliveryHops: Hop Pengiriman
       oldestFirst: terlama dahulu

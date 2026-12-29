@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: Nazwa województwa lub stanu
       viewPemCert: Wyświetl certyfikat PEM
       uploadPrompt: Przeciągnij i upuść plik PDF tutaj lub kliknij, aby go wybrać
+      changedAfterSigning: Po ostatnim podpisie coś dodano do tego pliku PDF.
       noSignaturesFound: Nie znaleziono podpisów w podanym pliku.
       signatureCertificatesLabel: 'Certyfikaty podpisu {number}:'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: Analizuj nagłówki
       parseAnother: Analizuj kolejny
       messageDetails: Szczegóły wiadomości
+      otherDomain: Adres {header} jest w innej domenie niż From.
       senderMismatch: Domena nadawcy różni się od domeny From. Może to wskazywać na spoofing lub wysyłkę delegowaną.
       deliveryHops: Skoki dostarczania
       oldestFirst: od najstarszych

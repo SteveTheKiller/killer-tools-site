@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: রাজ্য বা প্রদেশের নাম
       viewPemCert: PEM সার্টিফিকেট দেখুন
       uploadPrompt: এখানে একটি PDF ফাইল টেনে আনুন, অথবা ফাইল বেছে নিতে ক্লিক করুন
+      changedAfterSigning: শেষ স্বাক্ষরের পরে এই PDF-এ কিছু যোগ করা হয়েছে।
       noSignaturesFound: প্রদত্ত ফাইলে কোনো স্বাক্ষর পাওয়া যায়নি।
       signatureCertificatesLabel: 'স্বাক্ষর {number} সার্টিফিকেট:'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: হেডার পার্স করুন
       parseAnother: আরেকটি পার্স করুন
       messageDetails: বার্তার বিবরণ
+      otherDomain: '{header} ঠিকানাটি From-এর চেয়ে ভিন্ন ডোমেইনে।'
       senderMismatch: প্রেরকের ডোমেইন From ডোমেইন থেকে ভিন্ন। এটি স্পুফিং বা ডেলিগেটেড পাঠানো নির্দেশ করতে পারে।
       deliveryHops: ডেলিভারি হপ
       oldestFirst: প্রথমে সবচেয়ে পুরনো

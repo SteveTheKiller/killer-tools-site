@@ -967,6 +967,7 @@ tools:
       stateOrProvinceName: اسم الولاية أو المقاطعة
       viewPemCert: عرض شهادة PEM
       uploadPrompt: اسحب ملف PDF وأفلته هنا، أو انقر لاختيار ملف
+      changedAfterSigning: أُضيف شيء إلى ملف PDF هذا بعد آخر توقيع.
       noSignaturesFound: لم يتم العثور على توقيعات في الملف المقدم.
       signatureCertificatesLabel: 'شهادات التوقيع {number} :'
   json-minify:
@@ -1206,6 +1207,7 @@ tools:
       parseButton: تحليل الترويسات
       parseAnother: تحليل ترويسات أخرى
       messageDetails: تفاصيل الرسالة
+      otherDomain: عنوان {header} على نطاق غير نطاق From.
       senderMismatch: نطاق المرسل (Sender) يختلف عن نطاق From. قد يشير هذا إلى انتحال أو إلى إرسال مفوَّض.
       deliveryHops: قفزات التسليم
       oldestFirst: الأقدم أولًا

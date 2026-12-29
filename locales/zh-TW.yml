@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: 省/州名稱
       viewPemCert: 檢視 PEM 憑證
       uploadPrompt: 將 PDF 檔案拖放到此處，或點擊以選擇檔案
+      changedAfterSigning: 這份 PDF 在最後一次簽章之後又加入了內容。
       noSignaturesFound: 在提供的檔案中找不到簽章。
       signatureCertificatesLabel: 簽章 {number} 憑證：
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: 解析標頭
       parseAnother: 解析下一筆
       messageDetails: 郵件詳細資料
+      otherDomain: '{header} 位址與 From 不在同一個網域。'
       senderMismatch: 寄件者網域與 From 網域不同,這可能代表偽造寄件人或委派寄送。
       deliveryHops: 傳遞節點
       oldestFirst: 最舊的優先

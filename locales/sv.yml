@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: Delstat eller provins
       viewPemCert: Visa PEM-certifikat
       uploadPrompt: Dra och släpp en PDF-fil här, eller klicka för att välja en fil
+      changedAfterSigning: Något lades till i den här PDF-filen efter den sista signaturen.
       noSignaturesFound: Inga signaturer hittades i den angivna filen.
       signatureCertificatesLabel: 'Certifikat för signatur {number}:'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: Tolka huvuden
       parseAnother: Tolka fler
       messageDetails: Meddelandedetaljer
+      otherDomain: Adressen i {header} finns på en annan domän än From.
       senderMismatch: Avsändardomänen skiljer sig från From-domänen. Det kan tyda på förfalskning eller delegerad sändning.
       deliveryHops: Leveranshopp
       oldestFirst: äldst först

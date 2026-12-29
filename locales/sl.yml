@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: Ime zvezne države ali pokrajine
       viewPemCert: Prikaži potrdilo PEM
       uploadPrompt: Povlecite in spustite datoteko PDF sem ali kliknite za izbiro datoteke
+      changedAfterSigning: Po zadnjem podpisu je bilo temu PDF-ju nekaj dodano.
       noSignaturesFound: V izbrani datoteki ni bilo najdenih podpisov.
       signatureCertificatesLabel: "Potrdila podpisa {number}:"
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: Razčleni glave
       parseAnother: Razčleni drugo
       messageDetails: Podrobnosti sporočila
+      otherDomain: Naslov {header} je v drugi domeni kot From.
       senderMismatch: Domena Sender se razlikuje od domene From. To lahko pomeni ponarejanje pošiljatelja ali pošiljanje v tujem imenu.
       deliveryHops: Dostavni skoki
       oldestFirst: najprej najstarejše

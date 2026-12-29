@@ -697,6 +697,7 @@ tools:
       stateOrProvinceName: Navn på delstat eller fylke
       viewPemCert: Vis PEM-sertifikat
       uploadPrompt: Dra og slipp en PDF-fil her, eller klikk for å velge en fil
+      changedAfterSigning: Noe ble lagt til i denne PDF-en etter den siste signaturen.
       noSignaturesFound: Ingen signaturer funnet i den angitte filen.
       signatureCertificatesLabel: 'Sertifikater for signatur {number}:'
   json-minify:
@@ -930,6 +931,7 @@ tools:
       parseButton: Analyser hoder
       parseAnother: Analyser en til
       messageDetails: Meldingsdetaljer
+      otherDomain: Adressen i {header} er på et annet domene enn From.
       senderMismatch: Avsenderdomenet er forskjellig fra From-domenet. Dette kan tyde på spoofing eller delegert sending.
       deliveryHops: Leveringshopp
       oldestFirst: eldste først

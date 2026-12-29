@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: ریاست یا صوبے کا نام
       viewPemCert: PEM سرٹیفکیٹ دیکھیں
       uploadPrompt: PDF فائل یہاں گھسیٹ کر چھوڑیں، یا فائل منتخب کرنے کے لیے کلک کریں
+      changedAfterSigning: آخری دستخط کے بعد اس PDF میں کچھ شامل کیا گیا ہے۔
       noSignaturesFound: فراہم کردہ فائل میں کوئی دستخط نہیں ملے۔
       signatureCertificatesLabel: 'دستخط {number} کے سرٹیفکیٹس :'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: ہیڈرز پارس کریں
       parseAnother: دوسرا پارس کریں
       messageDetails: پیغام کی تفصیلات
+      otherDomain: '{header} کا پتہ From سے مختلف ڈومین پر ہے۔'
       senderMismatch: بھیجنے والے کا ڈومین From ڈومین سے مختلف ہے۔ یہ اسپوفنگ یا تفویض شدہ بھیجنے کی علامت ہو سکتی ہے۔
       deliveryHops: ڈیلیوری ہاپس
       oldestFirst: پرانے پہلے

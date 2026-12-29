@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: שם המדינה או המחוז
       viewPemCert: הצגת אישור PEM
       uploadPrompt: גררו ושחררו כאן קובץ PDF, או לחצו כדי לבחור קובץ
+      changedAfterSigning: משהו נוסף לקובץ ה-PDF הזה אחרי החתימה האחרונה.
       noSignaturesFound: לא נמצאו חתימות בקובץ שסופק.
       signatureCertificatesLabel: 'אישורי חתימה {number} :'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: פירוק הכותרות
       parseAnother: פירוק נוסף
       messageDetails: פרטי ההודעה
+      otherDomain: הכתובת ב-{header} נמצאת בדומיין אחר מזה של From.
       senderMismatch: דומיין השולח שונה מדומיין ה-From. ייתכן שזו התחזות או שליחה בהרשאה.
       deliveryHops: קפיצות מסירה
       oldestFirst: הישנות ביותר תחילה

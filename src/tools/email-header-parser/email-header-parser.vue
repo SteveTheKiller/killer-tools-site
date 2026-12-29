@@ -124,6 +124,12 @@ const groupedAuth = computed(() => {
             <div v-if="result.senderMismatch" class="kt-alert kt-alert-warning" style="margin: 8px 12px; font-size: 0.75rem;">
               {{ t('tools.email-header-parser.ui.senderMismatch') }}
             </div>
+            <div v-if="result.replyToMismatch" class="kt-alert kt-alert-warning" style="margin: 8px 12px; font-size: 0.75rem;">
+              {{ t('tools.email-header-parser.ui.otherDomain', { header: 'Reply-To' }) }}
+            </div>
+            <div v-if="result.returnPathMismatch" class="kt-alert kt-alert-warning" style="margin: 8px 12px; font-size: 0.75rem;">
+              {{ t('tools.email-header-parser.ui.otherDomain', { header: 'Return-Path' }) }}
+            </div>
             <div class="ehp-terminal-body">
               <div v-for="field in result.fields" :key="field.label" class="ehp-row">
                 <span class="ehp-label">{{ field.label }}</span>

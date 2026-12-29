@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: Регион или область
       viewPemCert: Просмотреть сертификат PEM
       uploadPrompt: Перетащите файл PDF сюда или нажмите, чтобы выбрать файл
+      changedAfterSigning: После последней подписи в этот PDF что-то добавили.
       noSignaturesFound: В указанном файле подписи не найдены.
       signatureCertificatesLabel: 'Сертификаты подписи {number}:'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: Разобрать заголовки
       parseAnother: Разобрать другое
       messageDetails: Детали сообщения
+      otherDomain: Адрес {header} находится в другом домене, чем From.
       senderMismatch: Домен отправителя отличается от домена From. Это может указывать на подделку адреса или делегированную отправку.
       deliveryHops: Переходы доставки
       oldestFirst: сначала старые

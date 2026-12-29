@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: نام ایالت یا استان
       viewPemCert: مشاهده گواهی PEM
       uploadPrompt: فایل PDF را اینجا بکشید و رها کنید یا برای انتخاب فایل کلیک کنید
+      changedAfterSigning: پس از آخرین امضا چیزی به این PDF افزوده شده است.
       noSignaturesFound: هیچ امضایی در فایل ارائه‌شده یافت نشد.
       signatureCertificatesLabel: 'گواهی‌های امضای {number} :'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: تجزیه سرآیندها
       parseAnother: تجزیه مورد دیگر
       messageDetails: جزئیات پیام
+      otherDomain: نشانی {header} در دامنه‌ای غیر از دامنه From است.
       senderMismatch: دامنه فرستنده با دامنه From متفاوت است. این ممکن است نشانه جعل یا ارسال نمایندگی‌شده باشد.
       deliveryHops: گام‌های تحویل
       oldestFirst: قدیمی‌ترین ابتدا

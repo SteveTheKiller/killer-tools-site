@@ -2,10 +2,12 @@
 import type { SignatureInfo } from './pdf-signature-checker.types';
 import verifyPDF from 'pdf-signature-reader';
 import { formatBytes } from '@/utils/convert';
+import { isChangedAfterLastSignature } from './pdf-signature-checker.service';
 
 const { t } = useI18n();
 
 const signatures = ref<SignatureInfo[]>([]);
+const isChanged = ref(false);
 const status = ref<'idle' | 'parsed' | 'error' | 'loading'>('idle');
 const file = ref<File | null>(null);
 
@@ -17,6 +19,7 @@ async function onVerifyClicked(uploadedFile: File) {
   try {
     const { signatures: parsedSignatures } = verifyPDF(fileBuffer);
     signatures.value = parsedSignatures;
+    isChanged.value = isChangedAfterLastSignature(new Uint8Array(fileBuffer));
     status.value = 'parsed';
   }
   catch {
@@ -48,6 +51,9 @@ async function onVerifyClicked(uploadedFile: File) {
             {{ t('tools.pdf-signature-checker.ui.noSignaturesFound') }}
           </c-alert>
         </div>
+        <c-alert v-if="status === 'parsed' && isChanged" mt-4>
+          {{ t('tools.pdf-signature-checker.ui.changedAfterSigning') }}
+        </c-alert>
       </div>
     </div>
 

@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: 都道府県名
       viewPemCert: PEM証明書を表示
       uploadPrompt: ここにPDFファイルをドラッグ＆ドロップするか、クリックして選択してください
+      changedAfterSigning: このPDFには最後の署名の後に何かが追加されています。
       noSignaturesFound: 指定されたファイルに署名が見つかりませんでした。
       signatureCertificatesLabel: 署名{number}の証明書：
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: ヘッダーを解析
       parseAnother: 別のヘッダーを解析
       messageDetails: メッセージの詳細
+      otherDomain: '{header}のアドレスはFromとは別のドメインです。'
       senderMismatch: 送信者ドメインがFromドメインと異なります。なりすましまたは委任送信の可能性があります。
       deliveryHops: 配送ホップ
       oldestFirst: 古い順

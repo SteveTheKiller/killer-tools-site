@@ -12,6 +12,7 @@ import { entropyToMnemonic, mnemonicToEntropy } from '../../src/tools/bip39-gene
 import { ALGORITHM_DESCRIPTIONS, CLAIM_DESCRIPTIONS } from '../../src/tools/jwt-parser/jwt-parser.constants.ts';
 import { effLongWordlist } from '../../src/tools/password-generator/eff-long-wordlist.ts';
 import { getPasswordCrackTimeEstimation } from '../../src/tools/password-strength-analyser/password-strength-analyser.service.ts';
+import { isChangedAfterLastSignature } from '../../src/tools/pdf-signature-checker/pdf-signature-checker.service.ts';
 import { createServer as createPublicServer } from '../src/index.ts';
 import { registerBrowserCompanion } from './browser-companion.mjs';
 import { maxImageBytes, readQrImage } from './qr-reader.mjs';
@@ -357,8 +358,8 @@ async function createServer() {
         return result({ signatures: [] });
       }
       const parsed = verifyPdf(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
-      const output = JSON.stringify({ signatures: parsed.signatures });
-      return output.length <= 65536 ? result({ signatures: parsed.signatures }) : error('Signature details exceed output limit');
+      const output = { signatures: parsed.signatures, modifiedAfterLastSignature: isChangedAfterLastSignature(bytes) };
+      return JSON.stringify(output).length <= 65536 ? result(output) : error('Signature details exceed output limit');
     }
     catch { return error('Unable to inspect PDF signatures'); }
   });

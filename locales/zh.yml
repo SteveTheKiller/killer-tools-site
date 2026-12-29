@@ -693,6 +693,7 @@ tools:
       stateOrProvinceName: 省/州名称
       viewPemCert: 查看 PEM 证书
       uploadPrompt: 将 PDF 文件拖放到此处，或点击选择文件
+      changedAfterSigning: 这份 PDF 在最后一次签名之后又添加了内容。
       noSignaturesFound: 在所提供的文件中未找到签名。
       signatureCertificatesLabel: 签名 {number} 证书：
   json-minify:
@@ -926,6 +927,7 @@ tools:
       parseButton: 解析邮件头
       parseAnother: 解析下一个
       messageDetails: 邮件详情
+      otherDomain: '{header} 地址与 From 不在同一个域。'
       senderMismatch: 发件人域与 From 域不一致,这可能表示伪造或委托发送。
       deliveryHops: 传递跳数
       oldestFirst: 最早的在前

@@ -181,6 +181,7 @@ tools:
       stateOrProvinceName: Nome do estado ou província
       viewPemCert: Ver certificado PEM
       uploadPrompt: Arraste e solte um arquivo PDF aqui, ou clique para selecionar um arquivo
+      changedAfterSigning: Algo foi adicionado a este PDF depois da última assinatura.
       noSignaturesFound: Nenhuma assinatura encontrada no arquivo fornecido.
       signatureCertificatesLabel: 'Certificados da assinatura {number}:'
     title: Verificador de assinatura de PDF
@@ -1043,6 +1044,7 @@ tools:
       parseButton: Analisar cabeçalhos
       parseAnother: Analisar outro
       messageDetails: Detalhes da mensagem
+      otherDomain: O endereço {header} está em um domínio diferente do From.
       senderMismatch: O domínio do remetente é diferente do domínio From. Isso pode indicar spoofing ou envio delegado.
       deliveryHops: Saltos de entrega
       oldestFirst: mais antigo primeiro

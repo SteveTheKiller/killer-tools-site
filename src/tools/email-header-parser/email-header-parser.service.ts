@@ -21,6 +21,8 @@ export interface ParsedHeaders {
   scl: string | null
   sclLabel: string
   senderMismatch: boolean
+  replyToMismatch: boolean
+  returnPathMismatch: boolean
   sendingService: string
 }
 
@@ -54,6 +56,12 @@ function extractEmail(str: string): string {
 function extractDomain(email: string): string {
   const at = email.lastIndexOf('@');
   return at >= 0 ? email.slice(at + 1).toLowerCase() : '';
+}
+
+// A subdomain of the From domain, or the other way around, is the same sender.
+function goesElsewhere(fromDomain: string, address: string): boolean {
+  const domain = extractDomain(extractEmail(address));
+  return !!fromDomain && !!domain && domain !== fromDomain && !domain.endsWith(`.${fromDomain}`) && !fromDomain.endsWith(`.${domain}`);
 }
 
 function getSclLabel(scl: string): string {
@@ -146,7 +154,9 @@ function parseReceivedHops(receivedHeaders: string[]): Hop[] {
     const next = dates[i + 1];
     if (curr && next) {
       const diff = Math.round((curr.getTime() - next.getTime()) / 1000);
-      hops[i].delay = diff >= 0 ? `+${diff}s` : `${diff}s`;
+      if (!Number.isNaN(diff)) {
+        hops[i].delay = diff >= 0 ? `+${diff}s` : `${diff}s`;
+      }
     }
   }
 
@@ -224,6 +234,8 @@ export function parseRawHeaders(rawHeaders: string): ParsedHeaders {
     scl: sclRaw,
     sclLabel: sclRaw ? getSclLabel(sclRaw) : '',
     senderMismatch,
+    replyToMismatch: goesElsewhere(fromDomain, getHeader(lines, 'Reply-To')),
+    returnPathMismatch: goesElsewhere(fromDomain, getHeader(lines, 'Return-Path')),
     sendingService,
   };
 }

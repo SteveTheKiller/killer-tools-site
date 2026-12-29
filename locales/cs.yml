@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: Stát nebo kraj
       viewPemCert: Zobrazit certifikát PEM
       uploadPrompt: Přetáhněte sem soubor PDF, nebo klikněte a vyberte soubor
+      changedAfterSigning: Po posledním podpisu bylo do tohoto PDF něco přidáno.
       noSignaturesFound: V daném souboru nebyly nalezeny žádné podpisy.
       signatureCertificatesLabel: 'Certifikáty podpisu {number}:'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: Analyzovat hlavičky
       parseAnother: Analyzovat další
       messageDetails: Podrobnosti zprávy
+      otherDomain: Adresa {header} je na jiné doméně než From.
       senderMismatch: Doména odesílatele se liší od domény From. To může znamenat spoofing nebo delegované odesílání.
       deliveryHops: Doručovací uzly
       oldestFirst: od nejstaršího

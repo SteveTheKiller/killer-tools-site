@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: Állam vagy megye
       viewPemCert: PEM tanúsítvány megtekintése
       uploadPrompt: Húzzon ide egy PDF fájlt, vagy kattintson egy fájl kiválasztásához
+      changedAfterSigning: Az utolsó aláírás után valamit hozzáadtak ehhez a PDF-hez.
       noSignaturesFound: A megadott fájlban nem található aláírás.
       signatureCertificatesLabel: 'A(z) {number}. aláírás tanúsítványai:'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: Fejlécek elemzése
       parseAnother: Másik elemzése
       messageDetails: Üzenet részletei
+      otherDomain: A {header} címe más domainen van, mint a From.
       senderMismatch: A feladó domainje eltér a From domaintől. Ez hamisításra vagy delegált küldésre utalhat.
       deliveryHops: Kézbesítési állomások
       oldestFirst: legrégebbi elöl

@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: Облыс немесе өңір атауы
       viewPemCert: PEM сертификатын көру
       uploadPrompt: PDF файлын осында сүйреп апарыңыз немесе таңдау үшін басыңыз
+      changedAfterSigning: Соңғы қолтаңбадан кейін бұл PDF файлына бірдеңе қосылған.
       noSignaturesFound: Берілген файлдан қолтаңба табылмады.
       signatureCertificatesLabel: '{number} қолтаңбасының сертификаттары:'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: Тақырыптарды талдау
       parseAnother: Тағы бірін талдау
       messageDetails: Хабарлама мәліметтері
+      otherDomain: '{header} мекенжайы From доменінен басқа доменде.'
       senderMismatch: Жіберуші домені From доменінен өзгеше. Бұл спуфинг немесе тапсырылған жіберуді білдіруі мүмкін.
       deliveryHops: Жеткізу секірістері
       oldestFirst: ескіден бастап

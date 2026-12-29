@@ -275,6 +275,7 @@ tools:
       stateOrProvinceName: Estado o provincia
       viewPemCert: Ver certificado PEM
       uploadPrompt: Arrastra y suelta un archivo PDF aquí, o haz clic para seleccionar uno
+      changedAfterSigning: Se añadió algo a este PDF después de su última firma.
       noSignaturesFound: No se encontraron firmas en el archivo proporcionado.
       signatureCertificatesLabel: 'Certificados de la firma {number}:'
     title: Verificador de firmas de PDF
@@ -569,6 +570,7 @@ tools:
       parseButton: Analizar encabezados
       parseAnother: Analizar otro
       messageDetails: Detalles del mensaje
+      otherDomain: La dirección {header} está en un dominio distinto al de From.
       senderMismatch: El dominio del remitente difiere del dominio From. Esto puede indicar suplantación o envío delegado.
       deliveryHops: Saltos de entrega
       oldestFirst: más antiguo primero

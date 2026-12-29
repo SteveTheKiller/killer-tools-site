@@ -966,6 +966,7 @@ tools:
       stateOrProvinceName: Eyalet veya il adı
       viewPemCert: PEM sertifikasını görüntüle
       uploadPrompt: Bir PDF dosyasını buraya sürükleyip bırakın veya seçmek için tıklayın
+      changedAfterSigning: Son imzadan sonra bu PDF'ye bir şey eklenmiş.
       noSignaturesFound: Belirtilen dosyada imza bulunamadı.
       signatureCertificatesLabel: 'İmza {number} sertifikaları:'
   json-minify:
@@ -1205,6 +1206,7 @@ tools:
       parseButton: Başlıkları Ayrıştır
       parseAnother: Başka Bir Tane Ayrıştır
       messageDetails: Mesaj Ayrıntıları
+      otherDomain: '{header} adresi, From adresinden farklı bir alan adında.'
       senderMismatch: Gönderen alan adı From alan adından farklı. Bu, sahtecilik veya yetkilendirilmiş gönderim anlamına gelebilir.
       deliveryHops: Teslimat Durakları
       oldestFirst: önce en eski

@@ -176,6 +176,7 @@ tools:
       parseButton: Розібрати заголовки
       parseAnother: Розібрати інший
       messageDetails: Деталі повідомлення
+      otherDomain: Адреса {header} розташована в іншому домені, ніж From.
       senderMismatch: Домен відправника відрізняється від домену From. Це може вказувати на підробку або делеговане надсилання.
       deliveryHops: Етапи доставки
       oldestFirst: спочатку найстаріші
@@ -904,6 +905,7 @@ tools:
       stateOrProvinceName: Область або регіон
       viewPemCert: Переглянути сертифікат PEM
       uploadPrompt: Перетягніть файл PDF сюди або натисніть, щоб вибрати файл
+      changedAfterSigning: Після останнього підпису до цього PDF щось додали.
       noSignaturesFound: У вказаному файлі підписів не знайдено.
       signatureCertificatesLabel: 'Сертифікати підпису {number}:'
     title: Перевірка підпису PDF

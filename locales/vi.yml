@@ -697,6 +697,7 @@ tools:
       stateOrProvinceName: Tên tiểu bang hoặc tỉnh
       viewPemCert: Xem chứng chỉ PEM
       uploadPrompt: Kéo và thả tệp PDF vào đây, hoặc nhấp để chọn tệp
+      changedAfterSigning: Có nội dung được thêm vào tệp PDF này sau chữ ký cuối cùng.
       noSignaturesFound: Không tìm thấy chữ ký nào trong tệp đã cung cấp.
       signatureCertificatesLabel: 'Chứng chỉ chữ ký {number}:'
   json-minify:
@@ -930,6 +931,7 @@ tools:
       parseButton: Phân tích tiêu đề
       parseAnother: Phân tích tiêu đề khác
       messageDetails: Chi tiết thư
+      otherDomain: Địa chỉ {header} thuộc miền khác với From.
       senderMismatch: Miền của người gửi khác với miền trong From. Đây có thể là dấu hiệu giả mạo hoặc gửi ủy quyền.
       deliveryHops: Các chặng gửi thư
       oldestFirst: cũ nhất trước
