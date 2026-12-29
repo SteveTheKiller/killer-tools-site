@@ -487,7 +487,6 @@
   "Privacy & Telemetry": "Ochrana osobních údajů a telemetrie",
   "Allow Telemetry": "Povolit telemetrii",
   "3 (Full)": "3 (Úplná)",
-  "1 (Security) or 0 (Enterprise only)": "1 (Zabezpečení) nebo 0 (pouze Enterprise)",
   "Controls how much diagnostic data is sent to Microsoft. 0 requires Windows Enterprise/Education.": "Určuje, kolik diagnostických dat se odesílá společnosti Microsoft. Hodnota 0 vyžaduje Windows Enterprise/Education.",
   "Do Not Show Feedback Notifications": "Nezobrazovat oznámení pro zpětnou vazbu",
   "Disables Windows feedback prompts.": "Zakáže výzvy Windows ke zpětné vazbě.",
@@ -1211,5 +1210,13 @@
   "Specifies encryption types for Kerberos. Value 2147483640 enables strong ciphers only (AES). MSPs use this to eliminate DES/RC4 weak encryption.": "Určuje typy šifrování pro Kerberos. Hodnota 2147483640 povoluje pouze silné šifry (AES). MSP toho využívají k odstranění slabého šifrování DES/RC4.",
   "Turns off SMBv1 on the server side. WannaCry and NotPetya spread through SMBv1.": "Vypíná SMBv1 na straně serveru. WannaCry a NotPetya se šířily přes SMBv1.",
   "Value 32 makes Windows prefer IPv4, which Microsoft recommends over turning IPv6 off. Value 255 turns IPv6 off.": "S hodnotou 32 Windows upřednostňuje IPv4, což Microsoft doporučuje místo vypnutí IPv6. Hodnota 255 IPv6 vypíná.",
-  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "S hodnotou 1 se klienti RPC ověřují u mapovače koncových bodů, pokud jejich volání obsahuje ověřovací údaje."
+  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "S hodnotou 1 se klienti RPC ověřují u mapovače koncových bodů, pokud jejich volání obsahuje ověřovací údaje.",
+  "Configure Application Guard for Edge": "Konfigurovat Application Guard pro Edge",
+  "Opens untrusted websites in an isolated Edge. Windows 11 24H2 and later no longer have Application Guard.": "Otevírá nedůvěryhodné weby v izolovaném Edgi. Windows 11 24H2 a novější už Application Guard nemají.",
+  "Allow clipboard sharing in Application Guard": "Povolit sdílení schránky v Application Guard",
+  "Controls clipboard access between Application Guard and host. Limited access reduces data exfiltration risk.": "Řídí přístup ke schránce mezi Application Guard a hostitelem. Omezený přístup snižuje riziko exfiltrace dat.",
+  "Configure printing behavior in Application Guard": "Konfigurovat chování tisku v Application Guard",
+  "Disables printing from Application Guard to prevent document leakage. Balances usability with security requirements.": "Zakazuje tisk z Application Guard, aby se zabránilo úniku dokumentů. Vyvažuje použitelnost s bezpečnostními požadavky.",
+  "VBA Macro Notification Settings": "Nastavení oznámení o makrech VBA",
+  "Sets what Word does with macros: 4 turns all of them off, 3 asks for signed ones only, 2 asks for all and 1 runs everything. Excel, PowerPoint, Access and others have the same policy under their own key.": "Určuje, co Word udělá s makry: 4 vypne všechna, 3 se zeptá jen u podepsaných, 2 se zeptá u všech a 1 spustí vše. Excel, PowerPoint, Access a další mají stejnou zásadu pod vlastním klíčem."
 }

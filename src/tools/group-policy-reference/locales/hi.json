@@ -515,7 +515,6 @@
   "Privacy & Telemetry": "गोपनीयता और टेलीमेट्री",
   "Allow Telemetry": "टेलीमेट्री की अनुमति दें",
   "3 (Full)": "3 (पूर्ण)",
-  "1 (Security) or 0 (Enterprise only)": "1 (सुरक्षा) या 0 (केवल Enterprise)",
   "Controls how much diagnostic data is sent to Microsoft. 0 requires Windows Enterprise/Education.": "नियंत्रित करता है कि Microsoft को कितना डायग्नोस्टिक डेटा भेजा जाए। 0 के लिए Windows Enterprise/Education आवश्यक है।",
   "Do Not Show Feedback Notifications": "फ़ीडबैक सूचनाएँ न दिखाएँ",
   "Disables Windows feedback prompts.": "Windows के फ़ीडबैक प्रॉम्प्ट अक्षम करता है।",
@@ -1270,5 +1269,13 @@
   "Specifies encryption types for Kerberos. Value 2147483640 enables strong ciphers only (AES). MSPs use this to eliminate DES/RC4 weak encryption.": "Kerberos के लिए एन्क्रिप्शन प्रकार निर्दिष्ट करता है। मान 2147483640 केवल मज़बूत सिफ़र (AES) सक्षम करता है। कमज़ोर DES/RC4 एन्क्रिप्शन हटाने के लिए MSP इसका उपयोग करते हैं।",
   "Turns off SMBv1 on the server side. WannaCry and NotPetya spread through SMBv1.": "सर्वर की ओर SMBv1 बंद करता है। WannaCry और NotPetya SMBv1 के ज़रिए फैले थे।",
   "Value 32 makes Windows prefer IPv4, which Microsoft recommends over turning IPv6 off. Value 255 turns IPv6 off.": "मान 32 पर Windows, IPv4 को प्राथमिकता देता है, और Microsoft IPv6 बंद करने के बजाय इसी की सिफ़ारिश करता है। मान 255 IPv6 को बंद करता है।",
-  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "1 होने पर, RPC क्लाइंट की कॉल में प्रमाणीकरण जानकारी हो तो वे एंडपॉइंट मैपर के साथ प्रमाणीकरण करते हैं।"
+  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "1 होने पर, RPC क्लाइंट की कॉल में प्रमाणीकरण जानकारी हो तो वे एंडपॉइंट मैपर के साथ प्रमाणीकरण करते हैं।",
+  "Configure Application Guard for Edge": "Edge के लिए Application Guard कॉन्फ़िगर करें",
+  "Opens untrusted websites in an isolated Edge. Windows 11 24H2 and later no longer have Application Guard.": "अविश्वसनीय वेबसाइटों को अलग-थलग Edge में खोलता है। Windows 11 24H2 और बाद के संस्करणों में Application Guard अब नहीं है।",
+  "Allow clipboard sharing in Application Guard": "Application Guard में क्लिपबोर्ड साझाकरण की अनुमति दें",
+  "Controls clipboard access between Application Guard and host. Limited access reduces data exfiltration risk.": "Application Guard और होस्ट के बीच क्लिपबोर्ड की पहुँच नियंत्रित करता है। सीमित पहुँच से डेटा चोरी का जोखिम घटता है।",
+  "Configure printing behavior in Application Guard": "Application Guard में प्रिंटिंग का व्यवहार कॉन्फ़िगर करें",
+  "Disables printing from Application Guard to prevent document leakage. Balances usability with security requirements.": "दस्तावेज़ों के लीक होने से बचाने के लिए Application Guard से प्रिंटिंग अक्षम करता है। उपयोग में आसानी और सुरक्षा आवश्यकताओं में संतुलन बनाता है।",
+  "VBA Macro Notification Settings": "VBA मैक्रो सूचना सेटिंग",
+  "Sets what Word does with macros: 4 turns all of them off, 3 asks for signed ones only, 2 asks for all and 1 runs everything. Excel, PowerPoint, Access and others have the same policy under their own key.": "तय करता है कि Word मैक्रो के साथ क्या करे: 4 सभी को बंद करता है, 3 केवल हस्ताक्षरित मैक्रो के लिए पूछता है, 2 सभी के लिए पूछता है और 1 सब कुछ चलाता है। Excel, PowerPoint, Access और अन्य में यही नीति उनकी अपनी कुंजी के नीचे है।"
 }

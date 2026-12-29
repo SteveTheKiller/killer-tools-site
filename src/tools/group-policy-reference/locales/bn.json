@@ -489,7 +489,6 @@
   "Privacy & Telemetry": "গোপনীয়তা এবং টেলিমেট্রি",
   "Allow Telemetry": "টেলিমেট্রির অনুমতি দিন",
   "3 (Full)": "৩ (সম্পূর্ণ)",
-  "1 (Security) or 0 (Enterprise only)": "১ (সুরক্ষা) অথবা ০ (শুধুমাত্র এন্টারপ্রাইজ)",
   "Controls how much diagnostic data is sent to Microsoft. 0 requires Windows Enterprise/Education.": "Microsoft-এ কতটা ডায়াগনস্টিক ডেটা পাঠানো হয় তা নিয়ন্ত্রণ করে। ০-এর জন্য Windows Enterprise/Education প্রয়োজন।",
   "Do Not Show Feedback Notifications": "ফিডব্যাক বিজ্ঞপ্তি দেখাবেন না",
   "Disables Windows feedback prompts.": "Windows ফিডব্যাক প্রম্পট অক্ষম করে।",
@@ -1215,5 +1214,13 @@
   "Specifies encryption types for Kerberos. Value 2147483640 enables strong ciphers only (AES). MSPs use this to eliminate DES/RC4 weak encryption.": "Kerberos-এর জন্য এনক্রিপশন ধরন নির্দিষ্ট করে। মান 2147483640 শুধু শক্তিশালী সাইফার (AES) সক্রিয় করে। দুর্বল DES/RC4 এনক্রিপশন বাদ দিতে MSP-রা এটি ব্যবহার করে।",
   "Turns off SMBv1 on the server side. WannaCry and NotPetya spread through SMBv1.": "সার্ভারের দিকে SMBv1 বন্ধ করে। WannaCry ও NotPetya SMBv1-এর মাধ্যমে ছড়িয়েছিল।",
   "Value 32 makes Windows prefer IPv4, which Microsoft recommends over turning IPv6 off. Value 255 turns IPv6 off.": "মান 32 দিলে Windows IPv4-কে অগ্রাধিকার দেয়, IPv6 বন্ধ করার বদলে Microsoft এটিই সুপারিশ করে। মান 255 IPv6 বন্ধ করে।",
-  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "1 হলে, RPC ক্লায়েন্টের কলে প্রমাণীকরণ তথ্য থাকলে তারা এন্ডপয়েন্ট ম্যাপারের কাছে প্রমাণীকরণ করে।"
+  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "1 হলে, RPC ক্লায়েন্টের কলে প্রমাণীকরণ তথ্য থাকলে তারা এন্ডপয়েন্ট ম্যাপারের কাছে প্রমাণীকরণ করে।",
+  "Configure Application Guard for Edge": "Edge-এর জন্য Application Guard কনফিগার করুন",
+  "Opens untrusted websites in an isolated Edge. Windows 11 24H2 and later no longer have Application Guard.": "অবিশ্বস্ত ওয়েবসাইট বিচ্ছিন্ন Edge-এ খোলে। Windows 11 24H2 ও পরবর্তী সংস্করণে Application Guard আর নেই।",
+  "Allow clipboard sharing in Application Guard": "Application Guard-এ ক্লিপবোর্ড শেয়ারিংয়ের অনুমতি দিন",
+  "Controls clipboard access between Application Guard and host. Limited access reduces data exfiltration risk.": "Application Guard ও হোস্টের মধ্যে ক্লিপবোর্ড অ্যাক্সেস নিয়ন্ত্রণ করে। সীমিত অ্যাক্সেস ডেটা এক্সফিলট্রেশনের ঝুঁকি কমায়।",
+  "Configure printing behavior in Application Guard": "Application Guard-এ প্রিন্টিং আচরণ কনফিগার করুন",
+  "Disables printing from Application Guard to prevent document leakage. Balances usability with security requirements.": "ডকুমেন্ট ফাঁস প্রতিরোধ করতে Application Guard থেকে প্রিন্টিং নিষ্ক্রিয় করে। ব্যবহারযোগ্যতা ও নিরাপত্তা প্রয়োজনীয়তার মধ্যে ভারসাম্য বজায় রাখে।",
+  "VBA Macro Notification Settings": "VBA ম্যাক্রো বিজ্ঞপ্তি সেটিংস",
+  "Sets what Word does with macros: 4 turns all of them off, 3 asks for signed ones only, 2 asks for all and 1 runs everything. Excel, PowerPoint, Access and others have the same policy under their own key.": "ম্যাক্রো নিয়ে Word কী করবে তা ঠিক করে: 4 সব বন্ধ করে, 3 শুধু স্বাক্ষরিতগুলোর জন্য জিজ্ঞাসা করে, 2 সবগুলোর জন্য জিজ্ঞাসা করে এবং 1 সবকিছু চালায়। Excel, PowerPoint, Access ও অন্যগুলোর নিজস্ব কী-এর নিচে একই নীতি আছে।"
 }

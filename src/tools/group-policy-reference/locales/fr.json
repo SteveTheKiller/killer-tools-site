@@ -485,7 +485,6 @@
   "Privacy & Telemetry": "Confidentialité et télémétrie",
   "Allow Telemetry": "Autoriser la télémétrie",
   "3 (Full)": "3 (Complète)",
-  "1 (Security) or 0 (Enterprise only)": "1 (Sécurité) ou 0 (Enterprise uniquement)",
   "Controls how much diagnostic data is sent to Microsoft. 0 requires Windows Enterprise/Education.": "Détermine la quantité de données de diagnostic envoyées à Microsoft. La valeur 0 nécessite Windows Enterprise/Education.",
   "Do Not Show Feedback Notifications": "Ne pas afficher les notifications de commentaires",
   "Disables Windows feedback prompts.": "Désactive les invites de commentaires de Windows.",
@@ -1213,5 +1212,13 @@
   "Specifies encryption types for Kerberos. Value 2147483640 enables strong ciphers only (AES). MSPs use this to eliminate DES/RC4 weak encryption.": "Spécifie les types de chiffrement pour Kerberos. La valeur 2147483640 n'active que les chiffrements forts (AES). Les MSP utilisent ce paramètre pour éliminer le chiffrement faible DES/RC4.",
   "Turns off SMBv1 on the server side. WannaCry and NotPetya spread through SMBv1.": "Désactive SMBv1 côté serveur. WannaCry et NotPetya se sont propagés via SMBv1.",
   "Value 32 makes Windows prefer IPv4, which Microsoft recommends over turning IPv6 off. Value 255 turns IPv6 off.": "Avec la valeur 32, Windows préfère IPv4, ce que Microsoft recommande plutôt que de désactiver IPv6. La valeur 255 désactive IPv6.",
-  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "Avec 1, les clients RPC s'authentifient auprès du mappeur de points de terminaison lorsque leur appel contient des informations d'authentification."
+  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "Avec 1, les clients RPC s'authentifient auprès du mappeur de points de terminaison lorsque leur appel contient des informations d'authentification.",
+  "Configure Application Guard for Edge": "Configurer Application Guard pour Edge",
+  "Opens untrusted websites in an isolated Edge. Windows 11 24H2 and later no longer have Application Guard.": "Ouvre les sites web non approuvés dans un Edge isolé. Application Guard n'existe plus à partir de Windows 11 24H2.",
+  "Allow clipboard sharing in Application Guard": "Autoriser le partage du Presse-papiers dans Application Guard",
+  "Controls clipboard access between Application Guard and host. Limited access reduces data exfiltration risk.": "Contrôle l'accès au Presse-papiers entre Application Guard et l'hôte. Un accès limité réduit le risque d'exfiltration de données.",
+  "Configure printing behavior in Application Guard": "Configurer le comportement d'impression dans Application Guard",
+  "Disables printing from Application Guard to prevent document leakage. Balances usability with security requirements.": "Désactive l'impression depuis Application Guard afin d'empêcher la fuite de documents. Équilibre la facilité d'utilisation et les exigences de sécurité.",
+  "VBA Macro Notification Settings": "Paramètres de notification des macros VBA",
+  "Sets what Word does with macros: 4 turns all of them off, 3 asks for signed ones only, 2 asks for all and 1 runs everything. Excel, PowerPoint, Access and others have the same policy under their own key.": "Définit ce que Word fait des macros : 4 les désactive toutes, 3 demande seulement pour celles qui sont signées, 2 demande pour toutes et 1 exécute tout. Excel, PowerPoint, Access et d’autres ont la même stratégie sous leur propre clé."
 }

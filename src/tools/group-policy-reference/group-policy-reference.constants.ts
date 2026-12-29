@@ -1711,7 +1711,7 @@ export const policyCategories: {
         path: 'Computer Configuration > Administrative Templates > Windows Components > Data Collection and Preview Builds',
         registry: 'HKLM\\Software\\Policies\\Microsoft\\Windows\\DataCollection\\AllowTelemetry',
         defaultValue: '3 (Full)',
-        recommendedValue: '1 (Security) or 0 (Enterprise only)',
+        recommendedValue: '1',
         description: 'Controls how much diagnostic data is sent to Microsoft. 0 requires Windows Enterprise/Education.',
         severity: 'Warning',
       },
@@ -2401,6 +2401,15 @@ export const policyCategories: {
   {
     category: 'Microsoft Office / M365 Apps',
     policies: [
+      {
+        name: 'VBA Macro Notification Settings',
+        path: 'User Configuration > Policies > Administrative Templates > Microsoft Word 2016 > Word Options > Security > Trust Center',
+        registry: 'HKCU\\Software\\Policies\\Microsoft\\Office\\16.0\\Word\\Security\\VBAWarnings',
+        defaultValue: 'Not configured',
+        recommendedValue: '4',
+        description: 'Sets what Word does with macros: 4 turns all of them off, 3 asks for signed ones only, 2 asks for all and 1 runs everything. Excel, PowerPoint, Access and others have the same policy under their own key.',
+        severity: 'Critical',
+      },
       {
         name: 'Office update channel configuration',
         path: 'Computer Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Updates',
@@ -4103,6 +4112,33 @@ export const policyCategories: {
   {
     category: 'Windows Sandbox & Application Guard',
     policies: [
+      {
+        name: 'Configure Application Guard for Edge',
+        path: 'Computer Configuration > Administrative Templates > Windows Components > Microsoft Defender Application Guard',
+        registry: 'HKLM\\Software\\Policies\\Microsoft\\AppHVSI\\AllowAppHVSI_ProviderSet',
+        defaultValue: 'Not configured',
+        recommendedValue: '1',
+        description: 'Opens untrusted websites in an isolated Edge. Windows 11 24H2 and later no longer have Application Guard.',
+        severity: 'Warning',
+      },
+      {
+        name: 'Allow clipboard sharing in Application Guard',
+        path: 'Computer Configuration > Administrative Templates > Windows Components > Microsoft Defender Application Guard',
+        registry: 'HKLM\\Software\\Policies\\Microsoft\\AppHVSI\\AppHVSIClipboardSettings',
+        defaultValue: '0',
+        recommendedValue: '0',
+        description: 'Controls clipboard access between Application Guard and host. Limited access reduces data exfiltration risk.',
+        severity: 'Warning',
+      },
+      {
+        name: 'Configure printing behavior in Application Guard',
+        path: 'Computer Configuration > Administrative Templates > Windows Components > Microsoft Defender Application Guard',
+        registry: 'HKLM\\Software\\Policies\\Microsoft\\AppHVSI\\AppHVSIPrintingSettings',
+        defaultValue: '0',
+        recommendedValue: '0',
+        description: 'Disables printing from Application Guard to prevent document leakage. Balances usability with security requirements.',
+        severity: 'Warning',
+      },
       {
         name: 'Control camera and microphone access in Application Guard',
         path: 'Computer Configuration > Administrative Templates > Windows Components > Microsoft Defender Application Guard',

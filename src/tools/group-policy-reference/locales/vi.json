@@ -484,7 +484,6 @@
   "Privacy & Telemetry": "Quyền Riêng Tư Và Đo Từ Xa",
   "Allow Telemetry": "Cho Phép Đo Từ Xa",
   "3 (Full)": "3 (Đầy đủ)",
-  "1 (Security) or 0 (Enterprise only)": "1 (Bảo mật) hoặc 0 (Chỉ Enterprise)",
   "Controls how much diagnostic data is sent to Microsoft. 0 requires Windows Enterprise/Education.": "Kiểm soát lượng dữ liệu chẩn đoán được gửi đến Microsoft. Giá trị 0 yêu cầu Windows Enterprise/Education.",
   "Do Not Show Feedback Notifications": "Không Hiển Thị Thông Báo Phản Hồi",
   "Disables Windows feedback prompts.": "Tắt lời nhắc phản hồi của Windows.",
@@ -1270,5 +1269,13 @@
   "Specifies encryption types for Kerberos. Value 2147483640 enables strong ciphers only (AES). MSPs use this to eliminate DES/RC4 weak encryption.": "Chỉ định các loại mã hóa cho Kerberos. Giá trị 2147483640 chỉ bật các thuật toán mã hóa mạnh (AES). Các MSP sử dụng cài đặt này để loại bỏ mã hóa yếu DES/RC4.",
   "Turns off SMBv1 on the server side. WannaCry and NotPetya spread through SMBv1.": "Tắt SMBv1 ở phía máy chủ. WannaCry và NotPetya đã lây lan qua SMBv1.",
   "Value 32 makes Windows prefer IPv4, which Microsoft recommends over turning IPv6 off. Value 255 turns IPv6 off.": "Giá trị 32 khiến Windows ưu tiên IPv4, điều Microsoft khuyến nghị thay cho việc tắt IPv6. Giá trị 255 tắt IPv6.",
-  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "Với giá trị 1, máy khách RPC xác thực với Trình ánh xạ điểm cuối khi lệnh gọi của chúng chứa thông tin xác thực."
+  "With 1, RPC clients authenticate with the Endpoint Mapper when their call contains authentication information.": "Với giá trị 1, máy khách RPC xác thực với Trình ánh xạ điểm cuối khi lệnh gọi của chúng chứa thông tin xác thực.",
+  "Configure Application Guard for Edge": "Cấu hình Application Guard cho Edge",
+  "Opens untrusted websites in an isolated Edge. Windows 11 24H2 and later no longer have Application Guard.": "Mở các trang web không đáng tin cậy trong một Edge cách ly. Windows 11 24H2 trở lên không còn Application Guard.",
+  "Allow clipboard sharing in Application Guard": "Cho phép chia sẻ khay nhớ tạm trong Application Guard",
+  "Controls clipboard access between Application Guard and host. Limited access reduces data exfiltration risk.": "Kiểm soát quyền truy cập khay nhớ tạm giữa Application Guard và máy chủ. Quyền truy cập hạn chế giúp giảm nguy cơ rò rỉ dữ liệu.",
+  "Configure printing behavior in Application Guard": "Cấu hình hành vi in ấn trong Application Guard",
+  "Disables printing from Application Guard to prevent document leakage. Balances usability with security requirements.": "Tắt in ấn từ Application Guard để ngăn rò rỉ tài liệu. Cân bằng giữa khả năng sử dụng và yêu cầu bảo mật.",
+  "VBA Macro Notification Settings": "Cài đặt thông báo macro VBA",
+  "Sets what Word does with macros: 4 turns all of them off, 3 asks for signed ones only, 2 asks for all and 1 runs everything. Excel, PowerPoint, Access and others have the same policy under their own key.": "Quy định Word làm gì với macro: 4 tắt tất cả, 3 chỉ hỏi với macro đã ký, 2 hỏi với tất cả và 1 chạy mọi thứ. Excel, PowerPoint, Access và các ứng dụng khác có cùng chính sách dưới khóa riêng."
 }

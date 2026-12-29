@@ -21,6 +21,7 @@ All notable changes to this project will be documented in this file. See [standa
 - Domain Lookup compares a DNS record between Cloudflare and Google, with the time left in each cache.
 - Added KillerBench to the app sidebar, search and launch shortcuts.
 - Added a local QR image reader with the shared KillerTools decoder and private link scanner, explanations for hidden destinations and disguised downloads, confirmation before opening flagged links, and Wi-Fi password copying. Images and decoded content stay in the browser; destinations are never visited during scanning. Reading stops after about two seconds on a busy image without a code.
+- Group Policy Reference no longer recommends AlwaysInstallElevated or turning Defender's real-time protection off, and has the Office macro and Application Guard policies with Microsoft's own registry values.
 - Group Policy Reference and M365 SKU Decoder correct wrong registry values, paths, recommended settings and license IDs, and drop entries that Microsoft doesn't document.
 - Group Policy Reference drops a stray "POL" from the File Explorer category name, and lists the Offline Files policy under its real name instead of "Allow only SDI applications".
 - M365 SKU Decoder knows all 620 licenses on Microsoft's current list, and CVE Lookup finds this autumn's named exploits, such as Halo2Shell, Vim4Shell and Plex2Shell.
