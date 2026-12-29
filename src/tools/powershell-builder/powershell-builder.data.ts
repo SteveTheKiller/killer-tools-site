@@ -1,4 +1,4 @@
-export type ParamType = 'string' | 'string[]' | 'switch' | 'int' | 'scriptblock';
+export type ParamType = 'string' | 'string[]' | 'switch' | 'int' | 'scriptblock' | 'bool' | 'expression';
 
 export interface PSParameter {
   name: string
@@ -284,7 +284,7 @@ export const cmdlets: PSCmdlet[] = [
     ps7: true,
     parameters: [
       { name: 'LockedOut', type: 'switch', description: 'Find locked-out accounts', common: true },
-      { name: 'Disabled', type: 'switch', description: 'Find disabled accounts', common: true },
+      { name: 'AccountDisabled', type: 'switch', description: 'Find disabled accounts', common: true },
       { name: 'AccountInactive', type: 'switch', description: 'Find accounts inactive for a given period', common: true },
       { name: 'TimeSpan', type: 'string', description: 'Inactivity threshold (e.g. 90.00:00:00 = 90 days)', placeholder: '90.00:00:00', common: false },
       { name: 'UsersOnly', type: 'switch', description: 'Limit results to user accounts', common: true },
@@ -1027,15 +1027,16 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'AccountPassword',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'Initial password as SecureString',
         placeholder: '(ConvertTo-SecureString \'P@ssw0rd!\' -AsPlainText -Force)',
         common: false,
       },
       {
         name: 'Enabled',
-        type: 'switch',
+        type: 'bool',
         description: 'Create account in enabled state',
+        placeholder: '$true',
         common: true,
       },
       {
@@ -1137,7 +1138,7 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'NewPassword',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'New password as SecureString',
         placeholder: '(ConvertTo-SecureString \'NewP@ss!\' -AsPlainText -Force)',
         common: true,
@@ -1491,8 +1492,9 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'DeliverToMailboxAndForward',
-        type: 'switch',
+        type: 'bool',
         description: 'Deliver copy to mailbox while forwarding',
+        placeholder: '$true',
         common: false,
       },
       {
@@ -1525,8 +1527,9 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'LitigationHoldEnabled',
-        type: 'switch',
+        type: 'bool',
         description: 'Enable litigation hold for compliance',
+        placeholder: '$true',
         common: false,
       },
       {
@@ -1728,8 +1731,9 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'AutoMapping',
-        type: 'switch',
+        type: 'bool',
         description: 'Auto-map in Outlook (use $false to disable)',
+        placeholder: '$false',
         common: true,
       },
       {
@@ -2241,14 +2245,14 @@ export const cmdlets: PSCmdlet[] = [
     ],
   },
   {
-    cmdlet: 'Get-MessageTrace',
+    cmdlet: 'Get-MessageTraceV2',
     module: 'ExchangeOnlineManagement',
     category: 'M365 / Exchange',
-    description: 'Searches the message trace log for messages within the last 10 days.',
+    description: 'Searches the message trace for messages from the last 90 days.',
     requiresAdmin: false,
     ps51: true,
     ps7: true,
-    notes: 'Limited to messages within the last 10 days.\nFor older data use Start-HistoricalSearch.',
+    notes: 'One search covers up to 10 days.\nIt replaces Get-MessageTrace in Exchange Online.',
     parameters: [
       {
         name: 'SenderAddress',
@@ -2293,9 +2297,9 @@ export const cmdlets: PSCmdlet[] = [
         common: true,
       },
       {
-        name: 'PageSize',
+        name: 'ResultSize',
         type: 'int',
-        description: 'Results per page (max 5000)',
+        description: 'Largest number of results (up to 5000)',
         placeholder: '1000',
         common: false,
       },
@@ -2303,11 +2307,11 @@ export const cmdlets: PSCmdlet[] = [
     snippets: [
       {
         description: 'Trace messages from sender today',
-        command: 'Get-MessageTrace -SenderAddress "jsmith@domain.com" -StartDate (Get-Date -Hour 0 -Minute 0 -Second 0) -EndDate (Get-Date) | Select-Object Timestamp, SenderAddress, RecipientAddress, Subject, Status',
+        command: 'Get-MessageTraceV2 -SenderAddress "jsmith@domain.com" -StartDate (Get-Date -Hour 0 -Minute 0 -Second 0) -EndDate (Get-Date) | Select-Object Received, SenderAddress, RecipientAddress, Subject, Status',
       },
       {
         description: 'Find failed message deliveries',
-        command: 'Get-MessageTrace -Status Failed -StartDate (Get-Date).AddDays(-1) -EndDate (Get-Date) | Select-Object Timestamp, SenderAddress, RecipientAddress, Subject | Sort-Object Timestamp -Descending',
+        command: 'Get-MessageTraceV2 -Status Failed -StartDate (Get-Date).AddDays(-1) -EndDate (Get-Date) | Select-Object Received, SenderAddress, RecipientAddress, Subject | Sort-Object Received -Descending',
       },
     ],
   },
@@ -2525,8 +2529,9 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'Archived',
-        type: 'switch',
+        type: 'bool',
         description: 'Get archived teams',
+        placeholder: '$true',
         common: false,
       },
     ],
@@ -2690,13 +2695,6 @@ export const cmdlets: PSCmdlet[] = [
         placeholder: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
         common: true,
         required: true,
-      },
-      {
-        name: 'DisplayName',
-        type: 'string',
-        description: 'Channel display name filter',
-        placeholder: 'General',
-        common: false,
       },
     ],
     snippets: [
@@ -3079,13 +3077,6 @@ export const cmdlets: PSCmdlet[] = [
         description: 'Rule action (Allow or Block)',
         placeholder: 'Allow',
         common: true,
-      },
-      {
-        name: 'Profile',
-        type: 'string',
-        description: 'Network profile (Domain, Private, Public)',
-        placeholder: 'Domain',
-        common: false,
       },
     ],
     snippets: [
@@ -3536,7 +3527,7 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'Password',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'Account password as SecureString',
         placeholder: '(ConvertTo-SecureString \'P@ss!\' -AsPlainText -Force)',
         common: false,
@@ -4044,7 +4035,7 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'AclObject',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'ACL object to apply',
         placeholder: '(Get-Acl \'C:\\Source\')',
         common: true,
@@ -4410,7 +4401,7 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'Pin',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'PIN as SecureString',
         placeholder: '(ConvertTo-SecureString \'123456\' -AsPlainText -Force)',
         common: false,
@@ -4659,8 +4650,9 @@ export const cmdlets: PSCmdlet[] = [
     parameters: [
       {
         name: 'DisableRealtimeMonitoring',
-        type: 'switch',
+        type: 'bool',
         description: 'Disable real-time protection',
+        placeholder: '$true',
         common: false,
       },
       {
@@ -5096,7 +5088,7 @@ export const cmdlets: PSCmdlet[] = [
         required: true,
       },
       {
-        name: 'Reboot',
+        name: 'AutoReboot',
         type: 'switch',
         description: 'Reboot after uninstallation',
         common: false,
@@ -5123,13 +5115,6 @@ export const cmdlets: PSCmdlet[] = [
         type: 'string[]',
         description: 'Remote computer(s) to query',
         placeholder: 'SERVER01',
-        common: false,
-      },
-      {
-        name: 'MaxResults',
-        type: 'int',
-        description: 'Maximum results to return',
-        placeholder: '50',
         common: false,
       },
       {
@@ -5220,7 +5205,7 @@ export const cmdlets: PSCmdlet[] = [
     parameters: [
       {
         name: 'Cert',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'Certificate object to export',
         placeholder: '(Get-ChildItem Cert:\\LocalMachine\\My\\THUMBPRINT)',
         common: true,
@@ -5261,7 +5246,7 @@ export const cmdlets: PSCmdlet[] = [
     parameters: [
       {
         name: 'Cert',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'Certificate object to export',
         placeholder: '(Get-ChildItem Cert:\\LocalMachine\\My\\THUMBPRINT)',
         common: true,
@@ -5277,7 +5262,7 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'Password',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'PFX password as SecureString',
         placeholder: '(ConvertTo-SecureString \'P@ss\' -AsPlainText -Force)',
         common: true,
@@ -5352,7 +5337,7 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'Password',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'PFX password as SecureString',
         placeholder: '(ConvertTo-SecureString \'P@ss\' -AsPlainText -Force)',
         common: true,
@@ -5445,7 +5430,7 @@ export const cmdlets: PSCmdlet[] = [
   },
   {
     cmdlet: 'Get-PfxCertificate',
-    module: 'PKI',
+    module: 'Microsoft.PowerShell.Security',
     category: 'Certificates',
     description: 'Gets certificate information from a PFX file (without importing).',
     requiresAdmin: false,
@@ -5462,7 +5447,7 @@ export const cmdlets: PSCmdlet[] = [
       },
       {
         name: 'Password',
-        type: 'scriptblock',
+        type: 'expression',
         description: 'PFX password as SecureString',
         placeholder: '(ConvertTo-SecureString \'P@ss\' -AsPlainText -Force)',
         common: false,
@@ -5902,7 +5887,7 @@ export const cmdlets: PSCmdlet[] = [
       },
       { name: 'Newest', type: 'int', description: 'Return only the N most recent events', placeholder: '50', common: true },
       { name: 'Source', type: 'string', description: 'Filter by event source', placeholder: 'Service Control Manager', common: false },
-      { name: 'EventID', type: 'int', description: 'Filter by specific Event ID', placeholder: '7036', common: false },
+      { name: 'InstanceId', type: 'int', description: 'Filter by specific Event ID', placeholder: '7036', common: false },
       { name: 'ComputerName', type: 'string', description: 'Remote computer to query', placeholder: 'SERVER01', common: false },
       { name: 'After', type: 'string', description: 'Return events after this date/time', placeholder: '(Get-Date).AddHours(-24)', common: false },
     ],
@@ -5973,7 +5958,7 @@ export const cmdlets: PSCmdlet[] = [
   // ── M365 / Graph additions ───────────────────────────────────────────────
 
   {
-    cmdlet: 'Set-MgUser',
+    cmdlet: 'Update-MgUser',
     module: 'Microsoft.Graph.Users',
     category: 'M365 / Exchange',
     description: 'Updates properties of an Entra ID (Azure AD) user via Microsoft Graph.',
@@ -5989,11 +5974,11 @@ export const cmdlets: PSCmdlet[] = [
       { name: 'OfficeLocation', type: 'string', description: 'Office location', placeholder: 'Building A - Floor 2', common: false },
       { name: 'UsageLocation', type: 'string', description: '2-letter country code (required before assigning licenses)', placeholder: 'US', common: false },
     ],
-    notes: 'Requires: Connect-MgGraph -Scopes "User.ReadWrite.All".\nSet-MgUser does not return output by default. Use Get-MgUser afterward to confirm changes.\nUsageLocation must be set before a license can be assigned to a user.',
+    notes: 'Requires: Connect-MgGraph -Scopes "User.ReadWrite.All".\nUpdate-MgUser does not return output by default. Use Get-MgUser afterward to confirm changes.\nUsageLocation must be set before a license can be assigned to a user.',
     snippets: [
-      { description: 'Update department and job title', command: 'Set-MgUser -UserId "jsmith@domain.com" -Department "IT" -JobTitle "Senior Systems Engineer"' },
-      { description: 'Set usage location (required before license assignment)', command: 'Set-MgUser -UserId "jsmith@domain.com" -UsageLocation "US"' },
-      { description: 'Bulk update department for a list of users', command: '$users = @("user1@domain.com","user2@domain.com","user3@domain.com")\n$users | ForEach-Object { Set-MgUser -UserId $_ -Department "IT" }' },
+      { description: 'Update department and job title', command: 'Update-MgUser -UserId "jsmith@domain.com" -Department "IT" -JobTitle "Senior Systems Engineer"' },
+      { description: 'Set usage location (required before license assignment)', command: 'Update-MgUser -UserId "jsmith@domain.com" -UsageLocation "US"' },
+      { description: 'Bulk update department for a list of users', command: '$users = @("user1@domain.com","user2@domain.com","user3@domain.com")\n$users | ForEach-Object { Update-MgUser -UserId $_ -Department "IT" }' },
     ],
   },
   {
@@ -6534,10 +6519,10 @@ export const cmdlets: PSCmdlet[] = [
     ps51: true,
     ps7: true,
     parameters: [
-      { name: 'EnableSMB1Protocol', type: 'switch', description: 'Enable or disable SMBv1 ($true/$false)', common: true },
-      { name: 'EnableSMB2Protocol', type: 'switch', description: 'Enable or disable SMBv2/3', common: false },
-      { name: 'RequireSecuritySignature', type: 'switch', description: 'Require SMB signing (blocks unsigned connections)', common: true },
-      { name: 'EncryptData', type: 'switch', description: 'Require SMB encryption for all connections', common: false },
+      { name: 'EnableSMB1Protocol', type: 'bool', description: 'Enable or disable SMBv1 ($true/$false)', placeholder: '$false', common: true },
+      { name: 'EnableSMB2Protocol', type: 'bool', description: 'Enable or disable SMBv2/3', placeholder: '$true', common: false },
+      { name: 'RequireSecuritySignature', type: 'bool', description: 'Require SMB signing (blocks unsigned connections)', placeholder: '$true', common: true },
+      { name: 'EncryptData', type: 'bool', description: 'Require SMB encryption for all connections', placeholder: '$true', common: false },
       { name: 'Force', type: 'switch', description: 'Skip confirmation prompts', common: true },
     ],
     notes: 'DESTRUCTIVE if misconfigured. Disabling SMBv2 will break modern Windows file sharing.\nDisabling SMBv1 is a security best practice and should be done on all servers. It is the protocol exploited by EternalBlue/WannaCry.\nA restart may be required for changes to fully take effect.',
@@ -6932,7 +6917,7 @@ export const cmdlets: PSCmdlet[] = [
           { label: 'Owner', value: 'Owner' },
         ],
       },
-      { name: 'SendNotificationToUser', type: 'switch', description: 'Email the user about the new permission', common: false },
+      { name: 'SendNotificationToUser', type: 'bool', description: 'Email the user about the new permission', placeholder: '$true', common: false },
     ],
     notes: 'Connect-ExchangeOnline first.\nFor calendar sharing, the folder is :\\Calendar (US English). Use the localized name for non-English mailboxes (e.g. :\\Kalender, :\\Calendrier).',
     snippets: [

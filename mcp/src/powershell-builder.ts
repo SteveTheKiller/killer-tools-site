@@ -21,6 +21,8 @@ function takes({ name, type, placeholder, description }: PSParameter): string {
     'int': 'a whole number, written as text',
     'scriptblock': 'a script block, written as text',
     'string[]': 'text, with commas between items',
+    'bool': '$true or $false',
+    'expression': 'a PowerShell expression in parentheses, written as text',
   };
   return `-${name} takes ${kinds[type] ?? 'text'}${placeholder ? `, such as ${placeholder}` : ''}. ${description}`;
 }
@@ -77,6 +79,13 @@ export function registerPowerShellBuilder(server: McpServer) {
         }
         parts.push(`-${parameter.name}`);
       }
+      else if (parameter.type === 'bool') {
+        const text = String(value).trim().toLowerCase().replace('$', '');
+        if (text !== 'true' && text !== 'false') {
+          return error(takes(parameter));
+        }
+        parts.push(`-${parameter.name} $${text}`);
+      }
       else {
         if (typeof value !== 'string') {
           return error(takes(parameter));
@@ -93,6 +102,9 @@ export function registerPowerShellBuilder(server: McpServer) {
         }
         else if (parameter.type === 'scriptblock') {
           parts.push(`-${parameter.name} { ${trimmed} }`);
+        }
+        else if (parameter.type === 'expression') {
+          parts.push(`-${parameter.name} ${trimmed.startsWith('(') || trimmed.startsWith('$') ? trimmed : `(${trimmed})`}`);
         }
         else if (parameter.type === 'string[]') {
           const items = trimmed.split(',').map(part => part.trim()).filter(Boolean);

@@ -21,6 +21,9 @@ All notable changes to this project will be documented in this file. See [standa
 - Added a local QR image reader with the shared KillerTools decoder and private link scanner, explanations for hidden destinations and disguised downloads, confirmation before opening flagged links, and Wi-Fi password copying. Images and decoded content stay in the browser; destinations are never visited during scanning. Reading stops after about two seconds on a busy image without a code.
 - Group Policy Reference and M365 SKU Decoder correct wrong registry values, paths, recommended settings and license IDs, and drop entries that Microsoft doesn't document.
 - Group Policy Reference drops a stray "POL" from the File Explorer category name, and lists the Offline Files policy under its real name instead of "Allow only SDI applications".
+- M365 SKU Decoder knows all 620 licenses on Microsoft's current list, and CVE Lookup finds this autumn's named exploits, such as Halo2Shell, Vim4Shell and Plex2Shell.
+- Windows Error Code Lookup and Windows Event Lookup match the codes and event IDs Windows itself uses, with dozens corrected.
+- PowerShell Builder uses each cmdlet's current name and parameters, with $true and $false where a parameter needs one.
 - CVE Lookup lists the newest CVEs for a word, keeps to the time you picked when you press Enter, and shows CVSS 4 scores.
 - Domain Lookup says when a registry doesn't answer, and Film Development Calculator opens with a time.
 - CVE Lookup finds Upload2Shell, Brotli2Shell, NemesIIS, IIS2Bleed, Ruby2Shell, NGINX2Root and NFS2ROOT by name.

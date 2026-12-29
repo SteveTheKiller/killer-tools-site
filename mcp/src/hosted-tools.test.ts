@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { registerCveLookup } from './cve-lookup';
-import { registerDomainLookup } from './domain-lookup';
+import { dnsName, domain, registerDomainLookup } from './domain-lookup';
 import { registerEmailRecords } from './email-records';
 import { registerFilmDevelopment } from './film-development';
 import { registerMathEvaluator } from './math-evaluator';
@@ -81,6 +81,18 @@ describe('lookup_domain_rdap', () => {
     const answer = await call(registerDomainLookup, 'lookup_domain_rdap', { domain: 'free.com' });
     expect(answer.isError).toBe(true);
     expect(answer.content[0].text).toBe('The registry has no record of free.com. It isn\'t registered, or the name is misspelled.');
+  });
+});
+
+describe('domain names', () => {
+  it('take internationalized endings', () => {
+    for (const ok of ['example.com', 'xn--e1afmkfd.xn--p1ai', '_dmarc.example.xn--p1ai']) {
+      expect(dnsName.safeParse(ok).success, ok).toBe(true);
+    }
+    for (const bad of ['example.c0m', 'example.xn--', 'example.xn--a-', 'example']) {
+      expect(dnsName.safeParse(bad).success, bad).toBe(false);
+    }
+    expect(domain.safeParse('xn--e1afmkfd.xn--p1ai').success).toBe(true);
   });
 });
 

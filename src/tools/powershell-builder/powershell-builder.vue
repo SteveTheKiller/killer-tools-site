@@ -97,6 +97,9 @@ const assembledCommand = computed(() => {
       else if (p.type === 'scriptblock') {
         parts.push(`-${p.name} { ${val} }`);
       }
+      else if (p.type === 'expression') {
+        parts.push(`-${p.name} ${val}`);
+      }
       else {
         parts.push(`-${p.name} ${quoteArgument(val)}`);
       }
@@ -160,7 +163,7 @@ function enrichSnippet(command: string): string {
     if (!userVal) {
       continue;
     }
-    const quoted = quoteArgument(userVal);
+    const quoted = param.type === 'expression' ? userVal : quoteArgument(userVal);
     // Match -ParamName followed by a braced block, quoted string, or bare word
     const re = new RegExp(
       `(-${param.name}\\s+)(\\{[^}]+\\}|"[^"]*"|'[^']*'|\\S+)`,

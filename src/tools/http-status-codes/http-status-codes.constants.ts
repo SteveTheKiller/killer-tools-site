@@ -243,7 +243,7 @@ export const codesByCategories: {
       },
       {
         code: 413,
-        name: 'Payload Too Large',
+        name: 'Content Too Large (Payload Too Large)',
         description: 'The request is larger than the server is willing or able to process.',
         type: 'HTTP',
       },
@@ -285,7 +285,7 @@ export const codesByCategories: {
       },
       {
         code: 422,
-        name: 'Unprocessable Entity',
+        name: 'Unprocessable Content (Unprocessable Entity)',
         description: 'The request was well-formed but was unable to be followed due to semantic errors.',
         type: 'HTTP',
       },
