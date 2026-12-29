@@ -1,19 +1,26 @@
 <script setup lang="ts">
-import { useIntersectionObserver, usePreferredReducedMotion } from '@vueuse/core';
+import { useIntersectionObserver, useStorage } from '@vueuse/core';
 import { useStyleStore } from '@/stores/style.store';
 
-// KillerSetup's window: a still picture, and over it the film, which starts and ends on that picture.
-// The film loads when the frame comes into view, and never for visitors who turned animations off.
+// KillerSetup's window: a still picture, and over it the film, which loads when the frame comes into view.
+// It plays for everybody, whatever the system's animation setting is, like the apps do. Its button is the switch,
+// and a visitor who paused it finds the still picture the next time.
 const { t } = useI18n();
 const styleStore = useStyleStore();
 const look = computed(() => styleStore.isDarkTheme ? 'dark' : 'light');
-const motion = usePreferredReducedMotion();
+const wanted = useStorage('kt-setup-film', true);
 const frame = ref<HTMLElement>();
 const film = ref<HTMLVideoElement>();
 const seen = ref(false);
 const playing = ref(false);
+const started = ref(false);
 const failed = ref(false);
-const hasFilm = computed(() => seen.value && !failed.value && motion.value !== 'reduce');
+
+// The other look is another film, which starts from the beginning.
+watch(look, () => {
+  playing.value = false;
+  started.value = false;
+});
 
 const { stop } = useIntersectionObserver(frame, ([entry]) => {
   if (entry?.isIntersecting) {
@@ -22,23 +29,29 @@ const { stop } = useIntersectionObserver(frame, ([entry]) => {
   }
 });
 
+function onPlaying() {
+  playing.value = true;
+  started.value = true;
+}
+
 function toggle() {
-  if (playing.value) {
-    film.value?.pause();
+  wanted.value = !playing.value;
+  if (wanted.value) {
+    film.value?.play().catch(() => {});
   }
   else {
-    film.value?.play().catch(() => {});
+    film.value?.pause();
   }
 }
 </script>
 
 <template>
   <div ref="frame" class="setup-film">
-    <img :src="`/brand/killersetup-five-apps-${look}.webp`" :alt="t('pages.setup.filmAlt')" width="1720" height="1502">
-    <template v-if="hasFilm">
-      <video :key="look" ref="film" aria-hidden="true" tabindex="-1" autoplay loop muted playsinline preload="auto" @playing="playing = true" @pause="playing = false">
-        <source :src="`/brand/killersetup-film-${look}.webm`" type="video/webm">
-        <source :src="`/brand/killersetup-film-${look}.mp4`" type="video/mp4" @error="failed = true">
+    <img :src="`/brand/killersetup-eight-apps-${look}.webp`" :alt="t('pages.setup.filmAlt')" width="1720" height="1502">
+    <template v-if="seen && !failed">
+      <video :key="look" ref="film" :class="{ started }" aria-hidden="true" tabindex="-1" :autoplay="wanted" loop muted playsinline :preload="wanted ? 'auto' : 'none'" @playing="onPlaying" @pause="playing = false">
+        <source :src="`/brand/killersetup-film-${look}.webm?v=2`" type="video/webm">
+        <source :src="`/brand/killersetup-film-${look}.mp4?v=2`" type="video/mp4" @error="failed = true">
       </video>
       <button type="button" :aria-label="t(playing ? 'pages.setup.filmPause' : 'pages.setup.filmPlay')" @click="toggle">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4.5v15l12.5-7.5z'" /></svg>
@@ -51,6 +64,11 @@ function toggle() {
 /* The frame has the size of the window before anything in it has loaded. */
 .setup-film { position: relative; width: 100%; aspect-ratio: 1720 / 1502; box-shadow: 0 10px 26px rgba(0, 0, 0, .4); }
 .setup-film img, .setup-film video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+/* The still picture shows the full box and the film starts with the empty one, so one fades into the other.
+   The film is only 732 x 640, twice the size it's shown at, because browsers shrink a larger one so coarsely that
+   the letters break up. */
+.setup-film video { object-fit: fill; opacity: 0; transition: opacity .4s; }
+.setup-film video.started { opacity: 1; }
 /* Small, in the empty left column of the window, clear of its buttons and text. */
 .setup-film button { position: absolute; top: 46%; left: 2.2%; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: rgba(0, 0, 0, .62); color: #fff; cursor: pointer; }
 .setup-film button:hover { border-color: var(--kt-accent); }

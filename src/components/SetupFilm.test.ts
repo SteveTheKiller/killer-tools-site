@@ -1,13 +1,13 @@
 import { mount } from '@vue/test-utils';
 import { createPinia } from 'pinia';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import { createI18n } from 'vue-i18n';
 import SetupFilm from './SetupFilm.vue';
 
 let enter: () => void;
 
-async function open(reducedMotion: boolean) {
+async function open(reducedMotion = false) {
   vi.stubGlobal('matchMedia', (query: string) => ({ matches: reducedMotion && query.includes('reduce'), addEventListener: () => {}, removeEventListener: () => {} }));
   vi.stubGlobal('IntersectionObserver', class {
     constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
@@ -22,11 +22,27 @@ async function open(reducedMotion: boolean) {
   return frame;
 }
 
+async function openInView(reducedMotion = false) {
+  const frame = await open(reducedMotion);
+  enter();
+  await nextTick();
+  return frame;
+}
+
 describe('setup film', () => {
-  afterEach(() => vi.unstubAllGlobals());
+  beforeEach(() => {
+    localStorage.clear();
+    // jsdom has no player.
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockReturnValue();
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
 
   it('loads the film only when it comes into view', async () => {
-    const frame = await open(false);
+    const frame = await open();
     expect(frame.find('img').attributes('alt')).toBe('pages.setup.filmAlt');
     expect(frame.find('video').exists()).toBe(false);
     enter();
@@ -34,25 +50,38 @@ describe('setup film', () => {
     expect(frame.find('video').exists()).toBe(true);
   });
 
+  it.each([false, true])('plays by itself, with animations turned off in the system: %s', async (reducedMotion) => {
+    const frame = await openInView(reducedMotion);
+    expect(frame.find('video').attributes('autoplay')).toBeDefined();
+    expect(frame.find('button').exists()).toBe(true);
+  });
+
+  it('remembers that a visitor paused it, until they play it again', async () => {
+    const first = await openInView();
+    await first.find('video').trigger('playing');
+    await first.find('button').trigger('click');
+    expect(HTMLMediaElement.prototype.pause).toHaveBeenCalledOnce();
+
+    const second = await openInView();
+    expect(second.find('video').attributes('autoplay')).toBeUndefined();
+    await second.find('button').trigger('click');
+    expect(HTMLMediaElement.prototype.play).toHaveBeenCalledOnce();
+
+    expect((await openInView()).find('video').attributes('autoplay')).toBeDefined();
+  });
+
   it('names the button after what it does', async () => {
-    const frame = await open(false);
-    enter();
-    await nextTick();
+    const frame = await openInView();
     expect(frame.find('button').attributes('aria-label')).toBe('pages.setup.filmPlay');
     await frame.find('video').trigger('playing');
     expect(frame.find('button').attributes('aria-label')).toBe('pages.setup.filmPause');
   });
 
-  it('stays a still picture for visitors who turned animations off, and when the film is missing', async () => {
-    const still = await open(true);
-    enter();
-    await nextTick();
-    expect(still.find('video').exists()).toBe(false);
-    const missing = await open(false);
-    enter();
-    await nextTick();
-    await missing.findAll('source')[1].trigger('error');
-    expect(missing.find('video').exists()).toBe(false);
-    expect(missing.find('img').exists()).toBe(true);
+  it('stays a still picture when the film is missing', async () => {
+    const frame = await openInView();
+    await frame.findAll('source')[1].trigger('error');
+    expect(frame.find('video').exists()).toBe(false);
+    expect(frame.find('button').exists()).toBe(false);
+    expect(frame.find('img').exists()).toBe(true);
   });
 });
