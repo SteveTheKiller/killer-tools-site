@@ -51,10 +51,11 @@ describe('measureSpeed', () => {
     expect(performance.now()).toBeGreaterThanOrEqual(13_000);
   });
 
-  it('asks for more at once on a fast line, up to the limit', async () => {
+  // The server refuses some sizes in between.
+  it.each([[10e6, [1e6, 10e6]], [25e6, [1e6, 10e6, 25e6]]])('asks for more at once on a fast line, up to %d bytes, in the sizes of Cloudflare\'s own test', async (limit, steps) => {
     const { transfer, sizes } = line(300);
-    await finish(measureSpeed(transfer, 10e6, new AbortController().signal));
-    expect(Math.max(...sizes)).toBe(10e6);
+    await finish(measureSpeed(transfer, limit, new AbortController().signal));
+    expect([...new Set(sizes)]).toEqual(steps);
   });
 
   it('stops at 500 MB and says so', async () => {

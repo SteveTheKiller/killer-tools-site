@@ -1488,7 +1488,7 @@ tools:
       start: "Začni"
       stop: "Ustavi"
       dataUse: "Preizkus lahko porabi do 1 GB podatkov."
-      busy: "Strežnik prosi za premor. Poskusite znova čez minuto."
+      busy: "Strežnik prosi za premor. Poskusite znova pozneje."
       failed: "Preizkusni strežnik ni odgovoril. Morda ga blokira omrežje ali zaviralec oglasov."
       endedEarly: "Preizkus se je ustavil pri 500 MB, zato je meril krajši čas."
       about: "Izmerjeno med tem brskalnikom in Cloudflare. Wi-Fi, VPN in drugi programi spremenijo rezultat, brskalnik pa je lahko počasnejši od aplikacije."

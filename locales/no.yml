@@ -1498,7 +1498,7 @@ tools:
       start: "Start"
       stop: "Stopp"
       dataUse: "En test kan bruke opptil 1 GB data."
-      busy: "Serveren ber om en pause. Prøv igjen om et minutt."
+      busy: "Serveren ber om en pause. Prøv igjen senere."
       failed: "Testserveren svarte ikke. Nettverket eller en annonseblokkerer blokkerer den kanskje."
       endedEarly: "Testen stoppet ved 500 MB og målte derfor i kortere tid."
       about: "Målt mellom denne nettleseren og Cloudflare. Wi-Fi, en VPN og andre programmer påvirker resultatet, og en nettleser kan være tregere enn en app."

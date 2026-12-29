@@ -1488,7 +1488,7 @@ tools:
       start: "Indítás"
       stop: "Leállítás"
       dataUse: "Egy teszt akár 1 GB adatot is használhat."
-      busy: "A kiszolgáló szünetet kér. Próbálja újra egy perc múlva."
+      busy: "A kiszolgáló szünetet kér. Próbálja újra később."
       failed: "A tesztkiszolgáló nem válaszolt. Lehet, hogy a hálózat vagy egy reklámblokkoló letiltja."
       endedEarly: "A teszt 500 MB-nál leállt, ezért rövidebb ideig mért."
       about: "A böngésző és a Cloudflare között mérve. A Wi-Fi, a VPN és más programok módosítják az eredményt, és egy böngésző lassabb lehet egy alkalmazásnál."

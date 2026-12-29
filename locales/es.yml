@@ -584,7 +584,7 @@ tools:
       start: "Iniciar"
       stop: "Detener"
       dataUse: "Una prueba puede usar hasta 1 GB de datos."
-      busy: "El servidor pide una pausa. Inténtalo de nuevo en un minuto."
+      busy: "El servidor pide una pausa. Inténtalo de nuevo más tarde."
       failed: "El servidor de prueba no respondió. Puede que lo bloquee la red o un bloqueador de anuncios."
       endedEarly: "La prueba se detuvo a los 500 MB, así que midió durante menos tiempo."
       about: "Medido entre este navegador y Cloudflare. El wifi, una VPN y otros programas cambian el resultado, y un navegador puede ser más lento que una aplicación."

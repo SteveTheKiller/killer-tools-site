@@ -1488,7 +1488,7 @@ tools:
       start: "Başlat"
       stop: "Durdur"
       dataUse: "Bir test 1 GB'a kadar veri kullanabilir."
-      busy: "Sunucu ara verilmesini istiyor. Bir dakika sonra yeniden deneyin."
+      busy: "Sunucu ara verilmesini istiyor. Daha sonra yeniden deneyin."
       failed: "Test sunucusu yanıt vermedi. Ağ veya bir reklam engelleyici engelliyor olabilir."
       endedEarly: "Test 500 MB'ta durdu, bu yüzden daha kısa süre ölçtü."
       about: "Bu tarayıcı ile Cloudflare arasında ölçüldü. Wi-Fi, VPN ve başka programlar sonucu değiştirir ve bir tarayıcı bir uygulamadan yavaş olabilir."

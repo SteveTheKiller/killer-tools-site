@@ -1488,7 +1488,7 @@ tools:
       start: "Mulai"
       stop: "Berhenti"
       dataUse: "Satu pengujian bisa memakai data hingga 1 GB."
-      busy: "Server meminta jeda. Coba lagi dalam satu menit."
+      busy: "Server meminta jeda. Coba lagi nanti."
       failed: "Server uji tidak menjawab. Mungkin jaringan atau pemblokir iklan memblokirnya."
       endedEarly: "Pengujian berhenti pada 500 MB, jadi waktu ukurnya lebih singkat."
       about: "Diukur antara browser ini dan Cloudflare. Wi-Fi, VPN, dan program lain mengubah hasilnya, dan browser bisa lebih lambat daripada aplikasi."

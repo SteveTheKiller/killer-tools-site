@@ -1,7 +1,8 @@
 // Cloudflare's public speed server, with the limits KillerScan keeps for it as well.
 const server = 'https://speed.cloudflare.com';
 const connections = 2;
-const firstRequest = 1e6;
+// The sizes Cloudflare's own test asks for. The server refuses some others.
+const requestSizes = [1e6, 10e6, 25e6];
 export const maxDownloadRequest = 25e6;
 export const maxUploadRequest = 10e6;
 const maxBytes = 500e6;
@@ -119,7 +120,7 @@ export async function measureSpeed(transfer: Transfer, maxRequest: number, stop:
   });
 
   async function connection() {
-    let size = Math.min(firstRequest, maxRequest);
+    let size = requestSizes[0];
     while (!over.signal.aborted) {
       const began = performance.now();
       await transfer(size, (count) => {
@@ -134,7 +135,7 @@ export async function measureSpeed(transfer: Transfer, maxRequest: number, stop:
         }
       }, over.signal);
       if (performance.now() - began < 1000) {
-        size = Math.min(size * 2, maxRequest);
+        size = requestSizes.find(next => next > size && next <= maxRequest) ?? size;
       }
     }
   }

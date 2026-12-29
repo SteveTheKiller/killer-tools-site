@@ -1488,7 +1488,7 @@ tools:
       start: "Rozpocznij"
       stop: "Zatrzymaj"
       dataUse: "Test może zużyć do 1 GB danych."
-      busy: "Serwer prosi o przerwę. Spróbuj ponownie za minutę."
+      busy: "Serwer prosi o przerwę. Spróbuj ponownie później."
       failed: "Serwer testowy nie odpowiedział. Może go blokować sieć lub bloker reklam."
       endedEarly: "Test zatrzymał się na 500 MB, więc mierzył krócej."
       about: "Zmierzono między tą przeglądarką a Cloudflare. Wi-Fi, VPN i inne programy zmieniają wynik, a przeglądarka może być wolniejsza od aplikacji."

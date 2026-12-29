@@ -1488,7 +1488,7 @@ tools:
       start: "Spustit"
       stop: "Zastavit"
       dataUse: "Test může spotřebovat až 1 GB dat."
-      busy: "Server žádá o přestávku. Zkuste to znovu za minutu."
+      busy: "Server žádá o přestávku. Zkuste to znovu později."
       failed: "Testovací server neodpověděl. Možná ho blokuje síť nebo blokátor reklam."
       endedEarly: "Test se zastavil na 500 MB, takže měřil kratší dobu."
       about: "Měřeno mezi tímto prohlížečem a Cloudflare. Wi-Fi, VPN a jiné programy výsledek mění a prohlížeč může být pomalejší než aplikace."
