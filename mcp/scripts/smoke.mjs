@@ -226,8 +226,8 @@ assert.ok(JSON.parse((await call('search_emoji', { query: 'smile' })).content[0]
 assert.equal(JSON.parse((await call('arabic_to_roman', { number: 42 })).content[0].text).roman, 'XLII');
 assert.equal(JSON.parse((await call('roman_to_arabic', { roman: 'XLII' })).content[0].text).number, 42);
 const temperatures = JSON.parse((await call('convert_temperature', { value: 0, scale: 'celsius' })).content[0].text);
-assert.equal(temperatures.kelvin, 273.14);
-assert.equal(temperatures.fahrenheit, 31.99);
+assert.equal(temperatures.kelvin, 273.15);
+assert.equal(temperatures.fahrenheit, 32);
 assert.equal(temperatures.celsius, 0);
 assert.equal((await call('roman_to_arabic', { roman: 'IIII' })).isError, true);
 assert.equal((await call('arabic_to_roman', { number: 4000 })).isError, true);

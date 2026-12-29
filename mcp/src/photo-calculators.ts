@@ -1,6 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { filmStocks } from '../../src/tools/reciprocity-calculator/reciprocity.data';
+import { calculateReciprocity } from '../../src/tools/reciprocity-calculator/reciprocity.service';
 
 const positive = z.number().finite().min(0.0001);
 
@@ -67,9 +68,6 @@ export function registerPhotoCalculators(server: McpServer) {
     if (!stock) {
       return { content: [{ type: 'text' as const, text: 'Unknown film stock' }], isError: true };
     }
-    const noFailure = stock.noFailureUpTo != null && meteredSeconds <= stock.noFailureUpTo;
-    const adjustedSeconds = noFailure ? meteredSeconds : meteredSeconds ** stock.exponent;
-    const extraStops = noFailure ? 0 : Math.log2(adjustedSeconds / meteredSeconds);
-    return result({ adjustedSeconds, extraStops, noFailure });
+    return result(calculateReciprocity(stock, meteredSeconds));
   });
 }

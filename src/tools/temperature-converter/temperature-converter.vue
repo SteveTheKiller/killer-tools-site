@@ -15,6 +15,7 @@ import {
   convertRankineToKelvin,
   convertReaumurToKelvin,
   convertRomerToKelvin,
+  roundTemperature,
 } from './temperature-converter.models';
 
 type TemperatureScale = 'kelvin' | 'celsius' | 'fahrenheit' | 'rankine' | 'delisle' | 'newton' | 'reaumur' | 'romer';
@@ -40,7 +41,7 @@ function update(key: TemperatureScale) {
   _.chain(units)
     .omit(key)
     .forEach(({ fromKelvin }, index) => {
-      units[index].ref = Math.floor((fromKelvin(kelvins) ?? 0) * 100) / 100;
+      units[index].ref = roundTemperature(fromKelvin(kelvins) ?? 0);
     })
     .value();
 }

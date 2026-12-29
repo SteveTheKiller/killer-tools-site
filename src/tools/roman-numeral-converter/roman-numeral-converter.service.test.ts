@@ -1,7 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { arabicToRoman } from './roman-numeral-converter.service';
+import { arabicToRoman, isValidRomanNumber, romanToArabic } from './roman-numeral-converter.service';
 
 describe('roman-numeral-converter', () => {
+  describe('romanToArabic', () => {
+    it('should take capitals, small letters and spaces around them', () => {
+      expect(romanToArabic('XLII')).toEqual(42);
+      expect(isValidRomanNumber(' mmxxvi ')).toEqual(true);
+      expect(romanToArabic(' mmxxvi ')).toEqual(2026);
+    });
+
+    it('should refuse empty text and wrong numerals', () => {
+      for (const text of ['', ' ', 'IIII']) {
+        expect(isValidRomanNumber(text)).toEqual(false);
+        expect(romanToArabic(text)).toEqual(null);
+      }
+    });
+  });
+
   describe('arabicToRoman', () => {
     it('should convert numbers lower than 1 to empty string', () => {
       expect(arabicToRoman(-100)).toEqual('');

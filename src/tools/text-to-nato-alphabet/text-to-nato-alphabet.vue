@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { useCopy } from '@/composable/copy';
-import { natoAlphabet } from './text-to-nato-alphabet.constants';
-import { textToNatoAlphabet } from './text-to-nato-alphabet.service';
+import { getNatoWord, textToNatoAlphabet } from './text-to-nato-alphabet.service';
 
 const { t } = useI18n();
 
@@ -16,8 +15,7 @@ interface NatoRow {
 
 const rows = computed<NatoRow[]>(() => {
   return input.value.split('').map((char) => {
-    const idx = char.toLowerCase().charCodeAt(0) - 'a'.charCodeAt(0);
-    const nato = natoAlphabet[idx];
+    const nato = getNatoWord({ character: char });
     const isAlpha = nato !== undefined;
     return {
       char,

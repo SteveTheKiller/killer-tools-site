@@ -17,6 +17,12 @@ function serializeValue(value: unknown): string {
     return '';
   }
 
+  // A plain list reads best as one. Anything nested deeper stays the JSON it was.
+  if (typeof value === 'object' && !(Array.isArray(value) && value.every(item => item === null || typeof item !== 'object'))) {
+    const json = JSON.stringify(value);
+    return /[",]/.test(json) ? `"${json.replace(/"/g, '""')}"` : json;
+  }
+
   const valueAsString = String(value).replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/"/g, '\\"');
 
   if (valueAsString.includes(',')) {

@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { getStringSizeInBytes } from './text-statistics.service';
+import { getStringSizeInBytes, getTextStatistics } from './text-statistics.service';
 
 describe('text-statistics', () => {
+  describe('getTextStatistics', () => {
+    it('should count an emoji as one character', () => {
+      expect(getTextStatistics('Café 🚀\nLine 2').charCount).toEqual(13);
+      expect(getTextStatistics('a\r\né').charCount).toEqual(4);
+      expect(getTextStatistics('').charCount).toEqual(0);
+    });
+  });
+
   describe('getStringSizeInBytes', () => {
     it('should return the size of a string in bytes', () => {
       expect(getStringSizeInBytes('')).toEqual(0);

@@ -85,5 +85,13 @@ describe('json-to-csv service', () => {
         hello \\"world\\",2"
       `);
     });
+
+    it('when a value is nested, it stays the JSON it was, and a plain list stays a list', () => {
+      const array = [
+        { a: 1, nested: { x: true, n: 'é' }, list: [1, 'b'], deep: [{ y: 2 }], empty: {} },
+      ];
+
+      expect(convertArrayToCsv({ array })).toBe('a,nested,list,deep,empty\n1,"{""x"":true,""n"":""é""}","1,b","[{""y"":2}]",{}');
+    });
   });
 });

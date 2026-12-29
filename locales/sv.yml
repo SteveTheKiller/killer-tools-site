@@ -1748,7 +1748,7 @@ tools:
           description: Växla mellan Microsoft 365-klienter i PowerShell utan att köra kommandon mot fel klient. KillerPivot inaktiverar autentiseringsmäklaren för att tvinga fram en riktig inloggning, frågar sedan sessionen vilken klient den faktiskt hamnade i och verifierar det innan du rör något. Spara dina klienter en gång och växla sedan mellan dem med namn, med inbyggd identitetsverifiering.
           requirements: PowerShell 5.1 & 7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (för -Graph)
         KillerScripts:
-          description: Alla verktyg i repot killer-scripts, tillgängliga som kommandon i valfri PowerShell-session. Varje skript hämtas färskt från GitHub i samma stund som du kör det, så du har alltid den aktuella versionen, med en lokal cache som reserv offline. Alla 19 verktyg får ett eget kommando och ett kort alias, så att skriva urt kör Universal Rename Tool.
+          description: Alla verktyg i repot killer-scripts, tillgängliga som kommandon i valfri PowerShell-session. Varje skript hämtas färskt från GitHub i samma stund som du kör det, så du har alltid den aktuella versionen, med en lokal cache som reserv offline. Varje verktyg har ett eget kommando och ett kort alias, så att skriva urt kör Universal Rename Tool.
           requirements: PowerShell 5.1 & 7 · Internetåtkomst för att hämta det aktuella skriptet (cachade kopior körs offline)
   killer-notes:
     title: KillerNotes

@@ -1,9 +1,10 @@
 import type { McpServer } from '@modelcontextprotocol/server';
-import { escape, unescape } from 'lodash';
+import { escape } from 'lodash';
 import { ulid } from 'ulid';
 import { NIL, v1, v3, v4, v5, validate as validateUuid } from 'uuid';
 import { z } from 'zod';
 import { computeChmodOctalRepresentation, computeChmodSymbolicRepresentation } from '../../src/tools/chmod-calculator/chmod-calculator.service';
+import { unescapeHtmlEntities } from '../../src/tools/html-entities/html-entities.service';
 import { buildSvgPlaceholder } from '../../src/tools/svg-placeholder-generator/svg-placeholder-generator.service';
 import { textToBase64 } from '../../src/utils/base64';
 
@@ -52,7 +53,7 @@ export function registerSimpleTools(server: McpServer) {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Unescape HTML entities using the KillerTools HTML Entities tool.',
     inputSchema: { text: inputText },
-  }, async ({ text }) => result({ text: unescape(text) }));
+  }, async ({ text }) => result({ text: unescapeHtmlEntities(text) }));
 
   server.registerTool('generate_ulids', {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },

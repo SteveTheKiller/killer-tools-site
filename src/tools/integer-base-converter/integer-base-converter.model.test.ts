@@ -15,6 +15,17 @@ describe('integer-base-converter', () => {
         expect(convertBase({ value: '42540766411283223938465490632011909384', fromBase: 10, toBase: 16 })).toEqual('20010db8000085a300000000ac1f8908');
         expect(convertBase({ value: '20010db8000085a300000000ac1f8908', fromBase: 16, toBase: 10 })).toEqual('42540766411283223938465490632011909384');
       });
+
+      it('should take capitals as the same digits up to base 36', () => {
+        expect(convertBase({ value: 'FF', fromBase: 16, toBase: 2 })).toEqual('11111111');
+        expect(convertBase({ value: 'fF', fromBase: 16, toBase: 10 })).toEqual('255');
+        expect(convertBase({ value: 'Z', fromBase: 36, toBase: 10 })).toEqual('35');
+        expect(() => convertBase({ value: 'G', fromBase: 16, toBase: 10 })).toThrow('Invalid digit "G" for base 16.');
+      });
+
+      it('should take capitals as digits of their own above base 36', () => {
+        expect(convertBase({ value: 'A', fromBase: 62, toBase: 10 })).toEqual('36');
+      });
     });
   });
 });

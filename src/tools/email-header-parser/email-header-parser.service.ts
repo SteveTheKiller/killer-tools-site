@@ -160,7 +160,8 @@ function parseAuthResults(lines: string[]): AuthResult[] {
   for (const header of authHeaders) {
     const protocols = ['spf', 'dkim', 'dmarc', 'arc'];
     for (const proto of protocols) {
-      const rx = new RegExp(`${proto}=([a-z]+)([^;]*)`, 'gi');
+      // Not inside another word: dmarc= ends in arc= too.
+      const rx = new RegExp(`(?<![\\w-])${proto}=([a-z]+)([^;]*)`, 'gi');
       let match;
       // eslint-disable-next-line no-cond-assign
       while ((match = rx.exec(header)) !== null) {

@@ -6,10 +6,12 @@ export function convertBase({ value, fromBase, toBase }: { value: string, fromBa
     .split('')
     .reverse()
     .reduce((carry: bigint, digit: string, index: number) => {
-      if (!fromRange.includes(digit)) {
+      // Up to base 36 a capital is the same digit. Above it, the capitals are digits 36 to 61.
+      const position = fromRange.indexOf(fromBase <= 36 && /[A-Z]/.test(digit) ? digit.toLowerCase() : digit);
+      if (position < 0) {
         throw new Error(`Invalid digit "${digit}" for base ${fromBase}.`);
       }
-      return (carry += BigInt(fromRange.indexOf(digit)) * BigInt(fromBase) ** BigInt(index));
+      return (carry += BigInt(position) * BigInt(fromBase) ** BigInt(index));
     }, 0n);
   let newValue = '';
   while (decValue > 0) {

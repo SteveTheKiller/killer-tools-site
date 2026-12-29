@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onClickOutside } from '@vueuse/core';
-import { buildDmarcRecord, buildSpfRecord } from './email-record-generator.service';
+import { buildDmarcRecord, buildSpfRecord, findInvalidIp } from './email-record-generator.service';
 
 const { t } = useI18n();
 
@@ -54,11 +54,14 @@ function toggleProvider(val: string) {
   }
 }
 
-const spfRecord = computed(() => buildSpfRecord({
-  providers: spfProviders.value,
-  customIps: spfCustomIps.value,
-  enforcement: spfEnforcement.value,
-}));
+const spfInvalidIp = computed(() => findInvalidIp(spfCustomIps.value));
+const spfRecord = computed(() => spfInvalidIp.value === undefined
+  ? buildSpfRecord({
+      providers: spfProviders.value,
+      customIps: spfCustomIps.value,
+      enforcement: spfEnforcement.value,
+    })
+  : '');
 
 const spfLookupCount = computed(() => spfProviders.value.length);
 
@@ -146,12 +149,15 @@ const dmarcRecord = computed(() => buildDmarcRecord({
         <span class="kt-terminal-bar-title">{{ t('tools.email-record-generator.ui.spfRecordTitle') }}</span>
       </div>
       <!-- Record output -->
-      <div class="erg-record-area" @click="copyValue(spfRecord)">
+      <div class="erg-record-area" @click="spfRecord && copyValue(spfRecord)">
         <div class="erg-record-meta">
           <span class="erg-record-label">&gt;_ {{ t('tools.email-record-generator.ui.spfRecordLocation') }} (@)</span>
-          <span class="erg-copy-hint">{{ copiedValue === spfRecord ? `✓ ${t('tools.email-record-generator.ui.copied')}` : t('tools.email-record-generator.ui.clickToCopy') }}</span>
+          <span v-if="spfRecord" class="erg-copy-hint">{{ copiedValue === spfRecord ? `✓ ${t('tools.email-record-generator.ui.copied')}` : t('tools.email-record-generator.ui.clickToCopy') }}</span>
         </div>
-        <pre class="erg-record-text">{{ spfRecord }}</pre>
+        <pre v-if="spfRecord" class="erg-record-text">{{ spfRecord }}</pre>
+        <ErrorText v-else>
+          {{ spfInvalidIp }}: {{ t('tools.ipv4-subnet-calculator.ui.invalidAddress') }}
+        </ErrorText>
         <div v-if="spfLookupCount > 8" class="erg-warn">
           ⚠ {{ t('tools.email-record-generator.ui.lookupWarning', { count: spfLookupCount }) }}
         </div>

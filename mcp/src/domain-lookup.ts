@@ -34,6 +34,8 @@ async function boundedJson(response: Response, maxBytes: number): Promise<unknow
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
+class UnknownDomainError extends Error {}
+
 async function fetchRdap(name: string): Promise<unknown> {
   if (!bootstrap || Date.now() >= bootstrapExpires) {
     const registry = await boundedJson(await fetch('https://data.iana.org/rdap/dns.json', {
@@ -71,6 +73,9 @@ async function fetchRdap(name: string): Promise<unknown> {
     redirect: 'manual',
     signal: AbortSignal.timeout(10_000),
   });
+  if (response.status === 404) {
+    throw new UnknownDomainError(`The registry has no record of ${name}. It isn't registered, or the name is misspelled.`);
+  }
   return boundedJson(response, 131_072);
 }
 
@@ -129,8 +134,9 @@ export function registerDomainLookup(server: McpServer) {
       };
       return { content: [{ type: 'text' as const, text: JSON.stringify(result) }] };
     }
-    catch {
-      return { content: [{ type: 'text' as const, text: 'RDAP lookup is unavailable for this domain' }], isError: true };
+    catch (error) {
+      const text = error instanceof UnknownDomainError ? error.message : 'RDAP lookup is unavailable for this domain';
+      return { content: [{ type: 'text' as const, text }], isError: true };
     }
   });
 }

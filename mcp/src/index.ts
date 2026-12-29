@@ -1,7 +1,6 @@
 import { McpServer } from '@modelcontextprotocol/server';
 import { createMcpHandler } from 'agents/mcp/server';
 import { Netmask } from 'netmask';
-import { UAParser } from 'ua-parser-js';
 import { z } from 'zod';
 import { convertCase } from '../../src/tools/case-converter/case-converter.models';
 import { convertBase } from '../../src/tools/integer-base-converter/integer-base-converter.model';
@@ -27,6 +26,7 @@ import {
   convertRankineToKelvin,
   convertReaumurToKelvin,
   convertRomerToKelvin,
+  roundTemperature,
 } from '../../src/tools/temperature-converter/temperature-converter.models';
 import { getTextStatistics } from '../../src/tools/text-statistics/text-statistics.service';
 import { convertAsciiBinaryToText, convertTextToAsciiBinary } from '../../src/tools/text-to-binary/text-to-binary.models';
@@ -61,6 +61,7 @@ import { registerSimpleTools } from './simple-tools';
 import { registerStructuredText } from './structured-text';
 import { registerTextDiff } from './text-diff';
 import { registerTextFormatters } from './text-formatters';
+import { parseUserAgent } from './user-agent';
 import privacyPage from '../legal/privacy.html';
 import termsPage from '../legal/terms.html';
 
@@ -249,10 +250,7 @@ export function createServer(name = 'KillerTools MCP') {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Parse a user agent string using the KillerTools User Agent Parser.',
     inputSchema: { userAgent: z.string().trim().min(1).max(1024) },
-  }, async ({ userAgent }) => {
-    const parsed = UAParser(userAgent);
-    return result({ browser: parsed.browser, engine: parsed.engine, os: parsed.os, device: parsed.device, cpu: parsed.cpu });
-  });
+  }, async ({ userAgent }) => result(parseUserAgent(userAgent)));
 
   server.registerTool('convert_integer_base', {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
@@ -387,7 +385,7 @@ export function createServer(name = 'KillerTools MCP') {
     const kelvin = temperatureConversions[scale].toKelvin(value);
     const conversions = Object.fromEntries(temperatureScales.map(target => [
       target,
-      target === scale ? value : Math.floor(temperatureConversions[target].fromKelvin(kelvin) * 100) / 100,
+      target === scale ? value : roundTemperature(temperatureConversions[target].fromKelvin(kelvin)),
     ]));
     return result(conversions);
   });

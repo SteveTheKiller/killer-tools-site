@@ -1,7 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { getCharsetLength } from './password-strength-analyser.service';
+import { getCharsetLength, getPasswordCrackTimeEstimation } from './password-strength-analyser.service';
 
 describe('password-strength-analyser-and-crack-time-estimation', () => {
+  describe('getPasswordCrackTimeEstimation', () => {
+    it.each(['Secret123!', 'P@ssw0rd123!', 'password', 'Password1', 'Welcome2026!', 'Qwerty123', '12345678901234567890', 'aaaaaaaaaaaaaaaaaaaa', 'abcdefghijklmnop', 'Adm1n!!', 'letmein'])('the well-known password %s is weak', (password) => {
+      const { score, crackDurationFormatted } = getPasswordCrackTimeEstimation({ password });
+      expect(score).toBeLessThan(0.25);
+      expect(crackDurationFormatted).toBe('Instantly');
+    });
+
+    it.each(['correct horse battery staple', 'xK9#mQ2$vL7!', 'Secret-garden-lamp-47', '9f86d081884c7d65'])('the password %s keeps its full strength', (password) => {
+      expect(getPasswordCrackTimeEstimation({ password }).entropy).toBe(Math.log2(getCharsetLength({ password })) * password.length);
+    });
+
+    it('an empty password has no strength', () => {
+      expect(getPasswordCrackTimeEstimation({ password: '' }).entropy).toBe(0);
+    });
+  });
+
   describe('getCharsetLength', () => {
     describe('computes the charset length of a given password', () => {
       it('the charset length is 26 when the password is only lowercase characters', () => {

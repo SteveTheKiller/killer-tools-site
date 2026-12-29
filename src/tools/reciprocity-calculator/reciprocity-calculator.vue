@@ -3,6 +3,7 @@ import type { FilmStock } from './reciprocity.data';
 import KtSelect from '@/components/KtSelect.vue';
 import { useDataI18n } from '@/composable/dataI18n';
 import { filmStocks } from './reciprocity.data';
+import { calculateReciprocity } from './reciprocity.service';
 
 const { t } = useI18n();
 const tr = useDataI18n(import.meta.glob('./locales/*.json'));
@@ -47,10 +48,7 @@ const result = computed(() => {
     return null;
   }
 
-  const noFailure = stock.noFailureUpTo != null && t <= stock.noFailureUpTo;
-  const adjusted = noFailure ? t : t ** stock.exponent;
-  const stops = noFailure ? 0 : Math.log2(adjusted / t);
-
+  const { adjustedSeconds: adjusted, extraStops: stops, noFailure } = calculateReciprocity(stock, t);
   return { adjusted, stops, noFailure };
 });
 

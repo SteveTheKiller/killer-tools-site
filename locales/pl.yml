@@ -1748,7 +1748,7 @@ tools:
           description: Przełączaj się między tenantami Microsoft 365 w PowerShell bez ryzyka wysłania poleceń do niewłaściwego. KillerPivot wyłącza auth broker, aby wymusić prawdziwe okno logowania, a następnie sprawdza, do którego tenanta sesja rzeczywiście trafiła, i weryfikuje to, zanim czegokolwiek dotkniesz. Zapisz swoje tenanty raz, a potem przełączaj się między nimi po nazwie, z wbudowaną weryfikacją tożsamości.
           requirements: PowerShell 5.1 & 7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (dla -Graph)
         KillerScripts:
-          description: Każde narzędzie z repo killer-scripts, dostępne jako polecenie w dowolnej sesji PowerShell. Każdy skrypt jest pobierany bezpośrednio z GitHub w chwili uruchomienia, więc zawsze masz aktualną wersję, a lokalny cache działa jako rezerwa offline. Wszystkie 19 narzędzi ma własne polecenie i krótki alias, więc wpisanie urt uruchamia Universal Rename Tool.
+          description: Każde narzędzie z repo killer-scripts, dostępne jako polecenie w dowolnej sesji PowerShell. Każdy skrypt jest pobierany bezpośrednio z GitHub w chwili uruchomienia, więc zawsze masz aktualną wersję, a lokalny cache działa jako rezerwa offline. Każde narzędzie ma własne polecenie i krótki alias, więc wpisanie urt uruchamia Universal Rename Tool.
           requirements: PowerShell 5.1 & 7 · Dostęp do internetu potrzebny do pobrania aktualnego skryptu (kopie z cache działają offline)
   killer-notes:
     title: KillerNotes

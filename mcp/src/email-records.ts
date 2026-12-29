@@ -1,7 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server';
-import { Netmask } from 'netmask';
 import { z } from 'zod';
-import { buildDmarcRecord, buildSpfRecord } from '../../src/tools/email-record-generator/email-record-generator.service';
+import { buildDmarcRecord, buildSpfRecord, isIpOrRange } from '../../src/tools/email-record-generator/email-record-generator.service';
 
 const providers = [
   'include:spf.protection.outlook.com',
@@ -14,40 +13,12 @@ const providers = [
   'include:spf.mtasv.net',
   'include:_spf.protonmail.ch',
   'include:spf.messagingengine.com',
-  'include:hubspot.com',
+  'include:_spf.hubspot.com',
   'include:mail.zendesk.com',
   'include:email.freshdesk.com',
   'include:_spf.salesforce.com',
   'include:_netblocks.mimecast.com',
 ] as const;
-
-function validIpOrRange(value: string): boolean {
-  const [address, prefix, extra] = value.split('/');
-  if (extra !== undefined) {
-    return false;
-  }
-  if (address.includes(':')) {
-    if (prefix !== undefined && (!/^\d{1,3}$/.test(prefix) || Number(prefix) > 128)) {
-      return false;
-    }
-    try {
-      return new URL(`http://[${address}]/`).hostname.length > 0;
-    }
-    catch {
-      return false;
-    }
-  }
-  if (prefix !== undefined && (!/^\d{1,2}$/.test(prefix) || Number(prefix) > 32)) {
-    return false;
-  }
-  try {
-    const network = new Netmask(prefix === undefined ? address : `${address}/${prefix}`);
-    return network.base.length > 0;
-  }
-  catch {
-    return false;
-  }
-}
 
 function result(record: string) {
   return { content: [{ type: 'text' as const, text: JSON.stringify({ record }) }] };
@@ -63,7 +34,7 @@ export function registerEmailRecords(server: McpServer) {
       enforcement: z.enum(['-all', '~all', '?all']).default('-all'),
     },
   }, async ({ providers: selected, ipAddresses, enforcement }) => {
-    if (ipAddresses.some(ip => !validIpOrRange(ip))) {
+    if (ipAddresses.some(ip => !isIpOrRange(ip))) {
       return { content: [{ type: 'text' as const, text: 'Invalid IP address or range' }], isError: true };
     }
     return result(buildSpfRecord({

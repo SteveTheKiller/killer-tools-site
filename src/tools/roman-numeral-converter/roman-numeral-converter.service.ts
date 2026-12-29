@@ -33,7 +33,8 @@ export function arabicToRoman(num: number) {
 const ROMAN_NUMBER_REGEX = /^M{0,3}(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})$/;
 
 export function isValidRomanNumber(romanNumber: string) {
-  return ROMAN_NUMBER_REGEX.test(romanNumber);
+  const roman = romanNumber.trim().toUpperCase();
+  return roman !== '' && ROMAN_NUMBER_REGEX.test(roman);
 }
 
 export function romanToArabic(s: string) {
@@ -41,5 +42,5 @@ export function romanToArabic(s: string) {
     return null;
   }
   const map: { [key: string]: number } = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
-  return [...s].reduce((r, c, i, s) => (map[s[i + 1]] > map[c] ? r - map[c] : r + map[c]), 0);
+  return [...s.trim().toUpperCase()].reduce((r, c, i, s) => (map[s[i + 1]] > map[c] ? r - map[c] : r + map[c]), 0);
 }

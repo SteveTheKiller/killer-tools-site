@@ -1748,7 +1748,7 @@ tools:
           description: מעבר בין דיירים (tenants) של Microsoft 365 ב-PowerShell בלי לשלוח פקודות לדייר הלא נכון. KillerPivot משבית את ה-auth broker כדי לאלץ בקשת התחברות אמיתית, ואז שואל את הסשן באיזה דייר הוא נחת בפועל ומאמת זאת לפני שנוגעים בכל דבר. שמרו את הדיירים פעם אחת, ואז עברו ביניהם לפי שם עם אימות זהות מובנה.
           requirements: PowerShell 5.1 ו-7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (עבור -Graph)
         KillerScripts:
-          description: כל כלי במאגר killer-scripts, זמין כפקודה בכל סשן PowerShell. כל סקריפט נמשך טרי מ-GitHub ברגע שמריצים אותו, כך שתמיד יש לכם את הגרסה העדכנית, עם מטמון מקומי כגיבוי לעבודה לא מקוונת. כל 19 הכלים מקבלים פקודה משלהם וכינוי קצר, כך שהקלדת urt מריצה את Universal Rename Tool.
+          description: כל כלי במאגר killer-scripts, זמין כפקודה בכל סשן PowerShell. כל סקריפט נמשך טרי מ-GitHub ברגע שמריצים אותו, כך שתמיד יש לכם את הגרסה העדכנית, עם מטמון מקומי כגיבוי לעבודה לא מקוונת. לכל כלי יש פקודה משלו וכינוי קצר, כך שהקלדת urt מריצה את Universal Rename Tool.
           requirements: PowerShell 5.1 ו-7 · גישה לאינטרנט לשליפת הסקריפט הנוכחי (עותקים במטמון רצים גם לא מקוונים)
   killer-notes:
     title: KillerNotes

@@ -19,8 +19,9 @@ export function registerMetaTags(server: McpServer) {
     }
     const sections = [website, image, twitter, ...(ogSchemas[type] ? [ogSchemas[type]] : [])];
     const allowed = new Set(sections.flatMap(section => section.elements.map(element => element.key)));
-    if (Object.keys(fields).some(key => !allowed.has(key))) {
-      return { content: [{ type: 'text' as const, text: 'Unknown metadata field for selected page type' }], isError: true };
+    const unknown = Object.keys(fields).find(key => !allowed.has(key));
+    if (unknown !== undefined) {
+      return { content: [{ type: 'text' as const, text: `Unknown metadata field "${unknown}" for the page type ${type}. It takes ${[...allowed].join(', ')}.` }], isError: true };
     }
     const metadata = { type, 'twitter:card': 'summary_large_image', ...fields };
     const twitterMeta = Object.fromEntries(Object.entries(metadata)

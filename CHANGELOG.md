@@ -30,6 +30,12 @@ All notable changes to this project will be documented in this file. See [standa
 - MAC Address Lookup uses the current IEEE registry.
 - TOML Converter writes dates and times as the TOML has them, keeping the time zone offset, and accepts them without an offset in arrays, inline tables and before another line. It also accepts comments in files with Windows line endings.
 - YAML Prettify and the JSON and TOML converters write YAML that keeps multi-line text starting with spaces or tabs unchanged, and YAML Prettify offers indent sizes 2 to 9.
+- Password Strength Analyser rates well-known passwords and rows of keys as weak, whatever is added to them.
+- Reciprocity Calculator never shortens an exposure below one second.
+- Email Record Generator refuses invalid IP addresses, and Email Header Parser shows an ARC result only where there is one.
+- HTML Entities decodes every named and numbered entity, and JSON to CSV keeps nested values as JSON.
+- Base Converter and Roman Numeral Converter take capitals and small letters, and Temperature Converter rounds to the nearest hundredth.
+- Text to NATO Alphabet spells digits, Text Statistics counts an emoji as one character, and Case Converter keeps vowel signs.
 
 ### Interface
 
@@ -53,6 +59,8 @@ All notable changes to this project will be documented in this file. See [standa
 - The local MCP server reads QR codes from PNG, JPEG and BMP files, including progressive JPEG photos, with the same decoder and link checks as QR Code Reader, so every website tool has an MCP operation again.
 - Added a Microsoft Store button under the KillerMCP download button.
 - The KillerMCP install card runs across the page above the other cards, with the download on the left and the setup steps on the right. On phones the GitHub link sits above the heading instead of over it.
+- The hosted server's CVE search returns the newest CVEs with their CVSS 2 severity, and its domain lookup says when a domain isn't registered.
+- The hosted server recognizes curl, Wget, PowerShell and python-requests, lists removed lines before added ones, names unknown metadata fields, and uses HubSpot's current SPF include.
 
 ### Localization
 

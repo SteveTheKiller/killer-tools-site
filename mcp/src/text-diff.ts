@@ -13,22 +13,25 @@ function lineDiff(left: string[], right: string[]): DiffLine[] {
       lengths[i][j] = left[i] === right[j] ? lengths[i + 1][j + 1] + 1 : Math.max(lengths[i + 1][j], lengths[i][j + 1]);
     }
   }
+  // Each change shows what went before what came, as diffs do.
   const lines: DiffLine[] = [];
+  let added: DiffLine[] = [];
   let i = 0;
   let j = 0;
   while (i < left.length || j < right.length) {
     if (i < left.length && j < right.length && left[i] === right[j]) {
-      lines.push({ kind: 'context', text: left[i++] });
+      lines.push(...added, { kind: 'context', text: left[i++] });
+      added = [];
       j++;
     }
     else if (j < right.length && (i === left.length || lengths[i][j + 1] >= lengths[i + 1][j])) {
-      lines.push({ kind: 'add', text: right[j++] });
+      added.push({ kind: 'add', text: right[j++] });
     }
     else {
       lines.push({ kind: 'remove', text: left[i++] });
     }
   }
-  return lines;
+  return [...lines, ...added];
 }
 
 export function registerTextDiff(server: McpServer) {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { escape, unescape } from 'lodash';
+import { escape } from 'lodash';
+import { unescapeHtmlEntities } from './html-entities.service';
 
 const { t } = useI18n();
 
@@ -7,7 +8,7 @@ const escapeInput = ref('<a href="https://killertools.net">Killer Tools & Utilit
 const escapeOutput = computed(() => escape(escapeInput.value));
 
 const unescapeInput = ref('&lt;a href=&quot;https://killertools.net&quot;&gt;Killer Tools &amp; Utilities&lt;/a&gt;');
-const unescapeOutput = computed(() => unescape(unescapeInput.value));
+const unescapeOutput = computed(() => unescapeHtmlEntities(unescapeInput.value));
 
 const copiedEscape = ref(false);
 const copiedUnescape = ref(false);

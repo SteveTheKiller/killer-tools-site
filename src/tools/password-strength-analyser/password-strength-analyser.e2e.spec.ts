@@ -10,7 +10,7 @@ test.describe('Tool - Password strength analyser', () => {
   });
 
   test('Computes the brute force attack time of a password', async ({ page }) => {
-    await page.getByTestId('password-input').fill('ABCabc123!@#');
+    await page.getByTestId('password-input').fill('Kv7#Lq2$wZ9!');
 
     const crackDuration = await page.getByTestId('crack-duration').textContent();
 

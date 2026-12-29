@@ -12,7 +12,16 @@ import {
   trainCase,
 } from 'change-case';
 
-const baseConfig = { stripRegexp: /\P{L}+/gu } as any;
+// Letters, their vowel signs and digits make up the words, everything else stands between them.
+function split(input: string) {
+  return input
+    .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
+    .replace(/(\p{Ll}|\p{N})(\p{Lu})/gu, '$1 $2')
+    .split(/[^\p{L}\p{M}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+const baseConfig = { split };
 
 export function convertCase(input: string) {
   return [

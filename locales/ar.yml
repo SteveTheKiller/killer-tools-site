@@ -1749,7 +1749,7 @@ tools:
           description: بدّل بين مستأجري Microsoft 365 في PowerShell دون إرسال الأوامر إلى المستأجر الخطأ. يعطّل KillerPivot وسيط المصادقة ليفرض ظهور مطالبة تسجيل دخول حقيقية، ثم يسأل الجلسة عن المستأجر الذي دخلت إليه فعلًا ويتحقق منه قبل أن تلمس أي شيء. احفظ مستأجريك مرة واحدة، ثم انتقل بينهم بالاسم مع تحقق مدمج من الهوية.
           requirements: PowerShell 5.1 & 7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (لـ -Graph)
         KillerScripts:
-          description: كل أداة في مستودع killer-scripts، متاحة كأمر في أي جلسة PowerShell. يُسحب كل سكربت حديثًا من GitHub لحظة تشغيله، فتكون دائمًا على الإصدار الحالي، مع نسخة محلية مخزنة مؤقتًا للعمل دون اتصال. تحصل جميع الأدوات التسع عشرة على أمر خاص بها واسم مستعار قصير، فكتابة urt تشغّل Universal Rename Tool.
+          description: كل أداة في مستودع killer-scripts، متاحة كأمر في أي جلسة PowerShell. يُسحب كل سكربت حديثًا من GitHub لحظة تشغيله، فتكون دائمًا على الإصدار الحالي، مع نسخة محلية مخزنة مؤقتًا للعمل دون اتصال. لكل أداة أمر خاص بها واسم مستعار قصير، فكتابة urt تشغّل Universal Rename Tool.
           requirements: PowerShell 5.1 & 7 · وصول إلى الإنترنت لجلب السكربت الحالي (تعمل النسخ المخزنة مؤقتًا دون اتصال)
   killer-notes:
     title: KillerNotes
