@@ -53,8 +53,8 @@ function toggle() {
         <source :src="`/brand/killersetup-film-${look}.webm?v=2`" type="video/webm">
         <source :src="`/brand/killersetup-film-${look}.mp4?v=2`" type="video/mp4" @error="failed = true">
       </video>
-      <button type="button" :aria-label="t(playing ? 'pages.setup.filmPause' : 'pages.setup.filmPlay')" @click="toggle">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4.5v15l12.5-7.5z'" /></svg>
+      <button type="button" :class="{ playing, starting: wanted && !started }" :aria-label="t(playing ? 'pages.setup.filmPause' : 'pages.setup.filmPlay')" @click="toggle">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path :d="playing ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4.5v15l12.5-7.5z'" /></svg></span>
       </button>
     </template>
   </div>
@@ -69,9 +69,18 @@ function toggle() {
    the letters break up. */
 .setup-film video { object-fit: fill; opacity: 0; transition: opacity .4s; }
 .setup-film video.started { opacity: 1; }
-/* Small, in the empty left column of the window, clear of its buttons and text. */
-.setup-film button { position: absolute; top: 46%; left: 2.2%; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: rgba(0, 0, 0, .62); color: #fff; cursor: pointer; }
-.setup-film button:hover { border-color: var(--kt-accent); }
+/* The whole film is the button. Its symbol stands in the middle, and while the film plays it's seen only with the
+   mouse over it or with the keyboard on it. A touch screen has no mouse, so there a tap brings it with the pause. */
+.setup-film button { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; }
 .setup-film button:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
-.setup-film svg { width: 18px; height: 18px; fill: currentColor; }
+.setup-film span { display: grid; place-items: center; width: calc(56px / var(--ui-scale)); aspect-ratio: 1; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: rgba(0, 0, 0, .62); transition: opacity .2s; }
+.setup-film svg { width: 48%; height: auto; fill: currentColor; }
+.setup-film .playing span { opacity: 0; }
+.setup-film .playing:focus-visible span { opacity: 1; }
+@media (hover: hover) {
+  .setup-film .playing:hover span { opacity: 1; }
+}
+/* The film is about to play by itself, so the symbol comes only if the browser doesn't let it. */
+.setup-film .starting:not(.playing) span { animation: setup-film-symbol .2s 3s backwards; }
+@keyframes setup-film-symbol { from { opacity: 0; } }
 </style>

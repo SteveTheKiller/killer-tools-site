@@ -77,6 +77,19 @@ describe('setup film', () => {
     expect(frame.find('button').attributes('aria-label')).toBe('pages.setup.filmPause');
   });
 
+  it('hides its symbol while the film starts and plays, and shows it when paused', async () => {
+    const frame = await openInView();
+    const button = frame.find('button');
+    expect(button.classes()).toEqual(['starting']);
+    await frame.find('video').trigger('playing');
+    expect(button.classes()).toEqual(['playing']);
+    await button.trigger('click');
+    await frame.find('video').trigger('pause');
+    expect(button.classes()).toEqual([]);
+
+    expect((await openInView()).find('button').classes()).toEqual([]);
+  });
+
   it('stays a still picture when the film is missing', async () => {
     const frame = await openInView();
     await frame.findAll('source')[1].trigger('error');
