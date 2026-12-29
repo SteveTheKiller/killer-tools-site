@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
@@ -24,6 +26,7 @@ import { withFirstLook } from './src/first-look';
 
 const baseUrl = process.env.BASE_URL ?? '/';
 vueCompiler.registerTS(() => typescript6);
+const swPagesVersion = createHash('sha256').update(readFileSync(resolve(import.meta.dirname, 'public/sw-pages.js'))).digest('hex').slice(0, 8);
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -163,14 +166,39 @@ export default defineConfig({
       registerType: 'autoUpdate',
       strategies: 'generateSW',
       workbox: {
-        navigateFallback: '/index.html',
-        // /store/ and /api/ belong to Workers on this zone; the app shell must never answer them.
-        // The pages below /setup/ forward to a download, and a cached copy could forward to an old address.
-        navigateFallbackDenylist: [/^\/store\//, /^\/api\//, /^\/setup\/./],
+        // Which page a visitor gets is decided there, so the worker's own fallback stays off.
+        importScripts: [`/sw-pages.js?v=${swPagesVersion}`],
+        navigateFallback: null as unknown as undefined,
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        globIgnores: ['**/*.wasm', '**/ort-*', 'setup/**'],
+        // A new worker takes over only when all of this is downloaded, so it's just what every page needs.
+        globPatterns: ['index.html', 'privacy/index.html', 'assets/index-*.{js,css}'],
+        // Everything else is saved when it's used.
+        runtimeCaching: [
+          {
+            // The names of these files change with their content.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/(?:assets|qr-reader-runtime\/[0-9a-f]{64})\//.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'kt-assets',
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 400, maxAgeSeconds: 90 * 24 * 60 * 60, purgeOnQuotaError: true },
+            },
+          },
+          {
+            // A film is loaded in pieces, which can't be saved.
+            urlPattern: ({ url, sameOrigin, request }) => sameOrigin && !request.headers.has('range')
+              && (/^\/(?:brand|figlet-fonts|qr-reader-runtime)\/(?!.*\.(?:mp4|webm)$)/.test(url.pathname) || /^\/[^/]+\.(?:png|ico|svg|jpg|js|webmanifest)$/.test(url.pathname)),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'kt-files',
+              cacheableResponse: { statuses: [200] },
+              expiration: { maxEntries: 300, purgeOnQuotaError: true },
+            },
+          },
+        ],
       },
+      includeManifestIcons: false,
       manifest: {
         name: 'Killer Tools',
         description: 'A collection of handy tools for developers and IT pros.',

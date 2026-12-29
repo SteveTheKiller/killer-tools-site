@@ -9,16 +9,17 @@ import App from './App.vue';
 import { i18nPlugin } from './plugins/i18n.plugin';
 import { naive } from './plugins/naive.plugin';
 import router from './router';
+import { keepForOffline } from './utils/keepForOffline';
 import { followNewBuild } from './utils/newBuild';
 import 'virtual:uno.css';
 import '@/assets/kt-terminal.css';
 import '@/assets/kt-trash-polka.css';
 
-// The service worker precaches the app shell, so a returning visitor keeps the
-// previous build until the worker notices a new one. Browsers only look on a
-// full navigation, which a phone resuming a tab never does, so also check when
-// the tab comes back into view and once an hour. autoUpdate then swaps in the
-// new build, and followNewBuild decides when the page moves to it.
+// Pages come from the server first (public/sw-pages.js), but an open tab keeps
+// its build until the worker notices a new one. Browsers only look on a full
+// navigation, which a phone resuming a tab never does, so also check when the
+// tab comes back into view and once an hour. autoUpdate then swaps in the new
+// build, and followNewBuild decides when the page moves to it.
 const newBuild = followNewBuild(router);
 
 // The browser can start on the new worker before registerSW listens for it, and
@@ -26,6 +27,9 @@ const newBuild = followNewBuild(router);
 // shows. On a first visit there's no old worker, so that isn't a new build.
 if (navigator.serviceWorker?.controller) {
   navigator.serviceWorker.addEventListener('controllerchange', () => newBuild.ready());
+}
+else {
+  navigator.serviceWorker?.addEventListener('controllerchange', keepForOffline, { once: true });
 }
 
 registerSW({

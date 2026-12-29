@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory, START_LOCATION } from 'vue-router';
 import { config } from './config';
 import { layouts } from './layouts/index';
 import NotFound from './pages/404.page.vue';
@@ -21,9 +21,23 @@ const toolsRedirectRoutes = tools
 // Failed dynamic imports strand the router on the old page: corrupted browser
 // cache in dev (ERR_CACHE_READ_FAILURE on 304s) or stale hashed chunks on the
 // live site after a deploy. A full page load at the target URL recovers both.
-let lastChunkReload = 0;
+// The time is kept for the tab: the reload itself would forget it, and a page
+// that was never opened before and is offline would then reload forever.
+const chunkReloadKey = 'kt-chunk-reload';
+function mayReloadForChunk(): boolean {
+  try {
+    if (!navigator.onLine || Date.now() - Number(sessionStorage.getItem(chunkReloadKey)) <= 10_000) {
+      return false;
+    }
+    sessionStorage.setItem(chunkReloadKey, String(Date.now()));
+    return true;
+  }
+  catch {
+    return false;
+  }
+}
 function isChunkError(err: unknown): boolean {
-  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module/i
+  return /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload CSS/i
     .test(String((err as Error)?.message ?? err));
 }
 
@@ -63,10 +77,16 @@ const router = createRouter({
 });
 
 router.onError((error, to) => {
+  if (!isChunkError(error)) {
+    return;
+  }
   // Throttle: never loop reloads if the target chunk is genuinely gone
-  if (isChunkError(error) && Date.now() - lastChunkReload > 10_000) {
-    lastChunkReload = Date.now();
+  if (mayReloadForChunk()) {
     window.location.assign(to.fullPath);
+  }
+  // Nothing is on the screen yet, and the front page always works.
+  else if (router.currentRoute.value === START_LOCATION) {
+    router.replace('/');
   }
 });
 
