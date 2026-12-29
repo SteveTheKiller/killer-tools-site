@@ -370,10 +370,10 @@ html:not(.dark) .home-all-tools {
 
 .home-sort-btn.home-sort-btn-active {
   z-index: 2;
-  background: var(--kt-accent-sel);
+  background: var(--kt-selection);
   border-color: var(--kt-accent);
-  color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  color: var(--kt-selection-text);
+  text-shadow: var(--kt-selection-shadow);
 }
 
 /* Light: the inactive look comes from the systemic light *-btn rule in kt-terminal.css,

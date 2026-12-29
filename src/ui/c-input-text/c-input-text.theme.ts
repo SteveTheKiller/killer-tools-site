@@ -10,11 +10,11 @@ export const { useTheme } = defineThemes({
     },
   },
   light: {
-    backgroundColor: '#c8c8c8',
-    borderColor: '#adadad',
+    backgroundColor: '#f2f2f2',
+    borderColor: '#a8a8a8',
 
     focus: {
-      backgroundColor: '#c4c4c4',
+      backgroundColor: '#f2f2f2',
     },
   },
 });

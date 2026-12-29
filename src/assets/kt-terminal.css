@@ -95,13 +95,13 @@ html:not(.dark) .k-terminal-bar *    { color: var(--kt-accent); }
 html:not(.dark) .k-terminal-bar-title { color: var(--kt-accent); }
 html:not(.dark) .k-section-label     { color: rgba(0, 0, 0, 0.55); }
 html:not(.dark) .k-status-label      { color: var(--kt-accent); }
-html:not(.dark) .cs-panel            { background: #d0d0d0 !important; border-color: rgba(0, 0, 0, 0.15) !important; }
+html:not(.dark) .cs-panel            { background: var(--kt-panel) !important; border-color: rgba(0, 0, 0, 0.15) !important; }
 html:not(.dark) .cs-card             { border-color: rgba(0, 0, 0, 0.15) !important; }
 html:not(.dark) .cs-card:hover       { border-color: rgba(var(--kt-accent-rgb),0.5) !important; }
 html:not(.dark) .cs-card-hosts       { color: rgba(0, 0, 0, 0.55); }
 html:not(.dark) .cs-card-mask        { color: rgba(0, 0, 0, 0.50); }
-html:not(.dark) .range-bar-wrap      { background: #d0d0d0 !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; }
-html:not(.dark) .viz-wrap            { background: #d0d0d0 !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; }
+html:not(.dark) .range-bar-wrap      { background: var(--kt-panel) !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; }
+html:not(.dark) .viz-wrap            { background: var(--kt-panel) !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; }
 html:not(.dark) .viz-legend          { color: rgba(0, 0, 0, 0.55); }
 html:not(.dark) .bit-dot             { color: rgba(0, 0, 0, 0.30); }
 html:not(.dark) .slider-label        { color: rgba(0, 0, 0, 0.50); }
@@ -161,7 +161,7 @@ html:not(.dark) [class*="-dangerous-btn-active"] {
    The [class*="-textarea"] and [class*="-input"] rules use [0,2,1] specificity
    to beat scoped `!important` rules at [0,2,0] specificity.                ── */
 html:not(.dark) input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]) {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   color: rgba(0, 0, 0, 0.85) !important;
   border-color: rgba(0, 0, 0, 0.20) !important;
 }
@@ -169,7 +169,7 @@ html:not(.dark) input:not([type="color"]):not([type="checkbox"]):not([type="radi
   color: rgba(0, 0, 0, 0.32) !important;
 }
 html:not(.dark) textarea {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   color: rgba(0, 0, 0, 0.85) !important;
   border-color: rgba(0, 0, 0, 0.20) !important;
 }
@@ -178,7 +178,7 @@ html:not(.dark) textarea::placeholder {
 }
 /* Higher-specificity textarea class override: beats scoped !important at [0,2,0] */
 html:not(.dark) [class*="-textarea"] {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   color: rgba(0, 0, 0, 0.85) !important;
   border-color: rgba(0, 0, 0, 0.20) !important;
 }
@@ -187,18 +187,18 @@ html:not(.dark) [class*="-textarea"]:focus        { border-color: rgba(var(--kt-
 
 /* Higher-specificity input class override: beats scoped !important at [0,2,0] */
 html:not(.dark) [class*="-input"]:not([class*="-input-text"]):not([class*="-input-row"]):not([class*="-input-box"]):not([class*="-input-error"]):not([class*="-input-area"]):not([class*="-input-panel"]):not([class*="-input-wrap"]) {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   color: rgba(0, 0, 0, 0.85) !important;
   border-color: rgba(0, 0, 0, 0.20) !important;
 }
 html:not(.dark) [class*="-input"]:not([class*="-input-text"])::placeholder { color: rgba(0, 0, 0, 0.32) !important; }
 
 html:not(.dark) [class*="-input-box"] {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   border-color: rgba(var(--kt-accent-rgb),0.35) !important;
 }
 html:not(.dark) select {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   color: rgba(0, 0, 0, 0.85) !important;
   border-color: rgba(0, 0, 0, 0.20) !important;
 }
@@ -256,7 +256,7 @@ html.light[data-kt-theme]:not(.dark) :is(.tc-new, .mcp-action:hover, .dc-timer-p
 /* ── Systemic: floating dropdown menus (*-dd-menu and *-dropdown-menu) ──────
    Covers .erg-dd-menu, .sq-dropdown-menu, .mg-dropdown-menu, etc.         ── */
 html:not(.dark) [class*="-dd-menu"],
-html:not(.dark) [class*="-dropdown-menu"]         { background: #d4d4d4 !important; border-color: rgba(var(--kt-accent-rgb),0.45) !important; box-shadow: 0 6px 24px rgba(0,0,0,0.18) !important; }
+html:not(.dark) [class*="-dropdown-menu"]         { background: var(--kt-modal) !important; border-color: rgba(var(--kt-accent-rgb),0.45) !important; box-shadow: 0 6px 24px rgba(0,0,0,0.18) !important; }
 html:not(.dark) [class*="-dd-option"],
 html:not(.dark) [class*="-dropdown-item"]         { color: rgba(0, 0, 0, 0.65) !important; border-color: rgba(0, 0, 0, 0.07) !important; background: transparent !important; }
 html:not(.dark) [class*="-dd-option"]:hover,
@@ -268,7 +268,7 @@ html:not(.dark) [class*="-dropdown-item-active"]  { color: var(--kt-accent) !imp
    Covers .sq-dropdown-trigger, .mg-dropdown-trigger, etc.
    Note: also caught by *-btn but these have non-standard background #0f0f11. ── */
 html:not(.dark) [class*="-dropdown-trigger"] {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   border-color: rgba(0, 0, 0, 0.18) !important;
   color: rgba(0, 0, 0, 0.75) !important;
 }
@@ -294,7 +294,7 @@ html:not(.dark) [class*="-panel-header"] {
 
 /* stepper container rows (e.g. rsa-input-row) that aren't named *-stepper */
 html:not(.dark) [class*="-input-row"] {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   border-color: rgba(0, 0, 0, 0.18) !important;
 }
 
@@ -321,14 +321,14 @@ html:not(.dark) [class*="-toggle"]:not([class*="-group"]):not([class*="-on"]):no
 /* ── Systemic: output boxes (*-output) ───────────────────────────────────────
    Catches .uu-output, etc. Excludes -text and -wrap variants.               ── */
 html:not(.dark) [class*="-output"]:not([class*="-text"]):not([class*="-wrap"]):not([class*="-panel"]):not([class*="-block"]) {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   border-color: rgba(0, 0, 0, 0.18) !important;
 }
 
 /* ── Systemic: stepper containers (*-stepper) ────────────────────────────────
    Covers .sq-stepper, .yv-stepper, .xf-stepper, .sp-stepper, etc.        ── */
 html:not(.dark) [class*="-stepper"] {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   border-color: rgba(0, 0, 0, 0.18) !important;
 }
 html:not(.dark) [class*="-step-btn"] {

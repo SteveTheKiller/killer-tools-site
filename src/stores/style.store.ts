@@ -4,7 +4,7 @@ import { useMediaQuery, useStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { computed, nextTick, watch, watchEffect } from 'vue';
 import { FIRST_LOOK } from '@/first-look';
-import { accentCache, accentTriple, accentVars, themeInputColor } from '@/themes';
+import { accentCache, accentTriple, accentVars, selectionVars, themeInputColor } from '@/themes';
 import { grainTileUrl, parseColor } from '@/utils/grain-tile';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
 import { uiScale } from '@/utils/ui-scale';
@@ -67,6 +67,10 @@ export const useStyleStore = defineStore('style', {
         else {
           d.style.removeProperty(name);
         }
+      }
+      // Every theme has its own selected rows
+      for (const [name, value] of Object.entries(selectionVars(ktTheme.value, activeAccent.value))) {
+        d.style.setProperty(name, value);
       }
       if (t) {
         // First-paint cache (read by the index.html inline script)

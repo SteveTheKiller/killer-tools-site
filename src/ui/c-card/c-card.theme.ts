@@ -6,7 +6,7 @@ export const { useTheme } = defineThemes({
     borderColor: '#282828',
   },
   light: {
-    backgroundColor: '#d8d8d8',
-    borderColor: '#bebebe',
+    backgroundColor: '#e6e6e6',
+    borderColor: '#c0c0c0',
   },
 });

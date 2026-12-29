@@ -238,7 +238,7 @@ body {
   min-height: 100%;
   margin: 0;
   padding: 0;
-  background: #b8b8b8;
+  background: var(--kt-bg, #e0e0e0);
 }
 
 html.dark body {
@@ -332,19 +332,20 @@ html[dir='rtl'] .v-binder-follower-content { left: 0; }
    drives the content pane. data-kt-theme is set by the style store. ── */
 html[data-kt-theme='black']    { --kt-bg: #161616; --kt-chrome: #000000; --kt-chrome-border: #2a2a2a; --kt-panel: #000000; --kt-modal: #202020; --kt-accent: #0AFFE7; --kt-accent-2: #08CCB9; --kt-accent-sel: #003832; --kt-accent-rgb: 10, 255, 231; --kt-rail-text: #888888; --kt-grain-img: url('/grain-a17-highlights.png'); }
 html[data-kt-theme='dark']     { --kt-bg: #333333; --kt-chrome: #1c1c1c; --kt-chrome-border: #2e2e2e; --kt-panel: #3a3a3a; --kt-modal: #141414; --kt-accent: #50AEE8; --kt-accent-2: #3E93C9; --kt-accent-sel: #1C3B5E; --kt-accent-rgb: 80, 174, 232; --kt-rail-text: #9a9a9a; --kt-grain-img: url('/grain-a17.png'); }
-html[data-kt-theme='light']    { --kt-bg: #b8b8b8; --kt-chrome: #c8c8c8; --kt-chrome-border: #b0b0b0; --kt-panel: #d8d8d8; --kt-modal: #ffffff; --kt-accent: #24231C; --kt-accent-2: #24231C; --kt-accent-sel: #5CC4FF; --kt-accent-rgb: 36, 35, 28; --kt-rail-text: #555555; --kt-grain-img: url('/grain-a28.png'); }
+html[data-kt-theme='light']    { --kt-bg: #e0e0e0; --kt-chrome: #cccccc; --kt-chrome-border: #b0b0b0; --kt-panel: #e6e6e6; --kt-modal: #d6d6d6; --kt-accent: #24231C; --kt-accent-2: #24231C; --kt-accent-sel: #5CC4FF; --kt-accent-rgb: 36, 35, 28; --kt-rail-text: #555555; --kt-grain-img: url('/grain-a28.png'); }
 /* Colored themes: accent = the warm family cream (KillerPDF voice), off-white
    #fffde8 is the TEXT tone (accent-2), never the accent */
-html[data-kt-theme='blood']    { --kt-bg: #4a1f20; --kt-chrome: #1e0a0b; --kt-chrome-border: #3a1a1d; --kt-panel: #321416; --kt-modal: #160607; --kt-accent: #f8c99e; --kt-accent-2: #fffde8; --kt-accent-sel: rgba(255, 255, 255, 0.27); --kt-accent-rgb: 248, 201, 158; --kt-rail-text: #b09e9c; --kt-grain-img: url('/grain-a17.png'); }
-html[data-kt-theme='greed']    { --kt-bg: #0a5234; --kt-chrome: #001e13; --kt-chrome-border: #07371f; --kt-panel: #003824; --kt-modal: #00140c; --kt-accent: #e0d49a; --kt-accent-2: #fffde8; --kt-accent-sel: rgba(255, 255, 255, 0.27); --kt-accent-rgb: 224, 212, 154; --kt-rail-text: #a6a99a; --kt-grain-img: url('/grain-a17.png'); }
-html[data-kt-theme='cyanotic'] { --kt-bg: #0a4a6e; --kt-chrome: #001a28; --kt-chrome-border: #093250; --kt-panel: #002e48; --kt-modal: #000f1a; --kt-accent: #e0d49a; --kt-accent-2: #fffde8; --kt-accent-sel: rgba(255, 255, 255, 0.27); --kt-accent-rgb: 224, 212, 154; --kt-rail-text: #9ba3ac; --kt-grain-img: url('/grain-a17.png'); }
+html[data-kt-theme='blood']    { --kt-bg: #4c2328; --kt-chrome: #240c0d; --kt-chrome-border: #401d1d; --kt-panel: #2c1012; --kt-modal: #160607; --kt-accent: #f8c99e; --kt-accent-2: #fffde8; --kt-accent-sel: rgba(255, 255, 255, 0.27); --kt-accent-rgb: 248, 201, 158; --kt-rail-text: #b09e9c; --kt-grain-img: url('/grain-a17.png'); }
+html[data-kt-theme='greed']    { --kt-bg: #00462d; --kt-chrome: #002115; --kt-chrome-border: #0f4a30; --kt-panel: #002e1c; --kt-modal: #00140c; --kt-accent: #e0d49a; --kt-accent-2: #fffde8; --kt-accent-sel: rgba(255, 255, 255, 0.27); --kt-accent-rgb: 224, 212, 154; --kt-rail-text: #a6a99a; --kt-grain-img: url('/grain-a17.png'); }
+html[data-kt-theme='cyanotic'] { --kt-bg: #003a5a; --kt-chrome: #001a28; --kt-chrome-border: #183450; --kt-panel: #00263a; --kt-modal: #000f1a; --kt-accent: #e0d49a; --kt-accent-2: #fffde8; --kt-accent-sel: rgba(255, 255, 255, 0.27); --kt-accent-rgb: 224, 212, 154; --kt-rail-text: #9ba3ac; --kt-grain-img: url('/grain-a17.png'); }
 /* Grunge themes (landing-page kp.css palettes): unlike blood/greed/cyanotic they
    carry a real accent of their own, so accent-2 is the pressed shade like the
    neutral rows, not a cream text tone */
 html[data-kt-theme='ectoplasm'] { --kt-bg: #293c3f; --kt-chrome: #314548; --kt-chrome-bg: linear-gradient(90deg, #5e1764 0%, #25232b 100%); --kt-chrome-border: #096366; --kt-panel: #293c3f; --kt-modal: #1c292b; --kt-accent: #ead900; --kt-accent-2: #beb109; --kt-accent-sel: rgba(234, 217, 0, 0.42); --kt-accent-rgb: 234, 217, 0; --kt-rail-text: #b4b6b1; --kt-grain-img: url('/grain-a17.png'); }
 html[data-kt-theme='decay']     { --kt-bg: #403f3b; --kt-chrome: #514e48; --kt-chrome-bg: linear-gradient(90deg, #3b3f46 0%, #50564b 100%); --kt-chrome-border: #5c554c; --kt-panel: #403f3b; --kt-modal: #2b2d32; --kt-accent: #d1c8aa; --kt-accent-2: #9a8f68; --kt-accent-sel: #8a8a78; --kt-accent-rgb: 209, 200, 170; --kt-rail-text: #b5ad9e; --kt-grain-img: url('/grain-a17.png'); }
 /* Malaise (Themes/Malaise.xaml in KillerUI): peach #ffb199 primary, mint
-   #a0ffe6 header/tab edges, teal #365b58 selection fills. Field hover stays
+   #a0ffe6 header/tab edges, teal #365b58 slider fills. The page is KillerUI's
+   ContentPaneBrush, lighter than its PaneBrush. Field hover stays
    on the peach (Steve 2026-11-23), not KillerUI's sand InputHoverBrush. */
 html[data-kt-theme='malaise']   { --kt-bg: #303638; --kt-chrome: #3f4947; --kt-chrome-bg: linear-gradient(90deg, #563343 0%, #365b58 100%); --kt-chrome-border: #394742; --kt-panel: #303638; --kt-modal: #171c1d; --kt-accent: #ffb199; --kt-accent-2: #e85e80; --kt-accent-sel: #365b58; --kt-tab-edge: #a0ffe6; --kt-heading: #ffb199; --kt-accent-rgb: 255, 177, 153; --kt-rail-text: #b6ad9e; --kt-grain-img: url('/grain-a17.png'); }
 html[data-kt-theme='sepulchre'] { --kt-bg: #3a352f; --kt-chrome: #454039; --kt-chrome-bg: linear-gradient(90deg, #25282b 0%, #2c5458 100%); --kt-chrome-border: #4d3d2b; --kt-panel: #3a352f; --kt-modal: #242729; --kt-accent: #8ccac8; --kt-accent-2: #458d8c; --kt-accent-sel: rgba(140, 202, 200, 0.42); --kt-accent-rgb: 140, 202, 200; --kt-rail-text: #b4b6b1; --kt-grain-img: url('/grain-a17.png'); }
@@ -377,6 +378,9 @@ html[data-kt-theme='sepulchre'] { --kt-menu-border: #4d3d2b; --kt-menu-hover: #4
 html[data-kt-theme='delirium']  { --kt-menu-border: #5c527d; --kt-menu-hover: #9c630e; }
 html[data-kt-theme='mourning']  { --kt-menu-border: #756b79; --kt-menu-hover: #b2556c; }
 html[data-kt-theme='trashpolka'] { --kt-menu-border: #404040; --kt-menu-hover: #404040; }
+
+/* The selected row of the side menu, in the theme's own fill (selectionVars in themes.ts) */
+html[data-kt-theme] .n-menu .n-menu-item-content--selected::before { background: var(--kt-selection) !important; }
 
 /* Film Grain switch (theme flyout, family app behavior): off empties the grain
    layer every surface draws from, whatever theme or accent is active. */
@@ -775,7 +779,7 @@ html:not(.dark) .gpr-registry-key {
 
 /* ── Date-Time Converter ── */
 html:not(.dark) .dt-fmt-btn {
-  background: #f0f0f0 !important;
+  background: #f2f2f2 !important;
   border-color: rgba(var(--kt-accent-rgb),0.35) !important;
   color: rgba(0, 0, 0, 0.75) !important;
 }
@@ -786,7 +790,7 @@ html:not(.dark) .dt-fmt-btn-open {
 }
 html:not(.dark) .dt-fmt-caret { color: rgba(var(--kt-accent-rgb),0.55) !important; }
 html:not(.dark) .dt-fmt-menu {
-  background: #e8e8e8 !important;
+  background: var(--kt-modal) !important;
   border-color: rgba(var(--kt-accent-rgb),0.40) !important;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15) !important;
 }
@@ -1046,31 +1050,30 @@ html:not(.dark) .ks-btn-dl          { color: rgba(0, 0, 0, 0.45) !important; }
 html:not(.dark) .ks-btn-dl:hover    { background: rgba(0,0,0,0.06) !important; color: rgba(0,0,0,0.70) !important; }
 
 /* ── c-input-text (NaiveUI wrapper): global light mode fix ── */
-html:not(.dark) .c-input-text .input-wrapper         { background-color: #f0f0f0 !important; border-color: rgba(0, 0, 0, 0.20) !important; box-shadow: none !important; }
+html:not(.dark) .c-input-text .input-wrapper         { background-color: #f2f2f2 !important; border-color: rgba(0, 0, 0, 0.20) !important; box-shadow: none !important; }
 html:not(.dark) .c-input-text .input-wrapper:hover   { border-color: rgba(var(--kt-accent-rgb),0.45) !important; }
 html:not(.dark) .c-input-text .input-wrapper:focus-within { border-color: rgba(var(--kt-accent-rgb),0.70) !important; box-shadow: none !important; }
 
 /* ── PowerShell Builder ── */
 html:not(.dark) .ps-panel-title      { color: var(--kt-accent) !important; }
 html:not(.dark) .ps-panel-body       { color: rgba(0, 0, 0, 0.80) !important; }
-html:not(.dark) .command-block       { background: #c8c8c8 !important; border-color: rgba(var(--kt-accent-rgb),0.25) !important; }
+html:not(.dark) .command-block       { background: var(--kt-chrome) !important; border-color: rgba(var(--kt-accent-rgb),0.25) !important; }
 html:not(.dark) .notes-strip         { color: rgba(0, 0, 0, 0.72) !important; }
 html:not(.dark) .badge.module        { color: rgba(0, 0, 0, 0.55) !important; opacity: 1 !important; }
 html:not(.dark) .badge.ps-no         { opacity: 0.5 !important; }
-/* Input inside ps-panel-body: slightly darker bg to distinguish from page */
-html:not(.dark) .ps-panel-body .c-input-text .input-wrapper         { background-color: #d0d0d0 !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; }
+html:not(.dark) .ps-panel-body .c-input-text .input-wrapper         { background-color: #f2f2f2 !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; }
 html:not(.dark) .ps-panel-body .c-input-text .input-wrapper:hover   { border-color: rgba(var(--kt-accent-rgb),0.55) !important; }
-html:not(.dark) .ps-panel-body .c-input-text .input-wrapper:focus-within { background-color: #cccccc !important; border-color: rgba(var(--kt-accent-rgb),0.70) !important; }
+html:not(.dark) .ps-panel-body .c-input-text .input-wrapper:focus-within { background-color: #f2f2f2 !important; border-color: rgba(var(--kt-accent-rgb),0.70) !important; }
 
 /* ── CVE Lookup: custom dropdowns ── */
-html:not(.dark) .cv-trigger         { background: #c8c8c8 !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; color: rgba(0, 0, 0, 0.80) !important; }
+html:not(.dark) .cv-trigger         { background: #f2f2f2 !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; color: rgba(0, 0, 0, 0.80) !important; }
 html:not(.dark) .cv-trigger:hover,
 html:not(.dark) .cv-dropdown:focus-within .cv-trigger { border-color: rgba(var(--kt-accent-rgb),0.65) !important; }
 html:not(.dark) .cv-placeholder     { color: rgba(0, 0, 0, 0.35) !important; }
 html:not(.dark) .cv-chevron         { color: rgba(var(--kt-accent-rgb),0.70) !important; }
 html:not(.dark) .cv-clear           { color: rgba(0, 0, 0, 0.35) !important; }
 html:not(.dark) .cv-clear:hover     { color: rgba(0, 0, 0, 0.65) !important; }
-html:not(.dark) .cv-menu            { background: #d0d0d0 !important; border-color: rgba(var(--kt-accent-rgb),0.35) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important; }
+html:not(.dark) .cv-menu            { background: var(--kt-modal) !important; border-color: rgba(var(--kt-accent-rgb),0.35) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important; }
 html:not(.dark) .cv-item            { color: rgba(0, 0, 0, 0.65) !important; border-bottom-color: rgba(0, 0, 0, 0.07) !important; }
 html:not(.dark) .cv-item:hover      { background: rgba(var(--kt-accent-rgb),0.10) !important; color: rgba(0, 0, 0, 0.90) !important; }
 html:not(.dark) .cv-item-active     { color: var(--kt-accent) !important; background: rgba(var(--kt-accent-rgb),0.10) !important; }

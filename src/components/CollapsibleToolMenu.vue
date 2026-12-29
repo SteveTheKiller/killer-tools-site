@@ -212,19 +212,18 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
         transform: translateX(calc(3px * var(--kt-dir, 1)));
       }
     }
+    /* Hover: accent lettering gets a stroke on the gray bar */
+    ::v-deep(.n-menu-item-content:hover .n-menu-item-content-header) {
+      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    /* White words on the selected row have a shadow, dark ones never do */
     ::v-deep(.n-menu-item-content--selected) {
       &:hover { transform: none; }
 
-      /* White SelectionFg over the solid bar, with the family text stroke
-         so the lettering stands out (nulled in Light, per the family rule) */
       .n-menu-item-content-header {
-        text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.5);
+        text-shadow: var(--kt-selection-shadow) !important;
       }
-    }
-
-    /* Hover: accent lettering gets the same stroke on the gray bar */
-    ::v-deep(.n-menu-item-content:hover .n-menu-item-content-header) {
-      text-shadow: 0 2px 3px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.5);
     }
 
     /* Killer app entries: brand icon + wordmark sized to sit like text */

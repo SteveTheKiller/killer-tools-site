@@ -40,13 +40,13 @@ export const { useTheme } = defineThemes({
   light: {
     sizes,
 
-    backgroundColor: '#c8c8c8',
-    borderColor: '#adadad',
+    backgroundColor: '#f2f2f2',
+    borderColor: '#a8a8a8',
     dropdownShadow: 'rgba(0, 0, 0, 0.18) 0px 8px 24px',
 
     option: {
       hover: {
-        backgroundColor: '#c0c0c0',
+        backgroundColor: '#d6d6d6',
       },
       active: {
         textColor: appThemes.light.primary.color,
@@ -54,7 +54,7 @@ export const { useTheme } = defineThemes({
     },
 
     focus: {
-      backgroundColor: '#c4c4c4',
+      backgroundColor: '#f2f2f2',
     },
   },
 });

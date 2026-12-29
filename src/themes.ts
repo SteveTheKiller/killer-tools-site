@@ -41,11 +41,8 @@ export const THEME_DEFAULT_ACCENT: Partial<Record<KtThemeKey, KtAccentKey>> = {
   trashpolka: 'red',
 };
 
-// SelectionBg per family+accent, straight from the app's accent overlay files
-// (Themes/Accents/*/*.xaml): the MUTED accent for tab stripes and selected
-// surfaces. The app leaves Orange's SelectionBg == base (Black/Orange.xaml);
-// here we give Orange a proper muted selection (#4E2900 black / #5E3B16 dark)
-// so every accent follows the two-color rule on the site.
+// The muted accent per family and accent, one flat color each, for tab stripes and
+// the filled part of sliders. Selected rows have their own table, ACCENT_SELECTION.
 const ktAccentSel: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
   trashpolka: { red: '#4A1218', orange: '#55300E', yellow: '#EED500', green: '#303A1D', teal: '#153A39', blue: '#1D2D4A', purple: '#352346', magenta: '#502636' },
   dark: { red: '#5E1C1C', orange: '#5E3B16', yellow: '#2A2908', green: '#1C5E38', teal: '#1C5E5C', blue: '#1C3B5E', purple: '#411C5E', magenta: '#2A0D24' },
@@ -116,6 +113,73 @@ export function accentVars(t: AccentTriple | null): Record<string, string | unde
   };
 }
 
+// What a selected row looks like, KillerUI's SelectionBg and SelectionFg: the color at the top, the one at the
+// bottom, and the words on it. A flat fill has the same color twice.
+type SelectionLook = [top: string, bottom: string, text: string];
+const ACCENT_SELECTION: Record<Exclude<KtAccentFamily, 'light'>, Record<KtAccentKey, SelectionLook>> = {
+  dark: {
+    red: ['#753838', '#4e1010', '#ffffff'],
+    orange: ['#fead44', '#d8861b', '#1e1f22'],
+    yellow: ['#fff8a3', '#d9c000', '#1e1f22'],
+    green: ['#387552', '#104e2b', '#ffffff'],
+    teal: ['#387573', '#104e4c', '#ffffff'],
+    blue: ['#385575', '#102d4e', '#ffffff'],
+    purple: ['#5a3875', '#33104e', '#ffffff'],
+    magenta: ['#ff96e4', '#ee32b2', '#1e1f22'],
+  },
+  black: {
+    red: ['#712020', '#510707', '#ffffff'],
+    orange: ['#ffa428', '#e67e00', '#1e1f22'],
+    yellow: ['#fff58a', '#e4c000', '#1e1f22'],
+    green: ['#286b40', '#0d4826', '#ffffff'],
+    teal: ['#1a7168', '#025148', '#ffffff'],
+    blue: ['#285483', '#073363', '#ffffff'],
+    purple: ['#562071', '#360751', '#ffffff'],
+    magenta: ['#ff48ce', '#f31fb1', '#17171b'],
+  },
+  trashpolka: {
+    red: ['#d7263d', '#d7263d', '#ffffff'],
+    orange: ['#ee7b22', '#ee7b22', '#111111'],
+    yellow: ['#eed500', '#eed500', '#111111'],
+    green: ['#7a9a3a', '#7a9a3a', '#111111'],
+    teal: ['#1e9a96', '#1e9a96', '#111111'],
+    blue: ['#3a6fd0', '#3a6fd0', '#ffffff'],
+    purple: ['#8a4cc2', '#8a4cc2', '#ffffff'],
+    magenta: ['#e4588e', '#e4588e', '#111111'],
+  },
+};
+const THEME_SELECTION: Record<Exclude<KtThemeKey, KtAccentFamily>, SelectionLook> = {
+  blood: ['#f8c99e', '#d0a884', '#2c1012'],
+  greed: ['#e0d49a', '#bcb281', '#002e1c'],
+  cyanotic: ['#e0d49a', '#bcb281', '#00263a'],
+  ectoplasm: ['#fff58a', '#ceb600', '#1e1f22'],
+  decay: ['#6c6f60', '#5a5e4b', '#f2f4f3'],
+  malaise: ['#ffb199', '#d6957f', '#17171b'],
+  sepulchre: ['#487074', '#204a4d', '#ffffff'],
+  delirium: ['#ea991e', '#c67300', '#1e1f22'],
+  mourning: ['#ffb199', '#ffb199', '#1e1f22'],
+};
+
+function selectionLook(theme: KtThemeKey, accent?: KtAccentKey | ''): SelectionLook {
+  const family = accentFamilyOf(theme);
+  if (!family) {
+    return THEME_SELECTION[theme as keyof typeof THEME_SELECTION];
+  }
+  const name = accent || THEME_DEFAULT_ACCENT[theme]!;
+  // Light's rows are flat ink
+  return family === 'light' ? [ktAccents.light[name], ktAccents.light[name], LIGHT_THIN] : ACCENT_SELECTION[family][name];
+}
+
+export function selectionVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Record<string, string> {
+  const [top, bottom, text] = selectionLook(theme, accent);
+  const darkWords = hexToRgb(text)[0] < 128;
+  return {
+    '--kt-selection': top === bottom ? top : `linear-gradient(${top}, ${bottom})`,
+    '--kt-selection-text': text,
+    '--kt-selection-shadow': darkWords ? 'none' : '0 1px 2px rgba(0, 0, 0, 0.5)',
+  };
+}
+
 // The accent the way the first-paint script in index.html reads it
 export function accentCache(theme: KtThemeKey, accent?: KtAccentKey | ''): string | null {
   const triple = accentTriple(theme, accent);
@@ -140,15 +204,22 @@ interface DarkPalette {
   accentHex: string
   accentHover: string
   accentPressed: string
-  accentSel: string
   accentSmall: string
   text?: string
   text2?: string
   /* Warm cream text accent on colored themes (menu hover, highlights) */
   textAccent?: string
-  /* Text on the SelectionBg bar: white, except Trash Polka Yellow's solid yellow bar */
-  selText?: string
 }
+
+// The selected row of the side menu. Its fill can be a gradient, which Naive UI can't draw, so App.vue does.
+const SELECTED_ITEM = {
+  itemColorActive: 'transparent',
+  itemColorActiveHover: 'transparent',
+  itemTextColorActive: 'var(--kt-selection-text)',
+  itemIconColorActive: 'var(--kt-selection-text)',
+  itemTextColorActiveHover: 'var(--kt-selection-text)',
+  itemIconColorActiveHover: 'var(--kt-selection-text)',
+};
 
 function a(rgb: [number, number, number], alpha: number) {
   return `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${alpha})`;
@@ -224,13 +295,7 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
     Menu: {
       itemHeight: '32px',
       color: 'transparent',
-      /* App selection model: solid SelectionBg bar, white SelectionFg */
-      itemColorActive: p.accentSel,
-      itemColorActiveHover: p.accentSel,
-      itemTextColorActive: p.selText ?? '#ffffff',
-      itemIconColorActive: p.selText ?? '#ffffff',
-      itemTextColorActiveHover: p.selText ?? '#ffffff',
-      itemIconColorActiveHover: p.selText ?? '#ffffff',
+      ...SELECTED_ITEM,
       /* Text accent, NOT the button color: colored themes (Blood/Greed/
          Cyanotic) use warm cream lettering while their buttons stay green/gold */
       itemTextColorChildActive: p.textAccent ?? p.text ?? p.accentSmall,
@@ -294,7 +359,6 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
 }
 
 function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
-  const selectedText = LIGHT_THIN;
   const paler = shade(t.sel, 0.3);
   const edge = `1px solid ${LIGHT_THIN}`;
   return {
@@ -323,7 +387,7 @@ function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
       primaryColorHover: `${t.hover}FF`,
       primaryColorPressed: `${t.pressed}FF`,
       primaryColorSuppl: `${t.hover}FF`,
-      bodyColor: '#b8b8b8',
+      bodyColor: '#e0e0e0',
       textColorBase: '#1a1e22',
       textColor1: '#1a1e22',
       textColor2: '#2e3440',
@@ -335,59 +399,57 @@ function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
       itemHeight: '32px',
       color: 'transparent',
       itemTextColor: '#1e2022',
-      /* App selection model: SelectionBg fill with matching SelectionFg */
-      itemColorActive: t.sel,
-      itemColorActiveHover: t.sel,
-      itemTextColorActive: selectedText,
-      itemIconColorActive: selectedText,
-      itemTextColorActiveHover: selectedText,
-      itemIconColorActiveHover: selectedText,
+      ...SELECTED_ITEM,
       itemTextColorHover: t.base,
     },
 
     Layout: {
-      color: '#b8b8b8',
-      siderColor: '#c8c8c8',
+      color: '#e0e0e0',
+      siderColor: '#cccccc',
       siderBorderColor: '#b0b0b0',
     },
 
     Card: {
-      color: '#d8d8d8',
-      borderColor: '#bebebe',
+      color: '#e6e6e6',
+      borderColor: '#c0c0c0',
     },
+
+    Input: { color: '#f2f2f2', colorFocus: '#f2f2f2' },
 
     AutoComplete: {
       peers: {
-        InternalSelectMenu: { height: '500px', color: '#d0d0d0', optionTextColor: 'rgba(0,0,0,0.75)', optionTextColorActive: t.base },
+        InternalSelectMenu: { height: '500px', color: '#d6d6d6', optionTextColor: 'rgba(0,0,0,0.75)', optionTextColorActive: t.base },
       },
     },
 
     Popover: {
-      color: '#d0d0d0',
+      color: '#d6d6d6',
       textColor: '#1a1e22',
     },
 
     Select: {
       peers: {
-        InternalSelectMenu: { color: '#d0d0d0', optionTextColor: 'rgba(0,0,0,0.75)', optionTextColorActive: t.base, optionColorActive: a(t.rgb, 0.10), optionColorActivePending: a(t.rgb, 0.15) },
+        InternalSelection: { color: '#f2f2f2', colorActive: '#f2f2f2' },
+        InternalSelectMenu: { color: '#d6d6d6', optionTextColor: 'rgba(0,0,0,0.75)', optionTextColorActive: t.base, optionColorActive: a(t.rgb, 0.10), optionColorActivePending: a(t.rgb, 0.15) },
       },
     },
   };
 }
 
 // Surface palettes for the dark-family themes (accent fields injected per call)
-const SURFACES: Record<Exclude<KtThemeKey, 'light'>, Omit<DarkPalette, 'accent' | 'accentHex' | 'accentHover' | 'accentPressed' | 'accentSel' | 'accentSmall'>> = {
+const SURFACES: Record<Exclude<KtThemeKey, 'light'>, Omit<DarkPalette, 'accent' | 'accentHex' | 'accentHover' | 'accentPressed' | 'accentSmall'>> = {
   black: { bg: '#161616', chrome: '#000000', chromeBorder: '#1f1f1f', panel: '#000000', panelBorder: '#2a2a2a', input: '#000000', popup: '#202020', tableTd: '#161616', tableTh: '#161616', notif: '#202020' },
   dark: { bg: '#333333', chrome: '#1c1c1c', chromeBorder: '#2e2e2e', panel: '#3a3a3a', panelBorder: '#2e2e2e', input: '#2b2b2b', popup: '#141414', tableTd: '#2f2f2f', tableTh: '#262626', notif: '#141414' },
-  blood: { bg: '#4a1f20', chrome: '#1e0a0b', chromeBorder: '#3a1a1d', panel: '#321416', panelBorder: '#3a1a1d', input: '#2a1012', popup: '#160607', tableTd: '#321416', tableTh: '#3a1a1d', notif: '#160607', text: '#fffde8', text2: '#b09e9c', textAccent: '#f8c99e' },
-  greed: { bg: '#0a5234', chrome: '#001e13', chromeBorder: '#07371f', panel: '#003824', panelBorder: '#07371f', input: '#00301f', popup: '#00140c', tableTd: '#003824', tableTh: '#07371f', notif: '#00140c', text: '#fffde8', text2: '#a6a99a', textAccent: '#e0d49a' },
-  cyanotic: { bg: '#0a4a6e', chrome: '#001a28', chromeBorder: '#093250', panel: '#002e48', panelBorder: '#093250', input: '#00283e', popup: '#000f1a', tableTd: '#002e48', tableTh: '#093250', notif: '#000f1a', text: '#fffde8', text2: '#9ba3ac', textAccent: '#e0d49a' },
+  // In these three a text field has the color of the bars, like KillerUI's TextFieldBrush
+  blood: { bg: '#4c2328', chrome: '#240c0d', chromeBorder: '#401d1d', panel: '#2c1012', panelBorder: '#401d1d', input: '#240c0d', popup: '#160607', tableTd: '#2c1012', tableTh: '#401d1d', notif: '#160607', text: '#fffde8', text2: '#b09e9c', textAccent: '#f8c99e' },
+  greed: { bg: '#00462d', chrome: '#002115', chromeBorder: '#0f4a30', panel: '#002e1c', panelBorder: '#0f4a30', input: '#002115', popup: '#00140c', tableTd: '#002e1c', tableTh: '#0f4a30', notif: '#00140c', text: '#fffde8', text2: '#a6a99a', textAccent: '#e0d49a' },
+  cyanotic: { bg: '#003a5a', chrome: '#001a28', chromeBorder: '#183450', panel: '#00263a', panelBorder: '#183450', input: '#001a28', popup: '#000f1a', tableTd: '#00263a', tableTh: '#183450', notif: '#000f1a', text: '#fffde8', text2: '#9ba3ac', textAccent: '#e0d49a' },
   // The six grunge themes, ported from the landing pages (kp.css/kd.css). Unlike
   // blood/greed/cyanotic these carry a REAL accent of their own, so textAccent is
   // that accent rather than a warm cream.
   ectoplasm: { bg: '#293c3f', chrome: '#314548', chromeBorder: '#096366', panel: '#293c3f', panelBorder: '#096366', input: '#223335', popup: '#1c292b', tableTd: '#293c3f', tableTh: '#096366', notif: '#1c292b', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#ead900' },
   decay: { bg: '#403f3b', chrome: '#514e48', chromeBorder: '#5c554c', panel: '#403f3b', panelBorder: '#5c554c', input: '#35342f', popup: '#2b2d32', tableTd: '#403f3b', tableTh: '#5c554c', notif: '#2b2d32', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#d1c8aa' },
-  malaise: { bg: '#303638', chrome: '#3f4947', chromeBorder: '#394742', panel: '#303638', panelBorder: '#394742', input: '#2b3133', popup: '#171c1d', tableTd: '#303638', tableTh: '#394742', notif: '#171c1d', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#ffb199' },
+  malaise: { bg: '#303638', chrome: '#3f4947', chromeBorder: '#394742', panel: '#303638', panelBorder: '#394742', input: '#232a2b', popup: '#171c1d', tableTd: '#303638', tableTh: '#394742', notif: '#171c1d', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#ffb199' },
   sepulchre: { bg: '#3a352f', chrome: '#454039', chromeBorder: '#4d3d2b', panel: '#3a352f', panelBorder: '#4d3d2b', input: '#302c26', popup: '#242729', tableTd: '#3a352f', tableTh: '#4d3d2b', notif: '#242729', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#8ccac8' },
   delirium: { bg: '#343344', chrome: '#3e3c50', chromeBorder: '#5c527d', panel: '#343344', panelBorder: '#5c527d', input: '#2b2a38', popup: '#24212b', tableTd: '#343344', tableTh: '#5c527d', notif: '#24212b', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#f29200' },
   mourning: { bg: '#554c5d', chrome: '#3b3642', chromeBorder: '#756b79', panel: '#554c5d', panelBorder: '#756b79', input: '#463f4d', popup: '#2b2730', tableTd: '#554c5d', tableTh: '#756b79', notif: '#2b2730', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#ffa9bd' },
@@ -404,7 +466,7 @@ const FIXED_ACCENTS: Partial<Record<KtThemeKey, AccentTriple>> = {
   cyanotic: { base: '#1ea54c', hover: '#2EBD5E', pressed: '#178A3F', sel: 'rgba(255, 255, 255, 0.27)', rgb: [30, 165, 76] },
   // Grunge themes: base = the theme's own accent; sel = the landing tab-edge.
   // Primary/hover/pressed trios match KillerUI Themes/*.xaml (audited 2026-11-23).
-  // Malaise: peach primary, teal SelectionBg #365b58, mint tab edge in App.vue.
+  // Malaise: peach primary, mint tab edge in App.vue.
   ectoplasm: { base: '#ead900', hover: '#eddf29', pressed: '#beb109', sel: 'rgba(234, 217, 0, 0.42)', rgb: [234, 217, 0] },
   decay: { base: '#d1c8aa', hover: '#c2b280', pressed: '#9a8f68', sel: '#8a8a78', rgb: [209, 200, 170] },
   malaise: { base: '#ffb199', hover: '#ff8f6e', pressed: '#e85e80', sel: '#365b58', rgb: [255, 177, 153] },
@@ -419,8 +481,7 @@ export function buildOverridesFor(theme: KtThemeKey, accent?: KtAccentKey | ''):
     return buildLightOverrides(t);
   }
   const s = SURFACES[theme as Exclude<KtThemeKey, 'light'>];
-  const selText = theme === 'trashpolka' && t.sel === '#EED500' ? '#111111' : undefined;
-  return buildDarkOverrides({ ...s, accent: t.rgb, accentHex: t.base, accentHover: t.hover, accentPressed: t.pressed, accentSel: t.sel, accentSmall: t.text ?? t.base, selText });
+  return buildDarkOverrides({ ...s, accent: t.rgb, accentHex: t.base, accentHover: t.hover, accentPressed: t.pressed, accentSmall: t.text ?? t.base });
 }
 
 // ── Back-compat exports (default accents) ──
