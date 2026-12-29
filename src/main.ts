@@ -9,6 +9,7 @@ import App from './App.vue';
 import { i18nPlugin } from './plugins/i18n.plugin';
 import { naive } from './plugins/naive.plugin';
 import router from './router';
+import { followNewBuild } from './utils/newBuild';
 import 'virtual:uno.css';
 import '@/assets/kt-terminal.css';
 import '@/assets/kt-trash-polka.css';
@@ -17,22 +18,20 @@ import '@/assets/kt-trash-polka.css';
 // previous build until the worker notices a new one. Browsers only look on a
 // full navigation, which a phone resuming a tab never does, so also check when
 // the tab comes back into view and once an hour. autoUpdate then swaps in the
-// new build. Reloading on the spot would wipe whatever a tool is showing, so
-// wait for the next route change and load that page fresh instead: the old
-// build's lazy chunks may already be gone from the cache and the server.
-let newBuildReady = false;
-router.beforeEach((to, from) => {
-  if (newBuildReady && to.fullPath !== from.fullPath) {
-    window.location.assign(router.resolve(to).href);
-    return false;
-  }
-  return true;
-});
+// new build, and followNewBuild decides when the page moves to it.
+const newBuild = followNewBuild(router);
+
+// The browser can start on the new worker before registerSW listens for it, and
+// then onNeedReload never comes. The new worker taking over the page always
+// shows. On a first visit there's no old worker, so that isn't a new build.
+if (navigator.serviceWorker?.controller) {
+  navigator.serviceWorker.addEventListener('controllerchange', () => newBuild.ready());
+}
 
 registerSW({
   immediate: true,
   onNeedReload() {
-    newBuildReady = true;
+    newBuild.ready();
   },
   onRegisteredSW(_url, registration) {
     if (!registration) {
@@ -49,6 +48,7 @@ registerSW({
       }
     });
     setInterval(checkForUpdate, 60 * 60 * 1000);
+    newBuild.checkWith(checkForUpdate);
   },
 });
 
