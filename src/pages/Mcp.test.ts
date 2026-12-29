@@ -63,6 +63,6 @@ describe('mcp page', () => {
   it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('has the first sentences in %s', (file) => {
     const { mcp } = parse(readFileSync(`locales/${file}`, 'utf8')).pages;
     const count = (text: string) => sentences(text, file.slice(0, -4)).length;
-    expect([mcp.description, mcp.data.local, mcp.cov.installedBody, mcp.setup.linuxIntro].map(count)).toEqual([2, 2, 3, 2]);
+    expect([mcp.description, mcp.cov.installedBody, mcp.setup.linuxIntro].map(count)).toEqual([2, 3, 2]);
   });
 });

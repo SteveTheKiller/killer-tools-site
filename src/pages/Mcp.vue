@@ -40,11 +40,10 @@ const linux = linuxOf(navigator.userAgent);
 const windowsDownload = `${setupBase}/KillerSetup-KillerMCP.exe`;
 const mainDownload = linux ? `${setupBase}/${linuxPackages[['fedora', 'opensuse'].includes(linux) ? 1 : 0].file}` : windowsDownload;
 
-// Three facts about the version for the visitor's system.
+// Two facts about the version for the visitor's system.
 const facts = computed(() => [
   linux ? t('pages.mcp.linux.s3Body') : sentence('pages.mcp.cov.installedBody', 0),
   linux ? t('pages.mcp.setup.pickBody') : t('pages.mcp.steps.s2Body'),
-  sentence('pages.mcp.data.local', 0),
 ]);
 
 const copyStatus = ref('');

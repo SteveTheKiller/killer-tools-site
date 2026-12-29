@@ -2134,7 +2134,7 @@ pages:
       browserBody: As ferramentas de câmera, dispositivo, editor e assinatura abrem uma página localhost privada.
     data:
       title: Privacidade
-      local: O KillerMCP não tem conta, análise de uso nem telemetria. Ele é executado no seu computador e só acessa a Internet para procurar atualizações ou quando uma ferramenta precisa.
+      local: O KillerMCP é executado no seu computador e só acessa a Internet para procurar atualizações ou quando uma ferramenta precisa.
       client: Seu cliente de IA vê o que cada ferramenta recebe e devolve, e pode enviar isso ao provedor dele. O KillerMCP impede que agentes leiam chaves SSH, perfis de navegador, senhas salvas no Windows e arquivos .env.
       online: As atualizações e a lista KillerScripts vêm do GitHub. As consultas de domínio vão para a Cloudflare, a IANA e o registro do domínio. As buscas de CVE e GIF passam por servidores do KillerTools. Os carimbos de data/hora de PDF vêm de um servidor de carimbo. O KillerScan contata os hosts que você verifica, e o teste de velocidade dele usa um servidor próprio.
       log: Um registro no seu computador anota o nome, o desfecho (sucesso ou falha) e a hora de cada chamada de ferramenta, nunca as entradas ou os resultados.

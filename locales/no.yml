@@ -2151,7 +2151,7 @@ pages:
       browserBody: Kamera-, enhets-, editor- og signaturverktøy åpner en privat localhost-side.
     data:
       title: Personvern
-      local: KillerMCP har ingen konto, bruksanalyse eller telemetri. Det kjører på datamaskinen din og går bare på nettet for å se etter oppdateringer eller når et verktøy trenger det.
+      local: KillerMCP kjører på datamaskinen din og går bare på nettet for å se etter oppdateringer eller når et verktøy trenger det.
       client: AI-klienten din ser hva hvert verktøy mottar og returnerer, og kan sende det til leverandøren sin. KillerMCP hindrer agenter i å lese SSH-nøkler, nettleserprofiler, passord lagret i Windows og .env-filer.
       online: Oppdateringer og KillerScripts-listen kommer fra GitHub. Domeneoppslag går til Cloudflare, IANA og domenets register. CVE- og GIF-søk går gjennom KillerTools-servere. PDF-tidsstempler kommer fra en tidsstempelserver. KillerScan kontakter vertene du skanner, og hastighetstesten bruker sin egen server.
       log: En logg på datamaskinen din noterer navn, utfall (vellykket eller mislykket) og tid for hvert verktøykall, aldri inndata eller resultater.

@@ -2147,7 +2147,7 @@ pages:
       browserBody: 摄像头、设备、编辑器和签名工具会打开一个私有的 localhost 页面。
     data:
       title: 隐私
-      local: KillerMCP 没有账户、使用分析或遥测。它在你的电脑上运行，仅在检查更新或某个工具需要时才会联网。
+      local: KillerMCP 在你的电脑上运行，仅在检查更新或某个工具需要时才会联网。
       client: 你的 AI 客户端能看到每个工具接收和返回的内容，并可能将其发送给它的提供商。KillerMCP 会阻止代理读取 SSH 密钥、浏览器配置文件、Windows 中保存的密码以及 .env 文件。
       online: 更新和 KillerScripts 列表来自 GitHub。域名查询会发送到 Cloudflare、IANA 和该域名的注册机构。CVE 和 GIF 搜索会经过 KillerTools 服务器。PDF 时间戳来自时间戳服务器。KillerScan 会连接你扫描的主机，其测速功能使用自己的服务器。
       log: 你电脑上的日志会记录每次工具调用的名称、成功与否和时间，绝不会记录输入或返回的内容。

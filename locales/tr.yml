@@ -2130,7 +2130,7 @@ pages:
       browserBody: Kamera, cihaz, düzenleyici ve imza araçları özel bir localhost sayfası açar.
     data:
       title: Gizlilik
-      local: KillerMCP'de hesap, kullanım analizi veya telemetri yoktur. Bilgisayarınızda çalışır ve yalnızca güncelleme aramak için ya da bir araç gerektirdiğinde internete bağlanır.
+      local: KillerMCP bilgisayarınızda çalışır ve yalnızca güncelleme aramak için ya da bir araç gerektirdiğinde internete bağlanır.
       client: Yapay zekâ istemciniz her aracın ne aldığını ve ne döndürdüğünü görür ve bunu sağlayıcısına gönderebilir. KillerMCP, ajanların SSH anahtarlarını, tarayıcı profillerini, Windows'ta saklanan parolaları ve .env dosyalarını okumasını engeller.
       online: Güncellemeler ve KillerScripts listesi GitHub'dan gelir. Alan adı sorguları Cloudflare'e, IANA'ya ve alan adının kayıt kuruluşuna gider. CVE ve GIF aramaları KillerTools sunucularından geçer. PDF zaman damgaları bir zaman damgası sunucusundan alınır. KillerScan, taradığınız ana makinelerle bağlantı kurar; hız testi kendi sunucusunu kullanır.
       log: Bilgisayarınızdaki bir günlük, her araç çağrısının adını, sonucunu (başarılı veya başarısız) ve zamanını kaydeder; girdilerini veya döndürdüklerini asla kaydetmez.

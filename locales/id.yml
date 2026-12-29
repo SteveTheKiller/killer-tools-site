@@ -2147,7 +2147,7 @@ pages:
       browserBody: Alat kamera, perangkat, editor, dan tanda tangan membuka halaman localhost privat.
     data:
       title: Privasi
-      local: KillerMCP tidak memiliki akun, analitik, atau telemetri. KillerMCP berjalan di komputer Anda dan hanya terhubung ke internet untuk memeriksa pembaruan atau saat sebuah alat membutuhkannya.
+      local: KillerMCP berjalan di komputer Anda dan hanya terhubung ke internet untuk memeriksa pembaruan atau saat sebuah alat membutuhkannya.
       client: Klien AI Anda melihat apa yang diterima dan dikembalikan setiap alat, dan dapat mengirimkannya ke penyedianya. KillerMCP mencegah agen membaca kunci SSH, profil browser, kata sandi yang tersimpan di Windows, dan file .env.
       online: Pembaruan dan daftar KillerScripts berasal dari GitHub. Pencarian domain dikirim ke Cloudflare, IANA, dan registri domain tersebut. Pencarian CVE dan GIF melewati server KillerTools. Stempel waktu PDF berasal dari server stempel waktu. KillerScan menghubungi host yang Anda pindai, dan uji kecepatannya memakai servernya sendiri.
       log: Log di komputer Anda mencatat nama, status (berhasil atau gagal), dan waktu setiap panggilan alat, tetapi tidak pernah mencatat masukan atau hasilnya.

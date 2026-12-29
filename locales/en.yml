@@ -2147,7 +2147,7 @@ pages:
       browserBody: Camera, device, editor, and signature tools open a private localhost page.
     data:
       title: Privacy
-      local: KillerMCP has no account, analytics, or telemetry. It runs on your computer and goes online only to check for updates or when a tool needs it.
+      local: KillerMCP runs on your computer and goes online only to check for updates or when a tool needs it.
       client: Your AI client sees what each tool receives and returns, and may send it to its provider. KillerMCP blocks agents from reading SSH keys, browser profiles, stored Windows passwords, and .env files.
       online: Updates and the KillerScripts list come from GitHub. Domain lookups go to Cloudflare, IANA, and the domain's registry. CVE and GIF searches pass through KillerTools servers. PDF timestamps go to a timestamp server. KillerScan contacts the hosts you scan, and its speed test uses its own server.
       log: A log on your computer records each tool's name, outcome, and time, never its inputs or results.

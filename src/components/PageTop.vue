@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The first area of a page about a program, laid out like the apps' own sites: the name over both columns,
-// the words, the buttons and three facts on the left, the program's window on the right, and a row of icons across.
+// the words, the buttons and the facts on the left, the program's window on the right, and a row of icons across.
 defineProps<{ download: string, downloadLine: string, facts: string[] }>();
 const { t } = useI18n();
 </script>

@@ -2147,7 +2147,7 @@ pages:
       browserBody: Orodja za kamero, napravo, urejanje in podpis odprejo zasebno stran na localhost.
     data:
       title: Zasebnost
-      local: KillerMCP nima računa, analitike ali telemetrije. Deluje v vašem računalniku in se z internetom poveže le za preverjanje posodobitev ali kadar to potrebuje orodje.
+      local: KillerMCP deluje v vašem računalniku in se z internetom poveže le za preverjanje posodobitev ali kadar to potrebuje orodje.
       client: Vaš odjemalec UI vidi, kaj vsako orodje prejme in vrne, in lahko to pošlje svojemu ponudniku. KillerMCP agentom preprečuje branje ključev SSH, profilov brskalnikov, gesel, shranjenih v sistemu Windows, in datotek .env.
       online: Posodobitve in seznam KillerScripts prihajajo z GitHuba. Poizvedbe o domenah gredo v Cloudflare, organizacijo IANA in register domene. Iskanja CVE in GIF potekajo prek strežnikov KillerTools. Časovne žige PDF izda strežnik časovnih žigov. KillerScan se poveže z gostitelji, ki jih pregledujete, njegov preizkus hitrosti pa uporablja lasten strežnik.
       log: Dnevnik v vašem računalniku beleži ime, izid (uspeh ali napaka) in čas vsakega klica orodja, nikoli njegovih vhodov ali vrnjene vsebine.

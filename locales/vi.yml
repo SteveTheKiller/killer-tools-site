@@ -2151,7 +2151,7 @@ pages:
       browserBody: Các công cụ camera, thiết bị, trình chỉnh sửa, và chữ ký sẽ mở một trang localhost riêng tư.
     data:
       title: Quyền riêng tư
-      local: KillerMCP không có tài khoản, không phân tích sử dụng và không đo từ xa. Nó chạy trên máy tính của bạn và chỉ kết nối mạng để kiểm tra bản cập nhật hoặc khi một công cụ cần đến.
+      local: KillerMCP chạy trên máy tính của bạn và chỉ kết nối mạng để kiểm tra bản cập nhật hoặc khi một công cụ cần đến.
       client: Ứng dụng AI của bạn thấy những gì mỗi công cụ nhận và trả về, và có thể gửi chúng đến nhà cung cấp của nó. KillerMCP chặn agent đọc khóa SSH, hồ sơ trình duyệt, mật khẩu lưu trong Windows và tệp .env.
       online: Bản cập nhật và danh sách KillerScripts đến từ GitHub. Tra cứu tên miền được gửi đến Cloudflare, IANA và cơ quan đăng ký của tên miền. Tìm kiếm CVE và GIF đi qua máy chủ của KillerTools. Dấu thời gian PDF lấy từ một máy chủ dấu thời gian. KillerScan liên hệ với các máy bạn quét, và bài kiểm tra tốc độ của nó dùng máy chủ riêng.
       log: Một nhật ký trên máy tính của bạn ghi tên, trạng thái (thành công hay thất bại) và thời gian của mỗi lần gọi công cụ, không bao giờ ghi dữ liệu đầu vào hay kết quả trả về.
