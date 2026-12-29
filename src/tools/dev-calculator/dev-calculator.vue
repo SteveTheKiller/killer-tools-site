@@ -21,8 +21,10 @@ const { t } = useI18n();
 const tr = useDataI18n(import.meta.glob('./locales/*.json'));
 
 // ---- State ----
-const selectedDevId = ref<string>(developers[0].id);
-const selectedDilutionIdx = ref<number>(developers[0].defaultDilution);
+// The page opens with a pair that has a time.
+const firstDeveloper = developers.find(({ id }) => fitsDeveloper(filmStocks[0], id) && filmStocks[0].times[id])!;
+const selectedDevId = ref<string>(firstDeveloper.id);
+const selectedDilutionIdx = ref<number>(firstDeveloper.defaultDilution);
 const selectedFilmName = ref<string>(filmStocks[0].name);
 const customBaseSeconds = ref<number | null>(null);
 const tempC = ref<number>(20);

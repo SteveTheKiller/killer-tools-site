@@ -268,7 +268,7 @@ const emailResults = ref<{ mx: DnsResult, spf: DnsResult, dkim: DnsResult, dmarc
 async function dnsQuery(name: string, type: string): Promise<string[]> {
   const res = await fetch(
     `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`,
-    { headers: { Accept: 'application/dns-json' } },
+    { headers: { Accept: 'application/dns-json' }, signal: AbortSignal.timeout(20000) },
   );
   const data = await res.json();
   if (!data.Answer) {
@@ -417,7 +417,7 @@ const overallEmailMessage = computed<Record<string, string>>(() => ({
 // =====================================================================
 async function runWhois(d: string) {
   try {
-    const res = await fetch(`https://rdap.org/domain/${encodeURIComponent(d)}`);
+    const res = await fetch(`https://rdap.org/domain/${encodeURIComponent(d)}`, { signal: AbortSignal.timeout(20000) });
     if (!res.ok) {
       throw new Error(t('tools.domain-lookup.ui.rdapHttpError', { status: res.status }));
     }
