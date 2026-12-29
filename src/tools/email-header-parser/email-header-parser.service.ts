@@ -39,13 +39,25 @@ function getAllHeaders(lines: string[], name: string): string[] {
     .map((l: string) => l.slice(name.length + 1).trim());
 }
 
-function extractIp(text: string): string {
-  const match = text.match(/\[(\d{1,3}(?:\.\d{1,3}){3})\]/);
-  if (match) {
-    return match[1];
+function isIpAddress(text: string): boolean {
+  if (!text.includes(':')) {
+    return text.split('.').every(part => Number(part) <= 255);
   }
-  const bare = text.match(/\b(\d{1,3}(?:\.\d{1,3}){3})\b/);
-  return bare ? bare[1] : '';
+  try {
+    return !!new URL(`http://[${text}]`);
+  }
+  catch {
+    return false;
+  }
+}
+
+// The sender's address stands first, in square brackets on most servers and in plain parentheses on Exchange.
+function extractIp(text: string): string {
+  const inBrackets = /\[(?:IPv6:)?(\d{1,3}(?:\.\d{1,3}){3}|[0-9a-f]*:[0-9a-f:.]+)\]/gi;
+  const bare = /\((?:IPv6:)?([0-9a-f]*:[0-9a-f:.]+)\)|\b(\d{1,3}(?:\.\d{1,3}){3})\b/gi;
+  return [inBrackets, bare]
+    .flatMap(pattern => Array.from(text.matchAll(pattern), match => match[1] ?? match[2]))
+    .find(isIpAddress) ?? '';
 }
 
 function extractEmail(str: string): string {
@@ -137,8 +149,8 @@ function parseReceivedHops(receivedHeaders: string[]): Hop[] {
     const date = dateStr ? new Date(dateStr) : null;
     dates.push(date);
 
-    const fromMatch = raw.match(/from\s+([^\s(]+)/i);
-    const byMatch = raw.match(/by\s+([^\s(]+)/i);
+    const fromMatch = raw.match(/\bfrom\s+([^\s(;]+)/i);
+    const byMatch = raw.match(/\bby\s+([^\s(;]+)/i);
 
     hops.push({
       from: fromMatch ? fromMatch[1] : '',

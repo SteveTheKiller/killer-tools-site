@@ -2,11 +2,12 @@
 import type { UseValidationRule } from '@/composable/validation';
 import JSON5 from 'json5';
 import { withDefaultOnError } from '@/utils/defaults';
+import { parseJson, stringifyJson } from '@/utils/exactJson';
 
 const { t } = useI18n();
 
 const defaultValue = '{\n\t"hello": [\n\t\t"world"\n\t]\n}';
-const transformer = (value: string) => withDefaultOnError(() => JSON.stringify(JSON5.parse(value), null, 0), '');
+const transformer = (value: string) => withDefaultOnError(() => stringifyJson(parseJson(value)), '');
 
 const rules = computed<UseValidationRule<string>[]>(() => [
   {

@@ -3,6 +3,7 @@ import type { CountryCode } from 'libphonenumber-js';
 import lookup from 'country-code-lookup';
 import { getCountries, parsePhoneNumber } from 'libphonenumber-js/max';
 import { z } from 'zod';
+import { phonePattern } from '../../src/tools/phone-parser-and-formatter/phone-pattern';
 
 const countries = getCountries();
 
@@ -11,7 +12,7 @@ export function registerPhoneTools(server: McpServer) {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Parse and format a phone number as shown by KillerTools Phone Parser.',
     inputSchema: {
-      phone: z.string().trim().min(1).max(64).regex(/^[0-9 +\-()]+$/),
+      phone: z.string().trim().min(1).max(64).regex(phonePattern),
       defaultCountry: z.string().length(2).optional(),
     },
   }, async ({ phone, defaultCountry }) => {

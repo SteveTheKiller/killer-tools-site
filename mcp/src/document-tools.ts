@@ -4,12 +4,13 @@ import xmlFormat from 'xml-formatter';
 import convert from 'xml-js';
 import { z } from 'zod';
 import { diff } from '../../src/tools/json-diff/json-diff.models';
+import { parseJson, stringifyJson } from '../../src/utils/exactJson';
 
 const inputText = z.string().min(1).max(4096);
 const maxOutputLength = 16384;
 
 function output(value: unknown) {
-  const text = JSON.stringify(value);
+  const text = stringifyJson(value);
   return text.length > maxOutputLength
     ? { content: [{ type: 'text' as const, text: 'Output is too large' }], isError: true }
     : { content: [{ type: 'text' as const, text }], isError: false };
@@ -26,7 +27,7 @@ export function registerDocumentTools(server: McpServer) {
     inputSchema: { left: inputText, right: inputText, onlyDifferences: z.boolean().default(true) },
   }, async ({ left, right, onlyDifferences }) => {
     try {
-      return output(diff(JSON5.parse(left), JSON5.parse(right), { onlyShowDifferences: onlyDifferences }));
+      return output(diff(parseJson(left), parseJson(right),{ onlyShowDifferences: onlyDifferences }));
     }
     catch {
       return invalid();

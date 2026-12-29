@@ -20,6 +20,15 @@ describe('text-to-binary', () => {
       expect(convertTextToAsciiBinary('')).toBe('');
     });
 
+    it('letters outside ASCII are UTF-8 and read back unchanged', () => {
+      expect(convertTextToAsciiBinary('é')).toBe('11000011 10101001');
+      for (const text of ['Az', 'é', '€50', '日本', '😀', '\uFEFFa']) {
+        expect(convertAsciiBinaryToText(convertTextToAsciiBinary(text))).toBe(text);
+      }
+      // Bytes that aren't UTF-8 read one letter each.
+      expect(convertAsciiBinaryToText('11101001')).toBe('é');
+    });
+
     it('the given binary string is cleaned before conversion', () => {
       expect(convertAsciiBinaryToText('  01000 001garbage')).toBe('A');
     });

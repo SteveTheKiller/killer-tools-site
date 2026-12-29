@@ -3,7 +3,9 @@ import { registerCveLookup } from './cve-lookup';
 import { registerDomainLookup } from './domain-lookup';
 import { registerEmailRecords } from './email-records';
 import { registerFilmDevelopment } from './film-development';
+import { registerMathEvaluator } from './math-evaluator';
 import { registerMetaTags } from './meta-tags';
+import { registerPhoneTools } from './phone-tools';
 import { registerSimpleTools } from './simple-tools';
 import { registerTextDiff } from './text-diff';
 
@@ -105,6 +107,27 @@ describe('calculate_film_development', () => {
     const answer = await call(registerFilmDevelopment, 'calculate_film_development', { filmName: 'Ilford HP5 Plus', developerId: 'c41', baseSeconds: 300 });
     expect(answer.isError).toBe(true);
     expect(answer.content[0].text).toContain('Ilford HP5 Plus is black and white film');
+  });
+});
+
+describe('evaluate_math', () => {
+  it('has remainders and negative powers', async () => {
+    for (const [expression, value] of [['17 % 5', 2], ['-17 % 5', 3], ['10 % 4 * 3', 6], ['2^-3', 0.125], ['2^+3', 8], ['(-2)^-1', -0.5]] as const) {
+      const { content } = await call(registerMathEvaluator, 'evaluate_math', { expression });
+      expect(JSON.parse(content[0].text).value, expression).toBe(value);
+    }
+    for (const expression of ['5 % 0','2^-13', '2^--13', '2^13']) {
+      expect((await call(registerMathEvaluator, 'evaluate_math', { expression })).isError, expression).toBe(true);
+    }
+  });
+});
+
+describe('parse_phone_number', () => {
+  it('takes dots and an extension', async () => {
+    for (const [phone, international] of [['415.555.2671', '+1 415 555 2671'], ['+44 20 7946 0018 ext. 5', '+44 20 7946 0018 x5'], ['(415) 555-2671 x12', '+1 415 555 2671 ext. 12']]) {
+      const { content } = await call(registerPhoneTools, 'parse_phone_number', { phone, defaultCountry: 'US' });
+      expect(JSON.parse(content[0].text).international).toBe(international);
+    }
   });
 });
 

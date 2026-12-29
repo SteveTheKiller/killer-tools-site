@@ -51,7 +51,7 @@ function withoutMark(text: string) {
 }
 
 function parseWithBareWords(rawYaml: string): unknown {
-  const document = yaml.parseDocument(rawYaml);
+  const document = yaml.parseDocument(rawYaml, { intAsBigInt: true });
   if (document.errors.length > 0) {
     throw document.errors[0];
   }

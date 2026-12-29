@@ -4,6 +4,7 @@ import { stringify as stringifyToml } from 'iarna-toml-esm';
 import { parse as parseYaml } from 'yaml';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
+import { stringifyJson } from '@/utils/exactJson';
 
 const { t } = useI18n();
 
@@ -26,12 +27,12 @@ const output = computed(() => {
     return '';
   }
   return withDefaultOnError(() => {
-    const obj = parseYaml(input.value, { merge: true });
+    const obj = parseYaml(input.value, { merge: true, intAsBigInt: true });
     if (!obj) {
       return '';
     }
     if (outputFormat.value === 'json') {
-      return JSON.stringify(obj, null, 2);
+      return stringifyJson(obj, 2);
     }
     return [stringifyToml(obj as any)].flat().join('\n').trim();
   }, '');

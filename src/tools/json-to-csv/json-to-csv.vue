@@ -2,6 +2,7 @@
 import type { UseValidationRule } from '@/composable/validation';
 import JSON5 from 'json5';
 import { withDefaultOnError } from '@/utils/defaults';
+import { parseJson } from '@/utils/exactJson';
 import { convertArrayToCsv } from './json-to-csv.service';
 
 const { t } = useI18n();
@@ -11,7 +12,7 @@ function transformer(value: string) {
     if (value === '') {
       return '';
     }
-    return convertArrayToCsv({ array: JSON5.parse(value) });
+    return convertArrayToCsv({ array: parseJson(value) });
   }, '');
 }
 

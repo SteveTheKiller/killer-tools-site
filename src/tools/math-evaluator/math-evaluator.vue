@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { evaluate } from 'mathjs';
+import { evaluate, format } from 'mathjs';
 
 import { withDefaultOnError } from '@/utils/defaults';
 
@@ -7,7 +7,14 @@ const { t } = useI18n();
 
 const expression = ref('');
 
-const result = computed(() => withDefaultOnError(() => evaluate(expression.value) ?? '', ''));
+// 15 digits, so that 0.1 + 0.2 shows 0.3 and not the rounding of the last digits.
+const result = computed(() => withDefaultOnError(() => {
+  const value = evaluate(expression.value);
+  if (value === undefined) {
+    return '';
+  }
+  return Number.isSafeInteger(value) ? String(value) : format(value, { precision: 15, lowerExp: -7, upperExp: 21 });
+}, ''));
 </script>
 
 <template>

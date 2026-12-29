@@ -1,3 +1,5 @@
+import { stringifyJson } from '../../utils/exactJson';
+
 export { convertArrayToCsv, getHeaders };
 
 function getHeaders({ array }: { array: Record<string, unknown>[] }): string[] {
@@ -19,10 +21,10 @@ function serializeValue(value: unknown): string {
 
   // A plain list reads best as one. Anything nested deeper stays the JSON it was.
   if (typeof value === 'object' && !(Array.isArray(value) && value.every(item => item === null || typeof item !== 'object'))) {
-    return toField(JSON.stringify(value));
+    return toField(stringifyJson(value));
   }
 
-  return typeof value === 'number' ? String(value) : toField(String(value));
+  return typeof value === 'number' || typeof value === 'bigint' ? String(value) : toField(String(value));
 }
 
 // Quoted the way RFC 4180 says, with an apostrophe before text that a spreadsheet would run as a formula.

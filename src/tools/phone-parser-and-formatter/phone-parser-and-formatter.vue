@@ -8,6 +8,7 @@ import {
   getDefaultCountryCode,
   getFullCountryName,
 } from './phone-parser-and-formatter.models';
+import { phonePattern } from './phone-pattern';
 
 const { t } = useI18n();
 
@@ -17,7 +18,7 @@ const validation = useValidation({
   source: rawPhone,
   rules: [
     {
-      validator: (value: string) => value === '' || /^[0-9 +\-()]+$/.test(value),
+      validator: (value: string) => value === '' || phonePattern.test(value),
       message: t('tools.phone-parser-and-formatter.ui.invalidPhoneNumber'),
     },
   ],

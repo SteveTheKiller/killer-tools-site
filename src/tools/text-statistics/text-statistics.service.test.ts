@@ -10,6 +10,10 @@ describe('text-statistics', () => {
     });
   });
 
+  it.each([['', 0], ['\n', 0], [' a ', 1], ['one two\n', 2], ['a  b\n\nc', 3]])('counts the words of %j', (text, words) => {
+    expect(getTextStatistics(text).wordCount).toBe(words);
+  });
+
   describe('getStringSizeInBytes', () => {
     it('should return the size of a string in bytes', () => {
       expect(getStringSizeInBytes('')).toEqual(0);

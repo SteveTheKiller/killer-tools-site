@@ -3,6 +3,7 @@ import JSON5 from 'json5';
 import { useStyleStore } from '@/stores/style.store';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
+import { parseJson } from '@/utils/exactJson';
 import DiffsViewer from './diff-viewer/diff-viewer.vue';
 
 const { t } = useI18n();
@@ -12,8 +13,8 @@ const isLight = computed(() => !styleStore.isDarkTheme);
 const rawLeftJson = ref('');
 const rawRightJson = ref('');
 
-const leftJson = computed(() => withDefaultOnError(() => JSON5.parse(rawLeftJson.value), undefined));
-const rightJson = computed(() => withDefaultOnError(() => JSON5.parse(rawRightJson.value), undefined));
+const leftJson = computed(() => withDefaultOnError(() => parseJson(rawLeftJson.value), undefined));
+const rightJson = computed(() => withDefaultOnError(() => parseJson(rawRightJson.value), undefined));
 
 const leftIsValid = computed(() => rawLeftJson.value === '' || isNotThrowing(() => JSON5.parse(rawLeftJson.value)));
 const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing(() => JSON5.parse(rawRightJson.value)));

@@ -4,7 +4,7 @@ import { parse } from 'mathjs';
 import { z } from 'zod';
 
 const functions = new Set(['sqrt', 'abs', 'sin', 'cos', 'tan', 'log', 'log10', 'exp', 'floor', 'ceil', 'round', 'min', 'max']);
-const operators = new Set(['+', '-', '*', '/', '^']);
+const operators = new Set(['+', '-', '*', '/', '^', '%']);
 
 function validate(node: MathNode, depth: number, state: { count: number }): void {
   state.count++;
@@ -30,16 +30,21 @@ function validate(node: MathNode, depth: number, state: { count: number }): void
       return;
     case 'OperatorNode': {
       const operator = node as OperatorNode;
-      if (!operators.has(operator.op)) {
+      if (!operators.has(operator.op) || (operator.op === '%' && operator.args.length !== 2)) {
         throw new Error('Unsupported operator');
       }
+      operator.args.forEach(arg => validate(arg, depth + 1, state));
+      if (operator.op === '%' && operator.args[1].compile().evaluate() === 0) {
+        throw new Error('Division by zero');
+      }
       if (operator.op === '^') {
-        const exponent = operator.args[1];
+        const [, power] = operator.args;
+        const signed = power?.type === 'OperatorNode' && ['unaryMinus', 'unaryPlus'].includes((power as OperatorNode).fn);
+        const exponent = signed ? (power as OperatorNode).args[0] : power;
         if (exponent?.type !== 'ConstantNode' || Number((exponent as ConstantNode).value) > 12) {
           throw new Error('Exponent too large');
         }
       }
-      operator.args.forEach(arg => validate(arg, depth + 1, state));
       return;
     }
     case 'FunctionNode': {

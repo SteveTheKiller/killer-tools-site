@@ -43,6 +43,10 @@ All notable changes to this project will be documented in this file. See [standa
 - Open Graph Meta Generator writes article, book, music and video tags under their own names, has inputs for musicians, actors, directors and writers, and shows the page type you picked.
 - BIP39 Generator uses the standard phrase sizes from 12 to 24 words, and OTP Generator makes 160-bit secrets.
 - Email Header Parser points out replies and bounces that go to another domain, and PDF Signature Checker says when something was added after the last signature.
+- The JSON and YAML tools, JSON to CSV and JSON diff keep every digit of long numbers such as IDs.
+- Text to ASCII binary writes accented letters and emoji as UTF-8, and Text Statistics doesn't count a space at the end as a word.
+- Email Header Parser shows IPv6 addresses, User Agent Parser knows search engine and AI crawlers, and Phone Parser takes dots and extensions.
+- Math Evaluator shows 0.3 for 0.1 + 0.2, and the hosted server's version takes remainders and negative powers.
 - Bcrypt says when a value is longer than the 72 bytes it reads, and offers 4 to 14 rounds.
 - Temperature Converter refuses anything below absolute zero, and Film Development Calculator no longer pairs black and white film with a color developer.
 - Color Converter keeps a hex color's exact transparency, User Agent Parser knows curl, Wget, PowerShell and python-requests, ULIDs made together sort in order, and a /31 network has two usable addresses.
