@@ -96,7 +96,7 @@ const tools = computed<ToolCategory[]>(() => [
           </c-button>
         </c-tooltip>
 
-        <!-- Search stays a comfortable width instead of swallowing the whole bar. -->
+        <!-- The search field is as wide as its word and shortcut in every language. -->
         <div class="palette-wrap">
           <command-palette />
         </div>
@@ -130,15 +130,8 @@ const tools = computed<ToolCategory[]>(() => [
 /* Titlebar shell (position, chrome color, grain) lives in MenuLayout.vue;
    this only shapes the row's contents. */
 .palette-wrap {
-  flex: 1 1 auto;
-  max-width: 520px;
-  min-width: 0;
-}
-
-@media (max-width: 700px) {
-  .palette-wrap {
-    flex: 0 0 auto;
-  }
+  flex: none;
+  white-space: nowrap;
 }
 
 .tb-row > .keep-circle:first-child {
