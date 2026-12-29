@@ -21,9 +21,14 @@ const APP_BRAND: Record<string, { icon: string, wm: string }> = {
   '/killer-notes': { icon: '/brand/kn-icon.png', wm: 'killernotes' },
   '/killendar': { icon: '/brand/kd-icon.png', wm: 'killendar' },
   '/killer-shot': { icon: '/brand/kst-icon.png', wm: 'killershot' },
+  '/mcp': { icon: '/brand/mcp.png?v=c11f3506', wm: 'killermcp' },
 };
 
-function makeLabel(tool: Tool) {
+// The last of the Killer apps here. It has a page of its own and is no tool, so it isn't in the tool list.
+type MenuEntry = Pick<Tool, 'name' | 'path' | 'isNew' | 'isUpdated'> & Partial<Pick<Tool, 'icon'>>;
+const KILLER_MCP: MenuEntry = { name: 'KillerMCP', path: '/mcp', isNew: false, isUpdated: false };
+
+function makeLabel(tool: MenuEntry) {
   return () => {
     const brand = APP_BRAND[tool.path];
     if (brand) {
@@ -38,7 +43,7 @@ function makeLabel(tool: Tool) {
 // Both branches go through MenuIconItem. The brand entries used to return a bare <img>,
 // which skipped the isNew dot that component draws - so a new Killer app was the one kind
 // of tool that could never show it.
-function makeIcon(tool: Tool) {
+function makeIcon(tool: MenuEntry) {
   return () => {
     const brand = APP_BRAND[tool.path];
     return h(MenuIconItem, brand ? { tool, src: brand.icon } : { tool });
@@ -74,7 +79,7 @@ const menuOptions = computed(() =>
     name,
     key,
     isCollapsed: collapsedCategories.value[key] === undefined ? !DEFAULT_OPEN.includes(key) : collapsedCategories.value[key],
-    tools: components.map(tool => ({
+    tools: [...components, ...(key === 'Killer Apps' ? [KILLER_MCP] : [])].map(tool => ({
       label: makeLabel(tool),
       icon: makeIcon(tool),
       key: tool.path,

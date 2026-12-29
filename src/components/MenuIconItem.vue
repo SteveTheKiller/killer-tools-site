@@ -7,7 +7,7 @@ import { picture } from '@/utils/px';
 // tool's vicon, but they still have to go through this component rather than around it -
 // the isNew dot lives here, and an entry that skipped it lost its dot (KillerShell and
 // KillerNotes were both new and both undotted).
-const props = defineProps<{ tool: Tool, src?: string }>();
+const props = defineProps<{ tool: Pick<Tool, 'isNew' | 'isUpdated'> & Partial<Pick<Tool, 'icon'>>, src?: string }>();
 const { tool } = toRefs(props);
 
 const theme = useThemeVars();

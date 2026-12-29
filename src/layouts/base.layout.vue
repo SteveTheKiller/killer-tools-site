@@ -97,7 +97,7 @@ const tools = computed<ToolCategory[]>(() => [
           </c-button>
         </c-tooltip>
 
-        <!-- The search field is as wide as its word and shortcut in every language. -->
+        <!-- The first thing to give up width. It is never narrower than its word and shortcut. -->
         <div class="palette-wrap">
           <command-palette />
         </div>
@@ -107,12 +107,6 @@ const tools = computed<ToolCategory[]>(() => [
             <img class="tb-app-mark" v-bind="picture('/brand/killersetup.png?v=71e9955f', 28)" alt="">
             <img class="tb-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 126)" alt="">
             <img class="tb-setup-wm on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 126)" alt="">
-          </RouterLink>
-        </c-tooltip>
-        <c-tooltip class="tb-tip" tooltip="KillerMCP" position="bottom">
-          <RouterLink to="/mcp" class="tb-app" aria-label="KillerMCP">
-            <img class="tb-app-mark" v-bind="picture('/brand/mcp.png?v=c11f3506', 28)" alt="">
-            <span class="tb-mcp-wm mcp-wordmark" aria-hidden="true">Killer<span class="on-marker">MCP</span></span>
           </RouterLink>
         </c-tooltip>
         <div class="tb-spacer" flex-1 />
@@ -135,6 +129,13 @@ const tools = computed<ToolCategory[]>(() => [
   white-space: nowrap;
 }
 
+@media (min-width: 766px) {
+  .palette-wrap {
+    flex: 0 1 240PX;
+    min-width: max-content;
+  }
+}
+
 .tb-row > .keep-circle:first-child {
   margin-inline-start: -42px;
 }
@@ -143,7 +144,7 @@ const tools = computed<ToolCategory[]>(() => [
   margin-inline-start: 0;
 }
 
-/* KillerSetup and KillerMCP, each its mark and its name at one height, with nothing drawn around them */
+/* KillerSetup, its mark and its name at one height, with nothing drawn around them */
 .tb-tip,
 .tb-tip > :deep(div:first-child) {
   display: flex;
@@ -185,27 +186,6 @@ const tools = computed<ToolCategory[]>(() => [
   margin-top: 6px;
 }
 
-/* The same letters as the KillerSetup art, which draws "Killer" as high as this size does */
-.tb-mcp-wm {
-  display: flex;
-  align-items: baseline;
-  color: var(--kt-text, #fff);
-  font-family: var(--kt-font-wordmark);
-  font-size: 18px;
-  line-height: 1;
-  white-space: nowrap;
-
-  span {
-    position: relative;
-    font-family: var(--kt-font-accent);
-    font-size: 1.28em;
-  }
-}
-
-html:not(.dark) .tb-mcp-wm {
-  color: var(--kt-text, #111);
-}
-
 .tb-setup-wm.on-light,
 html:not(.dark) .tb-setup-wm.on-dark {
   display: none;
@@ -216,7 +196,7 @@ html:not(.dark) .tb-setup-wm.on-light {
 }
 
 /* One line at every width: as the bar narrows, controls collapse in steps
-   (KillerSetup and KillerMCP to their icons, tighter right-hand buttons, no Android button,
+   (KillerSetup to its icon, tighter right-hand buttons, no Android button,
    no brand wordmark) instead of wrapping onto a second row. */
 .tb-row {
   position: relative;
@@ -240,7 +220,7 @@ html:not(.dark) .tb-setup-wm.on-light {
   flex-wrap: nowrap;
 }
 
-/* Step 1: KillerSetup and KillerMCP keep only their marks, or the search field has no room */
+/* Step 1: KillerSetup keeps only its mark, or the search field has no room */
 @media (max-width: 900px) {
   .tb-app {
     justify-content: center;
@@ -248,7 +228,7 @@ html:not(.dark) .tb-setup-wm.on-light {
     margin-inline: 0;
   }
 
-  .tb-app :is(.tb-setup-wm, .tb-mcp-wm) {
+  .tb-app .tb-setup-wm {
     display: none !important;
   }
 }

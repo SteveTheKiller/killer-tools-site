@@ -72,7 +72,8 @@ All notable changes to this project will be documented in this file. See [standa
 - Headers use Lacquer consistently across the site.
 - Added yellow and magenta neutral theme accents.
 - The Light theme's accents are highlighter inks. Headings and wordmarks stand on a marker stroke, and buttons and selected items are filled with the ink.
-- Replaced the top bar search field with a compact icon.
+- The top bar has a shorter search field, which is an icon on phones.
+- The Killer apps have the same order everywhere, KillerSetup's, and KillerMCP is the last one in the sidebar.
 - Replaced the typewriter heading font with Killer Sans and Freckle Face, set per heading type from one list of font roles.
 - Redrew the KillerTools and app wordmarks in the new fonts, including the yellow and magenta accents.
 - The menu's text is sharper in Firefox on Windows.
@@ -82,7 +83,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 - Added the KillerMCP directory package, tool annotations, hosted privacy and terms pages, domain verification, directory endpoints that serve the same 76 tools as the main connection, and support through the KillerMCP repository.
 - Named the hosted OpenAI listing Killer Tools, retained Steve the Killer as publisher, and separated its version from the installable KillerMCP plugin.
-- Added the MCP page and logo, top bar link, and first local server tools.
+- Added the MCP page and logo, sidebar link, and first local server tools.
 - The local MCP server reads QR codes from PNG, JPEG and BMP files, including progressive JPEG photos, with the same decoder and link checks as QR Code Reader.
 - Added `compare_dns_resolvers`, which compares a DNS record between Cloudflare and Google, and `lookup_ip_address`, which names an address's owner.
 - Added a Microsoft Store button under the KillerMCP download button.

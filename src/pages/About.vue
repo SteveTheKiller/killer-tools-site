@@ -98,14 +98,6 @@ useHead({
         <div class="g-card">
           <h2 class="also-heading killer-font">{{ t('pages.about.alsoTryHeading') }}</h2>
           <div class="app-cards">
-            <a class="app-card" href="https://killerscan.net" target="_blank" rel="noopener">
-              <img class="app-icon" v-bind="picture('/brand/ks-icon.png', 66)" alt="KillerScan">
-              <span class="app-body">
-                <img class="app-wm wm-dark" v-bind="picture('/brand/killerscan-wordmark-dark.png', 50, 'h')" alt="KillerScan">
-                <img class="app-wm wm-light" v-bind="picture('/brand/killerscan-wordmark-light.png', 50, 'h')" alt="KillerScan">
-                <span class="app-tag">{{ t('pages.about.tagKillerScan') }}</span>
-              </span>
-            </a>
             <a class="app-card" href="https://killerpdf.net" target="_blank" rel="noopener">
               <img class="app-icon" v-bind="picture('/brand/kp-icon.png', 66)" alt="KillerPDF">
               <span class="app-body">
@@ -114,20 +106,28 @@ useHead({
                 <span class="app-tag">{{ t('pages.about.tagKillerPdf') }}</span>
               </span>
             </a>
-            <a class="app-card" href="https://killershell.net" target="_blank" rel="noopener">
-              <img class="app-icon" v-bind="picture('/brand/ksh-icon.png', 66)" alt="KillerShell">
-              <span class="app-body">
-                <img class="app-wm wm-dark" v-bind="picture('/brand/killershell-wordmark-dark.png', 50, 'h')" alt="KillerShell">
-                <img class="app-wm wm-light" v-bind="picture('/brand/killershell-wordmark-light.png', 50, 'h')" alt="KillerShell">
-                <span class="app-tag">{{ t('pages.about.tagKillerShell') }}</span>
-              </span>
-            </a>
             <a class="app-card" href="https://killernotes.net" target="_blank" rel="noopener">
               <img class="app-icon" v-bind="picture('/brand/kn-icon.png', 66)" alt="KillerNotes">
               <span class="app-body">
                 <img class="app-wm wm-dark" v-bind="picture('/brand/killernotes-wordmark-dark.png', 50, 'h')" alt="KillerNotes">
                 <img class="app-wm wm-light" v-bind="picture('/brand/killernotes-wordmark-light.png', 50, 'h')" alt="KillerNotes">
                 <span class="app-tag">{{ t('pages.about.tagKillerNotes') }}</span>
+              </span>
+            </a>
+            <a class="app-card" href="https://killerscan.net" target="_blank" rel="noopener">
+              <img class="app-icon" v-bind="picture('/brand/ks-icon.png', 66)" alt="KillerScan">
+              <span class="app-body">
+                <img class="app-wm wm-dark" v-bind="picture('/brand/killerscan-wordmark-dark.png', 50, 'h')" alt="KillerScan">
+                <img class="app-wm wm-light" v-bind="picture('/brand/killerscan-wordmark-light.png', 50, 'h')" alt="KillerScan">
+                <span class="app-tag">{{ t('pages.about.tagKillerScan') }}</span>
+              </span>
+            </a>
+            <a class="app-card" href="https://killershell.net" target="_blank" rel="noopener">
+              <img class="app-icon" v-bind="picture('/brand/ksh-icon.png', 66)" alt="KillerShell">
+              <span class="app-body">
+                <img class="app-wm wm-dark" v-bind="picture('/brand/killershell-wordmark-dark.png', 50, 'h')" alt="KillerShell">
+                <img class="app-wm wm-light" v-bind="picture('/brand/killershell-wordmark-light.png', 50, 'h')" alt="KillerShell">
+                <span class="app-tag">{{ t('pages.about.tagKillerShell') }}</span>
               </span>
             </a>
             <a class="app-card" href="https://killendar.net" target="_blank" rel="noopener">

@@ -20,7 +20,7 @@ WIDE = {
     'brand/killersetup-icon': (162,),
     'brand/killersetup-wordmark-dark': (118, 126, 441),
     'brand/killersetup-wordmark-light': (118, 126, 441),
-    'brand/mcp': (28, 44, 162),
+    'brand/mcp': (21, 44, 162),
     **{f'brand/{app}-icon': (21, 30, 34, 44, 66) for app in ('kp', 'kn', 'ks', 'ksh', 'kd', 'kb', 'kst')},
     # The site's own name, in every theme and accent
     **{f'brand/{p.stem}': (236,) for p in sorted((PUBLIC / 'brand').glob('killertools-wordmark-*.png')) if not re.search(r'-\d+w$', p.stem)},
@@ -28,6 +28,10 @@ WIDE = {
 HIGH = {
     f'brand/{app}-wordmark-{look}': (24.5, 26, 30, 50)
     for app in ('killerpdf', 'killernotes', 'killerscan', 'killershell', 'killendar', 'killerbench', 'killershot')
+    for look in ('dark', 'light')
+} | {
+    # Only in the sidebar
+    f'brand/killermcp-wordmark-{look}': (26,)
     for look in ('dark', 'light')
 }
 

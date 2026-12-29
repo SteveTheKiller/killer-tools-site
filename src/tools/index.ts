@@ -96,12 +96,13 @@ export const toolsByCategory: ToolCategory[] = [
     // Desktop apps, grouped at the top of the sidebar rather than
     // scattered through Windows/Network.
     name: 'Killer Apps',
+    // The order is KillerSetup's. The sidebar adds KillerMCP at the end.
     components: [
       killerPdf,
-      killerShell,
       killerNotes,
-      killendar,
       killerScan,
+      killerShell,
+      killendar,
       killerBench,
       killerShot,
     ],
