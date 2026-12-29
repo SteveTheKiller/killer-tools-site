@@ -13,7 +13,7 @@ const { t } = useI18n();
     <div class="page-top-columns">
       <div class="page-top-words">
         <slot />
-        <a class="page-get setup-download mcp-download" :href="download">
+        <a class="page-get setup-download mcp-download" :href="download" target="_blank" rel="noopener">
           <img src="/brand/killersetup.png?v=71e9955f" alt="" width="38" height="38">
           <span><b>{{ t('pages.mcp.setup.get') }}</b><small dir="ltr">{{ downloadLine }}</small></span>
         </a>

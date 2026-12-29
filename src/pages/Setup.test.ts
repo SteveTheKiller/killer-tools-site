@@ -88,6 +88,17 @@ describe('setup page', () => {
     expect((await open('/setup', LINUX)).find('.page-other').attributes('href')).toBe('https://killertools.net/setup/download#windows');
   });
 
+  it.each([WINDOWS, LINUX])('opens downloads in a new tab, and its own sections in the same one: %s', async (agent) => {
+    const links = (await open('/setup', agent)).findAll('a');
+    const downloads = links.filter(link => link.attributes('href')?.includes('/setup/download'));
+    expect(downloads).toHaveLength(agent === LINUX ? 3 : 2);
+    for (const link of downloads) {
+      expect(link.attributes()).toMatchObject({ target: '_blank', rel: 'noopener' });
+    }
+    const sections = links.filter(link => link.attributes('href')?.startsWith('/setup#'));
+    expect(sections.map(link => link.attributes('target'))).toEqual(agent === LINUX ? [] : [undefined]);
+  });
+
   it('names the Linux button in every language', () => {
     expect(Object.keys(setupForLinux).sort()).toEqual(readdirSync('locales').filter(file => file.endsWith('.yml')).map(file => file.slice(0, -4)).sort());
   });

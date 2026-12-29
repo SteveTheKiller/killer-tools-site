@@ -30,7 +30,8 @@ const details = (key: string) => sentences(text(key), locale.value).slice(1);
 const system = String(route.query.system ?? '') || linuxOf(navigator.userAgent);
 const onLinux = ['linux', 'ubuntu', 'debian', 'fedora', 'opensuse'].includes(system);
 
-// These forward to the newest file (public/setup/download). They are full addresses, so the Android app opens them in a browser.
+// These start the download of the newest file (public/setup/download), in a tab of their own. The Android app opens them
+// itself and gives the file to the browser.
 const downloadUrl = 'https://killertools.net/setup/download';
 const arrow = 'M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z';
 
@@ -201,7 +202,7 @@ useHead({
         {{ text('pages.setup.otherSystem') }}
       </p>
       <template #others>
-        <a v-if="onLinux" class="kt-search-btn page-other" :href="`${downloadUrl}#windows`">{{ text('pages.setup.winHeading') }}</a>
+        <a v-if="onLinux" class="kt-search-btn page-other" :href="`${downloadUrl}#windows`" target="_blank" rel="noopener">{{ text('pages.setup.winHeading') }}</a>
         <RouterLink v-else class="kt-search-btn page-other" :to="{ query: route.query, hash: '#linux' }">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
           {{ setupForLinux[locale] ?? setupForLinux.en }}
@@ -229,7 +230,7 @@ useHead({
             <small v-if="isLikely(item.systems)" class="setup-likely">{{ text('pages.setup.likely') }}</small>
           </label>
         </div>
-        <a class="setup-download kt-search-btn" :href="`${downloadUrl}#${linuxFile.id}`">
+        <a class="setup-download kt-search-btn" :href="`${downloadUrl}#${linuxFile.id}`" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
           <span>{{ t('pages.mcp.setup.get') }}</span>
         </a>
