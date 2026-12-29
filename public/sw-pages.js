@@ -63,12 +63,24 @@ globalThis.addEventListener('fetch', (event) => {
   event.respondWith(openPage(event.request, url.pathname));
 });
 
-// Workers from before this file answered every new page with the site's 404, and
-// the pages they opened can't help themselves. Only the first worker with this
-// file finds no OPENED cache next to an active worker, so this happens once.
+// The oldest workers saved the whole site, so a setup page among their files
+// means that their visitors already get it.
+async function savedSiteHasSetup() {
+  for (const name of await caches.keys()) {
+    const files = await (await caches.open(name)).keys();
+    if (files.some(({ url }) => /\/assets\/Setup-[^/]+\.js/.test(url))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// Workers from before the setup page answer it with the site's 404, and the
+// pages they opened can't help themselves. Only the first worker with this file
+// finds no OPENED cache next to an active worker, so this happens once.
 globalThis.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    if (globalThis.registration.active && !(await caches.has(OPENED))) {
+    if (globalThis.registration.active && !(await caches.has(OPENED)) && !(await savedSiteHasSetup())) {
       await caches.open(FROM_OLD_WORKER);
     }
   })());
@@ -82,7 +94,8 @@ globalThis.addEventListener('activate', (event) => {
     if (!replacesOldWorker) {
       return;
     }
-    // Nothing can be typed on the setup pages, so only they are loaded again.
+    // Nothing can be typed on the setup pages, so only they are loaded again. The
+    // address here is the one a tab was opened with, not where it went from there.
     // Waiting for navigate here would block it: it needs this worker to be active.
     for (const client of await globalThis.clients.matchAll({ type: 'window' })) {
       if (isSetup(new URL(client.url).pathname)) {

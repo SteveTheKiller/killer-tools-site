@@ -9,7 +9,7 @@ import App from './App.vue';
 import { i18nPlugin } from './plugins/i18n.plugin';
 import { naive } from './plugins/naive.plugin';
 import router from './router';
-import { keepForOffline } from './utils/keepForOffline';
+import { keepForOffline, refreshOpenedPages, rememberOpenedPages } from './utils/keepForOffline';
 import { followNewBuild } from './utils/newBuild';
 import 'virtual:uno.css';
 import '@/assets/kt-terminal.css';
@@ -31,6 +31,9 @@ if (navigator.serviceWorker?.controller) {
 else {
   navigator.serviceWorker?.addEventListener('controllerchange', keepForOffline, { once: true });
 }
+rememberOpenedPages(router);
+// Later, so it never slows down the page that's opening.
+setTimeout(refreshOpenedPages, 5000, router);
 
 registerSW({
   immediate: true,
