@@ -616,8 +616,8 @@ export const policyCategories: {
         path: 'Computer Configuration > Administrative Templates > Windows Components > Microsoft Defender Antivirus > Real-Time Protection',
         registry: 'HKLM\\Software\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection\\DisableRealtimeMonitoring',
         defaultValue: 'Not configured',
-        recommendedValue: 'Enabled',
-        description: 'Ensures real-time scanning is always active.',
+        recommendedValue: '0',
+        description: '0 keeps real-time scanning on, and 1 turns it off.',
         severity: 'Critical',
       },
       {
@@ -2447,9 +2447,9 @@ export const policyCategories: {
         path: 'Computer Configuration > Policies > Administrative Templates > Windows Components > Windows Installer',
         registry: 'HKLM\\Software\\Policies\\Microsoft\\Windows\\Installer\\AlwaysInstallElevated',
         defaultValue: '0',
-        recommendedValue: '1',
-        description: 'Allows standard users to install MSI packages with system privileges. Simplifies software deployment in managed environments without requiring user elevation.',
-        severity: 'Info',
+        recommendedValue: '0',
+        description: 'Installs every MSI package with system rights. That is as good as making every user an administrator, so keep it off.',
+        severity: 'Critical',
       },
       {
         name: 'Disable Windows Installer',
