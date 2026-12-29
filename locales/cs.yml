@@ -1314,7 +1314,7 @@ tools:
     description: "Jeden instalátor pro všechny aplikace Killer ve Windows i Linuxu"
   killer-bench:
     title: KillerBench
-    description: "Open-source nástroj pro diagnostiku a opravy Windows"
+    description: "Open-source nástroj pro diagnostiku a opravy Windows a Linuxu"
   killer-scan:
     title: KillerScan
     description: Rychlý síťový skener pro techniky v terénu. Zjišťování pomocí ARP + ping, testování portů, vyhledání dodavatele a automatická klasifikace zařízení.
@@ -1947,7 +1947,7 @@ pages:
     tagKillerShell: Open-source Windows shell pro pokročilé uživatele
     tagKillerNotes: Open-source šifrovaný poznámkový blok pro Windows, Linux a Android
     tagKillendar: Open-source šifrovaný kalendář pro Windows, Linux a Android
-    tagKillerBench: Open-source nástroj pro diagnostiku a opravy Windows
+    tagKillerBench: Open-source nástroj pro diagnostiku a opravy Windows a Linuxu
     tagKillerShot: Open-source šifrované album snímků obrazovky a virtuální kamera pro Windows a Linux
     linksHeading: Odkazy
     linkLabelSite: Web
@@ -2118,7 +2118,7 @@ pages:
       s2Body: "Spusťte killermcp-configure register ze svého účtu, bez sudo. Před odebráním balíčku spusťte killermcp-configure unregister."
       s3Title: "Otevřete nový chat s agentem a ptejte se."
       s3Body: "KillerMCP najde nástroje KillerTools a aplikace Killer nainstalované v /opt přes jedno připojení."
-      limits: "Nástroje KillerTools, souborové nástroje a aplikace Killer s příkazovým řádkem pro Linux, například KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 a KillerShot 2.0.1, fungují v Linuxu. KillerShell a KillerBench jsou aplikace pro Windows. Vytváření PDF ze zpráv a webových stránek a podepisování PDF zatím v Linuxu nejsou k dispozici."
+      limits: "Nástroje KillerTools, souborové nástroje a aplikace Killer s příkazovým řádkem pro Linux, například KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 a KillerShot 2.0.1, fungují v Linuxu. KillerShell je aplikace pro Windows a KillerMCP zatím spolupracuje s KillerBench jen ve Windows. Vytváření PDF ze zpráv a webových stránek a podepisování PDF zatím v Linuxu nejsou k dispozici."
     twice:
       title: 'Proč {km} běží dvakrát'
       body: 'Claude Desktop spouští každý místní server MCP dvakrát. Jedna kopie obsluhuje chaty samotné aplikace a druhá obsluhuje relace Claude, které tento počítač používají vzdáleně. Dva procesy KillerMCP.exe pod Claude ve Správci úloh jsou proto normální. KillerMCP není nainstalován dvakrát a není potřeba nic opravovat.'

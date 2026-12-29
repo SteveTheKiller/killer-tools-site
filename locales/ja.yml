@@ -1314,7 +1314,7 @@ tools:
     description: "Windows と Linux のすべての Killer アプリに対応した 1 つのインストーラー"
   killer-bench:
     title: KillerBench
-    description: "Windows向けオープンソース診断・修復ワークベンチ"
+    description: "WindowsとLinux向けオープンソース診断・修復ワークベンチ"
   killer-scan:
     title: KillerScan
     description: フィールドテクニシャンのための高速ネットワークスキャナーです。ARP＋pingによる探索、ポートプローブ、ベンダー検索、デバイスの自動分類に対応します。
@@ -1978,7 +1978,7 @@ pages:
     tagKillerShell: パワーユーザー向けオープンソースWindowsシェル
     tagKillerNotes: Windows、Linux、Android向けオープンソース暗号化メモ帳
     tagKillendar: Windows、Linux、Android向けオープンソース暗号化カレンダー
-    tagKillerBench: Windows向けオープンソース診断・修復ワークベンチ
+    tagKillerBench: WindowsとLinux向けオープンソース診断・修復ワークベンチ
     tagKillerShot: WindowsとLinux向けオープンソース暗号化スクリーンショットアルバムと仮想カメラ
     linksHeading: リンク
     linkLabelSite: サイト
@@ -2149,7 +2149,7 @@ pages:
       s2Body: "自分のアカウントで sudo を使わずに killermcp-configure register を実行します。パッケージを削除する前に killermcp-configure unregister を実行してください。"
       s3Title: "新しいエージェントのチャットを開いて質問します。"
       s3Body: "KillerMCP は、1 つの接続で KillerTools のユーティリティと /opt にインストールされた Killer アプリを見つけます。"
-      limits: "KillerTools のユーティリティとファイルツール、そして KillerPDF 2.0、KillerScan、Killendar、KillerNotes 2.0、KillerShot 2.0.1 など Linux 用のコマンドラインを持つ Killer アプリは、Linux で動作します。KillerShell と KillerBench は Windows 用アプリです。レポートや Web ページからの PDF の作成と PDF の署名は、まだ Linux では使えません。"
+      limits: "KillerTools のユーティリティとファイルツール、そして KillerPDF 2.0、KillerScan、Killendar、KillerNotes 2.0、KillerShot 2.0.1 など Linux 用のコマンドラインを持つ Killer アプリは、Linux で動作します。KillerShell は Windows 用アプリで、KillerMCP が KillerBench と連携できるのは今のところ Windows だけです。レポートや Web ページからの PDF の作成と PDF の署名は、まだ Linux では使えません。"
     twice:
       title: '{km} が 2 つ実行される理由'
       body: 'Claude Desktop は各ローカル MCP サーバーを 2 回起動します。1 つはアプリ自体のチャットを処理し、もう 1 つはこのコンピューターをリモートで使用する Claude セッションを処理します。そのため、タスク マネージャーで Claude の下に KillerMCP.exe のプロセスが 2 つ表示されるのは正常です。KillerMCP が二重にインストールされているわけではなく、修正の必要はありません。'

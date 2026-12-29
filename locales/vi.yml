@@ -1318,7 +1318,7 @@ tools:
     description: "Một trình cài đặt cho mọi ứng dụng Killer trên Windows và Linux"
   killer-bench:
     title: KillerBench
-    description: "Bộ công cụ chẩn đoán và sửa chữa mã nguồn mở cho Windows"
+    description: "Bộ công cụ chẩn đoán và sửa chữa mã nguồn mở cho Windows và Linux"
   killer-scan:
     title: KillerScan
     description: Trình quét mạng nhanh dành cho kỹ thuật viên hiện trường. Khám phá bằng ARP và ping, dò cổng, tra cứu nhà sản xuất và tự động phân loại thiết bị.
@@ -1982,7 +1982,7 @@ pages:
     tagKillerShell: Shell Windows mã nguồn mở cho người dùng nâng cao
     tagKillerNotes: Sổ ghi chú mã hóa mã nguồn mở cho Windows, Linux và Android
     tagKillendar: Lịch mã hóa mã nguồn mở cho Windows, Linux và Android
-    tagKillerBench: Bộ công cụ chẩn đoán và sửa chữa mã nguồn mở cho Windows
+    tagKillerBench: Bộ công cụ chẩn đoán và sửa chữa mã nguồn mở cho Windows và Linux
     tagKillerShot: Album ảnh chụp màn hình mã hóa và camera ảo mã nguồn mở cho Windows và Linux
     linksHeading: Liên kết
     linkLabelSite: Trang web
@@ -2124,7 +2124,7 @@ pages:
       s2Body: "Chạy killermcp-configure register từ tài khoản của chính bạn, không dùng sudo. Chạy killermcp-configure unregister trước khi gỡ gói."
       s3Title: "Mở một cuộc trò chuyện mới với tác nhân và đặt câu hỏi."
       s3Body: "KillerMCP tìm thấy các tiện ích KillerTools và các ứng dụng Killer cài trong /opt qua một kết nối."
-      limits: "Các tiện ích KillerTools, công cụ tệp và các ứng dụng Killer có dòng lệnh Linux, như KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 và KillerShot 2.0.1, hoạt động trên Linux. KillerShell và KillerBench là ứng dụng Windows. Việc tạo PDF từ báo cáo và trang web, cũng như ký PDF, chưa có trên Linux."
+      limits: "Các tiện ích KillerTools, công cụ tệp và các ứng dụng Killer có dòng lệnh Linux, như KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 và KillerShot 2.0.1, hoạt động trên Linux. KillerShell là ứng dụng Windows, và hiện KillerMCP chỉ làm việc với KillerBench trên Windows. Việc tạo PDF từ báo cáo và trang web, cũng như ký PDF, chưa có trên Linux."
     twice:
       title: Vì sao {km} chạy hai lần
       body: Claude Desktop khởi động mỗi máy chủ MCP cục bộ hai lần. Một bản phục vụ các cuộc trò chuyện của chính ứng dụng, bản còn lại phục vụ các phiên Claude sử dụng máy tính này từ xa. Việc thấy hai tiến trình KillerMCP.exe dưới Claude trong Trình quản lý tác vụ là bình thường. KillerMCP không được cài đặt hai lần và không cần sửa gì cả.

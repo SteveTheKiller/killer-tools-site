@@ -1314,7 +1314,7 @@ tools:
     description: "Egyetlen telepítő az összes Killer alkalmazáshoz Windowsra és Linuxra"
   killer-bench:
     title: KillerBench
-    description: "Nyílt forráskódú diagnosztikai és javítási eszköztár Windowsra"
+    description: "Nyílt forráskódú diagnosztikai és javítási eszköztár Windowsra és Linuxra"
   killer-scan:
     title: KillerScan
     description: Gyors hálózati szkenner terepen dolgozó technikusoknak. ARP + ping felderítés, portvizsgálat, gyártókeresés és automatikus eszközosztályozás.
@@ -1947,7 +1947,7 @@ pages:
     tagKillerShell: 'Nyílt forráskódú Windows shell haladó felhasználóknak'
     tagKillerNotes: Nyílt forráskódú titkosított jegyzetfüzet Windowsra, Linuxra és Androidra
     tagKillendar: Nyílt forráskódú titkosított naptár Windowsra, Linuxra és Androidra
-    tagKillerBench: Nyílt forráskódú diagnosztikai és javítási eszköztár Windowsra
+    tagKillerBench: Nyílt forráskódú diagnosztikai és javítási eszköztár Windowsra és Linuxra
     tagKillerShot: Nyílt forráskódú titkosított képernyőkép-album és virtuális kamera Windowsra és Linuxra
     linksHeading: Linkek
     linkLabelSite: Oldal
@@ -2118,7 +2118,7 @@ pages:
       s2Body: "Futtassa a killermcp-configure register parancsot a saját fiókjából, sudo nélkül. A csomag eltávolítása előtt futtassa a killermcp-configure unregister parancsot."
       s3Title: "Nyisson új csevegést az ügynökkel, és kérdezzen."
       s3Body: "A KillerMCP egyetlen kapcsolaton át megtalálja a KillerTools segédprogramokat és a /opt alá telepített Killer alkalmazásokat."
-      limits: "A KillerTools segédprogramok és a fájleszközök működnek Linuxon, ahogy a Linux parancssorral rendelkező Killer alkalmazások is, például a KillerPDF 2.0, a KillerScan, a Killendar, a KillerNotes 2.0 és a KillerShot 2.0.1. A KillerShell és a KillerBench Windows-alkalmazás. A jelentésekből és weboldalakból történő PDF-létrehozás, valamint a PDF-aláírás Linuxon még nem érhető el."
+      limits: "A KillerTools segédprogramok és a fájleszközök működnek Linuxon, ahogy a Linux parancssorral rendelkező Killer alkalmazások is, például a KillerPDF 2.0, a KillerScan, a Killendar, a KillerNotes 2.0 és a KillerShot 2.0.1. A KillerShell Windows-alkalmazás, a KillerMCP pedig egyelőre csak Windowson működik együtt a KillerBench alkalmazással. A jelentésekből és weboldalakból történő PDF-létrehozás, valamint a PDF-aláírás Linuxon még nem érhető el."
     twice:
       title: 'Miért fut kétszer a {km}'
       body: 'A Claude Desktop minden helyi MCP-kiszolgálót kétszer indít el. Az egyik példány az alkalmazás saját csevegéseit szolgálja ki, a másik pedig azokat a Claude-munkameneteket, amelyek távolról használják ezt a számítógépet. Ezért normális, ha a Feladatkezelőben a Claude alatt két KillerMCP.exe folyamat látható. A KillerMCP nincs kétszer telepítve, és semmit sem kell javítani.'

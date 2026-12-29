@@ -1728,7 +1728,7 @@ tools:
     description: "Один інсталятор для всіх програм Killer у Windows і Linux"
   killer-bench:
     title: KillerBench
-    description: "Інструменти діагностики й відновлення з відкритим кодом для Windows"
+    description: "Інструменти діагностики й відновлення з відкритим кодом для Windows і Linux"
   killer-scan:
     title: KillerScan
     description: Швидкий сканер мережі для польових техніків. Виявлення через ARP і ping, зондування портів, пошук виробника та автоматична класифікація пристроїв.
@@ -1982,7 +1982,7 @@ pages:
     tagKillerShell: Оболонка Windows з відкритим кодом для досвідчених користувачів
     tagKillerNotes: Зашифрований блокнот з відкритим кодом для Windows, Linux і Android
     tagKillendar: Зашифрований календар з відкритим кодом для Windows, Linux і Android
-    tagKillerBench: Інструменти діагностики й відновлення з відкритим кодом для Windows
+    tagKillerBench: Інструменти діагностики й відновлення з відкритим кодом для Windows і Linux
     tagKillerShot: Зашифрований альбом знімків екрана та віртуальна камера з відкритим кодом для Windows і Linux
     linksHeading: Посилання
     linkLabelSite: Сайт
@@ -2153,7 +2153,7 @@ pages:
       s2Body: "Виконайте killermcp-configure register зі свого облікового запису, без sudo. Перед видаленням пакета виконайте killermcp-configure unregister."
       s3Title: "Відкрийте новий чат з агентом і запитуйте."
       s3Body: "KillerMCP знаходить утиліти KillerTools і застосунки Killer, встановлені в /opt, через одне підключення."
-      limits: "Утиліти KillerTools і файлові інструменти працюють у Linux, як і застосунки Killer із командним рядком для Linux, як-от KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 і KillerShot 2.0.1. KillerShell і KillerBench є застосунками для Windows. Створення PDF зі звітів і вебсторінок та підпис PDF у Linux поки недоступні."
+      limits: "Утиліти KillerTools і файлові інструменти працюють у Linux, як і застосунки Killer із командним рядком для Linux, як-от KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 і KillerShot 2.0.1. KillerShell є застосунком для Windows, а з KillerBench KillerMCP поки працює лише у Windows. Створення PDF зі звітів і вебсторінок та підпис PDF у Linux поки недоступні."
     twice:
       title: 'Чому {km} запущено двічі'
       body: 'Claude Desktop запускає кожен локальний MCP-сервер двічі. Одна копія обслуговує чати самої програми, а інша обслуговує сеанси Claude, які використовують цей комп''ютер віддалено. Тому в диспетчері завдань під Claude нормально бачити два процеси KillerMCP.exe. KillerMCP не встановлено двічі, і нічого виправляти не потрібно.'

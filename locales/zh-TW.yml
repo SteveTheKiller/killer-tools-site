@@ -1314,7 +1314,7 @@ tools:
     description: "一個安裝程式，裝好 Windows 和 Linux 上的所有 Killer 應用程式"
   killer-bench:
     title: KillerBench
-    description: "Windows 開源診斷與修復工作台"
+    description: "Windows 和 Linux 開源診斷與修復工作台"
   killer-scan:
     title: KillerScan
     description: 為現場技術人員打造的快速網路掃描器。ARP + ping 探索、連接埠探測、供應商查詢與自動裝置分類。
@@ -1978,7 +1978,7 @@ pages:
     tagKillerShell: '面向進階使用者的 Windows 開源 Shell'
     tagKillerNotes: Windows、Linux 和 Android 開源加密記事本
     tagKillendar: Windows、Linux 和 Android 開源加密行事曆
-    tagKillerBench: Windows 開源診斷與修復工作台
+    tagKillerBench: Windows 和 Linux 開源診斷與修復工作台
     tagKillerShot: Windows 和 Linux 開源加密螢幕擷取畫面相簿與虛擬攝影機
     linksHeading: 連結
     linkLabelSite: 網站
@@ -2149,7 +2149,7 @@ pages:
       s2Body: "在你自己的帳號下執行 killermcp-configure register，不要使用 sudo。移除套件之前，請執行 killermcp-configure unregister。"
       s3Title: "開啟新的代理程式對話並提問。"
       s3Body: "KillerMCP 透過一個連線找到 KillerTools 公用程式和安裝在 /opt 下的 Killer 應用程式。"
-      limits: "KillerTools 公用程式、檔案工具，以及具有 Linux 命令列的 Killer 應用程式（如 KillerPDF 2.0、KillerScan、Killendar、KillerNotes 2.0 和 KillerShot 2.0.1）可在 Linux 上使用。KillerShell 和 KillerBench 是 Windows 應用程式。從報告和網頁建立 PDF 以及簽署 PDF 在 Linux 上暫不可用。"
+      limits: "KillerTools 公用程式、檔案工具，以及具有 Linux 命令列的 Killer 應用程式（如 KillerPDF 2.0、KillerScan、Killendar、KillerNotes 2.0 和 KillerShot 2.0.1）可在 Linux 上使用。KillerShell 是 Windows 應用程式，KillerMCP 目前僅在 Windows 上支援 KillerBench。從報告和網頁建立 PDF 以及簽署 PDF 在 Linux 上暫不可用。"
     twice:
       title: '為什麼 {km} 會執行兩次'
       body: 'Claude Desktop 會將每個本機 MCP 伺服器啟動兩次。一個副本負責應用程式本身的聊天，另一個負責從遠端使用這台電腦的 Claude 工作階段。因此，在工作管理員中看到 Claude 底下有兩個 KillerMCP.exe 處理程序是正常的。KillerMCP 並沒有安裝兩次，也不需要修正任何問題。'

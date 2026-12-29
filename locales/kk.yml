@@ -1314,7 +1314,7 @@ tools:
     description: "Windows пен Linux жүйелеріндегі барлық Killer қолданбасына арналған бір орнатқыш"
   killer-bench:
     title: KillerBench
-    description: "Windows үшін ашық бастапқы кодты диагностика және жөндеу құралдары"
+    description: "Windows және Linux үшін ашық бастапқы кодты диагностика және жөндеу құралдары"
   killer-scan:
     title: KillerScan
     description: Далалық техниктерге арналған жылдам желі сканері. ARP + ping арқылы табу, порттарды тексеру, жеткізушіні іздеу және құрылғыларды автоматты жіктеу.
@@ -1978,7 +1978,7 @@ pages:
     tagKillerShell: Тәжірибелі пайдаланушыларға арналған ашық бастапқы кодты Windows қабықшасы
     tagKillerNotes: Windows, Linux және Android үшін ашық бастапқы кодты шифрланған блокнот
     tagKillendar: Windows, Linux және Android үшін ашық бастапқы кодты шифрланған күнтізбе
-    tagKillerBench: Windows үшін ашық бастапқы кодты диагностика және жөндеу құралдары
+    tagKillerBench: Windows және Linux үшін ашық бастапқы кодты диагностика және жөндеу құралдары
     tagKillerShot: Windows және Linux үшін ашық бастапқы кодты шифрланған скриншот альбомы және виртуалды камера
     linksHeading: Сілтемелер
     linkLabelSite: Сайт
@@ -2149,7 +2149,7 @@ pages:
       s2Body: "killermcp-configure register пәрменін өз тіркелгіңізден, sudo қолданбай орындаңыз. Пакетті жою алдында killermcp-configure unregister пәрменін орындаңыз."
       s3Title: "Агентпен жаңа чат ашып, сұраңыз."
       s3Body: "KillerMCP бір қосылым арқылы KillerTools утилиталарын және /opt астына орнатылған Killer қолданбаларын табады."
-      limits: "KillerTools утилиталары, файл құралдары және KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 және KillerShot 2.0.1 сияқты Linux пәрмен жолы бар Killer қолданбалары Linux жүйесінде жұмыс істейді. KillerShell және KillerBench Windows қолданбалары болып табылады. Есептер мен веб-беттерден PDF жасау және PDF қол қою Linux жүйесінде әлі қолжетімді емес."
+      limits: "KillerTools утилиталары, файл құралдары және KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 және KillerShot 2.0.1 сияқты Linux пәрмен жолы бар Killer қолданбалары Linux жүйесінде жұмыс істейді. KillerShell Windows қолданбасы болып табылады, ал KillerMCP әзірге KillerBench қолданбасымен тек Windows жүйесінде жұмыс істейді. Есептер мен веб-беттерден PDF жасау және PDF қол қою Linux жүйесінде әлі қолжетімді емес."
     twice:
       title: '{km} неге екі рет іске қосылады'
       body: 'Claude Desktop әр жергілікті MCP серверін екі рет іске қосады. Бір көшірмесі қолданбаның өз чаттарына қызмет етеді, ал екіншісі осы компьютерді қашықтан пайдаланатын Claude сеанстарына қызмет етеді. Сондықтан Тапсырмалар диспетчерінде Claude астында екі KillerMCP.exe процесін көру қалыпты жағдай. KillerMCP екі рет орнатылмаған және ештеңені түзетудің қажеті жоқ.'

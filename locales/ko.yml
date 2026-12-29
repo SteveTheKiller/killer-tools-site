@@ -1314,7 +1314,7 @@ tools:
     description: "Windows와 Linux의 모든 Killer 앱을 위한 단 하나의 설치 프로그램"
   killer-bench:
     title: KillerBench
-    description: "Windows용 오픈 소스 진단 및 복구 워크벤치"
+    description: "Windows 및 Linux용 오픈 소스 진단 및 복구 워크벤치"
   killer-scan:
     title: KillerScan
     description: 현장 기술자를 위한 빠른 네트워크 스캐너입니다. ARP와 ping 탐색, 포트 검사, 공급업체 조회, 자동 기기 분류를 제공합니다.
@@ -1978,7 +1978,7 @@ pages:
     tagKillerShell: 파워 유저를 위한 Windows용 오픈 소스 셸
     tagKillerNotes: Windows, Linux 및 Android용 오픈 소스 암호화 메모장
     tagKillendar: Windows, Linux 및 Android용 오픈 소스 암호화 캘린더
-    tagKillerBench: Windows용 오픈 소스 진단 및 복구 워크벤치
+    tagKillerBench: Windows 및 Linux용 오픈 소스 진단 및 복구 워크벤치
     tagKillerShot: Windows 및 Linux용 오픈 소스 암호화 스크린샷 앨범 및 가상 카메라
     linksHeading: 링크
     linkLabelSite: 사이트
@@ -2120,7 +2120,7 @@ pages:
       s2Body: "sudo 없이 본인 계정에서 killermcp-configure register를 실행하세요. 패키지를 제거하기 전에 killermcp-configure unregister를 실행하세요."
       s3Title: "새 에이전트 대화를 열고 요청하세요."
       s3Body: "KillerMCP는 연결 하나로 KillerTools 유틸리티와 /opt 아래에 설치된 Killer 앱을 찾습니다."
-      limits: "KillerTools 유틸리티와 파일 도구, 그리고 KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0, KillerShot 2.0.1처럼 Linux 명령줄이 있는 Killer 앱은 Linux에서 동작합니다. KillerShell과 KillerBench는 Windows 앱입니다. 보고서와 웹 페이지로 PDF 만들기와 PDF 서명은 아직 Linux에서 사용할 수 없습니다."
+      limits: "KillerTools 유틸리티와 파일 도구, 그리고 KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0, KillerShot 2.0.1처럼 Linux 명령줄이 있는 Killer 앱은 Linux에서 동작합니다. KillerShell은 Windows 앱이며, KillerMCP는 아직 Windows에서만 KillerBench와 함께 작동합니다. 보고서와 웹 페이지로 PDF 만들기와 PDF 서명은 아직 Linux에서 사용할 수 없습니다."
     twice:
       title: '{km}이(가) 두 번 실행되는 이유'
       body: Claude Desktop은 각 로컬 MCP 서버를 두 번 시작합니다. 하나는 앱 자체의 채팅을, 다른 하나는 이 컴퓨터를 원격으로 사용하는 Claude 세션을 처리합니다. 작업 관리자에서 Claude 아래에 KillerMCP.exe 프로세스가 두 개 보이는 것은 정상입니다. KillerMCP가 두 번 설치된 것이 아니며, 고칠 것은 없습니다.

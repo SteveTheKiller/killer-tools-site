@@ -1314,7 +1314,7 @@ tools:
     description: "One installer for every Killer app on Windows and Linux"
   killer-bench:
     title: KillerBench
-    description: "Open-source diagnosis and repair workbench for Windows"
+    description: "Open-source diagnosis and repair workbench for Windows and Linux"
   killer-scan:
     title: KillerScan
     description: Fast network scanner for field techs. ARP + ping discovery, port probing, vendor lookup, and automatic device classification.
@@ -1978,7 +1978,7 @@ pages:
     tagKillerShell: Open-source Windows shell for power users
     tagKillerNotes: Open-source encrypted notepad for Windows, Linux, and Android
     tagKillendar: Open-source encrypted calendar for Windows, Linux, and Android
-    tagKillerBench: Open-source diagnosis and repair workbench for Windows
+    tagKillerBench: Open-source diagnosis and repair workbench for Windows and Linux
     tagKillerShot: Open-source encrypted screenshot album and virtual camera for Windows and Linux
     linksHeading: Links
     linkLabelSite: Site
@@ -2120,7 +2120,7 @@ pages:
       s2Body: "Run killermcp-configure register from your own account, without sudo. Run killermcp-configure unregister before removing the package."
       s3Title: "Open a new agent chat and ask."
       s3Body: "KillerMCP finds the KillerTools utilities and the Killer apps installed under /opt through one connection."
-      limits: "The KillerTools utilities and file tools work on Linux, along with the Killer apps that have a Linux command line, such as KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0, and KillerShot 2.0.1. KillerShell and KillerBench are Windows apps. Creating PDFs from reports and web pages and signing PDFs are not available on Linux yet."
+      limits: "The KillerTools utilities and file tools work on Linux, along with the Killer apps that have a Linux command line, such as KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0, and KillerShot 2.0.1. KillerShell is a Windows app, and KillerMCP works with KillerBench only on Windows so far. Creating PDFs from reports and web pages and signing PDFs are not available on Linux yet."
     twice:
       title: Why {km} runs twice
       body: Claude Desktop starts each local MCP server twice. One copy serves the app's own chats, and the other serves Claude sessions that use this computer remotely. Seeing two KillerMCP.exe processes under Claude in Task Manager is normal. KillerMCP is not installed twice, and nothing needs to be fixed.

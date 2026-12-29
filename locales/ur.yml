@@ -1314,7 +1314,7 @@ tools:
     description: "Windows اور Linux پر تمام Killer ایپس کے لیے ایک ہی انسٹالر"
   killer-bench:
     title: KillerBench
-    description: "Windows کے لیے اوپن سورس تشخیص اور مرمت ورک بینچ"
+    description: "Windows اور Linux کے لیے اوپن سورس تشخیص اور مرمت ورک بینچ"
   killer-scan:
     title: KillerScan
     description: فیلڈ ٹیکنیشنز کے لیے تیز نیٹ ورک اسکینر۔ ARP + پنگ ڈسکوری، پورٹ پروبنگ، وینڈر لک اپ اور خودکار ڈیوائس درجہ بندی۔
@@ -1978,7 +1978,7 @@ pages:
     tagKillerShell: پاور یوزرز کے لیے اوپن سورس Windows شیل
     tagKillerNotes: Windows، Linux اور Android کے لیے اوپن سورس انکرپٹڈ نوٹ پیڈ
     tagKillendar: Windows، Linux اور Android کے لیے اوپن سورس انکرپٹڈ کیلنڈر
-    tagKillerBench: Windows کے لیے اوپن سورس تشخیص اور مرمت ورک بینچ
+    tagKillerBench: Windows اور Linux کے لیے اوپن سورس تشخیص اور مرمت ورک بینچ
     tagKillerShot: Windows اور Linux کے لیے اوپن سورس انکرپٹڈ اسکرین شاٹ البم اور ورچوئل کیمرہ
     linksHeading: لنکس
     linkLabelSite: سائٹ
@@ -2120,7 +2120,7 @@ pages:
       s2Body: "اپنے اکاؤنٹ سے sudo کے بغیر killermcp-configure register چلائیں۔ پیکج ہٹانے سے پہلے killermcp-configure unregister چلائیں۔"
       s3Title: "ایجنٹ کی نئی چیٹ کھولیں اور پوچھیں۔"
       s3Body: "KillerMCP ایک کنکشن کے ذریعے KillerTools یوٹیلیٹیز اور /opt کے تحت انسٹال شدہ Killer ایپس تلاش کر لیتا ہے۔"
-      limits: "KillerTools یوٹیلیٹیز، فائل ٹولز اور Linux کمانڈ لائن والی Killer ایپس، جیسے KillerPDF 2.0، KillerScan، Killendar، KillerNotes 2.0 اور KillerShot 2.0.1، Linux پر کام کرتی ہیں۔ KillerShell اور KillerBench Windows ایپس ہیں۔ رپورٹس اور ویب صفحات سے PDF بنانا اور PDF پر دستخط Linux پر ابھی دستیاب نہیں ہیں۔"
+      limits: "KillerTools یوٹیلیٹیز، فائل ٹولز اور Linux کمانڈ لائن والی Killer ایپس، جیسے KillerPDF 2.0، KillerScan، Killendar، KillerNotes 2.0 اور KillerShot 2.0.1، Linux پر کام کرتی ہیں۔ KillerShell ایک Windows ایپ ہے، اور KillerMCP فی الحال KillerBench کے ساتھ صرف Windows پر کام کرتا ہے۔ رپورٹس اور ویب صفحات سے PDF بنانا اور PDF پر دستخط Linux پر ابھی دستیاب نہیں ہیں۔"
     twice:
       title: '{km} دو بار کیوں چلتا ہے'
       body: Claude Desktop ہر مقامی MCP سرور کو دو بار شروع کرتا ہے۔ ایک کاپی ایپ کی اپنی چیٹس کو سنبھالتی ہے، اور دوسری ان Claude سیشنز کو جو اس کمپیوٹر کو ریموٹ طور پر استعمال کرتے ہیں۔ Task Manager میں Claude کے تحت دو KillerMCP.exe پروسیسز نظر آنا معمول کی بات ہے۔ KillerMCP دو بار انسٹال نہیں ہوا اور کچھ ٹھیک کرنے کی ضرورت نہیں۔

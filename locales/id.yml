@@ -1314,7 +1314,7 @@ tools:
     description: "Satu penginstal untuk semua aplikasi Killer di Windows dan Linux"
   killer-bench:
     title: KillerBench
-    description: "Workbench diagnosis dan perbaikan open source untuk Windows"
+    description: "Workbench diagnosis dan perbaikan open source untuk Windows dan Linux"
   killer-scan:
     title: KillerScan
     description: Pemindai jaringan cepat untuk teknisi lapangan. Penemuan ARP + ping, pemeriksaan port, pencarian vendor, dan klasifikasi perangkat otomatis.
@@ -1978,7 +1978,7 @@ pages:
     tagKillerShell: Shell Windows open source untuk pengguna mahir
     tagKillerNotes: Buku catatan terenkripsi open source untuk Windows, Linux, dan Android
     tagKillendar: Kalender terenkripsi open source untuk Windows, Linux, dan Android
-    tagKillerBench: Workbench diagnosis dan perbaikan open source untuk Windows
+    tagKillerBench: Workbench diagnosis dan perbaikan open source untuk Windows dan Linux
     tagKillerShot: Album tangkapan layar terenkripsi dan kamera virtual open source untuk Windows dan Linux
     linksHeading: Tautan
     linkLabelSite: Situs
@@ -2120,7 +2120,7 @@ pages:
       s2Body: "Jalankan killermcp-configure register dari akun Anda sendiri, tanpa sudo. Jalankan killermcp-configure unregister sebelum menghapus paket."
       s3Title: "Buka obrolan agen baru dan bertanyalah."
       s3Body: "KillerMCP menemukan utilitas KillerTools dan aplikasi Killer yang terinstal di /opt melalui satu koneksi."
-      limits: "Utilitas KillerTools, alat berkas, dan aplikasi Killer yang memiliki baris perintah Linux, seperti KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0, dan KillerShot 2.0.1, berfungsi di Linux. KillerShell dan KillerBench adalah aplikasi Windows. Pembuatan PDF dari laporan dan halaman web serta penandatanganan PDF belum tersedia di Linux."
+      limits: "Utilitas KillerTools, alat berkas, dan aplikasi Killer yang memiliki baris perintah Linux, seperti KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0, dan KillerShot 2.0.1, berfungsi di Linux. KillerShell adalah aplikasi Windows, dan untuk saat ini KillerMCP hanya bekerja dengan KillerBench di Windows. Pembuatan PDF dari laporan dan halaman web serta penandatanganan PDF belum tersedia di Linux."
     twice:
       title: Mengapa {km} berjalan dua kali
       body: Claude Desktop memulai setiap server MCP lokal dua kali. Satu salinan melayani obrolan aplikasi itu sendiri, dan yang lain melayani sesi Claude yang memakai komputer ini dari jarak jauh. Melihat dua proses KillerMCP.exe di bawah Claude di Task Manager adalah hal yang normal. KillerMCP tidak terinstal dua kali, dan tidak ada yang perlu diperbaiki.

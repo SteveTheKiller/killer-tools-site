@@ -1314,7 +1314,7 @@ tools:
     description: "یک نصب‌کننده برای همه برنامه‌های Killer در Windows و Linux"
   killer-bench:
     title: KillerBench
-    description: "میز کار متن‌باز عیب‌یابی و تعمیر برای Windows"
+    description: "میز کار متن‌باز عیب‌یابی و تعمیر برای Windows و Linux"
   killer-scan:
     title: KillerScan
     description: اسکنر سریع شبکه برای تکنسین‌های میدانی. کشف با ARP و ping، بررسی پورت، جستجوی فروشنده و طبقه‌بندی خودکار دستگاه.
@@ -1978,7 +1978,7 @@ pages:
     tagKillerShell: شل Windows متن‌باز برای کاربران حرفه‌ای
     tagKillerNotes: دفترچه یادداشت رمزنگاری‌شده متن‌باز برای Windows، Linux و Android
     tagKillendar: تقویم رمزنگاری‌شده متن‌باز برای Windows، Linux و Android
-    tagKillerBench: میز کار متن‌باز عیب‌یابی و تعمیر برای Windows
+    tagKillerBench: میز کار متن‌باز عیب‌یابی و تعمیر برای Windows و Linux
     tagKillerShot: آلبوم اسکرین‌شات رمزنگاری‌شده و دوربین مجازی متن‌باز برای Windows و Linux
     linksHeading: پیوندها
     linkLabelSite: سایت
@@ -2120,7 +2120,7 @@ pages:
       s2Body: "killermcp-configure register را از حساب خودتان و بدون sudo اجرا کنید. پیش از حذف بسته، killermcp-configure unregister را اجرا کنید."
       s3Title: "یک گفت‌وگوی تازه با عامل باز کنید و بپرسید."
       s3Body: "KillerMCP ابزارهای KillerTools و برنامه‌های Killer نصب‌شده در /opt را از طریق یک اتصال پیدا می‌کند."
-      limits: "ابزارهای KillerTools و ابزارهای فایل روی Linux کار می‌کنند، همراه با برنامه‌های Killer که خط فرمان Linux دارند، مانند KillerPDF 2.0، KillerScan، Killendar، KillerNotes 2.0 و KillerShot 2.0.1. KillerShell و KillerBench برنامه‌های Windows هستند. ساخت PDF از گزارش‌ها و صفحه‌های وب و امضای PDF هنوز روی Linux در دسترس نیستند."
+      limits: "ابزارهای KillerTools و ابزارهای فایل روی Linux کار می‌کنند، همراه با برنامه‌های Killer که خط فرمان Linux دارند، مانند KillerPDF 2.0، KillerScan، Killendar، KillerNotes 2.0 و KillerShot 2.0.1. KillerShell برنامه‌ای برای Windows است و KillerMCP فعلاً فقط در Windows با KillerBench کار می‌کند. ساخت PDF از گزارش‌ها و صفحه‌های وب و امضای PDF هنوز روی Linux در دسترس نیستند."
     twice:
       title: چرا {km} دو بار اجرا می‌شود
       body: Claude Desktop هر سرور MCP محلی را دو بار شروع می‌کند. یک نسخه به گفت‌وگوهای خود برنامه سرویس می‌دهد و دیگری به نشست‌های Claude که از راه دور از این رایانه استفاده می‌کنند. دیدن دو فرایند KillerMCP.exe زیر Claude در Task Manager عادی است. KillerMCP دو بار نصب نشده است و چیزی نیاز به رفع ندارد.
