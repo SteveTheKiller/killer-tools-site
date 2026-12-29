@@ -22,10 +22,11 @@ html[data-kt-grain='off'] { --grain: none; }
 html:lang(ar), html:lang(fa), html:lang(ur) { --script: 'Segoe UI', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif; }
 html:lang(he) { --script: 'Segoe UI', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, sans-serif; }
 html:lang(hi) { --script: 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', Mangal, sans-serif; }
+html:lang(th) { --script: 'Leelawadee UI', 'Noto Sans Thai', Thonburi, Tahoma, sans-serif; }
 
 * { box-sizing: border-box; }
 body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 100vh; margin: 0; padding: 24px 16px; background: var(--bg) var(--grain); background-size: 256px 256px; color: var(--text); font: 15px/1.6 'Cascadia Code', 'Fira Code', Consolas, monospace; text-align: center; }
-html:is(:lang(ar), :lang(fa), :lang(ur), :lang(he), :lang(hi)) body { font-family: var(--script); }
+html:is(:lang(ar), :lang(fa), :lang(ur), :lang(he), :lang(hi), :lang(th)) body { font-family: var(--script); }
 a { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 [hidden] { display: none; }

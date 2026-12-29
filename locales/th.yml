@@ -1,0 +1,2235 @@
+"404":
+  notFound: 404 ไม่พบหน้า
+  sorry: ขออภัย ดูเหมือนว่าไม่มีหน้านี้
+  maybe: อาจเป็นเพราะแคชเล่นตลก ลองบังคับรีเฟรชดูไหม
+  backHome: กลับหน้าหลัก
+metadata:
+  homeTitle: เครื่องมือฟรีสำหรับช่างเทคนิคไอที
+  mcpTitle: เซิร์ฟเวอร์ MCP เดียวสำหรับ Killer Tools
+  setupTitle: ติดตั้งแอป Killer
+  homeDescription: ชุดเครื่องมือออนไลน์ฟรีสำหรับผู้เชี่ยวชาญด้านไอที มีเครื่องมือกว่า 80 รายการสำหรับการดูแลระบบ Windows ระบบเครือข่าย อีเมล ความปลอดภัย และการพัฒนา ครอบคลุมงานประจำวันอย่างรหัสข้อผิดพลาด ซับเน็ต ระเบียน DNS และคำสั่ง PowerShell ครบในที่เดียว
+  aboutTitle: เกี่ยวกับ
+  aboutDescription: "เกี่ยวกับ Killer Tools: ชุดเครื่องมือออนไลน์ใช้สะดวก ฟรีและเป็นโอเพนซอร์ส สำหรับนักพัฒนา ผู้ดูแลระบบ และผู้เชี่ยวชาญด้านไอที"
+  androidTitle: แอป Android
+  androidDescription: "Killer Tools สำหรับ Android: กล่องเครื่องมือของ killertools.net ครบทั้งชุดในรูปแบบแอป ขณะนี้อยู่ในช่วงเบต้าแบบปิดบน Google Play และต้องการผู้ร่วมทดสอบ"
+  privacyTitle: ความเป็นส่วนตัว
+  privacyDescription: นโยบายความเป็นส่วนตัวของ Killer Tools ไม่มีการติดตาม ไม่มีคุกกี้ ไม่มีการเก็บข้อมูล การประมวลผลของเครื่องมือทั้งหมดเกิดขึ้นในเบราว์เซอร์ของคุณ
+home:
+  categories:
+    newestTools: เครื่องมือใหม่ล่าสุด
+    favoriteTools: เครื่องมือโปรดของคุณ
+    allTools: เครื่องมือทั้งหมด
+    favoritesDndToolTip: ลากแล้ววางเพื่อจัดลำดับรายการโปรด
+  subtitle: เครื่องมือใช้สะดวกสำหรับนักพัฒนา
+  toggleMenu: เปิดหรือปิดเมนู
+  home: หน้าหลัก
+  uiLib: ไลบรารี UI
+  support: สนับสนุนการพัฒนา killer-tools
+  buyMeACoffee: เลี้ยงกาแฟสักแก้ว
+  follow:
+    title: ชอบ killer-tools ไหม
+    p1: กดดาวให้ได้ที่
+    githubRepository: ที่เก็บ GitHub ของ StevetheKiller
+    thankYou: ขอบคุณ!
+  nav:
+    github: ที่เก็บ GitHub
+    githubRepository: ที่เก็บ GitHub ของ killer-tools
+    about: เกี่ยวกับ killer-tools
+    aboutLabel: เกี่ยวกับ
+    darkMode: โหมดมืด
+    lightMode: โหมดสว่าง
+    mode: สลับโหมดมืดและโหมดสว่าง
+about:
+  content: |
+    # killer-tools
+
+    ช่างเทคนิคภาคสนามไม่มีเวลาให้กับของรกเกินจำเป็น เครื่องมือทุกตัวที่นี่มีอยู่เพราะเคยต้องใช้จริงในงาน ทุกตัวเปิดในเบราว์เซอร์ของคุณและพร้อมใช้งานทันที
+
+    ผู้สร้างเป็นช่างเทคนิคภาคสนามของ MSP แห่งหนึ่ง ดูแลงานเครือข่าย งานผู้ดูแลระบบ และงานสนับสนุนเครื่องผู้ใช้ killer-tools เริ่มต้นจากการ fork โปรเจกต์ยอดเยี่ยมอย่าง [IT-Tools](https://github.com/CorentinTh/it-tools) แล้วเติบโตเป็นสิ่งที่สร้างมาเพื่องานแบบที่ทำอยู่จริง สร้างขึ้นเพื่อค้นหารหัส NDR ระหว่างกำลังแก้ทิกเก็ต สแกนซับเน็ตของลูกค้า และถอดรหัส SafeLink ก่อนคลิก
+
+    ทุกอย่างทำงานในเบราว์เซอร์ของคุณ
+    สร้างและดูแลโดย [Steve the Killer](https://thekiller.net) ถ้าเว็บนี้ช่วยประหยัดเวลาในงานของคุณ การ[เลี้ยงกาแฟ](https://www.buymeacoffee.com/StevetheKiller)ก็เป็นเรื่องน่ายินดี แต่ไม่ได้คาดหวังเลย
+
+    ## ขาดเครื่องมือที่ต้องการ หรือพบบั๊ก
+
+    เปิดคำขอฟีเจอร์หรือรายงานบั๊กได้ที่[ส่วน issues](https://github.com/SteveTheKiller/killer-tools-site/issues/new/choose) บน GitHub ทุกรายการจะได้รับการอ่าน
+favoriteButton:
+  remove: นำออกจากรายการโปรด
+  add: เพิ่มในรายการโปรด
+toolCard:
+  new: ใหม่
+  updated: อัปเดตแล้ว
+search:
+  label: ค้นหา
+tools:
+  categories:
+    favorite-tools: เครื่องมือโปรดของคุณ
+    crypto: การเข้ารหัสลับ
+    conversion: การแปลง
+    web: เว็บ
+    images and videos: รูปภาพและวิดีโอ
+    development: การพัฒนา
+    network: เครือข่าย
+    math: คณิตศาสตร์
+    measurement: การวัด
+    text: ข้อความ
+    data: ข้อมูล
+    windows: Windows
+    killer apps: แอป Killer
+    photography: การถ่ายภาพ
+  password-strength-analyser:
+    title: ตัววิเคราะห์ความแข็งแรงของรหัสผ่าน
+    description: ตรวจดูความแข็งแรงของรหัสผ่านด้วยเครื่องมือวิเคราะห์และประมาณเวลาแคร็กที่ทำงานฝั่งไคลเอนต์เท่านั้น
+  password-generator:
+    title: ตัวสร้างรหัสผ่าน
+    description: สร้างรหัสผ่านที่แข็งแรง วลีรหัสผ่านแบบ diceware สตริงที่อ่านออกเสียงได้ และโทเค็นแบบ hex/base64/UUID มีค่าที่ตั้งไว้สำหรับ MSP (ผู้ดูแลในเครื่อง บัญชีบริการ Wi-Fi PSK และ PIN) การตัดอักขระที่สับสนง่าย มาตรวัดเอนโทรปี คิวอาร์โค้ด และการสะกดตามรหัสเสียง NATO
+    ui:
+      terminal:
+        passwordTitle: รหัสผ่าน
+        optionsTitle: ตัวเลือก
+      meta:
+        entropyLabel: "เอนโทรปี:"
+        bits: บิต
+        crackLabel: "แคร็ก:"
+      actions:
+        copy: คัดลอก
+        refresh: รีเฟรช
+      section:
+        preset: ค่าที่ตั้งไว้
+        mode: โหมด
+        format: รูปแบบ
+        length: ความยาว ({length})
+        wordCount: จำนวนคำ ({count})
+        separator: ตัวคั่น
+        characterClasses: ประเภทอักขระ
+        options: ตัวเลือก
+      charClass:
+        uppercase: ตัวพิมพ์ใหญ่
+        lowercase: ตัวพิมพ์เล็ก
+        numbers: ตัวเลข
+        symbols: สัญลักษณ์
+      option:
+        excludeAmbiguous: ตัดอักขระที่สับสนง่าย
+        requireOneOfEach: มีอย่างน้อยประเภทละหนึ่งตัว
+        capitalizeWords: ขึ้นต้นคำด้วยตัวพิมพ์ใหญ่
+        appendNumber: ต่อท้ายด้วยตัวเลข 2 หลัก
+      mode:
+        random: สุ่ม
+        passphrase: วลีรหัสผ่าน
+        pronounceable: อ่านออกเสียงได้
+        format: รูปแบบ
+      format:
+        plain: ธรรมดา
+        hex: Hex
+        base64: Base64
+        base64url: Base64-URL
+        uuid: UUID v4
+      separator:
+        none: ไม่มี
+      qr:
+        caption: สแกนเพื่อคัดลอก
+      phonetic:
+        title: รหัสเสียง
+      bulk:
+        generateLabel: สร้าง
+        single: ทีละหนึ่ง
+        atOnce: ครั้งละ {n} รายการ
+        passwordsTitle: รหัสผ่าน {count} รายการ
+        copyAll: คัดลอกทั้งหมด
+      toast:
+        passwordCopied: คัดลอกรหัสผ่านไปยังคลิปบอร์ดแล้ว
+        passwordsCopied: คัดลอกรหัสผ่านทั้งหมดไปยังคลิปบอร์ดแล้ว
+        phoneticCopied: คัดลอกคำสะกดตามรหัสเสียงแล้ว
+  percentage-calculator:
+    title: เครื่องคำนวณเปอร์เซ็นต์
+    description: คำนวณเปอร์เซ็นต์ได้ง่าย ๆ ทั้งจากค่าหนึ่งเทียบกับอีกค่า หรือจากเปอร์เซ็นต์เป็นค่า
+    ui:
+      whatIsXPercentOfYTitle: X% ของ Y คือเท่าไร
+      whatIsLabel: หาค่า
+      percentOfLabel: "% ของ"
+      resultPlaceholder: ผลลัพธ์
+      xIsWhatPercentOfYTitle: X เป็นกี่เปอร์เซ็นต์ของ Y
+      isWhatPercentOfLabel: คิดเป็นกี่ % ของ
+      percentageChangeTitle: เปอร์เซ็นต์ที่เพิ่มขึ้น / ลดลง
+      fromLabel: จาก
+      toLabel: เป็น
+  svg-placeholder-generator:
+    title: ตัวสร้างภาพตัวยึดแบบ SVG
+    description: สร้างรูปภาพ svg ไว้ใช้เป็นตัวยึดตำแหน่งในแอปพลิเคชันของคุณ
+    ui:
+      widthLabel: ความกว้าง (px)
+      backgroundLabel: พื้นหลัง
+      heightLabel: ความสูง (px)
+      textColorLabel: สีข้อความ
+      fontSizeLabel: ขนาดแบบอักษร
+      customTextLabel: ข้อความกำหนดเอง
+      customTextPlaceholder: ค่าเริ่มต้นคือ {size}
+      useExactSizeToggle: ใช้ขนาดตามจริง
+      svgHtmlElementLabel: องค์ประกอบ HTML ของ SVG
+      svgBase64Label: SVG ในรูปแบบ BASE64
+      copySvgButton: คัดลอก svg
+      copyBase64Button: คัดลอก base64
+      downloadSvgButton: ดาวน์โหลด svg
+      previewLabel: ตัวอย่าง
+      svgPreviewAlt: ตัวอย่าง SVG
+  json-to-csv:
+    title: JSON เป็น CSV
+    description: แปลง JSON เป็น CSV โดยตรวจหาส่วนหัวคอลัมน์ให้อัตโนมัติ
+    ui:
+      invalidJson: JSON ที่ป้อนมาไม่ถูกต้อง
+      yourRawJson: JSON ดิบของคุณ
+      pasteRawJsonPlaceholder: วาง JSON ดิบของคุณที่นี่...
+      csvOutputLabel: JSON ของคุณในรูปแบบ CSV
+  camera-recorder:
+    title: เครื่องบันทึกภาพจากกล้อง
+    description: ถ่ายภาพหรือบันทึกวิดีโอจากเว็บแคมหรือกล้องของคุณ
+    ui:
+      selectCamera: เลือกกล้อง
+      selectMicrophone: เลือกไมโครโฟน
+      notSupported: เบราว์เซอร์ของคุณไม่รองรับการบันทึกจากกล้อง
+      notInApp: ใช้กล้องในแอป Android ไม่ได้ เปิด killertools.net ในเบราว์เซอร์เพื่อใช้เครื่องมือนี้
+      accessRequired: ต้องได้รับสิทธิ์เข้าถึงกล้องและไมโครโฟน
+      permissionBlocked: สิทธิ์ถูกบล็อก ให้สิทธิ์ด้วยตนเองผ่านไอคอนแม่กุญแจในแถบที่อยู่ของเบราว์เซอร์
+      grantPermission: ให้สิทธิ์
+      video: วิดีโอ
+      audio: เสียง
+      startWebcam: เปิดเว็บแคม
+      paused: หยุดชั่วคราว
+      rec: REC
+      screenshot: จับภาพ
+      record: บันทึก
+      pause: หยุดชั่วคราว
+      resume: ทำต่อ
+      stop: หยุด
+      recordingNotSupported: เบราว์เซอร์นี้ไม่รองรับการบันทึก
+      captures: ภาพและคลิปที่บันทึก ({count})
+      clearAll: ล้างทั้งหมด
+      screenshotAlt: ภาพที่จับ
+      download: ดาวน์โหลด
+      delete: ลบ
+  reciprocity-calculator:
+    title: เครื่องคำนวณความคลาดของกฎรีซิพรอซิตี
+    description: คำนวณค่าเปิดรับแสงนานที่ชดเชยแล้วสำหรับฟิล์มอะนาล็อกกว่า 40 ชนิด โดยใช้กฎกำลังของ Schwarzschild ครอบคลุมฟิล์มขาวดำ ฟิล์มเนกาทีฟสี และฟิล์มสไลด์
+    ui:
+      barReciprocity: เครื่องคำนวณรีซิพรอซิตี
+      barCorrected: ค่าเปิดรับแสงที่ชดเชยแล้ว
+      fieldFilmStock: ชนิดฟิล์ม
+      typeBw: ขาวดำ
+      typeColorNeg: ฟิล์มเนกาทีฟสี
+      typeSlide: สไลด์ / E6
+      noFailureUpTo: ไม่คลาดจนถึง {seconds} วินาที
+      sourceManufacturer: ข้อมูลจากผู้ผลิต
+      sourceCommunity: ข้อมูลจากชุมชน
+      fieldMeteredExposure: ค่าเปิดรับแสงที่วัดได้
+      unitSeconds: วินาที
+      noFailureMessage: ไม่ต้องชดเชย ฟิล์มนี้ไม่มีความคลาดของรีซิพรอซิตีที่ระยะเวลาเปิดรับแสงนี้
+      copyDone: ✓ คัดลอกแล้ว
+      copySeconds: คัดลอกค่าวินาที
+      devReduce10: ควรพิจารณาลดเวลาล้างฟิล์มลงประมาณ 10% เพื่อชดเชยความหนาแน่นของส่วนเงาที่เพิ่มขึ้น
+      devReduce1015: แนะนำให้ลดเวลาล้างฟิล์ม 10 ถึง 15%
+      devReduce1520: แนะนำให้ลดเวลาล้างฟิล์ม 15 ถึง 20%
+      devReduce2030: แนะนำให้ลดเวลาล้างฟิล์ม 20 ถึง 30% สำหรับการเปิดรับแสงนานมาก
+      colorShiftWarning: "ฟิล์มสี: คาดว่าสีจะเพี้ยนที่ระยะเวลาเปิดรับแสงนี้"
+      colorShiftSlide: ฟิล์มสไลด์แก้สีภายหลังได้ยาก จึงแนะนำให้ใช้ฟิลเตอร์ CC ที่กล้องตั้งแต่ตอนถ่าย
+      colorShiftNeg: ฟิล์มเนกาทีฟสีมีช่วงผ่อนปรนกว้างกว่า สามารถแก้ไขได้ตอนอัดภาพหรือสแกน
+  nd-filter-calculator:
+    title: เครื่องคำนวณฟิลเตอร์ ND
+    description: คำนวณความเร็วชัตเตอร์ที่ชดเชยแล้วสำหรับฟิลเตอร์ลดแสง (ND) รองรับความเข้ม ND ที่ใช้กันทั่วไปทุกระดับและค่าสต็อปที่กำหนดเอง
+    ui:
+      titleInputs: เครื่องคำนวณฟิลเตอร์ ND
+      baseShutterSpeed: ความเร็วชัตเตอร์ตั้งต้น (ไม่ใส่ฟิลเตอร์)
+      dragOrClick: ลากหรือคลิก
+      custom: กำหนดเอง
+      secPlaceholder: วินาที
+      ndFilter: ฟิลเตอร์ ND
+      stopOne: "{count} สต็อป"
+      stopMany: "{count} สต็อป"
+      enterStops: ป้อนจำนวนสต็อป
+      stopsPlaceholder: สต็อป
+      titleResult: ค่าเปิดรับแสงที่ชดเชยแล้ว
+      copied: คัดลอกแล้ว
+      copySeconds: คัดลอกค่าวินาที
+      longExposureAlert: "เปิดรับแสงนาน: ควรใช้โหมด Bulb"
+      stackingFilters: "ซ้อนฟิลเตอร์: ให้บวกจำนวนสต็อปเข้าด้วยกัน"
+      legendT1: ความเร็วชัตเตอร์ตั้งต้น (ไม่มีฟิลเตอร์)
+      legendT2: ความเร็วชัตเตอร์ที่ชดเชยแล้ว
+      legendStops: ความเข้มของฟิลเตอร์ ND
+  depth-of-field-calculator:
+    title: เครื่องคำนวณระยะชัดลึก
+    description: คำนวณขอบเขตใกล้ ขอบเขตไกล และระยะชัดลึกรวมสำหรับเลนส์และเซนเซอร์ทุกชุดผสม แสดงระยะไฮเปอร์โฟคัลด้วย
+    ui:
+      sensorMedFormat: มีเดียมฟอร์แมต
+      sensorCustom: กำหนดเอง
+      sensorEnterCoc: ป้อนค่า CoC
+      infinity: อนันต์
+      title: เครื่องคำนวณระยะชัดลึก
+      sensorFormat: ขนาดเซนเซอร์
+      cocPlaceholder: CoC หน่วย mm (เช่น 0.029)
+      focalLength: ความยาวโฟกัส (mm)
+      aperture: รูรับแสง
+      dragOrClick: ลากหรือคลิก
+      focusDistance: ระยะโฟกัส
+      distancePlaceholder: ระยะทาง
+      results: ผลลัพธ์
+      hyperfocalDistance: ระยะไฮเปอร์โฟคัล
+      hyperfocalHint: โฟกัสที่ระยะนี้เพื่อให้คมชัดที่สุดตั้งแต่ครึ่งหนึ่งของระยะนี้ไปจนถึงอนันต์
+      nearLimit: ขอบเขตใกล้
+      farLimit: ขอบเขตไกล
+      totalDof: ระยะชัดลึกรวม
+      beyondHyperfocal: ระยะโฟกัสอยู่ที่หรือเลยระยะไฮเปอร์โฟคัล ขอบเขตไกลจึงขยายไปถึงอนันต์
+      legendHyperfocal: ระยะไฮเปอร์โฟคัล
+      legendFocalLength: ความยาวโฟกัส
+      legendFNumber: ค่า f (รูรับแสง)
+      legendCoc: วงกลมแห่งความสับสน
+      legendFocusDistance: ระยะโฟกัส
+  exposure-equivalence:
+    title: ค่าเปิดรับแสงเทียบเท่า
+    description: หาความเร็วชัตเตอร์ที่ให้ค่าแสงเท่ากันในทุกรูรับแสง เลือกชัตเตอร์และรูรับแสงตั้งต้น แล้วดูว่าต้องใช้ค่าใดที่ f-stop อื่น ๆ ทุกค่า
+    ui:
+      titleInputs: ค่าเปิดรับแสงเทียบเท่า
+      shutterSpeed: ความเร็วชัตเตอร์
+      dragOrClick: ลากหรือคลิก
+      custom: กำหนดเอง
+      secPlaceholder: วินาที
+      aperture: รูรับแสง
+      titleResults: ค่าเปิดรับแสงที่เทียบเท่ากัน
+      isoIndependent: ไม่ขึ้นกับ ISO เมื่อใช้ ISO คงที่ค่าใดก็ได้
+      highlightedBase: แถวที่ไฮไลต์คือค่าตั้งต้นของคุณ
+      legendT1: ความเร็วชัตเตอร์ตั้งต้น
+      legendT2: ความเร็วชัตเตอร์เทียบเท่า
+      legendN1: รูรับแสงตั้งต้น (ค่า f)
+      legendN2: รูรับแสงเป้าหมาย (ค่า f)
+  dev-calculator:
+    title: เครื่องคำนวณการล้างฟิล์ม
+    description: คำนวณเวลาล้างฟิล์มที่ปรับแล้ว พร้อมชดเชยอุณหภูมิ การ push/pull และการผสมอัตราส่วนเจือจาง มีฐานข้อมูลน้ำยาสร้างภาพขาวดำและชนิดฟิล์มที่ใช้กันทั่วไป
+    ui:
+      hasData: มีข้อมูล
+      noDataGroup: ไม่มีข้อมูล ให้ป้อนเวลาตั้งต้นเอง
+      colorBelow: "{process} ต่ำกว่า 36°C: สีอาจเพี้ยนและการสร้างภาพอาจไม่สมบูรณ์"
+      colorAbove: "{process} สูงกว่า 40°C: เสี่ยงเกิดฝ้าและสีไขว้"
+      bwBelow: "ต่ำกว่า 18°C: การสร้างภาพจะช้ามาก"
+      bwAbove: "สูงกว่า 24°C: เสี่ยงเกิดเรติคิวเลชันและฝ้า"
+      start: เริ่ม
+      pause: หยุดชั่วคราว
+      resume: ทำต่อ
+      calculatorTitle: เครื่องคำนวณการล้างฟิล์ม
+      developer: น้ำยาสร้างภาพ
+      dilution: อัตราส่วนเจือจาง
+      filmStock: ชนิดฟิล์ม
+      baseTimeAt: เวลาตั้งต้นที่ {temp}°C
+      noData: ไม่มีข้อมูล
+      overridePlaceholder: กำหนดแทน (s)
+      customBaseActive: กำลังใช้เวลาตั้งต้นที่กำหนดเอง
+      temperature: "อุณหภูมิ:"
+      pushPull: Push / Pull
+      tankVolume: ปริมาตรแทงก์
+      customMlPlaceholder: กำหนดเอง ml
+      adjustedTime: เวลาที่ปรับแล้ว
+      baseTimeTemp: เวลาตั้งต้น ({temp}°C)
+      tempAdj: ปรับอุณหภูมิ ({temp})
+      pushStop: Push {n} สต็อป
+      pushStops: Push {n} สต็อป
+      pullStop: Pull {n} สต็อป
+      pullStops: Pull {n} สต็อป
+      mixFor: ผสมสำหรับ {volume}ml
+      mixDeveloper: น้ำยาสร้างภาพ
+      mixWater: น้ำ
+      noDataWarning: ไม่มีข้อมูลสำหรับ {film} + {developer} ให้ป้อนเวลาตั้งต้นเอง
+      pushPullEstimate: เวลา push/pull เป็นค่าประมาณ แนะนำให้ล้างม้วนทดสอบก่อน
+      sourceNote: "เวลาตั้งต้นจาก: {source}"
+      shortTime: เวลาสร้างภาพที่สั้นกว่า 5 นาทีอาจได้ผลไม่สม่ำเสมอ
+      notRecommended: ผู้ผลิต {film} ไม่แนะนำให้ใช้ {developer}
+      processTimer: ตัวจับเวลากระบวนการ
+      devComplete: สร้างภาพเสร็จแล้ว
+      devCompleteHint: แขวนผึ่งให้แห้ง แล้วชื่นชมฟิล์มเนกาทีฟของคุณ
+      stageOf: ขั้นที่ {current} / {total}
+      agitation: การเขย่าแทงก์
+      reset: รีเซ็ต
+      skip: ข้าม
+      stDeveloper: น้ำยาสร้างภาพ
+      stBleach: ฟอกขาว
+      stWash: ล้างน้ำ
+      stFixer: น้ำยาคงภาพ
+      stWash2: ล้างน้ำ 2
+      stStabilizer: น้ำยารักษาเสถียรภาพ
+      stFirstDeveloper: สร้างภาพครั้งแรก
+      stReversalBath: อ่างกลับภาพ
+      stColorDeveloper: น้ำยาสร้างภาพสี
+      stPreBleach: ก่อนฟอกขาว
+      stFinalWash: ล้างน้ำครั้งสุดท้าย
+      stStopBath: อ่างหยุดภาพ
+      agC30s10: เขย่าต่อเนื่อง 30s แรก จากนั้น 10s ทุก 30s
+      agRun3Full: เปิดน้ำไหลผ่าน หรือเปลี่ยนน้ำใหม่ทั้งหมด 3 ครั้ง
+      agGentle: แกว่งเบา ๆ เท่านั้น ห้ามล้างน้ำหลังขั้นนี้
+      agC30s5: เขย่าต่อเนื่อง 30s แรก จากนั้น 5s ทุก 30s
+      agRun3: เปิดน้ำไหลผ่าน หรือเปลี่ยนน้ำ 3 ครั้ง
+      agContinuous: ต่อเนื่อง
+      ag10per30: 10s ทุก 30s
+      agRun5: เปิดน้ำไหลผ่าน หรือเปลี่ยนน้ำ 5 ครั้ง
+      agC60s10: เขย่าต่อเนื่อง 30s แรก จากนั้น 10s ทุก 60s
+      agCont60: ต่อเนื่อง 60s
+      ag10per60: 10s ทุก 60s
+      agRun5Full: เปิดน้ำไหลผ่าน หรือเปลี่ยนน้ำใหม่ทั้งหมด 5 ครั้ง
+  keycode-info:
+    title: ข้อมูล Keycode
+    description: ดู keycode, code, location และ modifiers ของปุ่มใดก็ได้ที่กดใน javascript
+    ui:
+      pressAnyKey: กดปุ่มใดก็ได้เพื่อดูข้อมูล
+      key: Key
+      keycode: Keycode
+      code: Code
+      location: Location
+      modifiers: Modifiers
+  emoji-picker:
+    title: ตัวเลือกอีโมจิ
+    description: คัดลอกและวางอีโมจิได้ง่าย พร้อมดูค่า unicode และ code point ของอีโมจิแต่ละตัว
+    ui:
+      emojiCopied: คัดลอกอีโมจิ {emoji} ไปยังคลิปบอร์ดแล้ว
+      codePointsCopied: คัดลอก code point '{codePoints}' ไปยังคลิปบอร์ดแล้ว
+      unicodeCopied: คัดลอก Unicode '{unicode}' ไปยังคลิปบอร์ดแล้ว
+      searchPlaceholder: ค้นหาอีโมจิ (เช่น 'smile')...
+      noResults: ไม่พบผลลัพธ์
+      searchResult: ผลการค้นหา
+  color-converter:
+    title: ตัวแปลงสี
+    description: แปลงสีระหว่างรูปแบบต่าง ๆ (hex, rgb, hsl และชื่อสีใน css)
+    ui:
+      color: สี
+      formats: รูปแบบ
+  bcrypt:
+    title: Bcrypt
+    description: แฮชและเปรียบเทียบสตริงข้อความด้วย bcrypt Bcrypt เป็นฟังก์ชันแฮชรหัสผ่านที่อิงกับการเข้ารหัส Blowfish
+    ui:
+      copiedToClipboard: คัดลอกสตริงที่แฮชแล้วไปยังคลิปบอร์ดแล้ว
+      hashTitle: แฮช
+      compareTitle: เปรียบเทียบ
+      stringLabel: สตริง
+      stringPlaceholder: สตริงที่ต้องการแฮชด้วย bcrypt...
+      lengthWarning: bcrypt อ่านเฉพาะ 72 ไบต์แรก แต่ค่านี้มี {bytes} ส่วนที่เกินมาจะไม่ถูกตรวจสอบ
+      saltRoundsLabel: จำนวนรอบ salt
+      outputLabel: ผลลัพธ์
+      copyHash: คัดลอกแฮช
+      compareStringPlaceholder: สตริงที่ต้องการเปรียบเทียบ...
+      hashLabel: แฮช
+      compareHashPlaceholder: แฮชที่ต้องการเปรียบเทียบ...
+      matchLabel: ตรงกัน
+      yes: ใช่
+      no: ไม่
+  crontab-generator:
+    title: ตัวสร้าง Crontab
+    description: ตรวจสอบและสร้าง crontab พร้อมคำอธิบายกำหนดเวลา cron ในภาษาที่คนอ่านเข้าใจ
+    ui:
+      symbolAnyValue: ค่าใดก็ได้
+      symbolEveryMinute: ทุกนาที
+      symbolRange: ช่วงของค่า
+      symbolRangeEquivalent: นาทีที่ 1 ถึง 10
+      symbolList: รายการค่า
+      symbolListEquivalent: ในนาทีที่ 1 และ 10
+      symbolStep: ค่าแบบเว้นช่วง
+      symbolStepEquivalent: ทุก 10 นาที
+      aliasYearly: ปีละครั้ง (1 ม.ค เวลาเที่ยงคืน)
+      aliasMonthly: วันแรกของทุกเดือน เวลาเที่ยงคืน
+      aliasWeekly: วันอาทิตย์ เวลาเที่ยงคืน
+      aliasDaily: ทุกวันเวลาเที่ยงคืน
+      aliasHourly: ทุกชั่วโมง ตรงต้นชั่วโมง
+      aliasReboot: รันครั้งเดียวเมื่อเริ่มระบบ
+      aliasRebootEquivalent: (เมื่อเริ่มระบบ)
+      invalidCron: cron นี้ไม่ถูกต้อง
+      use24HourTime: เวลาแบบ 24 ชั่วโมง
+      daysStartAtZero: วันเริ่มนับที่ 0
+      labelSymbol: "สัญลักษณ์:"
+      labelMeaning: "ความหมาย:"
+      labelExample: "ตัวอย่าง:"
+      labelEquivalent: "เทียบเท่า:"
+      symbols: สัญลักษณ์
+      aliases: ชื่อย่อ
+      fieldDiagram: |-
+        ┌──────────── [ไม่บังคับ] วินาที (0 - 59)
+        │ ┌────────── นาที (0 - 59)
+        │ │ ┌──────── ชั่วโมง (0 - 23)
+        │ │ │ ┌────── วันของเดือน (1 - 31)
+        │ │ │ │ ┌──── เดือน (1 - 12) หรือ jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── วันของสัปดาห์ (0 - 6, อาทิตย์=0) หรือ sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * command
+  http-status-codes:
+    title: รหัสสถานะ HTTP
+    description: รายการรหัสสถานะ HTTP ทั้งหมด พร้อมชื่อและความหมาย
+    ui:
+      searchResults: ผลการค้นหา
+      searchPlaceholder: ค้นหาสถานะ http...
+      copiedTooltip: คัดลอกแล้ว!
+      clickToCopy: คลิกเพื่อคัดลอกรหัสสถานะ
+      copiedLabel: คัดลอกแล้ว
+  sql-prettify:
+    title: จัดรูปแบบ SQL ให้อ่านง่าย
+    description: จัดรูปแบบคิวรี SQL ให้อ่านง่ายทางออนไลน์ (รองรับ SQL หลายภาษาย่อย)
+    ui:
+      dialectLabel: ภาษาย่อย SQL
+      keywordCaseLabel: ตัวพิมพ์ของคีย์เวิร์ด
+      indentStyleLabel: รูปแบบการเยื้อง
+      yourSqlQueryLabel: คิวรี SQL ของคุณ
+      sqlQueryPlaceholder: ใส่คิวรี SQL ที่นี่...
+      prettifiedQueryLabel: คิวรีของคุณที่จัดรูปแบบแล้ว
+      keywordCaseUpper: ตัวพิมพ์ใหญ่
+      keywordCaseLower: ตัวพิมพ์เล็ก
+      keywordCasePreserve: คงเดิม
+      indentStyleStandard: มาตรฐาน
+      indentStyleTabularLeft: แบบตาราง ชิดซ้าย
+      indentStyleTabularRight: แบบตาราง ชิดขวา
+  git-memo:
+    title: สรุปคำสั่ง Git
+    description: คู่มืออ้างอิงฉบับย่อสำหรับคำสั่งและเวิร์กโฟลว์ Git ที่ใช้บ่อยที่สุด
+  encryption:
+    title: เข้ารหัส / ถอดรหัสข้อความ
+    description: เข้ารหัสข้อความธรรมดาและถอดรหัสข้อความที่เข้ารหัสด้วยอัลกอริทึมอย่าง AES, TripleDES, Rabbit หรือ RC4
+    ui:
+      decryptError: ถอดรหัสข้อความของคุณไม่ได้
+      encryptTitle: เข้ารหัส
+      decryptTitle: ถอดรหัส
+      yourText: ข้อความของคุณ
+      yourSecretKey: คีย์ลับของคุณ
+      algorithm: อัลกอริทึม
+      encryptedOutput: ผลลัพธ์ที่เข้ารหัส
+      yourEncryptedText: ข้อความที่เข้ารหัสของคุณ
+      decryptedOutput: ผลลัพธ์ที่ถอดรหัส
+      encryptPlaceholder: สตริงที่ต้องการเข้ารหัส
+      decryptPlaceholder: ข้อความที่เข้ารหัสซึ่งต้องการถอดรหัส
+      secretKeyPlaceholder: คีย์ลับ...
+  yaml-prettify:
+    title: จัดรูปแบบ YAML ให้อ่านง่าย
+    description: จัดรูปแบบสตริง YAML ให้เป็นระเบียบและคนอ่านเข้าใจง่าย
+  roman-numeral-converter:
+    title: ตัวแปลงเลขโรมัน
+    description: แปลงเลขโรมันเป็นตัวเลข และแปลงตัวเลขเป็นเลขโรมัน
+    ui:
+      converterTitle: ตัวแปลง
+      arabicSideLabel: เลขอารบิก
+      romanSideLabel: เลขโรมัน
+      arabicRangeError: ต้องอยู่ระหว่าง {min} ถึง {max}
+      invalidRoman: ไม่ใช่เลขโรมันที่ถูกต้อง
+      copied: คัดลอกแล้ว
+      copy: คัดลอก
+      romanCopiedToast: คัดลอกเลขโรมันแล้ว
+      arabicCopiedToast: คัดลอกเลขอารบิกแล้ว
+  hmac-generator:
+    title: ตัวสร้าง HMAC
+    description: คำนวณรหัสยืนยันตัวตนของข้อความแบบใช้แฮช (HMAC) ด้วยคีย์ลับและฟังก์ชันแฮชที่คุณเลือก
+    ui:
+      encodingBinary: เลขฐานสอง (ฐาน 2)
+      encodingHex: เลขฐานสิบหก (ฐาน 16)
+      copied: คัดลอก HMAC ไปยังคลิปบอร์ดแล้ว
+      plainText: ข้อความธรรมดา
+      secretKey: คีย์ลับ
+      hashingFunction: ฟังก์ชันแฮช
+      outputEncoding: การเข้ารหัสผลลัพธ์
+      hmacOutput: ผลลัพธ์ HMAC
+      plainTextPlaceholder: ข้อความธรรมดาที่ต้องการคำนวณแฮช...
+      secretKeyPlaceholder: ป้อนคีย์ลับ...
+      clear: ล้าง
+      copyHmac: คัดลอก HMAC
+  bip39-generator:
+    title: ตัวสร้างวลีรหัสผ่าน BIP39
+    description: สร้างวลีรหัสผ่าน BIP39 จาก mnemonic ที่มีอยู่หรือแบบสุ่ม หรือดึง mnemonic จากวลีรหัสผ่าน
+    ui:
+      languageEnglish: อังกฤษ
+      languageChineseSimplified: จีนตัวย่อ
+      languageChineseTraditional: จีนตัวเต็ม
+      languageCzech: เช็ก
+      languageFrench: ฝรั่งเศส
+      languageItalian: อิตาลี
+      languageJapanese: ญี่ปุ่น
+      languageKorean: เกาหลี
+      languagePortuguese: โปรตุเกส
+      languageSpanish: สเปน
+      entropyLengthError: ความยาวเอนโทรปีต้อง >= 32, <= 64 และหารด้วย 8 ลงตัว
+      entropyHexError: เอนโทรปีต้องเป็นสตริงเลขฐานสิบหก
+      invalidMnemonic: mnemonic ไม่ถูกต้อง
+      entropyCopied: คัดลอกเอนโทรปีไปยังคลิปบอร์ดแล้ว
+      passphraseCopied: คัดลอกวลีรหัสผ่านไปยังคลิปบอร์ดแล้ว
+      languageLabel: ภาษา
+      entropyHeading: เอนโทรปี (SEED)
+      entropyPlaceholder: เอนโทรปีแบบ hex...
+      regenerate: สร้างใหม่
+      copyEntropy: คัดลอกเอนโทรปี
+      passphraseHeading: วลีรหัสผ่าน (MNEMONIC)
+      passphrasePlaceholder: คำ mnemonic...
+      copyPassphrase: คัดลอกวลีรหัสผ่าน
+  base64-file-converter:
+    title: ตัวแปลงไฟล์ Base64
+    description: แปลงสตริง ไฟล์ หรือรูปภาพเป็นรูปแบบ base64
+    ui:
+      copiedToClipboard: คัดลอกสตริง Base64 ไปยังคลิปบอร์ดแล้ว
+      base64ToFileTitle: BASE64 เป็นไฟล์
+      fileNameLabel: ชื่อไฟล์
+      fileNamePlaceholder: ชื่อไฟล์ที่จะดาวน์โหลด
+      extensionLabel: นามสกุลไฟล์
+      extensionPlaceholder: นามสกุล
+      base64StringLabel: สตริง BASE64
+      base64InputPlaceholder: ใส่สตริง base64 ของไฟล์ที่นี่...
+      invalidBase64: สตริง base64 ไม่ถูกต้อง
+      previewImage: ดูตัวอย่างรูปภาพ
+      downloadFile: ดาวน์โหลดไฟล์
+      fileToBase64Title: ไฟล์เป็น BASE64
+      dropHint: ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือก
+      fileInBase64Label: ไฟล์ในรูปแบบ BASE64
+      fileOutputPlaceholder: ไฟล์ในรูปแบบ base64 จะแสดงที่นี่
+      copied: คัดลอกแล้ว!
+      copyBase64: คัดลอก base64
+  base64-string-converter:
+    title: ตัวเข้ารหัส/ถอดรหัสสตริง Base64
+    description: เข้ารหัสและถอดรหัสสตริงแบบ base64 ได้อย่างง่ายดาย
+    ui:
+      base64CopiedToClipboard: คัดลอกสตริง Base64 ไปยังคลิปบอร์ดแล้ว
+      stringCopiedToClipboard: คัดลอกสตริงไปยังคลิปบอร์ดแล้ว
+      stringToBase64Title: สตริงเป็น BASE64
+      encodingLabel: การเข้ารหัส
+      standard: มาตรฐาน
+      urlSafe: ใช้ใน URL ได้
+      stringToEncodeLabel: สตริงที่ต้องการเข้ารหัส
+      stringInputPlaceholder: ใส่สตริงที่นี่...
+      base64OutputLabel: ผลลัพธ์ BASE64
+      base64OutputPlaceholder: สตริงของคุณที่เข้ารหัสแบบ base64 จะแสดงที่นี่
+      copied: คัดลอกแล้ว!
+      copyBase64: คัดลอก base64
+      base64ToStringTitle: BASE64 เป็นสตริง
+      base64ToDecodeLabel: สตริง BASE64 ที่ต้องการถอดรหัส
+      base64InputPlaceholder: สตริง base64 ของคุณ...
+      invalidBase64: สตริง base64 ไม่ถูกต้อง
+      decodedStringLabel: สตริงที่ถอดรหัสแล้ว
+      decodedOutputPlaceholder: สตริงที่ถอดรหัสแล้วจะแสดงที่นี่
+      copyDecodedString: คัดลอกสตริงที่ถอดรหัสแล้ว
+  math-evaluator:
+    title: ตัวคำนวณนิพจน์คณิตศาสตร์
+    description: เครื่องคิดเลขสำหรับคำนวณนิพจน์ทางคณิตศาสตร์ ใช้ฟังก์ชันได้ เช่น sqrt, cos, sin และ abs
+    ui:
+      placeholder: นิพจน์คณิตศาสตร์ของคุณ (เช่น 2*sqrt(6) )...
+      result: ผลลัพธ์
+  url-parser:
+    title: ตัวแยกส่วน URL
+    description: แยก URL ออกเป็นส่วนประกอบต่าง ๆ (โปรโตคอล, origin, พารามิเตอร์, พอร์ต, ชื่อผู้ใช้และรหัสผ่าน, ...)
+    ui:
+      sectionHost: โฮสต์
+      protocol: โปรโตคอล
+      hostname: ชื่อโฮสต์
+      port: พอร์ต
+      sectionAuthentication: การยืนยันตัวตน
+      username: ชื่อผู้ใช้
+      password: รหัสผ่าน
+      sectionPath: เส้นทาง
+      pathname: Pathname
+      search: Search
+      hash: Hash
+      urlTitle: URL
+      invalidUrl: URL ไม่ถูกต้อง
+      params: พารามิเตอร์
+      emptyHint: ป้อน URL ด้านบนเพื่อแยกส่วน
+  phone-parser-and-formatter:
+    title: ตัวแยกข้อมูลหมายเลขโทรศัพท์
+    description: แยกข้อมูลและจัดรูปแบบหมายเลขโทรศัพท์ ตรวจหาประเทศ ตรวจสอบความถูกต้อง และแสดงในรูปแบบสากล ในประเทศ E.164 และ RFC3966
+    ui:
+      invalidPhoneNumber: หมายเลขโทรศัพท์ไม่ถูกต้อง
+      sectionLocation: ตำแหน่ง
+      countryCode: รหัสประเทศ
+      country: ประเทศ
+      callingCode: รหัสโทรเข้าประเทศ
+      sectionValidation: การตรวจสอบ
+      isValid: ถูกต้องหรือไม่
+      yes: ใช่
+      no: ไม่
+      isPossible: เป็นไปได้หรือไม่
+      type: ประเภท
+      unknown: ไม่ทราบ
+      sectionFormats: รูปแบบ
+      international: สากล
+      national: ในประเทศ
+      defaultCountry: ประเทศเริ่มต้น
+      phoneNumber: หมายเลขโทรศัพท์
+      emptyStatePrompt: ป้อนหมายเลขโทรศัพท์ด้านบนเพื่อแยกข้อมูล
+  user-agent-parser:
+    title: ตัวแยกข้อมูล user-agent
+    description: ตรวจหาและแยกข้อมูลเบราว์เซอร์ เอนจิน OS CPU และประเภทหรือรุ่นของอุปกรณ์จากสตริง user-agent
+    ui:
+      sectionBrowser: เบราว์เซอร์
+      sectionEngine: เอนจิน
+      sectionOs: OS
+      sectionDevice: อุปกรณ์
+      sectionCpu: CPU
+      name: ชื่อ
+      version: เวอร์ชัน
+      model: รุ่น
+      type: ประเภท
+      vendor: ผู้จำหน่าย
+      architecture: สถาปัตยกรรม
+      userAgentString: สตริง USER AGENT
+      placeholder: ใส่ user-agent ที่นี่...
+      unknown: ไม่ทราบ
+      error: ข้อผิดพลาด
+      parseError: แยกข้อมูลสตริง user agent ไม่ได้
+  case-converter:
+    title: ตัวแปลงรูปแบบตัวพิมพ์
+    description: เปลี่ยนรูปแบบตัวพิมพ์ของสตริง โดยเลือกได้หลายรูปแบบ
+    ui:
+      inputPlaceholder: สตริงของคุณ...
+      output: ผลลัพธ์
+  html-entities:
+    title: Escape เอนทิตี HTML
+    description: Escape หรือ unescape เอนทิตี HTML (แทนที่อักขระอย่าง <,>, &, " และ ' ด้วยรูปแบบ HTML)
+    ui:
+      yourString: สตริงของคุณ
+      escapePlaceholder: สตริงที่ต้องการ escape...
+      escapedOutput: ผลลัพธ์ที่ ESCAPE แล้ว
+      copied: คัดลอกแล้ว
+      copy: คัดลอก
+      yourEscapedString: สตริงที่ ESCAPE แล้วของคุณ
+      unescapePlaceholder: สตริงที่ต้องการ unescape...
+      unescapedOutput: ผลลัพธ์ที่ UNESCAPE แล้ว
+  json-prettify:
+    title: จัดรูปแบบ JSON ให้อ่านง่าย
+    description: จัดรูปแบบสตริง JSON ให้เป็นระเบียบและคนอ่านเข้าใจง่าย
+  docker-run-to-docker-compose-converter:
+    title: ตัวแปลง Docker run เป็น Docker compose
+    description: แปลงคำสั่ง "docker run" เป็นไฟล์ docker-compose!
+  mac-address-lookup:
+    title: ค้นหาที่อยู่ MAC
+    description: ค้นหาผู้จำหน่ายและผู้ผลิตของอุปกรณ์จากที่อยู่ MAC
+    ui:
+      macAddressLabel: ที่อยู่ MAC
+      copiedTooltip: คัดลอกแล้ว!
+      copyTooltip: คลิกเพื่อคัดลอกข้อมูลผู้จำหน่าย
+      copiedTitle: ✓ คัดลอกแล้ว
+      vendorInfoTitle: ข้อมูลผู้จำหน่าย
+      unknownVendor: ไม่ทราบผู้จำหน่ายของที่อยู่นี้
+      privateAddress: นี่เป็นที่อยู่ส่วนตัว ซึ่งมักเป็นที่อยู่แบบสุ่มที่โทรศัพท์หรือคอมพิวเตอร์ใช้กับ Wi-Fi จึงไม่มีผู้จำหน่ายจดทะเบียนไว้
+  lorem-ipsum-generator:
+    title: ตัวสร้าง Lorem ipsum
+    description: สร้างข้อความตัวยึด lorem ipsum สำหรับม็อกอัปและงานออกแบบ
+    ui:
+      copiedMessage: คัดลอก Lorem ipsum ไปยังคลิปบอร์ดแล้ว
+      paragraphs: ย่อหน้า
+      sentencesPerParagraph: ประโยค / ย่อหน้า
+      wordsPerSentence: คำ / ประโยค
+      startWithLoremIpsum: ขึ้นต้นด้วย lorem ipsum
+      asHtml: เป็น HTML
+      output: ผลลัพธ์
+      wordCount: "{count} คำ"
+      charCount: "{count} อักขระ"
+      copy: คัดลอก
+      refresh: รีเฟรช
+  qrcode-generator:
+    title: ตัวสร้างคิวอาร์โค้ด
+    description: สร้างและดาวน์โหลดคิวอาร์โค้ดสำหรับ URL ข้อความธรรมดา หรือข้อมูลเข้าเครือข่าย Wi-Fi มีธีมสีแบบเทอร์มินัล คลาสสิก และกำหนดเอง พร้อมตั้งค่าระดับการแก้ไขข้อผิดพลาดได้
+  signature-creator:
+    title: ตัวสร้างลายเซ็น
+    description: วาดลายเซ็นด้วยลายมือบนแคนวาสแล้วส่งออกเป็น PNG พื้นหลังโปร่งใส หรืออัปโหลดรูปภาพใดก็ได้แล้วลบพื้นหลังในคลิกเดียวด้วย AI ที่ทำงานบนอุปกรณ์
+    ui:
+      drawSignatureTab: วาดลายเซ็น
+      removeBackgroundTab: ลบพื้นหลัง
+      inkColorLabel: สีหมึก
+      strokeWeightLabel: ความหนาของเส้น
+      actionsLabel: การดำเนินการ
+      undoButton: ↩ เลิกทำ
+      clearButton: ✕ ล้าง
+      downloadTransparentPng: ↓ ดาวน์โหลด PNG โปร่งใส
+      uploadImageLabel: อัปโหลดรูปภาพ
+      dropzoneText: วางรูปภาพที่นี่หรือคลิกเพื่อเลือกไฟล์
+      dropzoneHint: PNG, JPG, WEBP
+      imageLoadedLabel: โหลดรูปภาพแล้ว
+      removeButton: ✕ นำออก
+      removeBackgroundButton: ⚡ ลบพื้นหลัง
+      exportLabel: ส่งออก
+      downloadNoBgPng: ↓ ดาวน์โหลด PNG (ไม่มีพื้นหลัง)
+      originalLabel: ต้นฉบับ
+      resultLabel: ผลลัพธ์
+      uploadPrompt: อัปโหลดรูปภาพเพื่อเริ่มต้น
+      originalAlt: ต้นฉบับ
+      resultAlt: ผลลัพธ์ที่ลบพื้นหลังแล้ว
+      loadingModelStatus: กำลังโหลดโมเดล AI...
+      removingBackgroundStatus: กำลังลบพื้นหลัง...
+      processingPercentStatus: กำลังประมวลผล... {pct}%
+      downloadingModelPercentStatus: กำลังดาวน์โหลดโมเดล... {pct}%
+      removeBackgroundFailedStatus: ลบพื้นหลังไม่สำเร็จ ลองใช้รูปภาพอื่น
+  xml-formatter:
+    title: ตัวจัดรูปแบบ XML
+    description: จัดรูปแบบสตริง XML ให้เป็นระเบียบและคนอ่านเข้าใจง่าย
+    ui:
+      invalidXml: XML ที่ป้อนมาไม่ถูกต้อง
+      collapse: ยุบ
+      indentSize: ขนาดการเยื้อง
+      inputLabel: XML ของคุณ
+      inputPlaceholder: วาง XML ของคุณที่นี่...
+      outputLabel: XML ของคุณที่จัดรูปแบบแล้ว
+  temperature-converter:
+    title: ตัวแปลงอุณหภูมิ
+    description: แปลงองศาอุณหภูมิระหว่าง Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur และ Rømer
+    ui:
+      kelvin: เคลวิน
+      celsius: เซลเซียส
+      fahrenheit: ฟาเรนไฮต์
+      belowAbsoluteZero: ไม่มีสิ่งใดเย็นกว่าศูนย์องศาสัมบูรณ์ ซึ่งคือ {absoluteZero}
+      rankine: แรงคิน
+      delisle: เดอลีล
+      newton: นิวตัน
+      reaumur: เรโอมูร์
+      romer: เรอเมอร์
+  chmod-calculator:
+    title: เครื่องคำนวณ chmod
+    description: คำนวณสิทธิ์และคำสั่ง chmod ด้วยเครื่องคำนวณ chmod ออนไลน์นี้
+    ui:
+      read: อ่าน
+      write: เขียน
+      execute: เรียกใช้
+      owner: เจ้าของ
+      group: กลุ่ม
+      public: ทุกคน
+      commandCopied: คัดลอกคำสั่ง chmod แล้ว
+      copyCommand: คัดลอกคำสั่ง
+  rsa-key-pair-generator:
+    title: ตัวสร้างคู่คีย์ RSA
+    description: สร้างคู่คีย์ RSA แบบสุ่มใหม่ ทั้งคีย์ส่วนตัวและคีย์สาธารณะในรูปแบบ pem
+    ui:
+      bitsRangeError: จำนวนบิตต้องอยู่ระหว่าง 256 ถึง 16384 และหารด้วย 8 ลงตัว
+      bitsLabel: บิต
+      refreshButton: สร้างคู่คีย์ใหม่
+      publicKeyTitle: คีย์สาธารณะ
+      copyPublicKeyTitle: คัดลอกคีย์สาธารณะ
+      copy: คัดลอก
+      generating: กำลังสร้าง...
+      privateKeyTitle: คีย์ส่วนตัว
+      copyPrivateKeyTitle: คัดลอกคีย์ส่วนตัว
+      publicKeyCopiedToast: คัดลอกคีย์สาธารณะแล้ว
+      privateKeyCopiedToast: คัดลอกคีย์ส่วนตัวแล้ว
+  html-wysiwyg-editor:
+    title: ตัวแก้ไข HTML แบบ WYSIWYG
+    description: ตัวแก้ไข HTML แบบ WYSIWYG ออนไลน์ที่มีฟีเจอร์ครบครัน และสร้างซอร์สโค้ดของเนื้อหาให้ทันที
+    ui:
+      bold: ตัวหนา
+      italic: ตัวเอียง
+      strike: ขีดทับ
+      inlineCode: โค้ดในบรรทัด
+      heading1: หัวเรื่อง 1
+      heading2: หัวเรื่อง 2
+      heading3: หัวเรื่อง 3
+      heading4: หัวเรื่อง 4
+      bulletList: รายการสัญลักษณ์แสดงหัวข้อย่อย
+      orderedList: รายการลำดับเลข
+      codeBlock: บล็อกโค้ด
+      blockquote: บล็อกอ้างอิง
+      hardBreak: ตัวแบ่งบรรทัด
+      clearFormat: ล้างการจัดรูปแบบ
+      undo: เลิกทำ
+      redo: ทำซ้ำ
+  json-diff:
+    title: เปรียบเทียบ JSON
+    description: เปรียบเทียบออบเจกต์ JSON สองชุดและดูความแตกต่าง
+    ui:
+      onlyShowDifferences: แสดงเฉพาะส่วนที่ต่างกัน
+      jsonsAreTheSame: JSON ที่ป้อนมาเหมือนกัน
+      firstJsonTitle: JSON ชุดแรกของคุณ
+      firstJsonPlaceholder: วาง JSON ชุดแรกที่นี่...
+      invalidJson: รูปแบบ JSON ไม่ถูกต้อง
+      secondJsonTitle: JSON ที่ต้องการเปรียบเทียบ
+      secondJsonPlaceholder: วาง JSON ที่ต้องการเปรียบเทียบที่นี่...
+  jwt-parser:
+    title: ตัวแยกข้อมูล JWT
+    description: แยกและถอดรหัส JSON Web Token (jwt) แล้วแสดงเนื้อหา
+    ui:
+      header: Header
+      payload: Payload
+      jwtToDecodeTitle: JWT ที่ต้องการถอดรหัส
+      tokenPlaceholder: ใส่โทเค็นที่นี่...
+      invalidJwt: JWT ไม่ถูกต้อง
+  date-converter:
+    title: ตัวแปลงวันที่และเวลา
+    description: แปลงวันที่และเวลาเป็นรูปแบบต่าง ๆ
+  ipv4-subnet-calculator:
+    title: เครื่องคำนวณซับเน็ต IPv4
+    description: แยกข้อมูลบล็อก IPv4 CIDR และดูข้อมูลทั้งหมดที่ต้องการเกี่ยวกับซับเน็ตของคุณ
+    ui:
+      invalidAddress: อ่านที่อยู่นี้ไม่ได้ โปรดตรวจสอบรูปแบบ
+      netmask: เน็ตมาสก์
+      networkAddress: ที่อยู่เครือข่าย
+      networkMask: มาสก์เครือข่าย
+      networkMaskBinary: มาสก์เครือข่ายในเลขฐานสอง
+      cidrNotation: สัญกรณ์ CIDR
+      wildcardMask: ไวลด์การ์ดมาสก์
+      networkSize: ขนาดเครือข่าย
+      firstAddress: ที่อยู่แรก
+      lastAddress: ที่อยู่สุดท้าย
+      broadcastAddress: ที่อยู่บรอดแคสต์
+      noBroadcast: มาสก์นี้ไม่มีที่อยู่บรอดแคสต์
+      ipClass: คลาส IP
+      unknownClassType: ไม่ทราบประเภทคลาส
+      decimal: เลขฐานสิบ
+      hexadecimal: เลขฐานสิบหก
+      binary: เลขฐานสอง
+      ipv6Short: IPv6 (แบบย่อ)
+      inputLabel: ที่อยู่ IPv4 จะมีมาสก์หรือไม่ก็ได้
+      bitMap: แผนผังบิต
+      network: เครือข่าย
+      host: โฮสต์
+      setPrefix: ตั้งค่าพรีฟิกซ์เป็น /{prefix}
+      networkTag: เครือข่าย
+      broadcastTag: บรอดแคสต์
+      hostsCount: "{count} โฮสต์"
+      privateIp: IP ส่วนตัว
+      publicIp: IP สาธารณะ
+      subnetDetail: รายละเอียดซับเน็ต
+      subnetInfo: ข้อมูลซับเน็ต
+      addressRepresentations: การแสดงที่อยู่ในรูปแบบต่าง ๆ
+      copy: คัดลอก
+      enterValidIpv4: ป้อนที่อยู่ IPv4 ที่ถูกต้องเพื่อดูรูปแบบต่าง ๆ
+      previousBlock: บล็อกก่อนหน้า
+      nextBlock: บล็อกถัดไป
+      collapseCheatSheet: ยุบตารางสรุป
+      subnetCheatSheet: ตารางสรุปซับเน็ต
+  og-meta-generator:
+    title: ตัวสร้างเมตาแท็ก Open Graph
+    description: สร้างเมตาแท็ก HTML แบบ open-graph และสำหรับโซเชียลให้เว็บไซต์ของคุณ
+  ipv6-ula-generator:
+    title: ตัวสร้าง IPv6 ULA
+    description: สร้างที่อยู่ IP ภายในที่กำหนดเส้นทางออกภายนอกไม่ได้สำหรับเครือข่ายของคุณ ตามมาตรฐาน RFC4193
+    ui:
+      ipv6Ula: IPv6 ULA
+      firstRoutable: ที่อยู่แรกที่กำหนดเส้นทางได้
+      lastRoutable: ที่อยู่สุดท้ายที่กำหนดเส้นทางได้
+      infoAlert: ใช้การประทับเวลาปัจจุบัน + ที่อยู่ MAC แล้วแฮชด้วย SHA1 40 บิตล่างเป็น global ID ตาม RFC 4193
+      macAddress: ที่อยู่ MAC
+      output: ผลลัพธ์
+      copied: คัดลอกแล้ว!
+      copy: คัดลอก
+  hash-text:
+    title: แฮชข้อความ
+    description: แฮชข้อความด้วย MD5, SHA1, SHA256, SHA512, SHA3, RIPEMD160 และอื่น ๆ
+    ui:
+      encodingBinary: เลขฐานสอง (ฐาน 2)
+      encodingHex: เลขฐานสิบหก (ฐาน 16)
+      encodingBase64: Base64 (ฐาน 64)
+      encodingBase64url: Base64url (ฐาน 64 ใช้ใน URL ได้)
+      inputPlaceholder: สตริงที่ต้องการแฮช...
+      encoding: การเข้ารหัส
+      output: ผลลัพธ์
+  json-to-toml:
+    title: JSON เป็น TOML
+    description: แยกข้อมูลและแปลง JSON เป็น TOML
+  device-information:
+    title: ข้อมูลอุปกรณ์
+    description: ดูข้อมูลเกี่ยวกับอุปกรณ์ที่ใช้อยู่ (ขนาดหน้าจอ อัตราส่วนพิกเซล user agent, ...)
+    ui:
+      screen: หน้าจอ
+      hardware: ฮาร์ดแวร์
+      network: เครือข่าย
+      browser: เบราว์เซอร์
+      screenSize: ขนาดหน้าจอ
+      windowSize: ขนาดหน้าต่าง
+      pixelRatio: อัตราส่วนพิกเซล
+      colorDepth: ความลึกสี
+      orientation: การวางแนว
+      orientationAngle: มุมการวางแนว
+      touchPoints: จุดสัมผัส
+      cpuCores: คอร์ CPU
+      deviceMemory: หน่วยความจำของอุปกรณ์
+      platform: แพลตฟอร์ม
+      online: ออนไลน์
+      connectionType: ประเภทการเชื่อมต่อ
+      downlinkSpeed: ความเร็วดาวน์ลิงก์
+      roundTripTime: เวลาไปกลับ
+      dataSaver: โหมดประหยัดอินเทอร์เน็ต
+      vendor: ผู้จำหน่าย
+      languages: ภาษา
+      cookiesEnabled: เปิดใช้งานคุกกี้
+      pdfViewer: โปรแกรมดู PDF
+      doNotTrack: Do Not Track
+      userAgent: User agent
+      maxTouchPoints: สูงสุด {count}
+      none: ไม่มี
+      logicalCores: "{count} คอร์เชิงตรรกะ"
+      yes: ใช่
+      no: ไม่
+      enabled: เปิดใช้งาน
+      disabled: ปิดใช้งาน
+      supported: รองรับ
+      notSupported: ไม่รองรับ
+      notSet: ไม่ได้ตั้งค่า
+  pdf-signature-checker:
+    title: ตัวตรวจสอบลายเซ็น PDF
+    description: ตรวจสอบลายเซ็นของไฟล์ PDF ไฟล์ PDF ที่ลงนามแล้วมีลายเซ็นตั้งแต่หนึ่งรายการขึ้นไป ซึ่งใช้ตรวจได้ว่าเนื้อหาของไฟล์ถูกแก้ไขหลังการลงนามหรือไม่
+    ui:
+      tableHeaderValidityPeriod: ระยะเวลาที่มีผล
+      tableHeaderIssuedBy: ออกโดย
+      tableHeaderIssuedTo: ออกให้
+      tableHeaderPemCertificate: ใบรับรอง PEM
+      notBefore: ไม่ก่อน
+      notAfter: ไม่หลัง
+      commonName: ชื่อสามัญ
+      organizationName: ชื่อองค์กร
+      countryName: ชื่อประเทศ
+      localityName: ชื่อท้องที่
+      organizationalUnitName: ชื่อหน่วยงานในองค์กร
+      stateOrProvinceName: ชื่อรัฐหรือจังหวัด
+      viewPemCert: ดูใบรับรอง PEM
+      uploadPrompt: ลากไฟล์ PDF มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์
+      changedAfterSigning: มีการเพิ่มบางอย่างลงใน PDF นี้หลังลายเซ็นล่าสุด
+      noSignaturesFound: ไม่พบลายเซ็นในไฟล์ที่ให้มา
+      signatureCertificatesLabel: "ใบรับรองของลายเซ็น {number} :"
+  json-minify:
+    title: ย่อขนาด JSON
+    description: ย่อและบีบอัด JSON ด้วยการตัดช่องว่างที่ไม่จำเป็นออก
+    ui:
+      invalidJson: JSON ที่ป้อนมาไม่ถูกต้อง
+      inputLabel: JSON ดิบของคุณ
+      inputPlaceholder: วาง JSON ดิบของคุณที่นี่...
+      outputLabel: JSON ของคุณที่ย่อขนาดแล้ว
+  ulid-generator:
+    title: ตัวสร้าง ULID
+    description: สร้างตัวระบุ Universally Unique Lexicographically Sortable Identifier (ULID) แบบสุ่ม
+    ui:
+      copiedMessage: คัดลอก ULID ไปยังคลิปบอร์ดแล้ว
+      quantity: จำนวน
+      format: รูปแบบ
+      formatRaw: ข้อความดิบ
+      formatJson: JSON
+      output: ผลลัพธ์
+      copy: คัดลอก
+      refresh: รีเฟรช
+  base-converter:
+    title: ตัวแปลงฐานเลขจำนวนเต็ม
+    description: แปลงตัวเลขระหว่างฐานต่าง ๆ (ฐานสิบ ฐานสิบหก ฐานสอง ฐานแปด base64, ...)
+  uuid-generator:
+    title: ตัวสร้าง UUID
+    description: สร้าง UUID แบบสุ่ม (v1 และ v4) และตรวจดูโครงสร้าง
+    ui:
+      copiedMessage: คัดลอก UUID ไปยังคลิปบอร์ดแล้ว
+      version: เวอร์ชัน
+      quantity: จำนวน
+      namespacePreset: NAMESPACE ที่ตั้งไว้
+      namespaceUuid: NAMESPACE UUID
+      invalidUuid: UUID ไม่ถูกต้อง
+      name: ชื่อ
+      namePlaceholder: ชื่อที่ต้องการแฮช...
+      output: ผลลัพธ์
+      copy: คัดลอก
+      refresh: รีเฟรช
+  ipv4-address-converter:
+    title: ตัวแปลงที่อยู่ IPv4
+    description: แปลงที่อยู่ IP เป็นเลขฐานสิบ ฐานสอง ฐานสิบหก หรือแม้แต่รูปแบบ IPv6
+    ui:
+      decimal: เลขฐานสิบ
+      hexadecimal: เลขฐานสิบหก
+      binary: เลขฐานสอง
+      ipv6Short: IPv6 (แบบย่อ)
+      invalidIpv4: ที่อยู่ ipv4 ไม่ถูกต้อง
+      ipv4Address: ที่อยู่ IPv4
+      output: ผลลัพธ์
+      copied: คัดลอกแล้ว!
+      copy: คัดลอก
+  text-statistics:
+    title: สถิติข้อความ
+    description: ดูข้อมูลของข้อความ ทั้งจำนวนอักขระ จำนวนคำ ขนาดเป็นไบต์, ...
+    ui:
+      textPlaceholder: ข้อความของคุณ...
+      characterCount: จำนวนอักขระ
+      wordCount: จำนวนคำ
+      lineCount: จำนวนบรรทัด
+      byteSize: ขนาดไบต์
+  text-to-nato-alphabet:
+    title: ข้อความเป็นรหัสเสียง NATO
+    description: แปลงข้อความเป็นรหัสเสียง NATO สำหรับสื่อสารด้วยวาจา
+    ui:
+      yourText: ข้อความของคุณ
+      inputPlaceholder: เช่น Hello world
+      natoPhonetic: รหัสเสียง NATO
+      copied: คัดลอกแล้ว
+      copyAll: คัดลอกทั้งหมด
+      natoStringCopied: คัดลอกข้อความรหัสเสียง NATO แล้ว
+  ipv4-range-expander:
+    title: ตัวขยายช่วง IPv4
+    description: เมื่อระบุที่อยู่ IPv4 เริ่มต้นและสิ้นสุด เครื่องมือนี้จะคำนวณซับเน็ต IPv4 ที่ถูกต้องพร้อมสัญกรณ์ CIDR
+    ui:
+      startAddress: ที่อยู่เริ่มต้น
+      endAddress: ที่อยู่สิ้นสุด
+      addressesInRange: จำนวนที่อยู่ในช่วง
+      invalidIpv4: ที่อยู่ ipv4 ไม่ถูกต้อง
+      invalidCombinationTitle: ที่อยู่ IPv4 เริ่มต้นและสิ้นสุดใช้ร่วมกันไม่ได้
+      invalidCombinationDescription: ที่อยู่ IPv4 สิ้นสุดต่ำกว่าที่อยู่ IPv4 เริ่มต้น ค่านี้ไม่ถูกต้องและคำนวณผลลัพธ์ไม่ได้
+      switchStartEnd: สลับที่อยู่ IPv4 เริ่มต้นกับสิ้นสุด
+      result: ผลลัพธ์
+      copied: คัดลอกแล้ว!
+      copyResult: คัดลอกผลลัพธ์
+  text-diff:
+    title: เปรียบเทียบข้อความ
+    description: เปรียบเทียบข้อความสองชุดและดูความแตกต่าง
+  otp-generator:
+    title: ตัวสร้างรหัส OTP
+    description: สร้างและตรวจสอบ OTP (รหัสผ่านใช้ครั้งเดียว) แบบอิงเวลา สำหรับการยืนยันตัวตนแบบหลายปัจจัย
+  text-to-binary:
+    title: ข้อความเป็นเลขฐานสอง ASCII
+    description: แปลงข้อความเป็นเลขฐานสอง ASCII และแปลงกลับได้
+    ui:
+      textCopied: คัดลอกข้อความแล้ว
+      binaryCopied: คัดลอกเลขฐานสองแล้ว
+      panelTitle: ข้อความ ↔ เลขฐานสอง ASCII
+      textLabel: ข้อความ
+      binaryLabel: เลขฐานสอง
+      copied: คัดลอกแล้ว
+      copy: คัดลอก
+      textPlaceholder: เช่น Hello world
+      invalidBinary: ต้องเป็นเลขฐานสอง ASCII ที่ถูกต้อง (จำนวนบิตหารด้วย 8 ลงตัว)
+  ascii-word-art:
+    title: ตัวสร้างตัวอักษรศิลป์ ASCII
+    description: สร้างข้อความตัวอักษรศิลป์ ASCII ได้หลายแบบอักษรและหลายสไตล์
+  killer-scripts:
+    title: Killer Scripts
+    description: สคริปต์ PowerShell สำหรับดูแลระบบ Windows และงานภาคสนามของ MSP
+    ui:
+      loadError: โหลดสคริปต์จาก GitHub ไม่สำเร็จ ตรวจสอบการเชื่อมต่อหรือลองอีกครั้ง
+      retry: ลองอีกครั้ง
+      copyCommand: คัดลอกคำสั่ง
+      copied: คัดลอกแล้ว!
+      copy: คัดลอก
+      infoCopySuffix: จะคัดลอกคำสั่งบรรทัดเดียวไปยังคลิปบอร์ด ซึ่งดาวน์โหลดและรันสคริปต์ใน PowerShell โดยตรง
+      infoDownloadPrefix: ปุ่ม
+      infoDownloadMiddle: จะบันทึกไฟล์
+      infoDownloadSuffix: ลงในเครื่องของคุณเพื่อนำไปใช้เอง
+      license: สคริปต์ทั้งหมดใช้ได้ฟรีและเป็นโอเพนซอร์สภายใต้สัญญาอนุญาต MIT License
+  powershell-builder:
+    title: ตัวสร้างคำสั่ง PowerShell
+    description: เลือก cmdlet กรอกพารามิเตอร์ แล้วคัดลอกคำสั่ง PowerShell ที่เสร็จสมบูรณ์
+  group-policy-reference:
+    title: ข้อมูลอ้างอิงนโยบายกลุ่ม
+    description: ค้นหาการตั้งค่านโยบายกลุ่มของ Windows ที่ใช้บ่อย ด้วยชื่อ เส้นทาง GPO คีย์รีจิสทรี หรือคำอธิบาย
+    ui:
+      searchPlaceholder: ค้นหานโยบาย เส้นทาง คีย์รีจิสทรี...
+      copied: คัดลอกแล้ว!
+      clickToCopyRegistry: คลิกเพื่อคัดลอกคีย์รีจิสทรี
+      copiedShort: คัดลอกแล้ว
+      default: ค่าเริ่มต้น
+      recommended: แนะนำ
+  windows-event-lookup:
+    title: ค้นหาเหตุการณ์ Windows
+    description: ค้นหา ID เหตุการณ์ของ Windows พร้อมคำอธิบาย ระดับความรุนแรง และสาเหตุที่พบบ่อย
+    ui:
+      searchResults: ผลการค้นหา
+      searchPlaceholder: ค้นหาด้วย ID เหตุการณ์ ชื่อ หรือคำอธิบาย...
+      copied: คัดลอกแล้ว!
+      clickToCopyEventId: คลิกเพื่อคัดลอก ID เหตุการณ์
+      copiedShort: คัดลอกแล้ว
+  m365-sku-decoder:
+    title: ตัวถอดรหัส SKU สิทธิ์การใช้งาน M365
+    description: ถอดรหัสสตริง SKU และ GUID ของสิทธิ์การใช้งาน Microsoft 365 เป็นชื่อผลิตภัณฑ์
+    ui:
+      searchPlaceholder: ค้นหาด้วยชื่อ SKU, string ID หรือคำอธิบาย...
+      copied: คัดลอกแล้ว!
+      clickToCopy: คลิกเพื่อคัดลอก string ID
+      copiedMark: ✓ คัดลอกแล้ว
+  windows-error-codes:
+    title: ค้นหารหัสข้อผิดพลาด Windows
+    description: ค้นหารหัสข้อผิดพลาดของ Windows ด้วยเลขฐานสิบหกหรือฐานสิบ รวมถึงข้อผิดพลาดของระบบ รหัสหยุด BSOD, WMI, RPC, ข้อผิดพลาดของตัวติดตั้ง MSI และอื่น ๆ
+    ui:
+      searchResults: ผลการค้นหา
+      searchPlaceholder: ค้นหาด้วยรหัสฐานสิบหก ชื่อข้อผิดพลาด หรือคำอธิบาย...
+      copied: คัดลอกแล้ว!
+      clickToCopy: คลิกเพื่อคัดลอกรหัสฐานสิบหก
+      copiedShort: คัดลอกแล้ว
+      decimal: เลขฐานสิบ {decimal}
+  exchange-ndr-lookup:
+    title: ค้นหา NDR ของ Exchange
+    description: ค้นหารหัสข้อความตีกลับของ Exchange และ M365 พร้อมสาเหตุและวิธีแก้ที่อธิบายด้วยภาษาเข้าใจง่าย
+    ui:
+      searchResults: ผลการค้นหา
+      searchPlaceholder: ค้นหาด้วยรหัส NDR ชื่อข้อผิดพลาด สาเหตุ หรือวิธีแก้...
+      copied: คัดลอกแล้ว!
+      clickToCopy: คลิกเพื่อคัดลอกรหัส NDR
+      copiedShort: คัดลอกแล้ว
+      cause: สาเหตุ
+      fix: วิธีแก้
+  safelink-decoder:
+    title: ตัวถอดรหัส Outlook Safelink
+    description: แกะ SafeLinks ของ Microsoft Defender เพื่อดู URL ปลายทางเดิม
+  port-protocol-reference:
+    title: ข้อมูลอ้างอิงพอร์ตและโปรโตคอล
+    description: พอร์ตและโปรโตคอลเครือข่ายที่ใช้บ่อย พร้อมหมายเหตุด้านความปลอดภัยและการเตือนพอร์ตอันตราย
+  cve-lookup:
+    title: ค้นหา CVE
+    description: ค้นหา CVE ใน NIST NVD ด้วย ID หรือคีย์เวิร์ด ข้อมูลสดจาก NVD API
+    ui:
+      chainedWith: ใช้ร่วมเป็นห่วงโซ่กับ
+      searchThisCve: ค้นหา CVE นี้
+      range6m: 6 เดือน
+      range1y: 1 ปี
+      range2y: 2 ปี
+      range5y: 5 ปี
+      rangeAll: ทุกช่วงเวลา
+      noDescription: ไม่มีคำอธิบาย
+      fetchError: เชื่อมต่อ NVD API ไม่สำเร็จ ตรวจสอบการเชื่อมต่อของคุณ
+      sortNewest: ใหม่สุดก่อน
+      sortOldest: เก่าสุดก่อน
+      sortSeverity: รุนแรงที่สุดก่อน
+      severityCritical: วิกฤต
+      severityHigh: สูง
+      severityMedium: ปานกลาง
+      severityLow: ต่ำ
+      placeholder: CVE ID หรือคีย์เวิร์ด (เช่น CVE-2021-44228, log4j)
+      searching: กำลังค้นหา...
+      search: ค้นหา
+      hint: ค้นหาด้วย CVE ID ตัวเลขบางส่วน (เช่น 43284) ชื่อเรียกทั่วไป (เช่น log4shell, dirty frag) หรือคีย์เวิร์ด ข้อมูลสดจาก NVD และ GitHub Advisory Database
+      noResults: ไม่พบ CVE สำหรับ "{query}"
+      noResultsInRange: ไม่พบ CVE สำหรับ "{query}" ในช่วงวันที่ที่เลือก
+      noExactMatch: ไม่พบวลีที่ตรงกันทุกคำในช่วงวันที่ที่เลือก ชื่อช่องโหว่ที่เรียกกันทั่วไป (เช่น "dirty frag") อาจไม่ปรากฏตรงตัวในคำอธิบายของ NVD ลองใช้หมายเลข CVE บางส่วนแทน (เช่น "43284" จะพบ CVE-2026-43284)
+      searchAllTime: ค้นหาทุกช่วงเวลา
+      showingResults: แสดง {shown} จากผลลัพธ์ทั้งหมด {total} รายการ
+      allSeverities: ทุกระดับความรุนแรง
+      allYears: ทุกปี
+      copied: คัดลอกแล้ว!
+      clickToCopyId: คลิกเพื่อคัดลอก CVE ID
+      copiedShort: คัดลอกแล้ว
+      cveDetail: รายละเอียด CVE
+      published: เผยแพร่เมื่อ
+      modified: แก้ไขเมื่อ
+      clickToCopy: คลิกเพื่อคัดลอก
+      references: แหล่งอ้างอิง
+      kevActionDue: "กำหนดดำเนินการตาม CISA KEV:"
+      cvssMetrics: ตัวชี้วัด CVSS
+      metricAttackVector: ช่องทางการโจมตี
+      metricAttackComplexity: ความซับซ้อนของการโจมตี
+      metricPrivilegesRequired: สิทธิ์ที่ต้องมี
+      metricUserInteraction: การโต้ตอบของผู้ใช้
+      metricScope: ขอบเขต
+      metricConfidentiality: การรักษาความลับ
+      metricIntegrity: ความถูกต้องครบถ้วน
+      metricAvailability: ความพร้อมใช้งาน
+  email-dns-checker:
+    title: ตัวตรวจสอบ DNS ของอีเมล
+    description: ตรวจสอบระเบียน MX, SPF, DKIM และ DMARC ของโดเมนใดก็ได้ ตรวจการกำหนดค่าการยืนยันตัวตนของอีเมลและแจ้งการตั้งค่าผิดที่พบบ่อย
+  email-header-parser:
+    title: ตัวแยกข้อมูลส่วนหัวอีเมล
+    description: วางส่วนหัวอีเมลดิบเพื่อดึงข้อมูลผู้ส่ง ติดตามลำดับฮอปการส่ง และดูผลการยืนยันตัวตน SPF, DKIM และ DMARC
+    ui:
+      pasteHint: วางส่วนหัวอีเมลดิบด้านล่าง
+      parseButton: แยกข้อมูลส่วนหัว
+      parseAnother: แยกข้อมูลอีกรายการ
+      messageDetails: รายละเอียดข้อความ
+      otherDomain: ที่อยู่ใน {header} อยู่คนละโดเมนกับ From
+      senderMismatch: โดเมนของ Sender ต่างจากโดเมนของ From อาจเป็นสัญญาณของการปลอมแปลงหรือการส่งแทน
+      deliveryHops: ฮอปการส่ง
+      oldestFirst: เก่าสุดก่อน
+      authResults: ผลการยืนยันตัวตน
+      spamAnalysis: การวิเคราะห์สแปม
+      spamScore: คะแนนสแปม
+      spamStatus: สถานะสแปม
+  whois-checker:
+    title: ค้นหา WHOIS
+    description: ค้นหารายละเอียดการจดทะเบียนของโดเมนใดก็ได้ ทั้งผู้รับจดทะเบียน วันที่สร้างและหมดอายุ เนมเซิร์ฟเวอร์ และแฟล็กสถานะ
+  ascii-text-drawer:
+    title: ตัวสร้างตัวอักษรศิลป์ ASCII
+    description: สร้างข้อความตัวอักษรศิลป์ ASCII ได้หลายแบบอักษรและหลายสไตล์
+    ui:
+      yourText: ข้อความของคุณ
+      textPlaceholder: ข้อความที่ต้องการวาด
+      options: ตัวเลือก
+      font: แบบอักษร
+      searchFonts: ค้นหาแบบอักษร...
+      noFontsMatch: ไม่พบแบบอักษรที่ตรงกัน
+      width: ความกว้าง
+      output: ผลลัพธ์ ASCII ART
+      loadingFont: กำลังโหลดแบบอักษร...
+      error: การตั้งค่าปัจจุบันทำให้เกิดข้อผิดพลาด
+      copied: คัดลอกแล้ว!
+      copy: คัดลอก
+  regex-tester:
+    title: ตัวทดสอบ Regex
+    description: ทดสอบนิพจน์ทั่วไปกับข้อความตัวอย่าง
+    ui:
+      regexLabel: "Regex ที่ต้องการทดสอบ:"
+      regexPlaceholder: ใส่ regex ที่ต้องการทดสอบ
+      globalLabel: Global
+      globalTitle: ค้นหาทั้งหมด
+      ignoreCaseLabel: ไม่สนตัวพิมพ์
+      ignoreCaseTitle: ค้นหาโดยไม่แยกตัวพิมพ์ใหญ่เล็ก
+      multilineLabel: Multiline
+      singlelineLabel: Singleline
+      singlelineTitle: ให้ . จับคู่กับอักขระขึ้นบรรทัดใหม่ได้
+      unicodeLabel: Unicode
+      unicodeTitle: "Unicode: ถือว่าแพตเทิร์นเป็นลำดับของ Unicode code point"
+      unicodeSetsLabel: Unicode Sets
+      unicodeSetsTitle: โหมด u รุ่นปรับปรุงที่มีความสามารถด้าน Unicode มากขึ้น
+      textLabel: "ข้อความที่ต้องการจับคู่:"
+      textPlaceholder: ใส่ข้อความที่ต้องการจับคู่
+      regexBarTitle: REGEX
+      matchesBarTitle: ผลที่ตรงกัน
+      matchIndex: ดัชนี
+      matchValue: ค่า
+      matchCaptures: Captures
+      matchGroups: กลุ่ม
+      noMatch: ไม่พบที่ตรงกัน
+      sampleBarTitle: ตัวอย่าง
+      diagramBarTitle: แผนภาพ
+      quickReference: คู่มืออ้างอิงฉบับย่อ
+  yaml-converter:
+    title: ตัวแปลง YAML
+    description: แปลง YAML เป็น JSON หรือ TOML
+    ui:
+      convertTo: "แปลงเป็น:"
+      inputLabel: YAML ของคุณ
+      inputPlaceholder: วาง YAML ของคุณที่นี่...
+      invalidYaml: YAML ที่ป้อนมาไม่ถูกต้อง
+      outputLabel: ผลลัพธ์ {format}
+  json-converter:
+    title: ตัวแปลง JSON
+    description: แปลง JSON เป็น YAML หรือ TOML
+    ui:
+      convertTo: แปลงเป็น
+      yourJson: JSON ของคุณ
+      pasteJsonPlaceholder: วาง JSON ของคุณที่นี่...
+      invalidJson: รูปแบบ JSON ไม่ถูกต้อง
+      formatOutput: ผลลัพธ์ {format}
+  toml-converter:
+    title: ตัวแปลง TOML
+    description: แปลง TOML เป็น JSON หรือ YAML
+    ui:
+      convertTo: "แปลงเป็น:"
+      yourToml: TOML ของคุณ
+      pastePlaceholder: วาง TOML ของคุณที่นี่...
+      invalidToml: TOML ที่ป้อนมาไม่ถูกต้อง
+      outputLabel: ผลลัพธ์ {format}
+  xml-json-converter:
+    title: ตัวแปลง XML ↔ JSON
+    description: ตัวแปลง XML และ JSON แบบสองทาง แก้ไขด้านใดก็ได้ อีกด้านจะอัปเดตให้อัตโนมัติ
+    ui:
+      invalidXml: XML ไม่ถูกต้อง
+      invalidJson: JSON ไม่ถูกต้อง
+      xmlLabel: XML
+      xmlPlaceholder: วาง XML ของคุณที่นี่...
+      jsonLabel: JSON
+      jsonPlaceholder: วาง JSON ของคุณที่นี่...
+  markdown-to-html:
+    title: Markdown เป็น HTML
+    description: แปลง Markdown เป็น HTML แล้วส่งออกหรือพิมพ์เป็น PDF
+    ui:
+      copiedSuccess: คัดลอก HTML ไปยังคลิปบอร์ดแล้ว!
+      copyFailed: คัดลอกข้อความไม่สำเร็จ
+      inputLabel: "Markdown ที่ต้องการแปลง:"
+      inputPlaceholder: เนื้อหา Markdown ของคุณ...
+      outputLabel: "HTML ที่ได้:"
+      copyHtmlButton: คัดลอก HTML
+      printAsPdfButton: พิมพ์เป็น PDF
+  killer-pdf:
+    title: KillerPDF
+    description: โปรแกรมแก้ไข PDF แบบโอเพนซอร์สสำหรับ Windows, Linux และ Android ดู ใส่คำอธิบายประกอบ รวม แยก แฟลตเทน เปิด PDF ที่ป้องกันด้วยรหัสผ่าน แก้ไขข้อความ วาด ไฮไลต์ ลงนาม และพิมพ์
+  setup:
+    search: setup, ติดตั้ง, ตัวติดตั้ง, การติดตั้ง, อัปเดต
+    description: ตัวติดตั้งเดียวสำหรับแอป Killer ทุกตัวบน Windows และ Linux
+  killer-bench:
+    title: KillerBench
+    description: โต๊ะงานแบบโอเพนซอร์สสำหรับวินิจฉัยและซ่อมบน Windows และ Linux
+  killer-scan:
+    title: KillerScan
+    description: โปรแกรมสแกนเครือข่ายที่รวดเร็วสำหรับช่างภาคสนาม ค้นหาอุปกรณ์ด้วย ARP + ping ตรวจพอร์ต ค้นหาผู้จำหน่าย และจำแนกประเภทอุปกรณ์อัตโนมัติ
+  killer-shot:
+    title: KillerShot
+    description: อัลบั้มภาพหน้าจอแบบเข้ารหัสและกล้องเสมือน จับภาพบางส่วน หน้าต่าง หรือทุกจอด้วยปุ่ม Print Screen ทำเครื่องหมายและปิดทับข้อมูล แล้วค้นหาภาพเจอได้อีกจากข้อความที่อยู่ในภาพ แสดงหน้าจอ เว็บแคม รูปภาพ และข้อความในวิดีโอคอลในรูปแบบเว็บแคม หรือบันทึกเป็น MP4 หรือ GIF
+  gif-search:
+    title: ค้นหา GIF
+    description: ค้นหา GIF แสดงปฏิกิริยาจาก Giphy คลิกผลลัพธ์ใดก็ได้เพื่อคัดลอก URL
+    ui:
+      errorStatus: ข้อผิดพลาด {status}
+      fetchFailed: ดึง GIF ไม่สำเร็จ
+      searchPlaceholder: ค้นหา GIF (เช่น facepalm, nice work, this is fine)
+      searching: กำลังค้นหา...
+      search: ค้นหา
+      noResults: ไม่พบ GIF สำหรับ "{query}"
+      copied: คัดลอกแล้ว!
+      copyUrl: คัดลอก URL
+      resultsHint: "{count} ผลลัพธ์ คลิกเพื่อคัดลอก URL แล้ววางใน Teams, Telegram หรือ Slack"
+  killer-shell:
+    title: KillerShell
+    description: เชลล์ฟรีสำหรับผู้ใช้ระดับสูง ตัวจัดการไฟล์ เทอร์มินัล และโปรแกรมแก้ไขข้อความ อยู่ในหน้าต่างเดียว แถบแท็บเดียว และใช้ปุ่มลัดชุดเดียวกัน
+  domain-lookup:
+    title: ค้นหาโดเมน
+    description: รายละเอียดการจดทะเบียน WHOIS ตรวจสอบ DNS ของอีเมล (MX, SPF, DKIM, DMARC) และเปรียบเทียบระเบียน DNS ระหว่าง Cloudflare กับ Google
+    ui:
+      dns:
+        title: เปรียบเทียบระเบียน DNS
+        name: ชื่อ
+        placeholder: เช่น www.killertools.net
+        type: ประเภทระเบียน
+        compare: เปรียบเทียบ
+        comparing: กำลังเปรียบเทียบ...
+        invalid: ป้อนชื่ออย่างเช่น www.example.com
+        agree: ตัวแปลงชื่อทั้งสองให้คำตอบตรงกัน
+        differ: คำตอบไม่ตรงกัน การเปลี่ยนแปลงล่าสุดอาจต้องรอจนกว่าค่า time to live จะหมด
+        oneAnswered: มีตัวแปลงชื่อตอบกลับเพียงตัวเดียว จึงไม่มีอะไรให้เปรียบเทียบ
+        noneAnswered: ไม่มีตัวแปลงชื่อใดตอบกลับ
+        noAnswer: ไม่มีคำตอบ เครือข่ายอาจบล็อกไว้
+        noName: ไม่มีชื่อนี้อยู่
+        noRecord: ไม่มีระเบียนประเภทนี้
+        failed: ตัวแปลงชื่อทำงานล้มเหลว (สถานะ {status})
+        ttl: เหลืออยู่ในแคชอีก {seconds} วินาที
+        about: นี่คือตัวแปลงชื่อสาธารณะ ไม่ใช่เซิร์ฟเวอร์ที่กระจายอยู่หลายเมือง แต่ละตัวจะตอบจากตำแหน่งที่ใกล้คุณที่สุด
+      statusDesc:
+        active: โดเมนใช้งานอยู่และทำงานได้
+        inactive: โดเมนไม่ได้ใช้งาน
+        clientDeleteProhibited: ผู้รับจดทะเบียนล็อกโดเมนไม่ให้ลบ
+        clientTransferProhibited: ผู้รับจดทะเบียนล็อกโดเมนไม่ให้โอนไปยังผู้รับจดทะเบียนรายอื่น
+        clientUpdateProhibited: ผู้รับจดทะเบียนล็อกโดเมนไม่ให้แก้ไข
+        clientHold: ผู้รับจดทะเบียนระงับโดเมนไว้ DNS จึงอาจแปลงชื่อไม่ได้
+        serverDeleteProhibited: รีจิสทรีโดเมนล็อกโดเมนไม่ให้ลบ
+        serverTransferProhibited: รีจิสทรีโดเมนล็อกโดเมนไม่ให้โอน
+        serverUpdateProhibited: รีจิสทรีโดเมนล็อกโดเมนไม่ให้แก้ไข
+        serverHold: รีจิสทรีโดเมนระงับโดเมนไว้ DNS จึงอาจแปลงชื่อไม่ได้
+        pendingCreate: กำลังรอการสร้างโดเมน
+        pendingDelete: โดเมนกำลังรอการลบ และอาจถูกปล่อยให้จดได้ในไม่ช้า
+        pendingRenew: กำลังรอการต่ออายุโดเมน
+        pendingRestore: กำลังรอการกู้คืนโดเมนจากการลบ
+        pendingTransfer: กำลังรอการโอนโดเมนไปยังผู้รับจดทะเบียนรายอื่น
+        pendingUpdate: กำลังรอการอัปเดตโดเมน
+        redemptionPeriod: โดเมนหมดอายุแล้วและอยู่ในช่วงไถ่คืน ผู้จดทะเบียนยังกู้คืนได้
+        renewPeriod: โดเมนอยู่ในช่วงผ่อนผันการต่ออายุหลังการจดทะเบียน
+        autoRenewPeriod: โดเมนอยู่ในช่วงผ่อนผันการต่ออายุอัตโนมัติ
+        transferPeriod: โดเมนอยู่ในช่วงผ่อนผันการโอน
+      expiredAlert: โดเมนนี้หมดอายุมาแล้ว {days} วัน และอาจเปิดให้จดทะเบียนได้
+      expiresAlert: โดเมนนี้จะหมดอายุใน {days} วัน ควรดำเนินการต่ออายุโดยเร็ว
+      expiredTag: หมดอายุมาแล้ว {days} วัน
+      remainingTag: เหลือ {days} วัน
+      registrar: ผู้รับจดทะเบียน
+      registrarIanaId: IANA ID ของผู้รับจดทะเบียน
+      created: สร้างเมื่อ
+      updated: อัปเดตเมื่อ
+      expires: หมดอายุ
+      noMx: ไม่พบระเบียน MX
+      dnsFailed: การค้นหา DNS ล้มเหลว
+      noSpf: ไม่พบระเบียน SPF
+      noDkim: ไม่พบระเบียน DKIM สำหรับ selector ที่ใช้ทั่วไป อาจยังมี selector ที่กำหนดเองอยู่
+      noDmarc: ไม่พบระเบียน DMARC โดเมนนี้ไม่มีการป้องกันการปลอมแปลง
+      spfPlusAll: "คำเตือน: +all อันตราย เพราะอนุญาตให้เซิร์ฟเวอร์ใดก็ได้ส่งเมลในนามโดเมนนี้"
+      spfNeutralAll: "คำเตือน: ?all มีผลเป็นกลางและไม่ให้การป้องกันใด ๆ"
+      dmarcPNone: "คำเตือน: p=none เป็นการเฝ้าดูเท่านั้น ไม่มีการบังคับใช้ อีเมลจะไม่ถูกปฏิเสธ"
+      dmarcNoRua: "คำเตือน: ไม่มีที่อยู่รับรายงานรวม (rua=) คุณจะไม่ได้รับรายงาน DMARC"
+      pass: ผ่าน
+      fail: ไม่ผ่าน
+      warning: คำเตือน
+      checking: กำลังตรวจสอบ...
+      overallPass: ผ่านการตรวจสอบอีเมลทั้งหมด โดเมนนี้กำหนดค่าสำหรับอีเมลไว้ดีแล้ว
+      overallFail: ขาดระเบียนสำคัญอย่างน้อยหนึ่งรายการ โดเมนนี้อาจเสี่ยงต่อการถูกปลอมแปลง
+      overallWarn: มีระเบียนบางรายการแล้ว แต่มีปัญหาการกำหนดค่าที่ควรตรวจดู
+      rdapHttpError: "HTTP {status}: โดเมนอาจไม่มีอยู่ หรือไม่รองรับ TLD นี้"
+      lookupFailed: การค้นหาล้มเหลว
+      domainPlaceholder: ป้อนโดเมน (เช่น killertools.net)
+      searching: กำลังค้นหา...
+      search: ค้นหา
+      signed: ลงนามแล้ว
+      unsigned: ไม่ได้ลงนาม
+      delegationSigned: การมอบหมายโซนมีการลงนามแล้ว
+      dsRecord: ระเบียน DS {count} รายการ
+      dsRecords: ระเบียน DS {count} รายการ
+      keyRecord: ระเบียนคีย์ {count} รายการ
+      keyRecords: ระเบียนคีย์ {count} รายการ
+      dnssecUnsigned: โดเมนนี้ไม่ได้รับการป้องกันด้วย DNSSEC จึงตรวจยืนยันคำตอบ DNS ด้วยวิธีเข้ารหัสลับไม่ได้
+      status: สถานะ
+      contacts: ผู้ติดต่อ
+      remarks: หมายเหตุ
+      nameservers: เนมเซิร์ฟเวอร์
+      mxRecords: ระเบียน MX
+      spfRecord: ระเบียน SPF
+      dkimRecords: ระเบียน DKIM
+      dmarcRecord: ระเบียน DMARC
+      role:
+        registrant: ผู้จดทะเบียน
+        administrative: ฝ่ายบริหาร
+        technical: ฝ่ายเทคนิค
+        abuse: แจ้งการละเมิด
+      name: ชื่อ
+      organization: องค์กร
+      email: อีเมล
+      phone: โทรศัพท์
+  ip-lookup:
+    title: ค้นหา IP
+    description: แสดงว่าที่อยู่ IP เป็นของใคร หรือแสดงที่อยู่และผู้ให้บริการของคุณเอง
+    ui:
+      address: ที่อยู่ IP
+      lookUp: ค้นหา
+      showOwn: แสดงที่อยู่ของฉัน
+      busy: กำลังค้นหา...
+      invalid: ป้อนที่อยู่ IPv4 หรือ IPv6 เช่น 8.8.8.8
+      notFound: รีจิสทรีไม่มีข้อมูลของที่อยู่นี้
+      failed: รีจิสทรีไม่ตอบกลับ ลองอีกครั้งในอีกสักครู่
+      ownFailed: อ่านที่อยู่ของคุณไม่ได้ ลองอีกครั้งในอีกสักครู่
+      provider: ผู้ให้บริการ
+      city: เมือง
+      region: ภูมิภาค
+      country: ประเทศ
+      owner: เจ้าของ
+      network: เครือข่าย
+      range: ช่วงที่อยู่
+      registry: รีจิสทรี
+      registered: จดทะเบียนเมื่อ
+      changed: เปลี่ยนแปลงเมื่อ
+      abuse: แจ้งการละเมิดที่
+      noCity: ไม่ทราบเมืองของที่อยู่นี้
+      aboutOwn: เมืองเป็นการคาดเดาจาก Cloudflare อาจผิดหรือไม่มีข้อมูล และ VPN จะทำให้ข้อมูลทั้งหมดนี้เปลี่ยนไป
+      aboutOwner: นี่คือเจ้าของตามรีจิสทรี ซึ่งส่วนใหญ่เป็นผู้ให้บริการอินเทอร์เน็ต ไม่ใช่ผู้ที่ใช้ที่อยู่นี้ รีจิสทรีไม่มีข้อมูลเมือง
+      kinds:
+        private: นี่เป็นที่อยู่ส่วนตัว ใช้ในเครือข่ายบ้านและสำนักงาน และไม่มีใครเป็นเจ้าของ
+        shared: นี่เป็นที่อยู่แบบใช้ร่วมกัน ผู้ให้บริการอินเทอร์เน็ตใช้ระหว่างกันเองและกับลูกค้า
+        loopback: นี่เป็นที่อยู่ลูปแบ็ก ซึ่งหมายถึงคอมพิวเตอร์เครื่องนั้นเองเสมอ
+        link-local: นี่เป็นที่อยู่แบบ link-local อุปกรณ์จะกำหนดให้ตัวเองเมื่อไม่มีเซิร์ฟเวอร์แจกที่อยู่ให้
+        documentation: ที่อยู่นี้สงวนไว้สำหรับใช้เป็นตัวอย่างในเอกสาร
+        testing: ที่อยู่นี้สงวนไว้สำหรับเครือข่ายทดสอบ
+        multicast: นี่เป็นที่อยู่มัลติคาสต์ ซึ่งส่งถึงอุปกรณ์เป็นกลุ่ม ไม่ได้มีเจ้าของรายเดียว
+        reserved: ที่อยู่นี้ถูกสงวนไว้ และไม่มีใครเป็นเจ้าของ
+  speed-test:
+    title: ทดสอบความเร็ว
+    description: วัดความเร็วดาวน์โหลด อัปโหลด และเวลาแฝงไปยังเซิร์ฟเวอร์ที่ใกล้ที่สุดของ Cloudflare
+    ui:
+      download: ดาวน์โหลด
+      upload: อัปโหลด
+      latency: เวลาแฝง
+      jitter: จิตเตอร์
+      start: เริ่ม
+      stop: หยุด
+      dataUse: การทดสอบหนึ่งครั้งอาจใช้ข้อมูลได้ถึง 1 GB
+      busy: เซิร์ฟเวอร์ขอให้พักก่อน ลองอีกครั้งภายหลัง
+      failed: เซิร์ฟเวอร์ทดสอบไม่ตอบกลับ เครือข่ายหรือตัวบล็อกโฆษณาอาจบล็อกไว้
+      endedEarly: การทดสอบหยุดที่ 500 MB จึงวัดได้ในช่วงเวลาที่สั้นลง
+      about: วัดระหว่างเบราว์เซอร์นี้กับ Cloudflare Wi-Fi, VPN และโปรแกรมอื่นมีผลต่อค่าที่ได้ และเบราว์เซอร์อาจช้ากว่าแอป
+      killerScan: KillerScan ใช้การเชื่อมต่อจำนวนมากกว่า จึงวัดค่าได้สูงกว่าบนลิงก์ความเร็วสูง
+  email-record-generator:
+    title: ตัวสร้างระเบียนอีเมล
+    description: สร้างระเบียน DNS TXT สำหรับ SPF และ DMARC เลือกผู้ให้บริการเมลและนโยบาย แล้วคัดลอกผลลัพธ์ไปใส่ใน DNS ได้เลย
+    ui:
+      hardFailRecommended: hard fail, แนะนำ
+      softFail: soft fail
+      neutralNotRecommended: เป็นกลาง ไม่แนะนำ
+      blockFailingMail: บล็อกเมลที่ไม่ผ่าน
+      sendToSpam: ส่งไปที่สแปม
+      monitorOnly: เฝ้าดูเท่านั้น
+      relaxedDefault: ผ่อนปรน (ค่าเริ่มต้น)
+      strict: เข้มงวด
+      sameAsMainPolicy: เหมือนนโยบายหลัก
+      spfRecordTitle: ระเบียน SPF
+      dmarcRecordTitle: ระเบียน DMARC
+      spfRecordLocation: ระเบียน TXT บนโดเมนหลักของคุณ
+      dmarcRecordLocation: ระเบียน TXT บน
+      copied: คัดลอกแล้ว
+      clickToCopy: คลิกเพื่อคัดลอก
+      lookupWarning: เลือกการค้นหา DNS ไว้ {count} ครั้ง SPF จำกัดการค้นหาไว้ 10 ครั้ง
+      mailProviders: ผู้ให้บริการเมล
+      customIps: IP หรือช่วง IP กำหนดเอง (ไม่บังคับ)
+      examplePrefix: เช่น
+      enforcement: การบังคับใช้
+      policy: นโยบาย
+      subdomainPolicy: นโยบายโดเมนย่อย (ไม่บังคับ)
+      policyCoverage: "ความครอบคลุมของนโยบาย: {percent}%"
+      coverageHint: "{percent}% ของเมลที่ไม่ผ่านจะถูกดำเนินการ ใช้ค่าต่ำกว่า 100% เพื่อทยอยเปิดใช้"
+      aggregateReportEmail: อีเมลรับรายงานรวม (rua)
+      forensicReportEmail: อีเมลรับรายงานเชิงนิติวิทยาศาสตร์ (ruf, ไม่บังคับ)
+      dkimAlignment: การจัดแนว DKIM
+      spfAlignment: การจัดแนว SPF
+  basic-auth-generator:
+    ui:
+      copied: คัดลอกส่วนหัวไปยังคลิปบอร์ดแล้ว
+      username: ชื่อผู้ใช้
+      usernamePlaceholder: ชื่อผู้ใช้ของคุณ...
+      password: รหัสผ่าน
+      passwordPlaceholder: รหัสผ่านของคุณ...
+      headerLabel: "ส่วนหัว Authorization:"
+      copyHeader: คัดลอกส่วนหัว
+  date-time-converter:
+    ui:
+      formatJsLocaleDateString: สตริงวันที่ตามภาษาท้องถิ่นของ JS
+      formatUnixTimestamp: การประทับเวลา Unix
+      formatTimestamp: การประทับเวลา
+      formatUtc: รูปแบบ UTC
+      formatExcelDateTime: วันที่/เวลาของ Excel
+      invalidDateRule: วันที่นี้ไม่ถูกต้องสำหรับรูปแบบนี้
+      inputPlaceholder: วางสตริงวันที่ หรือเว้นว่างไว้เพื่อแสดงนาฬิกาตามเวลาจริง...
+      invalidDate: วันที่ไม่ถูกต้องสำหรับรูปแบบนี้
+      output: ผลลัพธ์
+      live: เวลาจริง
+  integer-base-converter:
+    ui:
+      binary: เลขฐานสอง
+      octal: เลขฐานแปด
+      decimal: เลขฐานสิบ
+      hexadecimal: เลขฐานสิบหก
+      base: ฐาน
+      output: ผลลัพธ์
+      custom: กำหนดเอง
+  json-viewer:
+    ui:
+      invalidJson: JSON ที่ป้อนมาไม่ถูกต้อง
+      sortKeys: เรียงลำดับคีย์
+      indentSize: ขนาดการเยื้อง
+      yourRawJson: JSON ดิบของคุณ
+      pasteRawJsonPlaceholder: วาง JSON ดิบของคุณที่นี่...
+      prettifiedVersion: JSON ของคุณที่จัดรูปแบบแล้ว
+  meta-tag-generator:
+    ui:
+      copiedSuccess: คัดลอกเมตาแท็กแล้ว!
+      copiedLabel: ✓ คัดลอกแล้ว
+      copyButton: คัดลอก
+      outputTitle: เมตาแท็กของคุณ
+  mime-types:
+    ui:
+      mimeToExtensionTitle: ชนิด MIME เป็นนามสกุลไฟล์
+      mimeToExtensionDescription: ดูว่านามสกุลไฟล์ใดสัมพันธ์กับชนิด MIME
+      mimeTypeSelectPlaceholder: เลือกชนิด MIME ที่นี่... (เช่น application/pdf)
+      extensionsFoundPrefix: นามสกุลของไฟล์ที่มีชนิด MIME
+      extensionsFoundSuffix: ":"
+      extensionToMimeTitle: นามสกุลไฟล์เป็นชนิด MIME
+      extensionToMimeDescription: ดูว่าชนิด MIME ใดสัมพันธ์กับนามสกุลไฟล์
+      mimeFoundPrefix: ชนิด MIME ที่สัมพันธ์กับนามสกุลไฟล์
+      mimeFoundSuffix: ":"
+      tableMimeTypesHeader: ชนิด MIME
+      tableExtensionsHeader: นามสกุลไฟล์
+  otpCodeGeneratorAndValidator:
+    ui:
+      secretHexLabel: ข้อมูลลับ (hex)
+      epochLabel: Epoch
+      countLabel: ตัวนับ
+      paddedHexLabel: Hex ที่เติมให้ครบหลัก
+      secretLabel: ข้อมูลลับ
+      secretPlaceholder: วางข้อมูลลับ TOTP ของคุณ...
+      generateNewSecret: สร้างข้อมูลลับใหม่
+      tokenLabel: โทเค็น
+      copied: ✓ คัดลอกแล้ว
+      clickToCopy: คลิกเพื่อคัดลอก
+      nextIn: ">_ รหัสถัดไปใน {seconds} วินาที"
+      adjacentTokensLabel: โทเค็นข้างเคียง
+      prevLabel: ก่อนหน้า
+      nextLabel: ถัดไป
+      detailsLabel: รายละเอียด
+      scanToAuthenticate: ">_ สแกนเพื่อยืนยันตัวตน"
+      openKeyUriInNewTab: เปิด Key URI ในแท็บใหม่
+      tokenDisplayPreviousLabel: ก่อนหน้า
+      tokenDisplayCurrentLabel: OTP ปัจจุบัน
+      tokenDisplayNextLabel: ถัดไป
+      copiedExclaim: คัดลอกแล้ว !
+      copyPreviousOtp: คัดลอก OTP ก่อนหน้า
+      copyCurrentOtp: คัดลอก OTP ปัจจุบัน
+      copyNextOtp: คัดลอก OTP ถัดไป
+  passwordStrengthAnalyser:
+    ui:
+      strongLabel: แข็งแรง
+      moderateLabel: ปานกลาง
+      weakLabel: อ่อน
+      veryWeakLabel: อ่อนมาก
+      lengthLabel: ความยาว
+      entropyLabel: เอนโทรปี
+      charsetSizeLabel: ขนาดชุดอักขระ
+      scoreDetailLabel: คะแนน
+      passwordPlaceholder: ป้อนรหัสผ่าน...
+      hideLabel: ซ่อน
+      showLabel: แสดง
+      clearLabel: ล้าง
+      crackTimeSublabel: เวลาแคร็กแบบ BRUTE FORCE
+      crackTimeNote: ความแข็งแรงประเมินจากเวลาที่ใช้ brute force ที่อัตราเดา 1B ครั้ง/วินาที ไม่ได้จำลองการโจมตีด้วยพจนานุกรม
+  portProtocolReference:
+    ui:
+      searchPlaceholder: ค้นหาด้วยพอร์ต บริการ โปรโตคอล หรือคำอธิบาย...
+      allProtocols: ทั้งหมด
+      dangerousOnly: เฉพาะที่อันตราย
+      showingPorts: แสดง {count} พอร์ต
+      copied: คัดลอกแล้ว!
+      clickToCopy: คลิกเพื่อคัดลอกหมายเลขพอร์ต
+      copiedCheck: ✓ คัดลอกแล้ว
+      dangerousPill: อันตราย
+  powershellBuilder:
+    ui:
+      cmdletBrowser: เรียกดู cmdlet
+      adminBadge: ผู้ดูแลระบบ
+      cmdletSearchPlaceholder: ค้นหาด้วยชื่อ คำอธิบาย หรือโมดูล...
+      noCmdletsMatch: ไม่มี cmdlet ที่ตรงกับ "{query}"
+      generatedCommand: คำสั่งที่สร้างขึ้น
+      copiedCheck: ✓ คัดลอกแล้ว!
+      copyCommand: คัดลอกคำสั่ง
+      commonExamples: ตัวอย่างที่ใช้บ่อย
+      selectCmdletPrompt: เลือก cmdlet ทางซ้ายเพื่อเริ่มสร้างคำสั่ง
+      parameters: พารามิเตอร์
+      noParametersNeeded: ไม่ต้องใช้พารามิเตอร์ cmdlet นี้รันได้เลย
+      required: จำเป็น
+      separateMultipleValues: คั่นหลายค่าด้วยเครื่องหมายจุลภาค
+      showFewerParameters: แสดงพารามิเตอร์น้อยลง
+      showMoreParameters: พารามิเตอร์อีก {count} รายการ
+      collapseQuickReference: ยุบคู่มืออ้างอิงฉบับย่อ
+      openQuickReference: เปิดคู่มืออ้างอิงฉบับย่อ
+      quickReference: คู่มืออ้างอิงฉบับย่อ
+      cheatsheetComparisonOperators: ตัวดำเนินการเปรียบเทียบ
+      cheatsheetEqualTo: เท่ากับ
+      cheatsheetNotEqualTo: ไม่เท่ากับ
+      cheatsheetGreaterLessThan: มากกว่า / น้อยกว่า
+      cheatsheetGreaterLessEqual: มากกว่าหรือเท่ากับ / น้อยกว่าหรือเท่ากับ
+      cheatsheetStringOperators: ตัวดำเนินการสตริง
+      cheatsheetWildcardMatch: ตรงตามไวลด์การ์ด  (* และ ?)
+      cheatsheetWildcardNonMatch: ไม่ตรงตามไวลด์การ์ด
+      cheatsheetRegexMatch: ตรงตาม regex
+      cheatsheetRegexNonMatch: ไม่ตรงตาม regex
+      cheatsheetCollectionContains: คอลเลกชันมีค่านี้
+      cheatsheetValueInCollection: ค่าอยู่ในคอลเลกชัน
+      cheatsheetLogicalOperators: ตัวดำเนินการตรรกะ
+      cheatsheetBothTrue: ต้องเป็นจริงทั้งสองเงื่อนไข
+      cheatsheetEitherTrue: เงื่อนไขใดเงื่อนไขหนึ่งเป็นจริง
+      cheatsheetNegateCondition: กลับค่าเงื่อนไข
+      cheatsheetAutomaticVariables: ตัวแปรอัตโนมัติ
+      cheatsheetCurrentPipelineObject: ออบเจกต์ปัจจุบันในไปป์ไลน์
+      cheatsheetNullEmptyValue: ค่า null / ค่าว่าง
+      cheatsheetBooleanTrueFalse: บูลีน จริง / เท็จ
+      cheatsheetLocalComputerName: ชื่อคอมพิวเตอร์เครื่องนี้
+      cheatsheetCurrentUser: ผู้ใช้ที่เข้าสู่ระบบอยู่
+      cheatsheetPsVersionInfo: ข้อมูลเวอร์ชัน PS
+      cheatsheetDateHelpers: ตัวช่วยเรื่องวันที่
+      cheatsheetCurrentDateTime: วันที่และเวลาปัจจุบัน
+      cheatsheetThirtyDaysAgo: 30 วันที่แล้ว
+      cheatsheetThreeMonthsAgo: 3 เดือนที่แล้ว
+      cheatsheetParseDateString: แปลงสตริงวันที่
+      cheatsheetPipelineTricks: เทคนิคไปป์ไลน์
+      cheatsheetLimitFirst10: จำกัดเฉพาะ 10 ผลลัพธ์แรก
+      cheatsheetCountSumMinMax: นับ / ผลรวม / ต่ำสุด / สูงสุด
+      cheatsheetInteractiveGuiViewer: ตัวดูแบบ GUI โต้ตอบได้ (ในเครื่อง)
+      cheatsheetConvertToJson: แปลงผลลัพธ์เป็น JSON
+      cheatsheetOutputScreenAndFile: ส่งออกทั้งหน้าจอและไฟล์
+      cheatsheetSuppressErrors: ซ่อนข้อผิดพลาดที่ไม่ร้ายแรง
+      cheatsheetRemoteExecution: การรันระยะไกล
+      cheatsheetCmdletsSupportDirectly: cmdlet หลายตัวรองรับโดยตรง
+      cheatsheetRunViaRemoting: รันผ่าน PS Remoting (WinRM)
+      cheatsheetInteractiveRemoteSession: เซสชัน PS ระยะไกลแบบโต้ตอบ
+      categories:
+        all: ทั้งหมด
+        activeDirectory: Active Directory
+        m365Exchange: M365 / Exchange
+        networking: ระบบเครือข่าย
+        system: ระบบ
+        services: บริการ
+        filesRegistry: ไฟล์และรีจิสทรี
+        pipeline: ไปป์ไลน์
+        bitlocker: BitLocker
+        securityDefender: ความปลอดภัยและ Defender
+        windowsUpdate: Windows Update
+        certificates: ใบรับรอง
+        printManagement: การจัดการการพิมพ์
+        diskStorage: ดิสก์และที่เก็บข้อมูล
+        fileSharing: การแชร์ไฟล์
+        groupPolicy: นโยบายกลุ่ม
+        dnsServer: เซิร์ฟเวอร์ DNS
+        dhcpServer: เซิร์ฟเวอร์ DHCP
+        hyperV: Hyper-V
+        iis: IIS
+        windowsServer: Windows Server
+      wrappedInScriptBlock: จะถูกครอบด้วย script block
+  qrcode-reader:
+    title: ตัวอ่านคิวอาร์โค้ด
+    description: อ่านคิวอาร์โค้ดจากรูปภาพในเครื่อง พร้อมคำเตือนเรื่องลิงก์และการคัดลอกรหัสผ่าน Wi-Fi
+    privacy: รูปภาพและเนื้อหาที่ถอดรหัสจะอยู่ในเบราว์เซอร์ของคุณเท่านั้น ลิงก์จะเปิดเมื่อคุณเลือก เปิด
+    pick: เลือกหรือวางรูปคิวอาร์โค้ด
+    reading: กำลังอ่านคิวอาร์โค้ดในเครื่อง...
+    error: อ่านรูปภาพนี้ไม่ได้ ใช้ไฟล์ PNG, JPEG, WebP, BMP หรือ GIF ที่เล็กกว่า 40 MB และไม่เกิน 16 ล้านพิกเซล
+    none: ไม่พบคิวอาร์โค้ด
+    preview: รูปภาพพร้อมกรอบรอบคิวอาร์โค้ด
+    copy: คัดลอก
+    copyPassword: คัดลอกรหัสผ่าน
+    copied: คัดลอกแล้ว
+    copyFailed: คัดลอกไม่ได้ เลือกข้อความแล้วคัดลอกด้วยตนเอง
+    open: เปิด
+    cancel: ยกเลิก
+    confirmTitle: เปิดลิงก์นี้หรือไม่
+    warnings:
+      PlainHttp: ลิงก์ HTTP ที่ไม่เข้ารหัส
+      UnusualPort: พอร์ตเครือข่ายผิดปกติ
+      RawIp: ใช้ที่อยู่ IP แทนชื่อโดเมน
+      UserInfo: มีข้อมูลผู้ใช้อยู่หน้าชื่อโฮสต์
+      InternationalHost: โดเมนหลายภาษาหรือแบบ punycode
+      MixedScripts: โดเมนผสมระบบตัวเขียนที่หน้าตาคล้ายกัน
+      DeepSubdomains: โดเมนย่อยซ้อนกันลึกผิดปกติ
+      Shortener: ลิงก์ย่อ ไม่ได้ขยายดูปลายทาง
+      DirectDownload: ลิงก์ดาวน์โหลดโดยตรง
+      EmbeddedDestination: มีปลายทางเว็บอีกแห่งซ่อนอยู่ ไม่ได้ติดตามการเปลี่ยนเส้นทาง
+      HiddenCharacters: อักขระที่ซ่อนอยู่อาจอำพรางที่อยู่นี้
+      DisguisedDownload: มีนามสกุลไฟล์ปฏิบัติการซ่อนอยู่หน้านามสกุลอื่น
+    scanClear: ไม่พบปัญหา
+    scanReview: ตรวจดูก่อนเปิด
+    scanBlocked: บล็อกการเปิดแล้ว
+    scanLocal: ตรวจสอบในเครื่องเท่านั้น ไม่ได้เข้าไปยังปลายทาง
+  qr-code-generator:
+    ui:
+      tabText: ข้อความ / URL
+      tabWifi: Wi-Fi
+      sectionTextOrUrl: ข้อความหรือ URL
+      placeholderTextOrUrl: ลิงก์หรือข้อความของคุณ...
+      sectionEncryption: การเข้ารหัส
+      encWpa: WPA/WPA2
+      encWep: WEP
+      encNopass: ไม่มีรหัสผ่าน
+      encEap: WPA2-EAP
+      sectionSsid: SSID
+      placeholderSsid: ชื่อเครือข่าย...
+      sectionPassword: รหัสผ่าน
+      placeholderPassword: รหัสผ่านเครือข่าย...
+      sectionOptions: ตัวเลือก
+      hiddenSsid: SSID ที่ซ่อนอยู่
+      anonymousIdentity: ข้อมูลระบุตัวตนแบบไม่ระบุชื่อ
+      sectionEapMethod: วิธี EAP
+      sectionEapPhase2: EAP เฟส 2
+      sectionEapIdentity: ข้อมูลระบุตัวตน EAP
+      placeholderEapIdentity: ข้อมูลระบุตัวตน EAP ของคุณ...
+      sectionTheme: ธีม
+      themeDefault: ค่าเริ่มต้น
+      themeTerminal: เทอร์มินัล
+      themeClassic: คลาสสิก
+      themeInverted: สลับสี
+      sectionColors: สี
+      labelForeground: "สีด้านหน้า:"
+      labelBackground: "สีพื้นหลัง:"
+      sectionErrorCorrection: การแก้ไขข้อผิดพลาด
+      levelLow: ต่ำ (~7%)
+      levelMedium: ปานกลาง (~15%)
+      levelQuartile: ควอร์ไทล์ (~25%)
+      levelHigh: สูง (~30%)
+      emptyHintWifi: ป้อน SSID เพื่อสร้างคิวอาร์ Wi-Fi
+      emptyHintText: ป้อนข้อความหรือ URL
+      captionJoin: ">_ สแกนเพื่อเชื่อมต่อ"
+      captionOpen: ">_ สแกนเพื่อเปิด"
+      downloadPng: ↓ ดาวน์โหลด PNG
+  text-to-unicode:
+    ui:
+      textToUnicodeTitle: ข้อความเป็น Unicode
+      enterTextLabel: ป้อนข้อความที่ต้องการแปลงเป็น unicode
+      unicodeFromTextLabel: Unicode จากข้อความของคุณ
+      unicodeOutputPlaceholder: ข้อความของคุณในรูปแบบ unicode จะแสดงที่นี่
+      copyUnicode: คัดลอก unicode ไปยังคลิปบอร์ด
+      unicodeToTextTitle: Unicode เป็นข้อความ
+      inputUnicodePlaceholder: ป้อน Unicode
+      enterUnicodeLabel: ป้อน unicode ที่ต้องการแปลงเป็นข้อความ
+      textFromUnicodeLabel: ข้อความจาก Unicode ของคุณ
+      textOutputPlaceholder: unicode ของคุณในรูปแบบข้อความจะแสดงที่นี่
+      copyText: คัดลอกข้อความไปยังคลิปบอร์ด
+  yaml-viewer:
+    ui:
+      invalidYaml: YAML ที่ป้อนมาไม่ถูกต้อง
+      sortKeys: เรียงลำดับคีย์
+      indentSize: ขนาดการเยื้อง
+      rawLabel: YAML ดิบของคุณ
+      rawPlaceholder: วาง YAML ดิบของคุณที่นี่...
+      prettifiedLabel: YAML ของคุณที่จัดรูปแบบแล้ว
+  killer-modules:
+    title: Killer Modules
+    description: โมดูล PowerShell สำหรับดูแลระบบ Windows และงานภาคสนามของ MSP ติดตั้งจาก PowerShell Gallery
+    ui:
+      repo: Repo
+      commands: คำสั่ง
+      requires: ต้องใช้
+      copyInstall: คัดลอกคำสั่งติดตั้ง
+      copied: คัดลอกแล้ว!
+      modules:
+        KillerPivot:
+          description: สลับระหว่าง tenant ของ Microsoft 365 ใน PowerShell โดยไม่เผลอยิงคำสั่งผิด tenant KillerPivot ปิด auth broker เพื่อบังคับให้ขึ้นหน้าจอเข้าสู่ระบบจริง แล้วถามเซสชันว่าเข้าไปอยู่ tenant ใดจริง และตรวจยืนยันก่อนที่คุณจะแตะต้องอะไร บันทึก tenant ไว้ครั้งเดียว แล้วสลับไปมาด้วยชื่อได้ พร้อมการยืนยันตัวตนในตัว
+          requirements: PowerShell 5.1 & 7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (สำหรับ -Graph)
+        KillerScripts:
+          description: เครื่องมือทุกตัวใน repo ของ killer-scripts ใช้เป็นคำสั่งได้ในทุกเซสชัน PowerShell แต่ละสคริปต์จะดึงตัวล่าสุดจาก GitHub ทันทีที่รัน คุณจึงได้ใช้เวอร์ชันปัจจุบันเสมอ โดยมีแคชในเครื่องไว้ใช้สำรองตอนออฟไลน์ เครื่องมือแต่ละตัวมีคำสั่งของตัวเองและชื่อย่อ เช่น พิมพ์ urt เพื่อรัน Universal Rename Tool
+          requirements: PowerShell 5.1 & 7 · ต้องใช้อินเทอร์เน็ตเพื่อดึงสคริปต์ล่าสุด (สำเนาในแคชรันแบบออฟไลน์ได้)
+  killer-notes:
+    title: KillerNotes
+    description: สมุดบันทึกแบบเข้ารหัสสำหรับช่างเทคนิค ข้อความแบบจัดรูปแบบ รูปภาพในเนื้อหา ตารางจริง ค้นหาได้ทันที เข้ารหัส SQLCipher AES-256 และแชร์ด้วยไฟล์ .knote
+  killendar:
+    title: The Killendar
+    description: ปฏิทินแบบเข้ารหัสสำหรับ Windows, Linux และ Android มีมุมมองเดือน สัปดาห์ วัน กำหนดการ และปี หมวดหมู่สี นำเข้าและส่งออก iCalendar และนัดหมายทั้งหมดเก็บอยู่ในไฟล์เดียวบนเครื่องของคุณ โดยไม่ต้องมีบัญชี
+components:
+  localeSelector:
+    language: ภาษา
+  androidBetaBanner:
+    announcement: ประกาศเบต้าสำหรับ Android
+    title: Killer Tools กำลังจะมาบน Android
+    subtitle: ต้องการผู้ทดสอบเบต้า แตะเพื่อเข้าร่วม
+    dismiss: ปิด
+  saveFile:
+    saved: บันทึกลงในโฟลเดอร์ดาวน์โหลดแล้ว
+    failed: บันทึกไฟล์ไม่ได้
+    notInApp: แอป Android เวอร์ชันนี้บันทึกไฟล์ไม่ได้ เปิด killertools.net ในเบราว์เซอร์เพื่อดาวน์โหลด
+  formatTransformer:
+    input: ข้อมูลเข้า
+    inputPlaceholder: ข้อมูลเข้า...
+    output: ผลลัพธ์
+  inputCopyable:
+    copied: คัดลอกแล้ว!
+    copy: คัดลอกไปยังคลิปบอร์ด
+  spanCopyable:
+    copied: คัดลอกแล้ว!
+    copy: คัดลอกไปยังคลิปบอร์ด
+  textareaCopyable:
+    copy: คัดลอกไปยังคลิปบอร์ด
+    copied: คัดลอกแล้ว!
+  navbarButtons:
+    androidTooltip: Killer Tools สำหรับ Android
+    androidAriaLabel: Killer Tools สำหรับ Android เข้าร่วมทดสอบเบต้า
+  themeDots:
+    themes:
+      dark: มืด
+      light: สว่าง
+      black: ดำ
+      blood: เลือด
+      greed: ความโลภ
+      cyanotic: เขียวคล้ำ
+      ectoplasm: เอกโตพลาสซึม
+      decay: เสื่อมสลาย
+      malaise: ห่อเหี่ยว
+      sepulchre: สุสาน
+      delirium: เพ้อคลั่ง
+      mourning: ไว้ทุกข์
+      trashpolka: Trash Polka
+    accentColor: สีเน้น
+    theme: ธีม
+    toggleThemeSwatches: แสดงหรือซ่อนตัวอย่างสีธีม
+    accentColorPicker: ตัวเลือกสีเน้น
+    dragToMove: ลากเพื่อย้าย
+    accentLabel: "สีเน้น:"
+    accentNamed: "สีเน้น: {name}"
+    closeAccentPicker: ปิดตัวเลือกสีเน้น
+    filmGrain: เกรนฟิล์ม
+    accents:
+      red: แดง
+      orange: ส้ม
+      green: เขียว
+      teal: เขียวอมน้ำเงิน
+      blue: น้ำเงิน
+      purple: ม่วง
+      yellow: เหลือง
+      magenta: ม่วงแดง
+layouts:
+  menuLayout:
+    eggMessage: เครื่องมือ 82 ตัว ค่าสมาชิกเป็นศูนย์ และช่างภาคสนามจอมแค้นหนึ่งคน
+    clickMe: คลิกที่นี่
+    sourceOnGithub: ซอร์สโค้ดบน Github
+  base:
+    collapseMenu: ยุบเมนู
+    homeLabel: หน้าหลัก KillerTools
+ui:
+  diffEditor:
+    originalLabel: ต้นฉบับ
+    modifiedLabel: ฉบับแก้ไข
+    originalPlaceholder: ข้อความต้นฉบับ...
+    modifiedPlaceholder: ข้อความที่แก้ไข...
+  fileUpload:
+    defaultTitle: ลากไฟล์มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์
+    or: หรือ
+    browseFiles: เรียกดูไฟล์
+  inputText:
+    defaultPlaceholder: ป้อนข้อความ
+  keyValueListItem:
+    yes: ใช่
+    no: ไม่
+    notAvailable: ไม่มีข้อมูล
+  modalValue:
+    copied: คัดลอกแล้ว!
+    copy: คัดลอก
+  select:
+    searchPlaceholder: ค้นหา...
+    noResults: ไม่พบผลลัพธ์
+    defaultPlaceholder: เลือกตัวเลือก
+  table:
+    defaultDescription: ตารางข้อมูล
+  textCopyable:
+    copied: คัดลอกแล้ว!
+    copyToClipboard: คัดลอกไปยังคลิปบอร์ด
+commandPalette:
+  searchAriaLabel: ค้นหา
+  searchPlaceholder: พิมพ์เพื่อค้นหาเครื่องมือหรือคำสั่ง...
+pages:
+  setup:
+    lead: ตัวติดตั้งเดียวสำหรับแอป Killer ทุกตัว บน Windows และ Linux
+    status: เลือกแอปของคุณ กด ติดตั้ง และอัปเดตด้วยวิธีเดียวกัน
+    filmAlt: หน้าต่าง KillerSetup ที่เลือกแอปไว้หลายตัว
+    winIntro: ติดตั้งแอป Killer ตัวใดก็ได้หรือทั้งหมดในคราวเดียว. อัปเดตตัวที่มีอยู่แล้ว. ได้รุ่นล่าสุดของแต่ละแอปเสมอ.
+    winNeeds: Windows 11 หรือ Windows 10 เวอร์ชัน 1903 ขึ้นไป แบบ 64 บิต
+    winNotes: ดาวน์โหลด .NET 10 จาก Microsoft หากแอปต้องใช้. ถามก่อนปิดแอปที่เปิดอยู่. ไม่ยุ่งกับสำเนาแบบพกพา.
+    pickTitle: เลือกแอปของคุณ
+    pickBody: แสดงแอปที่คุณมีอยู่ และเลือกแอปที่มีอัปเดตไว้ให้ทุกตัว
+    whoTitle: เลือกว่าจะติดตั้งให้ใคร
+    whoBody: แอปใหม่จะติดตั้งในบัญชีของคุณ หรือให้ทุกคนบนพีซีเครื่องนี้. การอัปเดตจะคงรูปแบบการติดตั้งเดิมไว้. KillerMCP ติดตั้งสำหรับบัญชีเดียวเสมอ.
+    installTitle: กด ติดตั้ง
+    installBody: ดึงตัวติดตั้งของแต่ละแอปจาก GitHub และตรวจลายเซ็นก่อนรัน
+    linuxIntro: สำหรับ Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 และรุ่นที่ใหม่กว่า แบบ 64 บิต. ไม่ต้องมี .NET.
+    appImageFor: สำหรับระบบที่ไม่มี apt, dnf หรือ zypper
+    otherSystem: KillerSetup รันได้บน Windows และ Linux เท่านั้น หากจะใช้ ให้เปิดหน้านี้บนคอมพิวเตอร์ที่ใช้ระบบใดระบบหนึ่งนี้
+    likely: น่าจะตรงกับระบบของคุณ
+    linuxNote: แอปที่ไม่มีเวอร์ชัน Linux จะยังอยู่ในรายการเป็นสีเทา. KillerMCP ไม่มี AppImage จึงต้องใช้ apt, dnf หรือ zypper.
+    openBody: แพ็กเกจ .deb และ .rpm ยังเพิ่มแหล่งแพ็กเกจของ Killer Tools ที่ลงนามแล้วให้ด้วย
+    linuxPickTitle: เลือกแอปของคุณแล้วกด ติดตั้ง
+    linuxPickBody: apt, dnf หรือ zypper จะติดตั้งให้ และระบบจะถามรหัสผ่านของคุณครั้งเดียว
+    updatesTitle: ให้ระบบของคุณอัปเดตแอปเอง
+    updatesBody: เมื่อติดตั้งด้วย .deb หรือ .rpm แล้ว KillerSetup และแอปต่าง ๆ จะอัปเดตไปพร้อมกับทุกอย่างในระบบของคุณ
+    folderTitle: ติดตั้งไฟล์ในเทอร์มินัล จากโฟลเดอร์ที่คุณบันทึกไฟล์ไว้
+    appImageTitle: เปิดไฟล์ในเทอร์มินัล จากโฟลเดอร์ที่คุณบันทึกไฟล์ไว้
+    appImageOpen: กำหนดให้ไฟล์รันได้แล้วเปิด
+    appImageInstall: จะติดตั้งแอปเป็น AppImage ให้บัญชีของคุณ และตรวจแต่ละตัวกับรีลีสที่ลงนามไว้
+    unsignedNote: ตัวไฟล์ .rpm เองไม่ได้ลงนาม zypper จึงต้องใช้ --allow-unsigned-rpm. ค่าเช็กซัมอยู่ในรายการที่ลงนามของรีลีส คือ SHA256SUMS.txt.
+    sourceTitle: เพิ่มแหล่งแพ็กเกจเอง
+    sourceBody: แพ็กเกจ .deb และ .rpm ทำขั้นตอนนี้ให้อยู่แล้ว. คำสั่งเหล่านี้เป็นการเพิ่มด้วยตนเองและติดตั้ง KillerSetup.
+    cliTitle: บรรทัดคำสั่ง
+    cliIntro: ติดตั้งและอัปเดตแอปจากเทอร์มินัลหรือสคริปต์. แต่ละแอปจะแสดงผลหนึ่งบรรทัดว่าเกิดอะไรขึ้น. แอปที่เปิดอยู่จะไม่ถูกปิด.
+    cliSome: ติดตั้งแอปตามชื่อที่ระบุ
+    cliAll: ติดตั้งแอปทั้งหมดให้ทุกคน โดยไม่ถามคำถาม
+    cliUpdate: อัปเดตแอปที่คุณมี
+    cliList: แสดงรายการแอป
+    cliWindows: รันใน PowerShell จากโฟลเดอร์ที่มี KillerSetup.exe. ไอคอนคัดลอกจะเติม {'|'} Out-Host ให้ ซึ่งทำให้ PowerShell รอจนทำงานเสร็จ. KillerMCP ติดตั้งสำหรับบัญชีเดียวเสมอ จึงต้องติดตั้งจากเทอร์มินัลปกติ.
+    cliLinux: หากใช้ AppImage ให้ใช้ชื่อไฟล์ AppImage แทน killersetup
+    winHeading: ติดตั้งบน Windows
+    linuxHeading: ติดตั้งบน Linux
+    cliHeading: ใช้จากบรรทัดคำสั่ง
+    cliOptions: ตัวเลือก
+    cliQuiet: ไม่ขอสิทธิ์เลย. สิ่งใดที่ต้องใช้สิทธิ์จะล้มเหลวและแจ้งให้ทราบ.
+    cliEveryone: ติดตั้งแอปใหม่ให้ทุกคนบนพีซีเครื่องนี้. ต้องใช้เทอร์มินัลที่เปิดในฐานะผู้ดูแลระบบ.
+    cliBody: KillerSetup จะเปิดขึ้นโดยเลือก KillerPDF ไว้ หรือเลือกทุกแอป. ยังไม่มีการติดตั้งใด ๆ จนกว่าคุณจะกด ติดตั้ง.
+    cliName: "ใช้ชื่อไฟล์ก็ได้: KillerSetup-KillerPDF.exe จะเลือก KillerPDF ไว้ และ KillerSetup-All.exe จะเลือกทุกแอป"
+    appsTitle: สิ่งที่ติดตั้งให้
+    tagKillerMcp: เชื่อมต่อเอเจนต์ AI กับแอป Killer ของคุณผ่านเซิร์ฟเวอร์ MCP ในเครื่องเพียงตัวเดียว
+  notFound:
+    noSuchFile: ไม่มีไฟล์หรือไดเรกทอรีดังกล่าว
+    exitCode: รหัสออก
+    backToHome: กลับหน้าหลัก
+  privacy:
+    heading: นโยบายความเป็นส่วนตัว
+    lastUpdated: "อัปเดตล่าสุด: 4 เมษายน 2026"
+    overviewHeading: ภาพรวม
+    overviewIntro: Killer Tools
+    overviewBody: เป็นชุดเครื่องมืออรรถประโยชน์ด้านไอทีที่ใช้ได้ฟรี ความเป็นส่วนตัวของคุณเป็นเรื่องสำคัญ และนโยบายนี้อธิบายว่าข้อมูลของคุณได้รับการจัดการอย่างไร
+    dataCollectionHeading: การเก็บข้อมูล
+    dataCollectionBody: Killer Tools ไม่รวบรวม ไม่จัดเก็บ และไม่ส่งข้อมูลส่วนบุคคลใด ๆ การประมวลผลของเครื่องมือทั้งหมดเกิดขึ้นในเบราว์เซอร์ของคุณเท่านั้น ข้อมูลที่คุณป้อนลงในเครื่องมือใดก็ตามจะไม่ถูกส่งไปยังเซิร์ฟเวอร์ใด
+    cookiesHeading: คุกกี้
+    cookiesBody: เว็บไซต์นี้ไม่ใช้คุกกี้เพื่อการติดตาม ธีมที่เลือกและการตั้งค่าของคุณจะเก็บไว้ในเบราว์เซอร์ของคุณและไม่ถูกส่งออกไป
+    analyticsHeading: การวิเคราะห์การใช้งาน
+    analyticsIntro: เว็บไซต์นี้ใช้
+    analyticsBody: ซึ่งเป็นเครื่องมือวิเคราะห์ที่เน้นความเป็นส่วนตัว เพื่อทำความเข้าใจรูปแบบการใช้งานโดยรวม เช่น จำนวนการเข้าชมหน้าและแหล่งที่มาของการอ้างอิง Umami ไม่ใช้คุกกี้ ไม่ติดตามผู้ใช้ข้ามเว็บไซต์ และไม่เก็บข้อมูลที่ระบุตัวบุคคลได้ ข้อมูลทั้งหมดเป็นข้อมูลรวมและไม่ระบุตัวตน
+    thirdPartyHeading: บริการของบุคคลที่สาม
+    thirdPartyBody: เครื่องมือบางตัวอาจลิงก์ไปยังแหล่งข้อมูลหรือเอกสารภายนอก แนวปฏิบัติด้านความเป็นส่วนตัวของเว็บไซต์ภายนอกเหล่านั้นไม่อยู่ในความรับผิดชอบของเว็บไซต์นี้
+    androidAppHeading: แอป Android
+    androidAppBody: แอป Killer Tools สำหรับ Android เป็นตัวครอบเว็บแอปพลิเคชัน แอปไม่ขอหรือเข้าถึงสิทธิ์ใด ๆ ของอุปกรณ์นอกเหนือจากการเข้าถึงอินเทอร์เน็ตพื้นฐาน ไม่มีการเก็บหรือส่งข้อมูลอุปกรณ์
+    contactHeading: ติดต่อ
+    contactBody: หากมีคำถามเกี่ยวกับนโยบายความเป็นส่วนตัวนี้ ติดต่อได้ที่
+  androidApp:
+    heroAlt: Killer Tools สำหรับ Android เครื่องมืออรรถประโยชน์ด้านไอทีสำหรับช่างเทคนิคภาคสนาม
+    robotAttribution: หุ่นยนต์ Android ทำซ้ำหรือดัดแปลงจากผลงานที่ Google สร้างและเผยแพร่ และใช้ตามข้อกำหนดที่ระบุไว้ในใบอนุญาต Creative Commons 3.0 Attribution License
+    heading: Killer Tools สำหรับ Android
+    introBody1: "กล่องเครื่องมือของ killertools.net ครบทั้งชุดในรูปแบบแอป Android: เครื่องมือทุกตัว ไลบรารี Killer Scripts และรายการโปรดทั้งหมดของคุณ เปิดได้ด้วยการแตะครั้งเดียวจากหน้าจอหลัก"
+    introBody2: กติกาเดียวกับเว็บไซต์ สิ่งที่คุณพิมพ์จะอยู่บนอุปกรณ์ของคุณ ยกเว้นเครื่องมือไม่กี่ตัวที่ต้องสอบถามบริการภายนอก ถ้าช่วยให้คุณประหยัดการวนแก้ทิกเก็ตหน้างานได้หนึ่งรอบ ก็ถือว่าทำหน้าที่สำเร็จแล้ว
+    betaStatusPrefix: ขณะนี้แอปอยู่ในช่วง
+    betaStatusStrong: เบต้าแบบปิดบน Google Play
+    betaStatusSuffix: " และตรงนี้เองที่คุณช่วยได้"
+    joinBetaHeading: เข้าร่วมทดสอบเบต้า
+    joinBetaIntroPrefix: Google กำหนดว่าต้องมี
+    joinBetaIntroStrong: ผู้ทดสอบ 12 คนที่ติดตั้งแอปไว้ต่อเนื่อง 14 วัน
+    joinBetaIntroSuffix: "ก่อนที่แอปจากนักพัฒนาอิสระจะเผยแพร่สู่สาธารณะได้ มีสามขั้นตอน ใช้เวลาราวสองนาที แล้วคุณก็เป็นหนึ่งในสิบสองคนนั้น:"
+    step1LinkText: เข้าร่วมกลุ่มผู้ทดสอบ
+    step1Suffix: บน Google Groups (กด "Join group")
+    step2LinkText: สมัครเป็นผู้ทดสอบ
+    step2Suffix: ที่หน้าลงทะเบียนของ Google Play
+    step3LinkText: ติดตั้งแอป
+    step3Suffix: จาก Google Play แล้วคงการติดตั้งไว้สองสัปดาห์
+    sameAccountStrong: ใช้บัญชี Google เดียวกันทั้งสามขั้นตอน
+    sameAccountSuffix: ' เพราะหากข้ามการเข้ากลุ่มหรือสลับบัญชี หน้าลงทะเบียนจะแจ้งว่า "not available for this account"'
+    feedbackPrefix: "มีอะไรเสียหรือขาดไปไหม แจ้งได้ที่:"
+  home:
+    sortPopular: ยอดนิยม
+    sortAZ: A ถึง Z
+    sortZA: Z ถึง A
+  about:
+    heading: เกี่ยวกับ Killer Tools
+    intro: ช่างเทคนิคภาคสนามไม่มีเวลาให้กับของรกเกินจำเป็น. เครื่องมือทุกตัวที่นี่มีอยู่เพราะเคยต้องใช้จริงในงาน. ทุกตัวเปิดในเบราว์เซอร์ของคุณและพร้อมใช้งานทันที.
+    originPrefix: ปัจจุบันทำงานสร้างเครื่องมือในทีมวิศวกรรม AI ภายในของ MSP แห่งหนึ่ง หลังจากเป็นนักพัฒนาฟูลสแตกมาหกปี และเป็นช่างเทคนิคภาคสนามในหลายบริษัทมาแปดปี. KillerTools.net เริ่มต้นจากการ fork โปรเจกต์ยอดเยี่ยมอย่าง
+    originMid: ของ
+    originSuffix: แล้วเติบโตเป็นสิ่งที่สร้างมาเพื่องานแบบที่ทำอยู่จริง. สร้างขึ้นเพื่อค้นหาการตั้งค่านโยบายกลุ่มระหว่างกำลังแก้ทิกเก็ต คำนวณซับเน็ตของลูกค้า และเปิดดูข้อมูลอ้างอิงพอร์ตได้โดยไม่ต้องออกจากเบราว์เซอร์.
+    scriptsLibrary: ไลบรารี Killer Scripts ครอบคลุมงานที่เจอในทุกรอบทิกเก็ต. ทุกสคริปต์รันได้ใน PS 5.1, PS 7 และ Kaseya LiveConnect โดยไม่ต้องพึ่งอะไรเพิ่ม.
+    privacyBody: สิ่งที่คุณพิมพ์จะอยู่ในเบราว์เซอร์ของคุณ ยกเว้นเครื่องมือไม่กี่ตัวที่ต้องสอบถามบริการภายนอก เช่น การค้นหา CVE โดเมน และ GIF. เว็บไซต์นับการเข้าชมหน้าด้วย Umami และ Cloudflare Web Analytics ซึ่งไม่ใช้คุกกี้และไม่เก็บข้อมูลที่ระบุตัวคุณได้. เว็บไซต์บังคับใช้ Content Security Policy แบบเข้มงวดเพื่อสกัดการโจมตีผ่านห่วงโซ่การพึ่งพา. หากมีแพ็กเกจ npm ที่ถูกแทรกแซงหลุดเข้ามาในบันเดิล มันจะส่งสิ่งที่คุณวางไว้กลับออกไปไม่ได้.
+    maintainedByPrefix: สร้างและดูแลโดย
+    maintainedByMid: หากเว็บนี้ช่วยประหยัดเวลาในงานของคุณ
+    buyMeCoffee: จะเลี้ยงกาแฟ
+    maintainedBySuffix: ก็ยินดี แต่ไม่ได้คาดหวังเลย
+    missingToolHeading: ขาดเครื่องมือที่ต้องการ หรือพบบั๊ก
+    issuesPrefix: เปิดคำขอฟีเจอร์หรือรายงานบั๊กได้ที่
+    issuesLinkText: ส่วน issues
+    issuesSuffix: บน GitHub ทุกรายการจะได้รับการอ่าน
+    alsoTryHeading: ลองดูเพิ่มเติม...
+    tagKillerScan: โปรแกรมสแกนเครือข่ายแบบโอเพนซอร์สสำหรับ Windows และ Linux
+    tagKillerPdf: โปรแกรมแก้ไข PDF แบบโอเพนซอร์สสำหรับ Windows, Linux และ Android
+    tagKillerShell: เชลล์ Windows แบบโอเพนซอร์สสำหรับผู้ใช้ระดับสูง
+    tagKillerNotes: สมุดบันทึกแบบเข้ารหัสและโอเพนซอร์สสำหรับ Windows, Linux และ Android
+    tagKillendar: ปฏิทินแบบเข้ารหัสและโอเพนซอร์สสำหรับ Windows, Linux และ Android
+    tagKillerBench: โต๊ะงานแบบโอเพนซอร์สสำหรับวินิจฉัยและซ่อมบน Windows และ Linux
+    tagKillerShot: อัลบั้มภาพหน้าจอแบบเข้ารหัสและกล้องเสมือน แบบโอเพนซอร์ส สำหรับ Windows และ Linux
+    linksHeading: ลิงก์
+    linkLabelSite: เว็บไซต์
+    linkLabelSource: ซอร์สโค้ด
+    linkLabelIssues: Issues
+    reportBug: รายงานบั๊ก
+    requestFeature: ขอฟีเจอร์
+    linkLabelSupport: สนับสนุน
+    linkLabelBuiltOn: สร้างต่อยอดจาก
+    itToolsFork: IT-Tools (fork)
+  mcp:
+    tabs:
+      install: ติดตั้ง
+      tools: ทำอะไรได้บ้าง
+      privacy: ความปลอดภัยและขีดจำกัด
+      architecture: วิธีการทำงาน
+    limitsTitle: ขีดจำกัดในปัจจุบัน
+    find:
+      title: เอเจนต์ของคุณค้นหาเครื่องมืออย่างไร
+      body: เอเจนต์ของคุณจะเริ่มด้วยรายการเครื่องมือสั้น ๆ. แล้วใช้รายการนั้นค้นหาเครื่องมืออื่น โหลดกลุ่มที่ต้องการ หรือรันเครื่องมือโดยตรง. หากต้องการให้แสดงเครื่องมือทั้งหมดตั้งแต่ต้น ให้ตั้ง {env} สำหรับ KillerMCP.
+    copy:
+      copying: กำลังคัดลอก...
+      copied: คัดลอก {label} แล้ว
+      failed: "คัดลอกไม่สำเร็จ คัดลอกข้อความนี้แทน: {value}"
+      popups: คัดลอก URL ของเซิร์ฟเวอร์แล้ว อนุญาตป๊อปอัปเพื่อเปิด Claude
+    labels:
+      serverUrl: URL ของเซิร์ฟเวอร์
+      codex: คำสั่ง Codex
+      claudeCode: คำสั่ง Claude Code
+    description: KillerMCP เชื่อมต่อเอเจนต์ AI กับเครื่องมือของ KillerTools และแอป Killer ที่รองรับ. เลือกใช้เซิร์ฟเวอร์บน Cloudflare หรือติดตั้งบน Windows หรือ Linux.
+    github: KillerMCP บน GitHub
+    eyebrow:
+      agents: ชื่อเดียว / เชื่อมต่อได้สองแบบ
+      oneInstaller: ติดตั้งบน WINDOWS
+      hosted: โฮสต์บน CLOUDFLARE
+      after: หลังเชื่อมต่อแล้ว
+    lead: มอบคำสั่ง KillerTools ที่ใช้งานได้จริงให้เอเจนต์ของคุณ เชื่อมต่อกับเซิร์ฟเวอร์สาธารณะบน Cloudflare เพื่อใช้เครื่องมือที่ปลอดภัยสำหรับเว็บ หรือติดตั้ง KillerMCP บน Windows หรือ Linux เพื่อใช้เครื่องมือในเครื่องและแอป Killer ที่รองรับ
+    status: เลือกการเชื่อมต่อให้ตรงกับข้อมูลและแอปที่คุณต้องการใช้
+    install: ติดตั้ง
+    intro: ตัวติดตั้งสำหรับ Windows ให้เอเจนต์ของคุณมีการเชื่อมต่อในเครื่องเพียงจุดเดียว สำหรับเครื่องมือ KillerTools ทั้ง {installedTools} รายการ และคำสั่งที่แอป Killer ที่รองรับซึ่งติดตั้งบนคอมพิวเตอร์นี้ประกาศไว้. คำสั่งของแอปขึ้นอยู่กับเวอร์ชันและความพร้อมใช้งานของแอป. ไม่ต้องติดตั้ง Node หรือดึงซอร์สโค้ดแยกต่างหาก.
+    download: ดาวน์โหลดสำหรับ Windows
+    meta:
+      version: เวอร์ชัน {version}
+      signed: ลงนามแบบดิจิทัล
+      hosted: โฮสต์บน GitHub Releases
+    steps:
+      s1Title: ดาวน์โหลดและรัน KillerMCP Setup
+      s1Body: ตัวติดตั้งจะตรวจหา .NET 10 runtime และเปิดหน้าดาวน์โหลดของ Microsoft หากยังไม่มี ตัวติดตั้งลงนามโดย Open Source Developer Stephen Riley และเผยแพร่ผ่าน GitHub Releases
+      s2Title: ให้ตัวติดตั้งเชื่อมต่อเอเจนต์ของคุณ
+      s2Body: ตัวติดตั้งจะติดตั้ง runtime ที่ใช้ร่วมกัน และลงทะเบียน KillerMCP กับ Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity และ Windsurf เมื่อตรวจพบ
+      s3Title: เปิดแชตเอเจนต์ใหม่แล้วสั่งงานได้เลย
+      s3Body: KillerMCP ค้นพบคำสั่งของ KillerTools และแอปที่ติดตั้งไว้ซึ่งพร้อมใช้งาน ผ่านการเชื่อมต่อเดียว
+    setup:
+      get: ดาวน์โหลด KillerSetup
+      for: สำหรับ Windows โดยเลือก KillerMCP ไว้แล้ว
+      only: เฉพาะ KillerMCP โดยไม่มี KillerSetup
+      winTitle: ดาวน์โหลด KillerSetup แล้วกด ติดตั้ง
+      winBody: ตรวจลายเซ็นของทุกไฟล์ที่ดาวน์โหลด และดึง .NET 10 จาก Microsoft หากยังไม่มี
+      linuxIntro: KillerSetup ติดตั้ง KillerMCP จาก repository ของ Killer Tools. เลือกแพ็กเกจให้ตรงกับดิสทริบิวชันของคุณ.
+      openTitle: ติดตั้ง KillerSetup แล้วเปิด
+      openBody: โปรแกรมจะเพิ่ม repository ของ Killer Tools ที่ลงนามแล้ว ระบบของคุณจึงอัปเดต KillerMCP ให้เป็นปัจจุบันเสมอ
+      pickTitle: เลือก KillerMCP แล้วกด ติดตั้ง
+      pickBody: KillerSetup จะเชื่อมต่อ KillerMCP กับแอป AI ในบัญชีของคุณ
+    hostedTitle: เชื่อมต่อโดยไม่ต้องติดตั้ง
+    hostedBody: เซิร์ฟเวอร์สาธารณะบน Cloudflare ให้บริการเครื่องมือ KillerTools ที่ปลอดภัยสำหรับเว็บ {hostedTools} รายการผ่านการเชื่อมต่อ HTTP. เซิร์ฟเวอร์มองไม่เห็นไฟล์ของคุณหรือแอป Killer ที่ติดตั้งไว้. เครื่องมืออีก {installedOnly} รายการใน KillerMCP และคำสั่งทั้งหมดของแอปเดสก์ท็อปต้องใช้ KillerMCP แบบติดตั้ง.
+    actions:
+      cursor: เพิ่มใน Cursor
+      vscode: เพิ่มใน VS Code
+      claude: คัดลอก URL แล้วเปิด Claude
+      codex: คัดลอกคำสั่งตั้งค่า Codex
+      claudeCode: คัดลอกคำสั่งตั้งค่า Claude Code
+      copyUrl: คัดลอก URL
+      copyCommand: คัดลอกคำสั่ง
+    otherClient: ใช้ไคลเอนต์ MCP ตัวอื่นอยู่หรือไม่ ให้คัดลอก URL ของเซิร์ฟเวอร์
+    shortest: "พรอมต์ที่สั้นที่สุดและใช้ได้จริงคือ {prompt}. ตัวอย่างเช่น: {example}."
+    infer: เอเจนต์ของคุณอนุมานได้ว่าต้องใช้เครื่องมือของ KillerTools หรือแอป Killer ตัวใด จากงานและบริบทที่มีอยู่ ใช้ {a}, {b}, {c} หรือชื่อแอปอื่นเฉพาะเมื่อต้องการระบุเป้าหมายให้ชัดเจน ไม่ต้องใช้ขีดล่าง ชื่อการทำงาน หรือคำสั่งแบบ slash
+    worker:
+      title: การทำงานของ Cloudflare Worker
+      p1: เอนด์พอยต์สาธารณะเป็นเซิร์ฟเวอร์ MCP แบบ streamable HTTP ที่เป็นโอเพนซอร์ส และ deploy แยกจากเว็บไซต์. ไคลเอนต์ MCP ของคุณส่งชื่อเครื่องมือและอาร์กิวเมนต์ที่จำกัดขอบเขตไปยัง {url}. Worker จะตรวจสอบคำขอ รันเครื่องมือที่เลือก แล้วส่งผลลัพธ์กลับ.
+      p2: การคำนวณและการแปลงส่วนใหญ่ทำงานใน Worker โดยตรง. การสอบถาม DNS ใช้ Cloudflare DNS over HTTPS. ข้อมูลการจดทะเบียนโดเมนอ้างอิงตามไดเรกทอรี IANA RDAP. การค้นหา CVE, GIF และแค็ตตาล็อกจะติดต่อผู้ให้บริการสาธารณะของแต่ละรายการ และอาจล้มเหลวเมื่อผู้ให้บริการไม่พร้อมหรือจำกัดอัตราการเรียก.
+    examples:
+      title: ลองสั่งดู
+      intro: ขึ้นต้นด้วย {killer} แล้วบรรยายผลลัพธ์ที่คุณต้องการ. จะระบุชื่อแอปหรือเครื่องมือหรือไม่ก็ได้เมื่องานชัดเจน.
+      e1: ค้นหาโดเมน thekiller.net
+      e2: คำนวณ 192.168.10.0/24
+      e3: ค้นหาเหตุการณ์ Windows 4625
+      e4: ค้นคว้าข้อมูล CVE-2025-53770
+      e5: แยกข้อมูลส่วนหัวอีเมลเหล่านี้
+      e6: สร้างคำสั่ง PowerShell เพื่อแสดงบริการที่หยุดอยู่
+      e7: แปลง JSON นี้เป็น CSV
+      e8: เปรียบเทียบเอกสาร JSON สองฉบับนี้
+      e9: สร้างระเบียน SPF สำหรับ example.com
+      e10: ถอดรหัสข้อความ Base64 นี้
+      e11: ระบุว่า SKU ของ M365 นี้คืออะไร
+      e12: คำนวณการเปิดรับแสง 30 วินาทีเมื่อใช้ฟิลเตอร์ ND นี้
+    apps:
+      title: การทำงานร่วมกับแอป Killer
+      intro: ตัวอย่างเหล่านี้ใช้ KillerMCP แบบติดตั้งและแอป Killer ที่รองรับบนคอมพิวเตอร์ของคุณ. สั่งด้วยภาษาพูดธรรมดาได้ เอเจนต์จะเลือกคำสั่งที่มีให้เอง.
+      killendarNote: ต้องเปิดและปลดล็อก Killendar ก่อน จึงจะอ่านกำหนดการหรือสร้างนัดหมายได้
+      shortcut: คุณขึ้นต้นพรอมต์เหล่านี้ด้วย {killer} แทนชื่อแอปก็ได้ ระบุชื่อแอปเฉพาะเมื่อต้องการเจาะจงเป้าหมาย
+      pdf1: killerpdf รวมไฟล์ PDF เหล่านี้ตามลำดับนี้
+      pdf2: killerpdf ค้นหาเลขที่ใบแจ้งหนี้ใน PDF นี้
+      pdf3: killer เพิ่มเลเยอร์ OCR ที่ค้นหาได้ลงใน PDF นี้
+      pdf4: killer แปลงบันทึก KillerNotes นี้เป็น PDF
+      notes1: killernotes ค้นหาบันทึกเกี่ยวกับเครือข่ายของสำนักงาน
+      notes2: killernotes สร้างบันทึกด้วยสรุปการประชุมนี้
+      notes3: killer แสดงรายการบันทึกที่ติดแท็ก projects
+      notes4: killer บันทึกรายงาน KillerScan นี้เป็นบันทึกย่อ
+      scan1: killerscan แสดงรายละเอียดเครือข่ายภายในของเครื่องนี้
+      scan2: killerscan สแกนหาอุปกรณ์ใน 192.168.1.0/24
+      scan3: killer ping example.com แล้วแสดงการสูญหายของแพ็กเก็ต
+      scan4: killer ทำรายงาน PDF จากผลสแกนเครือข่ายนี้
+      shell1: killershell แสดงรายการบริการที่ทำงานบนคอมพิวเตอร์นี้
+      shell2: killershell ค้นหาไฟล์ชื่อ invoice ใน C:\Docs
+      shell3: killer แสดงรายการล่าสุดในบันทึกเหตุการณ์ Application
+      shell4: killer บันทึกรายการไดเรกทอรีนี้เป็น PDF
+      calendar1: killendar แสดงนัดหมายของพรุ่งนี้
+      calendar2: killendar สร้างนัดหมายพรุ่งนี้เวลา 9 โมงเช้า ชื่อ Morning standup
+      calendar3: killer แสดงกำหนดการในเจ็ดวันข้างหน้า
+      calendar4: killer บันทึกกำหนดการของสัปดาห์หน้าเป็นบันทึกย่อ
+      bench1: killerbench ค้นหารหัสข้อผิดพลาด Windows 5
+      bench2: killerbench ตรวจสุขภาพของคอมพิวเตอร์เครื่องนี้โดยไม่เปลี่ยนแปลงอะไร
+      bench3: killerbench รันการสแกนวินิจฉัยแบบอ่านอย่างเดียว
+      bench4: killerbench แสดงผลของงานวินิจฉัยที่สั่งไว้
+      shot1: killershot แสดงรายการจอภาพ
+      shot2: killershot จับภาพหน้าจอของจอที่ใช้อยู่
+      shot3: killershot แสดงภาพที่จับล่าสุด
+      shot4: killershot อ่านข้อความในรูปภาพนี้
+    linux:
+      eyebrow: ติดตั้งบน LINUX
+      title: "{km} บน Linux"
+      intro: เลือกแพ็กเกจให้ตรงกับดิสทริบิวชันของคุณ แพ็กเกจ .deb และ .rpm ติดตั้งลงใน /opt/KillerMCP ส่วน .tar.gz เป็นโฟลเดอร์เดียวที่รันได้จากตำแหน่งที่แตกไฟล์ ทั้งสามแบบมี .NET runtime มาในตัว
+      deb: ดาวน์โหลดสำหรับ Ubuntu และ Debian (.deb)
+      rpm: ดาวน์โหลดสำหรับ Fedora และ openSUSE (.rpm)
+      tar: ดาวน์โหลดสำหรับดิสทริบิวชันใดก็ได้ (.tar.gz)
+      s1Title: ติดตั้งแพ็กเกจ
+      s1Body: รันคำสั่งให้ตรงกับแพ็กเกจของคุณ แพ็กเกจจะเพิ่มคำสั่ง killermcp และ killermcp-configure สำหรับ .tar.gz ให้แตกไฟล์แล้วรัน KillerMCP จากโฟลเดอร์นั้น
+      s2Title: เชื่อมต่อเอเจนต์ของคุณ
+      s2Body: รัน killermcp-configure register จากบัญชีของคุณเอง โดยไม่ใช้ sudo รัน killermcp-configure unregister ก่อนถอนแพ็กเกจ
+      s3Title: เปิดแชตเอเจนต์ใหม่แล้วสั่งงานได้เลย
+      s3Body: KillerMCP ค้นหาเครื่องมือของ KillerTools และแอป Killer ที่ติดตั้งใต้ /opt ผ่านการเชื่อมต่อเดียว
+      limits: เครื่องมือของ KillerTools และเครื่องมือจัดการไฟล์ใช้บน Linux ได้ รวมถึงแอป Killer ที่มีบรรทัดคำสั่งบน Linux เช่น KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 และ KillerShot 2.0.1. KillerShell เป็นแอปสำหรับ Windows และขณะนี้ KillerMCP ทำงานกับ KillerBench ได้บน Windows เท่านั้น. การสร้าง PDF จากรายงานและหน้าเว็บ และการลงนาม PDF ยังใช้บน Linux ไม่ได้.
+    twice:
+      title: ทำไม {km} จึงรันสองครั้ง
+      body: Claude Desktop จะเริ่มเซิร์ฟเวอร์ MCP ในเครื่องแต่ละตัวสองครั้ง. ตัวหนึ่งให้บริการแชตของแอปเอง อีกตัวให้บริการเซสชัน Claude ที่ใช้คอมพิวเตอร์เครื่องนี้จากระยะไกล. การเห็นกระบวนการ KillerMCP.exe สองตัวอยู่ใต้ Claude ในตัวจัดการงานถือเป็นเรื่องปกติ. KillerMCP ไม่ได้ถูกติดตั้งสองครั้ง และไม่มีอะไรต้องแก้ไข.
+    can:
+      title: ทำอะไรได้บ้าง
+      intro: "สั่งด้วยภาษาพูดธรรมดาได้เลย เอเจนต์ของคุณจะค้นหาเครื่องมือที่มีและข้อมูลที่แต่ละตัวต้องการ แล้วเรียกใช้ตัวที่จำเป็น ตัวอย่างสิ่งที่ทำได้:"
+      i1: คำนวณซับเน็ต IPv4 ขยายช่วงที่อยู่ สร้างพรีฟิกซ์ IPv6 ULA และค้นหาผู้จำหน่ายจาก MAC
+      i2: ตรวจระเบียน DNS และการจดทะเบียนโดเมน ค้นหา CVE และระบุพอร์ตกับโปรโตคอล
+      i3: แยกข้อมูลส่วนหัวอีเมล สร้างระเบียน SPF หรือ DMARC และค้นหาข้อความ NDR ของ Exchange
+      i4: ค้นหารหัสข้อผิดพลาดและ ID เหตุการณ์ของ Windows การตั้งค่านโยบายกลุ่ม และ SKU สิทธิ์การใช้งาน M365
+      i5: ค้นหา cmdlet ของ PowerShell และประกอบคำสั่งให้คุณตรวจดูก่อนรัน
+      i6: จัดรูปแบบ JSON และ XML แปลง JSON เป็น CSV หรือแปลงระหว่าง JSON, YAML และ TOML ถอดรหัส Base64 เปรียบเทียบเอกสาร และทดสอบนิพจน์ทั่วไป
+      i7: สร้างคิวอาร์โค้ด UUID เมตาแท็ก และตัวยึดตำแหน่ง หรือคำนวณการเปิดรับแสงและฟิล์มสำหรับงานถ่ายภาพ
+      i8: แปลงรูปแบบตัวพิมพ์ วันที่ เวลา อุณหภูมิ สี ฐานเลข เลขโรมัน ข้อความเลขฐานสอง การสะกดแบบ NATO และรูปแบบหมายเลขโทรศัพท์
+      i9: จัดรูปแบบ SQL, YAML, TOML, Markdown, เอนทิตี HTML และข้อมูลแบบมีโครงสร้าง หรือคำนวณเปอร์เซ็นต์ กำหนดเวลา cron และค่า chmod
+      i10: ค้นหาอีโมจิ GIF, KillerScripts และโมดูล Killer หรือตรวจดู URL, user agent, รหัสสถานะ HTTP และสถิติข้อความ
+    cov:
+      title: การเชื่อมต่อแบบใดทำอะไรได้บ้าง
+      hostedTitle: เซิร์ฟเวอร์ Cloudflare
+      hostedBody: เครื่องมือที่ปลอดภัยสำหรับเว็บ {hostedTools} รายการ รวม {hostedOperations} การทำงาน. ทำงานระยะไกลผ่าน HTTP และไม่ต้องติดตั้ง. เข้าถึงแอปหรือไฟล์ในเครื่องไม่ได้.
+      installedTitle: การติดตั้งบน Windows และ Linux
+      installedBody: เครื่องมือ KillerTools ครบทั้ง {installedTools} รายการ รวม {installedOperations} การทำงานบน Windows พร้อมคำสั่งจากแอป Killer ที่ติดตั้งและรองรับ. บน Linux ใช้การเชื่อมต่อแบบเดียวกันโดยไม่มีเครื่องมือบางตัว. ทำงานเป็นการเชื่อมต่อ MCP ในเครื่อง.
+      browserTitle: หน้าเสริมในเบราว์เซอร์
+      browserBody: เครื่องมือกล้อง อุปกรณ์ ตัวแก้ไข และลายเซ็น จะเปิดหน้า localhost ส่วนตัว.
+    data:
+      title: ความเป็นส่วนตัว
+      local: KillerMCP รันบนคอมพิวเตอร์ของคุณ และออกอินเทอร์เน็ตเฉพาะเพื่อตรวจหาอัปเดตหรือเมื่อเครื่องมือจำเป็นต้องใช้.
+      client: ไคลเอนต์ AI ของคุณเห็นสิ่งที่เครื่องมือแต่ละตัวรับเข้าและส่งกลับ และอาจส่งต่อให้ผู้ให้บริการของไคลเอนต์. KillerMCP บล็อกไม่ให้เอเจนต์อ่านคีย์ SSH โปรไฟล์เบราว์เซอร์ รหัสผ่าน Windows ที่บันทึกไว้ และไฟล์ .env.
+      online: อัปเดตและรายการ KillerScripts มาจาก GitHub. การค้นหาโดเมนส่งไปยัง Cloudflare, IANA และรีจิสทรีของโดเมน. การค้นหา CVE และ GIF ส่งผ่านเซิร์ฟเวอร์ของ KillerTools. การประทับเวลา PDF ส่งไปยังเซิร์ฟเวอร์ประทับเวลา. KillerScan ติดต่อโฮสต์ที่คุณสแกน และการทดสอบความเร็วใช้เซิร์ฟเวอร์ของตัวเอง.
+      log: บันทึกในคอมพิวเตอร์ของคุณเก็บชื่อ ผลลัพธ์การทำงาน และเวลาของเครื่องมือแต่ละตัว โดยไม่เก็บข้อมูลเข้าหรือผลที่ได้เลย.
+      p2: การเชื่อมต่อแบบโฮสต์ซึ่งเป็นตัวเลือกเสริม จะส่งข้อมูลเข้าของเครื่องมือไปยัง KillerTools Cloudflare Worker. ไม่มีการเข้าสู่ระบบ จำกัดขนาดเนื้อหาคำขอไว้ที่ 64 KiB ใช้สคีมาที่จำกัดขอบเขต และจำกัดอัตราการเรียกของแต่ละ IP ที่เชื่อมต่อ. ห้ามส่งรหัสผ่าน ไฟล์ส่วนตัว โทเค็น หรือข้อมูลลูกค้าผ่านการเชื่อมต่อแบบโฮสต์.
+      policy: อ่านนโยบายความเป็นส่วนตัวฉบับเต็ม
+    oss:
+      title: โอเพนซอร์สและขีดจำกัดในปัจจุบัน
+      p1: "{kt} ประกอบด้วย Worker สาธารณะ บันเดิล KillerTools ในเครื่อง แผนผังการทำงาน สคีมาตรวจสอบความถูกต้อง และการตรวจความครอบคลุม {km} ประกอบด้วยโฮสต์ในเครื่องที่ใช้ร่วมกัน ตัวเชื่อมต่อแอปเดสก์ท็อป ตัวติดตั้ง และการตรวจสอบการทำงานร่วมกัน"
+      ktLink: ซอร์สโค้ดของ KillerTools
+      kmLink: ซอร์สโค้ดของ KillerMCP
+      p2: ผลการค้นหาจากภายนอกขึ้นอยู่กับแหล่งข้อมูล เครื่องมือในเครื่องจะได้รับเฉพาะเส้นทางหรือค่าที่ส่งมาในการเรียกเครื่องมือ การถอดรหัสไฟล์ Base64 จะสร้างไฟล์ใหม่ และปฏิเสธการเขียนทับไฟล์ที่มีอยู่ การจับภาพจากกล้องยังต้องให้สิทธิ์ในเบราว์เซอร์ด้วยตนเองและตรวจยืนยันฮาร์ดแวร์ ตัวติดตั้ง KillerMCP ปัจจุบันลงนามแล้ว มีการประทับเวลา และเผยแพร่ผ่าน GitHub Releases

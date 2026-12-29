@@ -153,7 +153,9 @@ const commandLines: Record<string, { note: string, after: string, commands: Row[
 const chosenSystem = ref(onLinux ? 'Linux' : 'Windows');
 const commandLine = computed(() => commandLines[chosenSystem.value]);
 const commandRows = computed(() => commandLine.value.commands.map(row => ({ command: row.command, text: text(row.text), name: 'KillerSetup', copy: row.command + commandLine.value.after })));
-const optionRows = computed(() => commandLine.value.options.map(row => ({ command: row.command, text: text(row.text) })));
+// Thai shows its sentences without the periods they are split at.
+const optionText = (key: string) => locale.value === 'th' ? sentences(text(key), 'th').join(' ') : text(key);
+const optionRows = computed(() => commandLine.value.options.map(row => ({ command: row.command, text: optionText(row.text) })));
 
 const apps = [
   { name: 'KillerPDF', url: 'https://killerpdf.net', icon: 'kp-icon.png' },

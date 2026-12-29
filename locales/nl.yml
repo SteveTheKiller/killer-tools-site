@@ -1,0 +1,2235 @@
+"404":
+  notFound: 404 Niet gevonden
+  sorry: Sorry, deze pagina lijkt niet te bestaan
+  maybe: Misschien haalt de cache streken uit, probeer eens geforceerd te vernieuwen?
+  backHome: Terug naar de startpagina
+metadata:
+  homeTitle: Gratis tools voor IT-technici
+  mcpTitle: Eén MCP-server voor Killer Tools
+  setupTitle: De Killer Apps installeren
+  homeDescription: Gratis online toolkit voor IT-professionals, met meer dan 80 tools voor Windows-beheer, netwerken, e-mail, beveiliging en ontwikkeling. Voor het dagelijkse werk, zoals foutcodes, subnetten, DNS-records en PowerShell-opdrachten, allemaal op één plek.
+  aboutTitle: Over
+  aboutDescription: "Over Killer Tools: een gratis, opensource verzameling handige online tools voor ontwikkelaars, systeembeheerders en IT-professionals."
+  androidTitle: Android-app
+  androidDescription: "Killer Tools voor Android: de hele gereedschapskist van killertools.net als app. Momenteel in gesloten bèta op Google Play, testers gezocht."
+  privacyTitle: Privacy
+  privacyDescription: Privacybeleid van Killer Tools. Geen tracking, geen cookies, geen gegevensverzameling. Alle verwerking door de tools gebeurt in je browser.
+home:
+  categories:
+    newestTools: Nieuwste tools
+    favoriteTools: Je favoriete tools
+    allTools: Alle tools
+    favoritesDndToolTip: Sleep om je favorieten te herschikken
+  subtitle: Handige tools voor ontwikkelaars
+  toggleMenu: Menu tonen of verbergen
+  home: Start
+  uiLib: UI-bibliotheek
+  support: Steun de ontwikkeling van killer-tools
+  buyMeACoffee: Trakteer me op een koffie
+  follow:
+    title: Vind je killer-tools goed?
+    p1: Geef me een ster op de
+    githubRepository: GitHub-repository van StevetheKiller
+    thankYou: Bedankt!
+  nav:
+    github: GitHub-repository
+    githubRepository: GitHub-repository van killer-tools
+    about: Over  killer-tools
+    aboutLabel: Over
+    darkMode: Donkere modus
+    lightMode: Lichte modus
+    mode: Wisselen tussen donkere en lichte modus
+about:
+  content: |
+    # killer-tools
+
+    Technici in het veld hebben geen tijd voor ballast. Elke tool hier bestaat omdat ik hem op het werk nodig had. Ze openen allemaal in je browser, klaar voor gebruik.
+
+    Ik ben field technician bij een MSP en doe netwerken, systeembeheer en endpointsupport. killer-tools begon als een fork van het uitstekende project [IT-Tools](https://github.com/CorentinTh/it-tools) en groeide uit tot iets dat gebouwd is voor het soort werk dat ik echt doe. Ik heb het gemaakt om midden in een ticket NDR-codes op te zoeken, het subnet van een klant te scannen en een SafeLink te decoderen voordat ik erop klik.
+
+    Alles draait in je browser.
+    Gebouwd en onderhouden door [Steve the Killer](https://thekiller.net). Als dit je tijd bespaart op het werk, wordt [een koffie voor me](https://www.buymeacoffee.com/StevetheKiller) gewaardeerd, maar nooit verwacht.
+
+    ## Mis je een tool? Een bug gevonden?
+
+    Dien een verzoek voor een nieuwe functie of een bugmelding in via de [issues](https://github.com/SteveTheKiller/killer-tools-site/issues/new/choose) op GitHub. Ik lees ze.
+favoriteButton:
+  remove: Verwijderen uit favorieten
+  add: Toevoegen aan favorieten
+toolCard:
+  new: Nieuw
+  updated: Bijgewerkt
+search:
+  label: Zoeken
+tools:
+  categories:
+    favorite-tools: Je favoriete tools
+    crypto: Cryptografie
+    conversion: Conversie
+    web: Web
+    images and videos: Afbeeldingen en video
+    development: Ontwikkeling
+    network: Netwerk
+    math: Wiskunde
+    measurement: Meten
+    text: Tekst
+    data: Gegevens
+    windows: Windows
+    killer apps: Killer Apps
+    photography: Fotografie
+  password-strength-analyser:
+    title: Wachtwoordsterkte analyseren
+    description: Ontdek hoe sterk je wachtwoord is met deze analyse van wachtwoordsterkte en geschatte kraaktijd, die volledig aan de clientzijde werkt.
+  password-generator:
+    title: Wachtwoord genereren
+    description: Genereer sterke wachtwoorden, diceware-wachtwoordzinnen, uitspreekbare tekenreeksen en hex-, base64- en UUID-tokens. Met MSP-voorinstellingen (lokale beheerder, serviceaccount, Wi-Fi PSK, pincode), uitsluiten van verwarrende tekens, entropiemeter, QR-code en spelling in het NAVO-alfabet.
+    ui:
+      terminal:
+        passwordTitle: WACHTWOORD
+        optionsTitle: OPTIES
+      meta:
+        entropyLabel: "Entropie:"
+        bits: bits
+        crackLabel: "Kraaktijd:"
+      actions:
+        copy: Kopiëren
+        refresh: Vernieuwen
+      section:
+        preset: Voorinstelling
+        mode: Modus
+        format: Indeling
+        length: Lengte ({length})
+        wordCount: Aantal woorden ({count})
+        separator: Scheidingsteken
+        characterClasses: Tekenklassen
+        options: Opties
+      charClass:
+        uppercase: Hoofdletters
+        lowercase: Kleine letters
+        numbers: Cijfers
+        symbols: Symbolen
+      option:
+        excludeAmbiguous: Verwarrende tekens uitsluiten
+        requireOneOfEach: Minstens één van elk
+        capitalizeWords: Woorden met hoofdletter
+        appendNumber: 2 cijfers toevoegen
+      mode:
+        random: Willekeurig
+        passphrase: Wachtwoordzin
+        pronounceable: Uitspreekbaar
+        format: Indeling
+      format:
+        plain: Gewoon
+        hex: Hex
+        base64: Base64
+        base64url: Base64-URL
+        uuid: UUID v4
+      separator:
+        none: geen
+      qr:
+        caption: scan om te kopiëren
+      phonetic:
+        title: SPELALFABET
+      bulk:
+        generateLabel: Genereren
+        single: één
+        atOnce: "{n} tegelijk"
+        passwordsTitle: "{count} WACHTWOORDEN"
+        copyAll: Alles kopiëren
+      toast:
+        passwordCopied: Wachtwoord naar het klembord gekopieerd
+        passwordsCopied: Wachtwoorden naar het klembord gekopieerd
+        phoneticCopied: Fonetische spelling gekopieerd
+  percentage-calculator:
+    title: Percentage berekenen
+    description: Bereken eenvoudig percentages van de ene waarde naar de andere, of van een percentage naar een waarde.
+    ui:
+      whatIsXPercentOfYTitle: HOEVEEL IS X% VAN Y
+      whatIsLabel: Hoeveel is
+      percentOfLabel: "% van"
+      resultPlaceholder: Resultaat
+      xIsWhatPercentOfYTitle: X IS HOEVEEL PROCENT VAN Y
+      isWhatPercentOfLabel: is hoeveel % van
+      percentageChangeTitle: PROCENTUELE TOENAME / AFNAME
+      fromLabel: Van
+      toLabel: naar
+  svg-placeholder-generator:
+    title: SVG-placeholder genereren
+    description: Genereer SVG-afbeeldingen om als placeholder in je applicaties te gebruiken.
+    ui:
+      widthLabel: BREEDTE (px)
+      backgroundLabel: ACHTERGROND
+      heightLabel: HOOGTE (px)
+      textColorLabel: TEKSTKLEUR
+      fontSizeLabel: TEKENGROOTTE
+      customTextLabel: EIGEN TEKST
+      customTextPlaceholder: Standaard is {size}
+      useExactSizeToggle: Exacte grootte gebruiken
+      svgHtmlElementLabel: SVG HTML-ELEMENT
+      svgBase64Label: SVG IN BASE64
+      copySvgButton: SVG kopiëren
+      copyBase64Button: Base64 kopiëren
+      downloadSvgButton: SVG downloaden
+      previewLabel: VOORBEELD
+      svgPreviewAlt: SVG-voorbeeld
+  json-to-csv:
+    title: JSON naar CSV
+    description: Converteer JSON naar CSV met automatische herkenning van kopteksten.
+    ui:
+      invalidJson: De opgegeven JSON is niet geldig.
+      yourRawJson: Je onbewerkte JSON
+      pasteRawJsonPlaceholder: Plak hier je onbewerkte JSON...
+      csvOutputLabel: CSV-versie van je JSON
+  camera-recorder:
+    title: Camera-opname
+    description: Maak een foto of neem een video op met je webcam of camera.
+    ui:
+      selectCamera: Camera kiezen
+      selectMicrophone: Microfoon kiezen
+      notSupported: Je browser ondersteunt geen camera-opname.
+      notInApp: De camera is niet beschikbaar in de Android-app. Open killertools.net in je browser om deze tool te gebruiken.
+      accessRequired: Toegang tot camera en microfoon vereist.
+      permissionBlocked: De machtiging is geblokkeerd. Verleen handmatig toegang via het slotje in de adresbalk van je browser.
+      grantPermission: Toegang verlenen
+      video: VIDEO
+      audio: AUDIO
+      startWebcam: Webcam starten
+      paused: GEPAUZEERD
+      rec: REC
+      screenshot: Schermafbeelding
+      record: Opnemen
+      pause: Pauzeren
+      resume: Hervatten
+      stop: Stoppen
+      recordingNotSupported: Opnemen wordt niet ondersteund in deze browser
+      captures: OPNAMEN ({count})
+      clearAll: Alles wissen
+      screenshotAlt: schermafbeelding
+      download: Downloaden
+      delete: Verwijderen
+  reciprocity-calculator:
+    title: Reciprociteitsafwijking berekenen
+    description: Bereken gecorrigeerde lange belichtingen voor meer dan 40 analoge filmsoorten met de machtswet van Schwarzschild. Voor zwart-wit, kleurennegatief en diafilm.
+    ui:
+      barReciprocity: RECIPROCITEITSCALCULATOR
+      barCorrected: GECORRIGEERDE BELICHTING
+      fieldFilmStock: Filmsoort
+      typeBw: Zwart-wit
+      typeColorNeg: Kleurennegatief
+      typeSlide: Dia / E6
+      noFailureUpTo: Geen afwijking tot {seconds}s
+      sourceManufacturer: Gegevens van de fabrikant
+      sourceCommunity: Gegevens uit de community
+      fieldMeteredExposure: Gemeten belichting
+      unitSeconds: seconden
+      noFailureMessage: Geen correctie nodig. Deze film heeft bij deze belichtingsduur geen reciprociteitsafwijking.
+      copyDone: ✓ gekopieerd
+      copySeconds: seconden kopiëren
+      devReduce10: Overweeg de ontwikkeling ~10% in te korten om de hogere dichtheid in de schaduwen te compenseren.
+      devReduce1015: "Aanbevolen: ontwikkeling 10 tot 15% inkorten."
+      devReduce1520: "Aanbevolen: ontwikkeling 15 tot 20% inkorten."
+      devReduce2030: "Aanbevolen: ontwikkeling 20 tot 30% inkorten bij zeer lange belichtingen."
+      colorShiftWarning: "Kleurenfilm: reken op een kleurverschuiving bij deze belichtingsduur."
+      colorShiftSlide: Diafilm is achteraf lastig te corrigeren, dus CC-filtering op de camera wordt aanbevolen.
+      colorShiftNeg: Kleurennegatief heeft meer speelruimte; correctie is mogelijk bij het afdrukken of scannen.
+  nd-filter-calculator:
+    title: ND-filter berekenen
+    description: Bereken gecorrigeerde sluitertijden voor grijsfilters. Ondersteunt alle gangbare ND-sterktes en eigen stopwaarden.
+    ui:
+      titleInputs: ND-FILTERCALCULATOR
+      baseShutterSpeed: Basissluitertijd (zonder filter)
+      dragOrClick: sleep of klik
+      custom: Aangepast
+      secPlaceholder: sec
+      ndFilter: ND-filter
+      stopOne: "{count} stop"
+      stopMany: "{count} stops"
+      enterStops: aantal stops
+      stopsPlaceholder: stops
+      titleResult: GECORRIGEERDE BELICHTING
+      copied: gekopieerd
+      copySeconds: seconden kopiëren
+      longExposureAlert: "Lange belichting: overweeg de Bulb-stand te gebruiken."
+      stackingFilters: "filters stapelen: tel hun stops op"
+      legendT1: basissluitertijd (zonder filter)
+      legendT2: gecorrigeerde sluitertijd
+      legendStops: sterkte van het ND-filter
+  depth-of-field-calculator:
+    title: Scherptediepte berekenen
+    description: Bereken de nabije grens, de verre grens en de totale scherptediepte voor elke combinatie van lens en sensor. Met de hyperfocale afstand.
+    ui:
+      sensorMedFormat: Middenformaat
+      sensorCustom: Aangepast
+      sensorEnterCoc: CoC invoeren
+      infinity: oneindig
+      title: SCHERPTEDIEPTECALCULATOR
+      sensorFormat: Sensorformaat
+      cocPlaceholder: CoC in mm (bijv. 0.029)
+      focalLength: Brandpuntsafstand (mm)
+      aperture: Diafragma
+      dragOrClick: sleep of klik
+      focusDistance: Scherpstelafstand
+      distancePlaceholder: afstand
+      results: RESULTATEN
+      hyperfocalDistance: Hyperfocale afstand
+      hyperfocalHint: Stel hier scherp voor maximale scherpte van de helft van deze afstand tot oneindig
+      nearLimit: Nabije grens
+      farLimit: Verre grens
+      totalDof: Totale scherptediepte
+      beyondHyperfocal: "De scherpstelafstand is gelijk aan of groter dan de hyperfocale afstand: de verre grens loopt door tot oneindig."
+      legendHyperfocal: hyperfocale afstand
+      legendFocalLength: brandpuntsafstand
+      legendFNumber: f-getal (diafragma)
+      legendCoc: verstrooiingscirkel
+      legendFocusDistance: scherpstelafstand
+  exposure-equivalence:
+    title: Gelijkwaardige belichting
+    description: Vind voor elk diafragma de sluitertijd die dezelfde belichting geeft. Kies je basissluitertijd en diafragma om te zien wat je bij elke andere f-stop nodig hebt.
+    ui:
+      titleInputs: GELIJKWAARDIGE BELICHTING
+      shutterSpeed: Sluitertijd
+      dragOrClick: sleep of klik
+      custom: Aangepast
+      secPlaceholder: sec
+      aperture: Diafragma
+      titleResults: GELIJKWAARDIGE BELICHTINGEN
+      isoIndependent: Onafhankelijk van ISO, bij elke vaste ISO-waarde
+      highlightedBase: de gemarkeerde rij is je basis
+      legendT1: basissluitertijd
+      legendT2: gelijkwaardige sluitertijd
+      legendN1: basisdiafragma (f-getal)
+      legendN2: doeldiafragma (f-getal)
+  dev-calculator:
+    title: Filmontwikkeltijd berekenen
+    description: Bereken aangepaste ontwikkeltijden met temperatuurcompensatie, push- en pull-ontwikkeling en mengverhoudingen. Met een database van gangbare zwart-witontwikkelaars en filmsoorten.
+    ui:
+      hasData: Met gegevens
+      noDataGroup: Geen gegevens, voer de basistijd handmatig in
+      colorBelow: "{process} onder 36°C: kans op kleurverschuivingen en onvolledige ontwikkeling"
+      colorAbove: "{process} boven 40°C: kans op sluier en kleurkruising"
+      bwBelow: "Onder 18°C: de ontwikkeling verloopt erg traag"
+      bwAbove: "Boven 24°C: kans op reticulatie en sluier"
+      start: Start
+      pause: Pauzeren
+      resume: Hervatten
+      calculatorTitle: FILMONTWIKKELCALCULATOR
+      developer: Ontwikkelaar
+      dilution: Verdunning
+      filmStock: Filmsoort
+      baseTimeAt: Basistijd bij {temp}°C
+      noData: geen gegevens
+      overridePlaceholder: eigen waarde (s)
+      customBaseActive: Eigen basistijd actief
+      temperature: "Temperatuur:"
+      pushPull: Push / Pull
+      tankVolume: Tankinhoud
+      customMlPlaceholder: eigen aantal ml
+      adjustedTime: AANGEPASTE TIJD
+      baseTimeTemp: Basistijd ({temp}°C)
+      tempAdj: Temp.corr. ({temp})
+      pushStop: Push {n} stop
+      pushStops: Push {n} stops
+      pullStop: Pull {n} stop
+      pullStops: Pull {n} stops
+      mixFor: Mengen voor {volume}ml
+      mixDeveloper: ontwikkelaar
+      mixWater: water
+      noDataWarning: Geen gegevens voor {film} + {developer}. Voer handmatig een basistijd in.
+      pushPullEstimate: Push- en pulltijden zijn schattingen. Een testrolletje is aan te raden.
+      sourceNote: "Basistijd van: {source}"
+      shortTime: Bij ontwikkeltijden onder 5 minuten kan de ontwikkeling ongelijkmatig worden.
+      notRecommended: De fabrikant van {film} raadt {developer} af.
+      processTimer: PROCESTIMER
+      devComplete: Ontwikkeling voltooid
+      devCompleteHint: Hang ze te drogen en geniet van je negatieven.
+      stageOf: Stap {current} / {total}
+      agitation: AGITATIE
+      reset: Opnieuw instellen
+      skip: Overslaan
+      stDeveloper: Ontwikkelaar
+      stBleach: Bleekbad
+      stWash: Spoelen
+      stFixer: Fixeer
+      stWash2: Spoelen 2
+      stStabilizer: Stabilisator
+      stFirstDeveloper: Eerste ontwikkelaar
+      stReversalBath: Omkeerbad
+      stColorDeveloper: Kleurontwikkelaar
+      stPreBleach: Voorbleekbad
+      stFinalWash: Eindspoeling
+      stStopBath: Stopbad
+      agC30s10: Eerste 30s continu, daarna 10s elke 30s
+      agRun3Full: Stromend water of 3 keer volledig verversen
+      agGentle: Alleen zachtjes zwenken, daarna niet spoelen
+      agC30s5: Eerste 30s continu, daarna 5s elke 30s
+      agRun3: Stromend water of 3 keer verversen
+      agContinuous: Continu
+      ag10per30: 10s elke 30s
+      agRun5: Stromend water of 5 keer verversen
+      agC60s10: Eerste 30s continu, daarna 10s elke 60s
+      agCont60: 60s continu
+      ag10per60: 10s elke 60s
+      agRun5Full: Stromend water of 5 keer volledig verversen
+  keycode-info:
+    title: Toetscode-info
+    description: Bekijk de JavaScript-keycode, code, locatie en modificatietoetsen van elke toets die je indrukt.
+    ui:
+      pressAnyKey: Druk op een toets voor informatie
+      key: Toets
+      keycode: Keycode
+      code: Code
+      location: Locatie
+      modifiers: Modificatietoetsen
+  emoji-picker:
+    title: Emojikiezer
+    description: Kopieer en plak emoji's eenvoudig en bekijk de Unicode-waarde en codepunten van elke emoji.
+    ui:
+      emojiCopied: Emoji {emoji} naar het klembord gekopieerd
+      codePointsCopied: Codepunten '{codePoints}' naar het klembord gekopieerd
+      unicodeCopied: Unicode '{unicode}' naar het klembord gekopieerd
+      searchPlaceholder: Emoji's zoeken (bijv. 'smile')...
+      noResults: Geen resultaten
+      searchResult: Zoekresultaat
+  color-converter:
+    title: Kleur converteren
+    description: Converteer kleuren tussen de verschillende indelingen (hex, rgb, hsl en CSS-naam)
+    ui:
+      color: Kleur
+      formats: INDELINGEN
+  bcrypt:
+    title: Bcrypt
+    description: Hash en vergelijk tekenreeksen met bcrypt. Bcrypt is een functie voor het hashen van wachtwoorden, gebaseerd op het Blowfish-algoritme.
+    ui:
+      copiedToClipboard: Gehashte tekenreeks naar het klembord gekopieerd
+      hashTitle: HASHEN
+      compareTitle: VERGELIJKEN
+      stringLabel: Tekenreeks
+      stringPlaceholder: Je tekenreeks voor bcrypt...
+      lengthWarning: bcrypt leest alleen de eerste 72 bytes en deze waarde is {bytes} bytes. Alles daarna wordt niet gecontroleerd.
+      saltRoundsLabel: Aantal saltrondes
+      outputLabel: UITVOER
+      copyHash: Hash kopiëren
+      compareStringPlaceholder: Je tekenreeks om te vergelijken...
+      hashLabel: Hash
+      compareHashPlaceholder: Je hash om te vergelijken...
+      matchLabel: Komt overeen
+      yes: Ja
+      no: Nee
+  crontab-generator:
+    title: Crontab genereren
+    description: Valideer en genereer een crontab en krijg een leesbare beschrijving van het cron-schema.
+    ui:
+      symbolAnyValue: Elke waarde
+      symbolEveryMinute: Elke minuut
+      symbolRange: Bereik van waarden
+      symbolRangeEquivalent: Minuut 1 tot en met 10
+      symbolList: Lijst met waarden
+      symbolListEquivalent: Op minuut 1 en 10
+      symbolStep: Stapwaarden
+      symbolStepEquivalent: Elke 10 minuten
+      aliasYearly: Eén keer per jaar (1 jan, middernacht)
+      aliasMonthly: De eerste van elke maand, middernacht
+      aliasWeekly: Zondag, middernacht
+      aliasDaily: Elke dag om middernacht
+      aliasHourly: Elk uur, op het hele uur
+      aliasReboot: Eén keer uitvoeren bij het opstarten
+      aliasRebootEquivalent: (bij het opstarten)
+      invalidCron: Deze cron is ongeldig
+      use24HourTime: 24-uursnotatie
+      daysStartAtZero: Dagen beginnen bij 0
+      labelSymbol: "Symbool:"
+      labelMeaning: "Betekenis:"
+      labelExample: "Voorbeeld:"
+      labelEquivalent: "Komt overeen met:"
+      symbols: Symbolen
+      aliases: Aliassen
+      fieldDiagram: |-
+        ┌──────────── [optioneel] seconde (0 - 59)
+        │ ┌────────── minuut (0 - 59)
+        │ │ ┌──────── uur (0 - 23)
+        │ │ │ ┌────── dag van de maand (1 - 31)
+        │ │ │ │ ┌──── maand (1 - 12) OF jan,feb,mar,apr ...
+        │ │ │ │ │ ┌── dag van de week (0 - 6, zondag=0) OF sun,mon ...
+        │ │ │ │ │ │
+        * * * * * * opdracht
+  http-status-codes:
+    title: HTTP-statuscodes
+    description: Alle HTTP-statuscodes met hun naam en betekenis.
+    ui:
+      searchResults: Zoekresultaten
+      searchPlaceholder: HTTP-status zoeken...
+      copiedTooltip: Gekopieerd!
+      clickToCopy: Klik om de statuscode te kopiëren
+      copiedLabel: gekopieerd
+  sql-prettify:
+    title: SQL opmaken
+    description: Maak je SQL-query's online netjes op (ondersteunt verschillende SQL-dialecten).
+    ui:
+      dialectLabel: DIALECT
+      keywordCaseLabel: HOOFDLETTERGEBRUIK TREFWOORDEN
+      indentStyleLabel: INSPRINGSTIJL
+      yourSqlQueryLabel: Je SQL-query
+      sqlQueryPlaceholder: Zet hier je SQL-query...
+      prettifiedQueryLabel: Opgemaakte versie van je query
+      keywordCaseUpper: HOOFDLETTERS
+      keywordCaseLower: kleine letters
+      keywordCasePreserve: Behouden
+      indentStyleStandard: Standaard
+      indentStyleTabularLeft: Tabel, links uitgelijnd
+      indentStyleTabularRight: Tabel, rechts uitgelijnd
+  git-memo:
+    title: Git-spiekbriefje
+    description: Snel naslagwerk voor de meest gebruikte Git-opdrachten en workflows.
+  encryption:
+    title: Tekst versleutelen / ontsleutelen
+    description: Versleutel leesbare tekst en ontsleutel versleutelde tekst met algoritmen zoals AES, TripleDES, Rabbit of RC4.
+    ui:
+      decryptError: Je tekst kan niet worden ontsleuteld
+      encryptTitle: VERSLEUTELEN
+      decryptTitle: ONTSLEUTELEN
+      yourText: JE TEKST
+      yourSecretKey: JE GEHEIME SLEUTEL
+      algorithm: ALGORITME
+      encryptedOutput: VERSLEUTELDE UITVOER
+      yourEncryptedText: JE VERSLEUTELDE TEKST
+      decryptedOutput: ONTSLEUTELDE UITVOER
+      encryptPlaceholder: De te versleutelen tekenreeks
+      decryptPlaceholder: De te ontsleutelen versleutelde tekst
+      secretKeyPlaceholder: Geheime sleutel...
+  yaml-prettify:
+    title: YAML opmaken
+    description: Maak van je YAML-tekenreeks een overzichtelijke, goed leesbare indeling.
+  roman-numeral-converter:
+    title: Romeinse cijfers omzetten
+    description: Zet Romeinse cijfers om naar getallen en getallen naar Romeinse cijfers.
+    ui:
+      converterTitle: OMZETTEN
+      arabicSideLabel: ARABISCH
+      romanSideLabel: ROMEINS CIJFER
+      arabicRangeError: Moet tussen {min} en {max} liggen
+      invalidRoman: Geen geldig Romeins cijfer
+      copied: Gekopieerd
+      copy: Kopiëren
+      romanCopiedToast: Romeins cijfer gekopieerd
+      arabicCopiedToast: Arabisch getal gekopieerd
+  hmac-generator:
+    title: HMAC genereren
+    description: Berekent een op een hash gebaseerde berichtauthenticatiecode (HMAC) met een geheime sleutel en je favoriete hashfunctie.
+    ui:
+      encodingBinary: Binair (grondtal 2)
+      encodingHex: Hexadecimaal (grondtal 16)
+      copied: HMAC naar het klembord gekopieerd
+      plainText: PLATTE TEKST
+      secretKey: GEHEIME SLEUTEL
+      hashingFunction: HASHFUNCTIE
+      outputEncoding: CODERING VAN DE UITVOER
+      hmacOutput: HMAC-UITVOER
+      plainTextPlaceholder: Platte tekst om de hash van te berekenen...
+      secretKeyPlaceholder: Voer de geheime sleutel in...
+      clear: Wissen
+      copyHmac: HMAC kopiëren
+  bip39-generator:
+    title: BIP39-wachtwoordzin genereren
+    description: Genereer een BIP39-wachtwoordzin uit een bestaande of willekeurige mnemonic, of haal de mnemonic uit de wachtwoordzin.
+    ui:
+      languageEnglish: Engels
+      languageChineseSimplified: Chinees (vereenvoudigd)
+      languageChineseTraditional: Chinees (traditioneel)
+      languageCzech: Tsjechisch
+      languageFrench: Frans
+      languageItalian: Italiaans
+      languageJapanese: Japans
+      languageKorean: Koreaans
+      languagePortuguese: Portugees
+      languageSpanish: Spaans
+      entropyLengthError: De lengte van de entropie moet >= 32, <= 64 en een veelvoud van 8 zijn
+      entropyHexError: De entropie moet een hexadecimale tekenreeks zijn
+      invalidMnemonic: Ongeldige mnemonic
+      entropyCopied: Entropie naar het klembord gekopieerd
+      passphraseCopied: Wachtwoordzin naar het klembord gekopieerd
+      languageLabel: Taal
+      entropyHeading: ENTROPIE (SEED)
+      entropyPlaceholder: Hex-entropie...
+      regenerate: Opnieuw genereren
+      copyEntropy: Entropie kopiëren
+      passphraseHeading: WACHTWOORDZIN (MNEMONIC)
+      passphrasePlaceholder: Mnemonische woorden...
+      copyPassphrase: Wachtwoordzin kopiëren
+  base64-file-converter:
+    title: Base64-bestandsconverter
+    description: Zet een tekenreeks, bestand of afbeelding om naar de base64-weergave.
+    ui:
+      copiedToClipboard: Base64-tekenreeks naar het klembord gekopieerd
+      base64ToFileTitle: BASE64 NAAR BESTAND
+      fileNameLabel: BESTANDSNAAM
+      fileNamePlaceholder: Bestandsnaam voor de download
+      extensionLabel: EXTENSIE
+      extensionPlaceholder: ext
+      base64StringLabel: BASE64-TEKENREEKS
+      base64InputPlaceholder: Zet hier de base64-tekenreeks van je bestand...
+      invalidBase64: Ongeldige base64-tekenreeks
+      previewImage: Afbeelding bekijken
+      downloadFile: Bestand downloaden
+      fileToBase64Title: BESTAND NAAR BASE64
+      dropHint: Sleep een bestand hierheen of klik om er een te kiezen
+      fileInBase64Label: BESTAND IN BASE64
+      fileOutputPlaceholder: Hier komt het bestand in base64
+      copied: Gekopieerd!
+      copyBase64: Base64 kopiëren
+  base64-string-converter:
+    title: Base64-tekenreeks coderen/decoderen
+    description: Codeer en decodeer tekenreeksen eenvoudig naar en van base64.
+    ui:
+      base64CopiedToClipboard: Base64-tekenreeks naar het klembord gekopieerd
+      stringCopiedToClipboard: Tekenreeks naar het klembord gekopieerd
+      stringToBase64Title: TEKENREEKS NAAR BASE64
+      encodingLabel: CODERING
+      standard: Standaard
+      urlSafe: URL-veilig
+      stringToEncodeLabel: TE CODEREN TEKENREEKS
+      stringInputPlaceholder: Zet hier je tekenreeks...
+      base64OutputLabel: BASE64-UITVOER
+      base64OutputPlaceholder: Hier komt de base64-codering van je tekenreeks
+      copied: Gekopieerd!
+      copyBase64: Base64 kopiëren
+      base64ToStringTitle: BASE64 NAAR TEKENREEKS
+      base64ToDecodeLabel: TE DECODEREN BASE64-TEKENREEKS
+      base64InputPlaceholder: Je base64-tekenreeks...
+      invalidBase64: Ongeldige base64-tekenreeks
+      decodedStringLabel: GEDECODEERDE TEKENREEKS
+      decodedOutputPlaceholder: Hier komt de gedecodeerde tekenreeks
+      copyDecodedString: Gedecodeerde tekenreeks kopiëren
+  math-evaluator:
+    title: Wiskundige expressies berekenen
+    description: Een rekenmachine voor wiskundige expressies. Je kunt functies gebruiken zoals sqrt, cos, sin, abs enzovoort.
+    ui:
+      placeholder: Je wiskundige expressie (bijv. 2*sqrt(6) )...
+      result: Resultaat
+  url-parser:
+    title: URL ontleden
+    description: Ontleed een URL in de afzonderlijke onderdelen (protocol, origin, params, poort, gebruikersnaam en wachtwoord, ...)
+    ui:
+      sectionHost: Host
+      protocol: Protocol
+      hostname: Hostnaam
+      port: Poort
+      sectionAuthentication: Verificatie
+      username: Gebruikersnaam
+      password: Wachtwoord
+      sectionPath: Pad
+      pathname: Padnaam
+      search: Search
+      hash: Hash
+      urlTitle: URL
+      invalidUrl: Ongeldige URL
+      params: PARAMETERS
+      emptyHint: Voer hierboven een URL in om te ontleden
+  phone-parser-and-formatter:
+    title: Telefoonnummer ontleden
+    description: Ontleed en formatteer telefoonnummers. Herken het land, controleer de geldigheid en toon de internationale, nationale, E.164- en RFC3966-notatie.
+    ui:
+      invalidPhoneNumber: Ongeldig telefoonnummer
+      sectionLocation: Locatie
+      countryCode: Landcode
+      country: Land
+      callingCode: Landnummer
+      sectionValidation: Validatie
+      isValid: Geldig?
+      yes: Ja
+      no: Nee
+      isPossible: Mogelijk?
+      type: Type
+      unknown: Onbekend
+      sectionFormats: Notaties
+      international: Internationaal
+      national: Nationaal
+      defaultCountry: Standaardland
+      phoneNumber: Telefoonnummer
+      emptyStatePrompt: Voer hierboven een telefoonnummer in om te ontleden
+  user-agent-parser:
+    title: User-agent ontleden
+    description: Herken en ontleed browser, engine, besturingssysteem, CPU en type/model van het apparaat uit een user-agentreeks.
+    ui:
+      sectionBrowser: Browser
+      sectionEngine: Engine
+      sectionOs: Besturingssysteem
+      sectionDevice: Apparaat
+      sectionCpu: CPU
+      name: Naam
+      version: Versie
+      model: Model
+      type: Type
+      vendor: Leverancier
+      architecture: Architectuur
+      userAgentString: USER-AGENTREEKS
+      placeholder: Zet hier je user-agent...
+      unknown: Onbekend
+      error: FOUT
+      parseError: De user-agentreeks kan niet worden ontleed
+  case-converter:
+    title: Hoofdlettergebruik omzetten
+    description: Zet het hoofdlettergebruik van een tekenreeks om en kies uit verschillende notaties
+    ui:
+      inputPlaceholder: Je tekenreeks...
+      output: UITVOER
+  html-entities:
+    title: HTML-entiteiten escapen
+    description: HTML-entiteiten escapen of unescapen (vervang tekens zoals <,>, &, " en ' door hun HTML-versie)
+    ui:
+      yourString: JE TEKENREEKS
+      escapePlaceholder: De te escapen tekenreeks...
+      escapedOutput: GEËSCAPETE UITVOER
+      copied: Gekopieerd
+      copy: Kopiëren
+      yourEscapedString: JE GEËSCAPETE TEKENREEKS
+      unescapePlaceholder: De te unescapen tekenreeks...
+      unescapedOutput: UITVOER NA UNESCAPEN
+  json-prettify:
+    title: JSON opmaken
+    description: Maak van je JSON-tekenreeks een overzichtelijke, goed leesbare indeling.
+  docker-run-to-docker-compose-converter:
+    title: Docker run naar Docker compose omzetten
+    description: Zet "docker run"-opdrachten om naar docker-compose-bestanden!
+  mac-address-lookup:
+    title: MAC-adres opzoeken
+    description: Zoek de leverancier en fabrikant van een apparaat op aan de hand van het MAC-adres.
+    ui:
+      macAddressLabel: MAC-adres
+      copiedTooltip: Gekopieerd!
+      copyTooltip: Klik om de leveranciersgegevens te kopiëren
+      copiedTitle: ✓ gekopieerd
+      vendorInfoTitle: Leveranciersgegevens
+      unknownVendor: Onbekende leverancier voor dit adres
+      privateAddress: Dit is een privéadres, vaak een willekeurig adres dat een telefoon of computer voor wifi gebruikt. Er is geen leverancier voor geregistreerd.
+  lorem-ipsum-generator:
+    title: Lorem ipsum genereren
+    description: Genereer lorem-ipsum-opvultekst voor mock-ups en ontwerpwerk.
+    ui:
+      copiedMessage: Lorem ipsum naar het klembord gekopieerd
+      paragraphs: Alinea's
+      sentencesPerParagraph: Zinnen / alinea
+      wordsPerSentence: Woorden / zin
+      startWithLoremIpsum: Beginnen met lorem ipsum
+      asHtml: Als HTML
+      output: UITVOER
+      wordCount: "{count} woorden"
+      charCount: "{count} tekens"
+      copy: Kopiëren
+      refresh: Vernieuwen
+  qrcode-generator:
+    title: QR-code genereren
+    description: Genereer en download QR-codes voor URL's, platte tekst of aanmeldgegevens van een wifinetwerk. Terminal-, klassieke en eigen kleurthema's met instelbare foutcorrectie.
+  signature-creator:
+    title: Handtekening maken
+    description: Teken een handgeschreven handtekening op een canvas en exporteer die als transparante PNG. Of upload een willekeurige afbeelding en verwijder de achtergrond met één klik met AI op je apparaat zelf.
+    ui:
+      drawSignatureTab: Handtekening tekenen
+      removeBackgroundTab: Achtergrond verwijderen
+      inkColorLabel: Inktkleur
+      strokeWeightLabel: Lijndikte
+      actionsLabel: Acties
+      undoButton: ↩ Ongedaan maken
+      clearButton: ✕ Wissen
+      downloadTransparentPng: ↓ Transparante PNG downloaden
+      uploadImageLabel: Afbeelding uploaden
+      dropzoneText: Sleep een afbeelding hierheen of klik om te bladeren
+      dropzoneHint: PNG, JPG, WEBP
+      imageLoadedLabel: Afbeelding geladen
+      removeButton: ✕ Verwijderen
+      removeBackgroundButton: ⚡ Achtergrond verwijderen
+      exportLabel: Exporteren
+      downloadNoBgPng: ↓ PNG downloaden (zonder achtergrond)
+      originalLabel: Origineel
+      resultLabel: Resultaat
+      uploadPrompt: Upload een afbeelding om te beginnen
+      originalAlt: origineel
+      resultAlt: resultaat met verwijderde achtergrond
+      loadingModelStatus: AI-model laden...
+      removingBackgroundStatus: Achtergrond verwijderen...
+      processingPercentStatus: Verwerken... {pct}%
+      downloadingModelPercentStatus: Model downloaden... {pct}%
+      removeBackgroundFailedStatus: Achtergrond verwijderen is mislukt. Probeer een andere afbeelding.
+  xml-formatter:
+    title: XML opmaken
+    description: Maak van je XML-tekenreeks een overzichtelijke, goed leesbare indeling.
+    ui:
+      invalidXml: De opgegeven XML is niet geldig.
+      collapse: Samenvouwen
+      indentSize: Grootte van inspringing
+      inputLabel: Je XML
+      inputPlaceholder: Plak hier je XML...
+      outputLabel: Opgemaakte versie van je XML
+  temperature-converter:
+    title: Temperatuur omrekenen
+    description: Reken temperaturen om tussen Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur en Rømer.
+    ui:
+      kelvin: Kelvin
+      celsius: Celsius
+      fahrenheit: Fahrenheit
+      belowAbsoluteZero: Niets is kouder dan het absolute nulpunt, en dat is {absoluteZero}.
+      rankine: Rankine
+      delisle: Delisle
+      newton: Newton
+      reaumur: Réaumur
+      romer: Rømer
+  chmod-calculator:
+    title: Chmod berekenen
+    description: Bereken je chmod-machtigingen en -opdrachten met deze online chmod-calculator.
+    ui:
+      read: Lezen
+      write: Schrijven
+      execute: Uitvoeren
+      owner: Eigenaar
+      group: Groep
+      public: Iedereen
+      commandCopied: chmod-opdracht gekopieerd
+      copyCommand: Opdracht kopiëren
+  rsa-key-pair-generator:
+    title: RSA-sleutelpaar genereren
+    description: Genereer een nieuw willekeurig RSA-sleutelpaar met privé- en openbare sleutel in PEM-indeling.
+    ui:
+      bitsRangeError: Het aantal bits moet tussen 256 en 16384 liggen en een veelvoud van 8 zijn
+      bitsLabel: Bits
+      refreshButton: Sleutelpaar vernieuwen
+      publicKeyTitle: Openbare sleutel
+      copyPublicKeyTitle: Openbare sleutel kopiëren
+      copy: Kopiëren
+      generating: Genereren...
+      privateKeyTitle: Privésleutel
+      copyPrivateKeyTitle: Privésleutel kopiëren
+      publicKeyCopiedToast: Openbare sleutel gekopieerd
+      privateKeyCopiedToast: Privésleutel gekopieerd
+  html-wysiwyg-editor:
+    title: HTML-WYSIWYG-editor
+    description: Online WYSIWYG-HTML-editor met veel functies die direct de broncode van de inhoud genereert.
+    ui:
+      bold: Vet
+      italic: Cursief
+      strike: Doorhalen
+      inlineCode: Inline code
+      heading1: Kop 1
+      heading2: Kop 2
+      heading3: Kop 3
+      heading4: Kop 4
+      bulletList: Lijst met opsommingstekens
+      orderedList: Genummerde lijst
+      codeBlock: Codeblok
+      blockquote: Citaatblok
+      hardBreak: Hard regeleinde
+      clearFormat: Opmaak wissen
+      undo: Ongedaan maken
+      redo: Opnieuw uitvoeren
+  json-diff:
+    title: JSON vergelijken
+    description: Vergelijk twee JSON-objecten en bekijk de verschillen.
+    ui:
+      onlyShowDifferences: Alleen verschillen tonen
+      jsonsAreTheSame: De opgegeven JSON's zijn gelijk
+      firstJsonTitle: JE EERSTE JSON
+      firstJsonPlaceholder: Plak hier je eerste JSON...
+      invalidJson: Ongeldige JSON-indeling
+      secondJsonTitle: JE JSON OM TE VERGELIJKEN
+      secondJsonPlaceholder: Plak hier de JSON om mee te vergelijken...
+  jwt-parser:
+    title: JWT ontleden
+    description: Ontleed en decodeer je JSON Web Token (jwt) en bekijk de inhoud.
+    ui:
+      header: Header
+      payload: Payload
+      jwtToDecodeTitle: TE DECODEREN JWT
+      tokenPlaceholder: Zet hier je token...
+      invalidJwt: Ongeldige JWT
+  date-converter:
+    title: Datum en tijd omzetten
+    description: Zet datum en tijd om naar verschillende notaties
+  ipv4-subnet-calculator:
+    title: IPv4-subnet berekenen
+    description: Ontleed je IPv4-CIDR-blokken en krijg alle informatie die je over je subnet nodig hebt.
+    ui:
+      invalidAddress: Dit adres kan niet worden gelezen, controleer de notatie
+      netmask: Netmasker
+      networkAddress: Netwerkadres
+      networkMask: Netwerkmasker
+      networkMaskBinary: Netwerkmasker binair
+      cidrNotation: CIDR-notatie
+      wildcardMask: Wildcardmasker
+      networkSize: Netwerkgrootte
+      firstAddress: Eerste adres
+      lastAddress: Laatste adres
+      broadcastAddress: Broadcastadres
+      noBroadcast: Geen broadcastadres bij dit masker
+      ipClass: IP-klasse
+      unknownClassType: Onbekend klassetype
+      decimal: Decimaal
+      hexadecimal: Hexadecimaal
+      binary: Binair
+      ipv6Short: IPv6 (kort)
+      inputLabel: Een IPv4-adres met of zonder masker
+      bitMap: BITKAART
+      network: Netwerk
+      host: Host
+      setPrefix: Prefix op /{prefix} zetten
+      networkTag: netwerk
+      broadcastTag: broadcast
+      hostsCount: "{count} hosts"
+      privateIp: Privé-IP
+      publicIp: Openbaar IP
+      subnetDetail: SUBNETDETAILS
+      subnetInfo: SUBNETINFO
+      addressRepresentations: ADRESWEERGAVEN
+      copy: Kopiëren
+      enterValidIpv4: Voer een geldig IPv4-adres in om de weergaven te zien
+      previousBlock: Vorig blok
+      nextBlock: Volgend blok
+      collapseCheatSheet: Spiekbriefje inklappen
+      subnetCheatSheet: Subnetspiekbriefje
+  og-meta-generator:
+    title: Open Graph-metatags genereren
+    description: Genereer Open Graph- en social-HTML-metatags voor je website.
+  ipv6-ula-generator:
+    title: IPv6-ULA genereren
+    description: Genereer je eigen lokale, niet-routeerbare IP-adressen voor je netwerk volgens RFC4193.
+    ui:
+      ipv6Ula: IPv6-ULA
+      firstRoutable: Eerste routeerbare adres
+      lastRoutable: Laatste routeerbare adres
+      infoAlert: Gebruikt de huidige tijdstempel + het MAC-adres, gehasht met SHA1. De onderste 40 bits vormen de globale ID volgens RFC 4193.
+      macAddress: MAC-adres
+      output: Uitvoer
+      copied: Gekopieerd!
+      copy: Kopiëren
+  hash-text:
+    title: Tekst hashen
+    description: Hash tekst met MD5, SHA1, SHA256, SHA512, SHA3, RIPEMD160 en meer.
+    ui:
+      encodingBinary: Binair (grondtal 2)
+      encodingHex: Hexadecimaal (grondtal 16)
+      encodingBase64: Base64 (grondtal 64)
+      encodingBase64url: Base64url (grondtal 64, URL-veilig)
+      inputPlaceholder: Je tekenreeks om te hashen...
+      encoding: Codering
+      output: UITVOER
+  json-to-toml:
+    title: JSON naar TOML
+    description: Ontleed JSON en converteer het naar TOML.
+  device-information:
+    title: Apparaatinformatie
+    description: Bekijk informatie over je huidige apparaat (schermgrootte, pixelverhouding, user-agent, ...)
+    ui:
+      screen: Scherm
+      hardware: Hardware
+      network: Netwerk
+      browser: Browser
+      screenSize: Schermgrootte
+      windowSize: Venstergrootte
+      pixelRatio: Pixelverhouding
+      colorDepth: Kleurdiepte
+      orientation: Stand
+      orientationAngle: Draaihoek
+      touchPoints: Aanraakpunten
+      cpuCores: CPU-kernen
+      deviceMemory: Geheugen van apparaat
+      platform: Platform
+      online: Online
+      connectionType: Type verbinding
+      downlinkSpeed: Downloadsnelheid
+      roundTripTime: Retourtijd
+      dataSaver: Databesparing
+      vendor: Leverancier
+      languages: Talen
+      cookiesEnabled: Cookies ingeschakeld
+      pdfViewer: PDF-viewer
+      doNotTrack: Do Not Track
+      userAgent: User-agent
+      maxTouchPoints: max. {count}
+      none: Geen
+      logicalCores: "{count} logische kernen"
+      yes: Ja
+      no: Nee
+      enabled: Ingeschakeld
+      disabled: Uitgeschakeld
+      supported: Ondersteund
+      notSupported: Niet ondersteund
+      notSet: Niet ingesteld
+  pdf-signature-checker:
+    title: PDF-handtekening controleren
+    description: Controleer de handtekeningen van een PDF-bestand. Een ondertekend PDF-bestand bevat een of meer handtekeningen waarmee je kunt vaststellen of de inhoud sinds het ondertekenen is gewijzigd.
+    ui:
+      tableHeaderValidityPeriod: Geldigheidsduur
+      tableHeaderIssuedBy: Uitgegeven door
+      tableHeaderIssuedTo: Uitgegeven aan
+      tableHeaderPemCertificate: PEM-certificaat
+      notBefore: Niet vóór
+      notAfter: Niet na
+      commonName: Algemene naam
+      organizationName: Naam van de organisatie
+      countryName: Naam van het land
+      localityName: Naam van de plaats
+      organizationalUnitName: Naam van de organisatie-eenheid
+      stateOrProvinceName: Naam van de staat of provincie
+      viewPemCert: PEM-certificaat bekijken
+      uploadPrompt: Sleep een PDF-bestand hierheen of klik om een bestand te kiezen
+      changedAfterSigning: Er is na de laatste handtekening iets aan deze PDF toegevoegd.
+      noSignaturesFound: Geen handtekeningen gevonden in het opgegeven bestand.
+      signatureCertificatesLabel: "Certificaten van handtekening {number} :"
+  json-minify:
+    title: JSON minificeren
+    description: Minificeer en comprimeer je JSON door overbodige witruimte te verwijderen.
+    ui:
+      invalidJson: De opgegeven JSON is niet geldig.
+      inputLabel: Je onbewerkte JSON
+      inputPlaceholder: Plak hier je onbewerkte JSON...
+      outputLabel: Geminificeerde versie van je JSON
+  ulid-generator:
+    title: ULID genereren
+    description: Genereer een willekeurige Universally Unique Lexicographically Sortable Identifier (ULID).
+    ui:
+      copiedMessage: ULID's naar het klembord gekopieerd
+      quantity: AANTAL
+      format: INDELING
+      formatRaw: Onbewerkt
+      formatJson: JSON
+      output: UITVOER
+      copy: Kopiëren
+      refresh: Vernieuwen
+  base-converter:
+    title: Grondtal van gehele getallen omzetten
+    description: Zet een getal om tussen verschillende talstelsels (decimaal, hexadecimaal, binair, octaal, base64, ...)
+  uuid-generator:
+    title: UUID's genereren
+    description: Genereer willekeurige UUID's (v1 en v4) en bekijk hun structuur.
+    ui:
+      copiedMessage: UUID's naar het klembord gekopieerd
+      version: VERSIE
+      quantity: AANTAL
+      namespacePreset: VOORINGESTELDE NAAMRUIMTE
+      namespaceUuid: NAAMRUIMTE-UUID
+      invalidUuid: Ongeldige UUID
+      name: NAAM
+      namePlaceholder: Naam om te hashen...
+      output: UITVOER
+      copy: Kopiëren
+      refresh: Vernieuwen
+  ipv4-address-converter:
+    title: IPv4-adres omzetten
+    description: Zet een IP-adres om naar de decimale, binaire, hexadecimale of zelfs IPv6-weergave.
+    ui:
+      decimal: Decimaal
+      hexadecimal: Hexadecimaal
+      binary: Binair
+      ipv6Short: IPv6 (kort)
+      invalidIpv4: Ongeldig ipv4-adres
+      ipv4Address: IPv4-adres
+      output: Uitvoer
+      copied: Gekopieerd!
+      copy: Kopiëren
+  text-statistics:
+    title: Tekststatistieken
+    description: "Bekijk informatie over een tekst: het aantal tekens, het aantal woorden, de grootte in bytes, ..."
+    ui:
+      textPlaceholder: Je tekst...
+      characterCount: AANTAL TEKENS
+      wordCount: AANTAL WOORDEN
+      lineCount: AANTAL REGELS
+      byteSize: GROOTTE IN BYTES
+  text-to-nato-alphabet:
+    title: Tekst naar NAVO-alfabet
+    description: Zet tekst om naar het NAVO-spelalfabet om het mondeling door te geven.
+    ui:
+      yourText: JE TEKST
+      inputPlaceholder: bijv. Hello world
+      natoPhonetic: NAVO-SPELALFABET
+      copied: Gekopieerd
+      copyAll: Alles kopiëren
+      natoStringCopied: NAVO-reeks gekopieerd.
+  ipv4-range-expander:
+    title: IPv4-bereik uitbreiden
+    description: Deze tool berekent op basis van een IPv4-beginadres en -eindadres een geldig IPv4-subnet met de bijbehorende CIDR-notatie.
+    ui:
+      startAddress: Beginadres
+      endAddress: Eindadres
+      addressesInRange: Adressen in het bereik
+      invalidIpv4: Ongeldig ipv4-adres
+      invalidCombinationTitle: Ongeldige combinatie van IPv4-beginadres en -eindadres
+      invalidCombinationDescription: Het IPv4-eindadres is lager dan het IPv4-beginadres. Dat is niet geldig en er kon geen resultaat worden berekend.
+      switchStartEnd: IPv4-beginadres en -eindadres omwisselen
+      result: Resultaat
+      copied: Gekopieerd!
+      copyResult: Resultaat kopiëren
+  text-diff:
+    title: Tekst vergelijken
+    description: Vergelijk twee teksten en bekijk de verschillen.
+  otp-generator:
+    title: OTP-code genereren
+    description: Genereer en valideer tijdgebaseerde OTP's (eenmalige wachtwoorden) voor meervoudige verificatie.
+  text-to-binary:
+    title: Tekst naar binaire ASCII
+    description: Zet tekst om naar de binaire ASCII-weergave en omgekeerd.
+    ui:
+      textCopied: Tekst gekopieerd
+      binaryCopied: Binaire code gekopieerd
+      panelTitle: TEKST ↔ BINAIRE ASCII
+      textLabel: TEKST
+      binaryLabel: BINAIR
+      copied: Gekopieerd
+      copy: Kopiëren
+      textPlaceholder: bijv. Hello world
+      invalidBinary: Moet geldige binaire ASCII zijn (veelvouden van 8 bits)
+  ascii-word-art:
+    title: ASCII-woordkunst maken
+    description: Maak ASCII-woordkunst van tekst met veel lettertypen en stijlen.
+  killer-scripts:
+    title: Killer Scripts
+    description: PowerShell-scripts voor Windows-beheer en MSP-veldwerk.
+    ui:
+      loadError: Scripts van GitHub laden is mislukt. Controleer je verbinding of probeer het opnieuw.
+      retry: Opnieuw proberen
+      copyCommand: Opdracht kopiëren
+      copied: Gekopieerd!
+      copy: Kopiëren
+      infoCopySuffix: kopieert een one-liner naar je klembord die het script downloadt en direct in PowerShell uitvoert.
+      infoDownloadPrefix: De knop
+      infoDownloadMiddle: slaat het
+      infoDownloadSuffix: bestand op je computer op voor handmatig gebruik.
+      license: De scripts zijn gratis en opensource onder de MIT License.
+  powershell-builder:
+    title: PowerShell-bouwer
+    description: Kies een cmdlet, vul de parameters in en kopieer je kant-en-klare PowerShell-opdracht.
+  group-policy-reference:
+    title: Naslag groepsbeleid
+    description: Zoek veelgebruikte Windows-groepsbeleidsinstellingen op naam, GPO-pad, registersleutel of beschrijving.
+    ui:
+      searchPlaceholder: Zoek beleidsinstellingen, paden, registersleutels...
+      copied: Gekopieerd!
+      clickToCopyRegistry: Klik om de registersleutel te kopiëren
+      copiedShort: gekopieerd
+      default: Standaard
+      recommended: Aanbevolen
+  windows-event-lookup:
+    title: Windows-gebeurtenissen opzoeken
+    description: Zoek Windows-gebeurtenis-ID's op met beschrijving, ernstniveau en veelvoorkomende oorzaken.
+    ui:
+      searchResults: Zoekresultaten
+      searchPlaceholder: Zoek op gebeurtenis-ID, naam of beschrijving...
+      copied: Gekopieerd!
+      clickToCopyEventId: Klik om de gebeurtenis-ID te kopiëren
+      copiedShort: gekopieerd
+  m365-sku-decoder:
+    title: M365-licentie-SKU's decoderen
+    description: Zet Microsoft 365-licentie-SKU-reeksen en GUID's om naar hun productnaam.
+    ui:
+      searchPlaceholder: Zoek op SKU-naam, tekenreeks-ID of beschrijving...
+      copied: Gekopieerd!
+      clickToCopy: Klik om de tekenreeks-ID te kopiëren
+      copiedMark: ✓ gekopieerd
+  windows-error-codes:
+    title: Windows-foutcodes opzoeken
+    description: Zoek Windows-foutcodes op in hex of decimaal, waaronder systeemfouten, BSOD-stopcodes, WMI, RPC, fouten van MSI-installatieprogramma's en meer.
+    ui:
+      searchResults: Zoekresultaten
+      searchPlaceholder: Zoek op hexcode, foutnaam of beschrijving...
+      copied: Gekopieerd!
+      clickToCopy: Klik om de hexcode te kopiëren
+      copiedShort: gekopieerd
+      decimal: decimaal {decimal}
+  exchange-ndr-lookup:
+    title: Exchange-NDR opzoeken
+    description: Zoek bounce-codes van Exchange en M365 op, met de oorzaak en oplossing in gewone taal.
+    ui:
+      searchResults: Zoekresultaten
+      searchPlaceholder: Zoek op NDR-code, foutnaam, oorzaak of oplossing...
+      copied: Gekopieerd!
+      clickToCopy: Klik om de NDR-code te kopiëren
+      copiedShort: gekopieerd
+      cause: Oorzaak
+      fix: Oplossing
+  safelink-decoder:
+    title: Outlook Safelink decoderen
+    description: Pak Microsoft Defender SafeLinks uit om de oorspronkelijke doel-URL te zien.
+  port-protocol-reference:
+    title: Naslag poorten en protocollen
+    description: Veelgebruikte netwerkpoorten en protocollen met beveiligingsopmerkingen en markering van gevaarlijke poorten.
+  cve-lookup:
+    title: CVE opzoeken
+    description: Zoek in de NIST NVD naar CVE's op ID of trefwoord. Actuele gegevens van de NVD API.
+    ui:
+      chainedWith: Gecombineerd met
+      searchThisCve: Deze CVE zoeken
+      range6m: 6 maanden
+      range1y: 1 jaar
+      range2y: 2 jaar
+      range5y: 5 jaar
+      rangeAll: Alle tijd
+      noDescription: Geen beschrijving beschikbaar.
+      fetchError: De NVD API is niet bereikbaar. Controleer je verbinding.
+      sortNewest: Nieuwste eerst
+      sortOldest: Oudste eerst
+      sortSeverity: Hoogste ernst
+      severityCritical: Kritiek
+      severityHigh: Hoog
+      severityMedium: Gemiddeld
+      severityLow: Laag
+      placeholder: CVE-ID of trefwoord (bijv. CVE-2021-44228, log4j)
+      searching: Zoeken...
+      search: Zoeken
+      hint: Zoek op CVE-ID, een deel van het nummer (bijv. 43284), gangbare naam (bijv. log4shell, dirty frag) of trefwoord. Actuele gegevens van NVD en de GitHub Advisory Database.
+      noResults: Geen CVE's gevonden voor "{query}".
+      noResultsInRange: Geen CVE's gevonden voor "{query}" in de gekozen periode.
+      noExactMatch: Geen exacte woordcombinatie gevonden in de gekozen periode. Gangbare namen van kwetsbaarheden (zoals "dirty frag") staan niet altijd letterlijk in de NVD-beschrijvingen. Probeer in plaats daarvan een deel van het CVE-nummer (bijv. "43284" vindt CVE-2026-43284).
+      searchAllTime: Alle tijd doorzoeken
+      showingResults: "{shown} van {total} resultaten getoond"
+      allSeverities: Alle ernstniveaus
+      allYears: Alle jaren
+      copied: Gekopieerd!
+      clickToCopyId: Klik om de CVE-ID te kopiëren
+      copiedShort: gekopieerd
+      cveDetail: CVE-DETAILS
+      published: Gepubliceerd
+      modified: Gewijzigd
+      clickToCopy: Klik om te kopiëren
+      references: Verwijzingen
+      kevActionDue: "Uiterste datum voor actie volgens CISA KEV:"
+      cvssMetrics: CVSS-metrieken
+      metricAttackVector: Aanvalsvector
+      metricAttackComplexity: Complexiteit van de aanval
+      metricPrivilegesRequired: Vereiste rechten
+      metricUserInteraction: Gebruikersinteractie
+      metricScope: Bereik
+      metricConfidentiality: Vertrouwelijkheid
+      metricIntegrity: Integriteit
+      metricAvailability: Beschikbaarheid
+  email-dns-checker:
+    title: E-mail-DNS controleren
+    description: Controleer de MX-, SPF-, DKIM- en DMARC-records van elk domein. Valideert de configuratie voor e-mailverificatie en markeert veelvoorkomende fouten.
+  email-header-parser:
+    title: E-mailheaders ontleden
+    description: Plak onbewerkte e-mailheaders om de gegevens van de afzender eruit te halen, de keten van bezorgstappen te volgen en de resultaten van SPF-, DKIM- en DMARC-verificatie te bekijken.
+    ui:
+      pasteHint: Plak hieronder de onbewerkte e-mailheaders.
+      parseButton: Headers ontleden
+      parseAnother: Nog een ontleden
+      messageDetails: Berichtdetails
+      otherDomain: Het {header}-adres staat op een ander domein dan From.
+      senderMismatch: Het domein van Sender verschilt van het From-domein. Dit kan wijzen op spoofing of verzenden namens iemand anders.
+      deliveryHops: Bezorgstappen
+      oldestFirst: oudste eerst
+      authResults: Verificatieresultaten
+      spamAnalysis: Spamanalyse
+      spamScore: Spamscore
+      spamStatus: Spamstatus
+  whois-checker:
+    title: WHOIS opzoeken
+    description: Zoek de registratiegegevens van elk domein op, waaronder de registrar, aanmaak- en vervaldatum, naamservers en statusvlaggen.
+  ascii-text-drawer:
+    title: ASCII-woordkunst maken
+    description: Maak ASCII-woordkunst van tekst met veel lettertypen en stijlen.
+    ui:
+      yourText: JE TEKST
+      textPlaceholder: Je tekst om te tekenen
+      options: OPTIES
+      font: LETTERTYPE
+      searchFonts: Lettertypen zoeken...
+      noFontsMatch: Geen overeenkomende lettertypen
+      width: BREEDTE
+      output: UITVOER ASCII-KUNST
+      loadingFont: Lettertype laden...
+      error: De huidige instellingen leiden tot een fout.
+      copied: Gekopieerd!
+      copy: Kopiëren
+  regex-tester:
+    title: Regex testen
+    description: Test je reguliere expressies met voorbeeldtekst.
+    ui:
+      regexLabel: "Te testen regex:"
+      regexPlaceholder: Zet hier de te testen regex
+      globalLabel: Globaal
+      globalTitle: Globaal zoeken
+      ignoreCaseLabel: Hoofdletters negeren
+      ignoreCaseTitle: Zoeken zonder onderscheid tussen hoofdletters en kleine letters
+      multilineLabel: Meerdere regels
+      singlelineLabel: Eén regel
+      singlelineTitle: Laat . ook overeenkomen met regeleinden.
+      unicodeLabel: Unicode
+      unicodeTitle: Unicode; behandel een patroon als een reeks Unicode-codepunten.
+      unicodeSetsLabel: Unicode Sets
+      unicodeSetsTitle: Een uitbreiding van de u-modus met meer Unicode-functies.
+      textLabel: "Te matchen tekst:"
+      textPlaceholder: Zet hier de te matchen tekst
+      regexBarTitle: REGEX
+      matchesBarTitle: OVEREENKOMSTEN
+      matchIndex: Index
+      matchValue: Waarde
+      matchCaptures: Captures
+      matchGroups: Groepen
+      noMatch: Geen overeenkomst
+      sampleBarTitle: VOORBEELD
+      diagramBarTitle: DIAGRAM
+      quickReference: Kort overzicht
+  yaml-converter:
+    title: YAML converteren
+    description: Converteer YAML naar JSON of TOML.
+    ui:
+      convertTo: "Converteren naar:"
+      inputLabel: Je YAML
+      inputPlaceholder: Plak hier je YAML...
+      invalidYaml: De opgegeven YAML is niet geldig.
+      outputLabel: "{format}-uitvoer"
+  json-converter:
+    title: JSON converteren
+    description: Converteer JSON naar YAML of TOML.
+    ui:
+      convertTo: Converteren naar
+      yourJson: Je JSON
+      pasteJsonPlaceholder: Plak hier je JSON...
+      invalidJson: Ongeldige JSON-indeling
+      formatOutput: "{format}-uitvoer"
+  toml-converter:
+    title: TOML converteren
+    description: Converteer TOML naar JSON of YAML.
+    ui:
+      convertTo: "Converteren naar:"
+      yourToml: Je TOML
+      pastePlaceholder: Plak hier je TOML...
+      invalidToml: De opgegeven TOML is niet geldig.
+      outputLabel: "{format}-uitvoer"
+  xml-json-converter:
+    title: XML ↔ JSON converteren
+    description: Converter tussen XML en JSON in beide richtingen. Bewerk een van beide kanten en de andere wordt automatisch bijgewerkt.
+    ui:
+      invalidXml: Ongeldige XML.
+      invalidJson: Ongeldige JSON.
+      xmlLabel: XML
+      xmlPlaceholder: Plak hier je XML...
+      jsonLabel: JSON
+      jsonPlaceholder: Plak hier je JSON...
+  markdown-to-html:
+    title: Markdown naar HTML
+    description: Converteer Markdown naar HTML en exporteer of print als PDF.
+    ui:
+      copiedSuccess: HTML naar het klembord gekopieerd!
+      copyFailed: Tekst kopiëren is mislukt.
+      inputLabel: "Je Markdown om te converteren:"
+      inputPlaceholder: Je Markdown-inhoud...
+      outputLabel: "HTML-uitvoer:"
+      copyHtmlButton: HTML kopiëren
+      printAsPdfButton: Afdrukken als PDF
+  killer-pdf:
+    title: KillerPDF
+    description: Opensource PDF-editor voor Windows, Linux en Android. PDF's bekijken, annoteren, samenvoegen, splitsen, afvlakken, met wachtwoord beveiligde PDF's openen, tekst bewerken, tekenen, markeren, ondertekenen en afdrukken.
+  setup:
+    search: setup, installeren, installatieprogramma, installatie, update
+    description: Eén installatieprogramma voor elke Killer-app op Windows en Linux
+  killer-bench:
+    title: KillerBench
+    description: Opensource werkbank voor diagnose en reparatie, voor Windows en Linux
+  killer-scan:
+    title: KillerScan
+    description: Snelle netwerkscanner voor technici in het veld. Detectie met ARP + ping, poortcontrole, leverancier opzoeken en automatische indeling van apparaten.
+  killer-shot:
+    title: KillerShot
+    description: Versleuteld schermafbeeldingenalbum en virtuele camera. Leg met Print Screen een gebied, een venster of elk beeldscherm vast, markeer en maak onleesbaar, en vind de afbeelding terug via de tekst die erin staat. Toon je scherm, webcam, afbeeldingen en tekst in videogesprekken als webcam, of neem op naar MP4 of GIF.
+  gif-search:
+    title: GIF's zoeken
+    description: Zoek op Giphy naar reactie-GIF's. Klik op een resultaat om de URL te kopiëren.
+    ui:
+      errorStatus: Fout {status}
+      fetchFailed: GIF's ophalen is mislukt.
+      searchPlaceholder: GIF's zoeken (bijv. facepalm, nice work, this is fine)
+      searching: Zoeken...
+      search: Zoeken
+      noResults: Geen GIF's gevonden voor "{query}".
+      copied: Gekopieerd!
+      copyUrl: URL kopiëren
+      resultsHint: "{count} resultaten. Klik om de URL te kopiëren en plak die in Teams, Telegram of Slack."
+  killer-shell:
+    title: KillerShell
+    description: Gratis shell voor powerusers. Een bestandsbrowser, een terminal en een teksteditor delen één venster, één tabbalk en één set toetsen.
+  domain-lookup:
+    title: Domein opzoeken
+    description: WHOIS-registratiegegevens, DNS-controles voor e-mail (MX, SPF, DKIM, DMARC) en een DNS-record vergeleken tussen Cloudflare en Google.
+    ui:
+      dns:
+        title: DNS-records vergelijken
+        name: Naam
+        placeholder: bijv. www.killertools.net
+        type: Recordtype
+        compare: Vergelijken
+        comparing: Vergelijken...
+        invalid: Voer een naam in, zoals www.example.com.
+        agree: Beide resolvers geven hetzelfde antwoord.
+        differ: De antwoorden verschillen. Een recente wijziging kan tot het verlopen van de time to live duren.
+        oneAnswered: Slechts één resolver heeft geantwoord, dus er valt niets te vergelijken.
+        noneAnswered: Geen enkele resolver heeft geantwoord.
+        noAnswer: Geen antwoord. Het netwerk blokkeert dit mogelijk.
+        noName: Deze naam bestaat niet.
+        noRecord: Er is geen record van dit type.
+        failed: De resolver is mislukt (status {status}).
+        ttl: nog {seconds} s in de cache
+        about: Dit zijn openbare resolvers, geen servers in veel steden. Elke resolver antwoordt vanaf de locatie die het dichtst bij je is.
+      statusDesc:
+        active: Het domein is actief en werkt.
+        inactive: Het domein is inactief.
+        clientDeleteProhibited: De registrar heeft het domein vergrendeld tegen verwijderen.
+        clientTransferProhibited: De registrar heeft het domein vergrendeld tegen verhuizen naar een andere registrar.
+        clientUpdateProhibited: De registrar heeft het domein vergrendeld tegen wijzigingen.
+        clientHold: De registrar heeft het domein in de wacht gezet, dus DNS wordt mogelijk niet omgezet.
+        serverDeleteProhibited: De registry heeft het domein vergrendeld tegen verwijderen.
+        serverTransferProhibited: De registry heeft het domein vergrendeld tegen verhuizen.
+        serverUpdateProhibited: De registry heeft het domein vergrendeld tegen wijzigingen.
+        serverHold: De registry heeft het domein in de wacht gezet, dus DNS wordt mogelijk niet omgezet.
+        pendingCreate: Het domein wordt nog aangemaakt.
+        pendingDelete: Het domein wacht op verwijdering en komt mogelijk binnenkort vrij.
+        pendingRenew: De verlenging van het domein is in behandeling.
+        pendingRestore: Het herstel van het verwijderde domein is in behandeling.
+        pendingTransfer: De verhuizing van het domein naar een andere registrar is in behandeling.
+        pendingUpdate: De wijziging van het domein is in behandeling.
+        redemptionPeriod: Het domein is verlopen en zit in de redemption-periode. De registrant kan het nog terughalen.
+        renewPeriod: Het domein zit na de registratie in de respijtperiode voor verlenging.
+        autoRenewPeriod: Het domein zit in de respijtperiode voor automatische verlenging.
+        transferPeriod: Het domein zit in de respijtperiode na verhuizing.
+      expiredAlert: Dit domein is {days} dagen geleden verlopen en is mogelijk vrij om te registreren.
+      expiresAlert: Dit domein verloopt over {days} dagen. Regel de verlenging snel.
+      expiredTag: "{days}d geleden verlopen"
+      remainingTag: nog {days}d
+      registrar: Registrar
+      registrarIanaId: IANA-ID van de registrar
+      created: Aangemaakt
+      updated: Bijgewerkt
+      expires: Verloopt
+      noMx: Geen MX-records gevonden.
+      dnsFailed: DNS-lookup mislukt.
+      noSpf: Geen SPF-record gevonden.
+      noDkim: Geen DKIM-records gevonden voor veelgebruikte selectors. Er kunnen nog eigen selectors bestaan.
+      noDmarc: Geen DMARC-record gevonden. Het domein is niet beschermd tegen spoofing.
+      spfPlusAll: "Waarschuwing: +all is gevaarlijk, omdat elke server dan e-mail namens dit domein mag versturen."
+      spfNeutralAll: "Waarschuwing: ?all is neutraal en biedt geen bescherming."
+      dmarcPNone: "Waarschuwing: p=none controleert alleen mee en dwingt niets af. E-mails worden niet geweigerd."
+      dmarcNoRua: "Waarschuwing: geen adres voor verzamelrapporten (rua=). Je ontvangt geen DMARC-rapporten."
+      pass: Geslaagd
+      fail: Mislukt
+      warning: Waarschuwing
+      checking: Controleren...
+      overallPass: Alle e-mailcontroles zijn geslaagd. Dit domein is goed ingesteld voor e-mail.
+      overallFail: Een of meer belangrijke records ontbreken. Dit domein is mogelijk kwetsbaar voor spoofing.
+      overallWarn: Sommige records bestaan, maar hebben configuratieproblemen die het bekijken waard zijn.
+      rdapHttpError: "HTTP {status}: het domein bestaat mogelijk niet of de TLD wordt niet ondersteund."
+      lookupFailed: Opzoeken mislukt.
+      domainPlaceholder: Voer een domein in (bijv. killertools.net)
+      searching: Zoeken...
+      search: Zoeken
+      signed: Ondertekend
+      unsigned: Niet ondertekend
+      delegationSigned: De delegatie is ondertekend.
+      dsRecord: "{count} DS-record."
+      dsRecords: "{count} DS-records."
+      keyRecord: "{count} sleutelrecord."
+      keyRecords: "{count} sleutelrecords."
+      dnssecUnsigned: Dit domein is niet beschermd met DNSSEC. DNS-antwoorden kunnen niet cryptografisch worden geverifieerd.
+      status: Status
+      contacts: Contactpersonen
+      remarks: Opmerkingen
+      nameservers: Naamservers
+      mxRecords: MX-records
+      spfRecord: SPF-record
+      dkimRecords: DKIM-records
+      dmarcRecord: DMARC-record
+      role:
+        registrant: registrant
+        administrative: administratief
+        technical: technisch
+        abuse: misbruik
+      name: Naam
+      organization: Organisatie
+      email: E-mail
+      phone: Telefoon
+  ip-lookup:
+    title: IP-adres opzoeken
+    description: Laat zien van wie een IP-adres is, of toont je eigen adres en provider.
+    ui:
+      address: IP-adres
+      lookUp: Opzoeken
+      showOwn: Mijn adres tonen
+      busy: Aan het opzoeken...
+      invalid: Voer een IPv4- of IPv6-adres in, zoals 8.8.8.8.
+      notFound: Het register heeft niets over dit adres.
+      failed: Het register heeft niet geantwoord. Probeer het over een minuut opnieuw.
+      ownFailed: Je adres kan niet worden gelezen. Probeer het over een minuut opnieuw.
+      provider: Provider
+      city: Stad
+      region: Regio
+      country: Land
+      owner: Eigenaar
+      network: Netwerk
+      range: Bereik
+      registry: Register
+      registered: Geregistreerd
+      changed: Gewijzigd
+      abuse: Misbruik melden bij
+      noCity: De stad is niet bekend voor dit adres.
+      aboutOwn: De stad is een schatting van Cloudflare. Die kan fout zijn of ontbreken, en een VPN verandert dit allemaal.
+      aboutOwner: Dit is de eigenaar in het register, meestal een internetprovider en niet de persoon die het adres gebruikt. Registers kennen geen stad.
+      kinds:
+        private: Dit is een privéadres. Thuis- en kantoornetwerken gebruiken het, en het is van niemand.
+        shared: Dit is een gedeeld adres. Internetproviders gebruiken het tussen henzelf en hun klanten.
+        loopback: Dit is een loopbackadres. Het verwijst altijd naar de computer zelf.
+        link-local: Dit is een link-local-adres. Een apparaat geeft het aan zichzelf als geen server er een uitdeelt.
+        documentation: Dit adres is gereserveerd voor voorbeelden in documentatie.
+        testing: Dit adres is gereserveerd voor testnetwerken.
+        multicast: Dit is een multicastadres. Het bereikt een groep apparaten, niet één eigenaar.
+        reserved: Dit adres is gereserveerd en is van niemand.
+  speed-test:
+    title: Snelheidstest
+    description: Meet de downloadsnelheid, uploadsnelheid en latentie naar de dichtstbijzijnde server van Cloudflare.
+    ui:
+      download: Download
+      upload: Upload
+      latency: Latentie
+      jitter: Jitter
+      start: Start
+      stop: Stoppen
+      dataUse: Een test kan tot 1 GB aan data verbruiken.
+      busy: De server vraagt om een pauze. Probeer het later opnieuw.
+      failed: De testserver heeft niet geantwoord. Mogelijk blokkeert het netwerk of een adblocker hem.
+      endedEarly: De test is bij 500 MB gestopt en heeft dus korter gemeten.
+      about: Gemeten tussen deze browser en Cloudflare. Wifi, een VPN en andere programma's beïnvloeden het resultaat, en een browser kan trager zijn dan een app.
+      killerScan: KillerScan gebruikt meer verbindingen en kan daardoor op een snelle lijn meer meten.
+  email-record-generator:
+    title: E-mailrecords genereren
+    description: Genereer SPF- en DMARC-DNS-TXT-records. Kies je e-mailproviders en beleid en kopieer de uitvoer zo je DNS in.
+    ui:
+      hardFailRecommended: hard fail, aanbevolen
+      softFail: soft fail
+      neutralNotRecommended: neutraal, niet aanbevolen
+      blockFailingMail: afgekeurde e-mail blokkeren
+      sendToSpam: naar spam sturen
+      monitorOnly: alleen monitoren
+      relaxedDefault: Soepel (standaard)
+      strict: Strikt
+      sameAsMainPolicy: Zelfde als hoofdbeleid
+      spfRecordTitle: SPF-RECORD
+      dmarcRecordTitle: DMARC-RECORD
+      spfRecordLocation: TXT-record op je hoofddomein
+      dmarcRecordLocation: TXT-record op
+      copied: gekopieerd
+      clickToCopy: klik om te kopiëren
+      lookupWarning: "{count} DNS-lookups geselecteerd; SPF heeft een limiet van 10 lookups"
+      mailProviders: E-MAILPROVIDERS
+      customIps: EIGEN IP-ADRESSEN OF BEREIKEN (OPTIONEEL)
+      examplePrefix: bijv.
+      enforcement: HANDHAVING
+      policy: BELEID
+      subdomainPolicy: BELEID VOOR SUBDOMEINEN (OPTIONEEL)
+      policyCoverage: "DEKKING VAN HET BELEID: {percent}%"
+      coverageHint: Op {percent}% van de afgekeurde e-mail wordt actie ondernomen. Gebruik minder dan 100% voor een geleidelijke uitrol.
+      aggregateReportEmail: E-MAIL VOOR VERZAMELRAPPORTEN (rua)
+      forensicReportEmail: E-MAIL VOOR FORENSISCHE RAPPORTEN (ruf, optioneel)
+      dkimAlignment: DKIM-UITLIJNING
+      spfAlignment: SPF-UITLIJNING
+  basic-auth-generator:
+    ui:
+      copied: Header naar het klembord gekopieerd
+      username: Gebruikersnaam
+      usernamePlaceholder: Je gebruikersnaam...
+      password: Wachtwoord
+      passwordPlaceholder: Je wachtwoord...
+      headerLabel: "Authorization-header:"
+      copyHeader: Header kopiëren
+  date-time-converter:
+    ui:
+      formatJsLocaleDateString: JS-datumtekenreeks volgens landinstelling
+      formatUnixTimestamp: Unix-tijdstempel
+      formatTimestamp: Tijdstempel
+      formatUtc: UTC-notatie
+      formatExcelDateTime: Excel-datum/tijd
+      invalidDateRule: Deze datum is ongeldig voor deze notatie
+      inputPlaceholder: Plak een datumtekenreeks of laat leeg voor de live klok...
+      invalidDate: Ongeldige datum voor deze notatie
+      output: UITVOER
+      live: LIVE
+  integer-base-converter:
+    ui:
+      binary: Binair
+      octal: Octaal
+      decimal: Decimaal
+      hexadecimal: Hexadecimaal
+      base: grondtal
+      output: UITVOER
+      custom: Aangepast
+  json-viewer:
+    ui:
+      invalidJson: De opgegeven JSON is niet geldig.
+      sortKeys: Sleutels sorteren
+      indentSize: Grootte van inspringing
+      yourRawJson: Je onbewerkte JSON
+      pasteRawJsonPlaceholder: Plak hier je onbewerkte JSON...
+      prettifiedVersion: Opgemaakte versie van je JSON
+  meta-tag-generator:
+    ui:
+      copiedSuccess: Metatags gekopieerd!
+      copiedLabel: ✓ Gekopieerd
+      copyButton: Kopiëren
+      outputTitle: JE METATAGS
+  mime-types:
+    ui:
+      mimeToExtensionTitle: MIME-type naar extensie
+      mimeToExtensionDescription: Zie welke bestandsextensies bij een MIME-type horen
+      mimeTypeSelectPlaceholder: Kies hier je MIME-type... (bijv. application/pdf)
+      extensionsFoundPrefix: Extensies van bestanden met het
+      extensionsFoundSuffix: "MIME-type:"
+      extensionToMimeTitle: Bestandsextensie naar MIME-type
+      extensionToMimeDescription: Zie welk MIME-type bij een bestandsextensie hoort
+      mimeFoundPrefix: MIME-type dat hoort bij de
+      mimeFoundSuffix: "bestandsextensie:"
+      tableMimeTypesHeader: MIME-types
+      tableExtensionsHeader: Extensies
+  otpCodeGeneratorAndValidator:
+    ui:
+      secretHexLabel: Geheim (hex)
+      epochLabel: Epoch
+      countLabel: Teller
+      paddedHexLabel: Opgevulde hex
+      secretLabel: GEHEIM
+      secretPlaceholder: Plak je TOTP-geheim...
+      generateNewSecret: Nieuw geheim genereren
+      tokenLabel: TOKEN
+      copied: ✓ gekopieerd
+      clickToCopy: klik om te kopiëren
+      nextIn: ">_ volgende over {seconds}s"
+      adjacentTokensLabel: AANGRENZENDE TOKENS
+      prevLabel: Vorige
+      nextLabel: Volgende
+      detailsLabel: DETAILS
+      scanToAuthenticate: ">_ scan om te verifiëren"
+      openKeyUriInNewTab: Key URI in nieuw tabblad openen
+      tokenDisplayPreviousLabel: Vorige
+      tokenDisplayCurrentLabel: Huidige OTP
+      tokenDisplayNextLabel: Volgende
+      copiedExclaim: Gekopieerd!
+      copyPreviousOtp: Vorige OTP kopiëren
+      copyCurrentOtp: Huidige OTP kopiëren
+      copyNextOtp: Volgende OTP kopiëren
+  passwordStrengthAnalyser:
+    ui:
+      strongLabel: Sterk
+      moderateLabel: Matig
+      weakLabel: Zwak
+      veryWeakLabel: Zeer zwak
+      lengthLabel: Lengte
+      entropyLabel: Entropie
+      charsetSizeLabel: Grootte van de tekenset
+      scoreDetailLabel: Score
+      passwordPlaceholder: Voer een wachtwoord in...
+      hideLabel: Verbergen
+      showLabel: Tonen
+      clearLabel: Wissen
+      crackTimeSublabel: KRAAKTIJD MET BRUTE FORCE
+      crackTimeNote: De sterkte wordt geschat met de brute-forcetijd bij 1 miljard pogingen per seconde. Woordenboekaanvallen zijn niet meegerekend.
+  portProtocolReference:
+    ui:
+      searchPlaceholder: Zoek op poort, service, protocol of beschrijving...
+      allProtocols: Alle
+      dangerousOnly: Alleen gevaarlijke
+      showingPorts: "{count} poorten getoond"
+      copied: Gekopieerd!
+      clickToCopy: Klik om het poortnummer te kopiëren
+      copiedCheck: ✓ gekopieerd
+      dangerousPill: Gevaarlijk
+  powershellBuilder:
+    ui:
+      cmdletBrowser: Cmdlet-browser
+      adminBadge: Beheerder
+      cmdletSearchPlaceholder: Zoek op naam, beschrijving of module...
+      noCmdletsMatch: Geen cmdlets gevonden voor "{query}"
+      generatedCommand: Gegenereerde opdracht
+      copiedCheck: ✓ Gekopieerd!
+      copyCommand: Opdracht kopiëren
+      commonExamples: Veelgebruikte voorbeelden
+      selectCmdletPrompt: Kies links een cmdlet om je opdracht op te bouwen.
+      parameters: Parameters
+      noParametersNeeded: "Geen parameters nodig: deze cmdlet werkt zo."
+      required: verplicht
+      separateMultipleValues: scheid meerdere waarden met komma's
+      showFewerParameters: Minder parameters tonen
+      showMoreParameters: Nog {count} parameters
+      collapseQuickReference: Kort overzicht inklappen
+      openQuickReference: Kort overzicht openen
+      quickReference: Kort overzicht
+      cheatsheetComparisonOperators: Vergelijkingsoperatoren
+      cheatsheetEqualTo: Gelijk aan
+      cheatsheetNotEqualTo: Niet gelijk aan
+      cheatsheetGreaterLessThan: Groter dan / Kleiner dan
+      cheatsheetGreaterLessEqual: Groter dan of gelijk / Kleiner dan of gelijk
+      cheatsheetStringOperators: Tekenreeksoperatoren
+      cheatsheetWildcardMatch: Komt overeen met jokertekens  (* en ?)
+      cheatsheetWildcardNonMatch: Komt niet overeen met jokertekens
+      cheatsheetRegexMatch: Komt overeen met regex
+      cheatsheetRegexNonMatch: Komt niet overeen met regex
+      cheatsheetCollectionContains: Verzameling bevat waarde
+      cheatsheetValueInCollection: Waarde staat in een verzameling
+      cheatsheetLogicalOperators: Logische operatoren
+      cheatsheetBothTrue: Beide voorwaarden moeten waar zijn
+      cheatsheetEitherTrue: Een van beide voorwaarden is waar
+      cheatsheetNegateCondition: Een voorwaarde omkeren
+      cheatsheetAutomaticVariables: Automatische variabelen
+      cheatsheetCurrentPipelineObject: Huidig pipelineobject
+      cheatsheetNullEmptyValue: Null- / lege waarde
+      cheatsheetBooleanTrueFalse: Booleaans waar / onwaar
+      cheatsheetLocalComputerName: Naam van de lokale computer
+      cheatsheetCurrentUser: Momenteel aangemelde gebruiker
+      cheatsheetPsVersionInfo: PS-versiegegevens
+      cheatsheetDateHelpers: Datumhulpjes
+      cheatsheetCurrentDateTime: Huidige datum en tijd
+      cheatsheetThirtyDaysAgo: 30 dagen geleden
+      cheatsheetThreeMonthsAgo: 3 maanden geleden
+      cheatsheetParseDateString: Een datumtekenreeks ontleden
+      cheatsheetPipelineTricks: Pipelinetrucs
+      cheatsheetLimitFirst10: Beperken tot de eerste 10 resultaten
+      cheatsheetCountSumMinMax: Aantal / som / min / max
+      cheatsheetInteractiveGuiViewer: Interactieve GUI-viewer (lokaal)
+      cheatsheetConvertToJson: Uitvoer naar JSON converteren
+      cheatsheetOutputScreenAndFile: Uitvoer naar scherm EN bestand
+      cheatsheetSuppressErrors: Niet-fatale fouten onderdrukken
+      cheatsheetRemoteExecution: Uitvoeren op afstand
+      cheatsheetCmdletsSupportDirectly: Veel cmdlets ondersteunen dit direct
+      cheatsheetRunViaRemoting: Uitvoeren via PS Remoting (WinRM)
+      cheatsheetInteractiveRemoteSession: Interactieve externe PS-sessie
+      categories:
+        all: Alle
+        activeDirectory: Active Directory
+        m365Exchange: M365 / Exchange
+        networking: Netwerken
+        system: Systeem
+        services: Services
+        filesRegistry: Bestanden en register
+        pipeline: Pipeline
+        bitlocker: BitLocker
+        securityDefender: Beveiliging en Defender
+        windowsUpdate: Windows Update
+        certificates: Certificaten
+        printManagement: Afdrukbeheer
+        diskStorage: Schijven en opslag
+        fileSharing: Bestanden delen
+        groupPolicy: Groepsbeleid
+        dnsServer: DNS-server
+        dhcpServer: DHCP-server
+        hyperV: Hyper-V
+        iis: IIS
+        windowsServer: Windows Server
+      wrappedInScriptBlock: wordt in een scriptblok geplaatst
+  qrcode-reader:
+    title: QR-code lezen
+    description: Lees QR-codes lokaal uit een afbeelding, met waarschuwingen bij links en het kopiëren van wifiwachtwoorden.
+    privacy: Afbeeldingen en gedecodeerde inhoud blijven in je browser. Links gaan alleen open als je Openen kiest.
+    pick: Kies of sleep een afbeelding met een QR-code
+    reading: QR-codes lokaal lezen...
+    error: Deze afbeelding kan niet worden gelezen. Gebruik een PNG, JPEG, WebP, BMP of GIF kleiner dan 40 MB en 16 miljoen pixels.
+    none: Geen QR-codes gevonden.
+    preview: Afbeelding met omlijnde QR-codes
+    copy: Kopiëren
+    copyPassword: Wachtwoord kopiëren
+    copied: Gekopieerd.
+    copyFailed: Kopiëren is mislukt. Selecteer de tekst en kopieer die handmatig.
+    open: Openen
+    cancel: Annuleren
+    confirmTitle: Deze link openen?
+    warnings:
+      PlainHttp: Onversleutelde HTTP-link.
+      UnusualPort: Ongebruikelijke netwerkpoort.
+      RawIp: IP-adres in plaats van een domeinnaam.
+      UserInfo: Bevat gebruikersgegevens vóór de host.
+      InternationalHost: Geïnternationaliseerd domein of punycodedomein.
+      MixedScripts: Het domein mengt op elkaar lijkende schriftsystemen.
+      DeepSubdomains: Ongebruikelijk veel subdomeinniveaus.
+      Shortener: Verkorte link. De bestemming wordt niet uitgeklapt.
+      DirectDownload: Directe downloadlink.
+      EmbeddedDestination: Bevat een andere webbestemming. Omleidingen zijn niet gevolgd.
+      HiddenCharacters: Verborgen tekens kunnen dit adres vermommen.
+      DisguisedDownload: Een uitvoerbare extensie is verstopt vóór een andere extensie.
+    scanClear: Geen problemen gevonden
+    scanReview: Controleer voor het openen
+    scanBlocked: Openen geblokkeerd
+    scanLocal: Alleen lokale controles. De bestemming is niet bezocht.
+  qr-code-generator:
+    ui:
+      tabText: Tekst / URL
+      tabWifi: Wi-Fi
+      sectionTextOrUrl: Tekst of URL
+      placeholderTextOrUrl: Je link of tekst...
+      sectionEncryption: Versleuteling
+      encWpa: WPA/WPA2
+      encWep: WEP
+      encNopass: Geen wachtwoord
+      encEap: WPA2-EAP
+      sectionSsid: SSID
+      placeholderSsid: Netwerknaam...
+      sectionPassword: Wachtwoord
+      placeholderPassword: Netwerkwachtwoord...
+      sectionOptions: Opties
+      hiddenSsid: Verborgen SSID
+      anonymousIdentity: Anonieme identiteit
+      sectionEapMethod: EAP-methode
+      sectionEapPhase2: EAP-fase 2
+      sectionEapIdentity: EAP-identiteit
+      placeholderEapIdentity: Je EAP-identiteit...
+      sectionTheme: Thema
+      themeDefault: Standaard
+      themeTerminal: Terminal
+      themeClassic: Klassiek
+      themeInverted: Omgekeerd
+      sectionColors: Kleuren
+      labelForeground: "Voorgrond:"
+      labelBackground: "Achtergrond:"
+      sectionErrorCorrection: Foutcorrectie
+      levelLow: Laag (~7%)
+      levelMedium: Gemiddeld (~15%)
+      levelQuartile: Kwartiel (~25%)
+      levelHigh: Hoog (~30%)
+      emptyHintWifi: Voer een SSID in om een wifi-QR te genereren
+      emptyHintText: Voer tekst of een URL in
+      captionJoin: ">_ scan om te verbinden"
+      captionOpen: ">_ scan om te openen"
+      downloadPng: ↓ PNG downloaden
+  text-to-unicode:
+    ui:
+      textToUnicodeTitle: Tekst naar Unicode
+      enterTextLabel: Voer tekst in om naar Unicode te converteren
+      unicodeFromTextLabel: Unicode van je tekst
+      unicodeOutputPlaceholder: Hier komt de Unicode-weergave van je tekst
+      copyUnicode: Unicode naar klembord kopiëren
+      unicodeToTextTitle: Unicode naar tekst
+      inputUnicodePlaceholder: Unicode invoeren
+      enterUnicodeLabel: Voer Unicode in om naar tekst te converteren
+      textFromUnicodeLabel: Tekst van je Unicode
+      textOutputPlaceholder: Hier komt de tekstweergave van je Unicode
+      copyText: Tekst naar klembord kopiëren
+  yaml-viewer:
+    ui:
+      invalidYaml: De opgegeven YAML is niet geldig.
+      sortKeys: Sleutels sorteren
+      indentSize: Grootte van inspringing
+      rawLabel: Je onbewerkte YAML
+      rawPlaceholder: Plak hier je onbewerkte YAML...
+      prettifiedLabel: Opgemaakte versie van je YAML
+  killer-modules:
+    title: Killer Modules
+    description: PowerShell-modules voor Windows-beheer en MSP-veldwerk. Installeer ze uit de PowerShell Gallery.
+    ui:
+      repo: Repository
+      commands: Opdrachten
+      requires: Vereist
+      copyInstall: Installatie kopiëren
+      copied: Gekopieerd!
+      modules:
+        KillerPivot:
+          description: Wissel in PowerShell tussen Microsoft 365-tenants zonder opdrachten op de verkeerde af te vuren. KillerPivot schakelt de auth broker uit om een echte aanmeldprompt af te dwingen, vraagt daarna aan de sessie in welke tenant die echt is beland en controleert dat voordat je iets aanraakt. Sla je tenants één keer op en wissel er dan op naam tussen, met ingebouwde identiteitscontrole.
+          requirements: PowerShell 5.1 en 7 · ExchangeOnlineManagement v3+ · Microsoft.Graph.Authentication (voor -Graph)
+        KillerScripts:
+          description: Elke tool in de killer-scripts-repository, beschikbaar als opdracht in elke PowerShell-sessie. Elk script wordt vers van GitHub gehaald op het moment dat je het uitvoert, dus je hebt altijd de nieuwste versie, met een lokale cache als terugval zonder internet. Elke tool heeft een eigen opdracht en een korte alias, dus met urt start je de Universal Rename Tool.
+          requirements: PowerShell 5.1 en 7 · Internettoegang om het huidige script op te halen (kopieën in de cache werken offline)
+  killer-notes:
+    title: KillerNotes
+    description: Versleuteld kladblok voor technici. Opgemaakte tekst, afbeeldingen in de tekst, echte tabellen, direct zoeken, SQLCipher AES-256 en delen via .knote.
+  killendar:
+    title: The Killendar
+    description: Versleutelde agenda voor Windows, Linux en Android. Weergaven voor maand, week, dag, agenda en jaar, kleurcategorieën, iCalendar importeren en exporteren, en afspraken die in één bestand op je eigen computer blijven, zonder account.
+components:
+  localeSelector:
+    language: Taal
+  androidBetaBanner:
+    announcement: Aankondiging Android-bèta
+    title: Killer Tools komt naar Android
+    subtitle: "Bètatesters gezocht: tik om mee te doen"
+    dismiss: Sluiten
+  saveFile:
+    saved: Opgeslagen in je map Downloads.
+    failed: Het bestand kan niet worden opgeslagen.
+    notInApp: Deze versie van de Android-app kan geen bestanden opslaan. Open killertools.net in je browser om dit te downloaden.
+  formatTransformer:
+    input: Invoer
+    inputPlaceholder: Invoer...
+    output: Uitvoer
+  inputCopyable:
+    copied: Gekopieerd!
+    copy: Naar klembord kopiëren
+  spanCopyable:
+    copied: Gekopieerd!
+    copy: Naar klembord kopiëren
+  textareaCopyable:
+    copy: Naar klembord kopiëren
+    copied: Gekopieerd!
+  navbarButtons:
+    androidTooltip: Killer Tools voor Android
+    androidAriaLabel: "Killer Tools voor Android: doe mee met de bèta"
+  themeDots:
+    themes:
+      dark: Donker
+      light: Licht
+      black: Zwart
+      blood: Bloed
+      greed: Hebzucht
+      cyanotic: Cyanotisch
+      ectoplasm: Ectoplasma
+      decay: Verval
+      malaise: Malaise
+      sepulchre: Grafkelder
+      delirium: Delirium
+      mourning: Rouw
+      trashpolka: Trash Polka
+    accentColor: Accentkleur
+    theme: Thema
+    toggleThemeSwatches: Themakleuren tonen of verbergen
+    accentColorPicker: Accentkleurkiezer
+    dragToMove: Sleep om te verplaatsen
+    accentLabel: "accent:"
+    accentNamed: "Accent: {name}"
+    closeAccentPicker: Accentkiezer sluiten
+    filmGrain: Filmkorrel
+    accents:
+      red: Rood
+      orange: Oranje
+      green: Groen
+      teal: Blauwgroen
+      blue: Blauw
+      purple: Paars
+      yellow: Geel
+      magenta: Magenta
+layouts:
+  menuLayout:
+    eggMessage: 82 tools. Nul abonnementen. Eén rancuneuze technicus.
+    clickMe: klik op mij
+    sourceOnGithub: Broncode op GitHub
+  base:
+    collapseMenu: Menu samenvouwen
+    homeLabel: Startpagina van KillerTools
+ui:
+  diffEditor:
+    originalLabel: ORIGINEEL
+    modifiedLabel: GEWIJZIGD
+    originalPlaceholder: Originele tekst...
+    modifiedPlaceholder: Gewijzigde tekst...
+  fileUpload:
+    defaultTitle: Sleep bestanden hierheen of klik om bestanden te kiezen
+    or: of
+    browseFiles: Bladeren
+  inputText:
+    defaultPlaceholder: Tekst invoeren
+  keyValueListItem:
+    yes: Ja
+    no: Nee
+    notAvailable: n.v.t.
+  modalValue:
+    copied: Gekopieerd!
+    copy: Kopiëren
+  select:
+    searchPlaceholder: Zoeken...
+    noResults: Geen resultaten gevonden
+    defaultPlaceholder: Kies een optie
+  table:
+    defaultDescription: Gegevenstabel
+  textCopyable:
+    copied: Gekopieerd!
+    copyToClipboard: Naar klembord kopiëren
+commandPalette:
+  searchAriaLabel: Zoeken
+  searchPlaceholder: Typ om een tool of opdracht te zoeken...
+pages:
+  setup:
+    lead: Eén installatieprogramma voor elke Killer-app, op Windows en Linux.
+    status: Kies je apps, druk op Installeren en werk ze op dezelfde manier bij.
+    filmAlt: Het venster van KillerSetup met meerdere apps aangevinkt
+    winIntro: Installeert een of meer Killer-apps, of allemaal in één keer. Werkt de apps bij die je al hebt. Haalt altijd de nieuwste release van elke app op.
+    winNeeds: Windows 11, of Windows 10 versie 1903 of nieuwer, 64-bits
+    winNotes: Haalt .NET 10 bij Microsoft op als een app dat nodig heeft. Vraagt het eerst voordat het een geopende app sluit. Laat draagbare kopieën met rust.
+    pickTitle: Kies je apps.
+    pickBody: Het laat zien wat je hebt en vinkt elke app aan waarvoor een update is.
+    whoTitle: Kies voor wie ze zijn.
+    whoBody: Nieuwe apps komen in jouw account, of bij iedereen op deze pc. Een update houdt het soort kopie dat je hebt. KillerMCP is altijd voor één account.
+    installTitle: Druk op Installeren.
+    installBody: Het haalt het installatieprogramma van elke app van GitHub en controleert de handtekening voordat het wordt uitgevoerd.
+    linuxIntro: Voor 64-bits Ubuntu 22.04, Debian 12, Fedora, openSUSE Leap 16 en nieuwer. Je hebt geen .NET nodig.
+    appImageFor: Zonder apt, dnf of zypper
+    otherSystem: KillerSetup draait alleen op Windows en Linux. Open deze pagina op een computer met een van beide om het te gebruiken.
+    likely: Waarschijnlijk voor jouw systeem
+    linuxNote: Een app zonder Linux-versie blijft grijs in de lijst staan. KillerMCP heeft geen AppImage en heeft dus apt, dnf of zypper nodig.
+    openBody: De .deb en .rpm voegen ook de ondertekende pakketbron van Killer Tools toe.
+    linuxPickTitle: Kies je apps en druk op Installeren.
+    linuxPickBody: apt, dnf of zypper installeert ze, en je systeem vraagt één keer om je wachtwoord.
+    updatesTitle: Laat je systeem ze bijwerken.
+    updatesBody: Na de .deb of .rpm worden KillerSetup en de apps samen met al het andere op je systeem bijgewerkt.
+    folderTitle: Installeer het bestand in een terminal, vanuit de map waarin je het hebt opgeslagen
+    appImageTitle: Start het bestand in een terminal, vanuit de map waarin je het hebt opgeslagen
+    appImageOpen: Maak het bestand uitvoerbaar en open het.
+    appImageInstall: Het installeert de apps als AppImages voor jouw account en controleert elke app aan de hand van de ondertekende release.
+    unsignedNote: Het .rpm-bestand zelf is niet ondertekend, dus zypper heeft --allow-unsigned-rpm nodig. De controlesom staat in de ondertekende lijst van de release, SHA256SUMS.txt.
+    sourceTitle: Voeg de pakketbron zelf toe
+    sourceBody: De .deb en .rpm doen dit voor je. Met deze opdrachten voeg je hem handmatig toe en installeer je KillerSetup.
+    cliTitle: Opdrachtregel
+    cliIntro: Installeert en werkt de apps bij vanuit een terminal of een script. Elke app krijgt één regel die zegt wat ermee is gebeurd. Een geopende app wordt nooit gesloten.
+    cliSome: De apps installeren die je noemt
+    cliAll: Elke app voor iedereen installeren, zonder vragen
+    cliUpdate: De apps bijwerken die je hebt
+    cliList: De apps weergeven
+    cliWindows: Voer ze uit in PowerShell, vanuit de map met KillerSetup.exe. Het kopieerpictogram voegt {'|'} Out-Host toe, waardoor PowerShell wacht tot het klaar is. KillerMCP is altijd voor één account, dus installeer het vanuit een gewone terminal.
+    cliLinux: Gebruik bij de AppImage de bestandsnaam daarvan in plaats van killersetup.
+    winHeading: Installeren op Windows
+    linuxHeading: Installeren op Linux
+    cliHeading: Gebruiken vanaf de opdrachtregel
+    cliOptions: Opties
+    cliQuiet: Vraagt nooit om toestemming. Wat die nodig zou hebben, mislukt en meldt dat.
+    cliEveryone: Installeert nieuwe apps voor iedereen op deze pc. Hiervoor is een als administrator geopende terminal nodig.
+    cliBody: KillerSetup opent met KillerPDF aangevinkt, of met elke app. Er wordt niets geïnstalleerd totdat je op Installeren drukt.
+    cliName: "De bestandsnaam werkt ook: KillerSetup-KillerPDF.exe vinkt KillerPDF aan en KillerSetup-All.exe vinkt elke app aan."
+    appsTitle: Wat het installeert
+    tagKillerMcp: Verbindt AI-agents met je Killer-apps via één lokale MCP-server
+  notFound:
+    noSuchFile: Bestand of map bestaat niet
+    exitCode: afsluitcode
+    backToHome: terug naar de startpagina
+  privacy:
+    heading: Privacybeleid
+    lastUpdated: "Laatst bijgewerkt: 4 april 2026"
+    overviewHeading: Overzicht
+    overviewIntro: Killer Tools
+    overviewBody: is een gratis verzameling IT-hulpprogramma's. Je privacy is belangrijk voor me, en dit beleid legt uit hoe er met je gegevens wordt omgegaan.
+    dataCollectionHeading: Gegevensverzameling
+    dataCollectionBody: Killer Tools verzamelt, bewaart en verzendt geen persoonsgegevens. Alle verwerking door de tools gebeurt volledig in je browser. Gegevens die je in een tool invoert, worden niet naar een server gestuurd.
+    cookiesHeading: Cookies
+    cookiesBody: Deze site gebruikt geen cookies om je te volgen. Je themavoorkeuren en instellingen worden lokaal in je browser bewaard en nooit verzonden.
+    analyticsHeading: Statistieken
+    analyticsIntro: Deze site gebruikt
+    analyticsBody: een op privacy gerichte statistiektool, om algemene gebruikspatronen te begrijpen, zoals paginaweergaven en verwijzende bronnen. Umami gebruikt geen cookies, volgt gebruikers niet over verschillende sites en verzamelt geen persoonlijk identificeerbare informatie. Alle gegevens zijn samengevoegd en anoniem.
+    thirdPartyHeading: Diensten van derden
+    thirdPartyBody: Sommige tools kunnen linken naar externe bronnen of documentatie. Ik ben niet verantwoordelijk voor het privacybeleid van die externe sites.
+    androidAppHeading: Android-app
+    androidAppBody: De Android-app van Killer Tools is een schil om de webapplicatie. De app vraagt en gebruikt geen machtigingen op het apparaat behalve gewone internettoegang. Er worden geen apparaatgegevens verzameld of verzonden.
+    contactHeading: Contact
+    contactBody: Heb je vragen over dit privacybeleid, dan kun je me bereiken via
+  androidApp:
+    heroAlt: Killer Tools voor Android, IT-hulpprogramma's voor technici in het veld
+    robotAttribution: De Android-robot is gereproduceerd of aangepast op basis van werk dat door Google is gemaakt en gedeeld, en wordt gebruikt volgens de voorwaarden van de Creative Commons 3.0 Attribution License.
+    heading: Killer Tools voor Android
+    introBody1: "De hele gereedschapskist van killertools.net als Android-app: elke tool, de Killer Scripts-bibliotheek en al je favorieten, één tik vanaf je startscherm."
+    introBody2: Dezelfde regels als op de site. Wat je typt blijft op je apparaat, behalve bij de paar tools die iets aan een externe dienst moeten vragen. Als het je in het veld een ticketronde bespaart, heeft het zijn werk gedaan.
+    betaStatusPrefix: De app zit momenteel in
+    betaStatusStrong: gesloten bèta op Google Play
+    betaStatusSuffix: ", en daar kom jij in beeld."
+    joinBetaHeading: Doe mee met de bèta
+    joinBetaIntroPrefix: Google vereist
+    joinBetaIntroStrong: 12 testers die de app 14 dagen aaneengesloten geïnstalleerd hebben
+    joinBetaIntroSuffix: "voordat een app van een onafhankelijke ontwikkelaar openbaar mag worden. Drie stappen, ongeveer twee minuten, en je bent een van de twaalf:"
+    step1LinkText: Word lid van de testersgroep
+    step1Suffix: op Google Groups (klik op "Join group").
+    step2LinkText: Word tester
+    step2Suffix: op de aanmeldpagina voor testers van Google Play.
+    step3LinkText: Installeer de app
+    step3Suffix: via Google Play en laat hem twee weken geïnstalleerd staan.
+    sameAccountStrong: Gebruik voor alle drie de stappen hetzelfde Google-account
+    sameAccountSuffix: ' - de aanmeldpagina zegt "not available for this account" als je de groep overslaat of van account wisselt.'
+    feedbackPrefix: "Iets kapot of mis je iets? Laat het me weten:"
+  home:
+    sortPopular: Populair
+    sortAZ: A tot Z
+    sortZA: Z tot A
+  about:
+    heading: Over Killer Tools
+    intro: Technici in het veld hebben geen tijd voor ballast. Elke tool hier bestaat omdat ik hem op het werk nodig had. Ze openen allemaal in je browser, klaar voor gebruik.
+    originPrefix: Ik bouw nu tools in het interne AI-engineeringteam van een MSP, na zes jaar full-stackontwikkeling en acht jaar als technicus in het veld bij verschillende bedrijven. KillerTools.net begon als een fork van het uitstekende
+    originMid: project van
+    originSuffix: en groeide uit tot iets dat gebouwd is voor het soort werk dat ik echt doe. Ik heb het gemaakt om midden in een ticket groepsbeleidsinstellingen op te zoeken, het subnet van een klant uit te rekenen en poorten na te slaan zonder de browser te verlaten.
+    scriptsLibrary: De Killer Scripts-bibliotheek dekt de klussen die in elke ticketronde terugkomen. Elk script draait in PS 5.1, PS 7 en Kaseya LiveConnect, zonder afhankelijkheden.
+    privacyBody: Wat je typt blijft in je browser, behalve bij de paar tools die iets aan een externe dienst moeten vragen, zoals het zoeken naar CVE's, domeinen en GIF's. De site telt paginaweergaven met Umami en Cloudflare Web Analytics, die geen cookies gebruiken en niets verzamelen dat jou identificeert. De site dwingt een streng Content Security Policy af om aanvallen via de afhankelijkheidsketen te blokkeren. Mocht er ooit een gecompromitteerd npm-pakket in de bundel belanden, dan kan het niet naar huis bellen met wat je hebt geplakt.
+    maintainedByPrefix: Gebouwd en onderhouden door
+    maintainedByMid: Als dit je tijd bespaart op het werk, wordt
+    buyMeCoffee: een koffie voor me
+    maintainedBySuffix: gewaardeerd, maar nooit verwacht.
+    missingToolHeading: Mis je een tool? Een bug gevonden?
+    issuesPrefix: Dien een verzoek voor een nieuwe functie of een bugmelding in via de
+    issuesLinkText: issues
+    issuesSuffix: op GitHub. Ik lees ze.
+    alsoTryHeading: Probeer ook...
+    tagKillerScan: Opensource netwerkscanner voor Windows en Linux
+    tagKillerPdf: Opensource PDF-editor voor Windows, Linux en Android
+    tagKillerShell: Opensource Windows-shell voor powerusers
+    tagKillerNotes: Opensource versleuteld kladblok voor Windows, Linux en Android
+    tagKillendar: Opensource versleutelde agenda voor Windows, Linux en Android
+    tagKillerBench: Opensource werkbank voor diagnose en reparatie, voor Windows en Linux
+    tagKillerShot: Opensource versleuteld schermafbeeldingenalbum en virtuele camera voor Windows en Linux
+    linksHeading: Links
+    linkLabelSite: Site
+    linkLabelSource: Broncode
+    linkLabelIssues: Issues
+    reportBug: Een bug melden
+    requestFeature: Een functie aanvragen
+    linkLabelSupport: Steun
+    linkLabelBuiltOn: Gebouwd op
+    itToolsFork: IT-Tools (fork)
+  mcp:
+    tabs:
+      install: Installeren
+      tools: Wat het kan
+      privacy: Veiligheid en grenzen
+      architecture: Hoe het werkt
+    limitsTitle: Huidige beperkingen
+    find:
+      title: Hoe je agent tools vindt
+      body: Je agent begint met een korte lijst tools. Daarmee zoekt hij de andere, laadt hij de groepen die hij nodig heeft of voert hij een tool direct uit. Wil je alle tools vanaf het begin in de lijst, stel dan {env} in voor KillerMCP.
+    copy:
+      copying: Kopiëren...
+      copied: "{label} gekopieerd"
+      failed: "Kopiëren is mislukt. Kopieer in plaats daarvan dit: {value}"
+      popups: Server-URL gekopieerd. Sta pop-ups toe om Claude te openen.
+    labels:
+      serverUrl: Server-URL
+      codex: Codex-opdracht
+      claudeCode: Claude Code-opdracht
+    description: KillerMCP verbindt AI-agents met de hulpprogramma's van KillerTools en ondersteunde Killer-apps. Kies de gehoste Cloudflare-server of installeer het op Windows of Linux.
+    github: KillerMCP op GitHub
+    eyebrow:
+      agents: ÉÉN NAAM / TWEE MANIEREN OM TE VERBINDEN
+      oneInstaller: GEÏNSTALLEERD OP WINDOWS
+      hosted: GEHOST OP CLOUDFLARE
+      after: NA HET VERBINDEN
+    lead: Geef je agent nuttige KillerTools-opdrachten. Verbind met de openbare Cloudflare-server voor webveilige hulpprogramma's, of installeer KillerMCP op Windows of Linux voor lokale tools en ondersteunde Killer-apps.
+    status: Kies de verbinding die past bij de gegevens en apps die je wilt gebruiken.
+    install: Installeren
+    intro: Het installatieprogramma voor Windows geeft je agent één lokale verbinding voor alle {installedTools} hulpprogramma's van KillerTools en de opdrachten die ondersteunde, op deze computer geïnstalleerde Killer-apps aanbieden. Welke app-opdrachten er zijn, hangt af van de versie en beschikbaarheid van de app. Je hebt geen aparte Node of broncode-checkout nodig.
+    download: Downloaden voor Windows
+    meta:
+      version: Versie {version}
+      signed: Digitaal ondertekend
+      hosted: Gehost op GitHub Releases
+    steps:
+      s1Title: Download KillerMCP Setup en voer het uit.
+      s1Body: Setup controleert of de .NET 10-runtime aanwezig is en opent de downloadpagina van Microsoft als die ontbreekt. Het installatieprogramma is ondertekend door Open Source Developer Stephen Riley en gepubliceerd via GitHub Releases.
+      s2Title: Laat setup je agent verbinden.
+      s2Body: Het installeert de gedeelde runtime en registreert KillerMCP bij Codex, Claude Code, Claude Desktop, Cursor, GitHub Copilot, Gemini CLI, Antigravity en Windsurf als die worden gevonden.
+      s3Title: Open een nieuwe chat met je agent en stel je vraag.
+      s3Body: KillerMCP ontdekt via één verbinding de beschikbare KillerTools en de opdrachten van geïnstalleerde apps.
+    setup:
+      get: KillerSetup downloaden
+      for: Voor Windows, met KillerMCP geselecteerd
+      only: Alleen KillerMCP, zonder KillerSetup
+      winTitle: Download KillerSetup en druk op Installeren.
+      winBody: Het controleert de handtekening van elke download en haalt .NET 10 bij Microsoft op als het ontbreekt.
+      linuxIntro: KillerSetup installeert KillerMCP uit de repository van Killer Tools. Kies het pakket voor jouw distributie.
+      openTitle: Installeer KillerSetup en open het.
+      openBody: Het voegt de ondertekende repository van Killer Tools toe, zodat je systeem KillerMCP bijgewerkt houdt.
+      pickTitle: Kies KillerMCP en druk op Installeren.
+      pickBody: KillerSetup verbindt het met de AI-apps in jouw account.
+    hostedTitle: Verbinden zonder te installeren
+    hostedBody: De openbare Cloudflare-server biedt {hostedTools} webveilige hulpprogramma's van KillerTools via een HTTP-verbinding. Hij kan je bestanden en geïnstalleerde Killer-apps niet zien. Voor de andere {installedOnly} hulpprogramma's in KillerMCP en elke opdracht van desktop-apps heb je een geïnstalleerde KillerMCP nodig.
+    actions:
+      cursor: Toevoegen aan Cursor
+      vscode: Toevoegen aan VS Code
+      claude: URL kopiëren en Claude openen
+      codex: Setupopdracht voor Codex kopiëren
+      claudeCode: Setupopdracht voor Claude Code kopiëren
+      copyUrl: URL kopiëren
+      copyCommand: Opdracht kopiëren
+    otherClient: Gebruik je een andere MCP-client? Kopieer de server-URL.
+    shortest: "De kortste bruikbare prompt is {prompt}. Bijvoorbeeld: {example}."
+    infer: Je agent kan uit de taak en de beschikbare context afleiden welke tool van KillerTools of een Killer-app past. Gebruik {a}, {b}, {c} of een andere appnaam alleen als je het doel expliciet wilt maken. Je hebt geen onderstrepingstekens, naam van een bewerking of slash-opdracht nodig.
+    worker:
+      title: Hoe de Cloudflare Worker werkt
+      p1: Het openbare eindpunt is een opensource MCP-server met streamable HTTP, die los van de website draait. Je MCP-client stuurt een toolnaam en begrensde argumenten naar {url}. De Worker valideert het verzoek, voert het gekozen hulpprogramma uit en geeft het resultaat terug.
+      p2: De meeste berekeningen en conversies draaien direct in de Worker. DNS-query's gebruiken Cloudflare DNS over HTTPS. Domeinregistratie volgt de RDAP-directory van IANA. Zoekopdrachten naar CVE's, GIF's en in de catalogus gaan naar hun openbare aanbieders en kunnen mislukken als die niet beschikbaar zijn of het aantal verzoeken beperken.
+    examples:
+      title: Probeer eens te vragen
+      intro: Begin met {killer} en beschrijf het resultaat dat je wilt. De naam van de app of tool is optioneel als de taak duidelijk is.
+      e1: zoek het domein thekiller.net op
+      e2: bereken 192.168.10.0/24
+      e3: zoek Windows-gebeurtenis 4625 op
+      e4: onderzoek CVE-2025-53770
+      e5: ontleed deze e-mailheaders
+      e6: stel een PowerShell-opdracht samen die gestopte services weergeeft
+      e7: converteer deze JSON naar CSV
+      e8: vergelijk deze twee JSON-documenten
+      e9: genereer een SPF-record voor example.com
+      e10: decodeer deze Base64-tekst
+      e11: identificeer deze M365-SKU
+      e12: bereken een belichting van 30 seconden met dit ND-filter
+    apps:
+      title: Integraties met Killer-apps
+      intro: Deze voorbeelden gebruiken een geïnstalleerde KillerMCP en de ondersteunde Killer-app op je computer. Vraag het in gewone taal; je agent kiest de beschikbare opdracht.
+      killendarNote: Killendar moet geopend en ontgrendeld zijn om de agenda te lezen of een afspraak te maken.
+      shortcut: Je kunt elk van deze prompts met {killer} beginnen in plaats van met de appnaam. Noem de app alleen als je die expliciet wilt aanwijzen.
+      pdf1: killerpdf voeg deze PDF's in deze volgorde samen
+      pdf2: killerpdf zoek in deze PDF naar het factuurnummer
+      pdf3: killer voeg een doorzoekbare OCR-laag toe aan deze PDF
+      pdf4: killer maak een PDF van deze KillerNotes-notitie
+      notes1: killernotes zoek mijn notities over het kantoornetwerk
+      notes2: killernotes maak een notitie met deze samenvatting van de vergadering
+      notes3: killer geef mijn notities met het label projects weer
+      notes4: killer sla dit KillerScan-rapport op als notitie
+      scan1: killerscan toon de gegevens van mijn lokale netwerk
+      scan2: killerscan scan 192.168.1.0/24 op apparaten
+      scan3: killer ping example.com en toon het pakketverlies
+      scan4: killer maak een PDF-rapport van deze netwerkscan
+      shell1: killershell geef de services weer die op deze computer draaien
+      shell2: killershell zoek in C:\Docs naar bestanden met de naam invoice
+      shell3: killer toon de nieuwste vermeldingen in het toepassingslogboek
+      shell4: killer sla deze maplijst op als PDF
+      calendar1: killendar toon mijn afspraken voor morgen
+      calendar2: killendar maak morgen om 9 uur een afspraak met de naam Morning standup
+      calendar3: killer toon mijn agenda voor de komende zeven dagen
+      calendar4: killer sla de agenda van volgende week op als notitie
+      bench1: killerbench zoek Windows-foutcode 5 op
+      bench2: killerbench controleer de toestand van deze computer zonder iets te wijzigen
+      bench3: killerbench voer een diagnostische scan uit die alleen leest
+      bench4: killerbench toon het resultaat van mijn diagnoseopdracht
+      shot1: killershot geef mijn beeldschermen weer
+      shot2: killershot maak een schermafbeelding van mijn huidige beeldscherm
+      shot3: killershot toon mijn recente opnamen
+      shot4: killershot lees de tekst in deze afbeelding
+    linux:
+      eyebrow: GEÏNSTALLEERD OP LINUX
+      title: "{km} op Linux"
+      intro: Kies het pakket voor jouw distributie. De .deb en .rpm installeren in /opt/KillerMCP, en de .tar.gz is één map die draait waar je hem uitpakt. Alle drie bevatten hun eigen .NET-runtime.
+      deb: Downloaden voor Ubuntu en Debian (.deb)
+      rpm: Downloaden voor Fedora en openSUSE (.rpm)
+      tar: Downloaden voor elke distributie (.tar.gz)
+      s1Title: Installeer het pakket.
+      s1Body: Voer de opdracht voor jouw pakket uit. Die voegt de opdrachten killermcp en killermcp-configure toe. Pak de .tar.gz uit en start KillerMCP vanuit die map.
+      s2Title: Verbind je agent.
+      s2Body: Voer killermcp-configure register uit vanuit je eigen account, zonder sudo. Voer killermcp-configure unregister uit voordat je het pakket verwijdert.
+      s3Title: Open een nieuwe chat met je agent en stel je vraag.
+      s3Body: KillerMCP vindt via één verbinding de hulpprogramma's van KillerTools en de Killer-apps die onder /opt zijn geïnstalleerd.
+      limits: De hulpprogramma's van KillerTools en de bestandstools werken op Linux, net als de Killer-apps met een Linux-opdrachtregel, zoals KillerPDF 2.0, KillerScan, Killendar, KillerNotes 2.0 en KillerShot 2.0.1. KillerShell is een Windows-app, en KillerMCP werkt tot nu toe alleen op Windows met KillerBench. PDF's maken van rapporten en webpagina's en PDF's ondertekenen kan nog niet op Linux.
+    twice:
+      title: Waarom {km} twee keer draait
+      body: Claude Desktop start elke lokale MCP-server twee keer. De ene kopie bedient de eigen chats van de app, de andere bedient Claude-sessies die deze computer op afstand gebruiken. Twee KillerMCP.exe-processen onder Claude in Taakbeheer is dus normaal. KillerMCP is niet twee keer geïnstalleerd en er hoeft niets te worden gerepareerd.
+    can:
+      title: Wat kan het?
+      intro: "Vraag het in gewone taal. Je agent ontdekt de beschikbare tools en hun invoer en roept aan wat hij nodig heeft. Hij kan bijvoorbeeld:"
+      i1: IPv4-subnetten berekenen, adresbereiken uitschrijven, IPv6-ULA-prefixen genereren en MAC-leveranciers opzoeken.
+      i2: DNS-records en domeinregistratie controleren, CVE's zoeken en poorten en protocollen herkennen.
+      i3: E-mailheaders ontleden, SPF- of DMARC-records genereren en Exchange-NDR-berichten opzoeken.
+      i4: Windows-foutcodes en gebeurtenis-ID's, groepsbeleidsinstellingen en M365-licentie-SKU's vinden.
+      i5: PowerShell-cmdlets zoeken en opdrachten samenstellen die je controleert voordat je ze uitvoert.
+      i6: JSON en XML opmaken, JSON naar CSV converteren of omzetten tussen JSON, YAML en TOML, Base64 decoderen, documenten vergelijken en reguliere expressies testen.
+      i7: QR-codes, UUID's, metatags en placeholders genereren, of berekeningen voor belichting en film doorlopen.
+      i8: Hoofdlettergebruik, datums, tijden, temperaturen, kleuren, talstelsels, Romeinse cijfers, binaire tekst, NAVO-spelling en telefoonnotaties omzetten.
+      i9: SQL, YAML, TOML, Markdown, HTML-entiteiten en gestructureerde gegevens opmaken, of percentages, cron-schema's en chmod-waarden berekenen.
+      i10: Emoji's, GIF's, KillerScripts en Killer-modules zoeken, of URL's, user-agents, HTTP-statuscodes en tekststatistieken bekijken.
+    cov:
+      title: Welke verbinding doet wat?
+      hostedTitle: Cloudflare-server
+      hostedBody: "{hostedTools} webveilige hulpprogramma's met {hostedOperations} bewerkingen. Draait op afstand via HTTP en hoeft niet geïnstalleerd te worden. Heeft geen toegang tot lokale apps of bestanden."
+      installedTitle: Installatie op Windows en Linux
+      installedBody: Alle {installedTools} hulpprogramma's van KillerTools met {installedOperations} bewerkingen op Windows, plus opdrachten van ondersteunde geïnstalleerde Killer-apps. Linux heeft dezelfde verbinding, op een paar tools na. Draait als lokale MCP-verbinding.
+      browserTitle: Hulppagina's in de browser
+      browserBody: Tools voor camera, apparaat, editor en handtekening openen een privépagina op localhost.
+    data:
+      title: Privacy
+      local: KillerMCP draait op je computer en gaat alleen online om op updates te controleren of wanneer een tool dat nodig heeft.
+      client: Je AI-client ziet wat elke tool ontvangt en teruggeeft, en kan dat naar zijn provider sturen. KillerMCP verhindert dat agents SSH-sleutels, browserprofielen, opgeslagen Windows-wachtwoorden en .env-bestanden lezen.
+      online: Updates en de KillerScripts-lijst komen van GitHub. Domeinopvragingen gaan naar Cloudflare, IANA en de registry van het domein. Zoekopdrachten naar CVE's en GIF's lopen via de servers van KillerTools. PDF-tijdstempels gaan naar een tijdstempelserver. KillerScan neemt contact op met de hosts die je scant, en de snelheidstest gebruikt een eigen server.
+      log: Een logboek op je computer legt van elke tool de naam, het resultaat (gelukt of niet) en het tijdstip vast, nooit de invoer of de uitkomsten.
+      p2: De optionele gehoste verbinding stuurt de invoer van tools naar de Cloudflare Worker van KillerTools. Er is geen aanmelding, de inhoud van verzoeken is beperkt tot 64 KiB, er gelden begrensde schema's en elk verbindend IP-adres heeft een limiet op het aantal verzoeken. Stuur geen wachtwoorden, privébestanden, tokens of klantgegevens via de gehoste verbinding.
+      policy: Lees het volledige privacybeleid
+    oss:
+      title: Opensource en huidige beperkingen
+      p1: De {kt} bevat de openbare Worker, de lokale KillerTools-bundel, de toewijzing van bewerkingen, validatieschema's en dekkingscontroles. De {km} bevat de gedeelde lokale host, de adapters voor desktop-apps, het installatieprogramma en integratiecontroles.
+      ktLink: broncode van KillerTools
+      kmLink: broncode van KillerMCP
+      p2: De resultaten van externe opvragingen hangen af van hun bronnen. Lokale tools ontvangen alleen paden of waarden die in een toolaanroep zijn meegegeven. Een Base64-bestand decoderen maakt een nieuw bestand en weigert een bestaand bestand te overschrijven. Voor camera-opnamen zijn nog een handmatige browsermachtiging en hardwareverificatie nodig. Het huidige installatieprogramma van KillerMCP is ondertekend, voorzien van een tijdstempel en gepubliceerd via GitHub Releases.

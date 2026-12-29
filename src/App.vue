@@ -108,13 +108,15 @@ const scriptRanges = {
   arabic: 'U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF',
   hebrew: 'U+0590-05FF, U+FB1D-FB4F',
   devanagari: 'U+0900-097F, U+A8E0-A8FF, U+1CD0-1CFF',
+  thai: 'U+0E00-0E7F',
 };
 const scriptFaces = {
   arabic: ['Segoe UI', 'SegoeUI', 'Noto Sans Arabic', 'Noto Naskh Arabic', 'Tahoma'],
   hebrew: ['Segoe UI', 'SegoeUI', 'Noto Sans Hebrew', 'Arial'],
   devanagari: ['Nirmala UI', 'NirmalaUI', 'Noto Sans Devanagari', 'Mangal'],
+  thai: ['Leelawadee UI', 'LeelawadeeUI', 'Noto Sans Thai', 'Thonburi', 'Tahoma'],
 };
-const scriptByLocale: Record<string, keyof typeof scriptRanges> = { ar: 'arabic', fa: 'arabic', ur: 'arabic', he: 'hebrew', hi: 'devanagari' };
+const scriptByLocale: Record<string, keyof typeof scriptRanges> = { ar: 'arabic', fa: 'arabic', ur: 'arabic', he: 'hebrew', hi: 'devanagari', th: 'thai' };
 const monoFamilies = ['Cascadia Code', 'Cascadia Mono', 'Fira Code'];
 function scriptMonoCss(script: keyof typeof scriptRanges) {
   const local = (names: string[]) => names.map(n => `local('${n}')`).join(', ');
@@ -287,29 +289,30 @@ html.dark body {
   --kt-font-ui: var(--kt-font-killer);           /* small chrome such as the titlebar KillerMCP button */
 }
 
-/* Arabic, Hebrew, Persian, Urdu and Hindi, as on the landing pages. The brand
+/* Arabic, Hebrew, Persian, Urdu, Hindi and Thai, as on the landing pages. The brand
    faces carry Latin only, and their Courier New fallback has Arabic and Hebrew
    letters, so without this those scripts come out in monospace. Each stack keeps
    the brand face first for any Latin in a string, then a proper face for the
-   script. Hindi needs no mirroring, only a Devanagari face ahead of the fallback. */
+   script. Hindi and Thai need no mirroring, only a face of their own ahead of the fallback. */
 html:lang(ar), html:lang(fa), html:lang(ur) {
   --kt-script: 'Segoe UI', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
 }
 html:lang(he) { --kt-script: 'Segoe UI', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, sans-serif; }
 html:lang(hi) { --kt-script: 'Nirmala UI', 'Noto Sans Devanagari', 'Kohinoor Devanagari', Mangal, sans-serif; }
-html:lang(ar), html:lang(fa), html:lang(ur), html:lang(he), html:lang(hi) {
+html:lang(th) { --kt-script: 'Leelawadee UI', 'Noto Sans Thai', Thonburi, Tahoma, sans-serif; }
+html:lang(ar), html:lang(fa), html:lang(ur), html:lang(he), html:lang(hi), html:lang(th) {
   --kt-font-killer: 'KtKiller', var(--kt-script);
   --kt-font-wordmark: 'KtPunk', 'KtKiller', var(--kt-script);
   --kt-font-accent: 'KtAccent', 'KtKiller', var(--kt-script);
 }
-html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(he) body, html:lang(hi) body {
+html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(he) body, html:lang(hi) body, html:lang(th) body {
   font-family: var(--kt-script);
 }
-/* Arabic-script and Devanagari marks sit above and below the Latin line box. */
-html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(hi) body { line-height: 1.75; }
-/* Letter-spacing pulls joined Arabic letters apart and breaks Devanagari
-   clusters, so those scripts set it to normal everywhere. */
-:is(html:lang(ar), html:lang(fa), html:lang(ur), html:lang(hi)) body * {
+/* Arabic-script, Devanagari and Thai marks sit above and below the Latin line box. */
+html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(hi) body, html:lang(th) body { line-height: 1.75; }
+/* Letter-spacing pulls joined Arabic letters apart, breaks Devanagari clusters
+   and moves Thai marks off their letters, so those scripts set it to normal everywhere. */
+:is(html:lang(ar), html:lang(fa), html:lang(ur), html:lang(hi), html:lang(th)) body * {
   letter-spacing: normal !important;
 }
 /* Right to left: App.vue sets dir="rtl" on <html>, and flex and grid rows mirror

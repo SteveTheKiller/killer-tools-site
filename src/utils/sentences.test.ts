@@ -20,6 +20,10 @@ describe('sentences', () => {
     expect(sentences('更新你已有的应用。不会动便携版。', 'zh')).toEqual(['更新你已有的应用。', '不会动便携版。']);
   });
 
+  it('splits Thai at its periods and leaves them out, as Thai writes none', () => {
+    expect(sentences('ติดตั้งแอปให้คุณ. ใช้ .NET 10 ได้. --quiet ไม่ถามอะไร. ใช้กับ KillerSetup.', 'th')).toEqual(['ติดตั้งแอปให้คุณ', 'ใช้ .NET 10 ได้', '--quiet ไม่ถามอะไร', 'ใช้กับ KillerSetup']);
+  });
+
   it.each(languages)('gives the setup page the same lines in %s', (language) => {
     const texts = setupTexts(language);
     for (const key of ['winIntro', 'winNotes', 'whoBody', 'linuxIntro', 'linuxNote', 'unsignedNote', 'sourceBody', 'cliIntro', 'cliWindows', 'cliQuiet', 'cliEveryone', 'cliBody']) {

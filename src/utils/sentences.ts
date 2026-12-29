@@ -20,6 +20,7 @@ export function sentences(text: string, language: string): string[] {
     .replace(/([.।۔。]\s*)(\u200E?)\n/g, '$1\n$2')
     .replace(/([.।۔]\s|。)(?=\u200E?(?:--|\.\p{L}|\d))/gu, '$1\n')
     .split('\n')
-    .map(part => part.trim())
+    // Thai ends its sentences with a space. The period in the text only says where to split.
+    .map(part => language === 'th' ? part.trim().replace(/\.$/, '') : part.trim())
     .filter(Boolean);
 }

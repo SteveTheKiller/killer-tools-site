@@ -100,7 +100,8 @@ All notable changes to this project will be documented in this file. See [standa
 - Updated the KillerMCP page in all 20 languages and added 19 translated directory descriptions distinguishing the hosted and installed connections.
 - Completed Vietnamese coverage for current tool categories and descriptions. (Thanks @vuanhvu11982)
 - Filled the strings the older languages were missing: page titles and descriptions, theme names, the KillerMCP example prompts and the newer app cards.
-- Added Arabic, Hebrew, Persian, Urdu, Hindi and Indonesian, bringing the site to 28 languages across pages, tool reference catalogs, the language menu and the KillerMCP directory descriptions.
+- Added Dutch and Thai, bringing the site to 30 languages.
+- Added Arabic, Hebrew, Persian, Urdu, Hindi and Indonesian across pages, tool reference catalogs, the language menu and the KillerMCP directory descriptions.
 - Arabic, Hebrew, Persian and Urdu read right to left. The sidebar, top bar, footer, menus and form controls mirror, dropdowns open under their buttons, and the KillerMCP name still reads left to right.
 - Arabic, Hebrew and Hindi text uses a proper face for its script instead of the stretched terminal monospace, while Latin words keep the terminal font.
 - The language menu uses the app landing pages' flags, so Portuguese shows Brazil to match its pt-BR text, and the Korean, Norwegian, Swedish, Slovenian and Vietnamese flags are redrawn to match.
