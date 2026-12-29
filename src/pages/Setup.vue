@@ -284,18 +284,18 @@ useHead({
 </template>
 
 <style scoped>
-.setup-page { width: min(100%, 1124px); margin: 0 auto; padding: 24px 0 40px; font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+.setup-page { width: 100%; padding: 12px 16px 24px; font-family: monospace; }
 .setup-page a { color: var(--kt-accent); }
-.setup-heading { display: flex; align-items: center; gap: .16em; margin-top: -6px; font-size: 42px; direction: ltr; }
-.setup-mark { flex: none; width: 1.62em; height: 1.62em; object-fit: contain; }
-/* The art has empty room under the ink, which the margin takes back. */
+.setup-heading { display: flex; align-items: center; gap: .16em; font-size: 23px; direction: ltr; }
+.setup-mark { flex: none; width: 1.75em; height: 1.75em; object-fit: contain; }
+/* The name is as tall as a tool page's title. The art has empty room under the ink, which the margin takes back. */
 h1 { flex: 0 1 7.6em; min-width: 0; margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
 h1 img { width: 100%; height: auto; }
 h1 .on-light, html:not(.dark) h1 .on-dark { display: none; }
 html:not(.dark) h1 .on-light { display: inline; }
 /* The name reads left to right everywhere, and stands on the side where the words start. */
 :global(html[dir='rtl'] .setup-heading) { justify-content: flex-end; }
-h2 { margin: 0 0 8px; color: var(--kt-accent); font-family: var(--kt-font-page-title); font-size: 24px; font-weight: normal; line-height: 1.2; }
+h2 { margin: 0 0 8px; color: var(--kt-accent); font-family: var(--kt-font-page-title); font-size: 22px; font-weight: normal; line-height: 1.2; }
 h3 { margin: 18px 0 6px; color: var(--kt-text, #fff); font-size: 13px; font-weight: 700; }
 html:not(.dark) h3 { color: var(--kt-text, #111); }
 .setup-two p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, .85); }
@@ -305,7 +305,7 @@ html:not(.dark) .setup-two p { color: rgba(0, 0, 0, .82); }
 /* The font joins two dashes into one sign. Here each is shown as it has to be typed. */
 .setup-exact { font-variant-ligatures: no-contextual; }
 
-.setup-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); }
+.setup-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); }
 .setup-two > section { min-width: 0; scroll-margin-top: 12px; }
 .setup-two > section > :last-child { margin-bottom: 0; }
 .setup-steps { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: step; }
@@ -345,8 +345,7 @@ html:not(.dark) .setup-switch label:hover, html:not(.dark) .setup-switch label:h
   .setup-two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 @media (max-width: 720px) {
-  .setup-heading { font-size: clamp(28px, 8.4vw, 42px); }
-  .setup-page { padding: 14px 0 32px; }
+  .setup-page { padding: 12px 0 32px; }
   .setup-switch label { padding-block: 8px; }
   .setup-files { flex-direction: column; align-items: flex-start; }
 }
