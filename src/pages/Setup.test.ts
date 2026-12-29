@@ -5,6 +5,7 @@ import { createI18n } from 'vue-i18n';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import { parse } from 'yaml';
 import { sentences } from '@/utils/sentences';
+import { setupForLinux } from '@/utils/setupForLinux';
 import Setup from './Setup.vue';
 
 vi.mock('@unhead/vue', () => ({ useHead: () => {} }));
@@ -16,6 +17,7 @@ vi.mock('/brand/killersetup-icon.png?v=2e20b531', () => ({ default: '' }));
 vi.mock('/brand/killersetup-wordmark-dark.png', () => ({ default: '' }));
 vi.mock('/brand/killersetup-wordmark-light.png', () => ({ default: '' }));
 vi.mock('/brand/mcp.png?v=c11f3506', () => ({ default: '' }));
+vi.mock('/brand/killersetup.png?v=71e9955f', () => ({ default: '' }));
 
 const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
 const FEDORA = 'Mozilla/5.0 (X11; Fedora; Linux x86_64; rv:150.0) Gecko/20100101 Firefox/150.0';
@@ -82,8 +84,12 @@ describe('setup page', () => {
   });
 
   it('offers the other system as a link', async () => {
-    expect((await open('/setup')).find('.page-other a').attributes('href')).toBe('/setup#linux');
-    expect((await open('/setup', LINUX)).find('.page-other a').attributes('href')).toBe('https://killertools.net/setup/download#windows');
+    expect((await open('/setup')).find('.page-other').attributes('href')).toBe('/setup#linux');
+    expect((await open('/setup', LINUX)).find('.page-other').attributes('href')).toBe('https://killertools.net/setup/download#windows');
+  });
+
+  it('names the Linux button in every language', () => {
+    expect(Object.keys(setupForLinux).sort()).toEqual(readdirSync('locales').filter(file => file.endsWith('.yml')).map(file => file.slice(0, -4)).sort());
   });
 
   // The three facts are sentences taken from longer texts by their place, so every language needs the same sentences.

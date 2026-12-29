@@ -8,6 +8,8 @@ import TextLines from '@/components/TextLines.vue';
 import { useHashScroll } from '@/composable/hashScroll';
 import { linuxOf } from '@/utils/linuxSystem';
 import { sentences } from '@/utils/sentences';
+import { windowsLine } from '@/utils/setupFile';
+import { setupForLinux } from '@/utils/setupForLinux';
 
 const { t, locale } = useI18n();
 const route = useRoute();
@@ -30,6 +32,7 @@ const onLinux = ['linux', 'ubuntu', 'debian', 'fedora', 'opensuse'].includes(sys
 
 // These forward to the newest file (public/setup/download). They are full addresses, so the Android app opens them in a browser.
 const downloadUrl = 'https://killertools.net/setup/download';
+const arrow = 'M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z';
 
 // The ids are in people's links: /setup/deb opens this page at #deb.
 const linuxFiles = [
@@ -181,51 +184,40 @@ useHead({
 
 <template>
   <main class="setup-page">
-    <PageTop id="windows" icons-under="words">
-      <div class="setup-heading">
-        <img class="setup-mark" src="/brand/killersetup-icon.png?v=2e20b531" alt="" width="256" height="256">
-        <h1>
-          <img class="on-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup" width="1099" height="260">
-          <img class="on-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup" width="1099" height="260">
-        </h1>
-      </div>
-      <p class="page-line">
+    <PageTop id="windows" :download="`${downloadUrl}#${onLinux ? linuxFile.id : 'windows'}`" :download-line="onLinux ? linuxFile.name : windowsLine" :facts="facts" class="setup-top">
+      <template #name>
+        <div class="setup-heading">
+          <img class="setup-mark" src="/brand/killersetup-icon.png?v=2e20b531" alt="" width="256" height="256">
+          <h1>
+            <img class="on-dark" src="/brand/killersetup-wordmark-dark.png" alt="KillerSetup" width="1099" height="260">
+            <img class="on-light" src="/brand/killersetup-wordmark-light.png" alt="KillerSetup" width="1099" height="260">
+          </h1>
+        </div>
+      </template>
+      <p>
         {{ text('pages.setup.lead') }}
       </p>
-      <p v-if="system === 'other'" class="setup-other">
+      <p v-if="system === 'other'">
         {{ text('pages.setup.otherSystem') }}
       </p>
-      <a class="page-get setup-download mcp-download" :href="`${downloadUrl}#${onLinux ? linuxFile.id : 'windows'}`">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="onLinux ? 'M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM4 18h16v2H4v-2z' : 'M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z'" /></svg>
-        <span>{{ t('pages.mcp.setup.get') }}</span>
-      </a>
-      <p class="page-small">
-        {{ onLinux ? lead('pages.setup.linuxIntro') : text('pages.setup.winNeeds') }}
-      </p>
-      <p class="page-other">
-        <a v-if="onLinux" :href="`${downloadUrl}#windows`">{{ text('pages.setup.winHeading') }}</a>
-        <RouterLink v-else :to="{ query: route.query, hash: '#linux' }">
-          {{ text('pages.setup.linuxHeading') }}
+      <template #others>
+        <a v-if="onLinux" class="kt-search-btn page-other" :href="`${downloadUrl}#windows`">{{ text('pages.setup.winHeading') }}</a>
+        <RouterLink v-else class="kt-search-btn page-other" :to="{ query: route.query, hash: '#linux' }">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
+          {{ setupForLinux[locale] ?? setupForLinux.en }}
         </RouterLink>
-      </p>
+      </template>
       <template #window>
         <SetupFilm />
-      </template>
-      <template #facts>
-        <ul>
-          <li v-for="fact in facts" :key="fact">
-            {{ fact }}
-          </li>
-        </ul>
       </template>
       <template #icons>
         <AppIcons id="apps" :apps="apps" :label="text('pages.setup.appsTitle')" />
       </template>
     </PageTop>
 
-    <div class="setup-two">
+    <div class="setup-two kt-terminal kt-no-lift">
       <section id="linux" aria-labelledby="setup-linux-title">
-        <h2 id="setup-linux-title">
+        <h2 id="setup-linux-title" class="kt-terminal-bar-title">
           {{ text('pages.setup.linuxHeading') }}
         </h2>
         <p>{{ lead('pages.setup.linuxIntro') }}</p>
@@ -237,11 +229,11 @@ useHead({
             <small v-if="isLikely(item.systems)" class="setup-likely">{{ text('pages.setup.likely') }}</small>
           </label>
         </div>
-        <a class="setup-download setup-quiet" :href="`${downloadUrl}#${linuxFile.id}`">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM4 18h16v2H4v-2z" /></svg>
+        <a class="setup-download kt-search-btn" :href="`${downloadUrl}#${linuxFile.id}`">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
           <span>{{ t('pages.mcp.setup.get') }}</span>
         </a>
-        <p class="setup-small">
+        <p>
           <bdi dir="ltr">{{ linuxFile.name }}</bdi>
         </p>
         <TextLines list :text="[...details('pages.setup.linuxIntro'), text('pages.setup.linuxNote')].join(' ')" />
@@ -263,7 +255,7 @@ useHead({
       </section>
 
       <section id="command-line" aria-labelledby="setup-cli-title">
-        <h2 id="setup-cli-title">
+        <h2 id="setup-cli-title" class="kt-terminal-bar-title">
           {{ text('pages.setup.cliHeading') }}
         </h2>
         <p>{{ lead('pages.setup.cliIntro') }}</p>
@@ -284,44 +276,40 @@ useHead({
 </template>
 
 <style scoped>
-.setup-page { width: 100%; padding: 12px 16px 24px; font-family: monospace; }
-.setup-page a { color: var(--kt-accent); }
-.setup-heading { display: flex; align-items: center; gap: .16em; font-size: 23px; direction: ltr; }
-.setup-mark { flex: none; width: 1.75em; height: 1.75em; object-fit: contain; }
-/* The name is as tall as a tool page's title. The art has empty room under the ink, which the margin takes back. */
-h1 { flex: 0 1 7.6em; min-width: 0; margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
+/* As wide as the apps' sites. The text is the About page's, and the panel, its headings and the outlined
+   buttons are the site's own (kt-terminal.css). */
+.setup-page { width: min(100%, 1124px); margin: 0 auto; padding-bottom: 24px; font: 13px/1.65 monospace; color: rgba(255, 255, 255, .85); }
+html:not(.dark) .setup-page { color: rgba(0, 0, 0, .75); }
+.setup-page p { margin: 0 0 10px; }
+h3 { margin: 18px 0 6px; font-size: inherit; font-weight: 700; }
+
+/* The name is as high as on the apps' sites: the box 162px, and "Killer" in the wordmark as big as there. */
+.setup-heading { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: min(58px, calc(8.4vw / var(--ui-scale))); direction: ltr; }
+.setup-mark { flex: none; width: 2.8em; height: 2.8em; object-fit: contain; }
+/* The art has empty room under the ink, which the margin takes back. */
+h1 { width: 7.6em; margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
 h1 img { width: 100%; height: auto; }
 h1 .on-light, html:not(.dark) h1 .on-dark { display: none; }
 html:not(.dark) h1 .on-light { display: inline; }
-/* The name reads left to right everywhere, and stands on the side where the words start. */
-:global(html[dir='rtl'] .setup-heading) { justify-content: flex-end; }
-h2 { margin: 0 0 8px; color: var(--kt-accent); font-family: var(--kt-font-page-title); font-size: 22px; font-weight: normal; line-height: 1.2; }
-h3 { margin: 18px 0 6px; color: var(--kt-text, #fff); font-size: 13px; font-weight: 700; }
-html:not(.dark) h3 { color: var(--kt-text, #111); }
-.setup-two p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, .85); }
-html:not(.dark) .setup-two p { color: rgba(0, 0, 0, .82); }
-.setup-other { width: fit-content; margin: 0 0 16px; padding: 10px 16px; border: 1px solid var(--kt-accent); border-radius: 6px; font-size: 13px; line-height: 1.5; }
-.setup-two .setup-small { color: var(--kt-rail-text, #9a9a9a); font-size: 12px; }
-/* The font joins two dashes into one sign. Here each is shown as it has to be typed. */
-.setup-exact { font-variant-ligatures: no-contextual; }
 
-.setup-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); }
+/* The film is as high as the pictures on the apps' sites, and its shape makes it this wide. */
+.setup-top { --window-width: 430px; }
+.kt-search-btn svg { flex: none; width: 1.3em; height: 1.3em; fill: currentColor; }
+/* The site's outlined button is made for one short word. Here it is as wide as its text. */
+.setup-two .kt-search-btn { width: fit-content; max-width: 100%; margin-bottom: 8px; text-decoration: none; }
+
+.setup-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 18px 24px 22px; font-family: inherit; }
 .setup-two > section { min-width: 0; scroll-margin-top: 12px; }
 .setup-two > section > :last-child { margin-bottom: 0; }
+h2 { margin: 0 0 8px; }
+/* The font joins two dashes into one sign. Here each is shown as it has to be typed. */
+.setup-exact { font-variant-ligatures: no-contextual; }
 .setup-steps { display: grid; gap: 10px; margin: 16px 0 0; padding: 0; list-style: none; counter-reset: step; }
-.setup-steps li { position: relative; padding-inline-start: 24px; font-size: 13px; line-height: 1.6; }
+.setup-steps li { position: relative; padding-inline-start: 24px; }
 .setup-steps li::before { counter-increment: step; content: counter(step) "."; position: absolute; inset-inline-start: 0; color: var(--kt-accent); }
 
-.setup-download { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; max-width: 100%; border-radius: 4px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a) !important; font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; transition: filter .15s; }
-.setup-download svg { flex: none; width: 1.05em; height: 1.05em; fill: currentColor; }
-.setup-download:hover, .setup-download:focus-visible { filter: brightness(1.18); text-decoration: none; }
-.setup-download:active { filter: brightness(.92); }
-.setup-download:focus-visible { outline: 2px solid var(--kt-text, #fff); outline-offset: 3px; }
-html:not(.dark) .setup-download:focus-visible { outline-color: var(--kt-text, #111); }
-.setup-quiet { margin: 2px 0 8px; padding: 7px 14px; border: 1px solid var(--kt-accent); background: transparent; color: var(--kt-accent) !important; }
-
 /* A choice in a line of text: the chosen word is underlined. */
-.setup-switch { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 13px; line-height: 1.5; }
+.setup-switch { display: flex; flex-wrap: wrap; gap: 2px 18px; line-height: 1.5; }
 .setup-switch label { position: relative; padding: 2px 0; border-bottom: 2px solid transparent; color: var(--kt-rail-text, #9a9a9a); cursor: pointer; scroll-margin-top: 90px; }
 /* The browser's own circle lies over the words, unseen. */
 .setup-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -336,7 +324,7 @@ html:not(.dark) .setup-switch label:hover, html:not(.dark) .setup-switch label:h
 .setup-files { margin: 2px 0 12px; }
 
 .setup-more { margin-top: 16px; }
-.setup-more summary { width: fit-content; color: var(--kt-accent); font-size: 13px; cursor: pointer; }
+.setup-more summary { width: fit-content; color: var(--kt-accent); cursor: pointer; }
 .setup-more summary:hover { text-decoration: underline; }
 .setup-more summary:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
 .setup-more p { margin-top: 10px; }
@@ -345,7 +333,8 @@ html:not(.dark) .setup-switch label:hover, html:not(.dark) .setup-switch label:h
   .setup-two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 @media (max-width: 720px) {
-  .setup-page { padding: 12px 0 32px; }
+  .setup-heading { gap: 8px; }
+  .setup-two { padding: 14px 14px 18px; }
   .setup-switch label { padding-block: 8px; }
   .setup-files { flex-direction: column; align-items: flex-start; }
 }

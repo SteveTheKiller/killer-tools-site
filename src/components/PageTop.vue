@@ -1,55 +1,64 @@
 <script setup lang="ts">
-// The first area of a page about a program: the words on the left, and its window on the right, from the same height.
-// The icons stand under the words, or under the window when that is the shorter side.
-defineProps<{ iconsUnder: 'words' | 'window' }>();
+// The first area of a page about a program, laid out like the apps' own sites: the name over both columns,
+// the words, the buttons and three facts on the left, the program's window on the right, and a row of icons across.
+defineProps<{ download: string, downloadLine: string, facts: string[] }>();
+const { t } = useI18n();
 </script>
 
 <template>
-  <section class="page-top" :class="`icons-under-${iconsUnder}`">
-    <div class="page-top-words">
-      <slot />
+  <section class="page-top">
+    <div class="page-top-name">
+      <slot name="name" />
     </div>
-    <div class="page-top-window">
-      <slot name="window" />
+    <div class="page-top-columns">
+      <div class="page-top-words">
+        <slot />
+        <a class="page-get setup-download mcp-download" :href="download">
+          <img src="/brand/killersetup.png?v=71e9955f" alt="" width="38" height="38">
+          <span><b>{{ t('pages.mcp.setup.get') }}</b><small dir="ltr">{{ downloadLine }}</small></span>
+        </a>
+        <!-- The site's outlined buttons (kt-search-btn) -->
+        <slot name="others" />
+        <ul>
+          <li v-for="fact in facts" :key="fact">
+            {{ fact }}
+          </li>
+        </ul>
+      </div>
+      <div class="page-top-window">
+        <slot name="window" />
+      </div>
     </div>
-    <div class="page-top-facts">
-      <slot name="facts" />
-    </div>
-    <div class="page-top-icons">
-      <slot name="icons" />
-    </div>
+    <slot name="icons" />
   </section>
 </template>
 
 <style scoped>
-/* Columns, gaps and text sizes are the About page's. The window is never taller than the screen. */
-.page-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; gap: 0 24px; }
-.icons-under-words { grid-template-areas: 'words window' 'facts window' 'icons window'; }
-.icons-under-window { grid-template-areas: 'words window' 'facts window' 'facts icons'; }
-.page-top-words { grid-area: words; min-width: 0; }
-.page-top-window { grid-area: window; width: min(100%, 520px, calc((100vh / var(--ui-scale) - 180px) * 1.145)); }
-.page-top-facts { grid-area: facts; min-width: 0; }
-.page-top-icons { grid-area: icons; align-self: end; width: min(100%, 520px); padding-top: 16px; }
+/* The measures are those of the apps' sites: 400px for the buttons, and 602 x 376px for the window at most. */
+.page-top-name { display: flex; justify-content: center; padding: 28px 0; }
+.page-top-columns { display: flex; justify-content: space-between; gap: 44px; }
+.page-top-words { flex: 1 1 0; min-width: 0; }
+.page-top-window { flex: 0 1 var(--window-width, 602px); min-width: 0; }
 
-.page-top-words :slotted(h1) { margin: 0; }
-.page-top-words :slotted(.page-line) { margin: 12px 0 14px; color: var(--kt-text, #fff); font-size: 14px; line-height: 1.65; }
-.page-top-words :slotted(.page-get) { min-height: 34px; padding: 0 14px; font-size: 14px; }
-.page-top-words :slotted(.page-small) { margin: 8px 0 0; color: var(--kt-rail-text, #9a9a9a); font-size: 12px; line-height: 1.5; }
-.page-top-words :slotted(.page-other) { margin: 8px 0 0; font-size: 13px; }
-.page-top-facts :slotted(ul) { display: grid; gap: 5px; margin: 16px 0 0; padding: 0; color: var(--kt-text, #fff); font-size: 13px; line-height: 1.65; list-style: none; }
-.page-top-facts :slotted(li) { position: relative; padding-inline-start: 18px; }
-.page-top-facts :slotted(li)::before { content: '\2022'; position: absolute; inset-inline-start: 2px; color: var(--kt-accent); }
-html:not(.dark) .page-top-words :slotted(.page-line), html:not(.dark) .page-top-facts :slotted(ul) { color: var(--kt-text, #111); }
-html:not(.dark) .page-top-words :slotted(.page-small) { color: rgba(0, 0, 0, .74); }
+/* The site has no filled button, so this is the one from the apps' sites, in the site's button font. */
+.page-get { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 400px; min-height: 62px; margin: 18px 0 10px; padding: 10px 14px; border-radius: 6px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a); font-family: var(--kt-font-menu); line-height: 1.25; text-decoration: none; transition: filter .15s; }
+.page-get img { flex: none; }
+.page-get b, .page-get small { display: block; }
+.page-get b { font-size: 17px; }
+.page-get small { font-size: 13px; }
+.page-get:hover { filter: brightness(1.1); }
+.page-get:focus-visible { outline: 2px solid var(--kt-text, #fff); outline-offset: 3px; }
+html:not(.dark) .page-get:focus-visible { outline-color: var(--kt-text, #111); }
+/* The outlined button is made for one short word. Here it is as wide as the button above it. */
+.page-top-words :slotted(.kt-search-btn) { width: 100%; max-width: 400px; margin-bottom: 8px; text-decoration: none; }
 
-/* On a phone everything stands in one column: the words, the window, the facts, the icons. */
+ul { display: grid; gap: 5px; margin: 14px 0 0; padding-inline-start: 20px; list-style: disc; }
+li::marker { color: var(--kt-accent); }
+
 @media (max-width: 892px) {
-  .page-top, .icons-under-window { grid-template: 'words' 'window' 'facts' 'icons' / minmax(0, 1fr); }
-  .page-top-window { width: min(100%, 520px); margin: 22px auto 0; }
-  .page-top-facts :slotted(ul) { margin-top: 22px; }
-  .page-top-icons { width: auto; padding-top: 24px; }
-}
-@media (max-width: 720px) {
-  .page-top-words :slotted(.page-get) { width: 100%; }
+  .page-top-name { padding: 12px 0 20px; }
+  .page-top-columns { flex-direction: column; gap: 24px; }
+  .page-top-words { flex: none; }
+  .page-top-window { flex: none; width: min(100%, var(--window-width, 602px)); margin: 0 auto; }
 }
 </style>
