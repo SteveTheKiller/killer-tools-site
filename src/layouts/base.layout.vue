@@ -111,6 +111,7 @@ const tools = computed<ToolCategory[]>(() => [
         <c-tooltip class="tb-tip" tooltip="KillerMCP" position="bottom">
           <RouterLink to="/mcp" class="tb-app" aria-label="KillerMCP">
             <img class="tb-app-mark" src="/brand/mcp.png?v=c11f3506" alt="">
+            <span class="tb-mcp-wm mcp-wordmark" aria-hidden="true">Killer<span class="on-marker">MCP</span></span>
           </RouterLink>
         </c-tooltip>
         <div class="tb-spacer" flex-1 />
@@ -148,7 +149,7 @@ const tools = computed<ToolCategory[]>(() => [
   margin-inline-start: 0;
 }
 
-/* KillerSetup with its name, and KillerMCP as its icon, in frames of one height */
+/* KillerSetup and KillerMCP, each its mark and its name at one height, with nothing drawn around them */
 .tb-tip,
 .tb-tip > :deep(div:first-child) {
   display: flex;
@@ -157,28 +158,22 @@ const tools = computed<ToolCategory[]>(() => [
 .tb-app {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 4px;
   /* A brand lockup: mark then name, even on right-to-left pages */
   direction: ltr;
-  /* Whole-pixel box: a fractional width or height blurs one side of the 1px border */
-  width: 38px;
   height: 36px;
-  box-sizing: border-box;
-  padding: 3px;
-  border: 1px solid var(--kt-accent);
-  border-radius: 6px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  margin-inline: 6px;
+  text-decoration: none;
+  transition: transform 0.12s;
 }
 
+/* The family pop, as on the cards */
 .tb-app:hover {
-  transform: translateY(-2px);
-  border-color: var(--kt-accent-2);
-  box-shadow: 0 7px 14px rgba(0, 0, 0, 0.4);
+  transform: translateY(-3px);
 }
 
 .tb-app:focus-visible {
+  border-radius: 6px;
   outline: 2px solid var(--kt-accent);
   outline-offset: 2px;
 }
@@ -189,15 +184,33 @@ const tools = computed<ToolCategory[]>(() => [
   height: 28px;
 }
 
-.tb-setup {
-  width: 162px;
-}
-
 /* The art has more room under the ink than above it, which the top margin evens out */
 .tb-setup-wm {
-  width: 118px;
+  width: 126px;
   height: auto;
   margin-top: 6px;
+}
+
+/* The same letters as the KillerSetup art, which draws "Killer" as high as this size does */
+.tb-mcp-wm {
+  display: flex;
+  align-items: baseline;
+  color: var(--kt-text, #fff);
+  font-family: var(--kt-font-wordmark);
+  font-size: 18px;
+  line-height: 1;
+  white-space: nowrap;
+
+  span {
+    position: relative;
+    color: var(--kt-accent);
+    font-family: var(--kt-font-accent);
+    font-size: 1.28em;
+  }
+}
+
+html:not(.dark) .tb-mcp-wm {
+  color: var(--kt-text, #111);
 }
 
 .tb-setup-wm.on-light,
@@ -210,7 +223,7 @@ html:not(.dark) .tb-setup-wm.on-light {
 }
 
 /* One line at every width: as the bar narrows, controls collapse in steps
-   (KillerSetup to its icon, tighter right-hand buttons, no Android button,
+   (KillerSetup and KillerMCP to their icons, tighter right-hand buttons, no Android button,
    no brand wordmark) instead of wrapping onto a second row. */
 .tb-row {
   position: relative;
@@ -234,13 +247,15 @@ html:not(.dark) .tb-setup-wm.on-light {
   flex-wrap: nowrap;
 }
 
-/* Step 1: KillerSetup keeps only its mark, still a framed button */
-@media (max-width: 720px) {
-  .tb-setup {
+/* Step 1: KillerSetup and KillerMCP keep only their marks, or the search field has no room */
+@media (max-width: 900px) {
+  .tb-app {
+    justify-content: center;
     width: 38px;
+    margin-inline: 0;
   }
 
-  .tb-setup .tb-setup-wm {
+  .tb-app :is(.tb-setup-wm, .tb-mcp-wm) {
     display: none !important;
   }
 }

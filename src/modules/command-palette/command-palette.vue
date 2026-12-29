@@ -204,6 +204,17 @@ html:not(.dark) .search-icon-trigger {
 </style>
 
 <style lang="less">
+/* The search field in the top bar. In Black the panel color is the bar's own color too, so there the field
+   takes the surface and grain of the site's cards, and its text gets brighter. */
+html[data-kt-theme='black'] .kt-titlebar-shell .palette-wrap .palette-btn {
+  background: var(--kt-modal) var(--kt-grain-img) repeat !important;
+  background-size: 256px 256px !important;
+
+  > span {
+    opacity: 0.8;
+  }
+}
+
 /* Family menu chrome for the palette box: grained modal surface, accent
    border, rounded corners, drop shadow (the dropdown-menu rule) */
 .palette-modal.c-modal--container {
