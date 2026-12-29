@@ -2096,7 +2096,7 @@ pages:
     lead: "Dê ao seu agente comandos úteis do KillerTools. Conecte-se ao servidor público da Cloudflare para utilitários adequados à web, ou instale o KillerMCP no Windows ou no Linux para ferramentas locais e aplicativos Killer compatíveis."
     status: Escolha a conexão de acordo com os dados e aplicativos que você quer usar.
     install: Instalar
-    intro: O instalador para Windows oferece ao seu agente uma conexão local para todos os 81 utilitários do KillerTools e os comandos oferecidos pelos aplicativos Killer compatíveis instalados neste computador. Os comandos dos aplicativos dependem da versão e da disponibilidade de cada um. Não é preciso instalar o Node separadamente nem baixar o código-fonte.
+    intro: "O instalador para Windows oferece ao seu agente uma conexão local para todos os {installedTools} utilitários do KillerTools e os comandos oferecidos pelos aplicativos Killer compatíveis instalados neste computador. Os comandos dos aplicativos dependem da versão e da disponibilidade de cada um. Não é preciso instalar o Node separadamente nem baixar o código-fonte."
     download: Baixar para Windows
     meta:
       version: Versão {version}
@@ -2121,7 +2121,7 @@ pages:
       pickTitle: "Escolha o KillerMCP e pressione Instalar."
       pickBody: "O KillerSetup o conecta aos aplicativos de IA da sua conta."
     hostedTitle: Conecte-se sem instalar
-    hostedBody: "O servidor público da Cloudflare oferece 65 utilitários do KillerTools adequados à web por uma conexão HTTP. Ele não vê seus arquivos nem os aplicativos Killer instalados. Os outros 17 utilitários do KillerMCP e todos os comandos de aplicativos de desktop exigem o KillerMCP instalado."
+    hostedBody: "O servidor público da Cloudflare oferece {hostedTools} utilitários do KillerTools adequados à web por uma conexão HTTP. Ele não vê seus arquivos nem os aplicativos Killer instalados. Os outros {installedOnly} utilitários do KillerMCP e todos os comandos de aplicativos de desktop exigem o KillerMCP instalado."
     actions:
       cursor: Adicionar ao Cursor
       vscode: Adicionar ao VS Code
@@ -2201,9 +2201,9 @@ pages:
     cov:
       title: O que cada conexão oferece?
       hostedTitle: Servidor Cloudflare
-      hostedBody: 65 utilitários para a web com 76 operações. Funciona remotamente por HTTP sem instalação. Não pode acessar aplicativos nem arquivos locais.
+      hostedBody: "{hostedTools} utilitários para a web com {hostedOperations} operações. Funciona remotamente por HTTP sem instalação. Não pode acessar aplicativos nem arquivos locais."
       installedTitle: "Instalação no Windows e no Linux"
-      installedBody: "Todos os 81 utilitários do KillerTools com 94 operações no Windows, além dos comandos dos aplicativos Killer compatíveis instalados. O Linux tem a mesma conexão, com algumas ferramentas a menos. Funciona como conexão MCP local."
+      installedBody: "Todos os {installedTools} utilitários do KillerTools com {installedOperations} operações no Windows, além dos comandos dos aplicativos Killer compatíveis instalados. O Linux tem a mesma conexão, com algumas ferramentas a menos. Funciona como conexão MCP local."
       browserTitle: Complementos de navegador
       browserBody: As ferramentas de câmera, dispositivo, editor e assinatura abrem uma página localhost privada.
     data:

@@ -2092,7 +2092,7 @@ pages:
     lead: "Aracınıza yararlı KillerTools komutları verin. Web için güvenli yardımcı programlar için genel Cloudflare sunucusuna bağlanın veya yerel araçlar ve desteklenen Killer uygulamaları için KillerMCP'yi Windows ya da Linux'a kurun."
     status: Verilerinize ve uygulamalarınıza uygun bağlantıyı seçin.
     install: Yükle
-    intro: Windows yükleyicisi, 81 KillerTools aracının tamamı ve bu bilgisayarda yüklü desteklenen Killer uygulamalarının komutları için tek bir yerel bağlantı sağlar. Uygulama komutları sürüme ve kullanılabilirliğe bağlıdır. Ayrı bir Node kurulumu veya kaynak kodu kopyası gerekmez.
+    intro: "Windows yükleyicisi, {installedTools} KillerTools aracının tamamı ve bu bilgisayarda yüklü desteklenen Killer uygulamalarının komutları için tek bir yerel bağlantı sağlar. Uygulama komutları sürüme ve kullanılabilirliğe bağlıdır. Ayrı bir Node kurulumu veya kaynak kodu kopyası gerekmez."
     download: Windows için indir
     meta:
       version: Sürüm {version}
@@ -2117,7 +2117,7 @@ pages:
       pickTitle: "KillerMCP'yi seçip Yükle'ye basın."
       pickBody: "KillerSetup onu hesabınızdaki yapay zeka uygulamalarına bağlar."
     hostedTitle: Yüklemeden bağlanın
-    hostedBody: "Genel Cloudflare sunucusu, HTTP bağlantısıyla 65 web için güvenli KillerTools yardımcı programı sunar. Dosyalarınızı veya kurulu Killer uygulamalarını göremez. KillerMCP'deki diğer 17 yardımcı program ve tüm masaüstü uygulaması komutları için KillerMCP'nin kurulu olması gerekir."
+    hostedBody: "Genel Cloudflare sunucusu, HTTP bağlantısıyla {hostedTools} web için güvenli KillerTools yardımcı programı sunar. Dosyalarınızı veya kurulu Killer uygulamalarını göremez. KillerMCP'deki diğer {installedOnly} yardımcı program ve tüm masaüstü uygulaması komutları için KillerMCP'nin kurulu olması gerekir."
     actions:
       cursor: Cursor'a ekle
       vscode: VS Code'a ekle
@@ -2197,9 +2197,9 @@ pages:
     cov:
       title: Hangi bağlantı neler sunar?
       hostedTitle: Cloudflare sunucusu
-      hostedBody: 76 işlem sunan, web üzerinde güvenle çalışan 65 araç. HTTP üzerinden uzaktan çalışır ve yükleme gerektirmez. Yerel uygulamalara veya dosyalara erişemez.
+      hostedBody: "{hostedOperations} işlem sunan, web üzerinde güvenle çalışan {hostedTools} araç. HTTP üzerinden uzaktan çalışır ve yükleme gerektirmez. Yerel uygulamalara veya dosyalara erişemez."
       installedTitle: "Windows ve Linux kurulumu"
-      installedBody: "Windows'ta 94 işlemli 81 KillerTools yardımcı programının tamamı ve desteklenen kurulu Killer uygulamalarının komutları. Linux'ta aynı bağlantı vardır, birkaç araç eksiktir. Yerel MCP bağlantısı olarak çalışır."
+      installedBody: "Windows'ta {installedOperations} işlemli {installedTools} KillerTools yardımcı programının tamamı ve desteklenen kurulu Killer uygulamalarının komutları. Linux'ta aynı bağlantı vardır, birkaç araç eksiktir. Yerel MCP bağlantısı olarak çalışır."
       browserTitle: Tarayıcı yardımcıları
       browserBody: Kamera, cihaz, düzenleyici ve imza araçları özel bir localhost sayfası açar.
     data:

@@ -2096,7 +2096,7 @@ pages:
     lead: "Gi agenten din nyttige KillerTools-kommandoer. Koble til den offentlige Cloudflare-serveren for nettsikre verktøy, eller installer KillerMCP på Windows eller Linux for lokale verktøy og støttede Killer-apper."
     status: Velg tilkoblingen som passer dataene og appene du vil bruke.
     install: Installer
-    intro: Windows-installasjonen gir agenten din én lokal tilkobling til alle de 81 KillerTools-verktøyene og kommandoene som støttede Killer-apper installert på denne datamaskinen tilbyr. Appkommandoene avhenger av appens versjon og tilgjengelighet. Du trenger ikke installere Node separat eller hente kildekoden.
+    intro: "Windows-installasjonen gir agenten din én lokal tilkobling til alle de {installedTools} KillerTools-verktøyene og kommandoene som støttede Killer-apper installert på denne datamaskinen tilbyr. Appkommandoene avhenger av appens versjon og tilgjengelighet. Du trenger ikke installere Node separat eller hente kildekoden."
     download: Last ned for Windows
     meta:
       version: Versjon {version}
@@ -2121,7 +2121,7 @@ pages:
       pickTitle: "Velg KillerMCP og trykk på Installer."
       pickBody: "KillerSetup kobler det til KI-appene på kontoen din."
     hostedTitle: Koble til uten å installere
-    hostedBody: "Den offentlige Cloudflare-serveren tilbyr 65 nettsikre KillerTools-verktøy over en HTTP-tilkobling. Den kan ikke se filene dine eller installerte Killer-apper. De andre 17 verktøyene i KillerMCP og alle kommandoer for skrivebordsapper krever installert KillerMCP."
+    hostedBody: "Den offentlige Cloudflare-serveren tilbyr {hostedTools} nettsikre KillerTools-verktøy over en HTTP-tilkobling. Den kan ikke se filene dine eller installerte Killer-apper. De andre {installedOnly} verktøyene i KillerMCP og alle kommandoer for skrivebordsapper krever installert KillerMCP."
     actions:
       cursor: Legg til i Cursor
       vscode: Legg til i VS Code
@@ -2218,9 +2218,9 @@ pages:
     cov:
       title: Hva kan hver tilkobling gjøre?
       hostedTitle: Cloudflare-server
-      hostedBody: 65 nettbaserte verktøy med 76 operasjoner. Kjører eksternt over HTTP uten installasjon. Har ikke tilgang til lokale apper eller filer.
+      hostedBody: "{hostedTools} nettbaserte verktøy med {hostedOperations} operasjoner. Kjører eksternt over HTTP uten installasjon. Har ikke tilgang til lokale apper eller filer."
       installedTitle: "Installasjon på Windows og Linux"
-      installedBody: "Alle 81 KillerTools-verktøy med 94 operasjoner på Windows, pluss kommandoer fra installerte, støttede Killer-apper. Linux har den samme tilkoblingen, med noen færre verktøy. Kjører som en lokal MCP-tilkobling."
+      installedBody: "Alle {installedTools} KillerTools-verktøy med {installedOperations} operasjoner på Windows, pluss kommandoer fra installerte, støttede Killer-apper. Linux har den samme tilkoblingen, med noen færre verktøy. Kjører som en lokal MCP-tilkobling."
       browserTitle: Nettleserledsagere
       browserBody: Kamera-, enhets-, editor- og signaturverktøy åpner en privat localhost-side.
     data:

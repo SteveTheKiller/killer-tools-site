@@ -2092,7 +2092,7 @@ pages:
     lead: "תנו לסוכן שלכם פקודות KillerTools שימושיות. התחברו לשרת Cloudflare הציבורי לכלים בטוחים לאינטרנט, או התקינו את KillerMCP ב-Windows או ב-Linux לכלים מקומיים ולאפליקציות Killer הנתמכות."
     status: בחרו את החיבור שמתאים לנתונים וליישומים שאתם רוצים להשתמש בהם.
     install: התקנה
-    intro: מתקין Windows נותן לסוכן שלכם חיבור מקומי אחד לכל 81 כלי KillerTools ולפקודות שמפרסמים יישומי Killer נתמכים המותקנים במחשב הזה. פקודות היישומים תלויות בגרסת היישום ובזמינותו. אין צורך ב-Node נפרד או בשכפול קוד מקור.
+    intro: "מתקין Windows נותן לסוכן שלכם חיבור מקומי אחד לכל {installedTools} כלי KillerTools ולפקודות שמפרסמים יישומי Killer נתמכים המותקנים במחשב הזה. פקודות היישומים תלויות בגרסת היישום ובזמינותו. אין צורך ב-Node נפרד או בשכפול קוד מקור."
     download: הורדה ל-Windows
     meta:
       version: גרסה {version}
@@ -2117,7 +2117,7 @@ pages:
       pickTitle: "בחרו את KillerMCP ולחצו על התקנה."
       pickBody: "KillerSetup מחבר אותו לאפליקציות ה-AI בחשבון שלכם."
     hostedTitle: התחברות בלי התקנה
-    hostedBody: "שרת Cloudflare הציבורי מציע 65 כלי KillerTools בטוחים לאינטרנט דרך חיבור HTTP. הוא אינו רואה את הקבצים שלכם או את אפליקציות Killer המותקנות. 17 הכלים האחרים ב-KillerMCP וכל פקודות אפליקציות שולחן העבודה דורשים KillerMCP מותקן."
+    hostedBody: "שרת Cloudflare הציבורי מציע {hostedTools} כלי KillerTools בטוחים לאינטרנט דרך חיבור HTTP. הוא אינו רואה את הקבצים שלכם או את אפליקציות Killer המותקנות. {installedOnly} הכלים האחרים ב-KillerMCP וכל פקודות אפליקציות שולחן העבודה דורשים KillerMCP מותקן."
     actions:
       cursor: הוספה ל-Cursor
       vscode: הוספה ל-VS Code
@@ -2214,9 +2214,9 @@ pages:
     cov:
       title: איזה חיבור עושה מה?
       hostedTitle: שרת Cloudflare
-      hostedBody: 65 כלים בטוחים לרשת עם 76 פעולות. רץ מרחוק דרך HTTP ואינו דורש התקנה. אינו יכול לגשת ליישומים או לקבצים מקומיים.
+      hostedBody: "{hostedTools} כלים בטוחים לרשת עם {hostedOperations} פעולות. רץ מרחוק דרך HTTP ואינו דורש התקנה. אינו יכול לגשת ליישומים או לקבצים מקומיים."
       installedTitle: "התקנה ב-Windows וב-Linux"
-      installedBody: "כל 81 כלי KillerTools עם 94 פעולות ב-Windows, וגם פקודות מאפליקציות Killer נתמכות ומותקנות. ב-Linux יש אותו חיבור, עם כמה כלים פחות. פועל כחיבור MCP מקומי."
+      installedBody: "כל {installedTools} כלי KillerTools עם {installedOperations} פעולות ב-Windows, וגם פקודות מאפליקציות Killer נתמכות ומותקנות. ב-Linux יש אותו חיבור, עם כמה כלים פחות. פועל כחיבור MCP מקומי."
       browserTitle: מלווי דפדפן
       browserBody: כלי המצלמה, המכשיר, העורך והחתימה פותחים דף פרטי ב-localhost.
     data:

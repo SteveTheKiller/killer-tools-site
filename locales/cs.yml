@@ -2061,7 +2061,7 @@ pages:
     lead: "Dejte svému agentovi užitečné příkazy KillerTools. Připojte se k veřejnému serveru Cloudflare pro webově bezpečné nástroje, nebo nainstalujte KillerMCP ve Windows či Linuxu pro místní nástroje a podporované aplikace Killer."
     status: Vyberte připojení podle dat a aplikací, které chcete používat.
     install: Nainstalovat
-    intro: Instalátor pro Windows poskytne agentovi jedno místní připojení ke všem 81 nástrojům KillerTools a příkazům, které nabízejí podporované aplikace Killer nainstalované v tomto počítači. Příkazy aplikací závisejí na jejich verzi a dostupnosti. Není třeba samostatně instalovat Node ani stahovat zdrojový kód.
+    intro: "Instalátor pro Windows poskytne agentovi jedno místní připojení ke všem {installedTools} nástrojům KillerTools a příkazům, které nabízejí podporované aplikace Killer nainstalované v tomto počítači. Příkazy aplikací závisejí na jejich verzi a dostupnosti. Není třeba samostatně instalovat Node ani stahovat zdrojový kód."
     download: Stáhnout pro Windows
     meta:
       version: Verze {version}
@@ -2086,7 +2086,7 @@ pages:
       pickTitle: "Vyberte KillerMCP a stiskněte Nainstalovat."
       pickBody: "KillerSetup ho připojí k aplikacím AI ve vašem účtu."
     hostedTitle: Připojte se bez instalace
-    hostedBody: "Veřejný server Cloudflare nabízí 65 webově bezpečných nástrojů KillerTools přes připojení HTTP. Nevidí vaše soubory ani nainstalované aplikace Killer. Dalších 17 nástrojů v KillerMCP a všechny příkazy desktopových aplikací vyžadují nainstalovaný KillerMCP."
+    hostedBody: "Veřejný server Cloudflare nabízí {hostedTools} webově bezpečných nástrojů KillerTools přes připojení HTTP. Nevidí vaše soubory ani nainstalované aplikace Killer. Dalších {installedOnly} nástrojů v KillerMCP a všechny příkazy desktopových aplikací vyžadují nainstalovaný KillerMCP."
     actions:
       cursor: Přidat do Cursoru
       vscode: Přidat do VS Code
@@ -2166,9 +2166,9 @@ pages:
     cov:
       title: Co umí jednotlivá připojení?
       hostedTitle: Server Cloudflare
-      hostedBody: 65 nástrojů použitelných na webu se 76 operacemi. Funguje vzdáleně přes HTTP bez instalace. Nemá přístup k místním aplikacím ani souborům.
+      hostedBody: "{hostedTools} nástrojů použitelných na webu se {hostedOperations} operacemi. Funguje vzdáleně přes HTTP bez instalace. Nemá přístup k místním aplikacím ani souborům."
       installedTitle: "Instalace ve Windows a Linuxu"
-      installedBody: "Všech 81 nástrojů KillerTools s 94 operacemi ve Windows a příkazy podporovaných nainstalovaných aplikací Killer. Linux má stejné připojení, jen s několika chybějícími nástroji. Běží jako místní připojení MCP."
+      installedBody: "Všech {installedTools} nástrojů KillerTools s {installedOperations} operacemi ve Windows a příkazy podporovaných nainstalovaných aplikací Killer. Linux má stejné připojení, jen s několika chybějícími nástroji. Běží jako místní připojení MCP."
       browserTitle: Doplňky prohlížeče
       browserBody: Nástroje pro kameru, zařízení, editor a podpis otevírají soukromou stránku localhost.
     data:

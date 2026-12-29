@@ -2066,7 +2066,7 @@ pages:
     lead: "Geben Sie Ihrem Agenten nützliche KillerTools-Befehle. Verbinden Sie ihn mit dem öffentlichen Cloudflare-Server für webtaugliche Dienstprogramme oder installieren Sie KillerMCP unter Windows oder Linux für lokale Tools und unterstützte Killer-Apps."
     status: Wählen Sie die Verbindung passend zu den Daten und Apps, die Sie verwenden möchten.
     install: Installieren
-    intro: Der Windows-Installer bietet Ihrem Agenten eine lokale Verbindung für alle 81 KillerTools-Dienstprogramme und die Befehle unterstützter Killer-Apps, die auf diesem Computer installiert sind. App-Befehle hängen von Version und Verfügbarkeit der jeweiligen App ab. Eine separate Node-Installation oder ein Quellcode-Checkout ist nicht nötig.
+    intro: "Der Windows-Installer bietet Ihrem Agenten eine lokale Verbindung für alle {installedTools} KillerTools-Dienstprogramme und die Befehle unterstützter Killer-Apps, die auf diesem Computer installiert sind. App-Befehle hängen von Version und Verfügbarkeit der jeweiligen App ab. Eine separate Node-Installation oder ein Quellcode-Checkout ist nicht nötig."
     download: Für Windows herunterladen
     meta:
       version: Version {version}
@@ -2091,7 +2091,7 @@ pages:
       pickTitle: "Wählen Sie KillerMCP aus und drücken Sie auf „Installieren“."
       pickBody: "KillerSetup verbindet es mit den KI-Apps in Ihrem Konto."
     hostedTitle: Ohne Installation verbinden
-    hostedBody: "Der öffentliche Cloudflare-Server bietet 65 webtaugliche KillerTools-Dienstprogramme über eine HTTP-Verbindung. Er kann weder Ihre Dateien noch installierte Killer-Apps sehen. Die anderen 17 Dienstprogramme in KillerMCP und alle Desktop-App-Befehle erfordern die Installation von KillerMCP."
+    hostedBody: "Der öffentliche Cloudflare-Server bietet {hostedTools} webtaugliche KillerTools-Dienstprogramme über eine HTTP-Verbindung. Er kann weder Ihre Dateien noch installierte Killer-Apps sehen. Die anderen {installedOnly} Dienstprogramme in KillerMCP und alle Desktop-App-Befehle erfordern die Installation von KillerMCP."
     actions:
       cursor: Zu Cursor hinzufügen
       vscode: Zu VS Code hinzufügen
@@ -2188,9 +2188,9 @@ pages:
     cov:
       title: Was bietet welche Verbindung?
       hostedTitle: Cloudflare-Server
-      hostedBody: 65 webtaugliche Dienstprogramme mit 76 Vorgängen. Läuft ohne Installation über HTTP auf dem Server. Kein Zugriff auf lokale Apps oder Dateien.
+      hostedBody: "{hostedTools} webtaugliche Dienstprogramme mit {hostedOperations} Vorgängen. Läuft ohne Installation über HTTP auf dem Server. Kein Zugriff auf lokale Apps oder Dateien."
       installedTitle: "Installation unter Windows und Linux"
-      installedBody: "Unter Windows alle 81 KillerTools-Dienstprogramme mit 94 Operationen, dazu Befehle unterstützter installierter Killer-Apps. Linux bietet dieselbe Verbindung, einige Tools fehlen dort. Läuft als lokale MCP-Verbindung."
+      installedBody: "Unter Windows alle {installedTools} KillerTools-Dienstprogramme mit {installedOperations} Operationen, dazu Befehle unterstützter installierter Killer-Apps. Linux bietet dieselbe Verbindung, einige Tools fehlen dort. Läuft als lokale MCP-Verbindung."
       browserTitle: Browser-Begleiter
       browserBody: Kamera-, Geräte-, Editor- und Signaturtools öffnen eine private localhost-Seite.
     data:

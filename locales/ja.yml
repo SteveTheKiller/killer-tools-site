@@ -2092,7 +2092,7 @@ pages:
     lead: "エージェントに便利な KillerTools コマンドを渡せます。Web で安全なユーティリティには公開 Cloudflare サーバーに接続し、ローカルツールや対応する Killer アプリには Windows または Linux に KillerMCP をインストールしてください。"
     status: 使いたいデータやアプリに合った接続方法を選んでください。
     install: インストール
-    intro: Windowsインストーラーは、81個すべてのKillerToolsユーティリティと、このコンピューターにインストールされた対応Killerアプリのコマンドを1つのローカル接続で提供します。アプリのコマンドはバージョンと利用可能な状態によって異なります。Nodeやソースのチェックアウトは不要です。
+    intro: "Windowsインストーラーは、{installedTools}個すべてのKillerToolsユーティリティと、このコンピューターにインストールされた対応Killerアプリのコマンドを1つのローカル接続で提供します。アプリのコマンドはバージョンと利用可能な状態によって異なります。Nodeやソースのチェックアウトは不要です。"
     download: Windows版をダウンロード
     meta:
       version: バージョン{version}
@@ -2117,7 +2117,7 @@ pages:
       pickTitle: "KillerMCP を選び、「インストール」を押します。"
       pickBody: "KillerSetup がお使いのアカウントの AI アプリに接続します。"
     hostedTitle: インストールせずに接続
-    hostedBody: "公開 Cloudflare サーバーは、HTTP 接続で 65 個の Web で安全な KillerTools ユーティリティを提供します。あなたのファイルやインストール済みの Killer アプリは見えません。KillerMCP の残りの 17 個のユーティリティとすべてのデスクトップアプリコマンドには、インストール済みの KillerMCP が必要です。"
+    hostedBody: "公開 Cloudflare サーバーは、HTTP 接続で {hostedTools} 個の Web で安全な KillerTools ユーティリティを提供します。あなたのファイルやインストール済みの Killer アプリは見えません。KillerMCP の残りの {installedOnly} 個のユーティリティとすべてのデスクトップアプリコマンドには、インストール済みの KillerMCP が必要です。"
     actions:
       cursor: Cursorに追加
       vscode: VS Codeに追加
@@ -2197,9 +2197,9 @@ pages:
     cov:
       title: 接続方法ごとにできること
       hostedTitle: Cloudflareサーバー
-      hostedBody: 76個の操作を持つ65個のWebで安全に使えるユーティリティ。HTTP経由でリモート実行され、インストールは不要です。ローカルのアプリやファイルにはアクセスできません。
+      hostedBody: "{hostedOperations}個の操作を持つ{hostedTools}個のWebで安全に使えるユーティリティ。HTTP経由でリモート実行され、インストールは不要です。ローカルのアプリやファイルにはアクセスできません。"
       installedTitle: "Windows と Linux へのインストール"
-      installedBody: "Windows では 94 の操作を持つ 81 個すべての KillerTools ユーティリティと、対応するインストール済み Killer アプリのコマンドが使えます。Linux でも同じ接続ですが、一部のツールはありません。ローカル MCP 接続として動作します。"
+      installedBody: "Windows では {installedOperations} の操作を持つ {installedTools} 個すべての KillerTools ユーティリティと、対応するインストール済み Killer アプリのコマンドが使えます。Linux でも同じ接続ですが、一部のツールはありません。ローカル MCP 接続として動作します。"
       browserTitle: ブラウザ連携機能
       browserBody: カメラ、デバイス、エディター、署名の各ツールはプライベートなlocalhostページを開きます。
     data:

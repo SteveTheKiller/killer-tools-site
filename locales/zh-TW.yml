@@ -2092,7 +2092,7 @@ pages:
     lead: "為你的代理程式提供實用的 KillerTools 指令。連線公用 Cloudflare 伺服器可使用對網頁安全的公用程式，也可在 Windows 或 Linux 上安裝 KillerMCP，使用本機工具和支援的 Killer 應用程式。"
     status: 依照想使用的資料和應用程式選擇合適的連線方式。
     install: 安裝
-    intro: Windows 安裝程式提供單一本機連線，涵蓋全部 81 款 KillerTools 工具，以及這台電腦上已安裝的支援 Killer 應用程式的命令。應用程式命令取決於其版本和可用狀態。無須另外安裝 Node 或取得原始碼。
+    intro: "Windows 安裝程式提供單一本機連線，涵蓋全部 {installedTools} 款 KillerTools 工具，以及這台電腦上已安裝的支援 Killer 應用程式的命令。應用程式命令取決於其版本和可用狀態。無須另外安裝 Node 或取得原始碼。"
     download: 下載 Windows 版
     meta:
       version: 版本 {version}
@@ -2117,7 +2117,7 @@ pages:
       pickTitle: "選取 KillerMCP 並按下「安裝」。"
       pickBody: "KillerSetup 會將它連接到你帳號中的 AI 應用程式。"
     hostedTitle: 無須安裝即可連線
-    hostedBody: "公用 Cloudflare 伺服器透過 HTTP 連線提供 65 個對網頁安全的 KillerTools 公用程式。它看不到你的檔案和已安裝的 Killer 應用程式。KillerMCP 中的其餘 17 個公用程式和所有桌面應用程式指令都需要已安裝的 KillerMCP。"
+    hostedBody: "公用 Cloudflare 伺服器透過 HTTP 連線提供 {hostedTools} 個對網頁安全的 KillerTools 公用程式。它看不到你的檔案和已安裝的 Killer 應用程式。KillerMCP 中的其餘 {installedOnly} 個公用程式和所有桌面應用程式指令都需要已安裝的 KillerMCP。"
     actions:
       cursor: 新增到 Cursor
       vscode: 新增到 VS Code
@@ -2197,9 +2197,9 @@ pages:
     cov:
       title: 兩種連線方式各能做什麼？
       hostedTitle: Cloudflare 伺服器
-      hostedBody: 65 款適合在網頁端執行的工具，共 76 項操作。透過 HTTP 遠端執行，無須安裝。無法存取本機應用程式或檔案。
+      hostedBody: "{hostedTools} 款適合在網頁端執行的工具，共 {hostedOperations} 項操作。透過 HTTP 遠端執行，無須安裝。無法存取本機應用程式或檔案。"
       installedTitle: "Windows 和 Linux 安裝"
-      installedBody: "在 Windows 上提供全部 81 個 KillerTools 公用程式和 94 項操作，以及支援的已安裝 Killer 應用程式的指令。Linux 使用相同的連線，但少了幾個工具。以本機 MCP 連線執行。"
+      installedBody: "在 Windows 上提供全部 {installedTools} 個 KillerTools 公用程式和 {installedOperations} 項操作，以及支援的已安裝 Killer 應用程式的指令。Linux 使用相同的連線，但少了幾個工具。以本機 MCP 連線執行。"
       browserTitle: '瀏覽器配套工具'
       browserBody: 相機、裝置、編輯器與簽名工具會開啟一個私人的 localhost 頁面。
     data:

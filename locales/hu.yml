@@ -2061,7 +2061,7 @@ pages:
     lead: "Adjon ügynökének hasznos KillerTools parancsokat. Csatlakozzon a nyilvános Cloudflare-kiszolgálóhoz a webbiztos segédprogramokért, vagy telepítse a KillerMCP-t Windowsra vagy Linuxra a helyi eszközökért és a támogatott Killer alkalmazásokért."
     status: A használni kívánt adatok és alkalmazások alapján válasszon csatlakozási módot.
     install: Telepítés
-    intro: A Windows-telepítő egyetlen helyi kapcsolatot biztosít az ügynöknek mind a 81 KillerTools segédprogramhoz, valamint a számítógépre telepített, támogatott Killer alkalmazások parancsaihoz. Az alkalmazásparancsok az alkalmazás verziójától és elérhetőségétől függenek. Nincs szükség külön Node-telepítésre vagy a forráskód letöltésére.
+    intro: "A Windows-telepítő egyetlen helyi kapcsolatot biztosít az ügynöknek mind a {installedTools} KillerTools segédprogramhoz, valamint a számítógépre telepített, támogatott Killer alkalmazások parancsaihoz. Az alkalmazásparancsok az alkalmazás verziójától és elérhetőségétől függenek. Nincs szükség külön Node-telepítésre vagy a forráskód letöltésére."
     download: Letöltés Windowsra
     meta:
       version: '{version} verzió'
@@ -2086,7 +2086,7 @@ pages:
       pickTitle: "Jelölje ki a KillerMCP-t, és nyomja meg a Telepítés gombot."
       pickBody: "A KillerSetup összekapcsolja a fiókjában lévő MI-alkalmazásokkal."
     hostedTitle: Csatlakozás telepítés nélkül
-    hostedBody: "A nyilvános Cloudflare-kiszolgáló 65 webbiztos KillerTools segédprogramot kínál HTTP-kapcsolaton át. Nem látja a fájljait és a telepített Killer alkalmazásokat. A KillerMCP másik 17 segédprogramja és minden asztali alkalmazásparancs telepített KillerMCP-t igényel."
+    hostedBody: "A nyilvános Cloudflare-kiszolgáló {hostedTools} webbiztos KillerTools segédprogramot kínál HTTP-kapcsolaton át. Nem látja a fájljait és a telepített Killer alkalmazásokat. A KillerMCP másik {installedOnly} segédprogramja és minden asztali alkalmazásparancs telepített KillerMCP-t igényel."
     actions:
       cursor: Hozzáadás a Cursorhoz
       vscode: Hozzáadás a VS Code-hoz
@@ -2166,9 +2166,9 @@ pages:
     cov:
       title: Melyik kapcsolat mire képes?
       hostedTitle: Cloudflare-kiszolgáló
-      hostedBody: 65 weben használható segédprogram 76 művelettel. Távolról, HTTP-n keresztül működik, telepítés nélkül. Nem fér hozzá helyi alkalmazásokhoz vagy fájlokhoz.
+      hostedBody: "{hostedTools} weben használható segédprogram {hostedOperations} művelettel. Távolról, HTTP-n keresztül működik, telepítés nélkül. Nem fér hozzá helyi alkalmazásokhoz vagy fájlokhoz."
       installedTitle: "Telepítés Windowsra és Linuxra"
-      installedBody: "Mind a 81 KillerTools segédprogram 94 művelettel Windowson, valamint a támogatott telepített Killer alkalmazások parancsai. Linuxon ugyanez a kapcsolat érhető el, néhány eszköz nélkül. Helyi MCP-kapcsolatként fut."
+      installedBody: "Mind a {installedTools} KillerTools segédprogram {installedOperations} művelettel Windowson, valamint a támogatott telepített Killer alkalmazások parancsai. Linuxon ugyanez a kapcsolat érhető el, néhány eszköz nélkül. Helyi MCP-kapcsolatként fut."
       browserTitle: Böngészőkiegészítők
       browserBody: A kamera-, eszköz-, szerkesztő- és aláírás-eszközök egy privát localhost oldalt nyitnak meg.
     data:

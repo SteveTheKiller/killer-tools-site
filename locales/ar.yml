@@ -2093,7 +2093,7 @@ pages:
     lead: "امنح وكيلك أوامر KillerTools مفيدة. اتصل بخادم Cloudflare العام للحصول على أدوات آمنة للويب، أو ثبّت KillerMCP على Windows أو Linux للحصول على أدوات محلية وتطبيقات Killer المدعومة."
     status: اختر الاتصال الذي يناسب البيانات والتطبيقات التي تريد استخدامها.
     install: تثبيت
-    intro: يمنح مثبّت Windows وكيلك اتصالًا محليًا واحدًا بجميع أدوات KillerTools الـ 81 والأوامر التي تعلن عنها تطبيقات Killer المدعومة المثبّتة على هذا الكمبيوتر. تعتمد أوامر التطبيقات على إصدار التطبيق وتوافره. لا حاجة إلى Node منفصل ولا إلى نسخة مصدرية.
+    intro: "يمنح مثبّت Windows وكيلك اتصالًا محليًا واحدًا بجميع أدوات KillerTools الـ {installedTools} والأوامر التي تعلن عنها تطبيقات Killer المدعومة المثبّتة على هذا الكمبيوتر. تعتمد أوامر التطبيقات على إصدار التطبيق وتوافره. لا حاجة إلى Node منفصل ولا إلى نسخة مصدرية."
     download: تنزيل لنظام Windows
     meta:
       version: الإصدار {version}
@@ -2118,7 +2118,7 @@ pages:
       pickTitle: "اختر KillerMCP واضغط على «تثبيت»."
       pickBody: "يربطه KillerSetup بتطبيقات الذكاء الاصطناعي في حسابك."
     hostedTitle: اتصل دون تثبيت
-    hostedBody: "يوفر خادم Cloudflare العام 65 أداة من KillerTools آمنة للويب عبر اتصال HTTP. لا يستطيع رؤية ملفاتك أو تطبيقات Killer المثبتة. أما الأدوات السبع عشرة الأخرى في KillerMCP وكل أوامر تطبيقات سطح المكتب فتتطلب KillerMCP مثبتًا."
+    hostedBody: "يوفر خادم Cloudflare العام {hostedTools} أداة من KillerTools آمنة للويب عبر اتصال HTTP. لا يستطيع رؤية ملفاتك أو تطبيقات Killer المثبتة. أما الأدوات الأخرى في KillerMCP، وعددها {installedOnly}، وكل أوامر تطبيقات سطح المكتب فتتطلب KillerMCP مثبتًا."
     actions:
       cursor: إضافة إلى Cursor
       vscode: إضافة إلى VS Code
@@ -2215,9 +2215,9 @@ pages:
     cov:
       title: أي اتصال يفعل ماذا؟
       hostedTitle: خادم Cloudflare
-      hostedBody: 65 أداة آمنة للويب بـ 76 عملية. يعمل عن بُعد عبر HTTP ولا يحتاج إلى تثبيت. لا يستطيع الوصول إلى التطبيقات أو الملفات المحلية.
+      hostedBody: "{hostedTools} أداة آمنة للويب بـ {hostedOperations} عملية. يعمل عن بُعد عبر HTTP ولا يحتاج إلى تثبيت. لا يستطيع الوصول إلى التطبيقات أو الملفات المحلية."
       installedTitle: "التثبيت على Windows وLinux"
-      installedBody: "جميع أدوات KillerTools البالغ عددها 81 بعمليات عددها 94 على Windows، إضافة إلى أوامر تطبيقات Killer المدعومة المثبتة. يوفر Linux الاتصال نفسه مع غياب بعض الأدوات. يعمل كاتصال MCP محلي."
+      installedBody: "جميع أدوات KillerTools البالغ عددها {installedTools} بعمليات عددها {installedOperations} على Windows، إضافة إلى أوامر تطبيقات Killer المدعومة المثبتة. يوفر Linux الاتصال نفسه مع غياب بعض الأدوات. يعمل كاتصال MCP محلي."
       browserTitle: مرافقات المتصفح
       browserBody: تفتح أدوات الكاميرا والجهاز والمحرر والتوقيع صفحة localhost خاصة.
     data:

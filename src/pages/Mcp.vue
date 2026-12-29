@@ -11,6 +11,7 @@ import { picture } from '@/utils/px';
 import { sentences } from '@/utils/sentences';
 import { windowsLine } from '@/utils/setupFile';
 import { setupForLinux } from '@/utils/setupForLinux';
+import { toolCounts } from '@/utils/toolCounts';
 
 const endpoint = 'https://mcp.killertools.net';
 const codexCommand = `codex mcp add killertools --url ${endpoint}`;
@@ -36,7 +37,8 @@ const vscodeInstallUrl = `vscode:mcp/install?${encodeURIComponent(JSON.stringify
 const { t, te, locale } = useI18n();
 const route = useRoute();
 useHashScroll();
-const sentence = (key: string, at: number) => sentences(t(key), locale.value)[at];
+const counts = computed(() => toolCounts(locale.value));
+const sentence = (key: string, at: number) => sentences(t(key, counts.value), locale.value)[at];
 
 const linux = linuxOf(navigator.userAgent);
 const linuxPackage = linuxPackages[['fedora', 'opensuse'].includes(linux) ? 1 : 0];
@@ -203,7 +205,7 @@ useHead({
         <h2 id="mcp-windows-title" class="kt-terminal-bar-title">
           {{ t('pages.setup.winHeading') }}
         </h2>
-        <TextLines list :text="t('pages.mcp.intro')" />
+        <TextLines list :text="t('pages.mcp.intro', counts)" />
         <div class="mcp-row">
           <a class="kt-search-btn" href="https://apps.microsoft.com/detail/XP8M0LV7XTWKG5" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7zm5.5 3v3h3v-3h-3zm4 0v3h3v-3h-3zm-4 4v3h3v-3h-3zm4 0v3h3v-3h-3zM8 7V5.5a4 4 0 0 1 8 0V7h-2V5.5a2 2 0 0 0-4 0V7H8z" /></svg>
@@ -245,7 +247,7 @@ useHead({
         <h2 id="mcp-hosted-title" class="kt-terminal-bar-title">
           {{ t('pages.mcp.hostedTitle') }}
         </h2>
-        <TextLines list :text="t('pages.mcp.hostedBody')" />
+        <TextLines list :text="t('pages.mcp.hostedBody', counts)" />
         <CommandRows :rows="[{ command: endpoint, name: t('pages.mcp.labels.serverUrl') }]" :copy-label="t('pages.mcp.actions.copyUrl')" />
         <div class="mcp-row">
           <a class="kt-search-btn" :href="cursorInstallUrl">{{ t('pages.mcp.actions.cursor') }}</a>
@@ -270,9 +272,9 @@ useHead({
           {{ t('pages.mcp.cov.title') }}
         </h2>
         <h3>{{ t('pages.mcp.cov.hostedTitle') }}</h3>
-        <TextLines list :text="t('pages.mcp.cov.hostedBody')" />
+        <TextLines list :text="t('pages.mcp.cov.hostedBody', counts)" />
         <h3>{{ t('pages.mcp.cov.installedTitle') }}</h3>
-        <TextLines list :text="t('pages.mcp.cov.installedBody')" />
+        <TextLines list :text="t('pages.mcp.cov.installedBody', counts)" />
         <h3>{{ t('pages.mcp.cov.browserTitle') }}</h3>
         <TextLines list :text="t('pages.mcp.cov.browserBody')" />
       </section>

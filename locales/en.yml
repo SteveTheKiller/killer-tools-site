@@ -2092,7 +2092,7 @@ pages:
     lead: "Give your agent useful KillerTools commands. Connect to the public Cloudflare server for web safe utilities, or install KillerMCP on Windows or Linux for local tools and supported Killer apps."
     status: Choose the connection that matches the data and apps you want to use.
     install: Install
-    intro: The Windows installer gives your agent one local connection for all 81 KillerTools utilities and commands advertised by supported Killer apps installed on this computer. App commands depend on the app version and availability. No separate Node or source checkout is needed.
+    intro: "The Windows installer gives your agent one local connection for all {installedTools} KillerTools utilities and commands advertised by supported Killer apps installed on this computer. App commands depend on the app version and availability. No separate Node or source checkout is needed."
     download: Download for Windows
     meta:
       version: Version {version}
@@ -2117,7 +2117,7 @@ pages:
       pickTitle: "Pick KillerMCP and press Install."
       pickBody: "KillerSetup connects it to the AI apps in your account."
     hostedTitle: Connect without installing
-    hostedBody: "The public Cloudflare server offers 65 web safe KillerTools utilities through an HTTP connection. It cannot see your files or installed Killer apps. The other 17 utilities in KillerMCP and every desktop app command require installed KillerMCP."
+    hostedBody: "The public Cloudflare server offers {hostedTools} web safe KillerTools utilities through an HTTP connection. It cannot see your files or installed Killer apps. The other {installedOnly} utilities in KillerMCP and every desktop app command require installed KillerMCP."
     actions:
       cursor: Add to Cursor
       vscode: Add to VS Code
@@ -2214,9 +2214,9 @@ pages:
     cov:
       title: Which connection does what?
       hostedTitle: Cloudflare server
-      hostedBody: 65 web safe utilities with 76 operations. Runs remotely over HTTP and needs no installation. Cannot access local apps or files.
+      hostedBody: "{hostedTools} web safe utilities with {hostedOperations} operations. Runs remotely over HTTP and needs no installation. Cannot access local apps or files."
       installedTitle: "Windows and Linux installation"
-      installedBody: "All 81 KillerTools utilities with 94 operations on Windows, plus commands from supported installed Killer apps. Linux has the same connection with a few tools left out. Runs as a local MCP connection."
+      installedBody: "All {installedTools} KillerTools utilities with {installedOperations} operations on Windows, plus commands from supported installed Killer apps. Linux has the same connection with a few tools left out. Runs as a local MCP connection."
       browserTitle: Browser companions
       browserBody: Camera, device, editor, and signature tools open a private localhost page.
     data:

@@ -2092,7 +2092,7 @@ pages:
     lead: "Svojemu agentu dajte uporabne ukaze KillerTools. Povežite se z javnim strežnikom Cloudflare za spletno varna orodja ali namestite KillerMCP v sistem Windows ali Linux za lokalna orodja in podprte aplikacije Killer."
     status: Izberite povezavo, ki ustreza podatkom in aplikacijam, ki jih želite uporabljati.
     install: Namestitev
-    intro: Namestitveni program za Windows agentu omogoči eno lokalno povezavo za vseh 81 orodij KillerTools in ukaze, ki jih ponujajo podprte aplikacije Killer v tem računalniku. Ukazi aplikacij so odvisni od njihove različice in razpoložljivosti. Ločena namestitev Node ali kopija izvorne kode nista potrebni.
+    intro: "Namestitveni program za Windows agentu omogoči eno lokalno povezavo za vseh {installedTools} orodij KillerTools in ukaze, ki jih ponujajo podprte aplikacije Killer v tem računalniku. Ukazi aplikacij so odvisni od njihove različice in razpoložljivosti. Ločena namestitev Node ali kopija izvorne kode nista potrebni."
     download: Prenesi za Windows
     meta:
       version: Različica {version}
@@ -2117,7 +2117,7 @@ pages:
       pickTitle: "Izberite KillerMCP in pritisnite Namesti."
       pickBody: "KillerSetup ga poveže s programi UI v vašem računu."
     hostedTitle: Povežite se brez namestitve
-    hostedBody: "Javni strežnik Cloudflare ponuja 65 spletno varnih orodij KillerTools prek povezave HTTP. Ne vidi vaših datotek ali nameščenih aplikacij Killer. Preostalih 17 orodij v KillerMCP in vsi ukazi namiznih aplikacij zahtevajo nameščen KillerMCP."
+    hostedBody: "Javni strežnik Cloudflare ponuja {hostedTools} spletno varnih orodij KillerTools prek povezave HTTP. Ne vidi vaših datotek ali nameščenih aplikacij Killer. Preostalih {installedOnly} orodij v KillerMCP in vsi ukazi namiznih aplikacij zahtevajo nameščen KillerMCP."
     actions:
       cursor: Dodaj v Cursor
       vscode: Dodaj v VS Code
@@ -2214,9 +2214,9 @@ pages:
     cov:
       title: Kaj omogoča posamezna povezava?
       hostedTitle: Strežnik Cloudflare
-      hostedBody: 65 orodij, primernih za spletno uporabo, s 76 operacijami. Deluje oddaljeno prek HTTP brez namestitve. Nima dostopa do lokalnih aplikacij ali datotek.
+      hostedBody: "{hostedTools} orodij, primernih za spletno uporabo, s {hostedOperations} operacijami. Deluje oddaljeno prek HTTP brez namestitve. Nima dostopa do lokalnih aplikacij ali datotek."
       installedTitle: "Namestitev v sistemu Windows in Linux"
-      installedBody: "Vseh 81 orodij KillerTools s 94 operacijami v sistemu Windows ter ukazi podprtih nameščenih aplikacij Killer. Linux ima isto povezavo, a brez nekaj orodij. Deluje kot lokalna povezava MCP."
+      installedBody: "Vseh {installedTools} orodij KillerTools s {installedOperations} operacijami v sistemu Windows ter ukazi podprtih nameščenih aplikacij Killer. Linux ima isto povezavo, a brez nekaj orodij. Deluje kot lokalna povezava MCP."
       browserTitle: Spremljevalne strani v brskalniku
       browserBody: Orodja za kamero, napravo, urejanje in podpis odprejo zasebno stran na localhost.
     data:
