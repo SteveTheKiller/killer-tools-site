@@ -187,6 +187,10 @@ html:not(.dark) .ndr-code {
   flex-direction: column;
   gap: 6px;
 }
+/* A pixel less at the sides than 85% gives, so that no line of a card breaks earlier for it */
+@media (min-width: 766px) {
+  .ndr-body { padding-inline: 13PX; }
+}
 
 .ndr-name {
   font-size: 0.88rem;
