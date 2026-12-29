@@ -373,9 +373,9 @@ html:not(.dark) .mcp-page { color: rgba(0, 0, 0, .75); }
 .mcp-heading { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: min(64px, calc(9.4vw / var(--ui-scale))); direction: ltr; }
 .mcp-mark { flex: none; width: 2.53em; height: 2.53em; object-fit: contain; }
 .mcp-wordmark { display: flex; align-items: baseline; margin: 0; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-size: 1em; font-weight: normal; }
-.mcp-wordmark span { position: relative; color: var(--kt-accent); font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; }
+.mcp-wordmark span { position: relative;font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; }
 .killermcp-wordmark { display: inline-block; direction: ltr; unicode-bidi: isolate; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-weight: normal; white-space: nowrap; }
-.killermcp-wordmark span { display: inline-block; color: var(--kt-accent); font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; vertical-align: 0; -webkit-text-stroke: .012em rgba(0, 0, 0, .7); text-shadow: 0 .08em 0 rgba(0, 0, 0, .5), 0 .16em .24em rgba(0, 0, 0, .35); }
+.killermcp-wordmark span { display: inline-block;font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; vertical-align: 0; -webkit-text-stroke: .012em rgba(0, 0, 0, .7); text-shadow: 0 .08em 0 rgba(0, 0, 0, .5), 0 .16em .24em rgba(0, 0, 0, .35); }
 html:not(.dark) .mcp-wordmark, html:not(.dark) .killermcp-wordmark { color: var(--kt-text, #111); }
 /* The window has round corners, and the shadow follows them. */
 .mcp-window { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 13px rgba(0, 0, 0, .4)); }

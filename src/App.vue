@@ -358,7 +358,7 @@ html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-
 /* The wordmarks, and large text and icons (24px and up, or 18.66px and bold), keep the accent itself.
    Everything smaller may get a lighter one (accent-text.ts). */
 :is(
-  .tool-title-compact, .site-title, .mcp-page h2, .mcp-wordmark span, .killermcp-wordmark span, .km-title, .ks-acronym,
+  .tool-title-compact, .site-title, .mcp-page h2, .km-title, .ks-acronym,
   .bf-drop-icon, .cr-message-icon, .sig-dropzone-icon, .kc-key-char, .kc-key-name, .otp-token-digits, .ts-stat-value,
   .dc-result-time, .dc-timer-countdown, .dc-timer-done-check, .dof-hf-value, .nd-result-time, .rc-result-time
 ) { --kt-accent-text: var(--kt-accent); --kt-accent-text-rgb: var(--kt-accent-rgb); }
@@ -496,17 +496,27 @@ html[data-kt-theme='light'] .home-all-tools-row {
   column-gap: 34px !important;
 }
 
+/* KillerMCP's name has its own magenta in every theme and accent, like the other apps' names, which are pictures.
+   In Light, the magenta is the marker stroke behind it. */
+.mcp-wordmark span,
+.killermcp-wordmark span {
+  color: #FF2BBD;
+}
+
 html[data-kt-theme='light'] .mcp-wordmark {
   isolation: isolate;
 }
 
 html[data-kt-theme='light'] .killermcp-wordmark span {
+  color: inherit;
   text-shadow: none !important;
   -webkit-text-stroke: 0 !important;
 }
 
 html[data-kt-theme='light'] .mcp-wordmark .on-marker {
+  --accent: #FF7AD0;
   padding: 0 4px;
+  color: #24231C;
   isolation: auto;
 }
 

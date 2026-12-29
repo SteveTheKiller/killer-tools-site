@@ -59,6 +59,16 @@ describe('mcp page', () => {
     expect(scrolledTo).toEqual([id]);
   });
 
+  // An app's name has its own colors on every page, whatever the site's theme and accent are.
+  it('keeps the magenta of the name out of the site\'s accent', () => {
+    const rules = ['src/App.vue', 'src/pages/Mcp.vue', 'src/layouts/base.layout.vue']
+      .flatMap(file => readFileSync(file, 'utf8').match(/^[^\n{}]*mcp-(?:wordmark|wm)[^{}]*\{[^{}]*(?:\{[^{}]*\}[^{}]*)?\}/gm) ?? []);
+    const colors = rules.flatMap(rule => rule.match(/(?<![\w-])(?:color|--accent): [^;]+;/g) ?? []);
+    expect(colors).toContain('color: #FF2BBD;');
+    expect(colors).toContain('--accent: #FF7AD0;');
+    expect(colors.filter(color => color.includes('--kt-accent'))).toEqual([]);
+  });
+
   // The top of the page uses the first sentence of longer texts.
   it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('has the first sentences in %s', (file) => {
     const { mcp } = parse(readFileSync(`locales/${file}`, 'utf8')).pages;

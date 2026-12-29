@@ -196,7 +196,6 @@ const tools = computed<ToolCategory[]>(() => [
 
   span {
     position: relative;
-    color: var(--kt-accent);
     font-family: var(--kt-font-accent);
     font-size: 1.28em;
   }
