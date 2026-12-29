@@ -82,8 +82,21 @@ describe('json-to-csv service', () => {
 
       expect(convertArrayToCsv({ array })).toMatchInlineSnapshot(`
         "a,b
-        hello \\"world\\",2"
+        "hello ""world""",2"
       `);
+    });
+
+    it('keeps line breaks inside a quoted value', () => {
+      expect(convertArrayToCsv({ array: [{ a: 'line 1\nline 2', b: 'x\r\ny' }] })).toBe('a,b\n"line 1\nline 2","x\r\ny"');
+    });
+
+    it('quotes a column name like a value', () => {
+      expect(convertArrayToCsv({ array: [{ 'a,b': 1, 'c"d': 2 }] })).toBe('"a,b","c""d"\n1,2');
+    });
+
+    it('puts an apostrophe before text that a spreadsheet would run as a formula, and leaves numbers alone', () => {
+      const array = [{ '=x': '=1+1', 'b': '+1', 'c': '-1', 'd': '@SUM(A1)', 'e': '\tx', 'f': '=A1,"2"', 'g': -1, 'h': ['=1', 2] }];
+      expect(convertArrayToCsv({ array })).toBe('\'=x,b,c,d,e,f,g,h\n\'=1+1,\'+1,\'-1,\'@SUM(A1),\'\tx,"\'=A1,""2""",-1,"\'=1,2"');
     });
 
     it('when a value is nested, it stays the JSON it was, and a plain list stays a list', () => {

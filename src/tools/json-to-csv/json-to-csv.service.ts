@@ -19,17 +19,16 @@ function serializeValue(value: unknown): string {
 
   // A plain list reads best as one. Anything nested deeper stays the JSON it was.
   if (typeof value === 'object' && !(Array.isArray(value) && value.every(item => item === null || typeof item !== 'object'))) {
-    const json = JSON.stringify(value);
-    return /[",]/.test(json) ? `"${json.replace(/"/g, '""')}"` : json;
+    return toField(JSON.stringify(value));
   }
 
-  const valueAsString = String(value).replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/"/g, '\\"');
+  return typeof value === 'number' ? String(value) : toField(String(value));
+}
 
-  if (valueAsString.includes(',')) {
-    return `"${valueAsString}"`;
-  }
-
-  return valueAsString;
+// Quoted the way RFC 4180 says, with an apostrophe before text that a spreadsheet would run as a formula.
+function toField(text: string): string {
+  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return /[",\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 }
 
 function convertArrayToCsv({ array }: { array: Record<string, unknown>[] }): string {
@@ -37,5 +36,5 @@ function convertArrayToCsv({ array }: { array: Record<string, unknown>[] }): str
 
   const rows = array.map(item => headers.map(header => serializeValue(item[header])));
 
-  return [headers.join(','), ...rows].join('\n');
+  return [headers.map(toField).join(','), ...rows].join('\n');
 }
