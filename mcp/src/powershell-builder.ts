@@ -2,6 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/server';
 import type { PSParameter } from '../../src/tools/powershell-builder/powershell-builder.data';
 import { z } from 'zod';
 import { cmdlets } from '../../src/tools/powershell-builder/powershell-builder.data';
+import { quoteLiteral } from '../../src/tools/powershell-builder/powershell-builder.service';
 
 function output(value: unknown) {
   const text = JSON.stringify(value);
@@ -12,10 +13,6 @@ function output(value: unknown) {
 
 function error(message: string) {
   return { content: [{ type: 'text' as const, text: message }], isError: true };
-}
-
-function quoteLiteral(value: string): string {
-  return `'${value.replace(/'/g, '\u0027\u0027')}'`;
 }
 
 // The catalog's own description names the accepted values where a parameter has a fixed set of them.

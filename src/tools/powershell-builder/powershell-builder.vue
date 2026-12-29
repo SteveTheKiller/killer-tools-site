@@ -2,6 +2,7 @@
 import type { PSCmdlet, PSParameter } from './powershell-builder.data';
 import { useDataI18n } from '@/composable/dataI18n';
 import { categories, cmdlets } from './powershell-builder.data';
+import { quoteArgument } from './powershell-builder.service';
 
 const { t } = useI18n();
 const tr = useDataI18n(import.meta.glob('./locales/*.json'));
@@ -71,13 +72,6 @@ const hiddenParamCount = computed(() => {
   return selectedCmdlet.value.parameters.filter((p: PSParameter) => !p.common).length;
 });
 
-function quoteIfNeeded(val: string): string {
-  if (!val.startsWith('$') && !val.startsWith('{') && /[\s&()[\]{};,`]/.test(val)) {
-    return `"${val}"`;
-  }
-  return val;
-}
-
 const assembledCommand = computed(() => {
   if (!selectedCmdlet.value) {
     return '';
@@ -97,14 +91,14 @@ const assembledCommand = computed(() => {
       if (p.type === 'string[]') {
         const items = val.split(',').map((s: string) => s.trim()).filter(Boolean);
         if (items.length) {
-          parts.push(`-${p.name} ${items.map(quoteIfNeeded).join(',')}`);
+          parts.push(`-${p.name} ${items.map(quoteArgument).join(',')}`);
         }
       }
       else if (p.type === 'scriptblock') {
         parts.push(`-${p.name} { ${val} }`);
       }
       else {
-        parts.push(`-${p.name} ${quoteIfNeeded(val)}`);
+        parts.push(`-${p.name} ${quoteArgument(val)}`);
       }
     }
   }
@@ -166,7 +160,7 @@ function enrichSnippet(command: string): string {
     if (!userVal) {
       continue;
     }
-    const quoted = quoteIfNeeded(userVal);
+    const quoted = quoteArgument(userVal);
     // Match -ParamName followed by a braced block, quoted string, or bare word
     const re = new RegExp(
       `(-${param.name}\\s+)(\\{[^}]+\\}|"[^"]*"|'[^']*'|\\S+)`,
