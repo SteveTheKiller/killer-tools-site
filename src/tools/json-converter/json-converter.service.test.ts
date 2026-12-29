@@ -19,7 +19,7 @@ describe('json-converter', () => {
 
   it('writes ordinary JSON as readable YAML', () => {
     expect(convertJson(`{name: 'x', on: true, none: null, list: [1, {a: 'one\\ntwo\\n'}], note: '${'word '.repeat(20).trim()}'}`, 'yaml'))
-      .toBe(`name: x\non: true\nnone: null\nlist:\n  - 1\n  - a: |\n      one\n      two\nnote: ${'word '.repeat(15).trim()}\n  ${'word '.repeat(5).trim()}\n`);
+      .toBe(`name: x\n"on": true\nnone: null\nlist:\n  - 1\n  - a: |\n      one\n      two\nnote: ${'word '.repeat(15).trim()}\n  ${'word '.repeat(5).trim()}\n`);
   });
 
   it('writes TOML', () => {

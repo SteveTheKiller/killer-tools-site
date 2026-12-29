@@ -111,7 +111,9 @@ describe('toml-converter', () => {
     };
     expect(JSON.parse(convertToml(toml, 'json'))).toEqual(result);
     expect(JSON.parse(convertToml(toml.replace(/\n/g, '\r\n'), 'json'))).toEqual(result);
-    expect(convertToml(`a = [${written}]\nb = ${written}\n`, 'yaml')).toBe(`a:\n  - ${expected}\nb: ${expected}\n`);
+    // YAML has no time without a date, and older readers take one for a number.
+    const inYaml = expected.includes('-') ? expected : `"${expected}"`;
+    expect(convertToml(`a = [${written}]\nb = ${written}\n`, 'yaml')).toBe(`a:\n  - ${inYaml}\nb: ${inYaml}\n`);
   });
 
   it('leaves keys, table names, strings and comments that look like dates alone', () => {

@@ -23,15 +23,66 @@ function formatYaml({
     throw new RangeError(indentSizeMessage);
   }
 
-  return stringifyYaml(yaml.parse(get(rawYaml)), { indent, sortKeys: get(sortKeys) });
+  return stringifyYaml(parseWithBareWords(get(rawYaml)), { indent, sortKeys: get(sortKeys) });
 }
 
 // Everything on the site that writes YAML goes through here, so text blocks read back unchanged.
 function stringifyYaml(value: unknown, { indent = 2, sortKeys = false } = {}) {
-  const document = new yaml.Document(value, { sortMapEntries: sortKeys });
+  const document = new yaml.Document(value, { sortMapEntries: sortKeys && byWrittenKey });
+  quoteMisreadText(document);
   keepLeadingSpaces(document, indent);
 
   return document.toString({ indent });
+}
+
+// YAML 1.1 readers, such as Ansible and PyYAML, take these words for true, false or null, and 12:30:45 for 45045.
+const yaml11Words = new Set(['y', 'n', 'yes', 'no', 'on', 'off', 'true', 'false', 'null', '~']);
+const clockLike = /^[-+]?\d[\d_]*(?::[0-5]?\d)+(?:\.[\d_]*)?$/;
+
+function isMisreadByYaml11(text: string) {
+  return yaml11Words.has(text.toLowerCase()) || clockLike.test(text);
+}
+
+// Stands before such text while YAML is formatted, when the file had it without quotes. It then gets none.
+const bareMark = '\0bare:';
+
+function withoutMark(text: string) {
+  return text.startsWith(bareMark) ? text.slice(bareMark.length) : text;
+}
+
+function parseWithBareWords(rawYaml: string): unknown {
+  const document = yaml.parseDocument(rawYaml);
+  if (document.errors.length > 0) {
+    throw document.errors[0];
+  }
+  yaml.visit(document, {
+    Scalar(_key, node) {
+      if (typeof node.value === 'string' && node.type === 'PLAIN' && !node.tag && isMisreadByYaml11(node.value)) {
+        node.value = bareMark + node.value;
+      }
+    },
+  });
+  return document.toJS();
+}
+
+function quoteMisreadText(document: yaml.Document) {
+  yaml.visit(document, {
+    Scalar(_key, node) {
+      if (typeof node.value !== 'string') {
+        return;
+      }
+      const text = withoutMark(node.value);
+      if (isMisreadByYaml11(text)) {
+        node.type = text === node.value ? 'QUOTE_DOUBLE' : 'PLAIN';
+        node.value = text;
+      }
+    },
+  });
+}
+
+function byWrittenKey(a: yaml.Pair, b: yaml.Pair) {
+  const [first, second] = [a, b].map(({ key }) => withoutMark(String(yaml.isScalar(key) ? key.value : key)));
+  return first < second ? -1 : first > second ? 1 : 0;
 }
 
 // A text block that starts with a space must state its indent. The yaml package states 2 at every size, and gets
