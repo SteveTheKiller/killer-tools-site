@@ -7,74 +7,55 @@
   </a>
 </p>
 
-Field techs don't have time for bloat. Every tool here exists because I needed it on the job. Each one opens in your browser, ready to use.
+[KillerTools.net](https://killertools.net) is a free, open-source site with 82 tools for IT work, in 28 languages. I built it as a field tech, and every tool opens in your browser, ready to use.
 
-I built this as a field tech for a large MSP, handling networking, sysadmin work, and endpoint support. KillerTools started as a fork of the excellent [IT-Tools](https://github.com/CorentinTh/it-tools) project by [Corentin Thomasset](https://github.com/CorentinTh) and grew into something built for the kind of work I actually do. I use it to look up Group Policy settings mid-ticket, work out a client's subnet, and pull port references without leaving the browser.
+## Features
 
-[KillerTools.net](https://killertools.net) has 82 tools in 28 languages. What you type stays in your browser, except in the few tools that have to ask an outside service, such as CVE, domain, and GIF searches. The site counts page views with [Umami](https://umami.is) and [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/), which use no cookies and collect nothing that identifies you. The [privacy policy](https://killertools.net/privacy) has the details.
+- Look up Exchange bounce codes, with the cause and the fix
+- Search Group Policy settings by name, path, or registry key
+- Turn Microsoft 365 license SKUs into product names
+- Build PowerShell commands from a list of cmdlets
+- Look up Windows error codes, stop codes, and event IDs
+- Search for CVEs by ID or keyword
+- Check a domain's registration, MX, SPF, DKIM, and DMARC
+- Trace email headers, and create SPF and DMARC records
+- Calculate IPv4 subnets and ranges, and generate IPv6 ULAs
+- Look up MAC address vendors, ports, and protocols
+- Get my PowerShell scripts and modules for Windows and MSP work
+- Convert JSON, YAML, TOML, XML, Markdown, and Base64 text and files
+- Convert number bases, text case, colors, dates, and temperatures
+- Convert text to binary or the NATO alphabet, and Roman numerals
+- Work out math and percentages
+- Generate passwords, passphrases, UUIDs, ULIDs, RSA keys, and BIP39 phrases
+- Encrypt and hash text with bcrypt and HMAC, and test password strength
+- Check the signatures in a PDF
+- Parse JWTs, URLs, user agents, and phone numbers
+- Edit HTML, escape entities, and create meta tags and OTP codes
+- Look up HTTP status codes, key codes, and your device's details
+- Compare texts and JSON
+- View, minify, and format JSON, SQL, XML, and YAML, and export CSV
+- Test regular expressions, and build crontab and chmod values
+- Create ASCII word art and lorem ipsum, count text, and pick emoji
+- Create and read QR codes
+- Search GIFs, record your camera, draw signatures, and make SVG placeholders
+- Calculate depth of field, exposure, ND filters, film development, and reciprocity
+- Get the Killer apps: [KillerPDF](https://killerpdf.net), [KillerNotes](https://killernotes.net), [KillerScan](https://killerscan.net), [KillerShell](https://killershell.net), [The Killendar](https://killendar.net), [KillerBench](https://killerbench.net), and [KillerShot](https://killershot.net)
+- Connect AI agents to the tools and apps with [KillerMCP](https://killertools.net/mcp)
 
-Built and maintained by [Steve the Killer](https://theKiller.net).
+## Run it yourself
 
----
+You need [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io). In the folder with the source code:
 
-## IT Tools
+```powershell
+pnpm install
+```
 
-| Tool | Description |
-|------|-------------|
-| **Exchange NDR Lookup** | Look up Exchange and M365 bounce codes with plain-language cause and fix guidance |
-| **Group Policy Reference** | Search common Windows GPO settings by name, path, registry key, or description |
-| **M365 License SKU Decoder** | Convert Microsoft 365 license SKU strings and GUIDs to readable product names |
-| **PowerShell Builder** | Pick a cmdlet, fill in the parameters, and copy the finished command |
-| **Windows Error Code Lookup** | Hex or decimal lookup covering system errors, BSODs, WMI, RPC, and MSI errors |
-| **Windows Event Lookup** | Event IDs with descriptions, severity levels, and common causes |
-| **CVE Lookup** | Live search against the NIST NVD by ID or keyword |
-| **Domain Lookup** | Registration details and email DNS checks (MX, SPF, DKIM, DMARC) for any domain in a single view |
-| **Email Header Parser** | Paste raw headers to trace the delivery hop chain and view SPF, DKIM, and DMARC results |
-| **Email Record Generator** | Build SPF and DMARC records from your mail providers and policies |
-| **IPv4 and IPv6 tools** | Subnet calculator, range expander, and IPv6 ULA generator |
-| **MAC Address Lookup** | Find the vendor of a device by its MAC address |
-| **Port & Protocol Reference** | Common ports and protocols with security notes and dangerous port flags |
-| **[Killer Scripts](https://github.com/SteveTheKiller/killer-scripts)** | PowerShell scripts for Windows administration and MSP field work |
-| **Killer Modules** | PowerShell modules you can install from the PowerShell Gallery |
+```powershell
+pnpm dev
+```
 
-## Everything Else
-
-| Category | Tools |
-|----------|-------|
-| **Conversion** | Base64 text and files, number bases, text case, colors, dates and times, JSON, YAML, TOML, XML, Markdown to HTML, math, percentages, Roman numerals, temperatures, text to binary, NATO alphabet |
-| **Web** | Device information, HTML entities, HTML editor, HTTP status codes, JSON diff, JWT parser, keycode info, meta tags, OTP codes, phone numbers, URL parser, user agent parser |
-| **Text** | ASCII word art, emoji picker, lorem ipsum, text diff, text statistics |
-| **Crypto** | Passwords and passphrases, password strength, bcrypt, BIP39, text encryption, hashes, HMAC, PDF signature checker, RSA keys, ULIDs, UUIDs |
-| **Development** | Chmod calculator, crontab generator, JSON viewer, minifier and CSV export, regex tester, SQL, XML and YAML formatting |
-| **Photography** | Depth of field, exposure equivalence, film development, ND filters, reciprocity failure |
-| **Images and video** | GIF search, camera recorder, QR code generator and reader, signature creator, SVG placeholders |
-
----
-
-## Killer Apps
-
-| App | Runs on | Description |
-|-----|---------|-------------|
-| [KillerPDF](https://killerpdf.net) | Windows, Linux, Android | PDF editor with its own engine. View, annotate, OCR, edit text, redact, sign, fill forms, compare, merge, split, and export to Word, Excel, and PowerPoint. |
-| [KillerShell](https://killershell.net) | Windows | File manager with tiled panes, a terminal, a text editor, file search, and system administration tools. |
-| [KillerNotes](https://killernotes.net) | Windows, Linux, Android | Encrypted rich-text notes with full-text search, tags, groups, links between notes, images, and tables. |
-| [The Killendar](https://killendar.net) | Windows, Linux, Android | Private calendar with month, week, day, agenda, and year views, recurring appointments, ICS import and export, and optional password encryption. |
-| [KillerScan](https://killerscan.net) | Windows, Linux | Network scanner with ARP and ping discovery, port probing, vendor lookup, and automatic device classification. |
-| [KillerBench](https://killerbench.net) | Windows, Linux | Diagnostic and repair workbench with automated checks and guarded repairs. |
-| [KillerShot](https://killershot.net) | Windows, Linux | Encrypted screenshot album and virtual camera, with text search inside captures, an editor with redaction, and MP4 or GIF recording. |
-
-[KillerMCP](https://killertools.net/mcp) connects AI agents to the KillerTools utilities and the Killer apps you have installed, on Windows and Linux.
-
----
-
-## Contributing
-
-Open a feature request or bug report in the [issues section](https://github.com/SteveTheKiller/killer-tools-site/issues/new/choose). I read them.
-
-If this saves you time on the job, [buying me a coffee](https://www.buymeacoffee.com/StevetheKiller) is appreciated but never expected.
-
----
+To report a bug or help out, start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-This project is under the [GNU GPLv3](LICENSE).
+KillerTools is licensed under the [GPLv3](LICENSE). It started as a fork of [IT-Tools](https://github.com/CorentinTh/it-tools) by [Corentin Thomasset](https://github.com/CorentinTh).
