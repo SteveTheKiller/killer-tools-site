@@ -1,4 +1,9 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
+
+function result(page: Page, testId: string) {
+  return page.getByTestId(testId).locator('.pc-result-val');
+}
 
 test.describe('Tool - Percentage calculator', () => {
   test.beforeEach(async ({ page }) => {
@@ -6,31 +11,29 @@ test.describe('Tool - Percentage calculator', () => {
   });
 
   test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('Percentage calculator - IT Tools');
+    await expect(page).toHaveTitle('Percentage calculator | Killer Tools');
   });
 
   test('Correctly works out percentages', async ({ page }) => {
-    await page.getByTestId('percentageX').locator('input').fill('123');
-    await page.getByTestId('percentageY').locator('input').fill('456');
-    await expect(page.getByTestId('percentageResult').locator('input')).toHaveValue('560.88');
+    await page.getByTestId('percentageX').fill('123');
+    await page.getByTestId('percentageY').fill('456');
+    await expect(result(page, 'percentageResult')).toHaveText('560.88');
 
-    await page.getByTestId('numberX').locator('input').fill('123');
-    await page.getByTestId('numberY').locator('input').fill('456');
-    await expect(page.getByTestId('numberResult').locator('input')).toHaveValue('26.973684210526315');
+    await page.getByTestId('numberX').fill('123');
+    await page.getByTestId('numberY').fill('456');
+    await expect(result(page, 'numberResult')).toHaveText('26.97368421%');
 
-    await page.getByTestId('numberFrom').locator('input').fill('123');
-    await page.getByTestId('numberTo').locator('input').fill('456');
-    await expect(page.getByTestId('percentageIncreaseDecrease').locator('input')).toHaveValue('270.7317073170732');
+    await page.getByTestId('numberFrom').fill('123');
+    await page.getByTestId('numberTo').fill('456');
+    await expect(result(page, 'percentageIncreaseDecrease')).toHaveText('+270.73170732%');
   });
 
   test('Displays empty results for incomplete input', async ({ page }) => {
-    await page.getByTestId('percentageX').locator('input').fill('123');
-    await expect(page.getByTestId('percentageResult').locator('input')).toHaveValue('');
+    await page.getByTestId('percentageX').fill('123');
+    await page.getByTestId('numberY').fill('456');
+    await page.getByTestId('numberFrom').fill('123');
 
-    await page.getByTestId('numberY').locator('input').fill('456');
-    await expect(page.getByTestId('numberResult').locator('input')).toHaveValue('');
-
-    await page.getByTestId('numberFrom').locator('input').fill('123');
-    await expect(page.getByTestId('percentageIncreaseDecrease').locator('input')).toHaveValue('');
+    await expect(page.locator('.pc-result-empty')).toHaveCount(3);
+    await expect(page.locator('.pc-result-val')).toHaveCount(0);
   });
 });

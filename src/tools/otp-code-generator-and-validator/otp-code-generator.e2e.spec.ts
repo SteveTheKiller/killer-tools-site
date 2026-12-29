@@ -9,39 +9,31 @@ test.describe('Tool - OTP code generator', () => {
   });
 
   test('Has title', async ({ page }) => {
-    await expect(page).toHaveTitle('OTP code generator - IT Tools');
+    await expect(page).toHaveTitle('OTP code generator | Killer Tools');
   });
 
   test('Secret hexa value is computed from provided secret', async ({ page }) => {
-    await page.getByPlaceholder('Paste your TOTP secret...').fill('ITTOOLS');
+    await page.locator('.otp-input').fill('ITTOOLS');
 
-    const secretInHex = await page.getByPlaceholder('Secret in hex will be displayed here').inputValue();
-
-    expect(secretInHex).toEqual('44e6e72e02');
+    await expect(page.locator('.otp-row-detail').filter({ hasText: '44e6e72e02' })).toHaveCount(1);
   });
 
   test('OTP a generated from the provided secret', async ({ page }) => {
-    await page.getByPlaceholder('Paste your TOTP secret...').fill('ITTOOLS');
+    await page.locator('.otp-input').fill('ITTOOLS');
 
-    const previousOtp = await page.getByTestId('previous-otp').textContent();
-    const currentOtp = await page.getByTestId('current-otp').textContent();
-    const nextOtp = await page.getByTestId('next-otp').textContent();
-
-    expect(previousOtp?.trim()).toEqual('028034');
-    expect(currentOtp?.trim()).toEqual('162195');
-    expect(nextOtp?.trim()).toEqual('452815');
+    const adjacent = page.locator('.otp-row:not(.otp-row-detail) .otp-value');
+    await expect(adjacent.first()).toHaveText('028034');
+    await expect(page.locator('.otp-token-digits')).toHaveText('162195');
+    await expect(adjacent.last()).toHaveText('452815');
   });
 
   test('You can generate a new random secret', async ({ page }) => {
-    const initialSecret = await page.getByPlaceholder('Paste your TOTP secret...').inputValue();
-    await page
-      .locator('div')
-      .filter({ hasText: /^Secret$/ })
-      .getByRole('button')
-      .click();
+    const secret = page.locator('.otp-input');
+    await expect(secret).not.toHaveValue('');
+    const initialSecret = await secret.inputValue();
 
-    const newSecret = await page.getByPlaceholder('Paste your TOTP secret...').inputValue();
+    await page.locator('.otp-refresh-btn').click();
 
-    expect(newSecret).not.toEqual(initialSecret);
+    await expect(secret).not.toHaveValue(initialSecret);
   });
 });

@@ -6,13 +6,16 @@ test.describe('Tool - Password generator', () => {
   });
 
   test('Has title', async ({ page }) => {
-    await expect(page).toHaveTitle('Password generator - Killer Tools');
+    await expect(page).toHaveTitle('Password generator | Killer Tools');
   });
 
   test('New password on refresh', async ({ page }) => {
-    const initial = await page.getByPlaceholder('Generated password...').inputValue();
+    const password = page.locator('.terminal-text');
+    await expect(password).not.toHaveText('...');
+    const initial = await password.textContent();
+
     await page.getByRole('button', { name: 'Refresh' }).click();
-    const next = await page.getByPlaceholder('Generated password...').inputValue();
-    expect(next).not.toEqual(initial);
+
+    await expect(password).not.toHaveText(initial!);
   });
 });

@@ -1,34 +1,35 @@
+import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
-test.describe('Date time converter - json to yaml', () => {
+function output(page: Page, label: string) {
+  return page.locator('.dt-row').filter({ has: page.getByText(label, { exact: true }) }).locator('.dt-value');
+}
+
+test.describe('Tool - Date-time converter', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/date-converter');
   });
 
   test('Has correct title', async ({ page }) => {
-    await expect(page).toHaveTitle('Date-time converter - IT Tools');
+    await expect(page).toHaveTitle('Date-time converter | Killer Tools');
   });
 
   test('Format is auto detected from a date and the date is correctly converted', async ({ page }) => {
-    const initialFormat = await page.getByTestId('date-time-converter-format-select').textContent();
-    expect(initialFormat?.trim()).toEqual('Timestamp');
+    const format = page.locator('.dt-fmt-label');
+    await expect(format).toHaveText('Timestamp');
 
-    await page.getByTestId('date-time-converter-input').fill('2023-04-12T23:10:24+02:00');
+    await page.locator('.dt-input').fill('2023-04-12T23:10:24+02:00');
 
-    const detectedFormat = await page.getByTestId('date-time-converter-format-select').textContent();
-    expect(detectedFormat?.trim()).toEqual('ISO 8601');
-
-    expect((await page.getByTestId('JS locale date string').inputValue()).trim()).toEqual(
-      'Wed Apr 12 2023 23:10:24 GMT+0200 (Central European Summer Time)',
-    );
-    expect((await page.getByTestId('ISO 8601').inputValue()).trim()).toEqual('2023-04-12T23:10:24+02:00');
-    expect((await page.getByTestId('ISO 9075').inputValue()).trim()).toEqual('2023-04-12 23:10:24');
-    expect((await page.getByTestId('Unix timestamp').inputValue()).trim()).toEqual('1681333824');
-    expect((await page.getByTestId('RFC 7231').inputValue()).trim()).toEqual('Wed, 12 Apr 2023 21:10:24 GMT');
-    expect((await page.getByTestId('RFC 3339').inputValue()).trim()).toEqual('2023-04-12T23:10:24+02:00');
-    expect((await page.getByTestId('Timestamp').inputValue()).trim()).toEqual('1681333824000');
-    expect((await page.getByTestId('UTC format').inputValue()).trim()).toEqual('Wed, 12 Apr 2023 21:10:24 GMT');
-    expect((await page.getByTestId('Mongo ObjectID').inputValue()).trim()).toEqual('64371e400000000000000000');
-    expect((await page.getByTestId('Excel date/time').inputValue()).trim()).toEqual('45028.88222222222');
+    await expect(format).toHaveText('ISO 8601');
+    await expect(output(page, 'JS locale date string')).toHaveText('Wed Apr 12 2023 23:10:24 GMT+0200 (Central European Summer Time)');
+    await expect(output(page, 'ISO 8601')).toHaveText('2023-04-12T23:10:24+02:00');
+    await expect(output(page, 'ISO 9075')).toHaveText('2023-04-12 23:10:24');
+    await expect(output(page, 'Unix timestamp')).toHaveText('1681333824');
+    await expect(output(page, 'RFC 7231')).toHaveText('Wed, 12 Apr 2023 21:10:24 GMT');
+    await expect(output(page, 'RFC 3339')).toHaveText('2023-04-12T23:10:24+02:00');
+    await expect(output(page, 'Timestamp')).toHaveText('1681333824000');
+    await expect(output(page, 'UTC format')).toHaveText('Wed, 12 Apr 2023 21:10:24 GMT');
+    await expect(output(page, 'Mongo ObjectID')).toHaveText('64371e400000000000000000');
+    await expect(output(page, 'Excel date/time')).toHaveText('45028.88222222222');
   });
 });
