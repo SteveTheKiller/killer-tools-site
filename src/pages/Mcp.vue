@@ -371,9 +371,9 @@ useHead({
 
 <style scoped>
 /* The layout and the quiet sections are the setup page's. */
-.mcp-page { width: min(100%, 1420px); margin: 0 auto; padding: 24px 0 40px; font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+.mcp-page { width: min(100%, 1124px); margin: 0 auto; padding: 24px 0 40px; font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
 .mcp-page a { color: var(--kt-accent); }
-.mcp-heading { display: flex; align-items: center; gap: .04em; margin-top: -10px; font-size: clamp(34px, calc(4vw / var(--ui-scale)), 82px); direction: ltr; }
+.mcp-heading { display: flex; align-items: center; gap: .04em; margin-top: -6px; font-size: 48px; direction: ltr; }
 /* The name reads left to right everywhere, and stands on the side where the words start. */
 :global(html[dir='rtl'] .mcp-heading) { justify-content: flex-end; }
 /* Family icon rule: a little taller than the wordmark beside it, centered on it, close to it */
@@ -387,11 +387,11 @@ html:not(.dark) .mcp-wordmark, html:not(.dark) .killermcp-wordmark { color: var(
 .mcp-window { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 13px rgba(0, 0, 0, .4)); }
 .mcp-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
 
-h2 { margin: 0 0 8px; color: var(--kt-accent); font-family: var(--kt-font-page-title); font-size: 24px; font-weight: normal; }
+h2 { margin: 0 0 8px; color: var(--kt-accent); font-family: var(--kt-font-page-title); font-size: 24px; font-weight: normal; line-height: 1.2; }
 h3 { margin: 14px 0 6px; color: var(--kt-text, #fff); font-size: 13px; font-weight: 700; }
 html:not(.dark) h3 { color: var(--kt-text, #111); }
-.mcp-two, .mcp-one { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); scroll-margin-top: 12px; }
-.mcp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.mcp-two, .mcp-one { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--kt-chrome-border, rgba(255, 255, 255, .14)); scroll-margin-top: 12px; }
+.mcp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 44px; }
 .mcp-two > section { min-width: 0; scroll-margin-top: 12px; }
 .mcp-two > section > :last-child { margin-bottom: 0; }
 .mcp-two p, .mcp-one p, .mcp-list li { font-size: 13px; line-height: 1.6; color: rgba(255, 255, 255, .85); }
@@ -433,10 +433,8 @@ html:not(.dark) .mcp-download:focus-visible { outline-color: var(--kt-text, #111
   .mcp-two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .mcp-app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 892px) {
-  .mcp-heading { font-size: clamp(34px, 11vw, 54px); }
-}
 @media (max-width: 720px) {
+  .mcp-heading { font-size: clamp(34px, 11vw, 48px); }
   .mcp-page { padding: 14px 0 32px; }
   .mcp-app-grid { grid-template-columns: minmax(0, 1fr); }
 }
