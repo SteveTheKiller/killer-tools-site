@@ -17,6 +17,7 @@ import { useValidation } from '@/composable/validation';
 import { withDefaultOnError } from '@/utils/defaults';
 import {
   dateToExcelFormat,
+  dateToMongoObjectId,
   excelFormatToDate,
   isExcelFormat,
   isISO8601DateTimeString,
@@ -43,7 +44,7 @@ const formats: DateFormat[] = [
   { name: 'Unix timestamp', fromDate: date => String(getUnixTime(date)), toDate: sec => fromUnixTime(+sec), formatMatcher: date => isUnixTimestamp(date) },
   { name: 'Timestamp', fromDate: date => String(getTime(date)), toDate: ms => new Date(+ms), formatMatcher: date => isTimestamp(date) },
   { name: 'UTC format', fromDate: date => date.toUTCString(), toDate, formatMatcher: date => isUTCDateString(date) },
-  { name: 'Mongo ObjectID', fromDate: date => `${Math.floor(date.getTime() / 1000).toString(16)}0000000000000000`, toDate: objectId => new Date(Number.parseInt(objectId.substring(0, 8), 16) * 1000), formatMatcher: date => isMongoObjectId(date) },
+  { name: 'Mongo ObjectID', fromDate: dateToMongoObjectId, toDate: objectId => new Date(Number.parseInt(objectId.substring(0, 8), 16) * 1000), formatMatcher: date => isMongoObjectId(date) },
   { name: 'Excel date/time', fromDate: date => dateToExcelFormat(date), toDate: excelFormatToDate, formatMatcher: isExcelFormat },
 ];
 

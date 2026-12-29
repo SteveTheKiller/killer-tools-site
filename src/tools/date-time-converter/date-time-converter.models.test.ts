@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   dateToExcelFormat,
+  dateToMongoObjectId,
   excelFormatToDate,
   isExcelFormat,
   isISO8601DateTimeString,
@@ -14,6 +15,16 @@ import {
 } from './date-time-converter.models';
 
 describe('date-time-converter models', () => {
+  describe('dateToMongoObjectId', () => {
+    it.each([['1970-01-01T00:00:00Z', '00000000'], ['1971-01-01T00:00:00Z', '01e13380'], ['2023-04-12T21:10:24Z', '64371e40'], ['2106-02-07T06:28:15Z', 'ffffffff']])('writes %s with eight digits for the time', (date, time) => {
+      expect(dateToMongoObjectId(new Date(date))).toBe(`${time}0000000000000000`);
+    });
+
+    it.each(['1969-12-31T23:59:59Z', '2106-02-07T06:28:16Z'])('has none for %s, which an ObjectID cannot hold', (date) => {
+      expect(dateToMongoObjectId(new Date(date))).toBe('');
+    });
+  });
+
   describe('isISO8601DateTimeString', () => {
     it('should return true for valid ISO 8601 date strings', () => {
       expect(isISO8601DateTimeString('2021-01-01T00:00:00.000Z')).toBe(true);

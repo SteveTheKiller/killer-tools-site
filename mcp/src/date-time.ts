@@ -11,7 +11,7 @@ import {
   parseISO,
 } from 'date-fns';
 import { z } from 'zod';
-import { dateToExcelFormat, excelFormatToDate } from '../../src/tools/date-time-converter/date-time-converter.models';
+import { dateToExcelFormat, dateToMongoObjectId, excelFormatToDate } from '../../src/tools/date-time-converter/date-time-converter.models';
 
 const formats = ['iso8601', 'iso9075', 'rfc3339', 'rfc7231', 'unix_seconds', 'timestamp_ms', 'utc', 'mongo_object_id', 'excel'] as const;
 
@@ -56,7 +56,7 @@ export function registerDateTime(server: McpServer) {
         unixSeconds: String(getUnixTime(date)),
         timestampMs: String(getTime(date)),
         utc: date.toUTCString(),
-        mongoObjectId: `${Math.floor(date.getTime() / 1000).toString(16)}0000000000000000`,
+        mongoObjectId: dateToMongoObjectId(date),
         excel: dateToExcelFormat(date),
       };
       return { content: [{ type: 'text' as const, text: JSON.stringify(result) }] };

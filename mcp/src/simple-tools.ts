@@ -1,11 +1,11 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { escape } from 'lodash';
-import { ulid } from 'ulid';
 import { NIL, v1, v3, v4, v5, validate as validateUuid } from 'uuid';
 import { z } from 'zod';
 import { computeChmodOctalRepresentation, computeChmodSymbolicRepresentation } from '../../src/tools/chmod-calculator/chmod-calculator.service';
 import { unescapeHtmlEntities } from '../../src/tools/html-entities/html-entities.service';
 import { buildSvgPlaceholder } from '../../src/tools/svg-placeholder-generator/svg-placeholder-generator.service';
+import { generateUlids } from '../../src/tools/ulid-generator/ulid-generator.service';
 import { textToBase64 } from '../../src/utils/base64';
 
 const inputText = z.string().max(4096);
@@ -59,7 +59,7 @@ export function registerSimpleTools(server: McpServer) {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Generate up to 100 ULIDs using the KillerTools generator.',
     inputSchema: { count: z.number().int().min(1).max(100).default(1) },
-  }, async ({ count }) => result({ ids: Array.from({ length: count }, () => ulid()) }));
+  }, async ({ count }) => result({ ids: generateUlids(count) }));
 
   server.registerTool('generate_uuids', {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },

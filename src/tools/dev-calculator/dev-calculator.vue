@@ -7,6 +7,7 @@ import {
   calcDilutionVolumes,
   developers,
   filmStocks,
+  fitsDeveloper,
   formatTime,
   pushPullAdjust,
   pushPullStops,
@@ -127,6 +128,9 @@ watch(film, (newFilm) => {
   }
   else if (newFilm.process === 'E6') {
     selectedDevId.value = 'e6';
+  }
+  else if (!fitsDeveloper(newFilm, selectedDevId.value)) {
+    selectedDevId.value = developers.find(dev => fitsDeveloper(newFilm, dev.id) && newFilm.times[dev.id])!.id;
   }
 });
 

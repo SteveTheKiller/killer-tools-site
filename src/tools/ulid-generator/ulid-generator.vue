@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import _ from 'lodash';
-import { ulid } from 'ulid';
 import { computedRefreshable } from '@/composable/computedRefreshable';
 import { useCopy } from '@/composable/copy';
+import { generateUlids } from './ulid-generator.service';
 
 const { t } = useI18n();
 
@@ -10,7 +9,7 @@ const amount = useStorage('ulid-generator-amount', 1);
 const format = useStorage<'raw' | 'json'>('ulid-generator-format', 'raw');
 
 const [ulids, refreshUlids] = computedRefreshable(() => {
-  const ids = _.times(amount.value, () => ulid());
+  const ids = generateUlids(amount.value);
   if (format.value === 'json') {
     return JSON.stringify(ids, null, 2);
   }

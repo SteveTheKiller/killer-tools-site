@@ -4,6 +4,7 @@ import {
   calcDilutionVolumes,
   developers,
   filmStocks,
+  fitsDeveloper,
   formatTime,
   pushPullAdjust,
   tempAdjust,
@@ -44,6 +45,9 @@ export function registerFilmDevelopment(server: McpServer) {
     const developer = developers.find(item => item.id === developerId);
     if (!film || !developer) {
       return invalid('Unknown film or developer');
+    }
+    if (!fitsDeveloper(film, developerId)) {
+      return invalid(`${film.name} is black and white film, and ${developer.name} is for color film. Choose a black and white developer.`);
     }
     const dilution = developer.dilutions[dilutionIndex ?? developer.defaultDilution];
     if (!dilution) {

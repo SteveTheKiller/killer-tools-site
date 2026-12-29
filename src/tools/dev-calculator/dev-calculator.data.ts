@@ -1039,11 +1039,20 @@ export function pushPullAdjust(seconds: number, stops: number): number {
 }
 
 /**
+ * C-41 and E-6 developers are for color film. Only film for a color process names one.
+ */
+export function fitsDeveloper(film: FilmEntry, developerId: string): boolean {
+  return film.process !== undefined || !['c41', 'e6'].includes(developerId);
+}
+
+/**
  * Format seconds as Xm Ys string.
  */
 export function formatTime(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const s = Math.round(seconds % 60);
+  // Rounded before it is split, so 119.7 seconds is 2m and not 1m 60s.
+  const total = Math.round(seconds);
+  const m = Math.floor(total / 60);
+  const s = total % 60;
   if (m === 0) {
     return `${s}s`;
   }

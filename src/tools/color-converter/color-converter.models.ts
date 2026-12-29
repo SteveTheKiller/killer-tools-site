@@ -1,7 +1,7 @@
 import type { Colord } from 'colord';
-import { colord } from 'colord';
 import { useValidation } from '@/composable/validation';
 import { withDefaultOnError } from '@/utils/defaults';
+import { parseColor } from './color-converter.service';
 
 export { buildColorFormat, removeAlphaChannelWhenOpaque };
 
@@ -11,7 +11,7 @@ function removeAlphaChannelWhenOpaque(hexColor: string) {
 
 function buildColorFormat({
   label,
-  parse = value => colord(value),
+  parse = parseColor,
   format,
   placeholder,
   invalidMessage = `Invalid ${label.toLowerCase()} format.`,

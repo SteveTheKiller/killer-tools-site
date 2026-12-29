@@ -1,14 +1,8 @@
 import type { McpServer } from '@modelcontextprotocol/server';
-import { colord, extend } from 'colord';
-import cmykPlugin from 'colord/plugins/cmyk';
-import hwbPlugin from 'colord/plugins/hwb';
-import lchPlugin from 'colord/plugins/lch';
-import namesPlugin from 'colord/plugins/names';
 import cronstrue from 'cronstrue';
 import { z } from 'zod';
+import { parseColor } from '../../src/tools/color-converter/color-converter.service';
 import { readCronSchedule } from '../../src/utils/cronSchedule';
-
-extend([cmykPlugin, hwbPlugin, lchPlugin, namesPlugin]);
 
 function result(value: unknown) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(value) }] };
@@ -20,7 +14,7 @@ export function registerFormatParsers(server: McpServer) {
     description: 'Convert a color into the formats shown by KillerTools Color Converter.',
     inputSchema: { color: z.string().trim().min(1).max(128) },
   }, async ({ color }) => {
-    const parsed = colord(color);
+    const parsed = parseColor(color);
     if (!parsed.isValid()) {
       return { content: [{ type: 'text' as const, text: 'Invalid color' }], isError: true };
     }

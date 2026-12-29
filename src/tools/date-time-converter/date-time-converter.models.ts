@@ -2,6 +2,7 @@ import _ from 'lodash';
 
 export {
   dateToExcelFormat,
+  dateToMongoObjectId,
   excelFormatToDate,
   isExcelFormat,
   isISO8601DateTimeString,
@@ -56,6 +57,12 @@ function isUTCDateString(date?: string) {
 
 function dateToExcelFormat(date: Date) {
   return String(((date.getTime()) / (1000 * 60 * 60 * 24)) + 25569);
+}
+
+// An ObjectID begins with the time in seconds, always eight hex digits, so it ends in 2106.
+function dateToMongoObjectId(date: Date) {
+  const seconds = Math.floor(date.getTime() / 1000);
+  return seconds >= 0 && seconds <= 0xFFFF_FFFF ? seconds.toString(16).padStart(8, '0').padEnd(24, '0') : '';
 }
 
 function excelFormatToDate(excelFormat: string | number) {
