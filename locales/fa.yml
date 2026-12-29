@@ -402,6 +402,7 @@ tools:
       compareTitle: مقایسه
       stringLabel: رشته
       stringPlaceholder: رشته شما برای bcrypt...
+      lengthWarning: bcrypt فقط 72 بایت اول را می‌خواند و این مقدار {bytes} بایت دارد. هر چه پس از آن بیاید بررسی نمی‌شود.
       saltRoundsLabel: دورهای salt
       outputLabel: خروجی
       copyHash: کپی هش
@@ -538,7 +539,7 @@ tools:
       languageKorean: کره‌ای
       languagePortuguese: پرتغالی
       languageSpanish: اسپانیایی
-      entropyLengthError: طول آنتروپی باید >= 16 و <= 32 و مضرب 4 باشد
+      entropyLengthError: طول آنتروپی باید >= 32 و <= 64 و مضرب 8 باشد
       entropyHexError: آنتروپی باید یک رشته شانزده‌دهی باشد
       invalidMnemonic: عبارت یادآور نامعتبر
       entropyCopied: آنتروپی در کلیپ‌بورد کپی شد
@@ -762,6 +763,7 @@ tools:
       kelvin: کلوین
       celsius: سلسیوس
       fahrenheit: فارنهایت
+      belowAbsoluteZero: هیچ چیز سردتر از صفر مطلق نیست که برابر {absoluteZero} است.
       rankine: رانکین
       delisle: دلیسل
       newton: نیوتن

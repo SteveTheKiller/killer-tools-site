@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { UAParser } from 'ua-parser-js';
 import { withDefaultOnError } from '@/utils/defaults';
+import { parseUserAgent } from './user-agent-parser.service';
 
 const { t } = useI18n();
 
@@ -8,7 +8,7 @@ const ua = ref(navigator.userAgent as string);
 
 function getUserAgentInfo(userAgent: string) {
   return userAgent.trim().length > 0
-    ? UAParser(userAgent.trim())
+    ? parseUserAgent(userAgent.trim())
     : undefined;
 }
 

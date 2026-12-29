@@ -402,6 +402,7 @@ tools:
       compareTitle: 비교
       stringLabel: 문자열
       stringPlaceholder: bcrypt할 문자열...
+      lengthWarning: bcrypt는 처음 72바이트만 읽는데 이 값은 {bytes}바이트입니다. 그 뒤의 내용은 확인하지 않습니다.
       saltRoundsLabel: 솔트 라운드
       outputLabel: 출력
       copyHash: 해시 복사
@@ -538,7 +539,7 @@ tools:
       languageKorean: 한국어
       languagePortuguese: 포르투갈어
       languageSpanish: 스페인어
-      entropyLengthError: 엔트로피 길이는 16 이상 32 이하이며 4의 배수여야 합니다
+      entropyLengthError: 엔트로피 길이는 32 이상 64 이하이며 8의 배수여야 합니다
       entropyHexError: 엔트로피는 16진수 문자열이어야 합니다
       invalidMnemonic: 올바르지 않은 니모닉
       entropyCopied: 엔트로피가 클립보드에 복사되었습니다
@@ -762,6 +763,7 @@ tools:
       kelvin: 켈빈
       celsius: 섭씨
       fahrenheit: 화씨
+      belowAbsoluteZero: 절대 영도({absoluteZero})보다 차가운 것은 없습니다.
       rankine: 랭킨
       delisle: 들릴
       newton: 뉴턴

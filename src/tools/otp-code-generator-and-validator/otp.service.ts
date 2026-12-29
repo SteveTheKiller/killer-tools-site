@@ -136,5 +136,5 @@ function buildKeyUri({
 }
 
 function generateSecret() {
-  return createToken({ length: 16, alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567' });
+  return createToken({ length: 32, alphabet: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567' });
 }

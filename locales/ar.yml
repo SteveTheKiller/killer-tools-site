@@ -403,6 +403,7 @@ tools:
       compareTitle: المقارنة
       stringLabel: النص
       stringPlaceholder: النص الذي تريد تطبيق bcrypt عليه...
+      lengthWarning: يقرأ bcrypt أول 72 بايت فقط، وطول هذه القيمة {bytes} بايت. ولا يتم التحقق من أي شيء بعدها.
       saltRoundsLabel: جولات الملح
       outputLabel: المخرجات
       copyHash: نسخ التجزئة
@@ -539,7 +540,7 @@ tools:
       languageKorean: الكورية
       languagePortuguese: البرتغالية
       languageSpanish: الإسبانية
-      entropyLengthError: يجب أن يكون طول الإنتروبيا 16 أو أكثر و32 أو أقل ومضاعفًا للعدد 4
+      entropyLengthError: يجب أن يكون طول الإنتروبيا 32 أو أكثر و64 أو أقل ومضاعفًا للعدد 8
       entropyHexError: يجب أن تكون الإنتروبيا نصًا سداسيًا عشريًا
       invalidMnemonic: عبارة تذكيرية غير صالحة
       entropyCopied: تم نسخ الإنتروبيا إلى الحافظة
@@ -763,6 +764,7 @@ tools:
       kelvin: كلفن
       celsius: سيلسيوس
       fahrenheit: فهرنهايت
+      belowAbsoluteZero: لا شيء أبرد من الصفر المطلق، وهو {absoluteZero}.
       rankine: رانكين
       delisle: ديليل
       newton: نيوتن

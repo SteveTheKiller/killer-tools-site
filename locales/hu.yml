@@ -402,6 +402,7 @@ tools:
       compareTitle: ÖSSZEHASONLÍTÁS
       stringLabel: Karakterlánc
       stringPlaceholder: A bcrypt karakterlánc...
+      lengthWarning: A bcrypt csak az első 72 bájtot olvassa, ez az érték pedig {bytes} bájtos. Ami utána jön, azt nem ellenőrzi.
       saltRoundsLabel: Salt körök
       outputLabel: KIMENET
       copyHash: Hash másolása
@@ -538,7 +539,7 @@ tools:
       languageKorean: Koreai
       languagePortuguese: Portugál
       languageSpanish: Spanyol
-      entropyLengthError: Az entrópia hosszának >= 16, <= 32 és 4 többszörösének kell lennie
+      entropyLengthError: Az entrópia hosszának >= 32, <= 64 és 8 többszörösének kell lennie
       entropyHexError: Az entrópiának hexadecimális karakterláncnak kell lennie
       invalidMnemonic: Érvénytelen mnemonikus kifejezés
       entropyCopied: Az entrópia a vágólapra másolva
@@ -762,6 +763,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Semmi sem hidegebb az abszolút nulla foknál, amely {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

@@ -36,6 +36,14 @@ All notable changes to this project will be documented in this file. See [standa
 - HTML Entities decodes every named and numbered entity, and JSON to CSV keeps nested values as JSON.
 - Base Converter and Roman Numeral Converter take capitals and small letters, and Temperature Converter rounds to the nearest hundredth.
 - Text to NATO Alphabet spells digits, Text Statistics counts an emoji as one character, and Case Converter keeps vowel signs.
+- PowerShell Builder keeps values with quotes, curly quotes or backticks inside their own quotes, and so does the hosted server.
+- JSON to CSV quotes fields the way spreadsheets read them, and text that looks like a formula stays text.
+- YAML Prettify and the JSON and TOML converters quote text such as NO, yes and 12:30:45, which older YAML readers take for something else.
+- Open Graph Meta Generator writes article, book, music and video tags under their own names, has inputs for musicians, actors, directors and writers, and shows the page type you picked.
+- BIP39 Generator uses the standard phrase sizes from 12 to 24 words, and OTP Generator makes 160-bit secrets.
+- Bcrypt says when a value is longer than the 72 bytes it reads, and offers 4 to 14 rounds.
+- Temperature Converter refuses anything below absolute zero, and Film Development Calculator no longer pairs black and white film with a color developer.
+- Color Converter keeps a hex color's exact transparency, User Agent Parser knows curl, Wget, PowerShell and python-requests, ULIDs made together sort in order, and a /31 network has two usable addresses.
 
 ### Interface
 

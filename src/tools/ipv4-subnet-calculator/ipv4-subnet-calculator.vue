@@ -6,7 +6,7 @@ import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
 import { convertBase } from '../integer-base-converter/integer-base-converter.model';
 import { ipv4ToInt, ipv4ToIpv6, isValidIpv4 } from '../ipv4-address-converter/ipv4-address-converter.service';
-import { getIPClass } from './ipv4-subnet-calculator.models';
+import { getIPClass, getUsableHosts } from './ipv4-subnet-calculator.models';
 
 const { t } = useI18n();
 
@@ -42,17 +42,6 @@ function isPrivateIP(base: string): boolean {
   }
   return false;
 }
-
-const _usableHosts = computed(() => {
-  if (!networkInfo.value) {
-    return null;
-  }
-  const size = networkInfo.value.size;
-  if (size <= 2) {
-    return size === 2 ? 0 : 1;
-  }
-  return size - 2;
-});
 
 const isPrivate = computed(() => {
   if (!networkInfo.value) {
@@ -229,7 +218,7 @@ const rangeBar = computed(() => {
     first: info.first,
     last: info.last,
     broadcast: info.broadcast ?? 'N/A',
-    hosts: Math.max(0, size - 2),
+    hosts: getUsableHosts({ size }),
     cidr,
   };
 });

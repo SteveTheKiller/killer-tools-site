@@ -402,6 +402,7 @@ tools:
       compareTitle: मिलान
       stringLabel: स्ट्रिंग
       stringPlaceholder: bcrypt के लिए आपकी स्ट्रिंग...
+      lengthWarning: bcrypt केवल पहले 72 बाइट पढ़ता है, और इस मान में {bytes} बाइट हैं। इसके बाद की किसी चीज़ की जाँच नहीं होती।
       saltRoundsLabel: सॉल्ट राउंड
       outputLabel: आउटपुट
       copyHash: हैश कॉपी करें
@@ -538,7 +539,7 @@ tools:
       languageKorean: कोरियाई
       languagePortuguese: पुर्तगाली
       languageSpanish: स्पेनिश
-      entropyLengthError: एंट्रॉपी की लंबाई >= 16, <= 32 और 4 का गुणज होनी चाहिए
+      entropyLengthError: एंट्रॉपी की लंबाई >= 32, <= 64 और 8 का गुणज होनी चाहिए
       entropyHexError: एंट्रॉपी एक हेक्साडेसिमल स्ट्रिंग होनी चाहिए
       invalidMnemonic: अमान्य mnemonic
       entropyCopied: एंट्रॉपी क्लिपबोर्ड पर कॉपी हो गई
@@ -762,6 +763,7 @@ tools:
       kelvin: केल्विन
       celsius: सेल्सियस
       fahrenheit: फ़ारेनहाइट
+      belowAbsoluteZero: परम शून्य से ठंडा कुछ नहीं है, जो {absoluteZero} है।
       rankine: रैंकिन
       delisle: डेलिस्ल
       newton: न्यूटन

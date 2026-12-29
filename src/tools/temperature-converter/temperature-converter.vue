@@ -15,6 +15,7 @@ import {
   convertRankineToKelvin,
   convertReaumurToKelvin,
   convertRomerToKelvin,
+  isBelowAbsoluteZero,
   roundTemperature,
 } from './temperature-converter.models';
 
@@ -23,7 +24,7 @@ type TemperatureScale = 'kelvin' | 'celsius' | 'fahrenheit' | 'rankine' | 'delis
 const { t } = useI18n();
 
 const units = reactive<
-  Record<string | TemperatureScale, { title: string, unit: string, ref: number, toKelvin: (v: number) => number, fromKelvin: (v: number) => number }>
+  Record<string | TemperatureScale, { title: string, unit: string, ref: number | '', toKelvin: (v: number) => number, fromKelvin: (v: number) => number }>
 >({
   kelvin: { title: t('tools.temperature-converter.ui.kelvin'), unit: 'K', ref: 0, toKelvin: _.identity, fromKelvin: _.identity },
   celsius: { title: t('tools.temperature-converter.ui.celsius'), unit: '°C', ref: 0, toKelvin: convertCelsiusToKelvin, fromKelvin: convertKelvinToCelsius },
@@ -35,13 +36,18 @@ const units = reactive<
   romer: { title: t('tools.temperature-converter.ui.romer'), unit: '°Rø', ref: 0, toKelvin: convertRomerToKelvin, fromKelvin: convertKelvinToRomer },
 });
 
+// Absolute zero on the scale of the row that is colder than that.
+const absoluteZero = ref('');
+
 function update(key: TemperatureScale) {
-  const { ref: value, toKelvin } = units[key];
-  const kelvins = toKelvin(value) ?? 0;
+  const { ref: value, unit, toKelvin, fromKelvin } = units[key];
+  const kelvins = toKelvin(value || 0);
+  const isTooCold = isBelowAbsoluteZero(kelvins);
+  absoluteZero.value = isTooCold ? `${roundTemperature(fromKelvin(0))} ${unit}` : '';
   _.chain(units)
     .omit(key)
     .forEach(({ fromKelvin }, index) => {
-      units[index].ref = roundTemperature(fromKelvin(kelvins) ?? 0);
+      units[index].ref = isTooCold ? '' : roundTemperature(fromKelvin(kelvins));
     })
     .value();
 }
@@ -69,6 +75,9 @@ update('kelvin');
         <span class="tc-unit">{{ unit }}</span>
       </div>
     </div>
+    <ErrorText v-if="absoluteZero" class="tc-error">
+      {{ t('tools.temperature-converter.ui.belowAbsoluteZero', { absoluteZero }) }}
+    </ErrorText>
   </div>
 </template>
 
@@ -137,6 +146,10 @@ update('kelvin');
 .tc-input::-webkit-inner-spin-button,
 .tc-input::-webkit-outer-spin-button {
   -webkit-appearance: none;
+}
+
+.tc-error {
+  margin-top: 8px;
 }
 
 .tc-unit {

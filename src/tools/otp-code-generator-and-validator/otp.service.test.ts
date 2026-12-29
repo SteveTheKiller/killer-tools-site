@@ -3,6 +3,7 @@ import {
   base32toHex,
   buildKeyUri,
   generateHOTP,
+  generateSecret,
   generateTOTP,
   hexToBytes,
   verifyHOTP,
@@ -102,6 +103,12 @@ describe('otp functions', () => {
 
       expect(verifyTOTP({ key, token, now, window: 2 })).to.eql(true);
       expect(verifyTOTP({ key, token, now, window: 1 })).to.eql(false);
+    });
+  });
+
+  describe('generateSecret', () => {
+    it('makes a secret of 160 bits, the length RFC 4226 recommends', () => {
+      expect(generateSecret()).toMatch(/^[A-Z2-7]{32}$/);
     });
   });
 

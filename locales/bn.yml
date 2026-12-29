@@ -402,6 +402,7 @@ tools:
       compareTitle: তুলনা
       stringLabel: স্ট্রিং
       stringPlaceholder: bcrypt করার জন্য আপনার স্ট্রিং...
+      lengthWarning: bcrypt শুধু প্রথম 72 বাইট পড়ে, আর এই মানটি {bytes} বাইটের। এর পরের কিছুই যাচাই করা হয় না।
       saltRoundsLabel: সল্ট রাউন্ড
       outputLabel: আউটপুট
       copyHash: হ্যাশ কপি করুন
@@ -538,7 +539,7 @@ tools:
       languageKorean: কোরিয়ান
       languagePortuguese: পর্তুগিজ
       languageSpanish: স্প্যানিশ
-      entropyLengthError: এনট্রপির দৈর্ঘ্য অবশ্যই ১৬ থেকে ৩২ এর মধ্যে এবং ৪ এর গুণিতক হতে হবে
+      entropyLengthError: এনট্রপির দৈর্ঘ্য অবশ্যই ৩২ থেকে ৬৪ এর মধ্যে এবং ৮ এর গুণিতক হতে হবে
       entropyHexError: এনট্রপি অবশ্যই একটি হেক্সাডেসিমেল স্ট্রিং হতে হবে
       invalidMnemonic: অবৈধ নিমোনিক
       entropyCopied: এনট্রপি ক্লিপবোর্ডে কপি করা হয়েছে
@@ -762,6 +763,7 @@ tools:
       kelvin: কেলভিন
       celsius: সেলসিয়াস
       fahrenheit: ফারেনহাইট
+      belowAbsoluteZero: পরম শূন্যের চেয়ে ঠান্ডা কিছু নেই, আর তা হলো {absoluteZero}।
       rankine: র‍্যাঙ্কাইন
       delisle: ডেলিল
       newton: নিউটন

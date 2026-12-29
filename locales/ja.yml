@@ -402,6 +402,7 @@ tools:
       compareTitle: 比較
       stringLabel: 文字列
       stringPlaceholder: bcrypt化する文字列...
+      lengthWarning: bcryptが読み取るのは最初の72バイトだけで、この値は{bytes}バイトあります。それより後ろは照合されません。
       saltRoundsLabel: ソルトラウンド数
       outputLabel: 出力
       copyHash: ハッシュをコピー
@@ -538,7 +539,7 @@ tools:
       languageKorean: 韓国語
       languagePortuguese: ポルトガル語
       languageSpanish: スペイン語
-      entropyLengthError: エントロピー長は16以上32以下で、4の倍数である必要があります
+      entropyLengthError: エントロピー長は32以上64以下で、8の倍数である必要があります
       entropyHexError: エントロピーは16進数文字列である必要があります
       invalidMnemonic: 無効なニーモニックです
       entropyCopied: エントロピーをクリップボードにコピーしました
@@ -762,6 +763,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: 絶対零度（{absoluteZero}）より低い温度はありません。
       rankine: Rankine
       delisle: Delisle
       newton: Newton

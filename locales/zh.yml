@@ -181,6 +181,7 @@ tools:
       compareTitle: 比较
       stringLabel: 字符串
       stringPlaceholder: 要哈希的字符串...
+      lengthWarning: bcrypt 只读取前 72 个字节，而这个值有 {bytes} 个。之后的内容不会检查。
       saltRoundsLabel: 盐值轮数
       outputLabel: 输出
       copyHash: 复制哈希值
@@ -317,7 +318,7 @@ tools:
       languageKorean: 韩语
       languagePortuguese: 葡萄牙语
       languageSpanish: 西班牙语
-      entropyLengthError: 熵长度应为大于等于16、小于等于32且为4的倍数
+      entropyLengthError: 熵长度应为大于等于32、小于等于64且为8的倍数
       entropyHexError: 熵值应为十六进制字符串
       invalidMnemonic: 助记词无效
       entropyCopied: 熵已复制到剪贴板
@@ -489,6 +490,7 @@ tools:
       kelvin: 开尔文
       celsius: 摄氏度
       fahrenheit: 华氏度
+      belowAbsoluteZero: 没有任何东西比绝对零度（{absoluteZero}）更冷。
       rankine: 兰氏度
       delisle: 德利尔度
       newton: 牛顿度

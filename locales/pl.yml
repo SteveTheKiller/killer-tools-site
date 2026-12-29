@@ -402,6 +402,7 @@ tools:
       compareTitle: PORÓWNAJ
       stringLabel: Ciąg znaków
       stringPlaceholder: Twój ciąg do zahaszowania...
+      lengthWarning: Bcrypt czyta tylko pierwsze 72 bajty, a ta wartość ma ich {bytes}. To, co jest dalej, nie jest sprawdzane.
       saltRoundsLabel: Rundy soli
       outputLabel: WYNIK
       copyHash: Kopiuj hasz
@@ -538,7 +539,7 @@ tools:
       languageKorean: Koreański
       languagePortuguese: Portugalski
       languageSpanish: Hiszpański
-      entropyLengthError: Długość entropii powinna wynosić >= 16, <= 32 i być wielokrotnością 4
+      entropyLengthError: Długość entropii powinna wynosić >= 32, <= 64 i być wielokrotnością 8
       entropyHexError: Entropia powinna być ciągiem szesnastkowym
       invalidMnemonic: Nieprawidłowy mnemonik
       entropyCopied: Skopiowano entropię do schowka
@@ -762,6 +763,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsjusz
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Nic nie jest zimniejsze od zera absolutnego, czyli {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

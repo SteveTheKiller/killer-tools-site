@@ -185,6 +185,7 @@ tools:
       compareTitle: SO SÁNH
       stringLabel: Chuỗi
       stringPlaceholder: Chuỗi cần hash...
+      lengthWarning: Bcrypt chỉ đọc 72 byte đầu tiên, còn giá trị này có {bytes} byte. Phần sau đó không được kiểm tra.
       saltRoundsLabel: Số vòng salt
       outputLabel: KẾT QUẢ
       copyHash: Sao chép hash
@@ -321,7 +322,7 @@ tools:
       languageKorean: Tiếng Hàn
       languagePortuguese: Tiếng Bồ Đào Nha
       languageSpanish: Tiếng Tây Ban Nha
-      entropyLengthError: Độ dài entropy phải >= 16, <= 32 và là bội số của 4
+      entropyLengthError: Độ dài entropy phải >= 32, <= 64 và là bội số của 8
       entropyHexError: Entropy phải là chuỗi thập lục phân
       invalidMnemonic: Cụm từ ghi nhớ không hợp lệ
       entropyCopied: Đã sao chép entropy vào clipboard
@@ -493,6 +494,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Không có gì lạnh hơn độ không tuyệt đối, tức là {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

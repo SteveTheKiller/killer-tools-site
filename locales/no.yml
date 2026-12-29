@@ -185,6 +185,7 @@ tools:
       compareTitle: SAMMENLIGN
       stringLabel: Streng
       stringPlaceholder: Din streng som skal bcryptes...
+      lengthWarning: Bcrypt leser bare de første 72 bytene, og denne verdien har {bytes}. Det som kommer etter, blir ikke kontrollert.
       saltRoundsLabel: Salt-runder
       outputLabel: UTDATA
       copyHash: Kopier hash
@@ -321,7 +322,7 @@ tools:
       languageKorean: Koreansk
       languagePortuguese: Portugisisk
       languageSpanish: Spansk
-      entropyLengthError: Entropilengden må være >= 16, <= 32 og et multiplum av 4
+      entropyLengthError: Entropilengden må være >= 32, <= 64 og et multiplum av 8
       entropyHexError: Entropien må være en heksadesimal streng
       invalidMnemonic: Ugyldig mnemonic
       entropyCopied: Entropi kopiert til utklippstavlen
@@ -493,6 +494,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Ingenting er kaldere enn det absolutte nullpunkt, som er {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

@@ -402,6 +402,7 @@ tools:
       compareTitle: PRIMERJAVA
       stringLabel: Niz
       stringPlaceholder: Vaš niz za zgoščevanje z bcrypt...
+      lengthWarning: Bcrypt prebere samo prvih 72 bajtov, ta vrednost pa jih ima {bytes}. Vse za njimi se ne preveri.
       saltRoundsLabel: Število krogov soljenja
       outputLabel: REZULTAT
       copyHash: Kopiraj zgoščeno vrednost
@@ -538,7 +539,7 @@ tools:
       languageKorean: Korejščina
       languagePortuguese: Portugalščina
       languageSpanish: Španščina
-      entropyLengthError: Dolžina entropije mora biti od 16 do 32 in večkratnik števila 4
+      entropyLengthError: Dolžina entropije mora biti od 32 do 64 in večkratnik števila 8
       entropyHexError: Entropija mora biti šestnajstiški niz
       invalidMnemonic: Neveljaven mnemonični zapis
       entropyCopied: Entropija je kopirana v odložišče
@@ -762,6 +763,7 @@ tools:
       kelvin: Kelvin
       celsius: Celzij
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Nič ni hladnejše od absolutne ničle, ki je {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

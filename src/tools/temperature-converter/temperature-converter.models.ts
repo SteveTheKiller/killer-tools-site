@@ -1,6 +1,9 @@
 // To the nearest hundredth, halves away from zero. Adding zero turns -0 into 0.
 export const roundTemperature = (temperature: number) => Math.sign(temperature) * Math.round(Math.abs(temperature) * 100) / 100 + 0;
 
+// Absolute zero itself can come out a hair below 0 in the other scales.
+export const isBelowAbsoluteZero = (kelvins: number) => kelvins < -1e-9;
+
 export const convertCelsiusToKelvin = (temperature: number) => temperature + 273.15;
 export const convertKelvinToCelsius = (temperature: number) => temperature - 273.15;
 

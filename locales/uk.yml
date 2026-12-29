@@ -85,6 +85,7 @@ tools:
       kelvin: Кельвін
       celsius: Цельсій
       fahrenheit: Фаренгейт
+      belowAbsoluteZero: Ніщо не буває холоднішим за абсолютний нуль, тобто {absoluteZero}.
       rankine: Ренкін
       delisle: Деліль
       newton: Ньютон
@@ -683,6 +684,7 @@ tools:
       compareTitle: ПОРІВНЯННЯ
       stringLabel: Рядок
       stringPlaceholder: Рядок для хешування...
+      lengthWarning: Bcrypt читає лише перші 72 байти, а довжина цього значення в байтах {bytes}. Усе, що далі, не перевіряється.
       saltRoundsLabel: Раунди солі
       outputLabel: РЕЗУЛЬТАТ
       copyHash: Копіювати хеш
@@ -706,7 +708,7 @@ tools:
       languageKorean: Корейська
       languagePortuguese: Португальська
       languageSpanish: Іспанська
-      entropyLengthError: Довжина ентропії має бути >= 16, <= 32 і кратна 4
+      entropyLengthError: Довжина ентропії має бути >= 32, <= 64 і кратна 8
       entropyHexError: Ентропія має бути шістнадцятковим рядком
       invalidMnemonic: Недійсна мнемонічна фраза
       entropyCopied: Ентропію скопійовано в буфер обміну

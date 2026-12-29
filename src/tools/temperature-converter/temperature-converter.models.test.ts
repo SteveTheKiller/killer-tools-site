@@ -1,9 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import {
   convertCelsiusToKelvin,
+  convertDelisleToKelvin,
+  convertFahrenheitToKelvin,
   convertKelvinToCelsius,
   convertKelvinToFahrenheit,
   convertKelvinToRankine,
+  convertNewtonToKelvin,
+  convertRomerToKelvin,
+  isBelowAbsoluteZero,
   roundTemperature,
 } from './temperature-converter.models';
 
@@ -14,6 +19,14 @@ describe('temperature-converter', () => {
       expect(roundTemperature(exact)).toBe(kelvin);
       expect(roundTemperature(convertKelvinToFahrenheit(exact))).toBe(fahrenheit);
       expect(roundTemperature(convertKelvinToRankine(exact))).toBe(rankine);
+    }
+  });
+
+  it('knows what is colder than absolute zero, and lets absolute zero itself through', () => {
+    expect(isBelowAbsoluteZero(convertCelsiusToKelvin(-273.16))).toBe(true);
+    expect(isBelowAbsoluteZero(-1)).toBe(true);
+    for (const kelvin of [0, convertCelsiusToKelvin(-273.15), convertFahrenheitToKelvin(-459.67), convertDelisleToKelvin(559.725), convertNewtonToKelvin(-90.1395), convertRomerToKelvin(-135.90375)]) {
+      expect(isBelowAbsoluteZero(kelvin)).toBe(false);
     }
   });
 

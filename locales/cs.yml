@@ -402,6 +402,7 @@ tools:
       compareTitle: POROVNAT
       stringLabel: Řetězec
       stringPlaceholder: Váš řetězec pro bcrypt...
+      lengthWarning: Bcrypt čte jen prvních 72 bajtů a tato hodnota jich má {bytes}. Nic za nimi se nekontroluje.
       saltRoundsLabel: Počet kol soli
       outputLabel: VÝSTUP
       copyHash: Kopírovat hash
@@ -538,7 +539,7 @@ tools:
       languageKorean: Korejština
       languagePortuguese: Portugalština
       languageSpanish: Španělština
-      entropyLengthError: Délka entropie musí být >= 16, <= 32 a násobek 4
+      entropyLengthError: Délka entropie musí být >= 32, <= 64 a násobek 8
       entropyHexError: Entropie musí být hexadecimální řetězec
       invalidMnemonic: Neplatná mnemotechnická fráze
       entropyCopied: Entropie zkopírována do schránky
@@ -762,6 +763,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Nic není chladnější než absolutní nula, která je {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

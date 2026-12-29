@@ -402,6 +402,7 @@ tools:
       compareTitle: השוואה
       stringLabel: מחרוזת
       stringPlaceholder: המחרוזת שלכם ל-bcrypt...
+      lengthWarning: bcrypt קורא רק את 72 הבתים הראשונים, ובערך הזה יש {bytes}. מה שבא אחריהם לא נבדק.
       saltRoundsLabel: סבבי מלח
       outputLabel: פלט
       copyHash: העתקת גיבוב
@@ -538,7 +539,7 @@ tools:
       languageKorean: קוריאנית
       languagePortuguese: פורטוגזית
       languageSpanish: ספרדית
-      entropyLengthError: אורך האנטרופיה חייב להיות >= 16, <= 32 ומכפלה של 4
+      entropyLengthError: אורך האנטרופיה חייב להיות >= 32, <= 64 ומכפלה של 8
       entropyHexError: האנטרופיה חייבת להיות מחרוזת הקסדצימלית
       invalidMnemonic: מנמוניקה לא תקינה
       entropyCopied: האנטרופיה הועתקה ללוח
@@ -762,6 +763,7 @@ tools:
       kelvin: קלווין
       celsius: צלזיוס
       fahrenheit: פרנהייט
+      belowAbsoluteZero: אין דבר קר יותר מהאפס המוחלט, שהוא {absoluteZero}.
       rankine: רנקין
       delisle: דליל
       newton: ניוטון

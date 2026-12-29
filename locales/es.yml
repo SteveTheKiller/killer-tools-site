@@ -1047,6 +1047,7 @@ tools:
       compareTitle: COMPARAR
       stringLabel: Cadena
       stringPlaceholder: Tu cadena para bcrypt...
+      lengthWarning: Bcrypt solo lee los primeros 72 bytes, y este valor tiene {bytes}. Lo que viene después no se comprueba.
       saltRoundsLabel: Rondas de sal
       outputLabel: SALIDA
       copyHash: Copiar hash
@@ -1070,7 +1071,7 @@ tools:
       languageKorean: Coreano
       languagePortuguese: Portugués
       languageSpanish: Español
-      entropyLengthError: La longitud de la entropía debe ser >= 16, <= 32 y múltiplo de 4
+      entropyLengthError: La longitud de la entropía debe ser >= 32, <= 64 y múltiplo de 8
       entropyHexError: La entropía debe ser una cadena hexadecimal
       invalidMnemonic: Frase mnemotécnica no válida
       entropyCopied: Entropía copiada al portapapeles
@@ -1090,6 +1091,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Nada es más frío que el cero absoluto, que es {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

@@ -402,6 +402,7 @@ tools:
       compareTitle: СРАВНЕНИЕ
       stringLabel: Строка
       stringPlaceholder: Строка для хеширования...
+      lengthWarning: Bcrypt читает только первые 72 байта, а длина этого значения в байтах {bytes}. Всё, что дальше, не проверяется.
       saltRoundsLabel: Раунды соли
       outputLabel: РЕЗУЛЬТАТ
       copyHash: Скопировать хеш
@@ -538,7 +539,7 @@ tools:
       languageKorean: Корейский
       languagePortuguese: Португальский
       languageSpanish: Испанский
-      entropyLengthError: Длина энтропии должна быть >= 16, <= 32 и кратна 4
+      entropyLengthError: Длина энтропии должна быть >= 32, <= 64 и кратна 8
       entropyHexError: Энтропия должна быть шестнадцатеричной строкой
       invalidMnemonic: Недопустимая мнемоническая фраза
       entropyCopied: Энтропия скопирована в буфер обмена
@@ -762,6 +763,7 @@ tools:
       kelvin: Кельвин
       celsius: Цельсий
       fahrenheit: Фаренгейт
+      belowAbsoluteZero: Ничто не бывает холоднее абсолютного нуля, то есть {absoluteZero}.
       rankine: Ранкин
       delisle: Делиль
       newton: Ньютон

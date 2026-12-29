@@ -4,13 +4,11 @@ import {
   chineseTraditionalWordList,
   czechWordList,
   englishWordList,
-  entropyToMnemonic,
   frenchWordList,
   generateEntropy,
   italianWordList,
   japaneseWordList,
   koreanWordList,
-  mnemonicToEntropy,
   portugueseWordList,
   spanishWordList,
 } from '@it-tools/bip39';
@@ -19,6 +17,7 @@ import { useCopy } from '@/composable/copy';
 import { useValidation } from '@/composable/validation';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
+import { entropyToMnemonic, isEntropyLength, mnemonicToEntropy } from './bip39-generator.service';
 
 const { t } = useI18n();
 
@@ -69,7 +68,7 @@ const entropyValidation = useValidation({
   source: entropy,
   rules: [
     {
-      validator: (value: string) => value === '' || (value.length <= 32 && value.length >= 16 && value.length % 4 === 0),
+      validator: (value: string) => value === '' || isEntropyLength(value.length),
       message: t('tools.bip39-generator.ui.entropyLengthError'),
     },
     {

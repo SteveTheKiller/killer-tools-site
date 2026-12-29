@@ -402,6 +402,7 @@ tools:
       compareTitle: JÄMFÖR
       stringLabel: Sträng
       stringPlaceholder: Din sträng att bcrypt-hasha...
+      lengthWarning: Bcrypt läser bara de första 72 byten, och det här värdet har {bytes}. Det som kommer efter kontrolleras inte.
       saltRoundsLabel: Saltrundor
       outputLabel: UTDATA
       copyHash: Kopiera hash
@@ -538,7 +539,7 @@ tools:
       languageKorean: Koreanska
       languagePortuguese: Portugisiska
       languageSpanish: Spanska
-      entropyLengthError: Entropins längd ska vara >= 16, <= 32 och en multipel av 4
+      entropyLengthError: Entropins längd ska vara >= 32, <= 64 och en multipel av 8
       entropyHexError: Entropin ska vara en hexadecimal sträng
       invalidMnemonic: Ogiltig mnemonic
       entropyCopied: Entropin har kopierats till urklipp
@@ -762,6 +763,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Inget är kallare än den absoluta nollpunkten, som är {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

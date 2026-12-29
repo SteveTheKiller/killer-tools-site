@@ -7,6 +7,8 @@ import { compare, hash } from 'bcryptjs';
 import cryptoJs from 'crypto-js';
 import verifyPdf from 'pdf-signature-reader';
 import { z } from 'zod';
+import { getUnreadLength } from '../../src/tools/bcrypt/bcrypt.service.ts';
+import { entropyToMnemonic, mnemonicToEntropy } from '../../src/tools/bip39-generator/bip39-generator.service.ts';
 import { ALGORITHM_DESCRIPTIONS, CLAIM_DESCRIPTIONS } from '../../src/tools/jwt-parser/jwt-parser.constants.ts';
 import { effLongWordlist } from '../../src/tools/password-generator/eff-long-wordlist.ts';
 import { getPasswordCrackTimeEstimation } from '../../src/tools/password-strength-analyser/password-strength-analyser.service.ts';
@@ -131,11 +133,13 @@ async function createServer() {
     description: 'Hash or compare a string with bcrypt locally.',
     inputSchema: { value: text, action: z.enum(['hash', 'compare']), rounds: z.number().int().min(4).max(14).default(10), hash: z.string().max(128).optional() },
   }, async ({ value, action, rounds, hash: existing }) => {
+    const bytes = getUnreadLength(value);
+    const warning = bytes && `bcrypt reads only the first 72 bytes, and this value has ${bytes}. Anything after them isn't checked, so another value that starts with the same 72 bytes matches too.`;
     try {
       if (action === 'compare') {
-        return existing ? result({ matches: await compare(value, existing) }) : error('A bcrypt hash is required');
+        return existing ? result({ matches: await compare(value, existing), warning }) : error('A bcrypt hash is required');
       }
-      return result({ hash: await hash(value, rounds) });
+      return result({ hash: await hash(value, rounds), warning });
     }
     catch { return error('Invalid bcrypt input'); }
   });
@@ -143,7 +147,7 @@ async function createServer() {
   server.registerTool('bip39_private', {
     description: 'Generate a mnemonic or convert between entropy and a mnemonic locally using the KillerTools BIP39 library.',
     inputSchema: {
-      entropy: z.string().regex(/^(?:[0-9a-f]{16}|[0-9a-f]{20}|[0-9a-f]{24}|[0-9a-f]{28}|[0-9a-f]{32})$/i).optional(),
+      entropy: z.string().regex(/^(?:[0-9a-f]{8}){4,8}$/i).optional(),
       mnemonic: z.string().min(1).max(512).optional(),
       language: z.enum(Object.keys(langs)).default('English'),
     },
@@ -153,10 +157,10 @@ async function createServer() {
         return error('Provide entropy or a mnemonic, not both');
       }
       if (mnemonic) {
-        return result({ entropy: bip39.mnemonicToEntropy(mnemonic, langs[language]), mnemonic });
+        return result({ entropy: mnemonicToEntropy(mnemonic, langs[language]), mnemonic });
       }
       const source = entropy ?? bip39.generateEntropy();
-      return result({ entropy: source, mnemonic: bip39.entropyToMnemonic(source, langs[language]) });
+      return result({ entropy: source, mnemonic: entropyToMnemonic(source, langs[language]) });
     }
     catch { return error('Invalid BIP39 input'); }
   });
@@ -347,6 +351,10 @@ async function createServer() {
       const bytes = await readFile(path);
       if (bytes.length > 8_000_000) {
         return error('PDF exceeds 8 MB limit');
+      }
+      // The reader throws on a PDF nobody signed.
+      if (bytes.includes('%PDF-') && !bytes.includes('/ByteRange')) {
+        return result({ signatures: [] });
       }
       const parsed = verifyPdf(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
       const output = JSON.stringify({ signatures: parsed.signatures });

@@ -402,6 +402,7 @@ tools:
       compareTitle: САЛЫСТЫРУ
       stringLabel: Жол
       stringPlaceholder: Bcrypt үшін жолыңыз...
+      lengthWarning: Bcrypt тек алғашқы 72 байтты оқиды, ал бұл мәнде {bytes} байт бар. Одан кейінгісі тексерілмейді.
       saltRoundsLabel: Тұз раундтары
       outputLabel: НӘТИЖЕ
       copyHash: Хэшті көшіру
@@ -538,7 +539,7 @@ tools:
       languageKorean: Корей
       languagePortuguese: Португал
       languageSpanish: Испан
-      entropyLengthError: Энтропия ұзындығы >= 16, <= 32 болуы және 4-ке еселік болуы керек
+      entropyLengthError: Энтропия ұзындығы >= 32, <= 64 болуы және 8-ге еселік болуы керек
       entropyHexError: Энтропия он алтылық жол болуы керек
       invalidMnemonic: Жарамсыз мнемоника
       entropyCopied: Энтропия алмасу буферіне көшірілді
@@ -762,6 +763,7 @@ tools:
       kelvin: Кельвин
       celsius: Цельсий
       fahrenheit: Фаренгейт
+      belowAbsoluteZero: Абсолют нөлден суық ештеңе жоқ, ол {absoluteZero}.
       rankine: Ранкин
       delisle: Делиль
       newton: Ньютон

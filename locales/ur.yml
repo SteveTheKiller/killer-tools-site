@@ -402,6 +402,7 @@ tools:
       compareTitle: موازنہ
       stringLabel: اسٹرنگ
       stringPlaceholder: bcrypt کے لیے آپ کی اسٹرنگ...
+      lengthWarning: bcrypt صرف پہلے 72 بائٹس پڑھتا ہے، اور اس قدر میں {bytes} بائٹس ہیں۔ اس کے بعد کی کسی چیز کی جانچ نہیں ہوتی۔
       saltRoundsLabel: سالٹ راؤنڈز
       outputLabel: آؤٹ پٹ
       copyHash: ہیش کاپی کریں
@@ -538,7 +539,7 @@ tools:
       languageKorean: کوریائی
       languagePortuguese: پرتگالی
       languageSpanish: ہسپانوی
-      entropyLengthError: اینٹروپی کی لمبائی >= 16 اور <= 32 ہونی چاہیے اور 4 کا ضرب ہونی چاہیے
+      entropyLengthError: اینٹروپی کی لمبائی >= 32 اور <= 64 ہونی چاہیے اور 8 کا ضرب ہونی چاہیے
       entropyHexError: اینٹروپی ایک ہیکسا ڈیسیمل اسٹرنگ ہونی چاہیے
       invalidMnemonic: غلط میمونک
       entropyCopied: اینٹروپی کلپ بورڈ پر کاپی ہو گئی
@@ -762,6 +763,7 @@ tools:
       kelvin: کیلون
       celsius: سیلسیس
       fahrenheit: فارن ہائیٹ
+      belowAbsoluteZero: مطلق صفر سے زیادہ ٹھنڈا کچھ نہیں، جو {absoluteZero} ہے۔
       rankine: رینکین
       delisle: ڈیلائل
       newton: نیوٹن

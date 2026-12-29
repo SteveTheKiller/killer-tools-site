@@ -6,7 +6,7 @@ import { convertCase } from '../../src/tools/case-converter/case-converter.model
 import { convertBase } from '../../src/tools/integer-base-converter/integer-base-converter.model';
 import { ipv4ToInt, isValidIpv4 } from '../../src/tools/ipv4-address-converter/ipv4-address-converter.service';
 import { calculateCidr } from '../../src/tools/ipv4-range-expander/ipv4-range-expander.service';
-import { getIPClass } from '../../src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.models';
+import { getIPClass, getUsableHosts } from '../../src/tools/ipv4-subnet-calculator/ipv4-subnet-calculator.models';
 import { convertArrayToCsv } from '../../src/tools/json-to-csv/json-to-csv.service';
 import { generateLoremIpsum } from '../../src/tools/lorem-ipsum-generator/lorem-ipsum-generator.service';
 import { percentageChange, percentageOf, percentageRatio } from '../../src/tools/percentage-calculator/percentage-calculator.service';
@@ -26,14 +26,18 @@ import {
   convertRankineToKelvin,
   convertReaumurToKelvin,
   convertRomerToKelvin,
+  isBelowAbsoluteZero,
   roundTemperature,
 } from '../../src/tools/temperature-converter/temperature-converter.models';
 import { getTextStatistics } from '../../src/tools/text-statistics/text-statistics.service';
 import { convertAsciiBinaryToText, convertTextToAsciiBinary } from '../../src/tools/text-to-binary/text-to-binary.models';
 import { textToNatoAlphabet } from '../../src/tools/text-to-nato-alphabet/text-to-nato-alphabet.service';
 import { parseUrl } from '../../src/tools/url-parser/url-parser.service';
+import { parseUserAgent } from '../../src/tools/user-agent-parser/user-agent-parser.service';
 import { base64ToText, textToBase64 } from '../../src/utils/base64';
 import { formatBytes } from '../../src/utils/convert';
+import privacyPage from '../legal/privacy.html';
+import termsPage from '../legal/terms.html';
 import { registerAsciiArt } from './ascii-art';
 import { registerCveLookup } from './cve-lookup';
 import { registerDateTime } from './date-time';
@@ -61,11 +65,9 @@ import { registerSimpleTools } from './simple-tools';
 import { registerStructuredText } from './structured-text';
 import { registerTextDiff } from './text-diff';
 import { registerTextFormatters } from './text-formatters';
-import { parseUserAgent } from './user-agent';
-import privacyPage from '../legal/privacy.html';
-import termsPage from '../legal/terms.html';
 
 const inputText = z.string().max(4096);
+const boundedCount = (max: number, message: string) => z.number(message).int(message).min(1, message).max(max, message).describe(message);
 const maxRequestBytes = 65536;
 const temperatureScales = ['kelvin', 'celsius', 'fahrenheit', 'rankine', 'delisle', 'newton', 'reaumur', 'romer'] as const;
 type TemperatureScale = typeof temperatureScales[number];
@@ -295,7 +297,7 @@ export function createServer(name = 'KillerTools MCP') {
         prefixLength: network.bitmask,
         wildcardMask: network.hostmask,
         size: network.size,
-        usableHosts: network.size <= 2 ? (network.size === 2 ? 0 : 1) : network.size - 2,
+        usableHosts: getUsableHosts({ size: network.size }),
         firstAddress: network.first,
         lastAddress: network.last,
         broadcastAddress: network.broadcast,
@@ -383,6 +385,10 @@ export function createServer(name = 'KillerTools MCP') {
     inputSchema: { value: z.number().finite().min(-1_000_000_000).max(1_000_000_000), scale: z.enum(temperatureScales) },
   }, async ({ value, scale }) => {
     const kelvin = temperatureConversions[scale].toKelvin(value);
+    if (isBelowAbsoluteZero(kelvin)) {
+      const absoluteZero = Math.round(temperatureConversions[scale].fromKelvin(0) * 100_000) / 100_000;
+      return { content: [{ type: 'text' as const, text: `Nothing is colder than absolute zero, which is ${absoluteZero} on the ${scale} scale.` }], isError: true };
+    }
     const conversions = Object.fromEntries(temperatureScales.map(target => [
       target,
       target === scale ? value : roundTemperature(temperatureConversions[target].fromKelvin(kelvin)),
@@ -424,9 +430,9 @@ export function createServer(name = 'KillerTools MCP') {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     description: 'Generate bounded Lorem Ipsum text using the KillerTools generator.',
     inputSchema: {
-      paragraphCount: z.number().int().min(1).max(10).default(1),
-      sentencePerParagraph: z.number().int().min(1).max(10).default(3),
-      wordCount: z.number().int().min(1).max(20).default(10),
+      paragraphCount: boundedCount(10, 'paragraphCount is the number of paragraphs, from 1 to 10.').default(1),
+      sentencePerParagraph: boundedCount(10, 'sentencePerParagraph is the number of sentences in each paragraph, from 1 to 10.').default(3),
+      wordCount: boundedCount(20, 'wordCount is the number of words in each sentence, from 1 to 20. For more text, ask for more sentences or paragraphs.').default(10),
       startWithLoremIpsum: z.boolean().default(true),
       asHTML: z.boolean().default(false),
     },
@@ -488,7 +494,7 @@ export default {
       }
       return new Response(request.method === 'HEAD' ? null : page, { headers: {
         'Content-Type': 'text/html; charset=utf-8',
-        'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; img-src https://killertools.net; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        'Content-Security-Policy': 'default-src \'none\'; style-src \'unsafe-inline\'; img-src https://killertools.net; base-uri \'none\'; frame-ancestors \'none\'; form-action \'none\'',
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
       } });

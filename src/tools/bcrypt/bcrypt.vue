@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import { compareSync, hashSync } from 'bcryptjs';
 import { useCopy } from '@/composable/copy';
+import { getUnreadLength } from './bcrypt.service';
 
 const { t } = useI18n();
+
+// Each round more doubles the time, and past 14 the page stops answering for seconds.
+const minRounds = 4;
+const maxRounds = 14;
 
 const input = ref('');
 const saltCount = ref(10);
@@ -42,15 +47,18 @@ const compareMatch = computed(() => {
             type="text"
           >
         </div>
+        <ErrorText v-if="getUnreadLength(input)">
+          {{ t('tools.bcrypt.ui.lengthWarning', { bytes: getUnreadLength(input) }) }}
+        </ErrorText>
 
         <div class="bc-field">
           <span class="bc-label">{{ t('tools.bcrypt.ui.saltRoundsLabel') }}</span>
           <div class="bc-salt-row">
-            <button class="bc-salt-btn" :disabled="saltCount <= 1" @click="saltCount = Math.max(1, saltCount - 1)">
+            <button class="bc-salt-btn" :disabled="saltCount <= minRounds" @click="saltCount--">
               −
             </button>
             <span class="bc-salt-val">{{ saltCount }}</span>
-            <button class="bc-salt-btn" :disabled="saltCount >= 100" @click="saltCount = Math.min(100, saltCount + 1)">
+            <button class="bc-salt-btn" :disabled="saltCount >= maxRounds" @click="saltCount++">
               +
             </button>
           </div>
@@ -88,6 +96,9 @@ const compareMatch = computed(() => {
             type="text"
           >
         </div>
+        <ErrorText v-if="getUnreadLength(compareString)">
+          {{ t('tools.bcrypt.ui.lengthWarning', { bytes: getUnreadLength(compareString) }) }}
+        </ErrorText>
 
         <div class="bc-field">
           <span class="bc-label">{{ t('tools.bcrypt.ui.hashLabel') }}</span>

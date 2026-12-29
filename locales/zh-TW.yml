@@ -402,6 +402,7 @@ tools:
       compareTitle: 比對
       stringLabel: 字串
       stringPlaceholder: 要雜湊的字串...
+      lengthWarning: bcrypt 只讀取前 72 個位元組，而這個值有 {bytes} 個。之後的內容不會檢查。
       saltRoundsLabel: 鹽值輪數
       outputLabel: 輸出
       copyHash: 複製雜湊值
@@ -538,7 +539,7 @@ tools:
       languageKorean: 韓文
       languagePortuguese: 葡萄牙文
       languageSpanish: 西班牙文
-      entropyLengthError: 熵長度應大於等於16、小於等於32且為4的倍數
+      entropyLengthError: 熵長度應大於等於32、小於等於64且為8的倍數
       entropyHexError: 熵值應為十六進位字串
       invalidMnemonic: 助記詞無效
       entropyCopied: 熵已複製到剪貼簿
@@ -762,6 +763,7 @@ tools:
       kelvin: 克耳文
       celsius: 攝氏度
       fahrenheit: 華氏度
+      belowAbsoluteZero: 沒有任何東西比絕對零度（{absoluteZero}）更冷。
       rankine: 蘭氏度
       delisle: 德利爾度
       newton: 牛頓度

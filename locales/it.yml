@@ -402,6 +402,7 @@ tools:
       compareTitle: CONFRONTA
       stringLabel: Stringa
       stringPlaceholder: La tua stringa da sottoporre a bcrypt...
+      lengthWarning: Bcrypt legge solo i primi 72 byte, e questo valore ne ha {bytes}. Quello che segue non viene controllato.
       saltRoundsLabel: Round di salt
       outputLabel: OUTPUT
       copyHash: Copia hash
@@ -538,7 +539,7 @@ tools:
       languageKorean: Coreano
       languagePortuguese: Portoghese
       languageSpanish: Spagnolo
-      entropyLengthError: La lunghezza dell'entropia deve essere >= 16, <= 32 ed essere un multiplo di 4
+      entropyLengthError: La lunghezza dell'entropia deve essere >= 32, <= 64 ed essere un multiplo di 8
       entropyHexError: L'entropia deve essere una stringa esadecimale
       invalidMnemonic: Mnemonico non valido
       entropyCopied: Entropia copiata negli appunti
@@ -762,6 +763,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Nulla è più freddo dello zero assoluto, che è {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

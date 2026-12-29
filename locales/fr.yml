@@ -1044,6 +1044,7 @@ tools:
       compareTitle: COMPARER
       stringLabel: Chaîne
       stringPlaceholder: Votre chaîne à hacher avec bcrypt...
+      lengthWarning: Bcrypt ne lit que les 72 premiers octets, et cette valeur en compte {bytes}. Ce qui suit n'est pas vérifié.
       saltRoundsLabel: Tours de sel
       outputLabel: SORTIE
       copyHash: Copier le hash
@@ -1067,7 +1068,7 @@ tools:
       languageKorean: Coréen
       languagePortuguese: Portugais
       languageSpanish: Espagnol
-      entropyLengthError: La longueur de l'entropie doit être >= 16, <= 32 et un multiple de 4
+      entropyLengthError: La longueur de l'entropie doit être >= 32, <= 64 et un multiple de 8
       entropyHexError: L'entropie doit être une chaîne hexadécimale
       invalidMnemonic: Phrase mnémonique invalide
       entropyCopied: Entropie copiée dans le presse-papiers
@@ -1087,6 +1088,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Rien n'est plus froid que le zéro absolu, qui est de {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

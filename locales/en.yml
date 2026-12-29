@@ -402,6 +402,7 @@ tools:
       compareTitle: COMPARE
       stringLabel: String
       stringPlaceholder: Your string to bcrypt...
+      lengthWarning: bcrypt reads only the first 72 bytes, and this value has {bytes}. Anything after them isn't checked.
       saltRoundsLabel: Salt rounds
       outputLabel: OUTPUT
       copyHash: Copy hash
@@ -538,7 +539,7 @@ tools:
       languageKorean: Korean
       languagePortuguese: Portuguese
       languageSpanish: Spanish
-      entropyLengthError: Entropy length should be >= 16, <= 32 and be a multiple of 4
+      entropyLengthError: Entropy length should be >= 32, <= 64 and be a multiple of 8
       entropyHexError: Entropy should be a hexadecimal string
       invalidMnemonic: Invalid mnemonic
       entropyCopied: Entropy copied to the clipboard
@@ -762,6 +763,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Nothing is colder than absolute zero, which is {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton

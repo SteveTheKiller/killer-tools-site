@@ -820,6 +820,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Nada é mais frio que o zero absoluto, que é {absoluteZero}.
       rankine: Rankine
       delisle: Delisle
       newton: Newton
@@ -1146,6 +1147,7 @@ tools:
       compareTitle: COMPARAR
       stringLabel: Texto
       stringPlaceholder: Seu texto para gerar o bcrypt...
+      lengthWarning: O bcrypt lê apenas os primeiros 72 bytes, e este valor tem {bytes}. O que vem depois não é verificado.
       saltRoundsLabel: Rounds de salt
       outputLabel: SAÍDA
       copyHash: Copiar hash
@@ -1169,7 +1171,7 @@ tools:
       languageKorean: Coreano
       languagePortuguese: Português
       languageSpanish: Espanhol
-      entropyLengthError: O comprimento da entropia deve ser >= 16, <= 32 e múltiplo de 4
+      entropyLengthError: O comprimento da entropia deve ser >= 32, <= 64 e múltiplo de 8
       entropyHexError: A entropia deve ser uma string hexadecimal
       invalidMnemonic: Mnemônico inválido
       entropyCopied: Entropia copiada para a área de transferência

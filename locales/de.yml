@@ -186,6 +186,7 @@ tools:
       compareTitle: VERGLEICHEN
       stringLabel: String
       stringPlaceholder: Ihr String für bcrypt...
+      lengthWarning: Bcrypt liest nur die ersten 72 Bytes, und dieser Wert hat {bytes}. Alles danach wird nicht geprüft.
       saltRoundsLabel: Salt-Runden
       outputLabel: AUSGABE
       copyHash: Hash kopieren
@@ -322,7 +323,7 @@ tools:
       languageKorean: Koreanisch
       languagePortuguese: Portugiesisch
       languageSpanish: Spanisch
-      entropyLengthError: Die Entropielänge muss >= 16, <= 32 und ein Vielfaches von 4 sein
+      entropyLengthError: Die Entropielänge muss >= 32, <= 64 und ein Vielfaches von 8 sein
       entropyHexError: Die Entropie muss ein hexadezimaler String sein
       invalidMnemonic: Ungültige Mnemonic-Phrase
       entropyCopied: Entropie in die Zwischenablage kopiert
@@ -494,6 +495,7 @@ tools:
       kelvin: Kelvin
       celsius: Celsius
       fahrenheit: Fahrenheit
+      belowAbsoluteZero: Nichts ist kälter als der absolute Nullpunkt, der bei {absoluteZero} liegt.
       rankine: Rankine
       delisle: Delisle
       newton: Newton
