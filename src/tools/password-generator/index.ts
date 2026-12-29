@@ -26,6 +26,7 @@ export const tool = defineTool({
     'nato',
     'phonetic',
   ],
+  redirectFrom: ['/token-generator'],
   component: () => import('./password-generator.tool.vue'),
   fullscreen: true,
   icon: Key,

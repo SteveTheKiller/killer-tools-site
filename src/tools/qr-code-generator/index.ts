@@ -28,6 +28,7 @@ export const tool = defineTool({
     'high',
     'transparent',
   ],
+  redirectFrom: ['/wifi-qrcode-generator'],
   component: () => import('./qr-code-generator.vue'),
   fullscreen: true,
   icon: Qrcode,

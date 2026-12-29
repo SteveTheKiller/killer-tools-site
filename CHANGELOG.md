@@ -28,7 +28,8 @@ All notable changes to this project will be documented in this file. See [standa
 - Exchange NDR Lookup adds 45 codes, including tenant sending limits, MTA-STS and DANE failures, and High Volume Email.
 - HTTP Status Codes adds the AWS load balancer codes 460, 463, 464, 561 and 562.
 - M365 SKU Decoder adds 55 licenses, including the no-Teams suites, Teams Premium, calling plans, Copilot Studio and Power Automate.
-- MAC Address Lookup uses the current IEEE registry.
+- MAC Address Lookup and Phone Parser use the current IEEE registry and numbering plans.
+- The old addresses of merged tools, such as WHOIS Checker and JSON to YAML, open the tool that has them now, and the sitemap no longer lists a page that's gone.
 - TOML Converter writes dates and times as the TOML has them, keeping the time zone offset, and accepts them without an offset in arrays, inline tables and before another line. It also accepts comments in files with Windows line endings.
 - YAML Prettify and the JSON and TOML converters write YAML that keeps multi-line text starting with spaces or tabs unchanged, and YAML Prettify offers indent sizes 2 to 9.
 - Password Strength Analyser rates well-known passwords and rows of keys as weak, whatever is added to them.

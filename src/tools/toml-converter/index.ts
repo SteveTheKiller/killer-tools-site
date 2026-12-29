@@ -6,6 +6,7 @@ export const tool = defineTool({
   path: '/toml-converter',
   description: 'Convert TOML to JSON or YAML.',
   keywords: ['toml', 'json', 'yaml', 'convert', 'converter'],
+  redirectFrom: ['/toml-to-json', '/toml-to-yaml'],
   component: () => import('./toml-converter.vue'),
   fullscreen: true,
   icon: FileText,

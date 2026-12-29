@@ -104,8 +104,8 @@ importers:
         specifier: ^4.0.3
         version: 4.0.3
       figlet:
-        specifier: ^1.13.0
-        version: 1.13.0
+        specifier: ^1.13.2
+        version: 1.13.2
       fuse.js:
         specifier: ^7.5.0
         version: 7.5.0
@@ -128,8 +128,8 @@ importers:
         specifier: ^4.0.0
         version: 4.0.0
       libphonenumber-js:
-        specifier: ^1.13.18
-        version: 1.13.18
+        specifier: ^1.13.19
+        version: 1.13.19
       lodash:
         specifier: ^4.18.1
         version: 4.18.1
@@ -158,8 +158,8 @@ importers:
         specifier: ^1.4.4
         version: 1.4.4
       oui-data:
-        specifier: ^2.1.76
-        version: 2.1.76
+        specifier: ^2.1.90
+        version: 2.1.90
       pdf-signature-reader:
         specifier: ^1.4.3
         version: 1.4.3
@@ -3553,8 +3553,8 @@ packages:
       picomatch:
         optional: true
 
-  figlet@1.13.0:
-    resolution: {integrity: sha512-gtv594/YXiGqBNyxnz7OcJkFwJ8VHv8nKPQpg6lKNvkAj3tBVI5rP+sapaTQ96EsBl063MNZMGwCjB80ymcnXA==}
+  figlet@1.13.2:
+    resolution: {integrity: sha512-8ZIa2T1vkK5eyt7CfJbJmoixdhiQ0XoYplCoR0sU/vINkNdCzxTVKH7nYECzMeP9hHF7D4Qb/BFcPMbwcdx1/g==}
     engines: {node: '>= 17.0.0'}
     hasBin: true
 
@@ -4175,8 +4175,8 @@ packages:
     resolution: {integrity: sha512-+bT2uH4E5LGE7h/n3evcS/sQlJXCpIp6ym8OWJ5eV6+67Dsql/LaaT7qJBAt2rzfoa/5QBGBhxDix1dMt2kQKQ==}
     engines: {node: '>= 0.8.0'}
 
-  libphonenumber-js@1.13.18:
-    resolution: {integrity: sha512-2Llz3WJHYERXg0S23G9oSK2FX2eVDwjJlNiCaujI7CPedP44tFfChBv6f63hzuHQJnkIXoMOxQZ0M+XmEKjc3Q==}
+  libphonenumber-js@1.13.19:
+    resolution: {integrity: sha512-8M4x3urCocM+QsOy5jX4GQkWFBMCBQEw9GUO8ydnWmeiZhRV9cRLFAnDR/dkwEnlJWNGfe8sBL2/xaAiOf4yNw==}
 
   lightningcss-android-arm64@1.33.0:
     resolution: {integrity: sha512-gEpRTalKdosp4Bb8qWtc2iOgE5SeIHlpS1up9bFq2wAyYhl1UdTObYiHe98zEM9SQvSoqQZ1IQD0JNpg3Ml5pg==}
@@ -4707,8 +4707,8 @@ packages:
   orderedmap@2.1.1:
     resolution: {integrity: sha512-TvAWxi0nDe1j/rtMcWcIj94+Ffe6n7zhow33h40SKxmsmozs6dz/e+EajymfoFcHd7sxNn8yHM8839uixMOV6g==}
 
-  oui-data@2.1.76:
-    resolution: {integrity: sha512-IDDhUfl7a0mj+pb8YUEwUyl/UImWrH1zmG2357GNPmzFS7mh9tiD1i5EpdGs6BCKUQUppwgAn/XNoqkMfplAUQ==}
+  oui-data@2.1.90:
+    resolution: {integrity: sha512-TsomT+uVdeXXbrzT+r49J0qqDtsUnBkuivvEaToNT+vpRaEvYtZHOaulWEcy849RNkdbNa84JIbjMVWcOWlHxQ==}
 
   own-keys@1.0.2:
     resolution: {integrity: sha512-19YVAg7T+WTrxggPukVq7DjTv6+PJ867TmhCvBsYwmbFCsZd344rq2Ld1p0wo8f8Qrrhgp82c6FJRqdXWtSEhg==}
@@ -7855,7 +7855,7 @@ snapshots:
 
   '@types/figlet@1.12.0':
     dependencies:
-      figlet: 1.13.0
+      figlet: 1.13.2
 
   '@types/fs-extra@8.1.5':
     dependencies:
@@ -9640,7 +9640,7 @@ snapshots:
     optionalDependencies:
       picomatch: 4.0.7
 
-  figlet@1.13.0:
+  figlet@1.13.2:
     dependencies:
       commander: 14.0.3
 
@@ -10257,7 +10257,7 @@ snapshots:
       prelude-ls: 1.2.1
       type-check: 0.4.0
 
-  libphonenumber-js@1.13.18: {}
+  libphonenumber-js@1.13.19: {}
 
   lightningcss-android-arm64@1.33.0:
     optional: true
@@ -11020,7 +11020,7 @@ snapshots:
 
   orderedmap@2.1.1: {}
 
-  oui-data@2.1.76: {}
+  oui-data@2.1.90: {}
 
   own-keys@1.0.2:
     dependencies:
