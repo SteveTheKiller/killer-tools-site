@@ -58,6 +58,7 @@ favoriteButton:
   add: Lägg till i favoriter
 toolCard:
   new: Ny
+  updated: "Uppdaterad"
 search:
   label: Sök
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: Kostnadsfritt skal för avancerade användare. En filutforskare, en terminal och en textredigerare delar ett fönster, en flikrad och en uppsättning kortkommandon.
   domain-lookup:
     title: Domänuppslag
-    description: WHOIS-registreringsuppgifter och DNS-kontroller för e-post (MX, SPF, DKIM, DMARC) för valfri domän i en och samma vy.
+    description: "WHOIS-registreringsuppgifter, DNS-kontroller för e-post (MX, SPF, DKIM, DMARC) och en DNS-post jämförd mellan Cloudflare och Google."
     ui:
+      dns:
+        title: "Jämför DNS-poster"
+        name: "Namn"
+        placeholder: "t.ex. www.killertools.net"
+        type: "Posttyp"
+        compare: "Jämför"
+        comparing: "Jämför..."
+        invalid: "Ange ett namn som www.example.com."
+        agree: "Båda DNS-servrarna ger samma svar."
+        differ: "Svaren skiljer sig åt. En ny ändring kan dröja tills livslängden (TTL) har gått ut."
+        oneAnswered: "Bara en DNS-server svarade, så det finns inget att jämföra."
+        noneAnswered: "Ingen DNS-server svarade."
+        noAnswer: "Inget svar. Nätverket kanske blockerar den."
+        noName: "Namnet finns inte."
+        noRecord: "Det finns ingen post av den här typen."
+        failed: "DNS-servern misslyckades (status {status})."
+        ttl: "{seconds} s kvar i dess cache"
+        about: "Det här är publika DNS-servrar, inte servrar i många städer. Var och en svarar från den plats som är närmast dig."
       statusDesc:
         active: Domänen är aktiv och i drift.
         inactive: Domänen är inaktiv.
@@ -1421,6 +1440,22 @@ tools:
       organization: Organisation
       email: E-post
       phone: Telefon
+  speed-test:
+    title: "Hastighetstest"
+    description: "Mäter nedladdning, uppladdning och svarstid till Cloudflares närmaste server."
+    ui:
+      download: "Nedladdning"
+      upload: "Uppladdning"
+      latency: "Svarstid"
+      jitter: "Jitter"
+      start: "Starta"
+      stop: "Stoppa"
+      dataUse: "Ett test kan använda upp till 1 GB data."
+      busy: "Servern ber om en paus. Försök igen om en minut."
+      failed: "Testservern svarade inte. Nätverket eller en annonsblockerare kanske blockerar den."
+      endedEarly: "Testet stannade vid 500 MB och mätte därför kortare tid."
+      about: "Mätt mellan den här webbläsaren och Cloudflare. Wi-Fi, en VPN och andra program påverkar resultatet, och en webbläsare kan vara långsammare än en app."
+      killerScan: "KillerScan använder fler anslutningar och kan därför mäta mer på en snabb lina."
   email-record-generator:
     title: Generator för e-postposter
     description: Generera SPF- och DMARC-poster av typen TXT för DNS. Välj dina e-postleverantörer och principer och kopiera resultatet direkt till din DNS.
@@ -2142,7 +2177,7 @@ pages:
     cov:
       title: Vilken anslutning gör vad?
       hostedTitle: Cloudflare-server
-      hostedBody: 64 webbsäkra verktyg med 74 operationer. Körs på distans via HTTP och behöver ingen installation. Har inte åtkomst till lokala appar eller filer.
+      hostedBody: 64 webbsäkra verktyg med 75 operationer. Körs på distans via HTTP och behöver ingen installation. Har inte åtkomst till lokala appar eller filer.
       installedTitle: "Installation på Windows och Linux"
       installedBody: "Alla 81 KillerTools-verktyg med 94 operationer på Windows, plus kommandon från installerade Killer-appar som stöds. Linux har samma anslutning, med några verktyg färre. Körs som en lokal MCP-anslutning."
       browserTitle: Webbläsarkompanjoner

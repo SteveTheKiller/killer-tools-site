@@ -9,7 +9,9 @@ export interface Tool {
   icon: Component
   redirectFrom?: string[]
   isNew: boolean
+  isUpdated: boolean
   createdAt?: Date
+  updatedAt?: Date
   fullscreen?: boolean
   noHeader?: boolean
   headerLink?: { label: string, href: string }

@@ -33,9 +33,9 @@ async function positive(name, args, verify) {
 const initialized = await request('initialize', { protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'killermcp-directory-review', version: '0.1.0' } });
 assert.equal(initialized.serverInfo.name, 'KillerMCP');
 const listed = await request('tools/list');
-assert.equal(listed.tools.length, 74);
+assert.equal(listed.tools.length, 75);
 assert.ok(listed.tools.some(tool => tool.name === 'generate_qr_code'));
-const external = new Set(['lookup_cve', 'lookup_domain_dns', 'lookup_domain_rdap', 'search_gifs']);
+const external = new Set(['compare_dns_resolvers', 'lookup_cve', 'lookup_domain_dns', 'lookup_domain_rdap', 'search_gifs']);
 for (const tool of listed.tools) {
   assert.equal(tool.annotations.readOnlyHint, true, tool.name);
   assert.equal(tool.annotations.destructiveHint, false, tool.name);
@@ -43,13 +43,13 @@ for (const tool of listed.tools) {
   assert.equal(tool.inputSchema.type, 'object', tool.name);
   assert.ok(tool.title && tool.annotations.title === tool.title, `${tool.name} title`);
 }
-evidence.protocolChecks.push('Directory exposes all 74 independent tools with explicit annotations.');
+evidence.protocolChecks.push('Directory exposes all 75 independent tools with explicit annotations.');
 const original = await request('tools/list', {}, new URL('/', endpoint).href);
-assert.equal(original.tools.length, 74);
+assert.equal(original.tools.length, 75);
 assert.ok(original.tools.some(tool => tool.name === 'generate_qr_code'));
 assert.ok(original.tools.every(tool => tool.title && tool.annotations?.title === tool.title), 'every root tool has a title');
 assert.deepEqual(original.tools.map(tool => tool.name).sort(), listed.tools.map(tool => tool.name).sort());
-evidence.protocolChecks.push('Every tool has a title, and the root and OpenAI routes expose the same 74 tools.');
+evidence.protocolChecks.push('Every tool has a title, and the root and OpenAI routes expose the same 75 tools.');
 await positive('calculate_ipv4_subnet', { address: '192.168.10.0/24' }, value => {
   assert.equal(value.networkAddress, '192.168.10.0');
   assert.equal(value.networkMask, '255.255.255.0');
@@ -86,5 +86,5 @@ assert.equal((await fetch(new URL('/mcp', endpoint))).status, 404);
 assert.equal((await fetch(new URL('/claude', endpoint))).status, 404);
 evidence.protocolChecks.push('Legal pages match source after accounting for the Cloudflare JavaScript detection injection; HEAD works, POST is rejected, and unsupported /mcp remains 404.');
 if (process.argv[2]) writeFileSync(process.argv[2], JSON.stringify(evidence, null, 2) + '\n');
-console.log('Directory protocol, 74 annotations, matching routes, five positive calls, three input rejection checks and legal routes passed.');
+console.log('Directory protocol, 75 annotations, matching routes, five positive calls, three input rejection checks and legal routes passed.');
 console.log('Client prompt behavior and the reviewer video remain separate checks.');

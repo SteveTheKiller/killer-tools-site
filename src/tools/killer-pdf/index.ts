@@ -8,7 +8,6 @@ export const tool = defineTool({
   keywords: ['pdf', 'editor', 'merge', 'split', 'annotate', 'signature', 'sign', 'print', 'flatten', 'password', 'portable', 'killerpdf'],
   component: () => import('./killer-pdf.vue'),
   icon: FileText,
-  isNew: true,
   fullscreen: true,
   createdAt: new Date('2026-04-11'),
 });

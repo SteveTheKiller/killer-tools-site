@@ -58,6 +58,7 @@ favoriteButton:
   add: Dodaj med priljubljene
 toolCard:
   new: Novo
+  updated: "Posodobljeno"
 search:
   label: Iskanje
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: Brezplačna lupina za zahtevne uporabnike. Brskalnik datotek, terminal in urejevalnik besedila si delijo eno okno, eno vrstico zavihkov in en nabor bližnjic.
   domain-lookup:
     title: Poizvedba o domeni
-    description: Podatki o registraciji WHOIS in preverjanja DNS za e-pošto (MX, SPF, DKIM, DMARC) za poljubno domeno v enem pogledu.
+    description: "Podatki o registraciji WHOIS, preverjanja DNS za e-pošto (MX, SPF, DKIM, DMARC) in zapis DNS, primerjan med Cloudflare in Googlom."
     ui:
+      dns:
+        title: "Primerjava zapisov DNS"
+        name: "Ime"
+        placeholder: "npr. www.killertools.net"
+        type: "Vrsta zapisa"
+        compare: "Primerjaj"
+        comparing: "Primerjam..."
+        invalid: "Vnesite ime, na primer www.example.com."
+        agree: "Oba strežnika DNS dajeta enak odgovor."
+        differ: "Odgovora se razlikujeta. Nedavna sprememba lahko traja, dokler ne poteče čas veljavnosti (TTL)."
+        oneAnswered: "Odgovoril je le en strežnik DNS, zato ni česa primerjati."
+        noneAnswered: "Odgovoril ni noben strežnik DNS."
+        noAnswer: "Ni odgovora. Morda ga blokira omrežje."
+        noName: "To ime ne obstaja."
+        noRecord: "Zapisa te vrste ni."
+        failed: "Strežnik DNS ni uspel odgovoriti (stanje {status})."
+        ttl: "Še {seconds} s v njegovem predpomnilniku"
+        about: "To so javni strežniki DNS, ne strežniki v številnih mestih. Vsak odgovarja z lokacije, ki vam je najbližja."
       statusDesc:
         active: Domena je aktivna in deluje.
         inactive: Domena ni aktivna.
@@ -1421,6 +1440,22 @@ tools:
       organization: Organizacija
       email: E-pošta
       phone: Telefon
+  speed-test:
+    title: "Preizkus hitrosti"
+    description: "Meri prenos, nalaganje in zakasnitev do najbližjega strežnika Cloudflare."
+    ui:
+      download: "Prenos"
+      upload: "Nalaganje"
+      latency: "Zakasnitev"
+      jitter: "Nihanje (jitter)"
+      start: "Začni"
+      stop: "Ustavi"
+      dataUse: "Preizkus lahko porabi do 1 GB podatkov."
+      busy: "Strežnik prosi za premor. Poskusite znova čez minuto."
+      failed: "Preizkusni strežnik ni odgovoril. Morda ga blokira omrežje ali zaviralec oglasov."
+      endedEarly: "Preizkus se je ustavil pri 500 MB, zato je meril krajši čas."
+      about: "Izmerjeno med tem brskalnikom in Cloudflare. Wi-Fi, VPN in drugi programi spremenijo rezultat, brskalnik pa je lahko počasnejši od aplikacije."
+      killerScan: "KillerScan uporablja več povezav, zato lahko na hitri povezavi izmeri več."
   email-record-generator:
     title: Generator zapisov za e-pošto
     description: Ustvarite zapise DNS TXT za SPF in DMARC. Izberite ponudnike e-pošte in pravilnike ter rezultat kopirajte neposredno v svoj DNS.
@@ -2142,7 +2177,7 @@ pages:
     cov:
       title: Kaj omogoča posamezna povezava?
       hostedTitle: Strežnik Cloudflare
-      hostedBody: 64 orodij, primernih za spletno uporabo, s 74 operacijami. Deluje oddaljeno prek HTTP brez namestitve. Nima dostopa do lokalnih aplikacij ali datotek.
+      hostedBody: 64 orodij, primernih za spletno uporabo, s 75 operacijami. Deluje oddaljeno prek HTTP brez namestitve. Nima dostopa do lokalnih aplikacij ali datotek.
       installedTitle: "Namestitev v sistemu Windows in Linux"
       installedBody: "Vseh 81 orodij KillerTools s 94 operacijami v sistemu Windows ter ukazi podprtih nameščenih aplikacij Killer. Linux ima isto povezavo, a brez nekaj orodij. Deluje kot lokalna povezava MCP."
       browserTitle: Spremljevalne strani v brskalniku

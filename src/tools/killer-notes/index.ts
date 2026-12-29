@@ -8,7 +8,6 @@ export const tool = defineTool({
   keywords: ['notes', 'notepad', 'encrypted', 'sqlite', 'sqlcipher', 'rich text', 'knote', 'killernotes'],
   component: () => import('./killer-notes.vue'),
   icon: Notes,
-  isNew: true,
   fullscreen: true,
   createdAt: new Date('2026-07-18'),
 });

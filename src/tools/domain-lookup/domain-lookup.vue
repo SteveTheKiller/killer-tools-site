@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { AlertTriangle, Check, Copy, Loader, X } from '@vicons/tabler';
+import DnsComparison from './dns-comparison.vue';
 
 const { t } = useI18n();
 
 const domain = ref('');
+const dnsComparison = ref<InstanceType<typeof DnsComparison> | null>(null);
 const loading = ref(false);
 
 // ---- Helpers ----
@@ -459,6 +461,7 @@ async function runLookup() {
     dmarc: { status: 'loading', value: [] },
   };
 
+  void dnsComparison.value?.show(domain.value);
   await Promise.allSettled([runWhois(d), runEmailChecks(d)]);
   loading.value = false;
 }
@@ -485,6 +488,8 @@ async function runLookup() {
         {{ loading ? t('tools.domain-lookup.ui.searching') : t('tools.domain-lookup.ui.search') }}
       </button>
     </div>
+
+    <DnsComparison ref="dnsComparison" />
 
     <!-- Alerts -->
     <div v-if="whoisError" class="kt-alert kt-alert-error" style="margin-bottom: 16px;">

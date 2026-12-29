@@ -36,8 +36,8 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
           </template>
         </div>
         <div class="tc-bar-right">
-          <div v-if="tool.isNew" class="tc-new">
-            {{ $t('toolCard.new') }}
+          <div v-if="tool.isNew || tool.isUpdated" class="tc-new">
+            {{ tool.isNew ? $t('toolCard.new') : $t('toolCard.updated') }}
           </div>
           <FavoriteButton :tool="tool" />
         </div>

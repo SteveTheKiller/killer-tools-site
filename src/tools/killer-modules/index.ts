@@ -9,6 +9,5 @@ export const tool = defineTool({
   component: () => import('./killer-modules.vue'),
   fullscreen: true,
   icon: Puzzle,
-  isNew: true,
   createdAt: new Date('2026-07-25'),
 });

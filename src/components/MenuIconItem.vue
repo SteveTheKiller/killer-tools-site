@@ -17,7 +17,7 @@ const theme = useThemeVars();
   <div class="menu-icon-item">
     <img v-if="src" class="menu-app-icon" v-bind="picture(src, 21)" alt="">
     <n-icon v-else :component="tool.icon" />
-    <div v-if="tool.isNew" class="badge" />
+    <div v-if="tool.isNew || tool.isUpdated" class="badge" />
   </div>
 </template>
 

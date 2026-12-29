@@ -82,8 +82,8 @@ export async function registerLocalWorkerTools(server) {
     clientInfo: { name: 'killertools-local-bridge', version: '1' },
   });
   const { tools } = await request(endpoint, 'tools/list');
-  if (tools.length !== 74) {
-    throw new Error(`Expected 74 local Worker tools, received ${tools.length}`);
+  if (tools.length !== 75) {
+    throw new Error(`Expected 75 local Worker tools, received ${tools.length}`);
   }
   for (const tool of tools) {
     const inputSchema = Object.fromEntries(Object.entries(tool.inputSchema.properties ?? {}).map(([name, schema]) => [

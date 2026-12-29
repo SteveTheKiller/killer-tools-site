@@ -59,6 +59,7 @@ about:
   backHome: Retour à l'accueil
 toolCard:
   new: Nouveau
+  updated: "Mis à jour"
 search:
   label: Rechercher
 tools:
@@ -438,6 +439,24 @@ tools:
     description: Calculez la limite proche, la limite éloignée et la profondeur de champ totale pour toute combinaison d'objectif et de capteur. Inclut le calcul de la distance hyperfocale.
   domain-lookup:
     ui:
+      dns:
+        title: "Comparaison d'enregistrements DNS"
+        name: "Nom"
+        placeholder: "p. ex. www.killertools.net"
+        type: "Type d'enregistrement"
+        compare: "Comparer"
+        comparing: "Comparaison..."
+        invalid: "Saisissez un nom comme www.example.com."
+        agree: "Les deux résolveurs donnent la même réponse."
+        differ: "Les réponses diffèrent. Un changement récent peut prendre jusqu'à la fin de la durée de vie (TTL)."
+        oneAnswered: "Un seul résolveur a répondu, il n'y a donc rien à comparer."
+        noneAnswered: "Aucun résolveur n'a répondu."
+        noAnswer: "Pas de réponse. Le réseau le bloque peut-être."
+        noName: "Ce nom n'existe pas."
+        noRecord: "Il n'y a aucun enregistrement de ce type."
+        failed: "Le résolveur a échoué (statut {status})."
+        ttl: "Encore {seconds} s dans son cache"
+        about: "Ce sont des résolveurs publics, pas des serveurs dans de nombreuses villes. Chacun répond depuis l'emplacement le plus proche de vous."
       statusDesc:
         active: Le domaine est actif et opérationnel.
         inactive: Le domaine est inactif.
@@ -515,7 +534,23 @@ tools:
       email: E-mail
       phone: Téléphone
     title: Recherche de domaine
-    description: Informations d'enregistrement WHOIS et vérifications DNS email (MX, SPF, DKIM, DMARC) pour n'importe quel domaine en une seule vue.
+    description: "Informations WHOIS, vérifications DNS de la messagerie (MX, SPF, DKIM, DMARC) et un enregistrement DNS comparé entre Cloudflare et Google."
+  speed-test:
+    title: "Test de débit"
+    description: "Mesure le téléchargement, l'envoi et la latence vers le serveur Cloudflare le plus proche."
+    ui:
+      download: "Téléchargement"
+      upload: "Envoi"
+      latency: "Latence"
+      jitter: "Gigue"
+      start: "Démarrer"
+      stop: "Arrêter"
+      dataUse: "Un test peut utiliser jusqu'à 1 Go de données."
+      busy: "Le serveur demande une pause. Réessayez dans une minute."
+      failed: "Le serveur de test n'a pas répondu. Le réseau ou un bloqueur de publicités le bloque peut-être."
+      endedEarly: "Le test s'est arrêté à 500 Mo, il a donc mesuré moins longtemps."
+      about: "Mesuré entre ce navigateur et Cloudflare. Le Wi-Fi, un VPN et d'autres programmes changent le résultat, et un navigateur peut être plus lent qu'une application."
+      killerScan: "KillerScan utilise plus de connexions et peut donc mesurer davantage sur une ligne rapide."
   date-time-converter:
     ui:
       formatJsLocaleDateString: Chaîne de date au format local JS
@@ -2095,7 +2130,7 @@ pages:
     cov:
       title: Que permet chaque connexion ?
       hostedTitle: Serveur Cloudflare
-      hostedBody: 64 utilitaires utilisables sur le Web avec 74 opérations. Fonctionne à distance via HTTP sans installation. Aucun accès aux applications ni aux fichiers locaux.
+      hostedBody: 64 utilitaires utilisables sur le Web avec 75 opérations. Fonctionne à distance via HTTP sans installation. Aucun accès aux applications ni aux fichiers locaux.
       installedTitle: "Installation sous Windows et Linux"
       installedBody: "Les 81 utilitaires KillerTools avec 94 opérations sous Windows, plus les commandes des applications Killer prises en charge installées. Linux offre la même connexion, avec quelques outils en moins. S'exécute comme connexion MCP locale."
       browserTitle: Compléments navigateur

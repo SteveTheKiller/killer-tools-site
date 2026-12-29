@@ -124,6 +124,7 @@ export default defineConfig({
         '/regex-tester',
         '/roman-numeral-converter',
         '/rsa-key-pair-generator',
+        '/speed-test',
         '/sql-prettify',
         '/svg-placeholder-generator',
         '/temperature-converter',

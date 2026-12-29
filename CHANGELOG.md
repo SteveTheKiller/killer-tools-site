@@ -17,6 +17,8 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Tools
 
+- Added Speed Test, which measures download, upload and latency to Cloudflare's nearest server.
+- Domain Lookup compares a DNS record between Cloudflare and Google, with the time left in each cache.
 - Added KillerBench to the app sidebar, search and launch shortcuts.
 - Added a local QR image reader with the shared KillerTools decoder and private link scanner, explanations for hidden destinations and disguised downloads, confirmation before opening flagged links, and Wi-Fi password copying. Images and decoded content stay in the browser; destinations are never visited during scanning. Reading stops after about two seconds on a busy image without a code.
 - Group Policy Reference and M365 SKU Decoder correct wrong registry values, paths, recommended settings and license IDs, and drop entries that Microsoft doesn't document.
@@ -59,6 +61,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### Interface
 
+- Tools with a big update carry an Updated mark for two weeks and stand on the front page after the new ones.
 - Film grain matches the family apps with crisper specks, faded midtones, and subtler Black theme highlights. The theme menu's Film Grain switch uses the apps' Alt+Shift+G shortcut.
 - The Black theme's page, cards and menus are lighter than the black frame around them again, matching the desktop apps.
 - Trash Polka cards draw their artwork fainter, so the text on them is easier to read.
@@ -74,10 +77,11 @@ All notable changes to this project will be documented in this file. See [standa
 
 ### MCP
 
-- Added the KillerMCP directory package, tool annotations, hosted privacy and terms pages, domain verification, directory endpoints that serve the same 74 tools as the main connection, and support through the KillerMCP repository.
+- Added the KillerMCP directory package, tool annotations, hosted privacy and terms pages, domain verification, directory endpoints that serve the same 75 tools as the main connection, and support through the KillerMCP repository.
 - Named the hosted OpenAI listing Killer Tools, retained Steve the Killer as publisher, and separated its version from the installable KillerMCP plugin.
 - Added the MCP page and logo, top bar link, and first local server tools.
-- The local MCP server reads QR codes from PNG, JPEG and BMP files, including progressive JPEG photos, with the same decoder and link checks as QR Code Reader, so every website tool has an MCP operation again.
+- The local MCP server reads QR codes from PNG, JPEG and BMP files, including progressive JPEG photos, with the same decoder and link checks as QR Code Reader.
+- Added `compare_dns_resolvers`, which compares a DNS record between Cloudflare and Google.
 - Added a Microsoft Store button under the KillerMCP download button.
 - The KillerMCP install card runs across the page above the other cards, with the download on the left and the setup steps on the right. On phones the GitHub link sits above the heading instead of over it.
 - The hosted server's CVE search returns the newest CVEs with their CVSS 2 severity, and its domain lookup says when a domain isn't registered.

@@ -138,6 +138,7 @@ const toolTitles: Record<string, string> = {
   calculate_nd_exposure: 'Calculate ND Filter Exposure',
   calculate_percentage: 'Calculate Percentage',
   calculate_reciprocity: 'Calculate Reciprocity Failure',
+  compare_dns_resolvers: 'Compare DNS Resolvers',
   convert_case: 'Convert Text Case',
   convert_color: 'Convert Color',
   convert_date_time: 'Convert Date and Time',

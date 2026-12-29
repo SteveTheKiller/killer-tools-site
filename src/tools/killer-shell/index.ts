@@ -9,7 +9,6 @@ export const tool = defineTool({
   component: () => import('./killer-shell.vue'),
   icon: Terminal2,
   redirectFrom: ['/killer-find'],
-  isNew: true,
   fullscreen: true,
   createdAt: new Date('2026-07-27'),
 });

@@ -58,6 +58,7 @@ favoriteButton:
   add: お気に入りに追加
 toolCard:
   new: 新着
+  updated: "更新"
 search:
   label: 検索
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: パワーユーザーのための無料シェルです。ファイルブラウザー、ターミナル、テキストエディターが1つのウィンドウ、1本のタブ列、1組のキー操作を共有します。
   domain-lookup:
     title: ドメイン検索
-    description: WHOIS登録情報とメールDNSチェック（MX、SPF、DKIM、DMARC）を、任意のドメインについて1つの画面で確認します。
+    description: "WHOIS登録情報、メールDNSチェック（MX、SPF、DKIM、DMARC）、CloudflareとGoogleで比較したDNSレコードを確認します。"
     ui:
+      dns:
+        title: "DNSレコードの比較"
+        name: "名前"
+        placeholder: "例: www.killertools.net"
+        type: "レコードの種類"
+        compare: "比較"
+        comparing: "比較中..."
+        invalid: "www.example.com のような名前を入力してください。"
+        agree: "両方のリゾルバーの回答は同じです。"
+        differ: "回答が異なります。最近の変更は、有効期間（TTL）が切れるまで反映に時間がかかることがあります。"
+        oneAnswered: "回答したリゾルバーが1つだけなので、比較できません。"
+        noneAnswered: "回答したリゾルバーはありません。"
+        noAnswer: "回答がありません。ネットワークがブロックしている可能性があります。"
+        noName: "この名前は存在しません。"
+        noRecord: "この種類のレコードはありません。"
+        failed: "リゾルバーがエラーを返しました（ステータス {status}）。"
+        ttl: "キャッシュの残り {seconds} 秒"
+        about: "これらは公開リゾルバーで、多くの都市にあるサーバーではありません。それぞれ、最も近い拠点から回答します。"
       statusDesc:
         active: ドメインはアクティブで稼働中です。
         inactive: ドメインは非アクティブです。
@@ -1421,6 +1440,22 @@ tools:
       organization: 組織
       email: メール
       phone: 電話
+  speed-test:
+    title: "速度テスト"
+    description: "最も近いCloudflareサーバーまでのダウンロード、アップロード、遅延を測定します。"
+    ui:
+      download: "ダウンロード"
+      upload: "アップロード"
+      latency: "遅延"
+      jitter: "ジッター"
+      start: "開始"
+      stop: "停止"
+      dataUse: "1回のテストで最大1 GBのデータを使うことがあります。"
+      busy: "サーバーが休止を求めています。1分後にもう一度お試しください。"
+      failed: "テストサーバーが応答しませんでした。ネットワークまたは広告ブロッカーがブロックしている可能性があります。"
+      endedEarly: "テストは500 MBで止まったため、測定時間が短くなりました。"
+      about: "このブラウザーとCloudflareの間で測定しました。Wi-Fi、VPN、ほかのプログラムによって結果は変わり、ブラウザーはアプリより遅いことがあります。"
+      killerScan: "KillerScanはより多くの接続を使うため、高速回線ではより高い値を測定できます。"
   email-record-generator:
     title: メールレコード生成
     description: SPFとDMARCのDNS TXTレコードを生成します。メールプロバイダーとポリシーを選び、出力をそのままDNSにコピーします。
@@ -2125,7 +2160,7 @@ pages:
     cov:
       title: 接続方法ごとにできること
       hostedTitle: Cloudflareサーバー
-      hostedBody: 74個の操作を持つ64個のWebで安全に使えるユーティリティ。HTTP経由でリモート実行され、インストールは不要です。ローカルのアプリやファイルにはアクセスできません。
+      hostedBody: 75個の操作を持つ64個のWebで安全に使えるユーティリティ。HTTP経由でリモート実行され、インストールは不要です。ローカルのアプリやファイルにはアクセスできません。
       installedTitle: "Windows と Linux へのインストール"
       installedBody: "Windows では 94 の操作を持つ 81 個すべての KillerTools ユーティリティと、対応するインストール済み Killer アプリのコマンドが使えます。Linux でも同じ接続ですが、一部のツールはありません。ローカル MCP 接続として動作します。"
       browserTitle: ブラウザ連携機能

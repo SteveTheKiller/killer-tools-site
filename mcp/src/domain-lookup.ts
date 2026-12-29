@@ -1,5 +1,6 @@
 import type { McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
+import { compareResolvers } from '../../src/tools/domain-lookup/dns-resolvers.service';
 
 export const domain = z.string().trim().toLowerCase().min(4).max(253).regex(/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,58}[a-z0-9])$/);
 export const dnsName = z.string().trim().toLowerCase().min(4).max(253).regex(/^(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,58}[a-z0-9])$/);
@@ -108,6 +109,15 @@ export function registerDomainLookup(server: McpServer) {
       return { content: [{ type: 'text' as const, text: 'DNS lookup is unavailable' }], isError: true };
     }
   });
+
+  server.registerTool('compare_dns_resolvers', {
+    annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },
+    description: 'Compare a DNS record\'s answers from Cloudflare and Google, with the time to live of each. They are public resolvers, not servers in many cities.',
+    inputSchema: {
+      name: dnsName,
+      type: z.enum(['A', 'AAAA', 'MX', 'TXT', 'CNAME', 'NS', 'CAA', 'SRV']).default('A'),
+    },
+  }, async ({ name, type }) => ({ content: [{ type: 'text' as const, text: JSON.stringify(await compareResolvers(name, type)) }] }));
 
   server.registerTool('lookup_domain_rdap', {
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: true },

@@ -58,6 +58,7 @@ favoriteButton:
   add: 加入最愛
 toolCard:
   new: 新
+  updated: "已更新"
 search:
   label: 搜尋
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: 為進階使用者打造的免費 shell。檔案瀏覽器、終端機與文字編輯器共用同一個視窗、同一列分頁與同一組按鍵。
   domain-lookup:
     title: 網域查詢
-    description: 在同一個畫面中查看任何網域的 WHOIS 註冊資訊與電子郵件 DNS 檢查（MX、SPF、DKIM、DMARC）。
+    description: "查看 WHOIS 註冊資訊、電子郵件 DNS 檢查（MX、SPF、DKIM、DMARC），並比較 Cloudflare 與 Google 的 DNS 記錄。"
     ui:
+      dns:
+        title: "DNS 記錄比較"
+        name: "名稱"
+        placeholder: "例如 www.killertools.net"
+        type: "記錄類型"
+        compare: "比較"
+        comparing: "正在比較..."
+        invalid: "請輸入類似 www.example.com 的名稱。"
+        agree: "兩個解析器給出相同的結果。"
+        differ: "結果不同。最近的變更可能要等到存留時間（TTL）結束才會生效。"
+        oneAnswered: "只有一個解析器回應，因此無法比較。"
+        noneAnswered: "沒有解析器回應。"
+        noAnswer: "沒有回應。網路可能封鎖了它。"
+        noName: "此名稱不存在。"
+        noRecord: "沒有此類型的記錄。"
+        failed: "解析器發生錯誤（狀態 {status}）。"
+        ttl: "快取還剩 {seconds} 秒"
+        about: "這些是公用解析器，不是分布在許多城市的伺服器。每個解析器都從離你最近的位置回應。"
       statusDesc:
         active: 網域處於運作狀態,一切正常。
         inactive: 網域未啟用。
@@ -1421,6 +1440,22 @@ tools:
       organization: 組織
       email: 電子郵件
       phone: 電話
+  speed-test:
+    title: "速度測試"
+    description: "測量到最近的 Cloudflare 伺服器的下載、上傳與延遲。"
+    ui:
+      download: "下載"
+      upload: "上傳"
+      latency: "延遲"
+      jitter: "抖動"
+      start: "開始"
+      stop: "停止"
+      dataUse: "一次測試最多可能使用 1 GB 資料。"
+      busy: "伺服器要求暫停。請一分鐘後再試。"
+      failed: "測試伺服器沒有回應。網路或廣告封鎖程式可能封鎖了它。"
+      endedEarly: "測試在 500 MB 時停止，因此測量時間較短。"
+      about: "在此瀏覽器與 Cloudflare 之間測量。Wi-Fi、VPN 和其他程式會影響結果，瀏覽器也可能比應用程式慢。"
+      killerScan: "KillerScan 使用更多連線，因此在高速線路上可以測得更高的數值。"
   email-record-generator:
     title: 電子郵件記錄產生器
     description: 產生 SPF 與 DMARC DNS TXT 記錄。選擇你的郵件服務供應商與原則，將結果直接複製到 DNS。
@@ -2125,7 +2160,7 @@ pages:
     cov:
       title: 兩種連線方式各能做什麼？
       hostedTitle: Cloudflare 伺服器
-      hostedBody: 64 款適合在網頁端執行的工具，共 74 項操作。透過 HTTP 遠端執行，無須安裝。無法存取本機應用程式或檔案。
+      hostedBody: 64 款適合在網頁端執行的工具，共 75 項操作。透過 HTTP 遠端執行，無須安裝。無法存取本機應用程式或檔案。
       installedTitle: "Windows 和 Linux 安裝"
       installedBody: "在 Windows 上提供全部 81 個 KillerTools 公用程式和 94 項操作，以及支援的已安裝 Killer 應用程式的指令。Linux 使用相同的連線，但少了幾個工具。以本機 MCP 連線執行。"
       browserTitle: '瀏覽器配套工具'

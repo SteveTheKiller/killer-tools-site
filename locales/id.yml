@@ -58,6 +58,7 @@ favoriteButton:
   add: Tambahkan ke favorit
 toolCard:
   new: Baru
+  updated: "Diperbarui"
 search:
   label: Cari
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: Shell gratis untuk pengguna mahir. Penjelajah file, terminal, dan editor teks berbagi satu jendela, satu deret tab, dan satu set tombol pintasan.
   domain-lookup:
     title: Pencarian Domain
-    description: Detail registrasi WHOIS dan pemeriksaan DNS email (MX, SPF, DKIM, DMARC) untuk domain apa pun dalam satu tampilan.
+    description: "Detail registrasi WHOIS, pemeriksaan DNS email (MX, SPF, DKIM, DMARC), dan catatan DNS yang dibandingkan antara Cloudflare dan Google."
     ui:
+      dns:
+        title: "Perbandingan catatan DNS"
+        name: "Nama"
+        placeholder: "mis. www.killertools.net"
+        type: "Jenis catatan"
+        compare: "Bandingkan"
+        comparing: "Membandingkan..."
+        invalid: "Masukkan nama seperti www.example.com."
+        agree: "Kedua resolver memberi jawaban yang sama."
+        differ: "Jawabannya berbeda. Perubahan baru bisa memakan waktu sampai masa berlaku (TTL) habis."
+        oneAnswered: "Hanya satu resolver yang menjawab, jadi tidak ada yang bisa dibandingkan."
+        noneAnswered: "Tidak ada resolver yang menjawab."
+        noAnswer: "Tidak ada jawaban. Mungkin jaringan memblokirnya."
+        noName: "Nama ini tidak ada."
+        noRecord: "Tidak ada catatan jenis ini."
+        failed: "Resolver gagal (status {status})."
+        ttl: "Sisa {seconds} dtk di cache-nya"
+        about: "Ini resolver publik, bukan server di banyak kota. Masing-masing menjawab dari lokasi yang paling dekat dengan Anda."
       statusDesc:
         active: Domain aktif dan beroperasi.
         inactive: Domain tidak aktif.
@@ -1421,6 +1440,22 @@ tools:
       organization: Organisasi
       email: Email
       phone: Telepon
+  speed-test:
+    title: "Uji kecepatan"
+    description: "Mengukur unduhan, unggahan, dan latensi ke server Cloudflare terdekat."
+    ui:
+      download: "Unduhan"
+      upload: "Unggahan"
+      latency: "Latensi"
+      jitter: "Jitter"
+      start: "Mulai"
+      stop: "Berhenti"
+      dataUse: "Satu pengujian bisa memakai data hingga 1 GB."
+      busy: "Server meminta jeda. Coba lagi dalam satu menit."
+      failed: "Server uji tidak menjawab. Mungkin jaringan atau pemblokir iklan memblokirnya."
+      endedEarly: "Pengujian berhenti pada 500 MB, jadi waktu ukurnya lebih singkat."
+      about: "Diukur antara browser ini dan Cloudflare. Wi-Fi, VPN, dan program lain mengubah hasilnya, dan browser bisa lebih lambat daripada aplikasi."
+      killerScan: "KillerScan memakai lebih banyak koneksi, jadi bisa mengukur lebih tinggi di jalur cepat."
   email-record-generator:
     title: Generator Catatan Email
     description: Buat catatan DNS TXT SPF dan DMARC. Pilih penyedia email dan kebijakan Anda, lalu salin keluarannya langsung ke DNS Anda.
@@ -2142,7 +2177,7 @@ pages:
     cov:
       title: Koneksi mana yang melakukan apa?
       hostedTitle: Server Cloudflare
-      hostedBody: 64 utilitas yang aman untuk web dengan 74 operasi. Berjalan dari jarak jauh melalui HTTP dan tidak perlu instalasi. Tidak dapat mengakses aplikasi atau file lokal.
+      hostedBody: 64 utilitas yang aman untuk web dengan 75 operasi. Berjalan dari jarak jauh melalui HTTP dan tidak perlu instalasi. Tidak dapat mengakses aplikasi atau file lokal.
       installedTitle: "Instalasi Windows dan Linux"
       installedBody: "Semua 81 utilitas KillerTools dengan 94 operasi di Windows, ditambah perintah dari aplikasi Killer terinstal yang didukung. Linux memiliki koneksi yang sama, dengan beberapa alat yang belum ada. Berjalan sebagai koneksi MCP lokal."
       browserTitle: Pendamping browser

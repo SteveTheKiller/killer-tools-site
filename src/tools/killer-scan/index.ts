@@ -8,7 +8,6 @@ export const tool = defineTool({
   keywords: ['network', 'scanner', 'scan', 'ping', 'arp', 'port', 'subnet', 'device', 'killerscan'],
   component: () => import('./killer-scan.vue'),
   icon: Activity,
-  isNew: true,
   fullscreen: true,
   noHeader: true,
   createdAt: new Date('2026-04-08'),

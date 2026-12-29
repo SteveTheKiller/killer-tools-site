@@ -58,6 +58,7 @@ favoriteButton:
   add: Aggiungi ai preferiti
 toolCard:
   new: Nuovo
+  updated: "Aggiornato"
 search:
   label: Cerca
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: Shell gratuita per utenti esperti. Un file browser, un terminale e un editor di testo condividono una finestra, una barra delle schede e un set di tasti.
   domain-lookup:
     title: Ricerca dominio
-    description: Dettagli di registrazione WHOIS e controlli DNS email (MX, SPF, DKIM, DMARC) per qualsiasi dominio in un'unica vista.
+    description: "Dettagli di registrazione WHOIS, controlli DNS email (MX, SPF, DKIM, DMARC) e un record DNS confrontato tra Cloudflare e Google."
     ui:
+      dns:
+        title: "Confronto di record DNS"
+        name: "Nome"
+        placeholder: "es. www.killertools.net"
+        type: "Tipo di record"
+        compare: "Confronta"
+        comparing: "Confronto..."
+        invalid: "Inserisci un nome come www.example.com."
+        agree: "I due resolver danno la stessa risposta."
+        differ: "Le risposte sono diverse. Una modifica recente può richiedere fino alla scadenza del tempo di vita (TTL)."
+        oneAnswered: "Ha risposto un solo resolver, quindi non c'è nulla da confrontare."
+        noneAnswered: "Nessun resolver ha risposto."
+        noAnswer: "Nessuna risposta. La rete potrebbe bloccarlo."
+        noName: "Questo nome non esiste."
+        noRecord: "Non c'è alcun record di questo tipo."
+        failed: "Il resolver non è riuscito a rispondere (stato {status})."
+        ttl: "Ancora {seconds} s nella sua cache"
+        about: "Sono resolver pubblici, non server in molte città. Ognuno risponde dalla sede più vicina a te."
       statusDesc:
         active: Il dominio è attivo e operativo.
         inactive: Il dominio non è attivo.
@@ -1421,6 +1440,22 @@ tools:
       organization: Organizzazione
       email: Email
       phone: Telefono
+  speed-test:
+    title: "Test di velocità"
+    description: "Misura download, upload e latenza verso il server Cloudflare più vicino."
+    ui:
+      download: "Download"
+      upload: "Upload"
+      latency: "Latenza"
+      jitter: "Jitter"
+      start: "Avvia"
+      stop: "Ferma"
+      dataUse: "Un test può usare fino a 1 GB di dati."
+      busy: "Il server chiede una pausa. Riprova tra un minuto."
+      failed: "Il server di test non ha risposto. La rete o un blocco della pubblicità potrebbe bloccarlo."
+      endedEarly: "Il test si è fermato a 500 MB, quindi ha misurato per meno tempo."
+      about: "Misurato tra questo browser e Cloudflare. Il Wi-Fi, una VPN e altri programmi cambiano il risultato, e un browser può essere più lento di un'app."
+      killerScan: "KillerScan usa più connessioni, quindi può misurare di più su una linea veloce."
   email-record-generator:
     title: Generatore di record email
     description: Genera record DNS TXT SPF e DMARC. Scegli i tuoi provider di posta e le policy, poi copia il risultato direttamente nel tuo DNS.
@@ -2125,7 +2160,7 @@ pages:
     cov:
       title: Cosa offre ogni connessione?
       hostedTitle: Server Cloudflare
-      hostedBody: 64 utilità utilizzabili sul web con 74 operazioni. Funziona da remoto tramite HTTP senza installazione. Non può accedere ad app o file locali.
+      hostedBody: 64 utilità utilizzabili sul web con 75 operazioni. Funziona da remoto tramite HTTP senza installazione. Non può accedere ad app o file locali.
       installedTitle: "Installazione su Windows e Linux"
       installedBody: "Tutte le 81 utilità KillerTools con 94 operazioni su Windows, più i comandi delle app Killer supportate installate. Linux ha la stessa connessione, con alcuni strumenti in meno. Funziona come connessione MCP locale."
       browserTitle: Compagni del browser

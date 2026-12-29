@@ -58,6 +58,7 @@ favoriteButton:
   add: הוספה למועדפים
 toolCard:
   new: חדש
+  updated: "עודכן"
 search:
   label: חיפוש
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: מעטפת חינמית למשתמשי קצה מתקדמים. דפדפן קבצים, מסוף ועורך טקסט חולקים חלון אחד, פס לשוניות אחד וערכת מקשים אחת.
   domain-lookup:
     title: חיפוש דומיין
-    description: פרטי רישום WHOIS ובדיקות DNS לדוא"ל (MX, SPF, DKIM, DMARC) לכל דומיין בתצוגה אחת.
+    description: "פרטי רישום WHOIS, בדיקות DNS לדוא\"ל (MX, SPF, DKIM, DMARC) ורשומת DNS בהשוואה בין Cloudflare ל-Google."
     ui:
+      dns:
+        title: "השוואת רשומות DNS"
+        name: "שם"
+        placeholder: "למשל www.killertools.net"
+        type: "סוג הרשומה"
+        compare: "השווה"
+        comparing: "משווה..."
+        invalid: "הזינו שם כמו www.example.com."
+        agree: "שני שרתי ה-DNS נותנים אותה תשובה."
+        differ: "התשובות שונות. שינוי חדש יכול להימשך עד שזמן החיים (TTL) יסתיים."
+        oneAnswered: "רק שרת DNS אחד ענה, ולכן אין מה להשוות."
+        noneAnswered: "אף שרת DNS לא ענה."
+        noAnswer: "אין תשובה. ייתכן שהרשת חוסמת אותו."
+        noName: "השם הזה לא קיים."
+        noRecord: "אין רשומה מהסוג הזה."
+        failed: "שרת ה-DNS נכשל (סטטוס {status})."
+        ttl: "נותרו {seconds} שניות במטמון שלו"
+        about: "אלה שרתי DNS ציבוריים, לא שרתים בערים רבות. כל אחד עונה מהמיקום הקרוב אליכם ביותר."
       statusDesc:
         active: הדומיין פעיל ותקין.
         inactive: הדומיין אינו פעיל.
@@ -1421,6 +1440,22 @@ tools:
       organization: ארגון
       email: דוא"ל
       phone: טלפון
+  speed-test:
+    title: "בדיקת מהירות"
+    description: "מודדת הורדה, העלאה וזמן תגובה לשרת הקרוב ביותר של Cloudflare."
+    ui:
+      download: "הורדה"
+      upload: "העלאה"
+      latency: "זמן תגובה"
+      jitter: "ריצוד (jitter)"
+      start: "התחל"
+      stop: "עצור"
+      dataUse: "בדיקה יכולה להשתמש בעד 1 GB של נתונים."
+      busy: "השרת מבקש הפסקה. נסו שוב בעוד דקה."
+      failed: "שרת הבדיקה לא ענה. ייתכן שהרשת או חוסם פרסומות חוסמים אותו."
+      endedEarly: "הבדיקה נעצרה ב-500 MB, ולכן מדדה זמן קצר יותר."
+      about: "נמדד בין הדפדפן הזה ל-Cloudflare. Wi-Fi, VPN ותוכנות אחרות משנים את התוצאה, ודפדפן יכול להיות איטי יותר מאפליקציה."
+      killerScan: "KillerScan משתמש ביותר חיבורים, ולכן יכול למדוד יותר בקו מהיר."
   email-record-generator:
     title: מחולל רשומות דוא"ל
     description: יצירת רשומות DNS מסוג TXT עבור SPF ו-DMARC. בחרו את ספקי הדואר והמדיניות, והעתיקו את הפלט ישר ל-DNS שלכם.
@@ -2142,7 +2177,7 @@ pages:
     cov:
       title: איזה חיבור עושה מה?
       hostedTitle: שרת Cloudflare
-      hostedBody: 64 כלים בטוחים לרשת עם 74 פעולות. רץ מרחוק דרך HTTP ואינו דורש התקנה. אינו יכול לגשת ליישומים או לקבצים מקומיים.
+      hostedBody: 64 כלים בטוחים לרשת עם 75 פעולות. רץ מרחוק דרך HTTP ואינו דורש התקנה. אינו יכול לגשת ליישומים או לקבצים מקומיים.
       installedTitle: "התקנה ב-Windows וב-Linux"
       installedBody: "כל 81 כלי KillerTools עם 94 פעולות ב-Windows, וגם פקודות מאפליקציות Killer נתמכות ומותקנות. ב-Linux יש אותו חיבור, עם כמה כלים פחות. פועל כחיבור MCP מקומי."
       browserTitle: מלווי דפדפן

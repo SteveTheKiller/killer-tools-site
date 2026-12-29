@@ -58,6 +58,7 @@ favoriteButton:
   add: Add to favorites
 toolCard:
   new: New
+  updated: "Updated"
 search:
   label: Search
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: Free shell for power users. A file browser, a terminal, and a text editor share one window, one tab strip, and one set of keys.
   domain-lookup:
     title: Domain Lookup
-    description: WHOIS registration details and email DNS checks (MX, SPF, DKIM, DMARC) for any domain in a single view.
+    description: "WHOIS registration details, email DNS checks (MX, SPF, DKIM, DMARC), and a DNS record compared between Cloudflare and Google."
     ui:
+      dns:
+        title: "DNS record comparison"
+        name: "Name"
+        placeholder: "e.g. www.killertools.net"
+        type: "Record type"
+        compare: "Compare"
+        comparing: "Comparing..."
+        invalid: "Enter a name such as www.example.com."
+        agree: "Both resolvers give the same answer."
+        differ: "The answers differ. A recent change can take until the time to live runs out."
+        oneAnswered: "Only one resolver answered, so there is nothing to compare."
+        noneAnswered: "No resolver answered."
+        noAnswer: "No answer. The network may block it."
+        noName: "This name doesn't exist."
+        noRecord: "There is no record of this type."
+        failed: "The resolver failed (status {status})."
+        ttl: "{seconds} s left in its cache"
+        about: "These are public resolvers, not servers in many cities. Each one answers from the location nearest to you."
       statusDesc:
         active: Domain is active and operational.
         inactive: Domain is inactive.
@@ -1421,6 +1440,22 @@ tools:
       organization: Organization
       email: Email
       phone: Phone
+  speed-test:
+    title: "Speed Test"
+    description: "Measures download, upload and latency to Cloudflare's nearest server."
+    ui:
+      download: "Download"
+      upload: "Upload"
+      latency: "Latency"
+      jitter: "Jitter"
+      start: "Start"
+      stop: "Stop"
+      dataUse: "A test can use up to 1 GB of data."
+      busy: "The server asks for a pause. Try again in a minute."
+      failed: "The test server didn't answer. The network or an ad blocker may block it."
+      endedEarly: "The test stopped at 500 MB, so it measured for a shorter time."
+      about: "Measured between this browser and Cloudflare. Wi-Fi, a VPN and other programs change the result, and a browser can be slower than an app."
+      killerScan: "KillerScan uses more connections, so it can measure more on a fast line."
   email-record-generator:
     title: Email Record Generator
     description: Generate SPF and DMARC DNS TXT records. Pick your mail providers and policies, copy the output straight into your DNS.
@@ -2142,7 +2177,7 @@ pages:
     cov:
       title: Which connection does what?
       hostedTitle: Cloudflare server
-      hostedBody: 64 web safe utilities with 74 operations. Runs remotely over HTTP and needs no installation. Cannot access local apps or files.
+      hostedBody: 64 web safe utilities with 75 operations. Runs remotely over HTTP and needs no installation. Cannot access local apps or files.
       installedTitle: "Windows and Linux installation"
       installedBody: "All 81 KillerTools utilities with 94 operations on Windows, plus commands from supported installed Killer apps. Linux has the same connection with a few tools left out. Runs as a local MCP connection."
       browserTitle: Browser companions

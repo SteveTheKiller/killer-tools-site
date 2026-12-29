@@ -46,6 +46,7 @@ assert.deepEqual(listed.tools.map(tool => tool.name).sort(), [
   'calculate_nd_exposure',
   'calculate_percentage',
   'calculate_reciprocity',
+  'compare_dns_resolvers',
   'convert_case',
   'convert_date_time',
   'convert_color',
@@ -313,6 +314,9 @@ if (process.env.MCP_LIVE_NETWORK === '1') {
   assert.deepEqual(named.results.map(result => result.id).sort(), ['CVE-2021-26855', 'CVE-2021-26857', 'CVE-2021-26858', 'CVE-2021-27065']);
   const dns = JSON.parse((await call('lookup_domain_dns', { name: 'example.com', type: 'A' })).content[0].text);
   assert.ok(dns.answers.some(answer => answer.data));
+  const compared = JSON.parse((await call('compare_dns_resolvers', { name: 'example.com', type: 'A' })).content[0].text);
+  assert.deepEqual(compared.resolvers.map(resolver => resolver.name), ['Cloudflare', 'Google']);
+  assert.ok(compared.resolvers[0].answers.some(answer => answer.data));
   const rdap = JSON.parse((await call('lookup_domain_rdap', { domain: 'example.com' })).content[0].text);
   assert.equal(rdap.domain.toLowerCase(), 'example.com');
 }

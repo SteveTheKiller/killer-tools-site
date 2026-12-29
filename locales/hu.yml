@@ -58,6 +58,7 @@ favoriteButton:
   add: Hozzáadás a kedvencekhez
 toolCard:
   new: Új
+  updated: "Frissítve"
 search:
   label: Keresés
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: Ingyenes shell haladó felhasználóknak. Egy fájlböngésző, egy terminál és egy szövegszerkesztő osztozik egy ablakon, egy lapsávon és egy billentyűkészleten.
   domain-lookup:
     title: Domain lekérdezés
-    description: WHOIS regisztrációs adatok és e-mail DNS ellenőrzések (MX, SPF, DKIM, DMARC) bármely domainhez egyetlen nézetben.
+    description: "WHOIS regisztrációs adatok, e-mail DNS ellenőrzések (MX, SPF, DKIM, DMARC), és egy DNS-rekord összehasonlítása a Cloudflare és a Google között."
     ui:
+      dns:
+        title: "DNS-rekordok összehasonlítása"
+        name: "Név"
+        placeholder: "pl. www.killertools.net"
+        type: "Rekordtípus"
+        compare: "Összehasonlítás"
+        comparing: "Összehasonlítás..."
+        invalid: "Adjon meg egy nevet, például www.example.com."
+        agree: "Mindkét DNS-kiszolgáló ugyanazt válaszolja."
+        differ: "A válaszok eltérnek. Egy friss módosítás az élettartam (TTL) lejártáig is eltarthat."
+        oneAnswered: "Csak egy DNS-kiszolgáló válaszolt, ezért nincs mit összehasonlítani."
+        noneAnswered: "Egyik DNS-kiszolgáló sem válaszolt."
+        noAnswer: "Nincs válasz. Lehet, hogy a hálózat letiltja."
+        noName: "Ez a név nem létezik."
+        noRecord: "Nincs ilyen típusú rekord."
+        failed: "A DNS-kiszolgáló hibát jelzett (állapot: {status})."
+        ttl: "Még {seconds} mp a gyorsítótárában"
+        about: "Ezek nyilvános DNS-kiszolgálók, nem sok városban álló szerverek. Mindegyik az Önhöz legközelebbi helyről válaszol."
       statusDesc:
         active: A domain aktív és működőképes.
         inactive: A domain inaktív.
@@ -1421,6 +1440,22 @@ tools:
       organization: Szervezet
       email: E-mail
       phone: Telefon
+  speed-test:
+    title: "Sebességteszt"
+    description: "Méri a letöltést, a feltöltést és a késleltetést a Cloudflare legközelebbi kiszolgálójáig."
+    ui:
+      download: "Letöltés"
+      upload: "Feltöltés"
+      latency: "Késleltetés"
+      jitter: "Ingadozás (jitter)"
+      start: "Indítás"
+      stop: "Leállítás"
+      dataUse: "Egy teszt akár 1 GB adatot is használhat."
+      busy: "A kiszolgáló szünetet kér. Próbálja újra egy perc múlva."
+      failed: "A tesztkiszolgáló nem válaszolt. Lehet, hogy a hálózat vagy egy reklámblokkoló letiltja."
+      endedEarly: "A teszt 500 MB-nál leállt, ezért rövidebb ideig mért."
+      about: "A böngésző és a Cloudflare között mérve. A Wi-Fi, a VPN és más programok módosítják az eredményt, és egy böngésző lassabb lehet egy alkalmazásnál."
+      killerScan: "A KillerScan több kapcsolatot használ, ezért gyors vonalon többet mérhet."
   email-record-generator:
     title: E-mail rekord generátor
     description: SPF és DMARC DNS TXT rekordok generálása. Válaszd ki a levelezési szolgáltatóidat és a házirendeket, majd másold az eredményt egyenesen a DNS-be.
@@ -2094,7 +2129,7 @@ pages:
     cov:
       title: Melyik kapcsolat mire képes?
       hostedTitle: Cloudflare-kiszolgáló
-      hostedBody: 64 weben használható segédprogram 74 művelettel. Távolról, HTTP-n keresztül működik, telepítés nélkül. Nem fér hozzá helyi alkalmazásokhoz vagy fájlokhoz.
+      hostedBody: 64 weben használható segédprogram 75 művelettel. Távolról, HTTP-n keresztül működik, telepítés nélkül. Nem fér hozzá helyi alkalmazásokhoz vagy fájlokhoz.
       installedTitle: "Telepítés Windowsra és Linuxra"
       installedBody: "Mind a 81 KillerTools segédprogram 94 művelettel Windowson, valamint a támogatott telepített Killer alkalmazások parancsai. Linuxon ugyanez a kapcsolat érhető el, néhány eszköz nélkül. Helyi MCP-kapcsolatként fut."
       browserTitle: Böngészőkiegészítők

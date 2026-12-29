@@ -4,6 +4,7 @@ import { get, useStorage } from '@vueuse/core';
 import _ from 'lodash';
 import { defineStore } from 'pinia';
 import { toolsWithCategory } from './index';
+import { markedTools } from './tool';
 
 export const useToolStore = defineStore('tools', () => {
   const favoriteToolsName = useStorage('favoriteToolsName', []) as Ref<string[]>;
@@ -44,7 +45,7 @@ export const useToolStore = defineStore('tools', () => {
     tools,
     favoriteTools,
     toolsByCategory,
-    newTools: computed(() => tools.value.filter(({ isNew }) => isNew)),
+    newTools: computed(() => markedTools(tools.value)),
 
     addToolToFavorites({ tool }: { tool: MaybeRef<Tool> }) {
       const toolPath = get(tool).path;

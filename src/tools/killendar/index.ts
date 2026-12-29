@@ -8,7 +8,6 @@ export const tool = defineTool({
   keywords: ['calendar', 'appointments', 'schedule', 'encrypted', 'sqlcipher', 'ical', 'icalendar', 'ics', 'kcal', 'agenda', 'killendar'],
   component: () => import('./killendar.vue'),
   icon: Calendar,
-  isNew: true,
   fullscreen: true,
   createdAt: new Date('2026-07-30'),
 });

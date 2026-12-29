@@ -58,6 +58,7 @@ favoriteButton:
   add: Favorilere ekle
 toolCard:
   new: Yeni
+  updated: "Güncellendi"
 search:
   label: Ara
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: İleri düzey kullanıcılar için ücretsiz kabuk. Bir dosya tarayıcısı, bir terminal ve bir metin düzenleyici tek pencereyi, tek sekme şeridini ve tek tuş setini paylaşır.
   domain-lookup:
     title: Alan adı sorgulama
-    description: Herhangi bir alan adı için WHOIS kayıt ayrıntıları ve e-posta DNS denetimleri (MX, SPF, DKIM, DMARC) tek görünümde.
+    description: "WHOIS kayıt ayrıntıları, e-posta DNS denetimleri (MX, SPF, DKIM, DMARC) ve Cloudflare ile Google arasında karşılaştırılan bir DNS kaydı."
     ui:
+      dns:
+        title: "DNS kaydı karşılaştırma"
+        name: "Ad"
+        placeholder: "ör. www.killertools.net"
+        type: "Kayıt türü"
+        compare: "Karşılaştır"
+        comparing: "Karşılaştırılıyor..."
+        invalid: "www.example.com gibi bir ad girin."
+        agree: "İki çözümleyici de aynı yanıtı veriyor."
+        differ: "Yanıtlar farklı. Yeni bir değişiklik, yaşam süresi (TTL) dolana kadar sürebilir."
+        oneAnswered: "Yalnızca bir çözümleyici yanıt verdi, bu yüzden karşılaştırılacak bir şey yok."
+        noneAnswered: "Hiçbir çözümleyici yanıt vermedi."
+        noAnswer: "Yanıt yok. Ağ engelliyor olabilir."
+        noName: "Bu ad mevcut değil."
+        noRecord: "Bu türde bir kayıt yok."
+        failed: "Çözümleyici başarısız oldu (durum {status})."
+        ttl: "Önbelleğinde {seconds} sn kaldı"
+        about: "Bunlar herkese açık çözümleyicilerdir, birçok şehirdeki sunucular değil. Her biri size en yakın konumdan yanıt verir."
       statusDesc:
         active: Alan adı etkin ve çalışıyor.
         inactive: 'Alan adı etkin değil.'
@@ -1421,6 +1440,22 @@ tools:
       organization: 'Kuruluş'
       email: E-posta
       phone: Telefon
+  speed-test:
+    title: "Hız testi"
+    description: "Cloudflare'in en yakın sunucusuna indirme, yükleme ve gecikmeyi ölçer."
+    ui:
+      download: "İndirme"
+      upload: "Yükleme"
+      latency: "Gecikme"
+      jitter: "Gecikme değişimi (jitter)"
+      start: "Başlat"
+      stop: "Durdur"
+      dataUse: "Bir test 1 GB'a kadar veri kullanabilir."
+      busy: "Sunucu ara verilmesini istiyor. Bir dakika sonra yeniden deneyin."
+      failed: "Test sunucusu yanıt vermedi. Ağ veya bir reklam engelleyici engelliyor olabilir."
+      endedEarly: "Test 500 MB'ta durdu, bu yüzden daha kısa süre ölçtü."
+      about: "Bu tarayıcı ile Cloudflare arasında ölçüldü. Wi-Fi, VPN ve başka programlar sonucu değiştirir ve bir tarayıcı bir uygulamadan yavaş olabilir."
+      killerScan: "KillerScan daha fazla bağlantı kullanır, bu yüzden hızlı bir hatta daha fazlasını ölçebilir."
   email-record-generator:
     title: E-posta kaydı oluşturucu
     description: SPF ve DMARC DNS TXT kayıtları oluştur. Posta sağlayıcılarını ve ilkeleri seç, çıktıyı doğrudan DNS'ine kopyala.
@@ -2125,7 +2160,7 @@ pages:
     cov:
       title: Hangi bağlantı neler sunar?
       hostedTitle: Cloudflare sunucusu
-      hostedBody: 74 işlem sunan, web üzerinde güvenle çalışan 64 araç. HTTP üzerinden uzaktan çalışır ve yükleme gerektirmez. Yerel uygulamalara veya dosyalara erişemez.
+      hostedBody: 75 işlem sunan, web üzerinde güvenle çalışan 64 araç. HTTP üzerinden uzaktan çalışır ve yükleme gerektirmez. Yerel uygulamalara veya dosyalara erişemez.
       installedTitle: "Windows ve Linux kurulumu"
       installedBody: "Windows'ta 94 işlemli 81 KillerTools yardımcı programının tamamı ve desteklenen kurulu Killer uygulamalarının komutları. Linux'ta aynı bağlantı vardır, birkaç araç eksiktir. Yerel MCP bağlantısı olarak çalışır."
       browserTitle: Tarayıcı yardımcıları

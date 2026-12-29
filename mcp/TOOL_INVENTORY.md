@@ -1,18 +1,18 @@
 # KillerTools MCP tool inventory
 
-The site registers 89 entries from `src/tools/index.ts`: 82 website tools and seven links to desktop apps. All 82 website tools have an MCP interface. The [coverage map](coverage.json) gives the exact operation names, and `pnpm coverage` checks it against the site registry and server source.
+The site registers 90 entries from `src/tools/index.ts`: 83 website tools and seven links to desktop apps. All of them except `speed-test`, which measures the browser's own connection, have an MCP interface. The [coverage map](coverage.json) gives the exact operation names, and `pnpm coverage` checks it against the site registry and server source.
 
 ## Public Worker
 
-The deployed Worker exposes 74 operations across 64 website tools. These cover calculations, text and data conversion, network and reference lookup, catalog search, and formatting. Public operations include case conversion, Base64 text conversion, IP calculations, DNS and registration lookup, CVE lookup, email header parsing, QR generation, and PowerShell command building. Public tool inputs go to Cloudflare. External lookup tools can contact other services. Network results depend on provider availability and may change over time.
+The deployed Worker exposes 75 operations across 64 website tools. These cover calculations, text and data conversion, network and reference lookup, catalog search, and formatting. Public operations include case conversion, Base64 text conversion, IP calculations, DNS and registration lookup, CVE lookup, email header parsing, QR generation, and PowerShell command building. Public tool inputs go to Cloudflare. External lookup tools can contact other services. Network results depend on provider availability and may change over time.
 
 ## Local server
 
-The local stdio server includes all 74 Worker operations and 21 additional operations for the remaining 18 website tools and browser setup. It provides 95 operations in one connection. The local Worker runs on the user's computer. The MCP client and agent may still receive local tool inputs and outputs.
+The local stdio server includes all 75 Worker operations and 21 additional operations for the remaining 18 website tools and browser setup. It provides 96 operations in one connection. The local Worker runs on the user's computer. The MCP client and agent may still receive local tool inputs and outputs.
 
 ## Unregistered directories
 
-These directories are not listed on the live site's tool menu and are outside the 82-tool target: `basic-auth-generator`, `ipv4-address-converter`, `mime-types`, `service-tag-lookup`, `text-to-unicode`.
+These directories are not listed on the live site's tool menu and are outside the 83-tool target: `basic-auth-generator`, `ipv4-address-converter`, `mime-types`, `service-tag-lookup`, `text-to-unicode`.
 
 ## Desktop product links
 
@@ -32,4 +32,4 @@ The local stdio server covers `bcrypt`, `bip39-generator`, `encryption`, `hash-t
 
 ## Coverage and release status
 
-Across the deployed Worker and local stdio server, 95 MCP operations provide interfaces for all 82 website tools. [The coverage map](coverage.json) lists each website tool and its MCP operations. One operation opens the browser companion; the others process or retrieve tool results. Browser interactions require a live page and user action.
+Across the deployed Worker and local stdio server, 96 MCP operations provide interfaces for 82 of the 83 website tools. [The coverage map](coverage.json) lists each website tool and its MCP operations. One operation opens the browser companion; the others process or retrieve tool results. Browser interactions require a live page and user action.

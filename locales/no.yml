@@ -62,6 +62,7 @@ favoriteButton:
   add: Legg til favoritter
 toolCard:
   new: Ny
+  updated: "Oppdatert"
 search:
   label: Søk
 tools:
@@ -1353,6 +1354,24 @@ tools:
       tableExtensionsHeader: Filtyper
   domain-lookup:
     ui:
+      dns:
+        title: "Sammenlign DNS-poster"
+        name: "Navn"
+        placeholder: "f.eks. www.killertools.net"
+        type: "Posttype"
+        compare: "Sammenlign"
+        comparing: "Sammenligner..."
+        invalid: "Skriv inn et navn som www.example.com."
+        agree: "Begge DNS-serverne gir samme svar."
+        differ: "Svarene er forskjellige. En ny endring kan ta tid til levetiden (TTL) er utløpt."
+        oneAnswered: "Bare én DNS-server svarte, så det er ingenting å sammenligne."
+        noneAnswered: "Ingen DNS-server svarte."
+        noAnswer: "Ingen svar. Nettverket blokkerer den kanskje."
+        noName: "Dette navnet finnes ikke."
+        noRecord: "Det finnes ingen post av denne typen."
+        failed: "DNS-serveren feilet (status {status})."
+        ttl: "{seconds} s igjen i hurtigbufferen"
+        about: "Dette er offentlige DNS-servere, ikke servere i mange byer. Hver av dem svarer fra stedet som er nærmest deg."
       statusDesc:
         active: Domenet er aktivt og i drift.
         inactive: Domenet er inaktivt.
@@ -1430,7 +1449,23 @@ tools:
       email: E-post
       phone: Telefon
     title: Domeneoppslag
-    description: WHOIS-registreringsdetaljer og DNS-sjekker for e-post (MX, SPF, DKIM, DMARC) for et hvilket som helst domene i en samlet visning.
+    description: "WHOIS-registreringsdetaljer, DNS-sjekker for e-post (MX, SPF, DKIM, DMARC) og en DNS-post sammenlignet mellom Cloudflare og Google."
+  speed-test:
+    title: "Hastighetstest"
+    description: "Måler nedlasting, opplasting og forsinkelse til Cloudflares nærmeste server."
+    ui:
+      download: "Nedlasting"
+      upload: "Opplasting"
+      latency: "Forsinkelse"
+      jitter: "Jitter"
+      start: "Start"
+      stop: "Stopp"
+      dataUse: "En test kan bruke opptil 1 GB data."
+      busy: "Serveren ber om en pause. Prøv igjen om et minutt."
+      failed: "Testserveren svarte ikke. Nettverket eller en annonseblokkerer blokkerer den kanskje."
+      endedEarly: "Testen stoppet ved 500 MB og målte derfor i kortere tid."
+      about: "Målt mellom denne nettleseren og Cloudflare. Wi-Fi, en VPN og andre programmer påvirker resultatet, og en nettleser kan være tregere enn en app."
+      killerScan: "KillerScan bruker flere tilkoblinger og kan derfor måle mer på en rask linje."
   basic-auth-generator:
     ui:
       copied: Header kopiert til utklippstavlen
@@ -2146,7 +2181,7 @@ pages:
     cov:
       title: Hva kan hver tilkobling gjøre?
       hostedTitle: Cloudflare-server
-      hostedBody: 64 nettbaserte verktøy med 74 operasjoner. Kjører eksternt over HTTP uten installasjon. Har ikke tilgang til lokale apper eller filer.
+      hostedBody: 64 nettbaserte verktøy med 75 operasjoner. Kjører eksternt over HTTP uten installasjon. Har ikke tilgang til lokale apper eller filer.
       installedTitle: "Installasjon på Windows og Linux"
       installedBody: "Alle 81 KillerTools-verktøy med 94 operasjoner på Windows, pluss kommandoer fra installerte, støttede Killer-apper. Linux har den samme tilkoblingen, med noen færre verktøy. Kjører som en lokal MCP-tilkobling."
       browserTitle: Nettleserledsagere

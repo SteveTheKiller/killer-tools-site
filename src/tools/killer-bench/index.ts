@@ -8,7 +8,6 @@ export const tool = defineTool({
   keywords: ['windows', 'linux', 'diagnostics', 'repair', 'maintenance', 'killerbench'],
   component: () => import('./killer-bench.vue'),
   icon: Activity,
-  isNew: true,
   fullscreen: true,
   noHeader: true,
   createdAt: new Date('2026-11-02'),

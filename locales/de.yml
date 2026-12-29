@@ -63,6 +63,7 @@ favoriteButton:
   add: Zu Favoriten hinzufügen
 toolCard:
   new: Neu
+  updated: "Aktualisiert"
 search:
   label: Suche
 tools:
@@ -1187,6 +1188,24 @@ tools:
     description: Berechnet Nahgrenze, Ferngrenze und gesamte Schärfentiefe für jede Objektiv- und Sensorkombination. Gibt zusätzlich die hyperfokale Distanz aus.
   domain-lookup:
     ui:
+      dns:
+        title: "DNS-Eintrag vergleichen"
+        name: "Name"
+        placeholder: "z. B. www.killertools.net"
+        type: "Eintragstyp"
+        compare: "Vergleichen"
+        comparing: "Vergleiche..."
+        invalid: "Gib einen Namen wie www.example.com ein."
+        agree: "Beide Resolver geben dieselbe Antwort."
+        differ: "Die Antworten unterscheiden sich. Eine neue Änderung kann dauern, bis die Gültigkeitsdauer (TTL) abgelaufen ist."
+        oneAnswered: "Nur ein Resolver hat geantwortet, also gibt es nichts zu vergleichen."
+        noneAnswered: "Kein Resolver hat geantwortet."
+        noAnswer: "Keine Antwort. Vielleicht blockiert ihn das Netzwerk."
+        noName: "Diesen Namen gibt es nicht."
+        noRecord: "Es gibt keinen Eintrag dieses Typs."
+        failed: "Der Resolver ist gescheitert (Status {status})."
+        ttl: "Noch {seconds} s in seinem Cache"
+        about: "Das sind öffentliche Resolver, keine Server in vielen Städten. Jeder antwortet vom Standort, der dir am nächsten ist."
       statusDesc:
         active: Die Domain ist aktiv und funktionsfähig.
         inactive: Die Domain ist inaktiv.
@@ -1264,7 +1283,23 @@ tools:
       email: E-Mail
       phone: Telefon
     title: Domain-Abfrage
-    description: WHOIS-Registrierungsdaten und E-Mail-DNS-Prüfungen (MX, SPF, DKIM, DMARC) für jede Domain in einer einzigen Ansicht.
+    description: "WHOIS-Registrierungsdaten, DNS-Prüfungen für E-Mail (MX, SPF, DKIM, DMARC) und ein DNS-Eintrag im Vergleich zwischen Cloudflare und Google."
+  speed-test:
+    title: "Geschwindigkeitstest"
+    description: "Misst Download, Upload und Latenz zum nächsten Server von Cloudflare."
+    ui:
+      download: "Download"
+      upload: "Upload"
+      latency: "Latenz"
+      jitter: "Jitter"
+      start: "Starten"
+      stop: "Stoppen"
+      dataUse: "Ein Test kann bis zu 1 GB Daten verbrauchen."
+      busy: "Der Server bittet um eine Pause. Versuche es in einer Minute noch einmal."
+      failed: "Der Testserver hat nicht geantwortet. Vielleicht blockiert ihn das Netzwerk oder ein Werbeblocker."
+      endedEarly: "Der Test hat bei 500 MB angehalten und deshalb kürzer gemessen."
+      about: "Gemessen zwischen diesem Browser und Cloudflare. WLAN, ein VPN und andere Programme verändern das Ergebnis, und ein Browser kann langsamer sein als eine App."
+      killerScan: "KillerScan nutzt mehr Verbindungen und kann deshalb auf einer schnellen Leitung mehr messen."
   date-time-converter:
     ui:
       formatJsLocaleDateString: JS-Locale-Datumsstring
@@ -2116,7 +2151,7 @@ pages:
     cov:
       title: Was bietet welche Verbindung?
       hostedTitle: Cloudflare-Server
-      hostedBody: 64 webtaugliche Dienstprogramme mit 74 Vorgängen. Läuft ohne Installation über HTTP auf dem Server. Kein Zugriff auf lokale Apps oder Dateien.
+      hostedBody: 64 webtaugliche Dienstprogramme mit 75 Vorgängen. Läuft ohne Installation über HTTP auf dem Server. Kein Zugriff auf lokale Apps oder Dateien.
       installedTitle: "Installation unter Windows und Linux"
       installedBody: "Unter Windows alle 81 KillerTools-Dienstprogramme mit 94 Operationen, dazu Befehle unterstützter installierter Killer-Apps. Linux bietet dieselbe Verbindung, einige Tools fehlen dort. Läuft als lokale MCP-Verbindung."
       browserTitle: Browser-Begleiter

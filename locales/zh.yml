@@ -58,6 +58,7 @@ favoriteButton:
   add: 加入收藏
 toolCard:
   new: 新
+  updated: "已更新"
 search:
   label: 搜索
 tools:
@@ -1627,6 +1628,24 @@ tools:
     description: 在画布上手写签名并导出为透明 PNG,或上传任意图片,通过设备端 AI 一键去除背景。
   domain-lookup:
     ui:
+      dns:
+        title: "DNS 记录比较"
+        name: "名称"
+        placeholder: "例如 www.killertools.net"
+        type: "记录类型"
+        compare: "比较"
+        comparing: "正在比较..."
+        invalid: "请输入类似 www.example.com 的名称。"
+        agree: "两个解析器给出相同的结果。"
+        differ: "结果不同。最近的更改可能要等到生存时间（TTL）结束才会生效。"
+        oneAnswered: "只有一个解析器作出回答，因此无法比较。"
+        noneAnswered: "没有解析器作出回答。"
+        noAnswer: "没有回答。网络可能阻止了它。"
+        noName: "此名称不存在。"
+        noRecord: "没有此类型的记录。"
+        failed: "解析器出错（状态 {status}）。"
+        ttl: "缓存还剩 {seconds} 秒"
+        about: "这些是公共解析器，不是分布在许多城市的服务器。每个解析器都从离你最近的位置回答。"
       statusDesc:
         active: 域名处于活动状态,运行正常。
         inactive: 域名未激活。
@@ -1704,7 +1723,23 @@ tools:
       email: 电子邮件
       phone: 电话
     title: 域名查询
-    description: 在同一视图中查看任意域名的 WHOIS 注册信息及邮件 DNS 检查结果(MX、SPF、DKIM、DMARC)。
+    description: "查看 WHOIS 注册信息、电子邮件 DNS 检查（MX、SPF、DKIM、DMARC），并比较 Cloudflare 与 Google 的 DNS 记录。"
+  speed-test:
+    title: "速度测试"
+    description: "测量到最近的 Cloudflare 服务器的下载、上传和延迟。"
+    ui:
+      download: "下载"
+      upload: "上传"
+      latency: "延迟"
+      jitter: "抖动"
+      start: "开始"
+      stop: "停止"
+      dataUse: "一次测试最多可能使用 1 GB 数据。"
+      busy: "服务器要求暂停。请一分钟后重试。"
+      failed: "测试服务器没有回答。网络或广告拦截器可能阻止了它。"
+      endedEarly: "测试在 500 MB 时停止，因此测量时间较短。"
+      about: "在此浏览器与 Cloudflare 之间测量。Wi-Fi、VPN 和其他程序会影响结果，浏览器也可能比应用慢。"
+      killerScan: "KillerScan 使用更多连接，因此在高速线路上可以测得更高的数值。"
   integer-base-converter:
     ui:
       binary: 二进制
@@ -2142,7 +2177,7 @@ pages:
     cov:
       title: 两种连接方式分别能做什么？
       hostedTitle: Cloudflare 服务器
-      hostedBody: 64 款适合在网页端运行的工具，共 74 项操作。通过 HTTP 远程运行，无需安装。无法访问本地应用或文件。
+      hostedBody: 64 款适合在网页端运行的工具，共 75 项操作。通过 HTTP 远程运行，无需安装。无法访问本地应用或文件。
       installedTitle: "Windows 和 Linux 安装"
       installedBody: "在 Windows 上提供全部 81 个 KillerTools 实用工具和 94 项操作，以及受支持的已安装 Killer 应用的命令。Linux 使用相同的连接，但少了几个工具。作为本地 MCP 连接运行。"
       browserTitle: 浏览器配套功能

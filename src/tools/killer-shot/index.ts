@@ -8,7 +8,6 @@ export const tool = defineTool({
   keywords: ['screenshot', 'screen capture', 'snipping tool', 'print screen', 'screen recorder', 'ocr', 'redact', 'annotate', 'encrypted', 'virtual camera', 'webcam', 'scenes', 'killershot'],
   component: () => import('./killer-shot.vue'),
   icon: Camera,
-  isNew: true,
   fullscreen: true,
   noHeader: true,
   createdAt: new Date('2026-10-27'),

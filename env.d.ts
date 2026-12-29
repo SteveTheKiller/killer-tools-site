@@ -69,6 +69,7 @@ declare module '@vicons/tabler' {
   export const FileText: Component;
   export const Fingerprint: Component;
   export const Flask: Component;
+  export const Gauge: Component;
   export const H1: Component;
   export const H2: Component;
   export const H3: Component;

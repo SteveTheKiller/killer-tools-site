@@ -70,6 +70,7 @@ import { tool as regexTester } from './regex-tester';
 import { tool as romanNumeralConverter } from './roman-numeral-converter';
 import { tool as rsaKeyPairGenerator } from './rsa-key-pair-generator';
 import { tool as signatureCreator } from './signature-creator';
+import { tool as speedTest } from './speed-test';
 import { tool as sqlPrettify } from './sql-prettify';
 import { tool as svgPlaceholderGenerator } from './svg-placeholder-generator';
 import { tool as temperatureConverter } from './temperature-converter';
@@ -129,6 +130,7 @@ export const toolsByCategory: ToolCategory[] = [
       ipv6UlaGenerator,
       macAddressLookup,
       portProtocolReference,
+      speedTest,
     ],
   },
   {

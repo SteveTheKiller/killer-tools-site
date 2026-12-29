@@ -58,6 +58,7 @@ favoriteButton:
   add: Přidat do oblíbených
 toolCard:
   new: Nové
+  updated: "Aktualizováno"
 search:
   label: Hledat
 tools:
@@ -1343,8 +1344,26 @@ tools:
     description: Bezplatný shell pro pokročilé uživatele. Správce souborů, terminál a textový editor sdílejí jedno okno, jeden pruh karet a jednu sadu kláves.
   domain-lookup:
     title: Vyhledání domény
-    description: Registrační údaje WHOIS a kontroly DNS e-mailu (MX, SPF, DKIM, DMARC) pro libovolnou doménu v jednom zobrazení.
+    description: "Registrační údaje WHOIS, kontroly DNS e-mailu (MX, SPF, DKIM, DMARC) a záznam DNS porovnaný mezi Cloudflare a Googlem."
     ui:
+      dns:
+        title: "Porovnání záznamů DNS"
+        name: "Název"
+        placeholder: "např. www.killertools.net"
+        type: "Typ záznamu"
+        compare: "Porovnat"
+        comparing: "Porovnávám..."
+        invalid: "Zadejte název, například www.example.com."
+        agree: "Oba servery DNS dávají stejnou odpověď."
+        differ: "Odpovědi se liší. Nedávná změna může trvat, dokud nevyprší doba platnosti (TTL)."
+        oneAnswered: "Odpověděl jen jeden server DNS, takže není co porovnávat."
+        noneAnswered: "Neodpověděl žádný server DNS."
+        noAnswer: "Bez odpovědi. Možná ho blokuje síť."
+        noName: "Tento název neexistuje."
+        noRecord: "Žádný záznam tohoto typu neexistuje."
+        failed: "Server DNS selhal (stav {status})."
+        ttl: "V mezipaměti ještě {seconds} s"
+        about: "Jsou to veřejné servery DNS, ne servery v mnoha městech. Každý odpovídá z místa, které je vám nejblíže."
       statusDesc:
         active: Doména je aktivní a funkční.
         inactive: Doména je neaktivní.
@@ -1421,6 +1440,22 @@ tools:
       organization: Organizace
       email: E-mail
       phone: Telefon
+  speed-test:
+    title: "Test rychlosti"
+    description: "Měří stahování, odesílání a odezvu k nejbližšímu serveru Cloudflare."
+    ui:
+      download: "Stahování"
+      upload: "Odesílání"
+      latency: "Odezva"
+      jitter: "Kolísání (jitter)"
+      start: "Spustit"
+      stop: "Zastavit"
+      dataUse: "Test může spotřebovat až 1 GB dat."
+      busy: "Server žádá o přestávku. Zkuste to znovu za minutu."
+      failed: "Testovací server neodpověděl. Možná ho blokuje síť nebo blokátor reklam."
+      endedEarly: "Test se zastavil na 500 MB, takže měřil kratší dobu."
+      about: "Měřeno mezi tímto prohlížečem a Cloudflare. Wi-Fi, VPN a jiné programy výsledek mění a prohlížeč může být pomalejší než aplikace."
+      killerScan: "KillerScan používá více připojení, takže na rychlé lince může naměřit více."
   email-record-generator:
     title: Generátor e-mailových záznamů
     description: Generujte TXT záznamy DNS pro SPF a DMARC. Vyberte poskytovatele pošty a zásady a výstup zkopírujte přímo do DNS.
@@ -2094,7 +2129,7 @@ pages:
     cov:
       title: Co umí jednotlivá připojení?
       hostedTitle: Server Cloudflare
-      hostedBody: 64 nástrojů použitelných na webu se 74 operacemi. Funguje vzdáleně přes HTTP bez instalace. Nemá přístup k místním aplikacím ani souborům.
+      hostedBody: 64 nástrojů použitelných na webu se 75 operacemi. Funguje vzdáleně přes HTTP bez instalace. Nemá přístup k místním aplikacím ani souborům.
       installedTitle: "Instalace ve Windows a Linuxu"
       installedBody: "Všech 81 nástrojů KillerTools s 94 operacemi ve Windows a příkazy podporovaných nainstalovaných aplikací Killer. Linux má stejné připojení, jen s několika chybějícími nástroji. Běží jako místní připojení MCP."
       browserTitle: Doplňky prohlížeče
