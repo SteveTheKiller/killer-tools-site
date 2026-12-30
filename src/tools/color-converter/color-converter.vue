@@ -103,9 +103,9 @@ async function copyValue(key: string, value: string) {
         >
         <button
           type="button"
-          class="color-copy"
-          :class="{ 'color-copy-done': copiedLabel === key }"
+          class="color-copy kt-cut kt-cut-bare kt-cut-icon"
           :disabled="!formats[key].value.value"
+          :aria-label="`${t('components.textareaCopyable.copy')}: ${key}`"
           @click="copyValue(key, formats[key].value.value)"
         >
           <span v-if="copiedLabel === key">✓</span>
@@ -212,19 +212,11 @@ async function copyValue(key: string, value: string) {
   align-items: center;
   justify-content: center;
   width: 24px;
+  height: 24px;
   font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.65);
-  transition: color 0.12s;
   flex-shrink: 0;
-  background: transparent !important;
-  border: none;
   padding: 0;
-  cursor: pointer;
 }
-
-.color-copy:disabled { opacity: 0.3; cursor: default; }
-.color-copy:not(:disabled):hover { color: var(--kt-accent); }
-.color-copy-done { color: var(--kt-accent) !important; }
 
 @container (max-width: 480px) {
   .color-row { grid-template-columns: auto 1fr auto; gap: 8px; }

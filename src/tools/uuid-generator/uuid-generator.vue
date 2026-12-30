@@ -61,8 +61,8 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
             v-for="v in versions"
             :key="v"
             type="button"
-            class="uu-toggle"
-            :class="{ 'uu-toggle-on': version === v }"
+            class="uu-toggle kt-cut kt-cut-choice"
+            :aria-pressed="version === v"
             @click="version = v"
           >
             {{ v }}
@@ -74,11 +74,11 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
       <div class="uu-field">
         <span class="uu-sublabel">{{ t('tools.uuid-generator.ui.quantity') }}</span>
         <div class="uu-stepper">
-          <button class="uu-step-btn" :disabled="count <= 1" @click="count = Math.max(1, count - 1)">
+          <button class="uu-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="count <= 1" @click="count = Math.max(1, count - 1)">
             −
           </button>
           <span class="uu-step-val">{{ count }}</span>
-          <button class="uu-step-btn" :disabled="count >= 50" @click="count = Math.min(50, count + 1)">
+          <button class="uu-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="count >= 50" @click="count = Math.min(50, count + 1)">
             +
           </button>
         </div>
@@ -93,8 +93,8 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
               v-for="p in namespacePresets"
               :key="p.label"
               type="button"
-              class="uu-toggle"
-              :class="{ 'uu-toggle-on': v35Namespace === p.value }"
+              class="uu-toggle kt-cut kt-cut-choice"
+              :aria-pressed="v35Namespace === p.value"
               @click="v35Namespace = p.value"
             >
               {{ p.label }}
@@ -137,11 +137,11 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 
       <!-- Actions -->
       <div class="uu-actions">
-        <button type="button" class="uu-btn uu-btn-primary" autofocus @click="copy()">
+        <button type="button" class="uu-btn kt-cut kt-cut-main" @click="copy()">
           <icon-mdi-content-copy />
           {{ t('tools.uuid-generator.ui.copy') }}
         </button>
-        <button type="button" class="uu-btn" @click="refreshUUIDs()">
+        <button type="button" class="uu-btn kt-cut kt-cut-gray" @click="refreshUUIDs()">
           <icon-mdi-refresh />
           {{ t('tools.uuid-generator.ui.refresh') }}
         </button>
@@ -188,21 +188,9 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 }
 
 .uu-toggle {
-  padding: 4px 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: transparent;
-  color: rgba(255, 255, 255, 0.3);
+  padding: 5px 15px;
   font-size: 0.72rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.uu-toggle-on {
-  border-color: var(--kt-accent);
-  background: rgba(var(--kt-accent-rgb), 0.15);
-  color: var(--kt-accent);
 }
 
 /* ── Stepper ── */
@@ -219,30 +207,10 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 .uu-step-btn {
   width: 30px;
   height: 32px;
-  background: transparent;
-  border: none;
-  border-right: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  color: var(--kt-accent);
   font-size: 1rem;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
-}
-
-.uu-step-btn:last-child {
-  border-right: none;
-  border-left: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-}
-
-.uu-step-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-}
-
-.uu-step-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
 }
 
 .uu-step-val {
@@ -316,31 +284,8 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 14px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: transparent;
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 6px 15px;
   font-size: 0.78rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.uu-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.65);
-  color: var(--kt-accent);
-}
-
-.uu-btn-primary {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: var(--kt-accent);
-}
-
-.uu-btn-primary:hover {
-  background: rgba(var(--kt-accent-rgb), 0.22);
-  border-color: var(--kt-accent);
 }
 </style>

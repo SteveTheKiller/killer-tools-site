@@ -103,7 +103,7 @@ const encodingLabel = computed(() => encodingOptions.value.find(o => o.value ===
             type="text"
             spellcheck="false"
           >
-          <button v-if="secret" class="hm-icon-btn" :title="t('tools.hmac-generator.ui.clear')" @click="secret = ''">
+          <button v-if="secret" class="hm-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.hmac-generator.ui.clear')" :aria-label="t('tools.hmac-generator.ui.clear')" @click="secret = ''">
             <icon-mdi-close />
           </button>
         </div>
@@ -168,7 +168,7 @@ const encodingLabel = computed(() => encodingOptions.value.find(o => o.value ===
 
       <!-- Actions -->
       <div class="hm-actions">
-        <button type="button" class="hm-btn hm-btn-primary" @click="copy()">
+        <button type="button" class="hm-btn kt-cut kt-cut-main" @click="copy()">
           <icon-mdi-content-copy />
           {{ t('tools.hmac-generator.ui.copyHmac') }}
         </button>
@@ -288,20 +288,10 @@ const encodingLabel = computed(() => encodingOptions.value.find(o => o.value ===
   flex-shrink: 0;
   width: 30px;
   height: 30px;
-  background: transparent !important;
-  border: none;
-  border-left: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  color: rgba(255, 255, 255, 0.5);
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  transition: color 0.12s;
-}
-
-.hm-icon-btn:hover {
-  color: rgba(255, 255, 255, 0.6);
 }
 
 /* ── Custom dropdown ── */
@@ -416,31 +406,8 @@ const encodingLabel = computed(() => encodingOptions.value.find(o => o.value ===
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 14px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: transparent !important;
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 6px 15px;
   font-size: 0.78rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.hm-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.65);
-  color: var(--kt-accent);
-}
-
-.hm-btn-primary {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: var(--kt-accent);
-}
-
-.hm-btn-primary:hover {
-  background: rgba(var(--kt-accent-rgb), 0.22);
-  border-color: var(--kt-accent);
 }
 </style>

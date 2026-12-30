@@ -72,8 +72,8 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
           v-for="proto in ['', 'TCP', 'UDP', 'TCP/UDP']"
           :key="proto"
           type="button"
-          class="ppr-seg-btn"
-          :class="{ 'ppr-seg-btn-active': filterProtocol === proto }"
+          class="ppr-seg-btn kt-cut kt-cut-choice"
+          :aria-pressed="filterProtocol === proto"
           @click="filterProtocol = proto"
         >
           {{ proto || t('tools.portProtocolReference.ui.allProtocols') }}
@@ -81,8 +81,8 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
       </div>
       <button
         type="button"
-        class="kt-pill ppr-dangerous-btn"
-        :class="{ 'ppr-dangerous-btn-active': filterDangerous }"
+        class="kt-pill kt-cut kt-cut-choice"
+        :aria-pressed="filterDangerous"
         @click="filterDangerous = !filterDangerous"
       >
         {{ t('tools.portProtocolReference.ui.dangerousOnly') }}
@@ -137,76 +137,20 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
 <style scoped>
 .kt-terminal-bar { background: var(--kt-term-bar-bg) !important; }
 
-.ppr-dangerous-btn {
-  background: rgba(0, 0, 0, 0.35) !important;
-  border-color: rgba(234, 179, 8, 0.3) !important;
-  color: rgba(234, 179, 8, 0.6) !important;
-}
-
-.ppr-dangerous-btn:hover {
-  background: rgba(234, 179, 8, 0.08) !important;
-  border-color: rgba(234, 179, 8, 0.5) !important;
-  color: #ca8a04 !important;
-}
-
-.ppr-dangerous-btn-active {
-  background: rgba(234, 179, 8, 0.12) !important;
-  border-color: rgba(234, 179, 8, 0.6) !important;
-  color: #ca8a04 !important;
-}
-
 .ppr-proto-filter {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 6px;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.35);
+  gap: 6px;
 }
 
 .ppr-seg-btn {
   padding: 0 12px;
   height: 34px;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.45);
-  border: none;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.75rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: background 0.12s, color 0.12s;
   white-space: nowrap;
-}
-
-.ppr-seg-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.ppr-seg-btn-active {
-  background: rgba(var(--kt-accent-rgb), 0.15) !important;
-  color: var(--kt-accent) !important;
-}
-
-/* ── Light mode overrides ── */
-html:not(.dark) .ppr-proto-filter {
-  background: rgba(var(--kt-accent-rgb), 0.06) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.30) !important;
-}
-
-html:not(.dark) .ppr-seg-btn {
-  color: rgba(0, 0, 0, 0.45) !important;
-}
-
-html:not(.dark) .ppr-seg-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.10) !important;
-  color: rgba(0, 0, 0, 0.75) !important;
-}
-
-html:not(.dark) .ppr-seg-btn-active {
-  background: rgba(var(--kt-accent-rgb), 0.15) !important;
-  color: var(--kt-accent) !important;
 }
 
 .ppr-grid {

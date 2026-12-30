@@ -66,8 +66,9 @@ async function copyValue(label: string, value: string) {
         <code class="kt-value">{{ value }}</code>
         <button
           type="button"
-          class="kt-copy"
+          class="kt-copy kt-cut kt-cut-bare kt-cut-icon"
           :title="copiedLabel === label ? t('tools.ipv6-ula-generator.ui.copied') : t('tools.ipv6-ula-generator.ui.copy')"
+          :aria-label="copiedLabel === label ? t('tools.ipv6-ula-generator.ui.copied') : t('tools.ipv6-ula-generator.ui.copy')"
           @click="copyValue(label, value)"
         >
           <span v-if="copiedLabel === label" class="kt-copy-check">✓</span>

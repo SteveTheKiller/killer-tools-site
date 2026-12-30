@@ -53,7 +53,7 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
         <div class="tb-side">
           <div class="tb-side-header">
             <span class="tb-sublabel">{{ t('tools.text-to-binary.ui.textLabel') }}</span>
-            <button class="tb-copy-btn" :disabled="!text" @click="copyText()">
+            <button class="tb-copy-btn kt-cut kt-cut-gray" :disabled="!text" @click="copyText()">
               <span v-if="copiedText">✓ {{ t('tools.text-to-binary.ui.copied') }}</span>
               <template v-else>
                 <icon-mdi-content-copy />
@@ -82,7 +82,7 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
         <div class="tb-side">
           <div class="tb-side-header">
             <span class="tb-sublabel">{{ t('tools.text-to-binary.ui.binaryLabel') }}</span>
-            <button class="tb-copy-btn" :disabled="!binary || !binaryValid" @click="copyBinary()">
+            <button class="tb-copy-btn kt-cut kt-cut-gray" :disabled="!binary || !binaryValid" @click="copyBinary()">
               <span v-if="copiedBinary">✓ {{ t('tools.text-to-binary.ui.copied') }}</span>
               <template v-else>
                 <icon-mdi-content-copy />
@@ -220,26 +220,9 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 10px;
-  border-radius: 4px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 4px 11px;
   font-size: 0.7rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.tb-copy-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.18);
-  border-color: var(--kt-accent);
-  color: var(--kt-accent);
-}
-
-.tb-copy-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
 }
 
 /* ── Responsive: single column ── */
@@ -274,16 +257,4 @@ html:not(.dark) .tb-textarea {
 html:not(.dark) .tb-textarea::placeholder { color: rgba(0, 0, 0, 0.25); }
 html:not(.dark) .tb-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 html:not(.dark) .tb-textarea-binary { color: var(--kt-accent); }
-
-html:not(.dark) .tb-copy-btn {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  border-color: rgba(var(--kt-accent-rgb), 0.30);
-  color: var(--kt-accent);
-}
-
-html:not(.dark) .tb-copy-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.18);
-  border-color: var(--kt-accent);
-  color: var(--kt-accent);
-}
 </style>

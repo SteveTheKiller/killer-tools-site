@@ -5,7 +5,7 @@ const { title, action, isActive } = toRefs(props);
 
 <template>
   <c-tooltip :tooltip="title">
-    <c-button circle variant="text" :type="isActive?.() ? 'primary' : 'default'" @click="action">
+    <c-button circle variant="text" :pressed="isActive?.()" :aria-label="title" @click="action">
       <slot />
     </c-button>
   </c-tooltip>

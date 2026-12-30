@@ -100,7 +100,7 @@ const groupedAuth = computed(() => {
         mb-4
       />
       <div flex justify-end gap-3>
-        <button type="button" class="kt-search-btn" style="width: 140px;" :disabled="!rawHeaders.trim()" @click="parseHeaders">
+        <button type="button" class="kt-search-btn kt-cut kt-cut-main" style="width: 140px;" :disabled="!rawHeaders.trim()" @click="parseHeaders">
           {{ t('tools.email-header-parser.ui.parseButton') }}
         </button>
       </div>
@@ -108,7 +108,7 @@ const groupedAuth = computed(() => {
 
     <template v-if="parsed && result">
       <div mb-4 flex justify-end>
-        <button type="button" class="kt-search-btn" style="width: 150px;" @click="reset">
+        <button type="button" class="kt-search-btn kt-cut kt-cut-main" style="width: 150px;" @click="reset">
           ← {{ t('tools.email-header-parser.ui.parseAnother') }}
         </button>
       </div>

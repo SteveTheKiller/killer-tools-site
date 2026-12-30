@@ -196,6 +196,36 @@ export function selectionVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Rec
   };
 }
 
+const lightness = (hex: string) => 116 * Math.cbrt(luminance(hex)) - 16;
+
+function contrast(one: string, two: string) {
+  const [dark, light] = [luminance(one), luminance(two)].sort((a, b) => a - b);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+// The lightest veil of white or black that moves every fill this many steps of lightness while the words stay easy to
+// read, or the strongest one there is. The first color goes first.
+function veil(fills: string[], words: string, steps: number, colors: ('#ffffff' | '#000000')[]) {
+  let best = { shown: 0, tint: '#ffffff40' };
+  for (const color of colors) {
+    for (let part = 0.08; part <= 0.6; part += 0.01) {
+      const lit = fills.map(fill => shade(fill, color === '#ffffff' ? part : -part));
+      if (lit.some(fill => contrast(words, fill) < 4.55)) {
+        break;
+      }
+      const shown = Math.min(...lit.map((fill, i) => Math.abs(lightness(fill) - lightness(fills[i]))));
+      const tint = `${color}${Math.round(part * 255).toString(16).padStart(2, '0')}`;
+      if (shown >= steps) {
+        return tint;
+      }
+      if (shown > best.shown) {
+        best = { shown, tint };
+      }
+    }
+  }
+  return best.tint;
+}
+
 // The accent the way the first-paint script in index.html reads it
 export function accentCache(theme: KtThemeKey, accent?: KtAccentKey | ''): string | null {
   const triple = accentTriple(theme, accent);
@@ -529,6 +559,25 @@ export const ktThemes: KtThemeDef[] = [
 ];
 
 export const ktThemeByKey = Object.fromEntries(ktThemes.map(t => [t.key, t])) as Record<KtThemeKey, KtThemeDef>;
+
+// The page's main buttons: the accent, a little deeper at the bottom like the apps' buttons (Light's inks are flat), and
+// what lies over it under the pointer and when it is pressed. Trash Polka's are see-through and take only the selection.
+export function mainButtonVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Record<string, string> {
+  const triple = accentTriple(theme, accent);
+  const top = triple ? (theme === 'light' ? triple.sel : triple.base) : ktThemeByKey[theme].swatchAccent;
+  const reads = (words: string, ...fills: string[]) => fills.every(fill => contrast(words, fill) >= 4.6);
+  const words = theme === 'light' ? LIGHT_THIN : ['#111111', '#ffffff', '#000000'].find(words => reads(words, top)) ?? '#000000';
+  const depth = theme === 'light' ? 0 : [0.16, 0.12, 0.08, 0.04].find(depth => reads(words, shade(top, -depth))) ?? 0;
+  const fills = [top, shade(top, -depth)];
+  // An ink never gets darker. Yellow is so light already that only its color can go paler.
+  const inks = theme === 'light';
+  return {
+    '--kt-main': depth ? `linear-gradient(${fills.join(', ')})` : top,
+    '--kt-main-text': words,
+    '--kt-main-hover': inks ? '#ffffff94' : veil(fills, words, 14, words === '#ffffff' ? ['#000000'] : ['#ffffff', '#000000']),
+    '--kt-main-pressed': inks ? '#ffffff38' : veil(fills, words, 6, ['#000000', ...(words === '#ffffff' ? [] : ['#ffffff' as const])]),
+  };
+}
 
 // Field (text input) fill for a colored theme; neutral themes return null and
 // keep their tuned CSS field tones

@@ -150,10 +150,10 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
               :placeholder="t('tools.bip39-generator.ui.entropyPlaceholder')"
               spellcheck="false"
             >
-            <button class="bip-icon-btn" :title="t('tools.bip39-generator.ui.regenerate')" @click="refreshEntropy()">
+            <button class="bip-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.bip39-generator.ui.regenerate')" :aria-label="t('tools.bip39-generator.ui.regenerate')" @click="refreshEntropy()">
               <icon-mdi-refresh />
             </button>
-            <button class="bip-icon-btn" :title="t('tools.bip39-generator.ui.copyEntropy')" @click="copyEntropy()">
+            <button class="bip-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.bip39-generator.ui.copyEntropy')" :aria-label="t('tools.bip39-generator.ui.copyEntropy')" @click="copyEntropy()">
               <icon-mdi-content-copy />
             </button>
           </div>
@@ -174,7 +174,7 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
               rows="3"
               @input="passphrase = ($event.target as HTMLTextAreaElement).value"
             />
-            <button class="bip-icon-btn bip-icon-btn-ta" :title="t('tools.bip39-generator.ui.copyPassphrase')" @click="copyPassphrase()">
+            <button class="bip-icon-btn bip-icon-btn-ta kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.bip39-generator.ui.copyPassphrase')" :aria-label="t('tools.bip39-generator.ui.copyPassphrase')" @click="copyPassphrase()">
               <icon-mdi-content-copy />
             </button>
           </div>
@@ -411,21 +411,10 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  background: transparent;
-  border: none;
-  border-left: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  color: rgba(var(--kt-accent-rgb), 0.5);
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.9rem;
-  transition: background 0.12s, color 0.12s;
-}
-
-.bip-icon-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  color: var(--kt-accent);
 }
 
 /* ── Word chips ── */
@@ -473,9 +462,6 @@ html:not(.dark) .bip-word-chip {
   color: var(--kt-accent);
 }
 html:not(.dark) .bip-word-idx         { color: rgba(var(--kt-accent-rgb), 0.50); }
-
-html:not(.dark) .bip-icon-btn         { color: rgba(var(--kt-accent-rgb), 0.55); border-left-color: rgba(0, 0, 0, 0.08); }
-html:not(.dark) .bip-icon-btn:hover   { color: var(--kt-accent); background: rgba(var(--kt-accent-rgb), 0.10); }
 
 html:not(.dark) .bip-dropdown-trigger {
   background: #f0f0f0;

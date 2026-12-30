@@ -102,7 +102,7 @@ function digitColor(n: number) {
         <div class="ch-input-row">
           <span class="ch-prompt">&gt;_</span>
           <span class="ch-cmd-text">{{ command }}</span>
-          <button class="ch-copy-btn" :title="t('tools.chmod-calculator.ui.copyCommand')" @click="copy(undefined, { notificationMessage: t('tools.chmod-calculator.ui.commandCopied') })">
+          <button class="ch-copy-btn kt-cut kt-cut-bare kt-cut-icon" :title="t('tools.chmod-calculator.ui.copyCommand')" :aria-label="t('tools.chmod-calculator.ui.copyCommand')" @click="copy(undefined, { notificationMessage: t('tools.chmod-calculator.ui.commandCopied') })">
             <icon-mdi-content-copy />
           </button>
         </div>
@@ -281,22 +281,10 @@ function digitColor(n: number) {
   flex-shrink: 0;
   width: 28px;
   height: 28px;
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 4px;
-  color: rgba(var(--kt-accent-rgb), 0.5);
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.8rem;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
-}
-
-.ch-copy-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  color: var(--kt-accent);
 }
 
 /* ── Light mode ── */
@@ -343,15 +331,4 @@ html:not(.dark) .ch-symbolic   { color: rgba(var(--kt-accent-rgb), 0.70); }
 html:not(.dark) .ch-cmd-wrap   { border-top-color: rgba(var(--kt-accent-rgb), 0.15); }
 
 html:not(.dark) .ch-prompt     { color: rgba(var(--kt-accent-rgb), 0.55); }
-
-html:not(.dark) .ch-copy-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.25);
-  color: rgba(var(--kt-accent-rgb), 0.60);
-}
-
-html:not(.dark) .ch-copy-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.10);
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  color: var(--kt-accent);
-}
 </style>

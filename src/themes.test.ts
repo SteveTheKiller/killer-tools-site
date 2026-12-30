@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ktAccents, ktThemes, selectionVars } from './themes';
+import { ktAccents, ktThemes, mainButtonVars, selectionVars } from './themes';
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(at => Number.parseInt(hex.slice(at, at + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -11,6 +11,55 @@ function contrast(one: string, two: string) {
 }
 
 const looks = ktThemes.flatMap(({ key }) => Object.keys(ktAccents[key as 'dark'] ?? { '': '' }).map(accent => [key, accent as 'red'] as const));
+
+const parts = (hex: string) => [1, 3, 5].map(at => Number.parseInt(hex.slice(at, at + 2), 16));
+
+// A color in CIE Lab, where a step of one size looks about the same everywhere
+function lab(hex: string) {
+  const [r, g, b] = parts(hex).map(part => part / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  const [x, y, z] = [
+    (0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505,
+    0.2126 * r + 0.7152 * g + 0.0722 * b,
+    (0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089,
+  ].map(v => v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+const apart = (one: string, two: string) => Math.hypot(...lab(one).map((part, i) => part - lab(two)[i]));
+
+describe('a main button', () => {
+  const fillsOf = (theme: 'dark', accent: 'red') => {
+    const button = mainButtonVars(theme, accent);
+    const face = button['--kt-main'].match(/#[0-9a-f]{6}/gi)!;
+    const under = (tint: string) => face.map((fill) => {
+      const over = Number.parseInt(tint.slice(7), 16) / 255;
+      return `#${parts(fill).map((part, i) => Math.round(part * (1 - over) + parts(tint)[i] * over).toString(16).padStart(2, '0')).join('')}`;
+    });
+    return { words: button['--kt-main-text'], face, hover: under(button['--kt-main-hover']), pressed: under(button['--kt-main-pressed']) };
+  };
+
+  it.each(looks)('is easy to read at rest, under the pointer and pressed in %s %s', (theme, accent) => {
+    const { words, face, hover, pressed } = fillsOf(theme as 'dark', accent);
+    expect(face.length).toBeGreaterThan(0);
+    for (const fill of [...face, ...hover, ...pressed]) {
+      expect(contrast(words, fill), fill).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(looks)('changes at a glance under the pointer in %s %s, and again when pressed', (theme, accent) => {
+    const { face, hover, pressed } = fillsOf(theme as 'dark', accent);
+    face.forEach((fill, i) => {
+      expect(Math.abs(lab(fill)[0] - lab(hover[i])[0]) >= 11 || apart(fill, hover[i]) >= 20, `${fill} to ${hover[i]}`).toBe(true);
+      expect(apart(hover[i], pressed[i]), `${hover[i]} to ${pressed[i]}`).toBeGreaterThanOrEqual(5.5);
+    });
+  });
+
+  it('never makes one of Light\'s inks darker', () => {
+    for (const accent of Object.keys(ktAccents.light) as 'red'[]) {
+      const button = mainButtonVars('light', accent);
+      expect([button['--kt-main-hover'], button['--kt-main-pressed']].every(tint => tint.startsWith('#ffffff'))).toBe(true);
+    }
+  });
+});
 
 describe('a selected row', () => {
   it.each(looks)('is easy to read in %s %s, and dark words on it have no shadow', (theme, accent) => {

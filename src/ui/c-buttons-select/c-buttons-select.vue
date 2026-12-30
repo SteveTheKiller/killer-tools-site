@@ -54,7 +54,7 @@ function selectOption(option: CButtonSelectOption<T>) {
         <c-button
           :test-id="option.value"
           :size="size"
-          :type="option.value === value ? 'primary' : 'default'"
+          :pressed="option.value === value"
           @click="selectOption(option)"
         >
           {{ option.label }}

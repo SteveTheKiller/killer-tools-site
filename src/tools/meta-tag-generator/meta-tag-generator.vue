@@ -184,7 +184,7 @@ function getSelectLabel(key: string, element: Pick<OGSchemaTypeElementSelect, 'o
     <div class="mg-output-wrap kt-terminal">
       <div class="kt-terminal-bar mg-output-bar">
         <span class="kt-terminal-bar-title">{{ t('tools.meta-tag-generator.ui.outputTitle') }}</span>
-        <button type="button" class="mg-copy-btn" @click="copy()">
+        <button type="button" class="mg-copy-btn kt-cut kt-cut-gray" @click="copy()">
           <span v-if="copied">{{ t('tools.meta-tag-generator.ui.copiedLabel') }}</span>
           <template v-else>
             <icon-mdi-content-copy />
@@ -379,21 +379,9 @@ function getSelectLabel(key: string, element: Pick<OGSchemaTypeElementSelect, 'o
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 3px 9px;
   font-size: 0.67rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.mg-copy-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.18);
-  border-color: var(--kt-accent);
-  color: var(--kt-accent);
 }
 
 .mg-code-panel {
@@ -458,9 +446,6 @@ html:not(.dark) .mg-group-header {
 html:not(.dark) .mg-dropdown-item { color: rgba(0, 0, 0, 0.65); border-bottom-color: rgba(0, 0, 0, 0.06); }
 html:not(.dark) .mg-dropdown-item:hover { background: rgba(var(--kt-accent-rgb), 0.10); color: rgba(0, 0, 0, 0.90); }
 html:not(.dark) .mg-item-active { color: var(--kt-accent); background: rgba(var(--kt-accent-rgb), 0.10); }
-
-html:not(.dark) .mg-copy-btn { background: rgba(var(--kt-accent-rgb), 0.08); border-color: rgba(var(--kt-accent-rgb), 0.30); color: var(--kt-accent); }
-html:not(.dark) .mg-copy-btn:hover { background: rgba(var(--kt-accent-rgb), 0.15); border-color: var(--kt-accent); color: #083d1a; }
 
 html:not(.dark) .mg-pre { color: rgba(0, 0, 0, 0.75); }
 </style>

@@ -27,11 +27,11 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
         <div class="ul-field">
           <span class="ul-sublabel">{{ t('tools.ulid-generator.ui.quantity') }}</span>
           <div class="ul-stepper">
-            <button class="ul-step-btn" :disabled="amount <= 1" @click="amount = Math.max(1, amount - 1)">
+            <button class="ul-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="amount <= 1" @click="amount = Math.max(1, amount - 1)">
               −
             </button>
             <span class="ul-step-val">{{ amount }}</span>
-            <button class="ul-step-btn" :disabled="amount >= 100" @click="amount = Math.min(100, amount + 1)">
+            <button class="ul-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="amount >= 100" @click="amount = Math.min(100, amount + 1)">
               +
             </button>
           </div>
@@ -42,16 +42,16 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
           <div class="ul-toggle-group">
             <button
               type="button"
-              class="ul-toggle"
-              :class="{ 'ul-toggle-on': format === 'raw' }"
+              class="ul-toggle kt-cut kt-cut-choice"
+              :aria-pressed="format === 'raw'"
               @click="format = 'raw'"
             >
               {{ t('tools.ulid-generator.ui.formatRaw') }}
             </button>
             <button
               type="button"
-              class="ul-toggle"
-              :class="{ 'ul-toggle-on': format === 'json' }"
+              class="ul-toggle kt-cut kt-cut-choice"
+              :aria-pressed="format === 'json'"
               @click="format = 'json'"
             >
               {{ t('tools.ulid-generator.ui.formatJson') }}
@@ -70,11 +70,11 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 
       <!-- Actions -->
       <div class="ul-actions">
-        <button type="button" class="ul-btn ul-btn-primary" @click="copy()">
+        <button type="button" class="ul-btn kt-cut kt-cut-main" @click="copy()">
           <icon-mdi-content-copy />
           {{ t('tools.ulid-generator.ui.copy') }}
         </button>
-        <button type="button" class="ul-btn" data-test-id="refresh" @click="refreshUlids()">
+        <button type="button" class="ul-btn kt-cut kt-cut-gray" data-test-id="refresh" @click="refreshUlids()">
           <icon-mdi-refresh />
           {{ t('tools.ulid-generator.ui.refresh') }}
         </button>
@@ -103,7 +103,7 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  align-items: flex-end;
+  align-items: flex-start;
 }
 
 .ul-field {
@@ -133,31 +133,11 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 .ul-step-btn {
   width: 30px;
   height: 32px;
-  background: transparent;
-  border: none;
-  border-right: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  color: var(--kt-accent);
   font-size: 1rem;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
   flex-shrink: 0;
-}
-
-.ul-step-btn:last-child {
-  border-right: none;
-  border-left: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-}
-
-.ul-step-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-}
-
-.ul-step-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
 }
 
 .ul-step-val {
@@ -176,21 +156,9 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 }
 
 .ul-toggle {
-  padding: 4px 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: transparent;
-  color: rgba(255, 255, 255, 0.3);
+  padding: 5px 15px;
   font-size: 0.72rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: all 0.15s;
-}
-
-.ul-toggle-on {
-  border-color: var(--kt-accent);
-  background: rgba(var(--kt-accent-rgb), 0.15);
-  color: var(--kt-accent);
 }
 
 /* ── Output ── */
@@ -228,31 +196,8 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 14px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: transparent;
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 6px 15px;
   font-size: 0.78rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.ul-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.65);
-  color: var(--kt-accent);
-}
-
-.ul-btn-primary {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: var(--kt-accent);
-}
-
-.ul-btn-primary:hover {
-  background: rgba(var(--kt-accent-rgb), 0.22);
-  border-color: var(--kt-accent);
 }
 </style>

@@ -38,7 +38,7 @@ const tools = computed<ToolCategory[]>(() => [
         <button
           v-if="styleStore.isSmallScreen"
           type="button"
-          class="sider-collapse"
+          class="sider-collapse kt-cut kt-cut-icon"
           :aria-label="t('layouts.base.collapseMenu')"
           @click="styleStore.isMenuCollapsed = true"
         >
@@ -60,9 +60,9 @@ const tools = computed<ToolCategory[]>(() => [
     <template #titlebar>
       <div class="tb-row" :class="{ 'sider-collapsed': styleStore.isMenuCollapsed || styleStore.isSmallScreen }" flex items-center gap-2>
         <c-button
-          class="keep-circle menu-button kt-cut kt-cut-icon"
+          class="keep-circle menu-button"
           circle
-          variant="text"
+          variant="faced"
           :aria-label="$t('home.toggleMenu')"
           @click="styleStore.isMenuCollapsed = !styleStore.isMenuCollapsed"
         >
@@ -409,25 +409,10 @@ html[dir='rtl'] .menu-chevron.collapsed {
   top: 8px;
   inset-inline-start: 8px;
   z-index: 2;
-  background: none;
-  border: none;
   padding: 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  color: rgba(255, 255, 255, 0.82);
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
-  transition: color 0.12s;
-
-  &:hover {
-    color: var(--kt-accent);
-  }
-}
-
-html:not(.dark) .sider-collapse {
-  color: #1a1a1a;
-  filter: none;
 }
 
 .hero-wrapper {

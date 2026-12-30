@@ -44,10 +44,10 @@ function copyOutput() {
     <div mb-4 flex items-center gap-3>
       <span class="text-sm op-60">{{ t('tools.toml-converter.ui.convertTo') }}</span>
       <div class="kt-pill-row">
-        <button type="button" class="kt-pill" :class="{ 'kt-pill-active': outputFormat === 'json' }" @click="outputFormat = 'json'">
+        <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="outputFormat === 'json'" @click="outputFormat = 'json'">
           JSON
         </button>
-        <button type="button" class="kt-pill" :class="{ 'kt-pill-active': outputFormat === 'yaml' }" @click="outputFormat = 'yaml'">
+        <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="outputFormat === 'yaml'" @click="outputFormat = 'yaml'">
           YAML
         </button>
       </div>

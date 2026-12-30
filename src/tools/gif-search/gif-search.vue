@@ -77,7 +77,7 @@ async function copyGif(gif: GifResult) {
 
       <button
         type="button"
-        class="kt-search-btn"
+        class="kt-search-btn kt-cut kt-cut-main"
         :disabled="loading || !query.trim()"
         @click="search"
       >
@@ -87,7 +87,7 @@ async function copyGif(gif: GifResult) {
     </div>
 
     <div v-if="error" class="kt-alert kt-alert-error" style="margin-bottom: 16px;">
-      <button class="kt-alert-close" @click="error = ''">
+      <button class="kt-alert-close kt-cut kt-cut-bare kt-cut-icon" @click="error = ''">
         ✕
       </button>
       <ErrorText>{{ error }}</ErrorText>

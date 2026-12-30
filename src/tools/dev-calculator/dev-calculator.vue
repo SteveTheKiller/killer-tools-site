@@ -375,8 +375,8 @@ onUnmounted(() => {
           <button
             v-for="dev in developers"
             :key="dev.id"
-            class="dc-choice-btn"
-            :class="{ 'dc-choice-active': selectedDevId === dev.id }"
+            class="dc-choice-btn kt-cut kt-cut-choice"
+            :aria-pressed="selectedDevId === dev.id"
             @click="selectedDevId = dev.id"
           >
             {{ tr(dev.name) }}
@@ -393,8 +393,8 @@ onUnmounted(() => {
           <button
             v-for="(dil, idx) in developer.dilutions"
             :key="dil.label"
-            class="dc-choice-btn"
-            :class="{ 'dc-choice-active': selectedDilutionIdx === idx }"
+            class="dc-choice-btn kt-cut kt-cut-choice"
+            :aria-pressed="selectedDilutionIdx === idx"
             @click="selectedDilutionIdx = idx"
           >
             {{ tr(dil.label) }}
@@ -441,10 +441,10 @@ onUnmounted(() => {
         <div class="dc-field-label dc-field-label-row">
           <span>{{ t('tools.dev-calculator.ui.temperature') }} <strong class="dc-val">{{ showTemp(tempC) }}</strong></span>
           <div class="dc-unit-toggle">
-            <button class="dc-unit-btn" :class="{ 'dc-unit-active': tempUnit === 'C' }" @click="tempUnit = 'C'">
+            <button class="dc-unit-btn kt-cut kt-cut-choice" :aria-pressed="tempUnit === 'C'" @click="tempUnit = 'C'">
               °C
             </button>
-            <button class="dc-unit-btn" :class="{ 'dc-unit-active': tempUnit === 'F' }" @click="tempUnit = 'F'">
+            <button class="dc-unit-btn kt-cut kt-cut-choice" :aria-pressed="tempUnit === 'F'" @click="tempUnit = 'F'">
               °F
             </button>
           </div>
@@ -473,9 +473,8 @@ onUnmounted(() => {
           <button
             v-for="stops in pushPullStops"
             :key="stops"
-            class="dc-pp-btn"
-            :class="{ 'dc-pp-active': pushPull === stops }"
-            :data-stops="stops"
+            class="dc-pp-btn kt-cut kt-cut-choice"
+            :aria-pressed="pushPull === stops"
             @click="pushPull = stops"
           >
             {{ pushPullLabel(stops) }}
@@ -492,8 +491,8 @@ onUnmounted(() => {
           <button
             v-for="vol in tankVolumes"
             :key="vol"
-            class="dc-choice-btn"
-            :class="{ 'dc-choice-active': effectiveTankVol === vol && !customTankVolume }"
+            class="dc-choice-btn kt-cut kt-cut-choice"
+            :aria-pressed="effectiveTankVol === vol && !customTankVolume"
             @click="() => { tankVolume = vol; customTankVolume = null; }"
           >
             {{ vol }}ml
@@ -648,18 +647,18 @@ onUnmounted(() => {
           </template>
 
           <div class="dc-timer-controls">
-            <button class="dc-choice-btn" @click="timerReset">
+            <button class="dc-choice-btn kt-cut kt-cut-gray" @click="timerReset">
               ↺ {{ t('tools.dev-calculator.ui.reset') }}
             </button>
             <button
-              class="dc-choice-btn dc-timer-main-btn"
+              class="dc-choice-btn dc-timer-main-btn kt-cut kt-cut-main"
               :disabled="!timerCanStart || timerFinished"
               @click="timerToggle"
             >
               {{ timerBtnLabel }}
             </button>
             <button
-              class="dc-choice-btn"
+              class="dc-choice-btn kt-cut kt-cut-gray"
               :disabled="!timerStarted || timerFinished"
               @click="timerSkip"
             >
@@ -727,46 +726,13 @@ onUnmounted(() => {
 
 .dc-unit-toggle {
   display: flex;
-  gap: 2px;
+  gap: 5px;
 }
 
 .dc-unit-btn {
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 3px;
-  padding: 1px 7px;
+  padding: 2px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.35);
-  cursor: pointer;
-  transition: border-color 0.12s, color 0.12s, background 0.12s;
-}
-
-.dc-unit-btn:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.45);
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.dc-unit-active {
-  background: rgba(var(--kt-accent-rgb), 0.14) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.6) !important;
-  color: var(--kt-accent) !important;
-}
-
-html:not(.dark) .dc-unit-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.22);
-  color: rgba(0, 0, 0, 0.38);
-}
-
-html:not(.dark) .dc-unit-btn:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: rgba(0, 0, 0, 0.7);
-}
-
-html:not(.dark) .dc-unit-active {
-  background: rgba(var(--kt-accent-rgb), 0.1) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.6) !important;
-  color: var(--kt-accent) !important;
 }
 
 .dc-field-label {
@@ -821,48 +787,10 @@ html:not(.dark) .dc-divider {
 }
 
 .dc-choice-btn {
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.18);
-  border-radius: 4px;
-  padding: 5px 10px;
+  padding: 6px 11px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
-  transition: border-color 0.12s, color 0.12s, background 0.12s;
   white-space: nowrap;
-}
-
-.dc-choice-btn:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.dc-choice-btn:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
-}
-
-.dc-choice-active {
-  background: rgba(var(--kt-accent-rgb), 0.12) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.7) !important;
-  color: var(--kt-accent) !important;
-}
-
-html:not(.dark) .dc-choice-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.2);
-  color: rgba(0, 0, 0, 0.5);
-}
-
-html:not(.dark) .dc-choice-btn:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: rgba(0, 0, 0, 0.8);
-}
-
-html:not(.dark) .dc-choice-active {
-  background: rgba(var(--kt-accent-rgb), 0.1) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.65) !important;
-  color: var(--kt-accent) !important;
 }
 
 /* Push/pull row */
@@ -873,130 +801,10 @@ html:not(.dark) .dc-choice-active {
 .dc-pp-btn {
   flex: 1;
   text-align: center;
-  padding: 5px 4px;
-  border-radius: 4px;
-  border: 1px solid;
+  padding: 6px 5px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   white-space: nowrap;
-}
-
-/* Zero - green */
-.dc-pp-btn[data-stops="0"] {
-  background: transparent;
-  border-color: rgba(var(--kt-accent-rgb), 0.25);
-  color: rgba(var(--kt-accent-rgb), 0.55);
-}
-.dc-pp-btn[data-stops="0"]:hover,
-.dc-pp-btn[data-stops="0"].dc-pp-active {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.7);
-  color: var(--kt-accent);
-}
-.dc-pp-btn[data-stops="0"].dc-pp-active {
-  background: rgba(var(--kt-accent-rgb), 0.18) !important;
-}
-
-/* ±1 - light amber */
-.dc-pp-btn[data-stops="-1"],
-.dc-pp-btn[data-stops="1"] {
-  background: transparent;
-  border-color: rgba(224, 180, 32, 0.22);
-  color: rgba(224, 180, 32, 0.5);
-}
-.dc-pp-btn[data-stops="-1"]:hover,
-.dc-pp-btn[data-stops="1"]:hover {
-  background: rgba(224, 180, 32, 0.1);
-  border-color: rgba(224, 180, 32, 0.55);
-  color: rgba(224, 180, 32, 0.85);
-}
-.dc-pp-btn[data-stops="-1"].dc-pp-active,
-.dc-pp-btn[data-stops="1"].dc-pp-active {
-  background: rgba(224, 180, 32, 0.15) !important;
-  border-color: rgba(224, 180, 32, 0.75) !important;
-  color: #e0b420 !important;
-}
-
-/* ±2 - amber */
-.dc-pp-btn[data-stops="-2"],
-.dc-pp-btn[data-stops="2"] {
-  background: transparent;
-  border-color: rgba(224, 155, 20, 0.22);
-  color: rgba(224, 155, 20, 0.5);
-}
-.dc-pp-btn[data-stops="-2"]:hover,
-.dc-pp-btn[data-stops="2"]:hover {
-  background: rgba(224, 155, 20, 0.1);
-  border-color: rgba(224, 155, 20, 0.55);
-  color: rgba(224, 155, 20, 0.9);
-}
-.dc-pp-btn[data-stops="-2"].dc-pp-active,
-.dc-pp-btn[data-stops="2"].dc-pp-active {
-  background: rgba(224, 155, 20, 0.15) !important;
-  border-color: rgba(224, 155, 20, 0.75) !important;
-  color: #e09b14 !important;
-}
-
-/* ±3 - deep amber */
-.dc-pp-btn[data-stops="-3"],
-.dc-pp-btn[data-stops="3"] {
-  background: transparent;
-  border-color: rgba(220, 120, 16, 0.22);
-  color: rgba(220, 120, 16, 0.5);
-}
-.dc-pp-btn[data-stops="-3"]:hover,
-.dc-pp-btn[data-stops="3"]:hover {
-  background: rgba(220, 120, 16, 0.1);
-  border-color: rgba(220, 120, 16, 0.55);
-  color: rgba(220, 120, 16, 0.9);
-}
-.dc-pp-btn[data-stops="-3"].dc-pp-active,
-.dc-pp-btn[data-stops="3"].dc-pp-active {
-  background: rgba(220, 120, 16, 0.15) !important;
-  border-color: rgba(220, 120, 16, 0.75) !important;
-  color: #dc7810 !important;
-}
-
-/* ±4 - red */
-.dc-pp-btn[data-stops="-4"],
-.dc-pp-btn[data-stops="4"] {
-  background: transparent;
-  border-color: rgba(220, 50, 50, 0.22);
-  color: rgba(220, 50, 50, 0.5);
-}
-.dc-pp-btn[data-stops="-4"]:hover,
-.dc-pp-btn[data-stops="4"]:hover {
-  background: rgba(220, 50, 50, 0.1);
-  border-color: rgba(220, 50, 50, 0.55);
-  color: rgba(220, 50, 50, 0.9);
-}
-.dc-pp-btn[data-stops="-4"].dc-pp-active,
-.dc-pp-btn[data-stops="4"].dc-pp-active {
-  background: rgba(220, 50, 50, 0.14) !important;
-  border-color: rgba(220, 50, 50, 0.7) !important;
-  color: #dc3232 !important;
-}
-
-/* ±5 - deep red */
-.dc-pp-btn[data-stops="-5"],
-.dc-pp-btn[data-stops="5"] {
-  background: transparent;
-  border-color: rgba(185, 18, 18, 0.28);
-  color: rgba(185, 18, 18, 0.55);
-}
-.dc-pp-btn[data-stops="-5"]:hover,
-.dc-pp-btn[data-stops="5"]:hover {
-  background: rgba(185, 18, 18, 0.12);
-  border-color: rgba(185, 18, 18, 0.62);
-  color: rgba(185, 18, 18, 0.95);
-}
-.dc-pp-btn[data-stops="-5"].dc-pp-active,
-.dc-pp-btn[data-stops="5"].dc-pp-active {
-  background: rgba(185, 18, 18, 0.16) !important;
-  border-color: rgba(185, 18, 18, 0.78) !important;
-  color: #b91212 !important;
 }
 
 /* Number inputs */
@@ -1507,17 +1315,12 @@ html:not(.dark) .dc-timer-ag-key {
 .dc-timer-main-btn {
   flex: 1;
   font-size: 0.85rem;
-  padding: 8px 16px;
-  border-color: rgba(var(--kt-accent-rgb), 0.35) !important;
+  padding: 9px 17px;
 }
 
 /* Small phones: the buttons take a second row when their names are too long for one. */
 @media (max-width: 360px) {
   .dc-timer-controls { flex-wrap: wrap; }
-}
-
-html:not(.dark) .dc-timer-main-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.35) !important;
 }
 
 /* Done state */

@@ -44,7 +44,7 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
           spellcheck="false"
           autofocus
         >
-        <button v-if="input" class="nato-clear-btn" @click="input = ''">
+        <button v-if="input" class="nato-clear-btn kt-cut kt-cut-bare kt-cut-icon" :aria-label="t('tools.hmac-generator.ui.clear')" @click="input = ''">
           ✕
         </button>
       </div>
@@ -54,7 +54,7 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
     <div v-if="rows.length" class="nato-terminal">
       <div class="nato-terminal-header">
         <span class="nato-sublabel">{{ t('tools.text-to-nato-alphabet.ui.natoPhonetic') }}</span>
-        <button class="nato-copy-btn" @click="copy()">
+        <button class="nato-copy-btn kt-cut kt-cut-gray" @click="copy()">
           <span v-if="copied">✓ {{ t('tools.text-to-nato-alphabet.ui.copied') }}</span>
           <template v-else>
             <icon-mdi-content-copy />
@@ -137,18 +137,9 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
 .nato-clear-btn {
   position: absolute;
   right: 10px;
-  background: none;
-  border: none;
-  color: rgba(255, 255, 255, 0.3);
   font-size: 0.7rem;
-  cursor: pointer;
   padding: 0;
   line-height: 1;
-  transition: color 0.12s;
-}
-
-.nato-clear-btn:hover {
-  color: rgba(255, 255, 255, 0.7);
 }
 
 /* ── Terminal ── */
@@ -240,9 +231,6 @@ html:not(.dark) .nato-input-panel { background: transparent !important; border: 
 /* .nato-input-row caught by systemic [class*="-input-row"] → reset it */
 html:not(.dark) .nato-input-row { background: transparent !important; border: none !important; }
 
-html:not(.dark) .nato-clear-btn { color: rgba(0, 0, 0, 0.35); }
-html:not(.dark) .nato-clear-btn:hover { color: rgba(0, 0, 0, 0.65); }
-
 html:not(.dark) .nato-terminal-header {
   background: rgba(0, 0, 0, 0.05);
   border-bottom-color: rgba(0, 0, 0, 0.08);
@@ -254,36 +242,13 @@ html:not(.dark) .nato-arrow { color: rgba(var(--kt-accent-rgb), 0.40); }
 html:not(.dark) .nato-word { color: var(--kt-accent); }
 html:not(.dark) .nato-word-dim { color: rgba(0, 0, 0, 0.30); }
 
-html:not(.dark) .nato-copy-btn {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  border-color: rgba(var(--kt-accent-rgb), 0.30);
-  color: var(--kt-accent);
-}
-html:not(.dark) .nato-copy-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.18);
-  border-color: var(--kt-accent);
-  color: var(--kt-accent);
-}
-
 /* ── Copy button ── */
 .nato-copy-btn {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 10px;
-  border-radius: 4px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 4px 11px;
   font-size: 0.7rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.nato-copy-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.18);
-  border-color: var(--kt-accent);
-  color: var(--kt-accent);
 }
 </style>

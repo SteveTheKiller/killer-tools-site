@@ -89,8 +89,8 @@ function selectEncoding(val: Encoding) {
       <span class="hash-enc-outer-label">{{ t('tools.hash-text.ui.encoding') }}</span>
       <button
         type="button"
-        class="hash-enc-btn"
-        :class="{ 'hash-enc-btn-open': encodingMenuOpen }"
+        class="hash-enc-trigger"
+        :class="{ 'hash-enc-trigger-open': encodingMenuOpen }"
         @click="encodingMenuOpen = !encodingMenuOpen"
       >
         <span class="hash-enc-label">{{ currentEncodingLabel }}</span>
@@ -165,7 +165,7 @@ function selectEncoding(val: Encoding) {
   user-select: none;
 }
 
-.hash-enc-btn {
+.hash-enc-trigger {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -181,9 +181,18 @@ function selectEncoding(val: Encoding) {
   max-width: 360px;
 }
 
-.hash-enc-btn:hover,
-.hash-enc-btn-open {
+.hash-enc-trigger:hover,
+.hash-enc-trigger-open {
   color: var(--kt-accent);
+}
+
+html:not(.dark) .hash-enc-trigger {
+  background: rgba(var(--kt-accent-rgb), 0.08) !important;
+  color: var(--kt-accent);
+}
+
+html:not(.dark) .hash-enc-trigger:hover {
+  background: rgba(var(--kt-accent-rgb), 0.16) !important;
 }
 
 .hash-enc-label {

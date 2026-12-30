@@ -60,11 +60,11 @@ const details = computed(() => [
           data-test-id="password-input"
           spellcheck="false"
         >
-        <button class="ps-icon-btn" :title="showPassword ? t('tools.passwordStrengthAnalyser.ui.hideLabel') : t('tools.passwordStrengthAnalyser.ui.showLabel')" @click="showPassword = !showPassword">
+        <button class="ps-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="showPassword ? t('tools.passwordStrengthAnalyser.ui.hideLabel') : t('tools.passwordStrengthAnalyser.ui.showLabel')" :aria-label="showPassword ? t('tools.passwordStrengthAnalyser.ui.hideLabel') : t('tools.passwordStrengthAnalyser.ui.showLabel')" @click="showPassword = !showPassword">
           <icon-mdi-eye-off v-if="showPassword" />
           <icon-mdi-eye v-else />
         </button>
-        <button v-if="password" class="ps-icon-btn" :title="t('tools.passwordStrengthAnalyser.ui.clearLabel')" @click="password = ''">
+        <button v-if="password" class="ps-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.passwordStrengthAnalyser.ui.clearLabel')" :aria-label="t('tools.passwordStrengthAnalyser.ui.clearLabel')" @click="password = ''">
           <icon-mdi-close />
         </button>
       </div>
@@ -160,20 +160,10 @@ const details = computed(() => [
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  background: transparent;
-  border: none;
-  border-left: 1px solid rgba(var(--kt-accent-rgb), 0.1);
-  color: rgba(255, 255, 255, 0.3);
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.9rem;
-  transition: color 0.12s;
-}
-
-.ps-icon-btn:hover {
-  color: rgba(255, 255, 255, 0.65);
 }
 
 /* ── Strength bar ── */
@@ -311,6 +301,4 @@ html:not(.dark) .ps-detail-value { color: var(--kt-accent) !important; }
 html:not(.dark) .ps-note        { color: rgba(0, 0, 0, 0.40); }
 
 html:not(.dark) .ps-input       { color: rgba(0, 0, 0, 0.85) !important; }
-html:not(.dark) .ps-icon-btn    { color: rgba(0, 0, 0, 0.40); border-left-color: rgba(0, 0, 0, 0.10); }
-html:not(.dark) .ps-icon-btn:hover { color: rgba(0, 0, 0, 0.70); }
 </style>

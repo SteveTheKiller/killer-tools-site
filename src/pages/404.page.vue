@@ -26,8 +26,8 @@ useHead({ title: computed(() => `Killer Tools | ${t('404.notFound')}`) });
       </p>
     </div>
 
-    <RouterLink to="/" class="home-btn">
-      <span class="green">~/</span> {{ t('pages.notFound.backToHome') }}
+    <RouterLink to="/" class="home-btn kt-cut kt-cut-main">
+      <span>~/</span> {{ t('pages.notFound.backToHome') }}
     </RouterLink>
   </div>
 </template>
@@ -91,27 +91,13 @@ useHead({ title: computed(() => `Killer Tools | ${t('404.notFound')}`) });
   font-size: 0.85rem !important;
 }
 
-/* Family button recipe (Scan-button voice) */
 .home-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 18px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.45);
-  border-radius: 6px;
-  color: rgba(255, 255, 255, 0.85);
+  padding: 9px 19px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.home-btn:hover {
-  background: rgba(10, 10, 12, 0.95);
-  border-color: rgba(var(--kt-accent-rgb), 0.75);
-  color: #fff;
 }
 
 /* ── Light mode ── */
@@ -120,14 +106,6 @@ html:not(.dark) .dim { color: rgba(0, 0, 0, 0.45); }
 html:not(.dark) .error { color: rgba(170, 40, 40, 0.9); }
 html:not(.dark) .prompt-name { color: #1a1a1a; text-shadow: none; }
 html:not(.dark) .terminal-block { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2); }
-html:not(.dark) .home-btn {
-  background: rgba(0, 0, 0, 0.05);
-  color: rgba(0, 0, 0, 0.8);
-}
-html:not(.dark) .home-btn:hover {
-  background: rgba(0, 0, 0, 0.1);
-  color: #000;
-}
 
 @media (max-width: 480px) {
   .terminal-block {

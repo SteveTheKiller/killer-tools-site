@@ -72,8 +72,9 @@ const isError = computed(() => validationAttrs.validationStatus === 'error');
           <code class="ip-value">{{ isError ? '' : value }}</code>
           <button
             type="button"
-            class="ip-copy"
+            class="ip-copy kt-cut kt-cut-bare kt-cut-icon"
             :title="copiedLabel === label ? t('tools.ipv4-address-converter.ui.copied') : t('tools.ipv4-address-converter.ui.copy')"
+            :aria-label="copiedLabel === label ? t('tools.ipv4-address-converter.ui.copied') : t('tools.ipv4-address-converter.ui.copy')"
             :disabled="isError"
             @click="copyValue(label, value)"
           >
@@ -154,34 +155,16 @@ const isError = computed(() => validationAttrs.validationStatus === 'error');
 }
 
 .ip-copy {
-  background: transparent !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: 4px;
-  color: rgba(var(--kt-accent-rgb), 0.75);
-  cursor: pointer;
-  padding: 4px 8px;
+  padding: 5px 9px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
   line-height: 1;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   align-self: start;
 }
 
-.ip-copy:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.7);
-  color: var(--kt-accent);
-}
-
-.ip-copy:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
 .ip-copy-check {
-  color: var(--kt-accent);
   font-weight: 700;
 }
 

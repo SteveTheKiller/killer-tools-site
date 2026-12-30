@@ -23,21 +23,21 @@ const { t } = useI18n();
         {{ t('tools.otpCodeGeneratorAndValidator.ui.tokenDisplayNextLabel') }}
       </div>
     </div>
-    <div flex items-center>
+    <div flex items-center gap-6px>
       <c-tooltip :tooltip="previousCopied ? t('tools.otpCodeGeneratorAndValidator.ui.copiedExclaim') : t('tools.otpCodeGeneratorAndValidator.ui.copyPreviousOtp')" position="bottom" flex-1>
-        <c-button data-test-id="previous-otp" w-full important:h-12 important:rounded-r-none important:font-mono @click.prevent="copyPrevious(tokens.previous)">
+        <c-button data-test-id="previous-otp" w-full important:h-12 important:font-mono @click.prevent="copyPrevious(tokens.previous)">
           {{ tokens.previous }}
         </c-button>
       </c-tooltip>
       <c-tooltip :tooltip="currentCopied ? t('tools.otpCodeGeneratorAndValidator.ui.copiedExclaim') : t('tools.otpCodeGeneratorAndValidator.ui.copyCurrentOtp')" position="bottom" flex-1 flex-basis-5xl>
         <c-button
-          data-test-id="current-otp" w-full important:border-x="1px gray op-40 solid" important:h-12 important:rounded-0 important:text-22px @click.prevent="copyCurrent(tokens.current)"
+          data-test-id="current-otp" w-full important:h-12 important:text-22px @click.prevent="copyCurrent(tokens.current)"
         >
           {{ tokens.current }}
         </c-button>
       </c-tooltip>
       <c-tooltip :tooltip="nextCopied ? t('tools.otpCodeGeneratorAndValidator.ui.copiedExclaim') : t('tools.otpCodeGeneratorAndValidator.ui.copyNextOtp')" position="bottom" flex-1>
-        <c-button data-test-id="next-otp" w-full important:h-12 important:rounded-l-none @click.prevent="copyNext(tokens.next)">
+        <c-button data-test-id="next-otp" w-full important:h-12 @click.prevent="copyNext(tokens.next)">
           {{ tokens.next }}
         </c-button>
       </c-tooltip>

@@ -54,11 +54,11 @@ const compareMatch = computed(() => {
         <div class="bc-field">
           <span class="bc-label">{{ t('tools.bcrypt.ui.saltRoundsLabel') }}</span>
           <div class="bc-salt-row">
-            <button class="bc-salt-btn" :disabled="saltCount <= minRounds" @click="saltCount--">
+            <button class="bc-salt-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="saltCount <= minRounds" @click="saltCount--">
               −
             </button>
             <span class="bc-salt-val">{{ saltCount }}</span>
-            <button class="bc-salt-btn" :disabled="saltCount >= maxRounds" @click="saltCount++">
+            <button class="bc-salt-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="saltCount >= maxRounds" @click="saltCount++">
               +
             </button>
           </div>
@@ -72,7 +72,7 @@ const compareMatch = computed(() => {
         </div>
 
         <div class="bc-actions">
-          <button class="bc-btn bc-btn-primary" @click="copy()">
+          <button class="bc-btn kt-cut kt-cut-main" @click="copy()">
             <icon-mdi-content-copy />
             {{ t('tools.bcrypt.ui.copyHash') }}
           </button>
@@ -210,27 +210,11 @@ const compareMatch = computed(() => {
 .bc-salt-btn {
   width: 26px;
   height: 26px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  background: transparent !important;
-  color: var(--kt-accent);
   font-size: 1rem;
   line-height: 1;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.bc-salt-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.6);
-}
-
-.bc-salt-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
 }
 
 .bc-salt-val {
@@ -284,32 +268,9 @@ const compareMatch = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 14px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: transparent !important;
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 6px 15px;
   font-size: 0.78rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.bc-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.65);
-  color: var(--kt-accent);
-}
-
-.bc-btn-primary {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: var(--kt-accent);
-}
-
-.bc-btn-primary:hover {
-  background: rgba(var(--kt-accent-rgb), 0.22);
-  border-color: var(--kt-accent);
 }
 
 /* ── Match result ── */

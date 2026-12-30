@@ -280,8 +280,8 @@ const cheatsheet = computed(() => [
                 v-for="cat in categories"
                 :key="cat"
                 type="button"
-                class="cat-pill"
-                :class="{ 'cat-pill-active': categoryFilter === cat }"
+                class="cat-pill kt-cut kt-cut-choice"
+                :aria-pressed="categoryFilter === cat"
                 @click="categoryFilter = cat; cmdletSearch = ''"
               >
                 {{ t(`tools.powershellBuilder.ui.categories.${categoryKey(cat)}`, cat) }}
@@ -332,7 +332,7 @@ const cheatsheet = computed(() => [
                 <pre class="ps-command-text" style="margin: 0; white-space: pre-wrap; word-break: break-all; font-size: 0.83rem; color: var(--kt-accent); line-height: 1.65; font-family: 'Cascadia Code', 'Fira Code', monospace;">{{ assembledCommand }}</pre>
               </div>
               <div style="margin-top: 10px;">
-                <button type="button" class="kt-pill kt-pill-active" @click="copyCommand">
+                <button type="button" class="kt-pill kt-cut kt-cut-main" @click="copyCommand">
                   {{ copied ? t('tools.powershellBuilder.ui.copiedCheck') : t('tools.powershellBuilder.ui.copyCommand') }}
                 </button>
               </div>
@@ -408,8 +408,8 @@ const cheatsheet = computed(() => [
                     v-for="preset in param.presets"
                     :key="preset.value"
                     type="button"
-                    class="preset-chip"
-                    :class="{ 'preset-chip-active': isPresetActive(param.name, preset.value, param.type) }"
+                    class="preset-chip kt-cut kt-cut-choice"
+                    :aria-pressed="isPresetActive(param.name, preset.value, param.type)"
                     @click="applyPreset(param.name, preset.value, param.type)"
                   >
                     {{ tr(preset.label) }}
@@ -695,7 +695,7 @@ const cheatsheet = computed(() => [
 .cat-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 8px 7px;
   margin-bottom: 10px;
 }
 
@@ -703,27 +703,9 @@ const cheatsheet = computed(() => [
   font-size: 0.67rem;
   font-weight: 500;
   line-height: 1.5;
-  padding: 2px 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.1);
-  background: rgba(255,255,255,0.04);
-  color: rgba(255,255,255,0.45);
-  cursor: pointer;
+  padding: 3px 11px;
   white-space: nowrap;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: inherit;
-}
-
-.cat-pill:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-  color: var(--kt-accent);
-}
-
-.cat-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.15) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.6) !important;
-  color: var(--kt-accent) !important;
 }
 
 /* ── Cmdlet scrollable list ── */
@@ -827,27 +809,9 @@ const cheatsheet = computed(() => [
 .preset-chip {
   font-size: 0.68rem;
   line-height: 1.5;
-  padding: 1px 9px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.12);
-  background: rgba(255,255,255,0.04);
-  color: rgba(255,255,255,0.55);
-  cursor: pointer;
+  padding: 2px 10px;
   white-space: nowrap;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: inherit;
-}
-
-.preset-chip:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
-  color: var(--kt-accent);
-}
-
-.preset-chip-active {
-  background: rgba(var(--kt-accent-rgb), 0.18) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
 }
 
 /* ── Show all toggle link ── */

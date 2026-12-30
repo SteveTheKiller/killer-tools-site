@@ -90,7 +90,7 @@ function handleUpload(files: FileList | null | undefined) {
         <div class="h-1px max-w-100px flex-1 bg-gray-300 op-50" />
       </div>
 
-      <button type="button" class="fu-browse-btn">
+      <button type="button" class="fu-browse-btn kt-cut kt-cut-main">
         {{ t('ui.fileUpload.browseFiles') }}
       </button>
     </slot>
@@ -102,32 +102,8 @@ function handleUpload(files: FileList | null | undefined) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 18px;
-  border-radius: 6px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.45);
-  background: rgba(0, 0, 0, 0.35);
-  color: var(--kt-accent);
+  padding: 7px 19px;
   font-size: 0.82rem;
   font-family: inherit;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.fu-browse-btn:hover {
-  background: rgba(0, 0, 0, 0.50);
-  border-color: rgba(var(--kt-accent-rgb), 0.70);
-  color: var(--kt-accent);
-}
-
-html:not(.dark) .fu-browse-btn {
-  background: rgba(var(--kt-accent-rgb), 0.10);
-  border-color: rgba(var(--kt-accent-rgb), 0.45);
-  color: var(--kt-accent-2);
-}
-
-html:not(.dark) .fu-browse-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.18);
-  border-color: rgba(var(--kt-accent-rgb), 0.70);
-  color: #083d1a;
 }
 </style>

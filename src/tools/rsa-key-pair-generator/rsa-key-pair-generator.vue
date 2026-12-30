@@ -41,7 +41,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
       <div class="rsa-bits-field">
         <span class="rsa-label">{{ t('tools.rsa-key-pair-generator.ui.bitsLabel') }}</span>
         <div class="rsa-input-row" :class="{ 'rsa-input-error': bitsValidation.status === 'error' }">
-          <button class="rsa-step-btn" :disabled="bits <= 256" @click="bits = Math.max(256, bits - 8)">
+          <button class="rsa-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="bits <= 256" @click="bits = Math.max(256, bits - 8)">
             −
           </button>
           <input
@@ -52,7 +52,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
             max="16384"
             step="8"
           >
-          <button class="rsa-step-btn" :disabled="bits >= 16384" @click="bits = Math.min(16384, bits + 8)">
+          <button class="rsa-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="bits >= 16384" @click="bits = Math.min(16384, bits + 8)">
             +
           </button>
         </div>
@@ -61,7 +61,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
         </ErrorText>
       </div>
 
-      <button class="rsa-btn rsa-btn-primary" @click="refreshCerts()">
+      <button class="rsa-btn kt-cut kt-cut-main" @click="refreshCerts()">
         <icon-mdi-refresh />
         {{ t('tools.rsa-key-pair-generator.ui.refreshButton') }}
       </button>
@@ -73,7 +73,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
       <div class="rsa-panel kt-terminal">
         <div class="rsa-panel-header kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.rsa-key-pair-generator.ui.publicKeyTitle') }}</span>
-          <button class="rsa-copy-btn kt-copy" :title="t('tools.rsa-key-pair-generator.ui.copyPublicKeyTitle')" @click="copyPublic()">
+          <button class="rsa-copy-btn kt-cut kt-cut-gray" :title="t('tools.rsa-key-pair-generator.ui.copyPublicKeyTitle')" @click="copyPublic()">
             <icon-mdi-content-copy />
             {{ t('tools.rsa-key-pair-generator.ui.copy') }}
           </button>
@@ -88,7 +88,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
       <div class="rsa-panel kt-terminal">
         <div class="rsa-panel-header kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.rsa-key-pair-generator.ui.privateKeyTitle') }}</span>
-          <button class="rsa-copy-btn kt-copy" :title="t('tools.rsa-key-pair-generator.ui.copyPrivateKeyTitle')" @click="copyPrivate()">
+          <button class="rsa-copy-btn kt-cut kt-cut-gray" :title="t('tools.rsa-key-pair-generator.ui.copyPrivateKeyTitle')" @click="copyPrivate()">
             <icon-mdi-content-copy />
             {{ t('tools.rsa-key-pair-generator.ui.copy') }}
           </button>
@@ -154,31 +154,11 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
 .rsa-step-btn {
   width: 30px;
   height: 32px;
-  background: transparent;
-  border: none;
-  border-right: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  color: var(--kt-accent);
   font-size: 1rem;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
   flex-shrink: 0;
-}
-
-.rsa-step-btn:last-child {
-  border-right: none;
-  border-left: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-}
-
-.rsa-step-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-}
-
-.rsa-step-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
 }
 
 .rsa-bits-input {
@@ -205,34 +185,11 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: transparent;
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 7px 15px;
   font-size: 0.78rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   align-self: flex-end;
   height: 32px;
-}
-
-.rsa-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.65);
-  color: var(--kt-accent);
-}
-
-.rsa-btn-primary {
-  background: rgba(0, 0, 0, 0.35);
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: var(--kt-accent);
-}
-
-.rsa-btn-primary:hover {
-  background: rgba(0, 0, 0, 0.50);
-  border-color: var(--kt-accent);
 }
 
 /* ── Key panels row ── */
@@ -267,22 +224,13 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
 .rsa-copy-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   gap: 4px;
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 4px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.65rem;
-  color: rgba(var(--kt-accent-rgb), 0.6);
-  cursor: pointer;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
-}
-
-.rsa-copy-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  color: var(--kt-accent);
+  line-height: 1;
 }
 
 .rsa-key-body {

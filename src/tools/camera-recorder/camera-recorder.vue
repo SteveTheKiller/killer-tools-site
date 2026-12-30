@@ -150,7 +150,7 @@ function formatDate(d: Date) {
       <ErrorText v-if="permissionCannotBePrompted" class="cr-alert">
         {{ t('tools.camera-recorder.ui.permissionBlocked') }}
       </ErrorText>
-      <button v-else class="cr-btn cr-btn-primary" @click="requestPermissions()">
+      <button v-else class="cr-btn kt-cut kt-cut-main" @click="requestPermissions()">
         <icon-mdi-lock-open />
         {{ t('tools.camera-recorder.ui.grantPermission') }}
       </button>
@@ -205,7 +205,7 @@ function formatDate(d: Date) {
 
       <!-- Start webcam button -->
       <div v-if="!isMediaStreamAvailable" class="cr-start-wrap">
-        <button class="cr-btn cr-btn-primary cr-btn-lg" @click="start()">
+        <button class="cr-btn cr-btn-lg kt-cut kt-cut-main" @click="start()">
           <icon-mdi-camera />
           {{ t('tools.camera-recorder.ui.startWebcam') }}
         </button>
@@ -224,26 +224,26 @@ function formatDate(d: Date) {
 
         <!-- Controls bar -->
         <div class="cr-controls-bar">
-          <button class="cr-btn" @click="takeScreenshot()">
+          <button class="cr-btn kt-cut kt-cut-gray" @click="takeScreenshot()">
             <icon-mdi-camera />
             {{ t('tools.camera-recorder.ui.screenshot') }}
           </button>
 
           <div class="cr-rec-controls">
             <template v-if="isRecordingSupported">
-              <button v-if="recordingState === 'stopped'" class="cr-btn cr-btn-rec" @click="startRecording()">
+              <button v-if="recordingState === 'stopped'" class="cr-btn kt-cut kt-cut-gray" @click="startRecording()">
                 <icon-mdi-record />
                 {{ t('tools.camera-recorder.ui.record') }}
               </button>
-              <button v-if="recordingState === 'recording'" class="cr-btn" @click="pauseRecording()">
+              <button v-if="recordingState === 'recording'" class="cr-btn kt-cut kt-cut-gray" @click="pauseRecording()">
                 <icon-mdi-pause />
                 {{ t('tools.camera-recorder.ui.pause') }}
               </button>
-              <button v-if="recordingState === 'paused'" class="cr-btn cr-btn-primary" @click="resumeRecording()">
+              <button v-if="recordingState === 'paused'" class="cr-btn kt-cut kt-cut-main" @click="resumeRecording()">
                 <icon-mdi-play />
                 {{ t('tools.camera-recorder.ui.resume') }}
               </button>
-              <button v-if="recordingState !== 'stopped'" class="cr-btn cr-btn-stop" @click="stopRecording()">
+              <button v-if="recordingState !== 'stopped'" class="cr-btn kt-cut kt-cut-gray" @click="stopRecording()">
                 <icon-mdi-stop />
                 {{ t('tools.camera-recorder.ui.stop') }}
               </button>
@@ -260,7 +260,7 @@ function formatDate(d: Date) {
     <div v-if="medias.length > 0" class="cr-gallery">
       <div class="cr-gallery-header">
         <span class="cr-sublabel">{{ t('tools.camera-recorder.ui.captures', { count: medias.length }) }}</span>
-        <button class="cr-clear-btn" @click="medias = []">
+        <button class="cr-clear-btn kt-cut kt-cut-gray" @click="medias = []">
           {{ t('tools.camera-recorder.ui.clearAll') }}
         </button>
       </div>
@@ -274,10 +274,10 @@ function formatDate(d: Date) {
           <div class="cr-media-footer">
             <span class="cr-media-time">{{ formatDate(media.createdAt) }}</span>
             <div class="cr-media-actions">
-              <button class="cr-icon-btn" :title="t('tools.camera-recorder.ui.download')" @click="downloadMedia(media)">
+              <button class="cr-icon-btn kt-cut kt-cut-bare kt-cut-icon" :title="t('tools.camera-recorder.ui.download')" :aria-label="t('tools.camera-recorder.ui.download')" @click="downloadMedia(media)">
                 <icon-mdi-download />
               </button>
-              <button class="cr-icon-btn cr-icon-btn-danger" :title="t('tools.camera-recorder.ui.delete')" @click="medias = medias.filter((_, i) => i !== index)">
+              <button class="cr-icon-btn kt-cut kt-cut-bare kt-cut-icon" :title="t('tools.camera-recorder.ui.delete')" :aria-label="t('tools.camera-recorder.ui.delete')" @click="medias = medias.filter((_, i) => i !== index)">
                 <icon-mdi-delete-outline />
               </button>
             </div>
@@ -532,60 +532,15 @@ function formatDate(d: Date) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: transparent;
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 7px 15px;
   font-size: 0.78rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   white-space: nowrap;
 }
 
-.cr-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.65);
-  color: var(--kt-accent);
-}
-
-.cr-btn-primary {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: var(--kt-accent);
-}
-
-.cr-btn-primary:hover {
-  background: rgba(var(--kt-accent-rgb), 0.22);
-  border-color: var(--kt-accent);
-}
-
 .cr-btn-lg {
-  padding: 10px 24px;
+  padding: 11px 25px;
   font-size: 0.88rem;
-}
-
-.cr-btn-rec {
-  border-color: rgba(224,85,85,0.4);
-  color: #e05555;
-}
-
-.cr-btn-rec:hover {
-  background: rgba(224,85,85,0.1);
-  border-color: #e05555;
-  color: #e05555;
-}
-
-.cr-btn-stop {
-  border-color: rgba(224,85,85,0.35);
-  color: rgba(224,85,85,0.7);
-}
-
-.cr-btn-stop:hover {
-  background: rgba(224,85,85,0.1);
-  border-color: #e05555;
-  color: #e05555;
 }
 
 /* ── Gallery ── */
@@ -602,16 +557,10 @@ function formatDate(d: Date) {
 }
 
 .cr-clear-btn {
+  padding: 3px 9px;
   font-size: 0.65rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: rgba(255,255,255,0.5);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: color 0.12s;
 }
-
-.cr-clear-btn:hover { color: #e05555; }
 
 .cr-gallery-grid {
   display: grid;
@@ -672,28 +621,10 @@ function formatDate(d: Date) {
 .cr-icon-btn {
   width: 26px;
   height: 26px;
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 4px;
-  color: rgba(var(--kt-accent-rgb), 0.5);
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
-}
-
-.cr-icon-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  color: var(--kt-accent);
-}
-
-.cr-icon-btn-danger:hover {
-  background: rgba(224,85,85,0.1);
-  border-color: rgba(224,85,85,0.5);
-  color: #e05555;
 }
 
 /* ── Light mode ── */
@@ -710,29 +641,6 @@ html:not(.dark) .cr-message-icon {
   color: rgba(var(--kt-accent-rgb), 0.5) !important;
 }
 
-html:not(.dark) .cr-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.40) !important;
-  color: var(--kt-accent) !important;
-}
-html:not(.dark) .cr-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.10) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.65) !important;
-  color: #083d1a !important;
-}
-html:not(.dark) .cr-btn-primary {
-  background: rgba(var(--kt-accent-rgb), 0.12) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
-  color: #083d1a !important;
-}
-html:not(.dark) .cr-btn-primary:hover {
-  background: rgba(var(--kt-accent-rgb), 0.22) !important;
-}
-
-html:not(.dark) .cr-clear-btn {
-  color: rgba(0, 0, 0, 0.45) !important;
-}
-html:not(.dark) .cr-clear-btn:hover { color: #b02020 !important; }
-
 html:not(.dark) .cr-media-card {
   background: rgba(0, 0, 0, 0.06) !important;
   border-color: rgba(var(--kt-accent-rgb), 0.20) !important;
@@ -745,16 +653,6 @@ html:not(.dark) .cr-media-time {
 html:not(.dark) .cr-media-badge {
   background: rgba(255, 255, 255, 0.75) !important;
   border-color: rgba(var(--kt-accent-rgb), 0.30) !important;
-  color: var(--kt-accent) !important;
-}
-
-html:not(.dark) .cr-icon-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.25) !important;
-  color: rgba(var(--kt-accent-rgb), 0.55) !important;
-}
-html:not(.dark) .cr-icon-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.10) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
   color: var(--kt-accent) !important;
 }
 </style>

@@ -91,7 +91,7 @@ async function start() {
       </div>
 
       <div class="st-row">
-        <button type="button" class="st-button" @click="running ? stop?.abort() : start()">
+        <button type="button" class="st-button kt-cut kt-cut-main" @click="running ? stop?.abort() : start()">
           {{ running ? t('tools.speed-test.ui.stop') : t('tools.speed-test.ui.start') }}
         </button>
         <span class="st-note" role="status">{{ phase ? phaseNames[phase] : t('tools.speed-test.ui.dataUse') }}</span>
@@ -200,20 +200,10 @@ async function start() {
 .st-button {
   min-width: 118px;
   height: 34px;
-  padding: 0 14px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.45);
-  border-radius: 5px;
+  padding: 0 15px;
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--kt-accent);
-  cursor: pointer;
-  transition: border-color 0.15s;
-}
-
-.st-button:hover {
-  border-color: var(--kt-accent);
 }
 
 .st-note {

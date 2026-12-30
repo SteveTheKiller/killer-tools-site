@@ -62,7 +62,7 @@ async function copyUnescape() {
       </div>
 
       <div class="he-actions">
-        <button class="he-copy-btn" @click="copyEscape">
+        <button class="he-copy-btn kt-cut kt-cut-gray" @click="copyEscape">
           <icon-mdi-content-copy v-if="!copiedEscape" />
           <span v-else>✓</span>
           {{ copiedEscape ? t('tools.html-entities.ui.copied') : t('tools.html-entities.ui.copy') }}
@@ -100,7 +100,7 @@ async function copyUnescape() {
       </div>
 
       <div class="he-actions">
-        <button class="he-copy-btn" @click="copyUnescape">
+        <button class="he-copy-btn kt-cut kt-cut-gray" @click="copyUnescape">
           <icon-mdi-content-copy v-if="!copiedUnescape" />
           <span v-else>✓</span>
           {{ copiedUnescape ? t('tools.html-entities.ui.copied') : t('tools.html-entities.ui.copy') }}
@@ -203,20 +203,8 @@ async function copyUnescape() {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: transparent !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: 4px;
-  color: rgba(var(--kt-accent-rgb), 0.75);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
-  padding: 4px 12px;
-  cursor: pointer;
-  transition: color 0.12s, border-color 0.12s, background 0.12s;
-}
-
-.he-copy-btn:hover {
-  color: var(--kt-accent);
-  border-color: rgba(var(--kt-accent-rgb), 0.7);
-  background: rgba(var(--kt-accent-rgb), 0.06);
+  padding: 5px 13px;
 }
 </style>

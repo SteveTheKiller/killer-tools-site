@@ -230,22 +230,22 @@ const cheatsheet = [
             :validation="regexValidation"
           />
           <div class="kt-pill-row" style="margin-top: 10px;">
-            <button type="button" class="kt-pill" :class="{ 'kt-pill-active': global }" :title="t('tools.regex-tester.ui.globalTitle')" @click="global = !global">
+            <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="global" :title="t('tools.regex-tester.ui.globalTitle')" @click="global = !global">
               {{ t('tools.regex-tester.ui.globalLabel') }}
             </button>
-            <button type="button" class="kt-pill" :class="{ 'kt-pill-active': ignoreCase }" :title="t('tools.regex-tester.ui.ignoreCaseTitle')" @click="ignoreCase = !ignoreCase">
+            <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="ignoreCase" :title="t('tools.regex-tester.ui.ignoreCaseTitle')" @click="ignoreCase = !ignoreCase">
               {{ t('tools.regex-tester.ui.ignoreCaseLabel') }}
             </button>
-            <button type="button" class="kt-pill" :class="{ 'kt-pill-active': multiline }" title="Allows ^ and $ to match next to newline characters." @click="multiline = !multiline">
+            <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="multiline" title="Allows ^ and $ to match next to newline characters." @click="multiline = !multiline">
               {{ t('tools.regex-tester.ui.multilineLabel') }}
             </button>
-            <button type="button" class="kt-pill" :class="{ 'kt-pill-active': dotAll }" :title="t('tools.regex-tester.ui.singlelineTitle')" @click="dotAll = !dotAll">
+            <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="dotAll" :title="t('tools.regex-tester.ui.singlelineTitle')" @click="dotAll = !dotAll">
               {{ t('tools.regex-tester.ui.singlelineLabel') }}
             </button>
-            <button type="button" class="kt-pill" :class="{ 'kt-pill-active': unicode }" :title="t('tools.regex-tester.ui.unicodeTitle')" @click="unicode = !unicode">
+            <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="unicode" :title="t('tools.regex-tester.ui.unicodeTitle')" @click="unicode = !unicode">
               {{ t('tools.regex-tester.ui.unicodeLabel') }}
             </button>
-            <button type="button" class="kt-pill" :class="{ 'kt-pill-active': unicodeSets }" :title="t('tools.regex-tester.ui.unicodeSetsTitle')" @click="unicodeSets = !unicodeSets">
+            <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="unicodeSets" :title="t('tools.regex-tester.ui.unicodeSetsTitle')" @click="unicodeSets = !unicodeSets">
               {{ t('tools.regex-tester.ui.unicodeSetsLabel') }}
             </button>
           </div>
@@ -449,7 +449,6 @@ const cheatsheet = [
   flex-wrap: wrap;
   width: auto;
   overflow: visible;
-  border-radius: 6px;
 }
 
 /* Collapse NaiveUI form-item margin inside rt-body */

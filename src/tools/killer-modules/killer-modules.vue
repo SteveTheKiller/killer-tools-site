@@ -44,15 +44,15 @@ function openRepo(mod: KillerModule) {
           </div>
           <div class="km-actions">
             <button
-              class="km-btn-copy"
+              class="km-btn-copy kt-cut kt-cut-gray"
               :class="{ 'is-copied': copied === mod.name }"
               @click.stop="copyInstall(mod)"
             >
-              <span class="km-lbl km-lbl-idle">⧉ {{ t('tools.killer-modules.ui.copyInstall') }}</span>
+              <span class="km-lbl km-lbl-idle"><span class="km-ico">⧉</span> {{ t('tools.killer-modules.ui.copyInstall') }}</span>
               <span class="km-lbl km-lbl-done">✓ {{ t('tools.killer-modules.ui.copied') }}</span>
             </button>
             <button
-              class="km-btn-repo"
+              class="km-btn-repo kt-cut kt-cut-gray"
               @click.stop="openRepo(mod)"
             >
               {{ t('tools.killer-modules.ui.repo') }}
@@ -241,62 +241,26 @@ html:not(.dark) .km-cmd {
 }
 
 .km-btn-copy {
-  cursor: pointer;
-  padding: 5px 10px !important;
+  padding: 6px 11px !important;
   display: inline-grid;
   justify-items: center;
-  border-radius: 4px;
-  padding: 7px 10px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: transparent;
-  /* Outline buttons take OutlineBtnBrush where the theme defines one
-     (Malaise: peach #ffb199); solid buttons stay on the primary */
-  color: var(--kt-outline-btn, var(--kt-accent));
-  border: 1px solid rgba(var(--kt-outline-btn-rgb, var(--kt-accent-rgb)), 0.5);
-  transition: background 0.12s, border-color 0.12s;
   font-family: var(--kt-font-menu);
 }
 
 /* Both labels share one grid cell, so the button is always as wide as the
    widest label and never resizes when it swaps to "Copied!" */
 .km-btn-copy .km-lbl { grid-area: 1 / 1; }
+.km-btn-copy .km-ico { position: relative; top: 2px; }
 .km-btn-copy .km-lbl-done { visibility: hidden; }
 .km-btn-copy.is-copied .km-lbl-idle { visibility: hidden; }
 .km-btn-copy.is-copied .km-lbl-done { visibility: visible; }
 
-.km-btn-copy:hover {
-  background: rgba(var(--kt-outline-btn-rgb, var(--kt-accent-rgb)), 0.12);
-  border-color: var(--kt-outline-btn, var(--kt-accent));
-}
-
 .km-btn-repo {
-  cursor: pointer;
   flex-shrink: 0;
-  border-radius: 4px;
-  padding: 5px 10px;
+  padding: 6px 11px;
   font-size: 0.75rem;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: var(--kt-font-menu);
-}
-
-.km-btn-repo:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.7);
-}
-
-html:not(.dark) .km-btn-repo {
-  color: rgba(0, 0, 0, 0.4);
-  border-color: rgba(0, 0, 0, 0.15);
-}
-
-html:not(.dark) .km-btn-repo:hover {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.3);
-  color: rgba(0, 0, 0, 0.7);
 }
 </style>

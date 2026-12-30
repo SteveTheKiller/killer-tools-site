@@ -184,12 +184,12 @@ useHead({
         {{ sentence('pages.mcp.description', 0) }}
       </p>
       <template #others>
-        <a v-if="linux" class="kt-search-btn" :href="windowsDownload" target="_blank" rel="noopener">{{ t('pages.setup.winHeading') }}</a>
-        <RouterLink v-else class="kt-search-btn" :to="{ query: route.query, hash: '#linux' }">
+        <a v-if="linux" class="kt-search-btn kt-cut kt-cut-gray" :href="windowsDownload" target="_blank" rel="noopener">{{ t('pages.setup.winHeading') }}</a>
+        <RouterLink v-else class="kt-search-btn kt-cut kt-cut-gray" :to="{ query: route.query, hash: '#linux' }">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
           {{ setupForLinux[locale] ?? setupForLinux.en }}
         </RouterLink>
-        <RouterLink class="kt-search-btn" :to="{ query: route.query, hash: '#hosted' }">
+        <RouterLink class="kt-search-btn kt-cut kt-cut-gray" :to="{ query: route.query, hash: '#hosted' }">
           {{ t('pages.mcp.hostedTitle') }}
         </RouterLink>
       </template>
@@ -208,7 +208,7 @@ useHead({
         </h2>
         <TextLines list :text="t('pages.mcp.intro', counts)" />
         <div class="mcp-row">
-          <a class="kt-search-btn" href="https://apps.microsoft.com/detail/XP8M0LV7XTWKG5" target="_blank" rel="noopener">
+          <a class="kt-search-btn kt-cut kt-cut-gray" href="https://apps.microsoft.com/detail/XP8M0LV7XTWKG5" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 7h18v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7zm5.5 3v3h3v-3h-3zm4 0v3h3v-3h-3zm-4 4v3h3v-3h-3zm4 0v3h3v-3h-3zM8 7V5.5a4 4 0 0 1 8 0V7h-2V5.5a2 2 0 0 0-4 0V7H8z" /></svg>
             <span>Microsoft Store</span>
           </a>
@@ -230,7 +230,7 @@ useHead({
           <TextLines :text="t('pages.mcp.setup.linuxIntro')" />
         </p>
         <div class="mcp-row">
-          <a v-for="item in linuxPackages" :key="item.name" class="kt-search-btn" :href="`${setupDownload}#${item.id}`" target="_blank" rel="noopener">
+          <a v-for="item in linuxPackages" :key="item.name" class="kt-search-btn kt-cut kt-cut-gray" :href="`${setupDownload}#${item.id}`" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM4 18h16v2H4v-2z" /></svg>
             <bdi dir="ltr">KillerSetup {{ item.name }}</bdi>
           </a>
@@ -251,15 +251,15 @@ useHead({
         <TextLines list :text="t('pages.mcp.hostedBody', counts)" />
         <CommandRows :rows="[{ command: endpoint, name: t('pages.mcp.labels.serverUrl') }]" :copy-label="t('pages.mcp.actions.copyUrl')" />
         <div class="mcp-row">
-          <a class="kt-search-btn" :href="cursorInstallUrl">{{ t('pages.mcp.actions.cursor') }}</a>
-          <a class="kt-search-btn" :href="vscodeInstallUrl">{{ t('pages.mcp.actions.vscode') }}</a>
-          <button type="button" class="kt-search-btn" @click="copyAndOpenClaude">
+          <a class="kt-search-btn kt-cut kt-cut-gray" :href="cursorInstallUrl">{{ t('pages.mcp.actions.cursor') }}</a>
+          <a class="kt-search-btn kt-cut kt-cut-gray" :href="vscodeInstallUrl">{{ t('pages.mcp.actions.vscode') }}</a>
+          <button type="button" class="kt-search-btn kt-cut kt-cut-gray" @click="copyAndOpenClaude">
             {{ t('pages.mcp.actions.claude') }}
           </button>
-          <button type="button" class="kt-search-btn" @click="copyText(codexCommand, t('pages.mcp.labels.codex'))">
+          <button type="button" class="kt-search-btn kt-cut kt-cut-gray" @click="copyText(codexCommand, t('pages.mcp.labels.codex'))">
             {{ t('pages.mcp.actions.codex') }}
           </button>
-          <button type="button" class="kt-search-btn" @click="copyText(claudeCodeCommand, t('pages.mcp.labels.claudeCode'))">
+          <button type="button" class="kt-search-btn kt-cut kt-cut-gray" @click="copyText(claudeCodeCommand, t('pages.mcp.labels.claudeCode'))">
             {{ t('pages.mcp.actions.claudeCode') }}
           </button>
         </div>
@@ -369,7 +369,7 @@ useHead({
 </template>
 
 <style scoped>
-/* As wide as the apps' sites. The text is the About page's, and the panels, their headings and the outlined
+/* As wide as the apps' sites. The text is the About page's, and the panels, their headings and the
    buttons are the site's own (kt-terminal.css). */
 .mcp-page { width: min(100%, 1124px); margin: 0 auto; padding-bottom: 24px; font: 13px/1.65 monospace; color: rgba(255, 255, 255, .85); }
 html:not(.dark) .mcp-page { color: rgba(0, 0, 0, .75); }
@@ -399,8 +399,8 @@ h3 { margin: 14px 0 6px; font-size: inherit; font-weight: 700; }
 
 .mcp-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
 .kt-search-btn svg { flex: none; width: 1.3em; height: 1.3em; fill: currentColor; }
-/* The site's outlined button is made for one short word. Here it is as wide as its text. */
-.mcp-row .kt-search-btn { width: fit-content; max-width: 100%; text-decoration: none; }
+/* The site's button is made for one short word. Here it is as wide as its text. */
+.mcp-row .kt-search-btn { width: fit-content; max-width: 100%; }
 .mcp-page .mcp-feedback { color: var(--kt-accent); }
 .mcp-only span { display: block; }
 .mcp-only a { white-space: nowrap; }

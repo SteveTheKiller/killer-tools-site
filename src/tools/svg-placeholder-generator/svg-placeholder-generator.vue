@@ -45,11 +45,11 @@ const { canSaveFiles } = useSaveFile();
         <div class="sp-field">
           <span class="sp-label">{{ t('tools.svg-placeholder-generator.ui.widthLabel') }}</span>
           <div class="sp-stepper">
-            <button class="sp-step-btn" :disabled="width <= 1" @click="width = Math.max(1, width - 1)">
+            <button class="sp-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="width <= 1" @click="width = Math.max(1, width - 1)">
               −
             </button>
             <input v-model.number="width" class="sp-step-input" type="number" min="1">
-            <button class="sp-step-btn" @click="width++">
+            <button class="sp-step-btn kt-cut kt-cut-bare kt-cut-inside" @click="width++">
               +
             </button>
           </div>
@@ -68,11 +68,11 @@ const { canSaveFiles } = useSaveFile();
         <div class="sp-field">
           <span class="sp-label">{{ t('tools.svg-placeholder-generator.ui.heightLabel') }}</span>
           <div class="sp-stepper">
-            <button class="sp-step-btn" :disabled="height <= 1" @click="height = Math.max(1, height - 1)">
+            <button class="sp-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="height <= 1" @click="height = Math.max(1, height - 1)">
               −
             </button>
             <input v-model.number="height" class="sp-step-input" type="number" min="1">
-            <button class="sp-step-btn" @click="height++">
+            <button class="sp-step-btn kt-cut kt-cut-bare kt-cut-inside" @click="height++">
               +
             </button>
           </div>
@@ -91,11 +91,11 @@ const { canSaveFiles } = useSaveFile();
         <div class="sp-field">
           <span class="sp-label">{{ t('tools.svg-placeholder-generator.ui.fontSizeLabel') }}</span>
           <div class="sp-stepper">
-            <button class="sp-step-btn" :disabled="fontSize <= 1" @click="fontSize = Math.max(1, fontSize - 1)">
+            <button class="sp-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="fontSize <= 1" @click="fontSize = Math.max(1, fontSize - 1)">
               −
             </button>
             <input v-model.number="fontSize" class="sp-step-input" type="number" min="1">
-            <button class="sp-step-btn" @click="fontSize++">
+            <button class="sp-step-btn kt-cut kt-cut-bare kt-cut-inside" @click="fontSize++">
               +
             </button>
           </div>
@@ -115,7 +115,7 @@ const { canSaveFiles } = useSaveFile();
 
       <!-- Use exact size pill -->
       <div class="sp-toggle-row">
-        <button type="button" class="kt-pill" :class="{ 'kt-pill-active': useExactSize }" @click="useExactSize = !useExactSize">
+        <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="useExactSize" @click="useExactSize = !useExactSize">
           {{ t('tools.svg-placeholder-generator.ui.useExactSizeToggle') }}
         </button>
       </div>
@@ -134,13 +134,13 @@ const { canSaveFiles } = useSaveFile();
 
       <!-- Actions -->
       <div class="sp-actions">
-        <button class="sp-btn" @click="copySVG()">
+        <button class="sp-btn kt-cut kt-cut-gray" @click="copySVG()">
           {{ t('tools.svg-placeholder-generator.ui.copySvgButton') }}
         </button>
-        <button class="sp-btn" @click="copyBase64()">
+        <button class="sp-btn kt-cut kt-cut-gray" @click="copyBase64()">
           {{ t('tools.svg-placeholder-generator.ui.copyBase64Button') }}
         </button>
-        <button v-if="canSaveFiles" class="sp-btn sp-btn-accent" @click="download()">
+        <button v-if="canSaveFiles" class="sp-btn kt-cut kt-cut-main" @click="download()">
           {{ t('tools.svg-placeholder-generator.ui.downloadSvgButton') }}
         </button>
       </div>
@@ -244,26 +244,12 @@ const { canSaveFiles } = useSaveFile();
 .sp-step-btn {
   width: 32px;
   height: 32px;
-  background: transparent;
-  border: none;
-  border-right: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  color: var(--kt-accent);
   font-size: 1.1rem;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
   flex-shrink: 0;
 }
-
-.sp-step-btn:last-child {
-  border-right: none;
-  border-left: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-}
-
-.sp-step-btn:hover:not(:disabled) { background: rgba(var(--kt-accent-rgb), 0.1); }
-.sp-step-btn:disabled { opacity: 0.3; cursor: default; }
 
 .sp-step-input {
   flex: 1;
@@ -357,27 +343,9 @@ const { canSaveFiles } = useSaveFile();
   font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.5;
-  padding: 3px 11px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
+  padding: 4px 12px;
   white-space: nowrap;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: inherit;
-}
-
-.kt-pill:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
-  color: var(--kt-accent);
-}
-
-.kt-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.18) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
 }
 
 /* Output blocks */
@@ -396,25 +364,10 @@ const { canSaveFiles } = useSaveFile();
 }
 
 .sp-btn {
-  padding: 7px 18px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 5px;
-  color: rgba(255, 255, 255, 0.65);
+  padding: 8px 19px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-
-.sp-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: #fff;
-}
-
-.sp-btn-accent { border-color: rgba(var(--kt-accent-rgb), 0.5); color: var(--kt-accent); }
-.sp-btn-accent:hover { background: rgba(var(--kt-accent-rgb), 0.15); color: var(--kt-accent); }
 
 /* ── Light mode ── */
 html:not(.dark) .sp-label { color: rgba(0, 0, 0, 0.50) !important; }
@@ -428,13 +381,6 @@ html:not(.dark) .sp-stepper {
   background: #f0f0f0;
   border-color: rgba(0, 0, 0, 0.18);
 }
-
-html:not(.dark) .sp-step-btn {
-  color: var(--kt-accent);
-  border-color: rgba(0, 0, 0, 0.10);
-}
-html:not(.dark) .sp-step-btn:last-child { border-color: rgba(0, 0, 0, 0.10); }
-html:not(.dark) .sp-step-btn:hover:not(:disabled) { background: rgba(var(--kt-accent-rgb), 0.08); }
 
 html:not(.dark) .sp-step-input { color: var(--kt-accent); }
 
@@ -458,25 +404,4 @@ html:not(.dark) .sp-preview-frame {
   background: rgba(0, 0, 0, 0.06);
   border-color: rgba(var(--kt-accent-rgb), 0.20);
 }
-
-html:not(.dark) .sp-btn {
-  background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(0, 0, 0, 0.18);
-  color: rgba(0, 0, 0, 0.65);
-}
-html:not(.dark) .sp-btn:hover {
-  background: rgba(0, 0, 0, 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.45);
-  color: rgba(0, 0, 0, 0.88);
-}
-html:not(.dark) .sp-btn-accent { border-color: rgba(var(--kt-accent-rgb), 0.50); color: var(--kt-accent); }
-html:not(.dark) .sp-btn-accent:hover { background: rgba(var(--kt-accent-rgb), 0.12); color: #083d1a; }
-
-html:not(.dark) .kt-pill {
-  border-color: rgba(0, 0, 0, 0.15);
-  background: rgba(0, 0, 0, 0.05);
-  color: rgba(0, 0, 0, 0.55);
-}
-html:not(.dark) .kt-pill:hover { background: rgba(var(--kt-accent-rgb), 0.10); border-color: rgba(var(--kt-accent-rgb), 0.40); color: var(--kt-accent); }
-html:not(.dark) .kt-pill-active { background: rgba(var(--kt-accent-rgb), 0.15) !important; border-color: var(--kt-accent) !important; color: var(--kt-accent) !important; }
 </style>

@@ -173,15 +173,15 @@ onBeforeUnmount(() => {
         </li>
       </ul>
       <div class="qr-actions">
-        <n-button @click="copy(code.text)">
+        <c-button @click="copy(code.text)">
           {{ t('tools.qrcode-reader.copy') }}
-        </n-button>
-        <n-button v-if="code.wifiPassword" @click="copy(code.wifiPassword)">
+        </c-button>
+        <c-button v-if="code.wifiPassword" @click="copy(code.wifiPassword)">
           {{ t('tools.qrcode-reader.copyPassword') }}
-        </n-button>
-        <n-button v-if="['Allowed', 'Warning'].includes(code.link.disposition)" data-test-id="qr-open" @click="open(code)">
+        </c-button>
+        <c-button v-if="['Allowed', 'Warning'].includes(code.link.disposition)" data-test-id="qr-open" @click="open(code)">
           {{ t('tools.qrcode-reader.open') }}
-        </n-button>
+        </c-button>
       </div>
     </c-card>
     <n-modal :show="!!pending" preset="dialog" :title="t('tools.qrcode-reader.confirmTitle')" @update:show="pending = undefined">
@@ -194,12 +194,12 @@ onBeforeUnmount(() => {
         {{ pending?.link.url }}
       </p>
       <div class="qr-actions">
-        <n-button @click="pending = undefined">
+        <c-button @click="pending = undefined">
           {{ t('tools.qrcode-reader.cancel') }}
-        </n-button>
-        <n-button @click="pending && open(pending, true)">
+        </c-button>
+        <c-button @click="pending && open(pending, true)">
           {{ t('tools.qrcode-reader.open') }}
-        </n-button>
+        </c-button>
       </div>
     </n-modal>
   </div>

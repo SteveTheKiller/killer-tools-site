@@ -267,8 +267,8 @@ async function copy(val: string) {
           <button
             v-for="opt in filterOptions"
             :key="opt.value"
-            class="nd-filter-btn"
-            :class="{ 'nd-filter-active': selectedFilterStops === opt.value }"
+            class="nd-filter-btn kt-cut kt-cut-choice"
+            :aria-pressed="selectedFilterStops === opt.value"
             @click="selectedFilterStops = opt.value"
           >
             <span class="nd-filter-name">{{ opt.value === -1 ? t('tools.nd-filter-calculator.ui.custom') : opt.nd }}</span>
@@ -303,8 +303,7 @@ async function copy(val: string) {
           </div>
           <button
             v-if="corrected !== null"
-            class="nd-copy-btn"
-            :class="{ 'nd-copy-done': copied }"
+            class="nd-copy-btn kt-cut kt-cut-gray"
             @click="copy(corrected.toFixed(2))"
           >
             <span v-if="copied">{{ t('tools.nd-filter-calculator.ui.copied') }}</span>
@@ -494,55 +493,21 @@ async function copy(val: string) {
 }
 
 .nd-filter-btn {
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.18);
-  border-radius: 5px;
-  padding: 8px 6px;
+  padding: 9px 7px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  transition: border-color 0.12s, color 0.12s, background 0.12s;
-}
-
-.nd-filter-btn:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-}
-
-.nd-filter-btn:hover .nd-filter-name {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.nd-filter-btn:hover .nd-filter-stops {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.nd-filter-active {
-  background: rgba(var(--kt-accent-rgb), 0.12) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.7) !important;
-}
-
-.nd-filter-active .nd-filter-name {
-  color: var(--kt-accent) !important;
-}
-
-.nd-filter-active .nd-filter-stops {
-  color: rgba(var(--kt-accent-rgb), 0.65) !important;
 }
 
 .nd-filter-name {
   font-size: 0.82rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
-  transition: color 0.12s;
 }
 
 .nd-filter-stops {
   font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.28);
-  transition: color 0.12s;
 }
 
 .nd-num {
@@ -600,19 +565,10 @@ async function copy(val: string) {
 
 .nd-copy-btn {
   margin-left: auto;
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 4px;
-  padding: 4px 10px;
+  padding: 5px 11px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.72rem;
-  color: rgba(var(--kt-accent-rgb), 0.55);
-  cursor: pointer;
-  transition: border-color 0.12s, color 0.12s;
 }
-
-.nd-copy-btn:hover { border-color: rgba(var(--kt-accent-rgb), 0.55); color: rgba(var(--kt-accent-rgb), 0.9); }
-.nd-copy-done { border-color: rgba(var(--kt-accent-rgb), 0.55) !important; color: rgba(var(--kt-accent-rgb), 0.9) !important; }
 
 .nd-alert {
   display: flex;
@@ -678,20 +634,11 @@ html:not(.dark) .nd-dial-label { color: rgba(0,0,0,0.3); }
 html:not(.dark) .nd-dial-item.dial-active .nd-dial-label { color: var(--kt-accent); }
 html:not(.dark) .nd-dial-item:not(.dial-active):hover .nd-dial-label { color: rgba(0,0,0,0.6); }
 html:not(.dark) .nd-dial-item:not(.dial-active):hover .nd-dial-tick { background: rgba(0,0,0,0.35); }
-html:not(.dark) .nd-filter-btn { border-color: rgba(var(--kt-accent-rgb),0.18); }
-html:not(.dark) .nd-filter-btn:hover { border-color: rgba(var(--kt-accent-rgb),0.5); }
-html:not(.dark) .nd-filter-active { background: rgba(var(--kt-accent-rgb),0.08) !important; border-color: rgba(var(--kt-accent-rgb),0.7) !important; }
-html:not(.dark) .nd-filter-name { color: rgba(0,0,0,0.6); }
-html:not(.dark) .nd-filter-stops { color: rgba(0,0,0,0.3); }
-html:not(.dark) .nd-filter-active .nd-filter-name { color: var(--kt-accent) !important; }
-html:not(.dark) .nd-filter-active .nd-filter-stops { color: var(--kt-accent) !important; }
 html:not(.dark) .nd-num { background: rgba(0,0,0,0.04); border-color: rgba(var(--kt-accent-rgb),0.2); color: rgba(0,0,0,0.8); }
 html:not(.dark) .nd-num:focus { border-color: rgba(var(--kt-accent-rgb),0.5); }
 html:not(.dark) .nd-result-time { color: var(--kt-accent); }
 html:not(.dark) .nd-result-empty { color: rgba(0,0,0,0.15) !important; }
 html:not(.dark) .nd-result-sub { color: rgba(var(--kt-accent-rgb),0.55); }
-html:not(.dark) .nd-copy-btn { border-color: rgba(var(--kt-accent-rgb),0.25); color: rgba(var(--kt-accent-rgb),0.55); }
-html:not(.dark) .nd-copy-btn:hover, html:not(.dark) .nd-copy-done { border-color: rgba(var(--kt-accent-rgb),0.55) !important; color: rgba(var(--kt-accent-rgb),0.9) !important; }
 html:not(.dark) .nd-footnote { color: rgba(0,0,0,0.25); }
 html:not(.dark) .nd-footnote-formulas { color: rgba(0,0,0,0.6); }
 html:not(.dark) .nd-footnote-legend { color: rgba(0,0,0,0.5); }

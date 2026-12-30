@@ -86,16 +86,16 @@ const cronValidationRules = computed(() => [
       <div class="toggle-row">
         <button
           type="button"
-          class="toggle-pill"
-          :class="{ 'toggle-pill-active': cronstrueConfig.use24HourTimeFormat }"
+          class="toggle-pill kt-cut kt-cut-choice"
+          :aria-pressed="!!cronstrueConfig.use24HourTimeFormat"
           @click="cronstrueConfig.use24HourTimeFormat = !cronstrueConfig.use24HourTimeFormat"
         >
           <span class="toggle-dot" />{{ t('tools.crontab-generator.ui.use24HourTime') }}
         </button>
         <button
           type="button"
-          class="toggle-pill"
-          :class="{ 'toggle-pill-active': cronstrueConfig.dayOfWeekStartIndexZero }"
+          class="toggle-pill kt-cut kt-cut-choice"
+          :aria-pressed="!!cronstrueConfig.dayOfWeekStartIndexZero"
           @click="cronstrueConfig.dayOfWeekStartIndexZero = !cronstrueConfig.dayOfWeekStartIndexZero"
         >
           <span class="toggle-dot" />{{ t('tools.crontab-generator.ui.daysStartAtZero') }}
@@ -213,39 +213,21 @@ const cronValidationRules = computed(() => [
   font-size: 0.78rem;
   font-weight: 500;
   font-family: inherit;
-  padding: 6px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
+  padding: 7px 15px;
   white-space: nowrap;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
 }
 
-.toggle-pill:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
-  color: var(--kt-accent);
-}
-
-.toggle-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.18) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
-}
-
+/* The dot takes the words' color: faint when off, full when on */
 .toggle-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  transition: background 0.12s, box-shadow 0.12s;
+  background: currentColor;
+  opacity: 0.35;
 }
 
-.toggle-pill-active .toggle-dot {
-  background: var(--kt-accent);
-  box-shadow: 0 0 8px rgba(var(--kt-accent-rgb), 0.6);
+.toggle-pill[aria-pressed='true'] .toggle-dot {
+  opacity: 1;
 }
 
 .field-diagram {
@@ -350,27 +332,6 @@ html:not(.dark) .cron-terminal {
   background: var(--kt-term-bg, #e8e8e8) !important;
   border-color: rgba(var(--kt-accent-rgb), 0.30);
 }
-
-html:not(.dark) .toggle-pill {
-  border-color: rgba(0, 0, 0, 0.15);
-  background: rgba(0, 0, 0, 0.04);
-  color: rgba(0, 0, 0, 0.60);
-}
-
-html:not(.dark) .toggle-pill:hover {
-  background: rgba(var(--kt-accent-rgb), 0.10);
-  border-color: rgba(var(--kt-accent-rgb), 0.40);
-  color: var(--kt-accent);
-}
-
-html:not(.dark) .toggle-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.15) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
-}
-
-html:not(.dark) .toggle-dot { background: rgba(0, 0, 0, 0.20); }
-html:not(.dark) .toggle-pill-active .toggle-dot { background: var(--kt-accent); box-shadow: 0 0 8px rgba(var(--kt-accent-rgb), 0.5); }
 
 html:not(.dark) .field-diagram { color: rgba(0, 0, 0, 0.75); }
 

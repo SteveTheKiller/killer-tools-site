@@ -29,7 +29,7 @@ const rawJsonValidation = useValidation({
   <!-- single element root: multi-root pages break the route <transition> -->
   <div style="display: contents">
     <div class="jv-controls">
-      <button type="button" class="kt-pill" :class="{ 'kt-pill-active': sortKeys }" @click="sortKeys = !sortKeys">
+      <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="!!sortKeys" @click="sortKeys = !sortKeys">
         {{ t('tools.json-viewer.ui.sortKeys') }}
       </button>
 
@@ -37,11 +37,11 @@ const rawJsonValidation = useValidation({
       <div class="jv-control">
         <span class="jv-control-label">{{ t('tools.json-viewer.ui.indentSize') }}</span>
         <div class="jv-stepper">
-          <button class="jv-step-btn" :disabled="indentSize <= 0" @click="indentSize = Math.max(0, indentSize - 1)">
+          <button class="jv-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="indentSize <= 0" @click="indentSize = Math.max(0, indentSize - 1)">
             −
           </button>
           <span class="jv-step-val">{{ indentSize }}</span>
-          <button class="jv-step-btn" :disabled="indentSize >= 10" @click="indentSize = Math.min(10, indentSize + 1)">
+          <button class="jv-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="indentSize >= 10" @click="indentSize = Math.min(10, indentSize + 1)">
             +
           </button>
         </div>
@@ -98,10 +98,8 @@ const rawJsonValidation = useValidation({
   margin-bottom: 4px;
 }
 
-/* Standalone pill: override the global connected-row border-radius reset */
 .kt-pill {
-  border-radius: 6px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3) !important;
+  padding: 6px 15px;
 }
 
 .jv-control {
@@ -130,31 +128,11 @@ const rawJsonValidation = useValidation({
 .jv-step-btn {
   width: 28px;
   height: 28px;
-  background: transparent;
-  border: none;
-  border-right: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  color: var(--kt-accent);
   font-size: 1rem;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
   flex-shrink: 0;
-}
-
-.jv-step-btn:last-child {
-  border-right: none;
-  border-left: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-}
-
-.jv-step-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-}
-
-.jv-step-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
 }
 
 .jv-step-val {
@@ -169,8 +147,5 @@ const rawJsonValidation = useValidation({
 html:not(.dark) .jv-control-label { color: rgba(0, 0, 0, 0.55); }
 
 html:not(.dark) .jv-stepper { background: #f0f0f0; border-color: rgba(0, 0, 0, 0.18); }
-html:not(.dark) .jv-step-btn { color: var(--kt-accent); border-color: rgba(0, 0, 0, 0.10); }
-html:not(.dark) .jv-step-btn:last-child { border-color: rgba(0, 0, 0, 0.10); }
-html:not(.dark) .jv-step-btn:hover:not(:disabled) { background: rgba(var(--kt-accent-rgb), 0.08); }
 html:not(.dark) .jv-step-val { color: var(--kt-accent); }
 </style>

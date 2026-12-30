@@ -24,7 +24,7 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
         <span class="beta-sub">{{ t('components.androidBetaBanner.subtitle') }}</span>
       </span>
     </RouterLink>
-    <button class="beta-close" type="button" :aria-label="t('components.androidBetaBanner.dismiss')" @click="dismissed = true">
+    <button class="beta-close kt-cut kt-cut-bare kt-cut-inside" type="button" :aria-label="t('components.androidBetaBanner.dismiss')" @click="dismissed = true">
       &#215;
     </button>
   </div>
@@ -94,18 +94,8 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
 .beta-close {
   align-self: stretch;
   width: 34px;
-  border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.45);
   font-size: 17px;
   line-height: 1;
-  cursor: pointer;
-  transition: color 0.15s, background 0.15s;
-}
-
-.beta-close:hover {
-  color: #fff;
-  background: rgba(196, 43, 28, 0.55);
 }
 
 @media (max-width: 640px) {
@@ -120,6 +110,4 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
 /* Light mode: surface adapts through the theme vars, text flips */
 html:not(.dark) .beta-sub { color: rgba(0, 0, 0, 0.6); }
 html:not(.dark) .beta-title { text-shadow: none; }
-html:not(.dark) .beta-close { color: rgba(0, 0, 0, 0.45); }
-html:not(.dark) .beta-close:hover { color: #fff; }
 </style>

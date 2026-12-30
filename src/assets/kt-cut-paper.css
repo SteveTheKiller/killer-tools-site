@@ -89,18 +89,80 @@ html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected:a
   --cut-hover: color-mix(in srgb, #fff 30%, var(--kt-chrome));
   --cut-pressed: color-mix(in srgb, #fff 6%, var(--kt-chrome));
   --cut-edge: color-mix(in srgb, #fff 40%, var(--cut-hover));
+  --cut-ink: rgba(255, 255, 255, 0.9);
   translate: 0 0;
   transition: translate 130ms ease-out;
 }
 
-html:not(.dark) .kt-cut {
+/* Without weight, so that each kind of button below has the last word */
+:where(html:not(.dark)) .kt-cut {
   --cut-face: color-mix(in srgb, #000 10%, var(--kt-chrome));
   --cut-hover: color-mix(in srgb, #000 27%, var(--kt-chrome));
   --cut-pressed: color-mix(in srgb, #000 38%, var(--kt-chrome));
   --cut-edge: color-mix(in srgb, #000 47%, var(--cut-hover));
+  --cut-ink: #24231C;
 }
 
 .kt-cut-icon { --cut-size: 0.6; }
+
+/* Where the box around a button cuts off what reaches past it, the slants stay inside the button */
+.kt-cut-inside { --cut-in: 2PX; }
+
+/* What a button lies on: the page, or a panel on it. Only the faces that are mixed from it need to know. */
+html { --cut-under: var(--kt-bg); }
+:is(.kt-terminal, .k-terminal, .c-card, .n-card, [class*='-panel']) { --cut-under: var(--kt-modal); }
+
+/* The page's main button is the accent (themes.ts), the ones beside it are gray. The apps have the same two. */
+.kt-cut-main {
+  --cut-face: var(--kt-main);
+  --cut-hover: linear-gradient(var(--kt-main-hover), var(--kt-main-hover)), var(--kt-main);
+  --cut-pressed: linear-gradient(var(--kt-main-pressed), var(--kt-main-pressed)), var(--kt-main);
+  --cut-edge: color-mix(in srgb, #fff 60%, var(--kt-accent));
+  --cut-ink: var(--kt-main-text);
+}
+html:not(.dark) .kt-cut-main {
+  --cut-edge: color-mix(in srgb, #000 47%, var(--kt-accent-sel));
+  --cut-ink: var(--kt-main-text);
+}
+.kt-cut-gray {
+  --cut-face: linear-gradient(#a4a4a4, #878787);
+  --cut-hover: linear-gradient(#cbcbcb, #adadad);
+  --cut-pressed: linear-gradient(#939393, #767676);
+  --cut-edge: #eaeaea;
+  --cut-ink: #111;
+}
+html:not(.dark) .kt-cut-gray {
+  --cut-face: #b4b4b4;
+  --cut-hover: #8f8f8f;
+  --cut-pressed: #a1a1a1;
+  --cut-edge: #4a4a4a;
+  --cut-ink: #111;
+}
+
+/* An icon or a sign on its own has no face until the pointer is on it */
+.kt-cut-bare {
+  --cut-face: none;
+  --cut-hover: color-mix(in srgb, #fff 22%, var(--cut-under));
+  --cut-pressed: color-mix(in srgb, #fff 11%, var(--cut-under));
+  --cut-ink: var(--kt-accent);
+}
+html:not(.dark) .kt-cut-bare {
+  --cut-face: none;
+  --cut-hover: color-mix(in srgb, #000 20%, var(--cut-under));
+  --cut-pressed: color-mix(in srgb, #000 33%, var(--cut-under));
+}
+/* The accent would be hard to see on it */
+.kt-cut-bare:is(:active, :focus-visible) { --cut-ink: #fff; }
+.kt-cut-bare:focus-visible { --cut-face: color-mix(in srgb, #fff 22%, var(--cut-under)); }
+html:not(.dark) .kt-cut-bare:is(:active, :focus-visible) { --cut-ink: #24231C; }
+html:not(.dark) .kt-cut-bare:focus-visible { --cut-face: color-mix(in srgb, #000 20%, var(--cut-under)); }
+@media (hover: hover) {
+  html.dark .kt-cut-bare:not(:disabled, .disabled):hover { --cut-ink: #fff; }
+}
+
+/* On the title bar */
+.kt-titlebar-shell { --cut-under: var(--kt-chrome); }
+html.dark .kt-titlebar-shell .kt-cut-bare { --cut-ink: rgba(255, 255, 255, 0.9); }
 
 /* Buttons side by side each have their own cut */
 .kt-cut:nth-child(5n + 2) { --cut-1x: 3; --cut-1y: 0; --cut-2x: 0; --cut-2y: 2; --cut-3x: 4; --cut-3y: 0; --cut-4x: 0; --cut-4y: 3; }
@@ -108,43 +170,44 @@ html:not(.dark) .kt-cut {
 .kt-cut:nth-child(5n + 4) { --cut-1x: 0; --cut-1y: 0; --cut-2x: 2; --cut-2y: 3; --cut-3x: 0; --cut-3y: 0; --cut-4x: 4; --cut-4y: 2; }
 .kt-cut:nth-child(5n) { --cut-1x: 2; --cut-1y: 0; --cut-2x: 2; --cut-2y: 3; --cut-3x: 0; --cut-3y: 3; --cut-4x: 0; --cut-4y: 0; }
 
-/* Choices on the page, where one of a few is picked. They are the cards' paper. */
+/* Choices, where one of a few is picked or something is switched on and off. On the page they are the cards' paper,
+   and on a panel, which is that paper itself, they are lighter. */
 .kt-cut-choice {
   --cut-face: var(--kt-modal);
   --cut-hover: color-mix(in srgb, #fff 16%, var(--kt-bg));
   --cut-pressed: color-mix(in srgb, #000 40%, var(--kt-modal));
-  color: rgba(255, 255, 255, 0.9);
 }
-html:not(.dark) .kt-cut-choice {
+:is(.kt-terminal, .k-terminal, .c-card, .n-card, [class*='-panel']) .kt-cut-choice {
+  --cut-face: color-mix(in srgb, #fff 16%, var(--kt-modal));
+  --cut-hover: color-mix(in srgb, #fff 32%, var(--kt-modal));
+  --cut-pressed: color-mix(in srgb, #fff 24%, var(--kt-modal));
+}
+html:not(.dark) .kt-cut-choice.kt-cut-choice {
   --cut-face: color-mix(in srgb, #fff 72%, var(--kt-bg));
   --cut-hover: color-mix(in srgb, #000 12%, var(--kt-bg));
   --cut-pressed: color-mix(in srgb, #000 24%, var(--kt-bg));
-  color: var(--kt-accent);
 }
 
 /* Decay's selection is close to that hover tone, so its pieces go lighter */
 html[data-kt-theme='decay'] .kt-cut-choice:not([aria-pressed='true']) {
   --cut-hover: color-mix(in srgb, #fff 28.5%, var(--kt-bg));
-  color: #fff;
+  --cut-ink: #fff;
 }
 
 /* The picked one has the selection's fill, as in the sidebar, and stays raised */
-.kt-cut-choice[aria-pressed='true'] {
+html[data-kt-theme] :is(.kt-cut-choice, .kt-cut-bare).kt-cut.kt-cut[aria-pressed='true'] {
   --cut-face: var(--kt-selection);
   --cut-hover: linear-gradient(var(--kt-selection-hover), var(--kt-selection-hover)), var(--kt-selection);
   --cut-pressed: linear-gradient(#00000038, #00000038), var(--kt-selection);
   --cut-edge: color-mix(in srgb, #fff 45%, var(--kt-accent));
-  color: var(--kt-selection-text);
+  --cut-ink: var(--kt-selection-text);
   translate: 0 -1PX;
 }
-html:not(.dark) .kt-cut-choice[aria-pressed='true'] {
-  --cut-face: var(--kt-accent-sel);
-  --cut-hover: linear-gradient(#ffffff40, #ffffff40), var(--kt-accent-sel);
-  --cut-pressed: linear-gradient(#00000026, #00000026), var(--kt-accent-sel);
+html[data-kt-theme='light'] :is(.kt-cut-choice, .kt-cut-bare).kt-cut.kt-cut[aria-pressed='true'] {
+  --cut-pressed: linear-gradient(#ffffff70, #ffffff70), var(--kt-selection);
   --cut-edge: color-mix(in srgb, #000 47%, var(--kt-accent-sel));
-  color: var(--kt-accent);
 }
-.kt-cut-choice[aria-pressed='true']::after { translate: 0 1PX; }
+.kt-cut[aria-pressed='true']::after { translate: 0 1PX; }
 
 html[data-kt-theme] .kt-cut.kt-cut {
   background: none;
@@ -153,19 +216,67 @@ html[data-kt-theme] .kt-cut.kt-cut {
   box-shadow: none;
   outline: none;
   filter: none;
+  color: var(--cut-ink);
+  cursor: pointer;
+  text-decoration: none;
+}
+html[data-kt-theme] .kt-cut.kt-cut:is(:disabled, .disabled) {
+  opacity: 0.4;
+  cursor: default;
 }
 
-.kt-cut::before,
-.kt-cut:is(:hover, :active, :focus-visible, [aria-pressed='true'])::after {
+.kt-cut:not(.kt-cut-bare)::before,
+.kt-cut-bare:not(:disabled, .disabled):is(:hover, :active, :focus-visible, [aria-pressed='true'])::before,
+.kt-cut:not(:disabled, .disabled):is(:hover, :active, :focus-visible, [aria-pressed='true'])::after {
   content: '';
   position: absolute;
-  inset: -2PX;
+  inset: calc(-2PX + var(--cut-in, 0PX));
   clip-path: polygon(
     calc(2PX - var(--cut-1x) * var(--cut-size) * 0.5PX) calc(2PX - var(--cut-1y) * var(--cut-size) * 0.5PX),
     calc(100% - 2PX + var(--cut-2x) * var(--cut-size) * 0.5PX) calc(2PX - var(--cut-2y) * var(--cut-size) * 0.5PX),
     calc(100% - 2PX + var(--cut-3x) * var(--cut-size) * 0.5PX) calc(100% - 2PX + var(--cut-3y) * var(--cut-size) * 0.5PX),
     calc(2PX - var(--cut-4x) * var(--cut-size) * 0.5PX) calc(100% - 2PX + var(--cut-4y) * var(--cut-size) * 0.5PX)
   );
+}
+
+/* Trash Polka's worded buttons never have a solid face. The ink shows through a dark or a light veil inside a thin
+   outline of the same cut, the accent's for the main button and gray for the others, and they fill under the pointer.
+   The outline is a ring: the piece's four corners, then the same four a pixel further in. */
+html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray)::after {
+  --x1: calc(2PX - var(--cut-1x) * var(--cut-size) * 0.5PX); --y1: calc(2PX - var(--cut-1y) * var(--cut-size) * 0.5PX);
+  --x2: calc(100% - 2PX + var(--cut-2x) * var(--cut-size) * 0.5PX); --y2: calc(2PX - var(--cut-2y) * var(--cut-size) * 0.5PX);
+  --x3: calc(100% - 2PX + var(--cut-3x) * var(--cut-size) * 0.5PX); --y3: calc(100% - 2PX + var(--cut-3y) * var(--cut-size) * 0.5PX);
+  --x4: calc(2PX - var(--cut-4x) * var(--cut-size) * 0.5PX); --y4: calc(100% - 2PX + var(--cut-4y) * var(--cut-size) * 0.5PX);
+  content: '';
+  position: absolute;
+  inset: calc(-2PX + var(--cut-in, 0PX));
+  clip-path: polygon(evenodd,
+    var(--x1) var(--y1), var(--x2) var(--y2), var(--x3) var(--y3), var(--x4) var(--y4), var(--x1) var(--y1),
+    calc(var(--x1) + 1.25PX) calc(var(--y1) + 1.25PX), calc(var(--x2) - 1.25PX) calc(var(--y2) + 1.25PX),
+    calc(var(--x3) - 1.25PX) calc(var(--y3) - 1.25PX), calc(var(--x4) + 1.25PX) calc(var(--y4) - 1.25PX),
+    calc(var(--x1) + 1.25PX) calc(var(--y1) + 1.25PX));
+}
+/* Over the veil, which would dull it */
+html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray)::after { z-index: -1; }
+html[data-kt-theme='trashpolka'] .kt-cut-main {
+  --cut-face: rgba(0, 0, 0, 0.55);
+  --cut-hover: var(--kt-selection);
+  --cut-pressed: linear-gradient(#00000038, #00000038), var(--kt-selection);
+  --cut-edge: var(--kt-accent);
+  --cut-ink: #fff;
+}
+html[data-kt-theme='trashpolka'] .kt-cut-gray {
+  --cut-face: rgba(255, 255, 255, 0.16);
+  --cut-hover: #a6a6a6;
+  --cut-pressed: #8a8a8a;
+  --cut-edge: #a6a6a6;
+  --cut-ink: #fff;
+}
+html[data-kt-theme='trashpolka'] .kt-cut-main:not(:disabled, .disabled):active { --cut-ink: var(--kt-selection-text); }
+html[data-kt-theme='trashpolka'] .kt-cut-gray:not(:disabled, .disabled):active { --cut-ink: #111; }
+@media (hover: hover) {
+  html[data-kt-theme='trashpolka'] .kt-cut-main:not(:disabled, .disabled):hover { --cut-ink: var(--kt-selection-text); }
+  html[data-kt-theme='trashpolka'] .kt-cut-gray:not(:disabled, .disabled):hover { --cut-ink: #111; }
 }
 
 .kt-cut::before {

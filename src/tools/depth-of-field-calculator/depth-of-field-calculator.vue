@@ -242,8 +242,8 @@ function toggleUnit() {
           <button
             v-for="opt in sensorOptions"
             :key="opt.value"
-            class="dof-sensor-btn"
-            :class="{ 'dof-sensor-active': selectedCoc === opt.value }"
+            class="dof-sensor-btn kt-cut kt-cut-choice"
+            :aria-pressed="selectedCoc === opt.value"
             @click="selectedCoc = opt.value"
           >
             <span class="dof-sensor-name">{{ opt.short }}</span>
@@ -321,7 +321,7 @@ function toggleUnit() {
             min="0.1"
             step="0.1"
           >
-          <button class="dof-unit-btn" @click="toggleUnit">
+          <button class="dof-unit-btn kt-cut kt-cut-gray" @click="toggleUnit">
             {{ unit }}
           </button>
         </div>
@@ -461,45 +461,21 @@ function toggleUnit() {
 }
 
 .dof-sensor-btn {
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.18);
-  border-radius: 5px;
-  padding: 8px 6px;
+  padding: 9px 7px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  transition: border-color 0.12s, background 0.12s;
 }
-
-.dof-sensor-btn:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-}
-
-.dof-sensor-btn:hover .dof-sensor-name { color: rgba(255, 255, 255, 0.9); }
-.dof-sensor-btn:hover .dof-sensor-sub { color: rgba(255, 255, 255, 0.5); }
-
-.dof-sensor-active {
-  background: rgba(var(--kt-accent-rgb), 0.12) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.7) !important;
-}
-
-.dof-sensor-active .dof-sensor-name { color: var(--kt-accent) !important; }
-.dof-sensor-active .dof-sensor-sub { color: rgba(var(--kt-accent-rgb), 0.65) !important; }
 
 .dof-sensor-name {
   font-size: 0.82rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
-  transition: color 0.12s;
 }
 
 .dof-sensor-sub {
   font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.28);
-  transition: color 0.12s;
   text-align: center;
 }
 
@@ -615,21 +591,10 @@ function toggleUnit() {
 }
 
 .dof-unit-btn {
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 4px;
-  padding: 6px 12px;
+  padding: 7px 13px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;
-  color: rgba(var(--kt-accent-rgb), 0.7);
-  cursor: pointer;
-  transition: border-color 0.12s, color 0.12s;
   text-transform: uppercase;
-}
-
-.dof-unit-btn:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.6);
-  color: rgba(var(--kt-accent-rgb), 1);
 }
 
 .dof-hyperfocal-block {
@@ -749,15 +714,6 @@ html:not(.dark) .dof-field-hint { color: rgba(0, 0, 0, 0.18); }
 html:not(.dark) .dof-hf-label { color: rgba(0, 0, 0, 0.4); }
 html:not(.dark) .dof-stat-label { color: rgba(0, 0, 0, 0.35); }
 html:not(.dark) .dof-divider { background: rgba(0,0,0,0.08); }
-html:not(.dark) .dof-sensor-btn { border-color: rgba(var(--kt-accent-rgb),0.18); }
-html:not(.dark) .dof-sensor-btn:hover { border-color: rgba(var(--kt-accent-rgb),0.5); }
-html:not(.dark) .dof-sensor-btn:hover .dof-sensor-name { color: rgba(0,0,0,0.85); }
-html:not(.dark) .dof-sensor-btn:hover .dof-sensor-sub { color: rgba(0,0,0,0.5); }
-html:not(.dark) .dof-sensor-active { background: rgba(var(--kt-accent-rgb),0.08) !important; border-color: rgba(var(--kt-accent-rgb),0.7) !important; }
-html:not(.dark) .dof-sensor-active .dof-sensor-name { color: var(--kt-accent) !important; }
-html:not(.dark) .dof-sensor-active .dof-sensor-sub { color: var(--kt-accent) !important; }
-html:not(.dark) .dof-sensor-name { color: rgba(0,0,0,0.6); }
-html:not(.dark) .dof-sensor-sub { color: rgba(0,0,0,0.3); }
 html:not(.dark) .dof-dial-track { border-top-color: rgba(0,0,0,0.12); }
 html:not(.dark) .dof-dial-notch { border-top-color: rgba(var(--kt-accent-rgb),0.7); }
 html:not(.dark) .dof-dial-tick { background: rgba(0,0,0,0.15); }
@@ -772,8 +728,6 @@ html:not(.dark) .dof-hf-value { color: var(--kt-accent); }
 html:not(.dark) .dof-hf-hint { color: rgba(var(--kt-accent-rgb),0.5); }
 html:not(.dark) .dof-stat-value { color: rgba(0,0,0,0.75); }
 html:not(.dark) .dof-infinity { color: var(--kt-accent); }
-html:not(.dark) .dof-unit-btn { border-color: rgba(var(--kt-accent-rgb),0.25); color: rgba(var(--kt-accent-rgb),0.7); }
-html:not(.dark) .dof-unit-btn:hover { border-color: rgba(var(--kt-accent-rgb),0.6); color: var(--kt-accent); }
 html:not(.dark) .dof-footnote { color: rgba(0,0,0,0.6); }
 html:not(.dark) .dof-footnote-formulas { color: rgba(0,0,0,0.6); }
 html:not(.dark) .dof-footnote-legend { color: rgba(0,0,0,0.6); }

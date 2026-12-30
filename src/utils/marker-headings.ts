@@ -95,11 +95,17 @@ function later() {
   }
 }
 
+/** Whether a change of the page can concern a heading. A counter that runs or a tooltip that shows doesn't. */
+function concernsHeadings({ target, addedNodes, removedNodes }: MutationRecord) {
+  const element = target instanceof Element ? target : target.parentElement;
+  return !!element?.closest('[data-marker]') || [...addedNodes, ...removedNodes].some(node => node instanceof Element);
+}
+
 /** Starts drawing, and draws again when the page, the theme, the language or a heading's size changes. */
 export function drawMarkerHeadings() {
   sizes = new ResizeObserver(seen => marked.filter(mark => seen.some(entry => entry.target === mark.element)).forEach(draw));
   new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['data-kt-theme', 'data-kt-accent', 'lang', 'dir'] });
-  new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+  new MutationObserver(changes => changes.some(concernsHeadings) && later()).observe(document.body, { childList: true, subtree: true, characterData: true });
   document.fonts.addEventListener('loadingdone', later);
   find();
 }

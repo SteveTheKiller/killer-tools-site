@@ -118,16 +118,16 @@ const caption = computed(() => {
           <div class="kt-terminal-bar qrg-bar">
             <button
               type="button"
-              class="qrg-tab"
-              :class="{ 'qrg-tab-active': mode === 'text' }"
+              class="qrg-tab kt-cut kt-cut-choice kt-cut-inside"
+              :aria-pressed="mode === 'text'"
               @click="mode = 'text'"
             >
               {{ t('tools.qr-code-generator.ui.tabText') }}
             </button>
             <button
               type="button"
-              class="qrg-tab"
-              :class="{ 'qrg-tab-active': mode === 'wifi' }"
+              class="qrg-tab kt-cut kt-cut-choice kt-cut-inside"
+              :aria-pressed="mode === 'wifi'"
               @click="mode = 'wifi'"
             >
               {{ t('tools.qr-code-generator.ui.tabWifi') }}
@@ -159,8 +159,8 @@ const caption = computed(() => {
                   v-for="enc in encryptionOptions"
                   :key="enc.value"
                   type="button"
-                  class="qrg-pill"
-                  :class="{ 'qrg-pill-active': encryption === enc.value }"
+                  class="qrg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="encryption === enc.value"
                   @click="encryption = enc.value"
                 >
                   {{ enc.label }}
@@ -195,8 +195,8 @@ const caption = computed(() => {
               <div class="qrg-pill-row">
                 <button
                   type="button"
-                  class="qrg-pill"
-                  :class="{ 'qrg-pill-active': isHiddenSSID }"
+                  class="qrg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="!!isHiddenSSID"
                   @click="isHiddenSSID = !isHiddenSSID"
                 >
                   {{ t('tools.qr-code-generator.ui.hiddenSsid') }}
@@ -204,8 +204,8 @@ const caption = computed(() => {
                 <button
                   v-if="encryption === 'WPA2-EAP'"
                   type="button"
-                  class="qrg-pill"
-                  :class="{ 'qrg-pill-active': eapAnonymous }"
+                  class="qrg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="!!eapAnonymous"
                   @click="eapAnonymous = !eapAnonymous"
                 >
                   {{ t('tools.qr-code-generator.ui.anonymousIdentity') }}
@@ -251,32 +251,32 @@ const caption = computed(() => {
             <div class="qrg-pill-row">
               <button
                 type="button"
-                class="qrg-pill"
-                :class="{ 'qrg-pill-active': foreground === themeDefault.fg && background === themeDefault.bg }"
+                class="qrg-pill kt-cut kt-cut-choice"
+                :aria-pressed="foreground === themeDefault.fg && background === themeDefault.bg"
                 @click="applyTheme(themeDefault.fg, themeDefault.bg)"
               >
                 {{ t('tools.qr-code-generator.ui.themeDefault') }}
               </button>
               <button
                 type="button"
-                class="qrg-pill"
-                :class="{ 'qrg-pill-active': foreground === '#1ea54cff' && background === '#0a0a0aff' && (themeDefault.fg !== '#1ea54cff' || themeDefault.bg !== '#0a0a0aff') }"
+                class="qrg-pill kt-cut kt-cut-choice"
+                :aria-pressed="foreground === '#1ea54cff' && background === '#0a0a0aff' && (themeDefault.fg !== '#1ea54cff' || themeDefault.bg !== '#0a0a0aff')"
                 @click="applyTheme('#1ea54cff', '#0a0a0aff')"
               >
                 {{ t('tools.qr-code-generator.ui.themeTerminal') }}
               </button>
               <button
                 type="button"
-                class="qrg-pill"
-                :class="{ 'qrg-pill-active': foreground === '#000000ff' && background === '#ffffffff' }"
+                class="qrg-pill kt-cut kt-cut-choice"
+                :aria-pressed="foreground === '#000000ff' && background === '#ffffffff'"
                 @click="applyTheme('#000000ff', '#ffffffff')"
               >
                 {{ t('tools.qr-code-generator.ui.themeClassic') }}
               </button>
               <button
                 type="button"
-                class="qrg-pill"
-                :class="{ 'qrg-pill-active': foreground === '#ffffffff' && background === '#000000ff' }"
+                class="qrg-pill kt-cut kt-cut-choice"
+                :aria-pressed="foreground === '#ffffffff' && background === '#000000ff'"
                 @click="applyTheme('#ffffffff', '#000000ff')"
               >
                 {{ t('tools.qr-code-generator.ui.themeInverted') }}
@@ -301,8 +301,8 @@ const caption = computed(() => {
                 v-for="level in errorLevels"
                 :key="level.value"
                 type="button"
-                class="qrg-pill"
-                :class="{ 'qrg-pill-active': errorCorrectionLevel === level.value }"
+                class="qrg-pill kt-cut kt-cut-choice"
+                :aria-pressed="errorCorrectionLevel === level.value"
                 @click="errorCorrectionLevel = level.value"
               >
                 {{ level.label }}
@@ -325,7 +325,7 @@ const caption = computed(() => {
         <div v-if="qrcode" class="qr-caption">
           {{ caption }}
         </div>
-        <button v-if="qrcode && canSaveFiles" type="button" class="qrg-pill qrg-pill-active qr-download" @click="download">
+        <button v-if="qrcode && canSaveFiles" type="button" class="qrg-pill qr-download kt-cut kt-cut-main" @click="download">
           {{ t('tools.qr-code-generator.ui.downloadPng') }}
         </button>
         <SaveFileNote v-if="qrcode && !canSaveFiles" />
@@ -384,9 +384,7 @@ const caption = computed(() => {
 
 .kt-terminal-bar { background: var(--kt-term-bar-bg) !important; }
 
-/* KillerPDF tab rule: the accent stripe belongs to each TAB, not the card:
-   the full colored line must not run above the inactive tab. The card-wide
-   stripe is suppressed and each tab carries its own top edge. */
+/* The card-wide accent stripe is suppressed, so no line runs above the tabs. */
 .qrg-panel::after {
   display: none;
 }
@@ -395,11 +393,11 @@ const caption = computed(() => {
   padding: 0 !important;
   display: flex;
   align-items: stretch;
-  gap: 0;
+  gap: 6px;
   min-height: 32px;
 }
 
-/* suppress the single default dot: each tab gets its own */
+/* suppress the bar's default dot */
 .qrg-bar::before {
   display: none !important;
 }
@@ -414,58 +412,8 @@ const caption = computed(() => {
   letter-spacing: 0.05em;
   text-transform: uppercase;
   font-family: var(--kt-font-menu);
-  padding: 0 12px;
-  border: none;
-  /* Muted family stripe at rest (accent-sel), full accent when active */
-  border-top: 2px solid var(--kt-tab-edge, var(--kt-accent-sel, rgba(var(--kt-accent-rgb), 0.35)));
-  border-bottom: 2px solid transparent;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
-  background: transparent;
-  color: rgba(255, 255, 255, 0.28);
-  cursor: pointer;
-  transition: color 0.12s, border-color 0.12s, background 0.12s;
+  padding: 2px 12px;
   white-space: nowrap;
-}
-
-.qrg-tab:last-child {
-  border-right: none;
-}
-
-.qrg-tab::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  flex-shrink: 0;
-  transition: background 0.12s;
-}
-
-.qrg-tab:hover {
-  color: rgba(var(--kt-accent-rgb), 0.8);
-  background: rgba(var(--kt-accent-rgb), 0.06);
-}
-
-.qrg-tab:hover::before {
-  background: rgba(var(--kt-accent-rgb), 0.5);
-}
-
-.qrg-tab-active {
-  /* Active tab: white family voice with the text stroke (accent stays on
-     the stripe and dot); light mode keeps the systemic dark-green override */
-  color: rgba(255, 255, 255, 0.94) !important;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-  border-top-color: var(--kt-accent) !important;
-  background: rgba(var(--kt-accent-rgb), 0.08) !important;
-}
-
-html:not(.dark) .qrg-tab-active {
-  text-shadow: none;
-}
-
-.qrg-tab-active::before {
-  background: var(--kt-accent) !important;
 }
 
 .qrg-body {
@@ -511,27 +459,9 @@ html:not(.dark) .qrg-tab-active {
   font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.5;
-  padding: 3px 11px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
+  padding: 4px 12px;
   white-space: nowrap;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: inherit;
-}
-
-.qrg-pill:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
-  color: var(--kt-accent);
-}
-
-.qrg-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.18) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
 }
 
 /* ── Terminal-framed QR code ─────────────────────────────────────── */
@@ -600,8 +530,7 @@ html:not(.dark) .qr-caption { color: var(--kt-accent); }
   margin-top: 8px;
   width: 100%;
   max-width: 500px;
-  padding: 7px 16px !important;
+  padding: 8px 17px !important;
   font-size: 0.82rem !important;
-  border-radius: 6px !important;
 }
 </style>

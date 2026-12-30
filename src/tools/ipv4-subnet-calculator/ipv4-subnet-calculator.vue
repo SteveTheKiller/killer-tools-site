@@ -337,8 +337,9 @@ const rangeBar = computed(() => {
               <button
                 v-if="getValue(networkInfo)"
                 type="button"
-                class="k-copy"
+                class="k-copy kt-cut kt-cut-bare kt-cut-icon"
                 :title="t('tools.ipv4-subnet-calculator.ui.copy')"
+                :aria-label="t('tools.ipv4-subnet-calculator.ui.copy')"
                 @click="copyValue(label, getValue(networkInfo) ?? '')"
               >
                 <span v-if="copiedLabel === label">✓</span>
@@ -367,8 +368,9 @@ const rangeBar = computed(() => {
                 <code class="k-value">{{ value }}</code>
                 <button
                   type="button"
-                  class="k-copy"
+                  class="k-copy kt-cut kt-cut-bare kt-cut-icon"
                   :title="t('tools.ipv4-subnet-calculator.ui.copy')"
+                  :aria-label="t('tools.ipv4-subnet-calculator.ui.copy')"
                   @click="copyValue(label, value)"
                 >
                   <span v-if="copiedLabel === label">✓</span>
@@ -385,11 +387,11 @@ const rangeBar = computed(() => {
 
       <!-- Prev / Next block nav -->
       <div v-if="networkInfo" class="k-nav-row">
-        <button type="button" class="kt-nav-btn" @click="switchToBlock({ count: -1 })">
+        <button type="button" class="kt-nav-btn kt-cut kt-cut-gray" @click="switchToBlock({ count: -1 })">
           <n-icon :component="ArrowLeft" />
           {{ t('tools.ipv4-subnet-calculator.ui.previousBlock') }}
         </button>
-        <button type="button" class="kt-nav-btn" @click="switchToBlock({ count: 1 })">
+        <button type="button" class="kt-nav-btn kt-cut kt-cut-gray" @click="switchToBlock({ count: 1 })">
           {{ t('tools.ipv4-subnet-calculator.ui.nextBlock') }}
           <n-icon :component="ArrowRight" />
         </button>
@@ -416,8 +418,8 @@ const rangeBar = computed(() => {
             v-for="row in cheatSheet"
             :key="row.cidr"
             type="button"
-            class="cs-card"
-            :class="currentBitmask !== null && String(currentBitmask) === row.cidr.replace('/', '') ? 'cs-card-active' : ''"
+            class="cs-card kt-cut kt-cut-choice"
+            :aria-pressed="currentBitmask !== null && String(currentBitmask) === row.cidr.replace('/', '')"
             @click="onSliderChange(+row.cidr.replace('/', ''))"
           >
             <div class="cs-card-top">
@@ -548,22 +550,11 @@ const rangeBar = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0 14px;
+  padding: 0 15px;
   height: 32px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 6px;
-  color: var(--kt-accent);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s;
-}
-
-.kt-nav-btn:hover {
-  background: rgba(0, 0, 0, 0.50);
-  border-color: rgba(var(--kt-accent-rgb), 0.6);
 }
 }
 
@@ -625,26 +616,14 @@ const rangeBar = computed(() => {
 }
 
 .k-copy {
-  background: transparent !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 4px;
-  color: rgba(var(--kt-accent-rgb), 0.65);
-  cursor: pointer;
-  padding: 2px 5px;
+  padding: 3px 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
   line-height: 1;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-weight: 700;
   flex-shrink: 0;
-}
-
-.k-copy:hover {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: rgba(var(--kt-accent-rgb), 0.7);
-  color: var(--kt-accent);
 }
 
 .k-copy-placeholder {
@@ -742,24 +721,9 @@ const rangeBar = computed(() => {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 6px 10px;
-  background: var(--kt-term-bar-bg);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 6px;
-  cursor: pointer;
+  padding: 7px 11px;
   text-align: left;
-  transition: border-color 0.12s, background 0.12s;
   width: 100%;
-}
-
-.cs-card:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  background: rgba(var(--kt-accent-rgb), 0.08);
-}
-
-.cs-card-active {
-  border-color: var(--kt-accent) !important;
-  background: rgba(var(--kt-accent-rgb), 0.12) !important;
 }
 
 .cs-card-top {
@@ -773,20 +737,17 @@ const rangeBar = computed(() => {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.95rem;
   font-weight: 700;
-  color: var(--kt-accent);
 }
 
 .cs-card-hosts {
   font-size: 0.68rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.55);
   white-space: nowrap;
 }
 
 .cs-card-mask {
   font-size: 0.62rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: rgba(255,255,255,0.5);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

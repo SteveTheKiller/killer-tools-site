@@ -205,8 +205,8 @@ useHead({
         {{ text('pages.setup.otherSystem') }}
       </p>
       <template #others>
-        <a v-if="onLinux" class="kt-search-btn page-other" :href="`${downloadUrl}#windows`" target="_blank" rel="noopener">{{ text('pages.setup.winHeading') }}</a>
-        <RouterLink v-else class="kt-search-btn page-other" :to="{ query: route.query, hash: '#linux' }">
+        <a v-if="onLinux" class="kt-search-btn kt-cut kt-cut-gray page-other" :href="`${downloadUrl}#windows`" target="_blank" rel="noopener">{{ text('pages.setup.winHeading') }}</a>
+        <RouterLink v-else class="kt-search-btn kt-cut kt-cut-gray page-other" :to="{ query: route.query, hash: '#linux' }">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
           {{ setupForLinux[locale] ?? setupForLinux.en }}
         </RouterLink>
@@ -233,7 +233,7 @@ useHead({
             <small v-if="isLikely(item.systems)" class="setup-likely">{{ text('pages.setup.likely') }}</small>
           </label>
         </div>
-        <a class="setup-download kt-search-btn" :href="`${downloadUrl}#${linuxFile.id}`" target="_blank" rel="noopener">
+        <a class="setup-download kt-search-btn kt-cut kt-cut-main" :href="`${downloadUrl}#${linuxFile.id}`" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
           <span>{{ t('pages.mcp.setup.get') }}</span>
         </a>
@@ -280,7 +280,7 @@ useHead({
 </template>
 
 <style scoped>
-/* As wide as the apps' sites. The text is the About page's, and the panel, its headings and the outlined
+/* As wide as the apps' sites. The text is the About page's, and the panel, its headings and the
    buttons are the site's own (kt-terminal.css). */
 .setup-page { width: min(100%, 1124px); margin: 0 auto; padding-bottom: 24px; font: 13px/1.65 monospace; color: rgba(255, 255, 255, .85); }
 html:not(.dark) .setup-page { color: rgba(0, 0, 0, .75); }
@@ -303,8 +303,8 @@ html:not(.dark) h1 .on-light { display: inline; }
   .setup-top { --words-flex: 0 1 430px; --columns-gap: 72px; --columns-align: center; --button-width: none; }
 }
 .kt-search-btn svg { flex: none; width: 1.3em; height: 1.3em; fill: currentColor; }
-/* The site's outlined button is made for one short word. Here it is as wide as its text. */
-.setup-two .kt-search-btn { width: fit-content; max-width: 100%; margin-bottom: 8px; text-decoration: none; }
+/* The site's button is made for one short word. Here it is as wide as its text. */
+.setup-two .kt-search-btn { width: fit-content; max-width: 100%; margin-bottom: 8px; }
 
 .setup-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 18px 24px 22px; font-family: inherit; }
 .setup-two > section { min-width: 0; scroll-margin-top: 12px; }

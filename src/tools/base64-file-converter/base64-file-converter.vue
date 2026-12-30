@@ -122,7 +122,7 @@ function onDrop(e: DragEvent) {
 
         <div class="bf-actions">
           <button
-            class="bf-btn"
+            class="bf-btn kt-cut kt-cut-gray"
             :disabled="base64Input === '' || !b64IsValid"
             @click="previewImage()"
           >
@@ -131,7 +131,7 @@ function onDrop(e: DragEvent) {
           </button>
           <button
             v-if="canSaveFiles"
-            class="bf-btn bf-btn-accent"
+            class="bf-btn kt-cut kt-cut-main"
             :disabled="base64Input === '' || !b64IsValid"
             @click="downloadFile()"
           >
@@ -182,7 +182,7 @@ function onDrop(e: DragEvent) {
         </div>
 
         <div class="bf-actions">
-          <button class="bf-btn bf-btn-accent" @click="copyFileBase64()">
+          <button class="bf-btn kt-cut kt-cut-main" @click="copyFileBase64()">
             <icon-mdi-check v-if="copiedFile" />
             <icon-mdi-content-copy v-else />
             {{ copiedFile ? t('tools.base64-file-converter.ui.copied') : t('tools.base64-file-converter.ui.copyBase64') }}
@@ -347,21 +347,10 @@ function onDrop(e: DragEvent) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 18px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 5px;
-  color: rgba(255, 255, 255, 0.65);
+  padding: 8px 19px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-
-.bf-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-.bf-btn:not(:disabled):hover { background: rgba(var(--kt-accent-rgb), 0.1); border-color: rgba(var(--kt-accent-rgb), 0.5); color: #fff; }
-.bf-btn-accent { border-color: rgba(var(--kt-accent-rgb), 0.5); color: var(--kt-accent); }
-.bf-btn-accent:not(:disabled):hover { background: rgba(var(--kt-accent-rgb), 0.15); color: var(--kt-accent); }
 
 /* ── Light mode ── */
 html:not(.dark) .bf-label { color: rgba(0, 0, 0, 0.60); }
@@ -398,26 +387,4 @@ html:not(.dark) .bf-dropzone:hover {
 html:not(.dark) .bf-drop-icon { color: rgba(var(--kt-accent-rgb), 0.55); }
 html:not(.dark) .bf-drop-hint { color: rgba(0, 0, 0, 0.50); }
 html:not(.dark) .bf-drop-filename { color: var(--kt-accent); }
-
-html:not(.dark) .bf-btn {
-  background: rgba(0, 0, 0, 0.08);
-  border-color: rgba(0, 0, 0, 0.22);
-  color: rgba(0, 0, 0, 0.70);
-}
-
-html:not(.dark) .bf-btn:not(:disabled):hover {
-  background: rgba(0, 0, 0, 0.14);
-  border-color: rgba(var(--kt-accent-rgb), 0.50);
-  color: rgba(0, 0, 0, 0.90);
-}
-
-html:not(.dark) .bf-btn-accent {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  color: #083d1a;
-}
-
-html:not(.dark) .bf-btn-accent:not(:disabled):hover {
-  background: rgba(var(--kt-accent-rgb), 0.14);
-  color: #052d12;
-}
 </style>

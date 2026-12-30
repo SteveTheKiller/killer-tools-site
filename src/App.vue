@@ -413,12 +413,6 @@ html:not(.dark) .tool-header-link:hover    { color: rgba(0, 0, 0, 0.88) !importa
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
 }
 
-/* ── Titlebar search: solid panel tone so the chrome grain does not show
-   through the translucent button background ── */
-.kt-titlebar-shell .palette-wrap .c-button {
-  background-color: var(--kt-panel, #141414) !important;
-}
-
 /* ── Sidebar: chrome tone + family grain at the app's per-theme opacity.
    Grain layer first, then --kt-chrome-bg: a solid on most themes, a gradient
    on the grunge ones - painted fixed at viewport size so every chrome rail
@@ -491,12 +485,9 @@ html[data-kt-theme='light'] .kts-opt-selected {
 /* ── Global pill button ─────────────────────────────────────────────── */
 .kt-pill-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  border: 1px solid rgba(var(--kt-accent-rgb),0.3);
-  border-radius: 6px;
-  overflow: hidden;
-  flex-shrink: 0;
-  background: rgba(0, 0, 0, 0.35);
+  gap: 6px;
   width: fit-content;
 }
 
@@ -505,56 +496,8 @@ html[data-kt-theme='light'] .kts-opt-selected {
   font-weight: 500;
   line-height: 1.5;
   padding: 5px 14px;
-  border-radius: 0;
-  border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
   white-space: nowrap;
-  transition: background 0.12s, color 0.12s;
   font-family: inherit;
-}
-
-.kt-pill:hover {
-  background: rgba(var(--kt-accent-rgb),0.1);
-  color: var(--kt-accent);
-}
-
-.kt-pill-active {
-  background: rgba(var(--kt-accent-rgb),0.18) !important;
-  color: var(--kt-accent) !important;
-}
-
-.kt-pill:disabled {
-  opacity: 0.35;
-  cursor: default;
-  pointer-events: none;
-}
-
-/* On narrow screens, break connected pill rows into individually-bordered pills */
-@media (max-width: 640px) {
-  .kt-pill-row,
-  html:not(.dark) .kt-pill-row {
-    flex-wrap: wrap;
-    overflow: visible;
-    border: none !important;
-    border-radius: 0;
-    background: transparent !important;
-    box-shadow: none !important;
-    gap: 4px;
-    flex-shrink: 1;
-  }
-
-  .kt-pill-row .kt-pill,
-  html:not(.dark) .kt-pill-row .kt-pill {
-    border: 1px solid rgba(var(--kt-accent-rgb),0.3) !important;
-    border-radius: 5px !important;
-  }
-
-  .kt-pill-row .kt-pill-active,
-  html:not(.dark) .kt-pill-row .kt-pill-active {
-    border-color: var(--kt-accent) !important;
-  }
 }
 
 /* ── Global tags / badges ───────────────────────────────────────────── */
@@ -651,16 +594,11 @@ html[data-kt-theme='light'] .kts-opt-selected {
 
 .kt-alert-close {
   float: right;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  color: inherit;
-  opacity: 0.6;
   font-size: 1rem;
   line-height: 1;
-  padding: 0 0 0 8px;
+  padding: 2px 6px;
+  margin: -2px -6px -2px 2px;
 }
-.kt-alert-close:hover { opacity: 1; }
 
 /* ── Global section label ───────────────────────────────────────────── */
 .kt-section-label {
@@ -800,30 +738,6 @@ html:not(.dark) .cs-toggle:not(.cs-toggle-open) {
   color: #083d1a !important;
 }
 
-/* Category filter pills */
-html:not(.dark) .cat-pill {
-  border-color: rgba(0,0,0,0.2) !important;
-  background: rgba(0,0,0,0.07) !important;
-  color: rgba(0,0,0,0.7) !important;
-}
-html:not(.dark) .cat-pill-active {
-  background: rgba(var(--kt-accent-rgb),0.15) !important;
-  border-color: rgba(var(--kt-accent-rgb),0.6) !important;
-  color: var(--kt-accent) !important;
-}
-
-/* Preset quick-select chips */
-html:not(.dark) .preset-chip {
-  border-color: rgba(0,0,0,0.2) !important;
-  background: rgba(0,0,0,0.07) !important;
-  color: rgba(0,0,0,0.7) !important;
-}
-html:not(.dark) .preset-chip-active {
-  background: rgba(var(--kt-accent-rgb),0.15) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
-}
-
 /* Snippet / example rows */
 html:not(.dark) .snippet-row {
   background: rgba(0,0,0,0.06) !important;
@@ -879,42 +793,8 @@ html:not(.dark) .ps-section-label {
 }
 
 /* ══════════════════════════════════════════════════════════════
-   LIGHT MODE: kt-pill, kt-tag, kt-alert, kt-section-label
+   LIGHT MODE: kt-tag, kt-alert, kt-section-label
    ══════════════════════════════════════════════════════════════ */
-
-html:not(.dark) .kt-pill-row {
-  border-color: rgba(var(--kt-accent-rgb),0.30) !important;
-  background: rgba(0, 0, 0, 0.04) !important;
-}
-
-@media (max-width: 640px) {
-  html:not(.dark) .kt-pill-row {
-    background: transparent !important;
-    border: none !important;
-  }
-}
-html:not(.dark) .kt-pill {
-  border-right-color: rgba(0, 0, 0, 0.12) !important;
-  color: rgba(0, 0, 0, 0.55) !important;
-}
-/* Standalone pill (not in a row): needs its own visible border */
-html:not(.dark) .kt-pill:not(.kt-pill-row .kt-pill) {
-  border: 1px solid rgba(var(--kt-accent-rgb),0.40) !important;
-  border-radius: 5px !important;
-  background: rgba(var(--kt-accent-rgb),0.06) !important;
-}
-html:not(.dark) .kt-pill-active:not(.kt-pill-row .kt-pill-active) {
-  border-color: rgba(var(--kt-accent-rgb),0.65) !important;
-  background: rgba(var(--kt-accent-rgb),0.15) !important;
-}
-html:not(.dark) .kt-pill:hover {
-  background: rgba(var(--kt-accent-rgb),0.10) !important;
-  color: var(--kt-accent) !important;
-}
-html:not(.dark) .kt-pill-active {
-  background: rgba(var(--kt-accent-rgb),0.15) !important;
-  color: var(--kt-accent-2) !important;
-}
 
 html:not(.dark) .kt-tag-default {
   background:   rgba(0, 0, 0, 0.06);
@@ -994,19 +874,10 @@ html:not(.dark) .hsc-name           { color: rgba(0, 0, 0, 0.88) !important; }
 html:not(.dark) .hsc-desc           { color: rgba(0, 0, 0, 0.58) !important; border-top-color: rgba(0,0,0,0.08) !important; }
 
 /* ── Port Protocol Reference ── */
-html:not(.dark) .ppr-seg-btn        { color: rgba(0, 0, 0, 0.55) !important; }
-html:not(.dark) .ppr-seg-btn:hover  { color: rgba(0, 0, 0, 0.80) !important; background: rgba(var(--kt-accent-rgb),0.08) !important; }
 html:not(.dark) .ppr-category       { color: rgba(0, 0, 0, 0.38) !important; }
 html:not(.dark) .ppr-service        { color: rgba(0, 0, 0, 0.88) !important; }
 html:not(.dark) .ppr-desc           { color: rgba(0, 0, 0, 0.58) !important; border-top-color: rgba(0,0,0,0.08) !important; }
 html:not(.dark) .ppr-proto-both     { background: rgba(0,0,0,0.05) !important; color: rgba(0,0,0,0.50) !important; border-color: rgba(0,0,0,0.12) !important; }
-/* Dangerous button stays amber in both modes: override the systemic green btn rule */
-html:not(.dark) .ppr-dangerous-btn              { color: rgba(180, 130, 0, 0.75) !important; border-color: rgba(234, 179, 8, 0.35) !important; }
-html:not(.dark) .ppr-dangerous-btn:hover        { color: #b45309 !important; border-color: rgba(234, 179, 8, 0.55) !important; background: rgba(234, 179, 8, 0.08) !important; }
-html:not(.dark) .ppr-dangerous-btn-active       { color: #b45309 !important; border-color: rgba(234, 179, 8, 0.65) !important; background: rgba(234, 179, 8, 0.14) !important; }
-.ppr-dangerous-btn                              { color: rgba(234, 179, 8, 0.65) !important; border-color: rgba(234, 179, 8, 0.30) !important; }
-.ppr-dangerous-btn:hover                        { color: #ca8a04 !important; border-color: rgba(234, 179, 8, 0.55) !important; background: rgba(234, 179, 8, 0.08) !important; }
-.ppr-dangerous-btn-active                       { color: #ca8a04 !important; border-color: rgba(234, 179, 8, 0.65) !important; background: rgba(234, 179, 8, 0.14) !important; }
 
 /* ── M365 SKU Decoder ── */
 html:not(.dark) .sku-name           { color: rgba(0, 0, 0, 0.88) !important; }
@@ -1019,8 +890,6 @@ html:not(.dark) .ks-info-cmd        { color: var(--kt-accent) !important; }
 html:not(.dark) .ks-info-dl         { color: rgba(0, 0, 0, 0.55) !important; }
 html:not(.dark) .ks-name            { color: rgba(0, 0, 0, 0.88) !important; }
 html:not(.dark) .ks-desc            { color: rgba(0, 0, 0, 0.60) !important; }
-html:not(.dark) .ks-btn-dl          { color: rgba(0, 0, 0, 0.45) !important; }
-html:not(.dark) .ks-btn-dl:hover    { background: rgba(0,0,0,0.06) !important; color: rgba(0,0,0,0.70) !important; }
 
 /* ── c-input-text (NaiveUI wrapper): global light mode fix ── */
 html:not(.dark) .c-input-text .input-wrapper         { background-color: #f2f2f2 !important; border-color: rgba(0, 0, 0, 0.20) !important; box-shadow: none !important; }
@@ -1083,12 +952,6 @@ html:not(.dark) .kapp-version   { background: #d0d0d0 !important; border-color: 
 html:not(.dark) .kapp-gh-link   { background: #d8d8d8 !important; color: rgba(0, 0, 0, 0.75) !important; }
 
 /* ── Email Record Generator ── */
-html:not(.dark) .erg-tab         { background: rgba(0, 0, 0, 0.08) !important; border-color: rgba(0, 0, 0, 0.18) !important; color: rgba(0, 0, 0, 0.45) !important; }
-html:not(.dark) .erg-tab:hover   { background: rgba(0, 0, 0, 0.12) !important; border-color: rgba(var(--kt-accent-rgb),0.40) !important; color: rgba(0, 0, 0, 0.70) !important; }
-html:not(.dark) .erg-tab-active  { background: rgba(var(--kt-accent-rgb),0.18) !important; border-color: rgba(var(--kt-accent-rgb),0.65) !important; }
-html:not(.dark) .erg-pill        { border-color: rgba(var(--kt-accent-rgb),0.20) !important; background: rgba(var(--kt-accent-rgb),0.04) !important; }
-html:not(.dark) .erg-pill:hover  { color: var(--kt-accent) !important; border-color: rgba(var(--kt-accent-rgb),0.45) !important; background: rgba(var(--kt-accent-rgb),0.10) !important; }
-html:not(.dark) .erg-pill-active { background: rgba(var(--kt-accent-rgb),0.16) !important; border-color: rgba(var(--kt-accent-rgb),0.55) !important; }
 /* Record output text: should be dark green, not gray */
 html:not(.dark) .erg-record-text  { color: var(--kt-accent) !important; }
 html:not(.dark) .erg-record-label { color: rgba(var(--kt-accent-rgb),0.65) !important; }
@@ -1339,27 +1202,8 @@ html.dark .n-input .n-base-icon { color: rgba(255, 255, 255, 0.45) !important; }
 .c-card .truncat { transition: color 0.18s ease; }
 html.dark .c-card:hover .truncat { color: var(--kt-accent) !important; }
 
-/* --- dark mode: cards take the theme panel tone (was hardcoded #252525,
-   fighting the naive Card override from themes.ts) --- */
-html.dark .n-card,
-html.dark .c-card { background-color: var(--kt-modal, #141414) !important; }
-
-/* --- Home tool cards: landing info-card hover (lift + shadow + grain) --- */
-.grid-wrapper .c-card {
-  background-image: var(--kt-grain-img, url('/grain-a12.png')) !important;
-  background-repeat: repeat !important;
-  background-size: 256px 256px !important;
-  transition: transform 0.12s, box-shadow 0.12s, border-color 0.5s !important;
-}
-
-.grid-wrapper a:hover .c-card {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
-}
-
-html:not(.dark) .grid-wrapper a:hover .c-card {
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
-}
+/* --- cards take the theme's panel tone --- */
+html[data-kt-theme] :is(.n-card, .c-card) { background-color: var(--kt-modal, #141414) !important; }
 
 html.dark .n-layout-sider {
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000)) !important;

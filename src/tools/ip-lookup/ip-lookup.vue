@@ -122,10 +122,10 @@ const notes = computed(() => {
         :aria-invalid="error === 'invalid'"
         data-test-id="ip-address"
       >
-      <button type="submit" class="ip-button" :disabled="loading || !address.trim()">
+      <button type="submit" class="ip-button kt-cut kt-cut-main" :disabled="loading || !address.trim()">
         {{ label('lookUp') }}
       </button>
-      <button type="button" class="ip-button" :disabled="loading" data-test-id="ip-own" @click="showOwn">
+      <button type="button" class="ip-button kt-cut kt-cut-gray" :disabled="loading" data-test-id="ip-own" @click="showOwn">
         {{ label('showOwn') }}
       </button>
     </form>
@@ -193,25 +193,10 @@ const notes = computed(() => {
 .ip-button {
   height: 34px;
   min-width: 110px;
-  padding: 0 12px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.45);
-  border-radius: 5px;
+  padding: 0 13px;
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--kt-accent);
-  cursor: pointer;
-  transition: border-color 0.15s;
-}
-
-.ip-button:hover:not(:disabled) {
-  border-color: var(--kt-accent);
-}
-
-.ip-button:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
 }
 
 .ip-card {

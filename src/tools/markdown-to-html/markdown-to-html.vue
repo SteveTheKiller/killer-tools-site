@@ -55,7 +55,7 @@ async function copyToClipboard(text: string) {
           <div class="text-xs opacity-60">
             {{ t('tools.markdown-to-html.ui.outputLabel') }}
           </div>
-          <button type="button" class="kt-pill" @click="copyToClipboard(outputHtml)">
+          <button type="button" class="kt-pill kt-cut kt-cut-gray" @click="copyToClipboard(outputHtml)">
             <span class="i-carbon-copy mr-1 inline-block h-3 w-3" />
             {{ t('tools.markdown-to-html.ui.copyHtmlButton') }}
           </button>
@@ -75,7 +75,7 @@ async function copyToClipboard(text: string) {
     <div class="kt-divider" />
 
     <div class="mt-4 flex justify-center">
-      <button type="button" class="kt-pill kt-pill-active" @click="printHtml">
+      <button type="button" class="kt-pill kt-cut kt-cut-main" @click="printHtml">
         {{ t('tools.markdown-to-html.ui.printAsPdfButton') }}
       </button>
     </div>

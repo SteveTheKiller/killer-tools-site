@@ -23,8 +23,8 @@ const showResults = computed(() => !_.isUndefined(leftJson.value) && !_.isUndefi
     <div mb-3 flex justify-center>
       <button
         type="button"
-        class="kt-pill"
-        :class="{ 'kt-pill-active': onlyShowDifferences }"
+        class="kt-pill kt-cut kt-cut-choice"
+        :aria-pressed="onlyShowDifferences"
         @click="onlyShowDifferences = !onlyShowDifferences"
       >
         {{ t('tools.json-diff.ui.onlyShowDifferences') }}

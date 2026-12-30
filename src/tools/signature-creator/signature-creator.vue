@@ -285,8 +285,8 @@ onUnmounted(() => {
                   v-for="w in [1, 2, 3, 5, 8]"
                   :key="w"
                   type="button"
-                  class="sig-pill"
-                  :class="{ 'sig-pill-active': strokeWidth === w }"
+                  class="sig-pill kt-cut kt-cut-choice"
+                  :aria-pressed="strokeWidth === w"
                   @click="strokeWidth = w"
                 >
                   {{ w }}px
@@ -297,10 +297,10 @@ onUnmounted(() => {
                 {{ t('tools.signature-creator.ui.actionsLabel') }}
               </div>
               <div class="sig-pill-row">
-                <button type="button" class="sig-pill" @click="undoPad">
+                <button type="button" class="sig-pill kt-cut kt-cut-gray" @click="undoPad">
                   {{ t('tools.signature-creator.ui.undoButton') }}
                 </button>
-                <button type="button" class="sig-pill" @click="clearPad">
+                <button type="button" class="sig-pill kt-cut kt-cut-gray" @click="clearPad">
                   {{ t('tools.signature-creator.ui.clearButton') }}
                 </button>
               </div>
@@ -308,7 +308,7 @@ onUnmounted(() => {
               <button
                 v-if="canSaveFiles"
                 type="button"
-                class="sig-pill sig-pill-active sig-download-btn"
+                class="sig-download-btn kt-cut kt-cut-main"
                 :disabled="isEmpty"
                 @click="downloadSignature"
               >
@@ -352,14 +352,14 @@ onUnmounted(() => {
                 </div>
 
                 <div class="sig-pill-row" style="margin-top: 10px;">
-                  <button type="button" class="sig-pill" @click="resetUpload">
+                  <button type="button" class="sig-pill kt-cut kt-cut-gray" @click="resetUpload">
                     {{ t('tools.signature-creator.ui.removeButton') }}
                   </button>
                 </div>
 
                 <button
                   type="button"
-                  class="sig-pill sig-pill-active sig-download-btn"
+                  class="sig-download-btn kt-cut kt-cut-main"
                   style="margin-top: 12px;"
                   :disabled="processing"
                   @click="runRemoveBackground"
@@ -377,7 +377,7 @@ onUnmounted(() => {
                   </div>
                   <button
                     type="button"
-                    class="sig-pill sig-pill-active sig-download-btn"
+                    class="sig-download-btn kt-cut kt-cut-main"
                     @click="downloadResult"
                   >
                     {{ t('tools.signature-creator.ui.downloadNoBgPng') }}
@@ -586,39 +586,18 @@ html:not(.dark) .sig-tab-active {
   font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.5;
-  padding: 3px 11px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
+  padding: 4px 12px;
   white-space: nowrap;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: inherit;
-}
-
-.sig-pill:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
-  color: var(--kt-accent);
-}
-
-.sig-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.18) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
-}
-
-.sig-pill:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
 }
 
 .sig-download-btn {
   width: 100%;
-  border-radius: 6px !important;
-  padding: 7px 16px !important;
-  font-size: 0.82rem !important;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.5;
   margin-top: 14px;
   text-align: center;
 }

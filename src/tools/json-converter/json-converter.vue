@@ -45,10 +45,10 @@ function copyOutput() {
     <div mb-4 flex items-center gap-3>
       <span class="text-sm op-60">{{ t('tools.json-converter.ui.convertTo') }}</span>
       <div class="kt-pill-row">
-        <button type="button" class="kt-pill" :class="{ 'kt-pill-active': outputFormat === 'yaml' }" @click="outputFormat = 'yaml'">
+        <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="outputFormat === 'yaml'" @click="outputFormat = 'yaml'">
           YAML
         </button>
-        <button type="button" class="kt-pill" :class="{ 'kt-pill-active': outputFormat === 'toml' }" @click="outputFormat = 'toml'">
+        <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="outputFormat === 'toml'" @click="outputFormat = 'toml'">
           TOML
         </button>
       </div>
@@ -81,6 +81,7 @@ function copyOutput() {
             circle
             variant="text"
             style="width: 24px; height: 24px;"
+            :aria-label="t('components.textareaCopyable.copy')"
             @click="copyOutput"
           >
             <n-icon size="14" :component="copied ? Check : Copy" />

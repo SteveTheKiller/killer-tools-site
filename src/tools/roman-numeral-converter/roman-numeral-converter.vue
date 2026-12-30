@@ -76,7 +76,7 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
           <ErrorText v-if="arabic && !arabicValid">
             {{ t('tools.roman-numeral-converter.ui.arabicRangeError', { min: MIN_ARABIC_TO_ROMAN, max: MAX_ARABIC_TO_ROMAN.toLocaleString() }) }}
           </ErrorText>
-          <button class="rn-copy-btn" :disabled="!arabicValid" @click="copyArabic()">
+          <button class="rn-copy-btn kt-cut kt-cut-gray" :disabled="!arabicValid" @click="copyArabic()">
             <span v-if="copiedArabic">✓ {{ t('tools.roman-numeral-converter.ui.copied') }}</span>
             <template v-else>
               <icon-mdi-content-copy />
@@ -104,7 +104,7 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
           <ErrorText v-if="roman && !romanValid">
             {{ t('tools.roman-numeral-converter.ui.invalidRoman') }}
           </ErrorText>
-          <button class="rn-copy-btn" :disabled="!romanValid" @click="copyRoman()">
+          <button class="rn-copy-btn kt-cut kt-cut-gray" :disabled="!romanValid" @click="copyRoman()">
             <span v-if="copiedRoman">✓ {{ t('tools.roman-numeral-converter.ui.copied') }}</span>
             <template v-else>
               <icon-mdi-content-copy />
@@ -220,26 +220,9 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
   align-items: center;
   gap: 5px;
   align-self: flex-start;
-  padding: 5px 12px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 6px 13px;
   font-size: 0.75rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.rn-copy-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.18);
-  border-color: var(--kt-accent);
-  color: var(--kt-accent);
-}
-
-.rn-copy-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
 }
 
 /* ── Light mode ── */
@@ -257,14 +240,4 @@ html:not(.dark) .rn-input {
 }
 
 html:not(.dark) .rn-input::placeholder { color: rgba(0, 0, 0, 0.25); }
-
-html:not(.dark) .rn-copy-btn {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  border-color: rgba(var(--kt-accent-rgb), 0.30);
-  color: var(--kt-accent);
-}
-
-html:not(.dark) .rn-copy-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb), 0.15);
-}
 </style>

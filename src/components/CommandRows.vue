@@ -27,7 +27,7 @@ function copyCommand(command: string, label: string) {
         <code dir="ltr"><span v-for="line in linesOf(row.command)" :key="line.join('')"><template v-for="(part, at) in line" :key="at"><b>{{ part }}</b><wbr></template></span></code>
         <span class="command-text">{{ row.text }}</span>
         <c-tooltip v-if="row.name" class="command-tip" :tooltip="copyLabel ?? t('pages.mcp.actions.copyCommand')">
-          <button type="button" class="command-copy" :aria-label="`${copyLabel ?? t('pages.mcp.actions.copyCommand')}: ${row.command}`" @click="copyCommand(row.copy ?? row.command, row.name)">
+          <button type="button" class="command-copy kt-cut kt-cut-bare kt-cut-inside" :aria-label="`${copyLabel ?? t('pages.mcp.actions.copyCommand')}: ${row.command}`" @click="copyCommand(row.copy ?? row.command, row.name)">
             <icon-mdi-content-copy aria-hidden="true" />
           </button>
         </c-tooltip>
@@ -50,9 +50,7 @@ code b { font-weight: inherit; white-space: nowrap; }
 .command-text { padding: 4px 12px; color: rgba(255, 255, 255, .85); font-variant-ligatures: no-contextual; }
 html:not(.dark) .command-text { color: rgba(0, 0, 0, .82); }
 .command-text:empty { padding: 0; }
-.command-copy { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 4px; background: transparent; color: var(--kt-rail-text, #9a9a9a); font-size: 15px; cursor: pointer; }
-.command-copy:hover, .command-copy:focus-visible { color: var(--kt-accent); }
-.command-copy:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: -2px; }
+.command-copy { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; font-size: 15px; }
 :global(html[data-kt-theme='black'] .command-table) { background: #000; }
 /* On a phone, what a command is for stands under it. */
 @media (max-width: 720px) {

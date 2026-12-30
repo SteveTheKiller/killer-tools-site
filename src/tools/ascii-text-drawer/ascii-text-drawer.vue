@@ -215,11 +215,11 @@ function onSearchKeydown(e: KeyboardEvent) {
           <div class="aa-field">
             <span class="aa-label">{{ t('tools.ascii-text-drawer.ui.width') }}</span>
             <div class="aa-stepper">
-              <button class="aa-step-btn" :disabled="width <= 0" @click="width = Math.max(0, width - 5)">
+              <button class="aa-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="width <= 0" @click="width = Math.max(0, width - 5)">
                 −
               </button>
               <input v-model.number="width" class="aa-step-input" type="number" min="0" max="10000">
-              <button class="aa-step-btn" @click="width = Math.min(10000, width + 5)">
+              <button class="aa-step-btn kt-cut kt-cut-bare kt-cut-inside" @click="width = Math.min(10000, width + 5)">
                 +
               </button>
             </div>
@@ -255,7 +255,7 @@ function onSearchKeydown(e: KeyboardEvent) {
       <div v-else class="aa-output-wrap kt-terminal">
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.ascii-text-drawer.ui.output') }}</span>
-          <button class="aa-copy-btn" @click="copy()">
+          <button class="aa-copy-btn kt-cut kt-cut-gray" @click="copy()">
             <icon-mdi-check v-if="copied" />
             <icon-mdi-content-copy v-else />
             {{ copied ? t('tools.ascii-text-drawer.ui.copied') : t('tools.ascii-text-drawer.ui.copy') }}
@@ -485,22 +485,12 @@ function onSearchKeydown(e: KeyboardEvent) {
 .aa-step-btn {
   width: 32px;
   height: 32px;
-  background: transparent;
-  border: none;
-  border-right: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  color: var(--kt-accent);
   font-size: 1.1rem;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
   flex-shrink: 0;
 }
-
-.aa-step-btn:last-child { border-right: none; border-left: 1px solid rgba(var(--kt-accent-rgb), 0.12); }
-.aa-step-btn:hover:not(:disabled) { background: rgba(var(--kt-accent-rgb), 0.1); }
-.aa-step-btn:disabled { opacity: 0.3; cursor: default; }
 
 .aa-step-input {
   width: 56px;
@@ -578,26 +568,11 @@ function onSearchKeydown(e: KeyboardEvent) {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 3px 9px;
   font-size: 0.67rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.aa-copy-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.18);
-  border-color: var(--kt-accent);
-  color: var(--kt-accent);
 }
 
 /* ── Light mode ── */
-html:not(.dark) .aa-copy-btn { background: rgba(var(--kt-accent-rgb), 0.08); border-color: rgba(var(--kt-accent-rgb), 0.30); color: var(--kt-accent); }
-html:not(.dark) .aa-copy-btn:hover { background: rgba(var(--kt-accent-rgb), 0.15); border-color: var(--kt-accent); color: #083d1a; }
-
 html:not(.dark) .aa-pre { color: rgba(0, 0, 0, 0.82); }
 </style>

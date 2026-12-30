@@ -33,10 +33,10 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
         <div class="b6-pill-row">
           <span class="b6-label">{{ t('tools.base64-string-converter.ui.encodingLabel') }}</span>
           <div class="b6-pills">
-            <button type="button" class="b6-pill" :class="{ 'b6-pill-active': !encodeUrlSafe }" @click="encodeUrlSafe = false">
+            <button type="button" class="b6-pill kt-cut kt-cut-choice" :aria-pressed="!encodeUrlSafe" @click="encodeUrlSafe = false">
               {{ t('tools.base64-string-converter.ui.standard') }}
             </button>
-            <button type="button" class="b6-pill" :class="{ 'b6-pill-active': encodeUrlSafe }" @click="encodeUrlSafe = true">
+            <button type="button" class="b6-pill kt-cut kt-cut-choice" :aria-pressed="!!encodeUrlSafe" @click="encodeUrlSafe = true">
               {{ t('tools.base64-string-converter.ui.urlSafe') }}
             </button>
           </div>
@@ -66,7 +66,7 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
         </div>
 
         <div class="b6-actions">
-          <button class="b6-btn b6-btn-accent" @click="copyTextBase64()">
+          <button class="b6-btn kt-cut kt-cut-main" @click="copyTextBase64()">
             <icon-mdi-check v-if="copiedEncode" />
             <icon-mdi-content-copy v-else />
             {{ copiedEncode ? t('tools.base64-string-converter.ui.copied') : t('tools.base64-string-converter.ui.copyBase64') }}
@@ -84,10 +84,10 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
         <div class="b6-pill-row">
           <span class="b6-label">{{ t('tools.base64-string-converter.ui.encodingLabel') }}</span>
           <div class="b6-pills">
-            <button type="button" class="b6-pill" :class="{ 'b6-pill-active': !decodeUrlSafe }" @click="decodeUrlSafe = false">
+            <button type="button" class="b6-pill kt-cut kt-cut-choice" :aria-pressed="!decodeUrlSafe" @click="decodeUrlSafe = false">
               {{ t('tools.base64-string-converter.ui.standard') }}
             </button>
-            <button type="button" class="b6-pill" :class="{ 'b6-pill-active': decodeUrlSafe }" @click="decodeUrlSafe = true">
+            <button type="button" class="b6-pill kt-cut kt-cut-choice" :aria-pressed="!!decodeUrlSafe" @click="decodeUrlSafe = true">
               {{ t('tools.base64-string-converter.ui.urlSafe') }}
             </button>
           </div>
@@ -121,7 +121,7 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
         </div>
 
         <div class="b6-actions">
-          <button class="b6-btn b6-btn-accent" @click="copyText()">
+          <button class="b6-btn kt-cut kt-cut-main" @click="copyText()">
             <icon-mdi-check v-if="copiedDecode" />
             <icon-mdi-content-copy v-else />
             {{ copiedDecode ? t('tools.base64-string-converter.ui.copied') : t('tools.base64-string-converter.ui.copyDecodedString') }}
@@ -187,27 +187,14 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
 
 .b6-pills {
   display: flex;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  overflow: hidden;
+  gap: 6px;
 }
 
 .b6-pill {
   padding: 5px 14px;
-  background: transparent;
-  border: none;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s;
-  border-right: 1px solid rgba(var(--kt-accent-rgb), 0.15);
 }
-
-.b6-pill:last-child { border-right: none; }
-.b6-pill:hover:not(.b6-pill-active) { background: rgba(var(--kt-accent-rgb), 0.07); color: rgba(255, 255, 255, 0.65); }
-.b6-pill-active { background: rgba(var(--kt-accent-rgb), 0.15); color: var(--kt-accent); }
 
 .b6-textarea {
   background: #121212;
@@ -241,43 +228,13 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 18px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 5px;
-  color: rgba(255, 255, 255, 0.65);
+  padding: 8px 19px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
-
-.b6-btn:hover { background: rgba(var(--kt-accent-rgb), 0.1); border-color: rgba(var(--kt-accent-rgb), 0.5); color: #fff; }
-.b6-btn-accent { border-color: rgba(var(--kt-accent-rgb), 0.5); color: var(--kt-accent); }
-.b6-btn-accent:hover { background: rgba(var(--kt-accent-rgb), 0.15); color: var(--kt-accent); }
 
 /* ── Light mode ── */
 html:not(.dark) .b6-label { color: rgba(0, 0, 0, 0.60); }
-
-html:not(.dark) .b6-pills {
-  background: #f0f0f0;
-  border-color: rgba(0, 0, 0, 0.20);
-}
-
-html:not(.dark) .b6-pill {
-  color: rgba(0, 0, 0, 0.50);
-  border-right-color: rgba(0, 0, 0, 0.12);
-}
-
-html:not(.dark) .b6-pill:hover:not(.b6-pill-active) {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  color: rgba(0, 0, 0, 0.75);
-}
-
-html:not(.dark) .b6-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.18);
-  color: var(--kt-accent);
-}
 
 html:not(.dark) .b6-textarea {
   background: #f0f0f0;
@@ -288,26 +245,4 @@ html:not(.dark) .b6-textarea {
 html:not(.dark) .b6-textarea::placeholder { color: rgba(0, 0, 0, 0.32); }
 html:not(.dark) .b6-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 html:not(.dark) .b6-textarea-output { color: var(--kt-accent); }
-
-html:not(.dark) .b6-btn {
-  background: rgba(0, 0, 0, 0.08);
-  border-color: rgba(0, 0, 0, 0.22);
-  color: rgba(0, 0, 0, 0.70);
-}
-
-html:not(.dark) .b6-btn:hover {
-  background: rgba(0, 0, 0, 0.14);
-  border-color: rgba(var(--kt-accent-rgb), 0.50);
-  color: rgba(0, 0, 0, 0.90);
-}
-
-html:not(.dark) .b6-btn-accent {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  color: #083d1a;
-}
-
-html:not(.dark) .b6-btn-accent:hover {
-  background: rgba(var(--kt-accent-rgb), 0.14);
-  color: #052d12;
-}
 </style>

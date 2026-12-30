@@ -281,7 +281,7 @@ function startDrag(e: PointerEvent) {
             :aria-pressed="effectiveAccent === name"
             @click="styleStore.setAccent(name)"
           />
-          <button class="acc-popup-close" :aria-label="t('components.themeDots.closeAccentPicker')" @click="popupOpen = false">
+          <button class="acc-popup-close kt-cut kt-cut-bare kt-cut-icon" :aria-label="t('components.themeDots.closeAccentPicker')" @click="popupOpen = false">
             ×
           </button>
         </div>
@@ -532,23 +532,13 @@ html:not(.dark) .tgrp-sep {
 }
 
 .acc-popup-close {
-  background: transparent;
-  border: none;
-  color: rgba(255, 255, 255, 0.4);
   font-size: 1rem;
   line-height: 1;
-  cursor: pointer;
-  padding: 2px 4px;
-  transition: color 0.12s;
-
-  &:hover {
-    color: var(--kt-accent);
-  }
+  padding: 2px 6px;
 }
 
 html:not(.dark) .acc-popup-grip { color: rgba(0, 0, 0, 0.35); }
 html:not(.dark) .acc-popup-label { color: rgba(0, 0, 0, 0.65); }
-html:not(.dark) .acc-popup-close { color: rgba(0, 0, 0, 0.4); }
 
 .acc-popup-fade-enter-active,
 .acc-popup-fade-leave-active {

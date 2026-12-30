@@ -127,16 +127,16 @@ const dmarcRecord = computed(() => buildDmarcRecord({
     <div class="kt-pill-row erg-tabs">
       <button
         type="button"
-        class="kt-pill"
-        :class="{ 'kt-pill-active': activeTab === 'spf' }"
+        class="kt-pill kt-cut kt-cut-choice"
+        :aria-pressed="activeTab === 'spf'"
         @click="activeTab = 'spf'"
       >
         SPF
       </button>
       <button
         type="button"
-        class="kt-pill"
-        :class="{ 'kt-pill-active': activeTab === 'dmarc' }"
+        class="kt-pill kt-cut kt-cut-choice"
+        :aria-pressed="activeTab === 'dmarc'"
         @click="activeTab = 'dmarc'"
       >
         DMARC
@@ -172,8 +172,8 @@ const dmarcRecord = computed(() => buildDmarcRecord({
           v-for="opt in spfProviderOptions"
           :key="opt.value"
           type="button"
-          class="erg-pill"
-          :class="{ 'erg-pill-active': spfProviders.includes(opt.value) }"
+          class="erg-pill kt-cut kt-cut-choice"
+          :aria-pressed="spfProviders.includes(opt.value)"
           @click="toggleProvider(opt.value)"
         >
           {{ opt.label }}
@@ -345,8 +345,8 @@ const dmarcRecord = computed(() => buildDmarcRecord({
           v-for="opt in dmarcAlignmentOptions"
           :key="opt.value"
           type="button"
-          class="erg-pill"
-          :class="{ 'erg-pill-active': dmarcAdkim === opt.value }"
+          class="erg-pill kt-cut kt-cut-choice"
+          :aria-pressed="dmarcAdkim === opt.value"
           @click="dmarcAdkim = opt.value"
         >
           {{ opt.label }}
@@ -362,8 +362,8 @@ const dmarcRecord = computed(() => buildDmarcRecord({
           v-for="opt in dmarcAlignmentOptions"
           :key="opt.value"
           type="button"
-          class="erg-pill"
-          :class="{ 'erg-pill-active': dmarcAspf === opt.value }"
+          class="erg-pill kt-cut kt-cut-choice"
+          :aria-pressed="dmarcAspf === opt.value"
           @click="dmarcAspf = opt.value"
         >
           {{ opt.label }}
@@ -484,7 +484,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
 .erg-pill-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 5px;
+  gap: 9px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--kt-term-bar-border);
 }
@@ -506,28 +506,10 @@ const dmarcRecord = computed(() => buildDmarcRecord({
 .erg-pill {
   font-size: 0.72rem;
   font-weight: 500;
-  padding: 5px 11px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
+  padding: 6px 12px;
   white-space: nowrap;
   text-align: center;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
-.erg-pill:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
-  color: var(--kt-accent);
-}
-
-.erg-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.18) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
 }
 
 /* ── Input areas ── */
@@ -710,22 +692,6 @@ html:not(.dark) .erg-section-header {
 html:not(.dark) .erg-record-label { color: rgba(var(--kt-accent-rgb), 0.60) !important; }
 html:not(.dark) .erg-copy-hint    { color: rgba(var(--kt-accent-rgb), 0.50) !important; }
 html:not(.dark) .erg-record-text  { color: var(--kt-accent) !important; }
-
-html:not(.dark) .erg-pill {
-  background: rgba(0, 0, 0, 0.04) !important;
-  border-color: rgba(0, 0, 0, 0.12) !important;
-  color: rgba(0, 0, 0, 0.55) !important;
-}
-html:not(.dark) .erg-pill:hover {
-  background: rgba(var(--kt-accent-rgb), 0.08) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.40) !important;
-  color: var(--kt-accent) !important;
-}
-html:not(.dark) .erg-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.12) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
-}
 
 html:not(.dark) .erg-input { color: rgba(0, 0, 0, 0.80) !important; }
 html:not(.dark) .erg-input::placeholder { color: rgba(0, 0, 0, 0.25) !important; }

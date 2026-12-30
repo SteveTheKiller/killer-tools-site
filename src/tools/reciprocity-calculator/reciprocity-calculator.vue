@@ -173,8 +173,7 @@ async function copy(val: string) {
                 {{ result.adjusted.toFixed(1) }}s &nbsp;|&nbsp; +{{ result.stops.toFixed(2) }} stops
               </div>
               <button
-                class="rc-copy-btn"
-                :class="{ 'rc-copy-done': copied }"
+                class="rc-copy-btn kt-cut kt-cut-gray"
                 @click="copy(result.adjusted.toFixed(1))"
               >
                 <span v-if="copied">{{ t('tools.reciprocity-calculator.ui.copyDone') }}</span>
@@ -413,25 +412,9 @@ async function copy(val: string) {
 
 .rc-copy-btn {
   margin-left: auto;
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 4px;
-  padding: 4px 10px;
+  padding: 5px 11px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.72rem;
-  color: rgba(var(--kt-accent-rgb), 0.55);
-  cursor: pointer;
-  transition: border-color 0.12s, color 0.12s;
-}
-
-.rc-copy-btn:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  color: rgba(var(--kt-accent-rgb), 0.9);
-}
-
-.rc-copy-done {
-  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
-  color: rgba(var(--kt-accent-rgb), 0.9) !important;
 }
 
 .rc-no-failure {
@@ -518,17 +501,6 @@ html:not(.dark) .rc-num:focus { border-color: rgba(var(--kt-accent-rgb), 0.5); }
 html:not(.dark) .rc-result-time { color: var(--kt-accent); }
 html:not(.dark) .rc-result-empty { color: rgba(0, 0, 0, 0.15) !important; }
 html:not(.dark) .rc-result-sub { color: rgba(var(--kt-accent-rgb), 0.55); }
-
-html:not(.dark) .rc-copy-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.25);
-  color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
-html:not(.dark) .rc-copy-btn:hover,
-html:not(.dark) .rc-copy-done {
-  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
-  color: rgba(var(--kt-accent-rgb), 0.9) !important;
-}
 
 html:not(.dark) .rc-no-failure { color: var(--kt-accent); }
 

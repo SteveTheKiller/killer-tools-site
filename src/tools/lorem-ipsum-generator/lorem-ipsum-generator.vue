@@ -102,16 +102,16 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
       <div class="li-toggle-group">
         <button
           type="button"
-          class="li-toggle"
-          :class="{ 'li-toggle-on': startWithLoremIpsum }"
+          class="li-toggle kt-cut kt-cut-choice"
+          :aria-pressed="!!startWithLoremIpsum"
           @click="startWithLoremIpsum = !startWithLoremIpsum"
         >
           {{ t('tools.lorem-ipsum-generator.ui.startWithLoremIpsum') }}
         </button>
         <button
           type="button"
-          class="li-toggle"
-          :class="{ 'li-toggle-on': asHTML }"
+          class="li-toggle kt-cut kt-cut-choice"
+          :aria-pressed="!!asHTML"
           @click="asHTML = !asHTML"
         >
           {{ t('tools.lorem-ipsum-generator.ui.asHtml') }}
@@ -132,11 +132,11 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
       <textarea class="li-output" :value="loremIpsumText" readonly />
     </div>
     <div class="li-actions">
-      <button type="button" class="li-btn li-btn-primary" @click="copy()">
+      <button type="button" class="li-btn kt-cut kt-cut-main" @click="copy()">
         <icon-mdi-content-copy />
         {{ t('tools.lorem-ipsum-generator.ui.copy') }}
       </button>
-      <button type="button" class="li-btn" @click="refreshLoremIpsum()">
+      <button type="button" class="li-btn kt-cut kt-cut-gray" @click="refreshLoremIpsum()">
         <icon-mdi-refresh />
         {{ t('tools.lorem-ipsum-generator.ui.refresh') }}
       </button>
@@ -294,22 +294,10 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
 
 /* ── Toggle pill ── */
 .li-toggle {
-  padding: 3px 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: transparent !important;
-  color: rgba(255, 255, 255, 0.3);
+  padding: 4px 15px;
   font-size: 0.72rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: all 0.15s;
   letter-spacing: 0.04em;
-}
-
-.li-toggle-on {
-  border-color: var(--kt-accent);
-  background: rgba(var(--kt-accent-rgb), 0.15);
-  color: var(--kt-accent);
 }
 
 .li-toggle-group {
@@ -350,6 +338,7 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
 }
 
 .li-output {
+  display: block;
   width: 100%;
   min-height: 260px;
   background: transparent;
@@ -374,38 +363,15 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 14px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: rgba(0, 0, 0, 0.35) !important;
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 6px 15px;
   font-size: 0.78rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.li-btn:hover {
-  background: rgba(10, 10, 12, 0.95) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.65);
-  color: var(--kt-accent);
-}
-
-.li-btn-primary {
-  background: rgba(0, 0, 0, 0.35) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: var(--kt-accent);
-}
-
-.li-btn-primary:hover {
-  background: rgba(10, 10, 12, 0.95) !important;
-  border-color: var(--kt-accent);
 }
 
 /* ── Light mode ── */
 html:not(.dark) .li-controls {
-  background: rgba(255, 255, 255, 0.70) !important;
-  border-color: rgba(0, 0, 0, 0.10);
+  background: var(--kt-modal);
+  border-color: rgba(0, 0, 0, 0.25);
 }
 html:not(.dark) .li-label    { color: rgba(0, 0, 0, 0.70); }
 html:not(.dark) .li-val      { color: var(--kt-accent); }
@@ -434,29 +400,8 @@ html:not(.dark) .li-slider {
 html:not(.dark) .li-slider::-webkit-slider-thumb { background: var(--kt-accent); border-color: #fff; box-shadow: 0 0 0 3px rgba(var(--kt-accent-rgb),0.25); }
 html:not(.dark) .li-slider::-moz-range-thumb     { background: var(--kt-accent); border-color: #fff; }
 
-html:not(.dark) .li-toggle {
-  border-color: rgba(0, 0, 0, 0.15);
-  color: rgba(0, 0, 0, 0.50);
-}
-html:not(.dark) .li-toggle-on {
-  border-color: var(--kt-accent) !important;
-  background: rgba(var(--kt-accent-rgb), 0.12) !important;
-  color: var(--kt-accent) !important;
-}
-
 html:not(.dark) .li-stat          { color: rgba(var(--kt-accent-rgb), 0.70); }
 html:not(.dark) .li-stat-sep      { color: rgba(0, 0, 0, 0.25); }
 
-/* Match output terminal bg to controls panel so the rounded corners aren't gray.
-   Systemic [class*="-terminal"]:not()x6 = (0,7,0)+!important.
-   7x repeated class → (0,9,0)+!important, which wins. */
-html:not(.dark) .li-output-wrap.li-output-wrap.li-output-wrap.li-output-wrap.li-output-wrap.li-output-wrap.li-output-wrap {
-  background: rgba(255, 255, 255, 0.70) !important;
-  border-color: rgba(0, 0, 0, 0.10) !important;
-}
 html:not(.dark) .li-output.li-output { background: transparent !important; color: rgba(0, 0, 0, 0.75) !important; }
-html:not(.dark) .li-btn           { color: var(--kt-accent); border-color: rgba(var(--kt-accent-rgb), 0.35); }
-html:not(.dark) .li-btn:hover     { background: rgba(var(--kt-accent-rgb), 0.08) !important; border-color: rgba(var(--kt-accent-rgb),0.65); color: var(--kt-accent); }
-html:not(.dark) .li-btn-primary   { background: rgba(var(--kt-accent-rgb), 0.10) !important; border-color: rgba(var(--kt-accent-rgb),0.45); color: var(--kt-accent); }
-html:not(.dark) .li-btn-primary:hover { background: rgba(var(--kt-accent-rgb), 0.18) !important; border-color: var(--kt-accent); }
 </style>

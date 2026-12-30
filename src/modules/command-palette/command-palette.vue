@@ -118,10 +118,10 @@ function activateOption(option: PaletteOption) {
 
 <template>
   <div flex-1 class="palette-root">
-    <c-button
+    <button
       v-if="!styleStore.isSmallScreen"
+      type="button"
       class="palette-btn"
-      w-full important:justify-start
       :aria-label="t('commandPalette.searchAriaLabel')"
       @click="isModalOpen = true"
     >
@@ -132,7 +132,7 @@ function activateOption(option: PaletteOption) {
           {{ isMac ? 'Cmd' : 'Ctrl' }}&nbsp;+&nbsp;K
         </span>
       </span>
-    </c-button>
+    </button>
 
     <button v-else type="button" class="search-icon-trigger" :aria-label="t('commandPalette.searchAriaLabel')" @click="isModalOpen = true">
       <icon-mdi-search />
@@ -206,9 +206,27 @@ html:not(.dark) .search-icon-trigger {
 <style lang="less">
 /* The search field in the top bar. In Black the panel color is the bar's own color too, so there the field
    takes the surface and grain of the site's cards, and its text gets brighter. */
-html[data-kt-theme='black'] .kt-titlebar-shell .palette-wrap .palette-btn {
-  background: var(--kt-modal) var(--kt-grain-img) repeat !important;
-  background-size: 256px 256px !important;
+.palette-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 2PX;
+  background: var(--kt-panel, #141414);
+  color: rgba(255, 255, 255, 0.82);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+html:not(.dark) .palette-btn {
+  color: rgba(0, 0, 0, 0.82);
+}
+html[data-kt-theme='black'] .palette-btn {
+  background: var(--kt-modal) var(--kt-grain-img) repeat;
+  background-size: 256px 256px;
 
   > span {
     opacity: 0.8;

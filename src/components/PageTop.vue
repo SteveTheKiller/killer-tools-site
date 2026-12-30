@@ -15,11 +15,11 @@ const { t } = useI18n();
     <div class="page-top-columns">
       <div class="page-top-words">
         <slot />
-        <a class="page-get setup-download mcp-download" :href="download" target="_blank" rel="noopener">
+        <a class="page-get setup-download kt-cut kt-cut-main" :href="download" target="_blank" rel="noopener">
           <img v-bind="picture('/brand/killersetup.png?v=71e9955f', 38)" alt="">
           <span><b>{{ t('pages.mcp.setup.get') }}</b><small dir="ltr">{{ downloadLine }}</small></span>
         </a>
-        <!-- The site's outlined buttons (kt-search-btn) -->
+        <!-- Gray buttons (kt-search-btn) -->
         <slot name="others" />
         <ul>
           <li v-for="fact in facts" :key="fact">
@@ -44,17 +44,13 @@ const { t } = useI18n();
 .page-top-words { flex: var(--words-flex, 1 1 0); min-width: 0; }
 .page-top-window { flex: 0 1 var(--window-width, 602px); min-width: 0; }
 
-/* The site has no filled button, so this is the one from the apps' sites, in the site's button font. */
-.page-get { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: var(--button-width, 400px); min-height: 62px; margin: 18px 0 10px; padding: 10px 14px; border-radius: 6px; background: var(--kt-accent); color: var(--kt-modal, #0a0a0a); font-family: var(--kt-font-menu); line-height: 1.25; text-decoration: none; transition: filter .15s; }
+.page-get { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: var(--button-width, 400px); min-height: 62px; margin: 18px 0 10px; padding: 10px 14px; font-family: var(--kt-font-menu); line-height: 1.25; }
 .page-get img { flex: none; width: 38px; height: 38px; }
 .page-get b, .page-get small { display: block; }
 .page-get b { font-size: 17px; }
 .page-get small { font-size: 13px; }
-.page-get:hover { filter: brightness(1.1); }
-.page-get:focus-visible { outline: 2px solid var(--kt-text, #fff); outline-offset: 3px; }
-html:not(.dark) .page-get:focus-visible { outline-color: var(--kt-text, #111); }
-/* The outlined button is made for one short word. Here it is as wide as the button above it. */
-.page-top-words :slotted(.kt-search-btn) { width: 100%; max-width: var(--button-width, 400px); margin-bottom: 8px; text-decoration: none; }
+/* The gray button is made for one short word. Here it is as wide as the button above it. */
+.page-top-words :slotted(.kt-search-btn) { width: 100%; max-width: var(--button-width, 400px); margin-bottom: 8px; }
 
 ul { display: grid; gap: 5px; margin: 14px 0 0; padding-inline-start: 20px; list-style: disc; }
 li::marker { color: var(--kt-accent); }

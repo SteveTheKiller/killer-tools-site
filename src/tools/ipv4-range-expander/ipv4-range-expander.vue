@@ -104,7 +104,7 @@ async function copyValue(label: string, value: string | undefined) {
       <div style="opacity: 0.8; margin-bottom: 12px;">
         {{ t('tools.ipv4-range-expander.ui.invalidCombinationDescription') }}
       </div>
-      <button type="button" class="kt-pill" style="color: inherit; border-color: currentColor;" @click="onSwitchStartEndClicked">
+      <button type="button" class="kt-pill kt-cut kt-cut-gray" @click="onSwitchStartEndClicked">
         {{ t('tools.ipv4-range-expander.ui.switchStartEnd') }}
       </button>
     </div>
@@ -124,8 +124,9 @@ async function copyValue(label: string, value: string | undefined) {
         <code class="kt-value">{{ getNewValue(result) }}</code>
         <button
           type="button"
-          class="kt-copy"
+          class="kt-copy kt-cut kt-cut-bare kt-cut-icon"
           :title="copiedLabel === label ? t('tools.ipv4-range-expander.ui.copied') : t('tools.ipv4-range-expander.ui.copyResult')"
+          :aria-label="copiedLabel === label ? t('tools.ipv4-range-expander.ui.copied') : t('tools.ipv4-range-expander.ui.copyResult')"
           @click="copyValue(label, getNewValue(result))"
         >
           <span v-if="copiedLabel === label" class="kt-copy-check">✓</span>

@@ -94,7 +94,7 @@ const details = computed(() => [
                 autocomplete="off"
                 :placeholder="t('tools.otpCodeGeneratorAndValidator.ui.secretPlaceholder')"
               >
-              <button class="otp-refresh-btn" :title="t('tools.otpCodeGeneratorAndValidator.ui.generateNewSecret')" @click="refreshSecret">
+              <button class="otp-refresh-btn kt-cut kt-cut-bare kt-cut-icon" :title="t('tools.otpCodeGeneratorAndValidator.ui.generateNewSecret')" :aria-label="t('tools.otpCodeGeneratorAndValidator.ui.generateNewSecret')" @click="refreshSecret">
                 <icon-mdi-refresh />
               </button>
             </div>
@@ -259,18 +259,12 @@ const details = computed(() => [
 }
 
 .otp-refresh-btn {
-  background: transparent !important;
-  border: none;
-  cursor: pointer;
-  color: rgba(var(--kt-accent-rgb), 0.5);
   padding: 2px 4px;
   font-size: 1rem;
   line-height: 1;
   display: flex;
   align-items: center;
-  transition: color 0.12s;
   flex-shrink: 0;
-  &:hover { color: var(--kt-accent); }
 }
 
 /* ── Section headers ── */
@@ -435,39 +429,11 @@ const details = computed(() => [
 
 html:not(.dark) .qr-caption { color: var(--kt-accent); }
 
-/* ── Open Key URI button: app Scan-button recipe (kt-search-btn family):
-   dark translucent base, accent border + text, mono voice. Targets the
-   element regardless of whether c-button renders n-button chrome. ── */
-::v-deep(.qr-open-btn),
-::v-deep(.qr-open-btn.n-button) {
-  background: rgba(0, 0, 0, 0.35) !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.45) !important;
-  border-radius: 6px !important;
-  color: var(--kt-accent) !important;
+/* ── Open Key URI button: mono voice ── */
+::v-deep(.qr-open-btn) {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace !important;
   font-size: 0.8rem !important;
   font-weight: 600 !important;
-  padding: 7px 16px !important;
-  box-shadow: none !important;
-  transition: background 0.12s, border-color 0.12s !important;
-}
-
-::v-deep(.qr-open-btn:hover),
-::v-deep(.qr-open-btn.n-button:hover) {
-  background: rgba(10, 10, 12, 0.95) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.75) !important;
-  color: var(--kt-accent) !important;
-}
-
-html:not(.dark) ::v-deep(.qr-open-btn) {
-  background: rgba(var(--kt-accent-rgb), 0.14) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
-  color: #083d1a !important;
-}
-
-html:not(.dark) ::v-deep(.qr-open-btn:hover) {
-  background: rgba(var(--kt-accent-rgb), 0.22) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.75) !important;
-  color: #052d12 !important;
+  padding: 8px 17px !important;
 }
 </style>

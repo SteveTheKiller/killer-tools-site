@@ -187,11 +187,11 @@ function selectBulkCount(n: number) {
               </div>
             </div>
             <div class="terminal-actions">
-              <button type="button" class="pg-btn pg-btn-primary" @click="copy()">
+              <button type="button" class="pg-btn kt-cut kt-cut-main" @click="copy()">
                 <icon-mdi-content-copy />
                 {{ t('tools.password-generator.ui.actions.copy') }}
               </button>
-              <button type="button" class="pg-btn" @click="regenerate">
+              <button type="button" class="pg-btn kt-cut kt-cut-gray" @click="regenerate">
                 <icon-mdi-refresh />
                 {{ t('tools.password-generator.ui.actions.refresh') }}
               </button>
@@ -214,8 +214,8 @@ function selectBulkCount(n: number) {
                 v-for="p in presets"
                 :key="p.id"
                 type="button"
-                class="pg-pill"
-                :class="{ 'pg-pill-active': selectedPreset === p.id }"
+                class="pg-pill kt-cut kt-cut-choice"
+                :aria-pressed="selectedPreset === p.id"
                 :title="p.description"
                 @click="applyPreset(p.id)"
               >
@@ -232,8 +232,8 @@ function selectBulkCount(n: number) {
                 v-for="m in modeOptions"
                 :key="m.value"
                 type="button"
-                class="pg-pill"
-                :class="{ 'pg-pill-active': opts.mode === m.value }"
+                class="pg-pill kt-cut kt-cut-choice"
+                :aria-pressed="opts.mode === m.value"
                 @click="opts.mode = m.value"
               >
                 {{ m.label }}
@@ -250,8 +250,8 @@ function selectBulkCount(n: number) {
                   v-for="f in formatOptions"
                   :key="f.value"
                   type="button"
-                  class="pg-pill"
-                  :class="{ 'pg-pill-active': opts.format === f.value }"
+                  class="pg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="opts.format === f.value"
                   @click="opts.format = f.value"
                 >
                   {{ f.label }}
@@ -296,8 +296,8 @@ function selectBulkCount(n: number) {
                   v-for="s in separatorOptions"
                   :key="s.value"
                   type="button"
-                  class="pg-pill pg-pill-mono"
-                  :class="{ 'pg-pill-active': opts.wordSeparator === s.value }"
+                  class="pg-pill pg-pill-mono kt-cut kt-cut-choice"
+                  :aria-pressed="opts.wordSeparator === s.value"
                   @click="opts.wordSeparator = s.value"
                 >
                   {{ s.label }}
@@ -313,32 +313,32 @@ function selectBulkCount(n: number) {
               <div class="pg-pill-row">
                 <button
                   type="button"
-                  class="pg-pill"
-                  :class="{ 'pg-pill-active': opts.withUppercase }"
+                  class="pg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="opts.withUppercase"
                   @click="opts.withUppercase = !opts.withUppercase"
                 >
                   {{ t('tools.password-generator.ui.charClass.uppercase') }}
                 </button>
                 <button
                   type="button"
-                  class="pg-pill"
-                  :class="{ 'pg-pill-active': opts.withLowercase }"
+                  class="pg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="opts.withLowercase"
                   @click="opts.withLowercase = !opts.withLowercase"
                 >
                   {{ t('tools.password-generator.ui.charClass.lowercase') }}
                 </button>
                 <button
                   type="button"
-                  class="pg-pill"
-                  :class="{ 'pg-pill-active': opts.withNumbers }"
+                  class="pg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="opts.withNumbers"
                   @click="opts.withNumbers = !opts.withNumbers"
                 >
                   {{ t('tools.password-generator.ui.charClass.numbers') }}
                 </button>
                 <button
                   type="button"
-                  class="pg-pill"
-                  :class="{ 'pg-pill-active': opts.withSymbols }"
+                  class="pg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="opts.withSymbols"
                   @click="opts.withSymbols = !opts.withSymbols"
                 >
                   {{ t('tools.password-generator.ui.charClass.symbols') }}
@@ -355,8 +355,8 @@ function selectBulkCount(n: number) {
                 <button
                   v-if="opts.mode === 'random'"
                   type="button"
-                  class="pg-pill"
-                  :class="{ 'pg-pill-active': opts.excludeAmbiguous }"
+                  class="pg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="opts.excludeAmbiguous"
                   @click="opts.excludeAmbiguous = !opts.excludeAmbiguous"
                 >
                   Exclude ambiguous
@@ -364,8 +364,8 @@ function selectBulkCount(n: number) {
                 <button
                   v-if="opts.mode === 'random'"
                   type="button"
-                  class="pg-pill"
-                  :class="{ 'pg-pill-active': opts.requireOneOfEach }"
+                  class="pg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="opts.requireOneOfEach"
                   @click="opts.requireOneOfEach = !opts.requireOneOfEach"
                 >
                   Require one of each
@@ -373,8 +373,8 @@ function selectBulkCount(n: number) {
                 <button
                   v-if="opts.mode === 'passphrase'"
                   type="button"
-                  class="pg-pill"
-                  :class="{ 'pg-pill-active': opts.capitalizeWords }"
+                  class="pg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="opts.capitalizeWords"
                   @click="opts.capitalizeWords = !opts.capitalizeWords"
                 >
                   Capitalize words
@@ -382,8 +382,8 @@ function selectBulkCount(n: number) {
                 <button
                   v-if="opts.mode === 'passphrase' || opts.mode === 'pronounceable'"
                   type="button"
-                  class="pg-pill"
-                  :class="{ 'pg-pill-active': opts.appendNumber }"
+                  class="pg-pill kt-cut kt-cut-choice"
+                  :aria-pressed="opts.appendNumber"
                   @click="opts.appendNumber = !opts.appendNumber"
                 >
                   Append 2 digits
@@ -411,7 +411,7 @@ function selectBulkCount(n: number) {
         <div v-if="opts.mode !== 'passphrase'" class="kt-terminal">
           <div class="kt-terminal-bar">
             <span class="kt-terminal-bar-title">PHONETIC</span>
-            <button type="button" class="pg-copy-btn" @click="copyPhonetic()">
+            <button type="button" class="pg-copy-btn kt-cut kt-cut-gray" @click="copyPhonetic()">
               <icon-mdi-content-copy />
               Copy
             </button>
@@ -422,8 +422,8 @@ function selectBulkCount(n: number) {
         <div ref="bulkChicletRef" class="bulk-chiclet-wrap">
           <button
             type="button"
-            class="bulk-chiclet"
-            :class="{ 'bulk-chiclet-open': bulkMenuOpen }"
+            class="bulk-chiclet kt-cut kt-cut-gray"
+            :aria-expanded="bulkMenuOpen"
             @click="bulkMenuOpen = !bulkMenuOpen"
           >
             <span class="bulk-chiclet-label">Generate</span>
@@ -450,7 +450,7 @@ function selectBulkCount(n: number) {
         <div v-if="bulkPasswords.length > 1" class="kt-terminal">
           <div class="kt-terminal-bar">
             <span class="kt-terminal-bar-title">{{ bulkPasswords.length }} PASSWORDS</span>
-            <button type="button" class="pg-copy-btn" @click="copyBulk()">
+            <button type="button" class="pg-copy-btn kt-cut kt-cut-gray" @click="copyBulk()">
               <icon-mdi-content-copy />
               Copy all
             </button>
@@ -559,21 +559,9 @@ function selectBulkCount(n: number) {
   align-items: center;
   gap: 6px;
   margin-left: auto;
-  background: transparent !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: 4px;
-  color: rgba(var(--kt-accent-rgb), 0.75);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.72rem;
-  padding: 2px 10px;
-  cursor: pointer;
-  transition: color 0.12s, border-color 0.12s, background 0.12s;
-}
-
-.pg-copy-btn:hover {
-  color: var(--kt-accent);
-  border-color: rgba(var(--kt-accent-rgb), 0.7);
-  background: rgba(var(--kt-accent-rgb), 0.06) !important;
+  padding: 3px 11px;
 }
 
 /* ── Two-column body ───────────────────────────────────────────────── */
@@ -667,27 +655,9 @@ function selectBulkCount(n: number) {
   font-size: 0.72rem;
   font-weight: 500;
   line-height: 1.5;
-  padding: 3px 11px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
+  padding: 4px 12px;
   white-space: nowrap;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: inherit;
-}
-
-.pg-pill:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
-  color: var(--kt-accent);
-}
-
-.pg-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.18) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
 }
 
 .pg-pill-mono {
@@ -759,38 +729,24 @@ function selectBulkCount(n: number) {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 10px 16px;
-  background: var(--kt-term-bg, #121212) !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: 8px;
+  padding: 11px 17px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
   width: 100%;
   text-align: left;
 }
 
-.bulk-chiclet:hover,
-.bulk-chiclet-open {
-  background: rgba(var(--kt-accent-rgb), 0.12);
-  border-color: var(--kt-accent);
-}
-
 .bulk-chiclet-label {
-  color: rgba(255, 255, 255, 0.55);
   font-size: 0.85rem;
   font-weight: 500;
 }
 
 .bulk-chiclet-count {
-  color: var(--kt-accent);
   font-size: 1.35rem;
   font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .bulk-chiclet-caret {
-  color: rgba(var(--kt-accent-rgb), 0.65);
   font-size: 0.9rem;
   margin-left: auto;
 }
@@ -930,32 +886,9 @@ function selectBulkCount(n: number) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 14px;
-  border-radius: 5px;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  background: transparent !important;
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  padding: 6px 15px;
   font-size: 0.78rem;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.pg-btn:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.65);
-  color: var(--kt-accent);
-}
-
-.pg-btn-primary {
-  background: rgba(var(--kt-accent-rgb), 0.12) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: var(--kt-accent);
-}
-
-.pg-btn-primary:hover {
-  background: rgba(var(--kt-accent-rgb), 0.22) !important;
-  border-color: var(--kt-accent);
 }
 
 /* ── Light mode ── */
@@ -967,51 +900,12 @@ html:not(.dark) .entropy-row    { color: var(--kt-accent); }
 html:not(.dark) .entropy-bar    { background: rgba(var(--kt-accent-rgb), 0.15); }
 html:not(.dark) .qr-caption     { color: rgba(var(--kt-accent-rgb), 0.80); }
 
-html:not(.dark) .pg-btn           { color: var(--kt-accent); border-color: rgba(var(--kt-accent-rgb), 0.35); }
-html:not(.dark) .pg-btn:hover     { background: rgba(var(--kt-accent-rgb), 0.08) !important; border-color: rgba(var(--kt-accent-rgb), 0.65); color: var(--kt-accent); }
-html:not(.dark) .pg-btn-primary   { background: rgba(var(--kt-accent-rgb), 0.10) !important; border-color: rgba(var(--kt-accent-rgb), 0.45); color: var(--kt-accent); }
-html:not(.dark) .pg-btn-primary:hover { background: rgba(var(--kt-accent-rgb), 0.18) !important; border-color: var(--kt-accent); }
-
-html:not(.dark) .pg-copy-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-  color: rgba(var(--kt-accent-rgb), 0.75);
-}
-html:not(.dark) .pg-copy-btn:hover {
-  color: var(--kt-accent);
-  border-color: rgba(var(--kt-accent-rgb), 0.7);
-  background: rgba(var(--kt-accent-rgb), 0.06) !important;
-}
-
-html:not(.dark) .bulk-chiclet {
-  background: var(--kt-term-bg, #e8e8e8) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.30);
-}
-html:not(.dark) .bulk-chiclet:hover { background: rgba(var(--kt-accent-rgb), 0.10) !important; border-color: var(--kt-accent); }
-html:not(.dark) .bulk-chiclet-open  { background: rgba(var(--kt-accent-rgb), 0.10) !important; border-color: var(--kt-accent); }
-html:not(.dark) .bulk-chiclet-label { color: rgba(0, 0, 0, 0.55); }
-html:not(.dark) .bulk-chiclet-count { color: var(--kt-accent); }
-html:not(.dark) .bulk-chiclet-caret { color: rgba(var(--kt-accent-rgb), 0.70); }
 html:not(.dark) .bulk-chiclet-menu  { background: #fff; border-color: rgba(var(--kt-accent-rgb), 0.30); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15); }
 html:not(.dark) .bulk-chiclet-option-count { color: var(--kt-accent); }
 html:not(.dark) .bulk-chiclet-option-label { color: rgba(0, 0, 0, 0.55); }
 html:not(.dark) .bulk-chiclet-option:hover { background: rgba(var(--kt-accent-rgb), 0.08) !important; border-color: rgba(var(--kt-accent-rgb), 0.30); }
 html:not(.dark) .bulk-chiclet-option-active { background: rgba(var(--kt-accent-rgb), 0.12) !important; border-color: rgba(var(--kt-accent-rgb), 0.50); }
 
-html:not(.dark) .pg-pill {
-  border-color: rgba(0, 0, 0, 0.15);
-  background: rgba(0, 0, 0, 0.04);
-  color: rgba(0, 0, 0, 0.60);
-}
-html:not(.dark) .pg-pill:hover {
-  background: rgba(var(--kt-accent-rgb), 0.10);
-  border-color: rgba(var(--kt-accent-rgb), 0.40);
-  color: var(--kt-accent);
-}
-html:not(.dark) .pg-pill-active {
-  background: rgba(var(--kt-accent-rgb), 0.15) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
-}
 html:not(.dark) .pg-section-label { color: rgba(0, 0, 0, 0.55); opacity: 1; }
 html:not(.dark) .pg-slider { background: rgba(var(--kt-accent-rgb), 0.20); }
 

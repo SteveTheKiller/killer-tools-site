@@ -115,7 +115,7 @@ onBeforeUnmount(() => fitObserver?.disconnect());
 
     <div v-else-if="error" class="kt-alert kt-alert-error" style="margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
       <ErrorText>{{ t('tools.killer-scripts.ui.loadError') }}</ErrorText>
-      <button class="kt-pill" style="color: inherit; border-color: currentColor;" @click="loadScripts">
+      <button class="kt-pill kt-cut kt-cut-gray" @click="loadScripts">
         {{ t('tools.killer-scripts.ui.retry') }}
       </button>
     </div>
@@ -142,7 +142,7 @@ onBeforeUnmount(() => fitObserver?.disconnect());
             <span class="ks-acronym">{{ acronym(script.name) }}</span>
             <div class="ks-actions">
               <button
-                class="ks-btn-copy"
+                class="ks-btn-copy kt-cut kt-cut-gray"
                 :class="{ 'is-copied': copied === script.name }"
                 :title="copied === script.name ? t('tools.killer-scripts.ui.copied') : t('tools.killer-scripts.ui.copyCommand')"
                 :aria-label="copied === script.name ? t('tools.killer-scripts.ui.copied') : t('tools.killer-scripts.ui.copyCommand')"
@@ -152,7 +152,8 @@ onBeforeUnmount(() => fitObserver?.disconnect());
                 <span class="ks-lbl ks-lbl-done">✓<span class="ks-t-full"> {{ t('tools.killer-scripts.ui.copied') }}</span></span>
               </button>
               <button
-                class="ks-btn-dl"
+                class="ks-btn-dl kt-cut kt-cut-bare kt-cut-icon"
+                :aria-label="t('tools.camera-recorder.ui.download')"
                 @click.stop="downloadScript(script)"
               >
                 ↓
@@ -258,21 +259,13 @@ html:not(.dark) .ks-acronym {
 }
 
 .ks-btn-copy {
-  cursor: pointer;
   display: inline-grid;
   justify-items: center;
-  border-radius: 4px;
   /* Killer Sans caps ride high in the line box: 2px more on top than below
      centers the label on the button without changing its height */
-  padding: 6px 8px 4px;
+  padding: 7px 9px 5px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: transparent;
-  /* Outline buttons take OutlineBtnBrush where the theme defines one
-     (Malaise: peach #ffb199); solid buttons stay on the primary */
-  color: var(--kt-outline-btn, var(--kt-accent));
-  border: 1px solid rgba(var(--kt-outline-btn-rgb, var(--kt-accent-rgb)), 0.5);
-  transition: background 0.12s, border-color 0.12s;
   font-family: var(--kt-font-menu);
 }
 
@@ -290,30 +283,13 @@ html:not(.dark) .ks-acronym {
 .ks-bar[data-phase='icon'] .ks-t-full { display: none; }
 .ks-bar[data-phase='short'] .ks-t-short { display: inline; }
 /* Icon only: same box as the download button beside it */
-.ks-bar[data-phase='icon'] .ks-btn-copy { padding: 5px 10px; }
+.ks-bar[data-phase='icon'] .ks-btn-copy { padding: 6px 11px; }
 .ks-btn-copy.is-copied .ks-lbl-idle { visibility: hidden; }
 .ks-btn-copy.is-copied .ks-lbl-done { visibility: visible; }
 
-.ks-btn-copy:hover {
-  background: rgba(var(--kt-outline-btn-rgb, var(--kt-accent-rgb)), 0.12);
-  border-color: var(--kt-outline-btn, var(--kt-accent));
-}
-
 .ks-btn-dl {
-  cursor: pointer;
-  border-radius: 4px;
-  padding: 5px 10px;
+  padding: 6px 11px;
   font-size: 0.75rem;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   font-family: var(--kt-font-menu);
-}
-
-.ks-btn-dl:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: rgba(255, 255, 255, 0.7);
 }
 </style>

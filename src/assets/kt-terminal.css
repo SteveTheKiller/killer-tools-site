@@ -85,9 +85,6 @@ html:not(.dark) [class*="-terminal"]:not([class*="-bar"]):not([class*="-title"])
 html:not(.dark) [class*="-terminal"]:not([class*="-bar"]):not([class*="-title"]):not([class*="-sub"]):not([class*="-body"]):not([class*="-num"]):hover [class*="-terminal-bar"]:not([class*="-bar-title"]):not([class*="-bar-dot"]) {
   background: var(--kt-term-bar-hover-bg) !important;
 }
-/* Copy button: visible on gray bg */
-html:not(.dark) .kt-copy               { border-color: rgba(var(--kt-accent-rgb),0.45); color: rgba(var(--kt-accent-rgb),0.75); }
-html:not(.dark) .kt-copy:hover         { background: rgba(var(--kt-accent-rgb),0.12); border-color: rgba(var(--kt-accent-rgb),0.75); color: var(--kt-accent); }
 /* ── IPv4 Subnet Calculator uses .k-terminal (no 't'): mirror all light mode overrides ── */
 html:not(.dark) .k-terminal          { background: var(--kt-term-bg) !important; }
 html:not(.dark) .k-terminal *        { color: rgba(0, 0, 0, 0.80); }
@@ -96,10 +93,6 @@ html:not(.dark) .k-terminal-bar-title { color: var(--kt-accent); }
 html:not(.dark) .k-section-label     { color: rgba(0, 0, 0, 0.55); }
 html:not(.dark) .k-status-label      { color: var(--kt-accent); }
 html:not(.dark) .cs-panel            { background: var(--kt-panel) !important; border-color: rgba(0, 0, 0, 0.15) !important; }
-html:not(.dark) .cs-card             { border-color: rgba(0, 0, 0, 0.15) !important; }
-html:not(.dark) .cs-card:hover       { border-color: rgba(var(--kt-accent-rgb),0.5) !important; }
-html:not(.dark) .cs-card-hosts       { color: rgba(0, 0, 0, 0.55); }
-html:not(.dark) .cs-card-mask        { color: rgba(0, 0, 0, 0.50); }
 html:not(.dark) .range-bar-wrap      { background: var(--kt-panel) !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; }
 html:not(.dark) .viz-wrap            { background: var(--kt-panel) !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; }
 html:not(.dark) .viz-legend          { color: rgba(0, 0, 0, 0.55); }
@@ -119,39 +112,16 @@ html:not(.dark) .t-out               { color: rgba(0, 0, 0, 0.60); }
 
 /* Tool-specific green accents: override the broad dark rule above */
 html:not(.dark) .ks-acronym          { color: var(--kt-accent); }
-html:not(.dark) .ks-btn-copy         { color: var(--kt-accent); border-color: rgba(var(--kt-accent-rgb),0.45); }
-html:not(.dark) .ks-btn-copy:hover   { background: rgba(var(--kt-accent-rgb),0.10); border-color: rgba(var(--kt-accent-rgb),0.70); }
 
-/* ── Systemic: every *-btn class → dark text in light mode ──────────────────
-   var(--kt-accent) on a light gray background is ~2:1 contrast: unreadable.
-   [0,2,1] beats every scoped [data-v-xxx].classname [0,2,0] without !important.
-   App.vue !important overrides (ks-btn-dl etc.) still win over this.
-   Catches kt-nav-btn, kt-search-btn, and any future [prefix]-btn button.   ── */
-html:not(.dark) [class*="-btn"] {
+/* ── Fields that open a list and are named like buttons ── */
+html:not(.dark) :is(.erg-dd-btn, .dt-fmt-btn) {
   color: var(--kt-accent) !important;
   border-color: rgba(var(--kt-accent-rgb),0.45) !important;
   background: rgba(var(--kt-accent-rgb),0.08) !important;
 }
-html:not(.dark) [class*="-btn"]:hover:not(:disabled) {
-  color: var(--kt-accent) !important;
+html:not(.dark) :is(.erg-dd-btn, .dt-fmt-btn):hover {
   border-color: rgba(var(--kt-accent-rgb),0.70) !important;
   background: rgba(var(--kt-accent-rgb),0.16) !important;
-}
-
-/* ── Exception: "Dangerous" buttons stay amber, not green, in light mode ── */
-html:not(.dark) [class*="-dangerous-btn"] {
-  color: #92600a !important;
-  border-color: rgba(180, 120, 0, 0.45) !important;
-}
-html:not(.dark) [class*="-dangerous-btn"]:hover:not(:disabled) {
-  color: #7a4f08 !important;
-  border-color: rgba(180, 120, 0, 0.65) !important;
-  background: rgba(180, 120, 0, 0.08) !important;
-}
-html:not(.dark) [class*="-dangerous-btn-active"] {
-  color: #7a4f08 !important;
-  border-color: rgba(180, 120, 0, 0.60) !important;
-  background: rgba(180, 120, 0, 0.12) !important;
 }
 
 /* ── Systemic: all tool inputs and textareas → light bg in light mode ───────
@@ -203,13 +173,6 @@ html:not(.dark) select {
   border-color: rgba(0, 0, 0, 0.20) !important;
 }
 
-/* Icon buttons inside input rows */
-html:not(.dark) [class*="-icon-btn"] {
-  color: rgba(0, 0, 0, 0.40) !important;
-  border-color: rgba(0, 0, 0, 0.10) !important;
-}
-html:not(.dark) [class*="-icon-btn"]:hover { color: rgba(0, 0, 0, 0.70) !important; }
-
 /* ── Systemic: active pills/tabs use var(--kt-accent) !important in dark mode:
    override site-wide so every tool's active state is readable in light mode ── */
 html.light[data-kt-theme]:not(.dark) :is(
@@ -229,23 +192,6 @@ html.light[data-kt-theme]:not(.dark) :is(
   border-color: var(--kt-accent) !important;
 }
 html:not(.dark) [class*="-tab-active"]  { color: var(--kt-accent) !important; border-color: rgba(var(--kt-accent-rgb),0.60) !important; }
-
-/* ── Light's main buttons: flat ink, paler with a dark edge under the mouse, full ink when pressed ── */
-html.light[data-kt-theme]:not(.dark) :is([class*="-btn-primary"], [class*="-btn-accent"], .mcp-download) {
-  color: var(--kt-accent) !important;
-  background: var(--kt-accent-sel) !important;
-  border-color: var(--kt-accent-sel) !important;
-  filter: none !important;
-}
-html.light[data-kt-theme]:not(.dark) :is([class*="-btn-primary"], [class*="-btn-accent"], .mcp-download):hover:not(:disabled) {
-  background: color-mix(in srgb, var(--kt-accent-sel) 70%, #fff) !important;
-  border-color: var(--kt-accent) !important;
-  box-shadow: inset 0 0 0 1px var(--kt-accent) !important;
-}
-html.light[data-kt-theme]:not(.dark) :is([class*="-btn-primary"], [class*="-btn-accent"], .mcp-download):active:not(:disabled) {
-  background: var(--kt-accent-sel) !important;
-  box-shadow: inset 0 0 0 2px var(--kt-accent) !important;
-}
 
 /* ── Light's small fills: badges, progress bars and the marks of what is selected ── */
 html.light[data-kt-theme]:not(.dark) :is(.tc-new, .mcp-action:hover, .dc-timer-prog-fill, .otp-progress-bar, .entropy-fill[style*="--kt-accent"]) {
@@ -306,13 +252,12 @@ html:not(.dark) [class*="-panel"]:not([class*="-panel-bar"]):not([class*="-panel
   border-color: rgba(var(--kt-accent-rgb),0.25) !important;
 }
 
-/* ── Systemic: toggle buttons (inactive) (*-toggle) ─────────────────────────
-   Catches .uu-toggle, etc. Excludes -group, -on, and -row container variants. ── */
-html:not(.dark) [class*="-toggle"]:not([class*="-group"]):not([class*="-on"]):not([class*="-row"]):not([class*="-pill"]) {
+/* ── The handle of the cheat sheets ── */
+html:not(.dark) .cs-toggle {
   border-color: rgba(0, 0, 0, 0.18) !important;
   color: rgba(0, 0, 0, 0.55) !important;
 }
-html:not(.dark) [class*="-toggle"]:not([class*="-group"]):not([class*="-on"]):not([class*="-row"]):not([class*="-pill"]):hover {
+html:not(.dark) .cs-toggle:hover {
   background: rgba(var(--kt-accent-rgb),0.08) !important;
   border-color: rgba(var(--kt-accent-rgb),0.40) !important;
   color: var(--kt-accent) !important;
@@ -320,7 +265,7 @@ html:not(.dark) [class*="-toggle"]:not([class*="-group"]):not([class*="-on"]):no
 
 /* ── Systemic: output boxes (*-output) ───────────────────────────────────────
    Catches .uu-output, etc. Excludes -text and -wrap variants.               ── */
-html:not(.dark) [class*="-output"]:not([class*="-text"]):not([class*="-wrap"]):not([class*="-panel"]):not([class*="-block"]) {
+html:not(.dark) [class*="-output"]:not(.cron-output):not([class*="-text"]):not([class*="-wrap"]):not([class*="-panel"]):not([class*="-block"]) {
   background: #f2f2f2 !important;
   border-color: rgba(0, 0, 0, 0.18) !important;
 }
@@ -331,11 +276,6 @@ html:not(.dark) [class*="-stepper"] {
   background: #f2f2f2 !important;
   border-color: rgba(0, 0, 0, 0.18) !important;
 }
-html:not(.dark) [class*="-step-btn"] {
-  color: var(--kt-accent) !important;
-  border-color: rgba(0, 0, 0, 0.10) !important;
-}
-html:not(.dark) [class*="-step-btn"]:hover:not(:disabled) { background: rgba(var(--kt-accent-rgb),0.08) !important; }
 html:not(.dark) [class*="-step-val"] { color: var(--kt-accent) !important; }
 
 /* ── Dark mode: tool inputs, textareas, dropdowns → the theme's field fill
@@ -405,35 +345,11 @@ html:not(.dark) [class*="-terminal"]:not([class*="-bar"]):not([class*="-title"])
 }
 /* Terminal bar contents → dark/black, not green (element itself + children) */
 html:not(.dark) [class*="-terminal-bar"]    { color: rgba(0, 0, 0, 0.70) !important; }
-html:not(.dark) [class*="-terminal-bar"] *  { color: rgba(0, 0, 0, 0.70) !important; }
+html:not(.dark) [class*="-terminal-bar"] :not(.kt-cut, .kt-cut *)  { color: rgba(0, 0, 0, 0.70) !important; }
 /* Terminal title → near-black */
 html:not(.dark) [class*="-terminal-title"]  { color: #1a1a1a !important; }
 /* Terminal sub-label → dim */
 html:not(.dark) [class*="-terminal-sub"]    { color: rgba(0, 0, 0, 0.45) !important; }
-
-/* ── kt-search-btn: primary action button (Parse, Search, Lookup…) ─────────
-   In light mode var(--kt-accent) text on rgba(var(--kt-accent-rgb),0.1) bg = near-zero contrast.
-   Fix: very dark green text + more opaque border, site-wide.               ── */
-html:not(.dark) .kt-search-btn {
-  background: rgba(var(--kt-accent-rgb),0.14);
-  border-color: rgba(var(--kt-accent-rgb),0.55);
-  color: #083d1a;
-}
-html:not(.dark) .kt-search-btn:hover:not(:disabled) {
-  background: rgba(var(--kt-accent-rgb),0.22);
-  border-color: rgba(var(--kt-accent-rgb),0.75);
-  color: #052d12;
-}
-/* kt-copy buttons follow the same pattern */
-html:not(.dark) .kt-copy {
-  border-color: rgba(var(--kt-accent-rgb),0.45);
-  color: #0a5228;
-}
-html:not(.dark) .kt-copy:hover {
-  background: rgba(var(--kt-accent-rgb),0.12);
-  border-color: rgba(var(--kt-accent-rgb),0.75);
-  color: #083d1a;
-}
 
 /* ── Segmented controls / button groups on the page background ───────────────
    Any *-sort-group, *-filter-group, *-seg-group, *-tab-group container that
@@ -675,34 +591,16 @@ html [class*="-category-header"][class] {
 }
 
 .kt-copy {
-  background: transparent;
-  border: 1px solid rgba(var(--kt-accent-rgb),0.3);
-  border-radius: 4px;
-  color: rgba(var(--kt-accent-rgb),0.65);
-  cursor: pointer;
-  padding: 2px 5px;
+  padding: 3px 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 0.75rem;
   line-height: 1;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
   flex-shrink: 0;
 }
 
-.kt-copy:hover {
-  background: rgba(var(--kt-accent-rgb),0.12);
-  border-color: rgba(var(--kt-accent-rgb),0.7);
-  color: var(--kt-accent);
-}
-
-.kt-copy:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
 .kt-copy-check {
-  color: var(--kt-accent);
   font-weight: 700;
 }
 
@@ -713,30 +611,14 @@ html [class*="-category-header"][class] {
   width: 110px;
   height: 34px;
   padding: 0 16px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb),0.45);
-  border-radius: 6px;
-  color: var(--kt-accent);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-}
-
-.kt-search-btn:hover:not(:disabled) {
-  background: rgba(10, 10, 12, 0.95);
-  border-color: rgba(var(--kt-accent-rgb),0.75);
-}
-
-.kt-search-btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
 }
 
 /* ── The tooltip of the whole site (utils/tips.ts) ── */

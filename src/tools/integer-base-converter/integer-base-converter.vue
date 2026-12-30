@@ -59,11 +59,11 @@ async function copyValue(label: string, value: string) {
         <div class="base-input-divider" />
         <div class="base-stepper">
           <span class="base-stepper-label">{{ t('tools.integer-base-converter.ui.base') }}</span>
-          <button class="base-step-btn" :disabled="inputBase <= 2" @click="inputBase = Math.max(2, inputBase - 1)">
+          <button class="base-step-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="inputBase <= 2" @click="inputBase = Math.max(2, inputBase - 1)">
             −
           </button>
           <span class="base-step-val">{{ inputBase }}</span>
-          <button class="base-step-btn" :disabled="inputBase >= 64" @click="inputBase = Math.min(64, inputBase + 1)">
+          <button class="base-step-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="inputBase >= 64" @click="inputBase = Math.min(64, inputBase + 1)">
             +
           </button>
         </div>
@@ -104,11 +104,11 @@ async function copyValue(label: string, value: string) {
         <div class="base-custom-label" @click.stop>
           <span class="base-label">{{ t('tools.integer-base-converter.ui.custom') }}</span>
           <div class="base-mini-stepper">
-            <button class="base-mini-btn" :disabled="outputBase <= 2" @click="outputBase = Math.max(2, outputBase - 1)">
+            <button class="base-mini-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="outputBase <= 2" @click="outputBase = Math.max(2, outputBase - 1)">
               −
             </button>
             <span class="base-mini-val">{{ outputBase }}</span>
-            <button class="base-mini-btn" :disabled="outputBase >= 64" @click="outputBase = Math.min(64, outputBase + 1)">
+            <button class="base-mini-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="outputBase >= 64" @click="outputBase = Math.min(64, outputBase + 1)">
               +
             </button>
           </div>
@@ -200,21 +200,12 @@ async function copyValue(label: string, value: string) {
 .base-step-btn {
   width: 26px;
   height: 26px;
-  background: transparent !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 4px;
-  color: var(--kt-accent);
   font-size: 0.95rem;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
   flex-shrink: 0;
 }
-
-.base-step-btn:hover:not(:disabled) { background: rgba(var(--kt-accent-rgb), 0.1); }
-.base-step-btn:disabled { opacity: 0.3; cursor: default; }
 
 .base-step-val {
   min-width: 36px;
@@ -280,21 +271,12 @@ async function copyValue(label: string, value: string) {
 .base-mini-btn {
   width: 20px;
   height: 20px;
-  background: transparent !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 3px;
-  color: var(--kt-accent);
   font-size: 0.8rem;
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.12s;
   flex-shrink: 0;
 }
-
-.base-mini-btn:hover:not(:disabled) { background: rgba(var(--kt-accent-rgb), 0.1); }
-.base-mini-btn:disabled { opacity: 0.3; cursor: default; }
 
 .base-mini-val {
   min-width: 28px;
@@ -341,11 +323,6 @@ html:not(.dark) .base-input-divider { background: rgba(var(--kt-accent-rgb), 0.2
 
 html:not(.dark) .base-stepper-label { color: rgba(0, 0, 0, 0.45); }
 
-html:not(.dark) .base-step-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-  color: #083d1a;
-}
-
 html:not(.dark) .base-step-val { color: #083d1a; }
 
 html:not(.dark) .base-terminal {
@@ -359,11 +336,6 @@ html:not(.dark) .base-section-header { color: rgba(0, 0, 0, 0.55) !important; }
 html:not(.dark) .base-label { color: rgba(0, 0, 0, 0.55); }
 
 html:not(.dark) .base-value { color: var(--kt-accent); }
-
-html:not(.dark) .base-mini-btn {
-  border-color: rgba(var(--kt-accent-rgb), 0.30);
-  color: #083d1a;
-}
 
 html:not(.dark) .base-mini-val { color: #083d1a; }
 
