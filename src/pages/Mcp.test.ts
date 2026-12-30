@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { flushPromises, mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
@@ -70,7 +70,9 @@ describe('mcp page', () => {
   it('shows the name as its own picture, one for dark themes and one for Light', async () => {
     const pictures = (await open('/mcp')).findAll('h1 img');
     expect(pictures.map(picture => [picture.classes()[0], picture.attributes('alt')])).toEqual([['on-dark', 'KillerMCP'], ['on-light', 'KillerMCP']]);
-    expect(pictures.map(picture => picture.attributes('src'))).toEqual(['/brand/killermcp-wordmark-dark.png', '/brand/killermcp-wordmark-light.png']);
+    const files = pictures.map(picture => picture.attributes('src')!);
+    expect(files.map(file => file.replace(/-\d+w/, ''))).toEqual(['/brand/killermcp-wordmark-dark.png', '/brand/killermcp-wordmark-light.png']);
+    expect(files.filter(file => !existsSync(`public${file}`))).toEqual([]);
   });
 
   // The top of the page uses the first sentence of longer texts.
