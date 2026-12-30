@@ -4,11 +4,13 @@ import { useHead } from '@unhead/vue';
 
 import { useRoute } from 'vue-router';
 import FavoriteButton from '@/components/FavoriteButton.vue';
+import { withoutSlash } from '@/utils/without-slash';
 import BaseLayout from './base.layout.vue';
 
 const route = useRoute();
 const { t } = useI18n();
-const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
+const toolPath = computed<string>(() => withoutSlash(route.path.trim()));
+const i18nKey = computed<string>(() => toolPath.value.replace('/', ''));
 const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
 const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
 
@@ -78,7 +80,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
     <div :class="isFullscreen ? 'tool-wrapper-fullscreen' : 'tool-wrapper'">
       <div v-if="isFullscreen && !noHeader" class="tool-header-compact">
         <div class="tool-header-compact-left">
-          <span class="tool-title-compact on-marker" role="heading" aria-level="1">{{ toolTitle }}</span>
+          <span class="tool-title-compact" role="heading" aria-level="1">{{ toolTitle }}</span>
           <span class="tool-desc-compact">{{ toolDescription }}</span>
         </div>
         <div id="tool-header-extra" class="tool-header-extra" />
@@ -97,7 +99,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
               {{ headerLink.label }}
             </template>
           </a>
-          <FavoriteButton :tool="{ name: route.meta.name, path: route.path } as Tool" />
+          <FavoriteButton :tool="{ name: route.meta.name, path: toolPath } as Tool" />
         </div>
       </div>
       <div v-else-if="!isFullscreen" class="tool-layout">
@@ -107,7 +109,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
               {{ toolTitle }}
             </n-h1>
             <div>
-              <FavoriteButton :tool="{ name: route.meta.name, path: route.path } as Tool" />
+              <FavoriteButton :tool="{ name: route.meta.name, path: toolPath } as Tool" />
             </div>
           </div>
           <div class="separator" />

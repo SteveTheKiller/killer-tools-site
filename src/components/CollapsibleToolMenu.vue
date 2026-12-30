@@ -5,6 +5,7 @@ import { useThemeVars } from 'naive-ui';
 import { RouterLink, useRoute } from 'vue-router';
 import { useStyleStore } from '@/stores/style.store';
 import { picture, px } from '@/utils/px';
+import { withoutSlash } from '@/utils/without-slash';
 import MenuIconItem from './MenuIconItem.vue';
 
 const props = withDefaults(defineProps<{ toolsByCategory?: ToolCategory[] }>(), { toolsByCategory: () => [] });
@@ -112,7 +113,7 @@ function onMenuSelect() {
         <div v-if="tools.length > 1" class="toggle-bar" @click="toggleCategoryCollapse({ key })" />
         <n-menu
           class="menu"
-          :value="route.path"
+          :value="withoutSlash(route.path)"
           :collapsed-width="px(64)"
           :collapsed-icon-size="px(22)"
           :icon-size="px(20)"
@@ -203,18 +204,10 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
       /* 7px: pill end sits 17px from the content pane (8 box + 7 + 2 pane
          gap), matching the 17px on the left (was 13px = 23px total) */
       inset-inline-end: 7px;
-      border-radius: 6px;
-      transition: background-color 0.15s ease;
     }
-    /* Grunge motion: items nudge right on hover; the active item grows an
-       accent stripe on its left edge (the sidebar cousin of the tab stripe) */
+    /* The pieces of paper behind the rows are in kt-cut-paper.css */
     ::v-deep(.n-menu-item-content) {
       position: relative;
-      transition: transform 0.16s ease;
-      &:hover {
-        /* --kt-dir is -1 in right-to-left languages (App.vue) */
-        transform: translateX(calc(3px * var(--kt-dir, 1)));
-      }
     }
     /* Hover: accent lettering gets a stroke on the gray bar */
     ::v-deep(.n-menu-item-content:hover .n-menu-item-content-header) {
@@ -222,12 +215,8 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
     }
 
     /* White words on the selected row have a shadow, dark ones never do */
-    ::v-deep(.n-menu-item-content--selected) {
-      &:hover { transform: none; }
-
-      .n-menu-item-content-header {
-        text-shadow: var(--kt-selection-shadow) !important;
-      }
+    ::v-deep(.n-menu-item-content--selected .n-menu-item-content-header) {
+      text-shadow: var(--kt-selection-shadow) !important;
     }
 
     /* Killer app entries: brand icon + wordmark sized to sit like text */

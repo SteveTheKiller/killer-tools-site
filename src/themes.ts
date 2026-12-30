@@ -170,11 +170,27 @@ function selectionLook(theme: KtThemeKey, accent?: KtAccentKey | ''): SelectionL
   return family === 'light' ? [ktAccents.light[name], ktAccents.light[name], LIGHT_THIN] : ACCENT_SELECTION[family][name];
 }
 
+function luminance(hex: string) {
+  const [r, g, b] = hexToRgb(hex).map(value => value / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+// What lies over a selected row under the pointer. It is lighter, except where white words would get hard to read or the
+// row is so light already that nobody would see it. Light's inks never get darker.
+function selectionTint(theme: KtThemeKey, [top, bottom]: SelectionLook, darkWords: boolean) {
+  if (theme === 'light') {
+    return '#ffffff40';
+  }
+  return (darkWords ? luminance(bottom) > 0.35 : luminance(top) > 0.12) ? '#0000001f' : '#ffffff21';
+}
+
 export function selectionVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Record<string, string> {
-  const [top, bottom, text] = selectionLook(theme, accent);
+  const look = selectionLook(theme, accent);
+  const [top, bottom, text] = look;
   const darkWords = hexToRgb(text)[0] < 128;
   return {
     '--kt-selection': top === bottom ? top : `linear-gradient(${top}, ${bottom})`,
+    '--kt-selection-hover': selectionTint(theme, look, darkWords),
     '--kt-selection-text': text,
     '--kt-selection-shadow': darkWords ? 'none' : '0 1px 2px rgba(0, 0, 0, 0.5)',
   };

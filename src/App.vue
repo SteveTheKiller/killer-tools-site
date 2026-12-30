@@ -382,9 +382,6 @@ html[data-kt-theme='delirium']  { --kt-menu-border: #5c527d; --kt-menu-hover: #9
 html[data-kt-theme='mourning']  { --kt-menu-border: #756b79; --kt-menu-hover: #b2556c; }
 html[data-kt-theme='trashpolka'] { --kt-menu-border: #404040; --kt-menu-hover: #404040; }
 
-/* The selected row of the side menu, in the theme's own fill (selectionVars in themes.ts) */
-html[data-kt-theme] .n-menu .n-menu-item-content--selected::before { background: var(--kt-selection) !important; }
-
 /* Film Grain switch (theme flyout, family app behavior): off empties the grain
    layer every surface draws from, whatever theme or accent is active. */
 html[data-kt-grain='off'] { --kt-grain-img: none !important; }
@@ -494,14 +491,6 @@ html:not(.dark) body {
   html[dir='rtl']:not([data-kt-theme='trashpolka']) #kt-sider .n-scrollbar-content {
     background-position: 0 0, right 0 top 0 !important;
   }
-}
-
-/* ── Sidebar: active: inset pill style (selected only, not hover) ── */
-.dark .n-menu-item-content--selected,
-.dark .n-menu-item-content--selected:hover {
-  border-radius: 6px !important;
-  margin: 0 8px !important;
-  width: calc(100% - 16px) !important;
 }
 
 /* ── Light: accents are highlighter inks. Thin things are dark (themes.ts), headings
@@ -1404,13 +1393,6 @@ html.dark .n-layout-sider {
 }
 
 html.dark .sider-content { background-color: transparent !important; }
-
-html.dark .n-menu-item-content--selected,
-html.dark .n-menu-item-content--selected:hover {
-  border-radius: 6px !important;
-  margin: 0 8px !important;
-  width: calc(100% - 16px) !important;
-}
 
 /* --- killer app landing pages --- */
 html.dark .kapp-version {

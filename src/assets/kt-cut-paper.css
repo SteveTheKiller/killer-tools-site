@@ -35,6 +35,39 @@ html[data-kt-theme='light'] [data-marker][data-marker][data-marker] {
   [data-marker]::before { content: none; }
 }
 
+/* ── The sidebar's rows ──────────────────────────────────────────────────────
+   A piece of paper in the theme's selection for the open page, and in gray under
+   the pointer. The slants lie inside the row, so no piece covers its neighbor, and
+   nothing in a row moves. The numbers are how far each corner stands in from the
+   row: x and y, clockwise from the top left. */
+html[data-kt-theme] .n-menu .n-menu-item-content::before {
+  --cut: polygon(0 1PX, calc(100% - 3PX) 0, 100% calc(100% - 2PX), 2PX 100%);
+  background: none;
+  border-radius: 0;
+  clip-path: var(--cut);
+  transition: none;
+}
+html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n + 2) > .n-menu-item-content::before { --cut: polygon(2PX 0, 100% 2PX, calc(100% - 2PX) 100%, 0 calc(100% - 1PX)); }
+html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n + 3) > .n-menu-item-content::before { --cut: polygon(0 0, calc(100% - 1PX) 2PX, 100% 100%, 3PX calc(100% - 1PX)); }
+html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n + 4) > .n-menu-item-content::before { --cut: polygon(3PX 2PX, 100% 0, calc(100% - 1PX) calc(100% - 1PX), 0 100%); }
+html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n) > .n-menu-item-content::before { --cut: polygon(1PX 2PX, calc(100% - 2PX) 0, 100% 100%, 0 calc(100% - 2PX)); }
+html[data-kt-theme][dir='rtl'] .n-menu .n-menu-item-content::before { scale: -1 1; }
+
+/* See-through, so the sidebar's grain and its gradient stay in it */
+@media (hover: hover) {
+  html[data-kt-theme] .n-menu .n-menu-item-content:hover::before { background: rgba(255, 255, 255, 0.16); }
+  html.dark .n-menu .n-menu-item-content:not(.n-menu-item-content--selected):hover :is(.n-menu-item-content-header, .n-menu-item-content-header a, .n-menu-item-content__icon) { color: #fff; }
+  html[data-kt-theme='light'] .n-menu .n-menu-item-content:hover::before { background: rgba(0, 0, 0, 0.17); }
+}
+html[data-kt-theme] .n-menu .n-menu-item-content:active::before { background: rgba(255, 255, 255, 0.07); }
+html[data-kt-theme='light'] .n-menu .n-menu-item-content:active::before { background: rgba(0, 0, 0, 0.27); }
+
+html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected::before { background: var(--kt-selection); }
+@media (hover: hover) {
+  html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected:hover::before { background: linear-gradient(var(--kt-selection-hover), var(--kt-selection-hover)), var(--kt-selection); }
+}
+html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected:active::before { background: linear-gradient(#00000038, #00000038), var(--kt-selection); }
+
 /* ── Buttons cut from paper ──────────────────────────────────────────────────
    The apps' button shape (Controls/CutFace.cs in KillerUI): four straight edges,
    none quite level. The piece covers the button's box and reaches past it by up to
@@ -98,7 +131,7 @@ html[data-kt-theme='decay'] .kt-cut-choice:not([aria-pressed='true']) {
 /* The picked one has the selection's fill, as in the sidebar, and stays raised */
 .kt-cut-choice[aria-pressed='true'] {
   --cut-face: var(--kt-selection);
-  --cut-hover: linear-gradient(#ffffff21, #ffffff21), var(--kt-selection);
+  --cut-hover: linear-gradient(var(--kt-selection-hover), var(--kt-selection-hover)), var(--kt-selection);
   --cut-pressed: linear-gradient(#00000038, #00000038), var(--kt-selection);
   --cut-edge: color-mix(in srgb, #fff 45%, var(--kt-accent));
   color: var(--kt-selection-text);

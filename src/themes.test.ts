@@ -23,6 +23,22 @@ describe('a selected row', () => {
     expect(row['--kt-selection-shadow'] === 'none').toBe(luminance(row['--kt-selection-text']) < 0.5);
   });
 
+  it.each(looks)('changes its tone under the pointer in %s %s, and stays easy to read', (theme, accent) => {
+    const row = selectionVars(theme, accent);
+    const tint = row['--kt-selection-hover'];
+    const over = Number.parseInt(tint.slice(7), 16) / 255;
+    const lightness = (hex: string) => 116 * Math.cbrt(luminance(hex)) - 16;
+    const parts = (hex: string) => [1, 3, 5].map(at => Number.parseInt(hex.slice(at, at + 2), 16));
+    // The change has to be seen at one end of the row at least: in its lightness or, on a bright ink, in its color
+    const seen = row['--kt-selection'].match(/#[0-9a-f]{6}/gi)!.map((fill) => {
+      const mixed = parts(fill).map((part, i) => Math.round(part * (1 - over) + parts(tint)[i] * over));
+      const hovered = `#${mixed.map(part => part.toString(16).padStart(2, '0')).join('')}`;
+      expect(contrast(row['--kt-selection-text'], hovered), fill).toBeGreaterThanOrEqual(4.5);
+      return Math.abs(lightness(hovered) - lightness(fill)) >= 3 || Math.max(...mixed.map((part, i) => Math.abs(part - parts(fill)[i]))) >= 50;
+    });
+    expect(seen).toContain(true);
+  });
+
   it('gets lighter at the top in Dark, and is one flat color in Trash Polka', () => {
     expect(selectionVars('dark', 'blue')['--kt-selection']).toBe('linear-gradient(#385575, #102d4e)');
     expect(selectionVars('trashpolka', 'red')['--kt-selection']).toBe('#d7263d');
