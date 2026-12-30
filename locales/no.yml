@@ -1497,7 +1497,8 @@ tools:
       failed: "Testserveren svarte ikke. Nettverket eller en annonseblokkerer blokkerer den kanskje."
       endedEarly: "Testen stoppet ved {limit} MB og målte derfor i kortere tid."
       about: "Målt mellom denne nettleseren og Cloudflare. Wi-Fi, en VPN og andre programmer påvirker resultatet, og en nettleser kan være tregere enn en app."
-      killerScan: "KillerScan bruker flere tilkoblinger og kan derfor måle mer på en rask linje."
+      fastLine: "På en svært rask linje kan denne testen vise for lite."
+      killerScan: "Gratisappen KillerScan har en lengre hastighetstest med flere tilkoblinger."
   basic-auth-generator:
     ui:
       copied: Header kopiert til utklippstavlen

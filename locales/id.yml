@@ -1487,7 +1487,8 @@ tools:
       failed: "Server uji tidak menjawab. Mungkin jaringan atau pemblokir iklan memblokirnya."
       endedEarly: "Pengujian berhenti pada {limit} MB, jadi waktu ukurnya lebih singkat."
       about: "Diukur antara browser ini dan Cloudflare. Wi-Fi, VPN, dan program lain mengubah hasilnya, dan browser bisa lebih lambat daripada aplikasi."
-      killerScan: "KillerScan memakai lebih banyak koneksi, jadi bisa mengukur lebih tinggi di jalur cepat."
+      fastLine: "Di jalur yang sangat cepat, uji ini bisa menunjukkan angka di bawah kecepatan sebenarnya."
+      killerScan: "Aplikasi gratis KillerScan punya uji kecepatan yang lebih lama dengan lebih banyak koneksi."
   email-record-generator:
     title: Generator Catatan Email
     description: Buat catatan DNS TXT SPF dan DMARC. Pilih penyedia email dan kebijakan Anda, lalu salin keluarannya langsung ke DNS Anda.

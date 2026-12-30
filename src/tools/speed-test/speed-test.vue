@@ -108,9 +108,12 @@ async function start() {
       </div>
     </div>
 
-    <router-link to="/killer-scan" class="st-note st-more">
-      {{ t('tools.speed-test.ui.killerScan') }}
-    </router-link>
+    <div class="st-note st-message">
+      {{ t('tools.speed-test.ui.fastLine') }}
+      <router-link to="/killer-scan" class="st-more">
+        {{ t('tools.speed-test.ui.killerScan') }}
+      </router-link>
+    </div>
   </div>
 </template>
 
@@ -225,8 +228,20 @@ async function start() {
 }
 
 .st-more {
-  display: inline-block;
-  margin-top: 10px;
+  color: var(--kt-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+
+.st-more:hover {
+  color: var(--kt-accent-2);
+}
+
+/* In Light the word is dark and the ink is its underline. */
+html[data-kt-theme='light'] .st-more {
+  text-decoration-color: var(--kt-accent-sel);
+  text-decoration-thickness: 2px;
 }
 
 html:not(.dark) .st-cell {

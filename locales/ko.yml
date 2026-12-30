@@ -1487,7 +1487,8 @@ tools:
       failed: "테스트 서버가 답하지 않았습니다. 네트워크나 광고 차단기가 막았을 수 있습니다."
       endedEarly: "테스트가 {limit} MB에서 멈춰 더 짧게 측정했습니다."
       about: "이 브라우저와 Cloudflare 사이에서 측정했습니다. Wi-Fi, VPN, 다른 프로그램에 따라 결과가 달라지고, 브라우저는 앱보다 느릴 수 있습니다."
-      killerScan: "KillerScan은 연결을 더 많이 써서 빠른 회선에서 더 높게 측정할 수 있습니다."
+      fastLine: "아주 빠른 회선에서는 이 테스트가 실제보다 낮게 나올 수 있습니다."
+      killerScan: "무료 앱 KillerScan에는 더 많은 연결로 더 오래 재는 속도 테스트가 있습니다."
   email-record-generator:
     title: 이메일 레코드 생성기
     description: SPF와 DMARC DNS TXT 레코드를 생성합니다. 메일 공급자와 정책을 고르고 출력 결과를 DNS에 바로 복사하세요.

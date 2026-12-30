@@ -583,7 +583,8 @@ tools:
       failed: "El servidor de prueba no respondió. Puede que lo bloquee la red o un bloqueador de anuncios."
       endedEarly: "La prueba se detuvo a los {limit} MB, así que midió durante menos tiempo."
       about: "Medido entre este navegador y Cloudflare. El wifi, una VPN y otros programas cambian el resultado, y un navegador puede ser más lento que una aplicación."
-      killerScan: "KillerScan usa más conexiones, así que puede medir más en una línea rápida."
+      fastLine: "En una línea muy rápida, esta prueba puede marcar menos de lo real."
+      killerScan: "La aplicación gratuita KillerScan tiene una prueba de velocidad más larga y con más conexiones."
   date-time-converter:
     ui:
       formatJsLocaleDateString: Cadena de fecha de configuración regional JS

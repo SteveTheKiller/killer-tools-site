@@ -1487,7 +1487,8 @@ tools:
       failed: "The test server didn't answer. The network or an ad blocker may block it."
       endedEarly: "The test stopped at {limit} MB, so it measured for a shorter time."
       about: "Measured between this browser and Cloudflare. Wi-Fi, a VPN and other programs change the result, and a browser can be slower than an app."
-      killerScan: "KillerScan uses more connections, so it can measure more on a fast line."
+      fastLine: "On a very fast line, this test can read low."
+      killerScan: "The free KillerScan app has a longer speed test with more connections."
   email-record-generator:
     title: Email Record Generator
     description: Generate SPF and DMARC DNS TXT records. Pick your mail providers and policies, copy the output straight into your DNS.

@@ -580,7 +580,8 @@ tools:
       failed: "Le serveur de test n'a pas répondu. Le réseau ou un bloqueur de publicités le bloque peut-être."
       endedEarly: "Le test s'est arrêté à {limit} Mo, il a donc mesuré moins longtemps."
       about: "Mesuré entre ce navigateur et Cloudflare. Le Wi-Fi, un VPN et d'autres programmes changent le résultat, et un navigateur peut être plus lent qu'une application."
-      killerScan: "KillerScan utilise plus de connexions et peut donc mesurer davantage sur une ligne rapide."
+      fastLine: "Sur une ligne très rapide, ce test peut afficher moins que le débit réel."
+      killerScan: "L'application gratuite KillerScan propose un test de débit plus long, avec plus de connexions."
   date-time-converter:
     ui:
       formatJsLocaleDateString: Chaîne de date au format local JS

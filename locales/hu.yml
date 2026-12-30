@@ -1487,7 +1487,8 @@ tools:
       failed: "A tesztkiszolgáló nem válaszolt. Lehet, hogy a hálózat vagy egy reklámblokkoló letiltja."
       endedEarly: "A teszt {limit} MB-nál leállt, ezért rövidebb ideig mért."
       about: "A böngésző és a Cloudflare között mérve. A Wi-Fi, a VPN és más programok módosítják az eredményt, és egy böngésző lassabb lehet egy alkalmazásnál."
-      killerScan: "A KillerScan több kapcsolatot használ, ezért gyors vonalon többet mérhet."
+      fastLine: "Nagyon gyors vonalon ez a teszt a valósnál kevesebbet mutathat."
+      killerScan: "Az ingyenes KillerScan alkalmazásban hosszabb sebességteszt van, több kapcsolattal."
   email-record-generator:
     title: E-mail rekord generátor
     description: SPF és DMARC DNS TXT rekordok generálása. Válaszd ki a levelezési szolgáltatóidat és a házirendeket, majd másold az eredményt egyenesen a DNS-be.

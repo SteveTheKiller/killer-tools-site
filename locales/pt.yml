@@ -1104,7 +1104,8 @@ tools:
       failed: "O servidor de teste não respondeu. A rede ou um bloqueador de anúncios pode estar bloqueando."
       endedEarly: "O teste parou em {limit} MB, então mediu por menos tempo."
       about: "Medido entre este navegador e a Cloudflare. Wi-Fi, uma VPN e outros programas mudam o resultado, e um navegador pode ser mais lento que um aplicativo."
-      killerScan: "O KillerScan usa mais conexões, então pode medir mais em uma linha rápida."
+      fastLine: "Em uma linha muito rápida, este teste pode mostrar menos que a velocidade real."
+      killerScan: "O aplicativo gratuito KillerScan tem um teste de velocidade mais longo, com mais conexões."
   email-header-parser:
     ui:
       pasteHint: Cole os cabeçalhos brutos do e-mail abaixo.

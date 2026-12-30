@@ -1771,7 +1771,8 @@ tools:
       failed: "测试服务器没有回答。网络或广告拦截器可能阻止了它。"
       endedEarly: "测试在 {limit} MB 时停止，因此测量时间较短。"
       about: "在此浏览器与 Cloudflare 之间测量。Wi-Fi、VPN 和其他程序会影响结果，浏览器也可能比应用慢。"
-      killerScan: "KillerScan 使用更多连接，因此在高速线路上可以测得更高的数值。"
+      fastLine: "在非常快的线路上，此测试的结果可能低于实际速度。"
+      killerScan: "免费的 KillerScan 应用有时间更长、连接更多的速度测试。"
   integer-base-converter:
     ui:
       binary: 二进制

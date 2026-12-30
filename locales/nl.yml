@@ -1487,7 +1487,8 @@ tools:
       failed: De testserver heeft niet geantwoord. Mogelijk blokkeert het netwerk of een adblocker hem.
       endedEarly: De test is bij {limit} MB gestopt en heeft dus korter gemeten.
       about: Gemeten tussen deze browser en Cloudflare. Wifi, een VPN en andere programma's beïnvloeden het resultaat, en een browser kan trager zijn dan een app.
-      killerScan: KillerScan gebruikt meer verbindingen en kan daardoor op een snelle lijn meer meten.
+      fastLine: Op een heel snelle lijn kan deze test te weinig aangeven.
+      killerScan: De gratis app KillerScan heeft een langere snelheidstest met meer verbindingen.
   email-record-generator:
     title: E-mailrecords genereren
     description: Genereer SPF- en DMARC-DNS-TXT-records. Kies je e-mailproviders en beleid en kopieer de uitvoer zo je DNS in.

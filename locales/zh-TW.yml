@@ -1487,7 +1487,8 @@ tools:
       failed: "測試伺服器沒有回應。網路或廣告封鎖程式可能封鎖了它。"
       endedEarly: "測試在 {limit} MB 時停止，因此測量時間較短。"
       about: "在此瀏覽器與 Cloudflare 之間測量。Wi-Fi、VPN 和其他程式會影響結果，瀏覽器也可能比應用程式慢。"
-      killerScan: "KillerScan 使用更多連線，因此在高速線路上可以測得更高的數值。"
+      fastLine: "在非常快的線路上，此測試的結果可能低於實際速度。"
+      killerScan: "免費的 KillerScan 應用程式有時間更長、連線更多的速度測試。"
   email-record-generator:
     title: 電子郵件記錄產生器
     description: 產生 SPF 與 DMARC DNS TXT 記錄。選擇你的郵件服務供應商與原則，將結果直接複製到 DNS。

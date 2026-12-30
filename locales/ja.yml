@@ -1487,7 +1487,8 @@ tools:
       failed: "テストサーバーが応答しませんでした。ネットワークまたは広告ブロッカーがブロックしている可能性があります。"
       endedEarly: "テストは{limit} MBで止まったため、測定時間が短くなりました。"
       about: "このブラウザーとCloudflareの間で測定しました。Wi-Fi、VPN、ほかのプログラムによって結果は変わり、ブラウザーはアプリより遅いことがあります。"
-      killerScan: "KillerScanはより多くの接続を使うため、高速回線ではより高い値を測定できます。"
+      fastLine: "非常に速い回線では、このテストの値が実際より低くなることがあります。"
+      killerScan: "無料アプリのKillerScanには、より多くの接続で長めに測る速度テストがあります。"
   email-record-generator:
     title: メールレコード生成
     description: SPFとDMARCのDNS TXTレコードを生成します。メールプロバイダーとポリシーを選び、出力をそのままDNSにコピーします。

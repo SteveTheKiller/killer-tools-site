@@ -1487,7 +1487,8 @@ tools:
       failed: "Test sunucusu yanıt vermedi. Ağ veya bir reklam engelleyici engelliyor olabilir."
       endedEarly: "Test {limit} MB'ta durdu, bu yüzden daha kısa süre ölçtü."
       about: "Bu tarayıcı ile Cloudflare arasında ölçüldü. Wi-Fi, VPN ve başka programlar sonucu değiştirir ve bir tarayıcı bir uygulamadan yavaş olabilir."
-      killerScan: "KillerScan daha fazla bağlantı kullanır, bu yüzden hızlı bir hatta daha fazlasını ölçebilir."
+      fastLine: "Çok hızlı bir hatta bu test gerçek hızdan daha azını gösterebilir."
+      killerScan: "Ücretsiz KillerScan uygulamasında daha fazla bağlantı kullanan, daha uzun bir hız testi var."
   email-record-generator:
     title: E-posta kaydı oluşturucu
     description: SPF ve DMARC DNS TXT kayıtları oluştur. Posta sağlayıcılarını ve ilkeleri seç, çıktıyı doğrudan DNS'ine kopyala.

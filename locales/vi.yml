@@ -1491,7 +1491,8 @@ tools:
       failed: "Máy chủ kiểm tra không trả lời. Có thể mạng hoặc trình chặn quảng cáo đang chặn."
       endedEarly: "Bài kiểm tra dừng ở {limit} MB nên đo trong thời gian ngắn hơn."
       about: "Đo giữa trình duyệt này và Cloudflare. Wi-Fi, VPN và các chương trình khác làm thay đổi kết quả, và trình duyệt có thể chậm hơn ứng dụng."
-      killerScan: "KillerScan dùng nhiều kết nối hơn nên có thể đo được cao hơn trên đường truyền nhanh."
+      fastLine: "Trên đường truyền rất nhanh, bài kiểm tra này có thể cho kết quả thấp hơn tốc độ thực."
+      killerScan: "Ứng dụng miễn phí KillerScan có bài kiểm tra tốc độ dài hơn với nhiều kết nối hơn."
   email-record-generator:
     title: Trình tạo bản ghi email
     description: Tạo bản ghi DNS TXT cho SPF và DMARC. Chọn nhà cung cấp thư và chính sách, rồi sao chép kết quả trực tiếp vào DNS.

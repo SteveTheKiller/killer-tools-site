@@ -1487,7 +1487,8 @@ tools:
       failed: "Preizkusni strežnik ni odgovoril. Morda ga blokira omrežje ali zaviralec oglasov."
       endedEarly: "Preizkus se je ustavil pri {limit} MB, zato je meril krajši čas."
       about: "Izmerjeno med tem brskalnikom in Cloudflare. Wi-Fi, VPN in drugi programi spremenijo rezultat, brskalnik pa je lahko počasnejši od aplikacije."
-      killerScan: "KillerScan uporablja več povezav, zato lahko na hitri povezavi izmeri več."
+      fastLine: "Na zelo hitri liniji lahko ta preizkus pokaže manj od dejanske hitrosti."
+      killerScan: "Brezplačna aplikacija KillerScan ima daljši preizkus hitrosti z več povezavami."
   email-record-generator:
     title: Generator zapisov za e-pošto
     description: Ustvarite zapise DNS TXT za SPF in DMARC. Izberite ponudnike e-pošte in pravilnike ter rezultat kopirajte neposredno v svoj DNS.

@@ -1487,7 +1487,8 @@ tools:
       failed: "Serwer testowy nie odpowiedział. Może go blokować sieć lub bloker reklam."
       endedEarly: "Test zatrzymał się na {limit} MB, więc mierzył krócej."
       about: "Zmierzono między tą przeglądarką a Cloudflare. Wi-Fi, VPN i inne programy zmieniają wynik, a przeglądarka może być wolniejsza od aplikacji."
-      killerScan: "KillerScan używa większej liczby połączeń, więc na szybkim łączu może zmierzyć więcej."
+      fastLine: "Na bardzo szybkim łączu ten test może pokazać mniej niż rzeczywista prędkość."
+      killerScan: "Darmowa aplikacja KillerScan ma dłuższy test prędkości z większą liczbą połączeń."
   email-record-generator:
     title: Generator rekordów poczty
     description: Generuj rekordy DNS TXT dla SPF i DMARC. Wybierz dostawców poczty i zasady, a wynik skopiuj prosto do DNS.

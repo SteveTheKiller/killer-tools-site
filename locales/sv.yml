@@ -1487,7 +1487,8 @@ tools:
       failed: "Testservern svarade inte. Nätverket eller en annonsblockerare kanske blockerar den."
       endedEarly: "Testet stannade vid {limit} MB och mätte därför kortare tid."
       about: "Mätt mellan den här webbläsaren och Cloudflare. Wi-Fi, en VPN och andra program påverkar resultatet, och en webbläsare kan vara långsammare än en app."
-      killerScan: "KillerScan använder fler anslutningar och kan därför mäta mer på en snabb lina."
+      fastLine: "På en mycket snabb lina kan det här testet visa för lite."
+      killerScan: "Gratisappen KillerScan har ett längre hastighetstest med fler anslutningar."
   email-record-generator:
     title: Generator för e-postposter
     description: Generera SPF- och DMARC-poster av typen TXT för DNS. Välj dina e-postleverantörer och principer och kopiera resultatet direkt till din DNS.

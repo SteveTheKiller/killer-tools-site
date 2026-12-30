@@ -1487,7 +1487,8 @@ tools:
       failed: "Testovací server neodpověděl. Možná ho blokuje síť nebo blokátor reklam."
       endedEarly: "Test se zastavil na {limit} MB, takže měřil kratší dobu."
       about: "Měřeno mezi tímto prohlížečem a Cloudflare. Wi-Fi, VPN a jiné programy výsledek mění a prohlížeč může být pomalejší než aplikace."
-      killerScan: "KillerScan používá více připojení, takže na rychlé lince může naměřit více."
+      fastLine: "Na velmi rychlé lince může tento test ukázat méně, než je skutečná rychlost."
+      killerScan: "Bezplatná aplikace KillerScan má delší test rychlosti s více připojeními."
   email-record-generator:
     title: Generátor e-mailových záznamů
     description: Generujte TXT záznamy DNS pro SPF a DMARC. Vyberte poskytovatele pošty a zásady a výstup zkopírujte přímo do DNS.
