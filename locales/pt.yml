@@ -1104,10 +1104,10 @@ tools:
       jitter: "Jitter"
       start: "Iniciar"
       stop: "Parar"
-      dataUse: "Um teste pode usar até 1 GB de dados."
+      dataUse: "Um teste pode usar até 200 MB de dados."
       busy: "O servidor pede uma pausa. Tente de novo mais tarde."
       failed: "O servidor de teste não respondeu. A rede ou um bloqueador de anúncios pode estar bloqueando."
-      endedEarly: "O teste parou em 500 MB, então mediu por menos tempo."
+      endedEarly: "O teste parou em {limit} MB, então mediu por menos tempo."
       about: "Medido entre este navegador e a Cloudflare. Wi-Fi, uma VPN e outros programas mudam o resultado, e um navegador pode ser mais lento que um aplicativo."
       killerScan: "O KillerScan usa mais conexões, então pode medir mais em uma linha rápida."
   email-header-parser:

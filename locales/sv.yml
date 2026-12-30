@@ -1487,10 +1487,10 @@ tools:
       jitter: "Jitter"
       start: "Starta"
       stop: "Stoppa"
-      dataUse: "Ett test kan använda upp till 1 GB data."
+      dataUse: "Ett test kan använda upp till 200 MB data."
       busy: "Servern ber om en paus. Försök igen senare."
       failed: "Testservern svarade inte. Nätverket eller en annonsblockerare kanske blockerar den."
-      endedEarly: "Testet stannade vid 500 MB och mätte därför kortare tid."
+      endedEarly: "Testet stannade vid {limit} MB och mätte därför kortare tid."
       about: "Mätt mellan den här webbläsaren och Cloudflare. Wi-Fi, en VPN och andra program påverkar resultatet, och en webbläsare kan vara långsammare än en app."
       killerScan: "KillerScan använder fler anslutningar och kan därför mäta mer på en snabb lina."
   email-record-generator:

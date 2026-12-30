@@ -580,10 +580,10 @@ tools:
       jitter: "Gigue"
       start: "Démarrer"
       stop: "Arrêter"
-      dataUse: "Un test peut utiliser jusqu'à 1 Go de données."
+      dataUse: "Un test peut utiliser jusqu'à 200 Mo de données."
       busy: "Le serveur demande une pause. Réessayez plus tard."
       failed: "Le serveur de test n'a pas répondu. Le réseau ou un bloqueur de publicités le bloque peut-être."
-      endedEarly: "Le test s'est arrêté à 500 Mo, il a donc mesuré moins longtemps."
+      endedEarly: "Le test s'est arrêté à {limit} Mo, il a donc mesuré moins longtemps."
       about: "Mesuré entre ce navigateur et Cloudflare. Le Wi-Fi, un VPN et d'autres programmes changent le résultat, et un navigateur peut être plus lent qu'une application."
       killerScan: "KillerScan utilise plus de connexions et peut donc mesurer davantage sur une ligne rapide."
   date-time-converter:

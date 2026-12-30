@@ -1487,10 +1487,10 @@ tools:
       jitter: "Nihanje (jitter)"
       start: "Začni"
       stop: "Ustavi"
-      dataUse: "Preizkus lahko porabi do 1 GB podatkov."
+      dataUse: "Preizkus lahko porabi do 200 MB podatkov."
       busy: "Strežnik prosi za premor. Poskusite znova pozneje."
       failed: "Preizkusni strežnik ni odgovoril. Morda ga blokira omrežje ali zaviralec oglasov."
-      endedEarly: "Preizkus se je ustavil pri 500 MB, zato je meril krajši čas."
+      endedEarly: "Preizkus se je ustavil pri {limit} MB, zato je meril krajši čas."
       about: "Izmerjeno med tem brskalnikom in Cloudflare. Wi-Fi, VPN in drugi programi spremenijo rezultat, brskalnik pa je lahko počasnejši od aplikacije."
       killerScan: "KillerScan uporablja več povezav, zato lahko na hitri povezavi izmeri več."
   email-record-generator:

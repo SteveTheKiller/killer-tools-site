@@ -583,10 +583,10 @@ tools:
       jitter: "Variación (jitter)"
       start: "Iniciar"
       stop: "Detener"
-      dataUse: "Una prueba puede usar hasta 1 GB de datos."
+      dataUse: "Una prueba puede usar hasta 200 MB de datos."
       busy: "El servidor pide una pausa. Inténtalo de nuevo más tarde."
       failed: "El servidor de prueba no respondió. Puede que lo bloquee la red o un bloqueador de anuncios."
-      endedEarly: "La prueba se detuvo a los 500 MB, así que midió durante menos tiempo."
+      endedEarly: "La prueba se detuvo a los {limit} MB, así que midió durante menos tiempo."
       about: "Medido entre este navegador y Cloudflare. El wifi, una VPN y otros programas cambian el resultado, y un navegador puede ser más lento que una aplicación."
       killerScan: "KillerScan usa más conexiones, así que puede medir más en una línea rápida."
   date-time-converter:

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BusyError, createTransport, maxDownloadRequest, maxUploadRequest, measureLatency, measureSpeed } from './speed-test.service';
+import { BusyError, createTransport, limits, measureLatency, measureSpeed } from './speed-test.service';
 
 const { t, locale } = useI18n();
 
@@ -10,7 +10,8 @@ const latency = ref<number | null>(null);
 const jitter = ref<number | null>(null);
 const download = ref<number | null>(null);
 const upload = ref<number | null>(null);
-const endedEarly = ref(false);
+// The MB at which a direction ended early, added up when both did.
+const stoppedAt = ref(0);
 const error = ref<'busy' | 'failed' | null>(null);
 
 const running = computed(() => phase.value !== null);
@@ -38,7 +39,7 @@ async function start() {
   const control = new AbortController();
   stop = control;
   latency.value = jitter.value = download.value = upload.value = error.value = null;
-  endedEarly.value = false;
+  stoppedAt.value = 0;
   share.value = 0;
   phase.value = 'latency';
   // Lets the page show that it runs before the upload's bytes are made.
@@ -46,15 +47,17 @@ async function start() {
   try {
     const transport = createTransport();
     ({ latency: latency.value, jitter: jitter.value } = await measureLatency(transport.ping, control.signal));
-    for (const [name, speed, largest] of [['download', download, maxDownloadRequest], ['upload', upload, maxUploadRequest]] as const) {
+    for (const [name, speed] of [['download', download], ['upload', upload]] as const) {
       phase.value = name;
       share.value = 0;
-      const result = await measureSpeed(transport[name], largest, control.signal, (mbps, part) => {
+      const result = await measureSpeed(transport[name], limits[name], control.signal, (mbps, part) => {
         speed.value = mbps;
         share.value = part;
       });
       speed.value = result.mbps;
-      endedEarly.value ||= result.endedEarly;
+      if (result.endedEarly) {
+        stoppedAt.value += limits[name].maxBytes / 1e6;
+      }
     }
   }
   catch (problem) {
@@ -97,8 +100,8 @@ async function start() {
       <div v-if="error" class="st-note st-message">
         <ErrorText>{{ t(`tools.speed-test.ui.${error}`) }}</ErrorText>
       </div>
-      <div v-if="endedEarly && !running" class="st-note st-message">
-        {{ t('tools.speed-test.ui.endedEarly') }}
+      <div v-if="stoppedAt && !running" class="st-note st-message">
+        {{ t('tools.speed-test.ui.endedEarly', { limit: format(stoppedAt, 0) }) }}
       </div>
       <div v-if="done" class="st-note st-message">
         {{ t('tools.speed-test.ui.about') }}

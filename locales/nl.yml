@@ -1487,10 +1487,10 @@ tools:
       jitter: Jitter
       start: Start
       stop: Stoppen
-      dataUse: Een test kan tot 1 GB aan data verbruiken.
+      dataUse: Een test kan tot 200 MB aan data verbruiken.
       busy: De server vraagt om een pauze. Probeer het later opnieuw.
       failed: De testserver heeft niet geantwoord. Mogelijk blokkeert het netwerk of een adblocker hem.
-      endedEarly: De test is bij 500 MB gestopt en heeft dus korter gemeten.
+      endedEarly: De test is bij {limit} MB gestopt en heeft dus korter gemeten.
       about: Gemeten tussen deze browser en Cloudflare. Wifi, een VPN en andere programma's beïnvloeden het resultaat, en een browser kan trager zijn dan een app.
       killerScan: KillerScan gebruikt meer verbindingen en kan daardoor op een snelle lijn meer meten.
   email-record-generator:

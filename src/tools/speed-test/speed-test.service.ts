@@ -3,9 +3,11 @@ const server = 'https://speed.cloudflare.com';
 const connections = 2;
 // The sizes Cloudflare's own test asks for. The server refuses some others.
 const requestSizes = [1e6, 10e6, 25e6];
-export const maxDownloadRequest = 25e6;
-export const maxUploadRequest = 10e6;
-const maxBytes = 500e6;
+// After about 350 MB the server asks for a pause of an hour.
+export const limits = {
+  download: { maxRequest: 25e6, maxBytes: 125e6 },
+  upload: { maxRequest: 10e6, maxBytes: 75e6 },
+};
 const warmup = 3000;
 const measured = 10_000;
 
@@ -34,7 +36,7 @@ function randomBytes(length: number): Uint8Array<ArrayBuffer> {
 }
 
 export function createTransport(): Transport {
-  const payload = randomBytes(maxUploadRequest);
+  const payload = randomBytes(limits.upload.maxRequest);
   return {
     async ping(signal) {
       const response = await fetch(`${server}/__down?bytes=0`, { cache: 'no-store', signal });
@@ -91,7 +93,7 @@ export async function measureLatency(ping: Transport['ping'], signal: AbortSigna
   return { latency: [...times].sort((a, b) => a - b)[2], jitter: steps.reduce((sum, step) => sum + step, 0) / steps.length };
 }
 
-export async function measureSpeed(transfer: Transfer, maxRequest: number, stop: AbortSignal, onProgress: (mbps: number, share: number) => void = () => {}): Promise<Speed> {
+export async function measureSpeed(transfer: Transfer, { maxRequest, maxBytes }: { maxRequest: number, maxBytes: number }, stop: AbortSignal, onProgress: (mbps: number, share: number) => void = () => {}): Promise<Speed> {
   stop.throwIfAborted();
   const over = new AbortController();
   const end = () => over.abort();
@@ -110,7 +112,7 @@ export async function measureSpeed(transfer: Transfer, maxRequest: number, stop:
 
   const timers = [
     setTimeout(() => {
-      from = { time: performance.now(), bytes: total };
+      from ??= { time: performance.now(), bytes: total };
     }, warmup),
     setTimeout(end, warmup + measured),
   ];
@@ -128,6 +130,10 @@ export async function measureSpeed(transfer: Transfer, maxRequest: number, stop:
           return;
         }
         total += count;
+        // A fast line would use up its data within the warmup, so a third of it ends the warmup too.
+        if (total >= maxBytes / 3) {
+          from ??= { time: performance.now(), bytes: total };
+        }
         onProgress(speed(), Math.min(1, (performance.now() - start) / (warmup + measured)));
         if (total >= maxBytes) {
           endedEarly = true;

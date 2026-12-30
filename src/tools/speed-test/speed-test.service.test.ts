@@ -1,6 +1,6 @@
 import type { Transport } from './speed-test.service';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BusyError, measureLatency, measureSpeed } from './speed-test.service';
+import { BusyError, limits, measureLatency, measureSpeed } from './speed-test.service';
 
 beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] }));
 afterEach(() => vi.useRealTimers());
@@ -42,7 +42,7 @@ async function finish<T>(promise: Promise<T>): Promise<T> {
 describe('measureSpeed', () => {
   it('measures a line, without its slow start', async () => {
     const { transfer, sizes, mostOpen } = line(80, 2500);
-    const { mbps, endedEarly } = await finish(measureSpeed(transfer, 25e6, new AbortController().signal));
+    const { mbps, endedEarly } = await finish(measureSpeed(transfer, limits.download, new AbortController().signal));
     expect(mbps).toBeGreaterThan(78);
     expect(mbps).toBeLessThan(82);
     expect(endedEarly).toBe(false);
@@ -52,30 +52,40 @@ describe('measureSpeed', () => {
   });
 
   // The server refuses some sizes in between.
-  it.each([[10e6, [1e6, 10e6]], [25e6, [1e6, 10e6, 25e6]]])('asks for more at once on a fast line, up to %d bytes, in the sizes of Cloudflare\'s own test', async (limit, steps) => {
+  it.each([['upload', [1e6, 10e6]], ['download', [1e6, 10e6, 25e6]]] as const)('asks for more at once in a fast %s, in the sizes of Cloudflare\'s own test', async (direction, steps) => {
     const { transfer, sizes } = line(300);
-    await finish(measureSpeed(transfer, limit, new AbortController().signal));
+    await finish(measureSpeed(transfer, limits[direction], new AbortController().signal));
     expect([...new Set(sizes)]).toEqual(steps);
   });
 
-  it('stops at 500 MB and says so', async () => {
+  // The server asks for a pause of an hour after about 350 MB.
+  it.each([['download', 125e6], ['upload', 75e6]] as const)('stops the %s at %d bytes and says so', async (direction, most) => {
     let bytes = 0;
-    const { transfer } = line(2000);
+    const { transfer } = line(500);
     const counted: Transport['download'] = (size, onBytes, signal) => transfer(size, (part) => {
       bytes += part;
       onBytes(part);
     }, signal);
-    const { mbps, endedEarly } = await finish(measureSpeed(counted, 25e6, new AbortController().signal));
+    const { mbps, endedEarly } = await finish(measureSpeed(counted, limits[direction], new AbortController().signal));
     expect(endedEarly).toBe(true);
-    expect(mbps).toBeGreaterThan(1900);
-    expect(mbps).toBeLessThan(2100);
-    expect(bytes).toBeLessThan(520e6);
+    expect(mbps).toBeGreaterThan(480);
+    expect(mbps).toBeLessThan(520);
+    expect(bytes).toBeGreaterThanOrEqual(most);
+    expect(bytes).toBeLessThan(most * 1.05);
+  });
+
+  it('leaves out the slow start of a line that uses up its data within the warmup', async () => {
+    const { transfer } = line(800, 500);
+    const { mbps, endedEarly } = await finish(measureSpeed(transfer, limits.download, new AbortController().signal));
+    expect(endedEarly).toBe(true);
+    expect(mbps).toBeGreaterThan(780);
+    expect(mbps).toBeLessThan(820);
   });
 
   it('ends when it is stopped', async () => {
     const stop = new AbortController();
     const { transfer } = line(50);
-    const running = measureSpeed(transfer, 25e6, stop.signal);
+    const running = measureSpeed(transfer, limits.download, stop.signal);
     setTimeout(() => stop.abort(), 1000);
     await expect(finish(running)).rejects.toThrow();
   });
@@ -84,7 +94,7 @@ describe('measureSpeed', () => {
     const transfer = vi.fn(async () => {
       throw new BusyError();
     });
-    await expect(finish(measureSpeed(transfer, 25e6, new AbortController().signal))).rejects.toBeInstanceOf(BusyError);
+    await expect(finish(measureSpeed(transfer, limits.download, new AbortController().signal))).rejects.toBeInstanceOf(BusyError);
     expect(transfer.mock.calls.length).toBeLessThanOrEqual(2);
   });
 });

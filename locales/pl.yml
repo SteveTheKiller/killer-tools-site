@@ -1487,10 +1487,10 @@ tools:
       jitter: "Jitter"
       start: "Rozpocznij"
       stop: "Zatrzymaj"
-      dataUse: "Test może zużyć do 1 GB danych."
+      dataUse: "Test może zużyć do 200 MB danych."
       busy: "Serwer prosi o przerwę. Spróbuj ponownie później."
       failed: "Serwer testowy nie odpowiedział. Może go blokować sieć lub bloker reklam."
-      endedEarly: "Test zatrzymał się na 500 MB, więc mierzył krócej."
+      endedEarly: "Test zatrzymał się na {limit} MB, więc mierzył krócej."
       about: "Zmierzono między tą przeglądarką a Cloudflare. Wi-Fi, VPN i inne programy zmieniają wynik, a przeglądarka może być wolniejsza od aplikacji."
       killerScan: "KillerScan używa większej liczby połączeń, więc na szybkim łączu może zmierzyć więcej."
   email-record-generator:

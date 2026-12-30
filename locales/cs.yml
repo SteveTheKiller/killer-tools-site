@@ -1487,10 +1487,10 @@ tools:
       jitter: "Kolísání (jitter)"
       start: "Spustit"
       stop: "Zastavit"
-      dataUse: "Test může spotřebovat až 1 GB dat."
+      dataUse: "Test může spotřebovat až 200 MB dat."
       busy: "Server žádá o přestávku. Zkuste to znovu později."
       failed: "Testovací server neodpověděl. Možná ho blokuje síť nebo blokátor reklam."
-      endedEarly: "Test se zastavil na 500 MB, takže měřil kratší dobu."
+      endedEarly: "Test se zastavil na {limit} MB, takže měřil kratší dobu."
       about: "Měřeno mezi tímto prohlížečem a Cloudflare. Wi-Fi, VPN a jiné programy výsledek mění a prohlížeč může být pomalejší než aplikace."
       killerScan: "KillerScan používá více připojení, takže na rychlé lince může naměřit více."
   email-record-generator:

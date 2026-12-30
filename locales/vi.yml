@@ -1491,10 +1491,10 @@ tools:
       jitter: "Độ dao động (jitter)"
       start: "Bắt đầu"
       stop: "Dừng"
-      dataUse: "Một lần kiểm tra có thể dùng tới 1 GB dữ liệu."
+      dataUse: "Một lần kiểm tra có thể dùng tới 200 MB dữ liệu."
       busy: "Máy chủ yêu cầu tạm dừng. Hãy thử lại sau."
       failed: "Máy chủ kiểm tra không trả lời. Có thể mạng hoặc trình chặn quảng cáo đang chặn."
-      endedEarly: "Bài kiểm tra dừng ở 500 MB nên đo trong thời gian ngắn hơn."
+      endedEarly: "Bài kiểm tra dừng ở {limit} MB nên đo trong thời gian ngắn hơn."
       about: "Đo giữa trình duyệt này và Cloudflare. Wi-Fi, VPN và các chương trình khác làm thay đổi kết quả, và trình duyệt có thể chậm hơn ứng dụng."
       killerScan: "KillerScan dùng nhiều kết nối hơn nên có thể đo được cao hơn trên đường truyền nhanh."
   email-record-generator:
