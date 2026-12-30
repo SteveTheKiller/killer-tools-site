@@ -1346,11 +1346,10 @@ tools:
     description: İleri düzey kullanıcılar için ücretsiz kabuk. Bir dosya tarayıcısı, bir terminal ve bir metin düzenleyici tek pencereyi, tek sekme şeridini ve tek tuş setini paylaşır.
   domain-lookup:
     title: Alan adı sorgulama
-    description: "WHOIS kayıt ayrıntıları, e-posta DNS denetimleri (MX, SPF, DKIM, DMARC) ve Cloudflare ile Google arasında karşılaştırılan bir DNS kaydı."
+    description: "WHOIS kayıt ayrıntıları, e-posta DNS denetimleri (MX, SPF, DKIM, DMARC) ve Cloudflare ile Google arasında karşılaştırılan DNS kayıtları."
     ui:
       dns:
         title: "DNS kaydı karşılaştırma"
-        type: "Kayıt türü"
         comparing: "Karşılaştırılıyor..."
         agree: "İki çözümleyici de aynı yanıtı veriyor."
         differ: "Yanıtlar farklı. Yeni bir değişiklik, yaşam süresi (TTL) dolana kadar sürebilir."
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "Hiçbir çözümleyici yanıt vermedi."
         noAnswer: "Yanıt yok. Ağ engelliyor olabilir."
         noName: "Bu ad mevcut değil."
-        noRecord: "Bu türde bir kayıt yok."
+        noRecord: "Kayıt yok"
         failed: "Çözümleyici başarısız oldu (durum {status})."
         ttl: "Önbelleğinde {seconds} sn kaldı"
         about: "Bunlar herkese açık çözümleyicilerdir, birçok şehirdeki sunucular değil. Her biri size en yakın konumdan yanıt verir."

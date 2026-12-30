@@ -1346,11 +1346,10 @@ tools:
     description: Free shell for power users. A file browser, a terminal, and a text editor share one window, one tab strip, and one set of keys.
   domain-lookup:
     title: Domain Lookup
-    description: "WHOIS registration details, email DNS checks (MX, SPF, DKIM, DMARC), and a DNS record compared between Cloudflare and Google."
+    description: "WHOIS registration details, email DNS checks (MX, SPF, DKIM, DMARC), and DNS records compared between Cloudflare and Google."
     ui:
       dns:
         title: "DNS record comparison"
-        type: "Record type"
         comparing: "Comparing..."
         agree: "Both resolvers give the same answer."
         differ: "The answers differ. A recent change can take until the time to live runs out."
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "No resolver answered."
         noAnswer: "No answer. The network may block it."
         noName: "This name doesn't exist."
-        noRecord: "There is no record of this type."
+        noRecord: "No records"
         failed: "The resolver failed (status {status})."
         ttl: "{seconds} s left in its cache"
         about: "These are public resolvers, not servers in many cities. Each one answers from the location nearest to you."

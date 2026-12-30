@@ -1350,11 +1350,10 @@ tools:
     description: Trình shell miễn phí cho người dùng chuyên sâu. Trình duyệt tệp, terminal và trình soạn thảo văn bản dùng chung một cửa sổ, một thanh tab và một bộ phím.
   domain-lookup:
     title: Tra cứu tên miền
-    description: "Thông tin đăng ký WHOIS, kiểm tra DNS email (MX, SPF, DKIM, DMARC) và một bản ghi DNS được so sánh giữa Cloudflare và Google."
+    description: "Thông tin đăng ký WHOIS, kiểm tra DNS email (MX, SPF, DKIM, DMARC) và các bản ghi DNS được so sánh giữa Cloudflare và Google."
     ui:
       dns:
         title: "So sánh bản ghi DNS"
-        type: "Loại bản ghi"
         comparing: "Đang so sánh..."
         agree: "Cả hai máy chủ phân giải đều cho cùng một câu trả lời."
         differ: "Các câu trả lời khác nhau. Một thay đổi gần đây có thể mất thời gian cho đến khi hết thời gian tồn tại (TTL)."
@@ -1362,7 +1361,7 @@ tools:
         noneAnswered: "Không có máy chủ phân giải nào trả lời."
         noAnswer: "Không có câu trả lời. Có thể mạng đang chặn."
         noName: "Tên này không tồn tại."
-        noRecord: "Không có bản ghi thuộc loại này."
+        noRecord: "Không có bản ghi"
         failed: "Máy chủ phân giải gặp lỗi (trạng thái {status})."
         ttl: "Còn {seconds} giây trong bộ nhớ đệm"
         about: "Đây là các máy chủ phân giải công cộng, không phải máy chủ ở nhiều thành phố. Mỗi máy chủ trả lời từ địa điểm gần bạn nhất."

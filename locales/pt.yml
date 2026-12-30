@@ -965,7 +965,6 @@ tools:
     ui:
       dns:
         title: "Comparação de registros DNS"
-        type: "Tipo de registro"
         comparing: "Comparando..."
         agree: "Os dois resolvedores dão a mesma resposta."
         differ: "As respostas são diferentes. Uma mudança recente pode levar até o tempo de vida (TTL) acabar."
@@ -973,7 +972,7 @@ tools:
         noneAnswered: "Nenhum resolvedor respondeu."
         noAnswer: "Sem resposta. A rede pode estar bloqueando."
         noName: "Este nome não existe."
-        noRecord: "Não há registro deste tipo."
+        noRecord: "Nenhum registro"
         failed: "O resolvedor falhou (status {status})."
         ttl: "Restam {seconds} s no cache dele"
         about: "São resolvedores públicos, não servidores em muitas cidades. Cada um responde do local mais próximo de você."
@@ -1054,7 +1053,7 @@ tools:
       email: E-mail
       phone: Telefone
     title: Consulta de domínio
-    description: "Dados de registro WHOIS, verificações de DNS de e-mail (MX, SPF, DKIM, DMARC) e um registro DNS comparado entre Cloudflare e Google."
+    description: "Dados de registro WHOIS, verificações de DNS de e-mail (MX, SPF, DKIM, DMARC) e registros DNS comparados entre Cloudflare e Google."
   ip-lookup:
     title: "Consulta de IP"
     description: "Mostra a quem pertence um endereço IP, ou o seu próprio endereço e provedor."

@@ -1346,11 +1346,10 @@ tools:
     description: Shell gratuita per utenti esperti. Un file browser, un terminale e un editor di testo condividono una finestra, una barra delle schede e un set di tasti.
   domain-lookup:
     title: Ricerca dominio
-    description: "Dettagli di registrazione WHOIS, controlli DNS email (MX, SPF, DKIM, DMARC) e un record DNS confrontato tra Cloudflare e Google."
+    description: "Dettagli di registrazione WHOIS, controlli DNS email (MX, SPF, DKIM, DMARC) e record DNS confrontati tra Cloudflare e Google."
     ui:
       dns:
         title: "Confronto di record DNS"
-        type: "Tipo di record"
         comparing: "Confronto..."
         agree: "I due resolver danno la stessa risposta."
         differ: "Le risposte sono diverse. Una modifica recente può richiedere fino alla scadenza del tempo di vita (TTL)."
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "Nessun resolver ha risposto."
         noAnswer: "Nessuna risposta. La rete potrebbe bloccarlo."
         noName: "Questo nome non esiste."
-        noRecord: "Non c'è alcun record di questo tipo."
+        noRecord: "Nessun record"
         failed: "Il resolver non è riuscito a rispondere (stato {status})."
         ttl: "Ancora {seconds} s nella sua cache"
         about: "Sono resolver pubblici, non server in molte città. Ognuno risponde dalla sede più vicina a te."

@@ -1346,11 +1346,10 @@ tools:
     description: מעטפת חינמית למשתמשי קצה מתקדמים. דפדפן קבצים, מסוף ועורך טקסט חולקים חלון אחד, פס לשוניות אחד וערכת מקשים אחת.
   domain-lookup:
     title: חיפוש דומיין
-    description: "פרטי רישום WHOIS, בדיקות DNS לדוא\"ל (MX, SPF, DKIM, DMARC) ורשומת DNS בהשוואה בין Cloudflare ל-Google."
+    description: "פרטי רישום WHOIS, בדיקות DNS לדוא\"ל (MX, SPF, DKIM, DMARC) ורשומות DNS בהשוואה בין Cloudflare ל-Google."
     ui:
       dns:
         title: "השוואת רשומות DNS"
-        type: "סוג הרשומה"
         comparing: "משווה..."
         agree: "שני שרתי ה-DNS נותנים אותה תשובה."
         differ: "התשובות שונות. שינוי חדש יכול להימשך עד שזמן החיים (TTL) יסתיים."
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "אף שרת DNS לא ענה."
         noAnswer: "אין תשובה. ייתכן שהרשת חוסמת אותו."
         noName: "השם הזה לא קיים."
-        noRecord: "אין רשומה מהסוג הזה."
+        noRecord: "אין רשומות"
         failed: "שרת ה-DNS נכשל (סטטוס {status})."
         ttl: "נותרו {seconds} שניות במטמון שלו"
         about: "אלה שרתי DNS ציבוריים, לא שרתים בערים רבות. כל אחד עונה מהמיקום הקרוב אליכם ביותר."

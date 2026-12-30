@@ -1346,11 +1346,10 @@ tools:
     description: Darmowa powłoka dla zaawansowanych użytkowników. Przeglądarka plików, terminal i edytor tekstu dzielą jedno okno, jeden pasek kart i jeden zestaw klawiszy.
   domain-lookup:
     title: Wyszukiwanie domeny
-    description: "Dane rejestracyjne WHOIS, kontrole DNS poczty (MX, SPF, DKIM, DMARC) oraz rekord DNS porównany między Cloudflare i Google."
+    description: "Dane rejestracyjne WHOIS, kontrole DNS poczty (MX, SPF, DKIM, DMARC) oraz rekordy DNS porównane między Cloudflare i Google."
     ui:
       dns:
         title: "Porównanie rekordów DNS"
-        type: "Typ rekordu"
         comparing: "Porównywanie..."
         agree: "Oba serwery DNS dają tę samą odpowiedź."
         differ: "Odpowiedzi się różnią. Niedawna zmiana może trwać do wygaśnięcia czasu życia (TTL)."
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "Żaden serwer DNS nie odpowiedział."
         noAnswer: "Brak odpowiedzi. Sieć może go blokować."
         noName: "Ta nazwa nie istnieje."
-        noRecord: "Nie ma rekordu tego typu."
+        noRecord: "Brak rekordów"
         failed: "Serwer DNS zgłosił błąd (status {status})."
         ttl: "Jeszcze {seconds} s w jego pamięci podręcznej"
         about: "To publiczne serwery DNS, a nie serwery w wielu miastach. Każdy odpowiada z miejsca najbliższego Tobie."

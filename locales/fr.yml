@@ -441,7 +441,6 @@ tools:
     ui:
       dns:
         title: "Comparaison d'enregistrements DNS"
-        type: "Type d'enregistrement"
         comparing: "Comparaison..."
         agree: "Les deux résolveurs donnent la même réponse."
         differ: "Les réponses diffèrent. Un changement récent peut prendre jusqu'à la fin de la durée de vie (TTL)."
@@ -449,7 +448,7 @@ tools:
         noneAnswered: "Aucun résolveur n'a répondu."
         noAnswer: "Pas de réponse. Le réseau le bloque peut-être."
         noName: "Ce nom n'existe pas."
-        noRecord: "Il n'y a aucun enregistrement de ce type."
+        noRecord: "Aucun enregistrement"
         failed: "Le résolveur a échoué (statut {status})."
         ttl: "Encore {seconds} s dans son cache"
         about: "Ce sont des résolveurs publics, pas des serveurs dans de nombreuses villes. Chacun répond depuis l'emplacement le plus proche de vous."
@@ -530,7 +529,7 @@ tools:
       email: E-mail
       phone: Téléphone
     title: Recherche de domaine
-    description: "Informations WHOIS, vérifications DNS de la messagerie (MX, SPF, DKIM, DMARC) et un enregistrement DNS comparé entre Cloudflare et Google."
+    description: "Informations WHOIS, vérifications DNS de la messagerie (MX, SPF, DKIM, DMARC) et des enregistrements DNS comparés entre Cloudflare et Google."
   ip-lookup:
     title: "Recherche d'IP"
     description: "Indique à qui appartient une adresse IP, ou votre propre adresse et votre fournisseur."

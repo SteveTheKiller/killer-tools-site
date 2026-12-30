@@ -1346,11 +1346,10 @@ tools:
     description: Ingyenes shell haladó felhasználóknak. Egy fájlböngésző, egy terminál és egy szövegszerkesztő osztozik egy ablakon, egy lapsávon és egy billentyűkészleten.
   domain-lookup:
     title: Domain lekérdezés
-    description: "WHOIS regisztrációs adatok, e-mail DNS ellenőrzések (MX, SPF, DKIM, DMARC), és egy DNS-rekord összehasonlítása a Cloudflare és a Google között."
+    description: "WHOIS regisztrációs adatok, e-mail DNS ellenőrzések (MX, SPF, DKIM, DMARC), és DNS-rekordok összehasonlítása a Cloudflare és a Google között."
     ui:
       dns:
         title: "DNS-rekordok összehasonlítása"
-        type: "Rekordtípus"
         comparing: "Összehasonlítás..."
         agree: "Mindkét DNS-kiszolgáló ugyanazt válaszolja."
         differ: "A válaszok eltérnek. Egy friss módosítás az élettartam (TTL) lejártáig is eltarthat."
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "Egyik DNS-kiszolgáló sem válaszolt."
         noAnswer: "Nincs válasz. Lehet, hogy a hálózat letiltja."
         noName: "Ez a név nem létezik."
-        noRecord: "Nincs ilyen típusú rekord."
+        noRecord: "Nincs rekord"
         failed: "A DNS-kiszolgáló hibát jelzett (állapot: {status})."
         ttl: "Még {seconds} mp a gyorsítótárában"
         about: "Ezek nyilvános DNS-kiszolgálók, nem sok városban álló szerverek. Mindegyik az Önhöz legközelebbi helyről válaszol."

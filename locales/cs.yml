@@ -1346,11 +1346,10 @@ tools:
     description: Bezplatný shell pro pokročilé uživatele. Správce souborů, terminál a textový editor sdílejí jedno okno, jeden pruh karet a jednu sadu kláves.
   domain-lookup:
     title: Vyhledání domény
-    description: "Registrační údaje WHOIS, kontroly DNS e-mailu (MX, SPF, DKIM, DMARC) a záznam DNS porovnaný mezi Cloudflare a Googlem."
+    description: "Registrační údaje WHOIS, kontroly DNS e-mailu (MX, SPF, DKIM, DMARC) a záznamy DNS porovnané mezi Cloudflare a Googlem."
     ui:
       dns:
         title: "Porovnání záznamů DNS"
-        type: "Typ záznamu"
         comparing: "Porovnávám..."
         agree: "Oba servery DNS dávají stejnou odpověď."
         differ: "Odpovědi se liší. Nedávná změna může trvat, dokud nevyprší doba platnosti (TTL)."
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "Neodpověděl žádný server DNS."
         noAnswer: "Bez odpovědi. Možná ho blokuje síť."
         noName: "Tento název neexistuje."
-        noRecord: "Žádný záznam tohoto typu neexistuje."
+        noRecord: "Žádné záznamy"
         failed: "Server DNS selhal (stav {status})."
         ttl: "V mezipaměti ještě {seconds} s"
         about: "Jsou to veřejné servery DNS, ne servery v mnoha městech. Každý odpovídá z místa, které je vám nejblíže."

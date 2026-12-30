@@ -71,3 +71,12 @@ export async function compareResolvers(name: string, type: RecordType, fetcher: 
   const answered = answers.filter(answer => answer.answered).map(answer => comparable(answer, type));
   return { name, type, agree: answered.length < 2 ? null : new Set(answered).size === 1, resolvers: answers };
 }
+
+export function compareAllTypes(name: string): Promise<Comparison[]> {
+  return Promise.all(recordTypes.map(type => compareResolvers(name, type)));
+}
+
+// Every question about an alias is answered with its CNAME too. Only the type's own records count, in the same order for each resolver.
+export function recordsOf({ answers }: ResolverAnswer, type: RecordType): string[] {
+  return answers.filter(answer => answer.type === typeNumbers[type]).map(answer => answer.data ?? '').sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+}

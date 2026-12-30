@@ -1358,7 +1358,6 @@ tools:
     ui:
       dns:
         title: "Sammenlign DNS-poster"
-        type: "Posttype"
         comparing: "Sammenligner..."
         agree: "Begge DNS-serverne gir samme svar."
         differ: "Svarene er forskjellige. En ny endring kan ta tid til levetiden (TTL) er utløpt."
@@ -1366,7 +1365,7 @@ tools:
         noneAnswered: "Ingen DNS-server svarte."
         noAnswer: "Ingen svar. Nettverket blokkerer den kanskje."
         noName: "Dette navnet finnes ikke."
-        noRecord: "Det finnes ingen post av denne typen."
+        noRecord: "Ingen poster"
         failed: "DNS-serveren feilet (status {status})."
         ttl: "{seconds} s igjen i hurtigbufferen"
         about: "Dette er offentlige DNS-servere, ikke servere i mange byer. Hver av dem svarer fra stedet som er nærmest deg."
@@ -1447,7 +1446,7 @@ tools:
       email: E-post
       phone: Telefon
     title: Domeneoppslag
-    description: "WHOIS-registreringsdetaljer, DNS-sjekker for e-post (MX, SPF, DKIM, DMARC) og en DNS-post sammenlignet mellom Cloudflare og Google."
+    description: "WHOIS-registreringsdetaljer, DNS-sjekker for e-post (MX, SPF, DKIM, DMARC) og DNS-poster sammenlignet mellom Cloudflare og Google."
   ip-lookup:
     title: "IP-oppslag"
     description: "Viser hvem en IP-adresse tilhører, eller din egen adresse og leverandør."

@@ -1190,7 +1190,6 @@ tools:
     ui:
       dns:
         title: "DNS-Eintrag vergleichen"
-        type: "Eintragstyp"
         comparing: "Vergleiche..."
         agree: "Beide Resolver geben dieselbe Antwort."
         differ: "Die Antworten unterscheiden sich. Eine neue Änderung kann dauern, bis die Gültigkeitsdauer (TTL) abgelaufen ist."
@@ -1198,7 +1197,7 @@ tools:
         noneAnswered: "Kein Resolver hat geantwortet."
         noAnswer: "Keine Antwort. Vielleicht blockiert ihn das Netzwerk."
         noName: "Diesen Namen gibt es nicht."
-        noRecord: "Es gibt keinen Eintrag dieses Typs."
+        noRecord: "Keine Einträge"
         failed: "Der Resolver ist gescheitert (Status {status})."
         ttl: "Noch {seconds} s in seinem Cache"
         about: "Das sind öffentliche Resolver, keine Server in vielen Städten. Jeder antwortet vom Standort, der dir am nächsten ist."
@@ -1279,7 +1278,7 @@ tools:
       email: E-Mail
       phone: Telefon
     title: Domain-Abfrage
-    description: "WHOIS-Registrierungsdaten, DNS-Prüfungen für E-Mail (MX, SPF, DKIM, DMARC) und ein DNS-Eintrag im Vergleich zwischen Cloudflare und Google."
+    description: "WHOIS-Registrierungsdaten, DNS-Prüfungen für E-Mail (MX, SPF, DKIM, DMARC) und DNS-Einträge im Vergleich zwischen Cloudflare und Google."
   ip-lookup:
     title: "IP-Suche"
     description: "Zeigt, wem eine IP-Adresse gehört, oder deine eigene Adresse und deinen Anbieter."

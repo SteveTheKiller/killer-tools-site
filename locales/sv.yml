@@ -1346,11 +1346,10 @@ tools:
     description: Kostnadsfritt skal för avancerade användare. En filutforskare, en terminal och en textredigerare delar ett fönster, en flikrad och en uppsättning kortkommandon.
   domain-lookup:
     title: Domänuppslag
-    description: "WHOIS-registreringsuppgifter, DNS-kontroller för e-post (MX, SPF, DKIM, DMARC) och en DNS-post jämförd mellan Cloudflare och Google."
+    description: "WHOIS-registreringsuppgifter, DNS-kontroller för e-post (MX, SPF, DKIM, DMARC) och DNS-poster jämförda mellan Cloudflare och Google."
     ui:
       dns:
         title: "Jämför DNS-poster"
-        type: "Posttyp"
         comparing: "Jämför..."
         agree: "Båda DNS-servrarna ger samma svar."
         differ: "Svaren skiljer sig åt. En ny ändring kan dröja tills livslängden (TTL) har gått ut."
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "Ingen DNS-server svarade."
         noAnswer: "Inget svar. Nätverket kanske blockerar den."
         noName: "Namnet finns inte."
-        noRecord: "Det finns ingen post av den här typen."
+        noRecord: "Inga poster"
         failed: "DNS-servern misslyckades (status {status})."
         ttl: "{seconds} s kvar i dess cache"
         about: "Det här är publika DNS-servrar, inte servrar i många städer. Var och en svarar från den plats som är närmast dig."

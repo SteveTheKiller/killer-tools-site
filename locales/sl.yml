@@ -1346,11 +1346,10 @@ tools:
     description: Brezplačna lupina za zahtevne uporabnike. Brskalnik datotek, terminal in urejevalnik besedila si delijo eno okno, eno vrstico zavihkov in en nabor bližnjic.
   domain-lookup:
     title: Poizvedba o domeni
-    description: "Podatki o registraciji WHOIS, preverjanja DNS za e-pošto (MX, SPF, DKIM, DMARC) in zapis DNS, primerjan med Cloudflare in Googlom."
+    description: "Podatki o registraciji WHOIS, preverjanja DNS za e-pošto (MX, SPF, DKIM, DMARC) in zapisi DNS, primerjani med Cloudflare in Googlom."
     ui:
       dns:
         title: "Primerjava zapisov DNS"
-        type: "Vrsta zapisa"
         comparing: "Primerjam..."
         agree: "Oba strežnika DNS dajeta enak odgovor."
         differ: "Odgovora se razlikujeta. Nedavna sprememba lahko traja, dokler ne poteče čas veljavnosti (TTL)."
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "Odgovoril ni noben strežnik DNS."
         noAnswer: "Ni odgovora. Morda ga blokira omrežje."
         noName: "To ime ne obstaja."
-        noRecord: "Zapisa te vrste ni."
+        noRecord: "Ni zapisov"
         failed: "Strežnik DNS ni uspel odgovoriti (stanje {status})."
         ttl: "Še {seconds} s v njegovem predpomnilniku"
         about: "To so javni strežniki DNS, ne strežniki v številnih mestih. Vsak odgovarja z lokacije, ki vam je najbližja."

@@ -19,7 +19,7 @@ All notable changes to this project will be documented in this file. See [standa
 
 - Added Speed Test, which measures download, upload and latency to Cloudflare's nearest server.
 - Added IP Lookup, which shows who an address belongs to, or your own address and provider.
-- Domain Lookup compares a DNS record between Cloudflare and Google, with the time left in each cache.
+- Domain Lookup compares a domain's DNS records between Cloudflare and Google, with the time left in each cache.
 - Added KillerBench to the app sidebar, search and launch shortcuts.
 - Added a local QR image reader with the shared KillerTools decoder and private link scanner, explanations for hidden destinations and disguised downloads, confirmation before opening flagged links, and Wi-Fi password copying. Images and decoded content stay in the browser; destinations are never visited during scanning. Reading stops after about two seconds on a busy image without a code.
 - Group Policy Reference no longer recommends AlwaysInstallElevated or turning Defender's real-time protection off, and has the Office macro and Application Guard policies with Microsoft's own registry values.

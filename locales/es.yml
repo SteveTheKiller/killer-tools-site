@@ -444,7 +444,6 @@ tools:
     ui:
       dns:
         title: "Comparación de registros DNS"
-        type: "Tipo de registro"
         comparing: "Comparando..."
         agree: "Los dos servidores DNS dan la misma respuesta."
         differ: "Las respuestas son distintas. Un cambio reciente puede tardar hasta que se agote el tiempo de vida (TTL)."
@@ -452,7 +451,7 @@ tools:
         noneAnswered: "Ningún servidor DNS respondió."
         noAnswer: "Sin respuesta. Puede que la red lo bloquee."
         noName: "Este nombre no existe."
-        noRecord: "No hay ningún registro de este tipo."
+        noRecord: "Sin registros"
         failed: "El servidor DNS falló (estado {status})."
         ttl: "Quedan {seconds} s en su caché"
         about: "Son servidores DNS públicos, no servidores en muchas ciudades. Cada uno responde desde la ubicación más cercana a ti."
@@ -533,7 +532,7 @@ tools:
       email: Correo electrónico
       phone: Teléfono
     title: Búsqueda de dominio
-    description: "Datos de registro WHOIS, comprobaciones DNS de correo (MX, SPF, DKIM, DMARC) y un registro DNS comparado entre Cloudflare y Google."
+    description: "Datos de registro WHOIS, comprobaciones DNS de correo (MX, SPF, DKIM, DMARC) y registros DNS comparados entre Cloudflare y Google."
   ip-lookup:
     title: "Consulta de IP"
     description: "Muestra a quién pertenece una dirección IP, o tu propia dirección y tu proveedor."

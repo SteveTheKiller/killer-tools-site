@@ -5,7 +5,7 @@ import DnsComparison from './dns-comparison.vue';
 const { t } = useI18n();
 
 const domain = ref('');
-const searched = ref<{ typed: string } | null>(null);
+const searched = ref<{ typed: string, domain: string } | null>(null);
 const loading = ref(false);
 
 // ---- Helpers ----
@@ -462,7 +462,7 @@ async function runLookup() {
     dmarc: { status: 'loading', value: [] },
   };
 
-  searched.value = { typed: domain.value };
+  searched.value = { typed: domain.value, domain: d };
   await Promise.allSettled([runWhois(d), runEmailChecks(d)]);
   loading.value = false;
 }

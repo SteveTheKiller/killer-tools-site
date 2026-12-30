@@ -1350,7 +1350,6 @@ tools:
     ui:
       dns:
         title: "DNS 記錄比較"
-        type: "記錄類型"
         comparing: "正在比較..."
         agree: "兩個解析器給出相同的結果。"
         differ: "結果不同。最近的變更可能要等到存留時間（TTL）結束才會生效。"
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: "沒有解析器回應。"
         noAnswer: "沒有回應。網路可能封鎖了它。"
         noName: "此名稱不存在。"
-        noRecord: "沒有此類型的記錄。"
+        noRecord: "沒有記錄"
         failed: "解析器發生錯誤（狀態 {status}）。"
         ttl: "快取還剩 {seconds} 秒"
         about: "這些是公用解析器，不是分布在許多城市的伺服器。每個解析器都從離你最近的位置回應。"

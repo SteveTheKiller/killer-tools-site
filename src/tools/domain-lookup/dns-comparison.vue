@@ -1,17 +1,13 @@
 <script setup lang="ts">
-import type { Comparison, DnsRecord, RecordType, ResolverAnswer } from './dns-resolvers.service';
-import KtSelect from '@/components/KtSelect.vue';
-import { compareResolvers, dnsNamePattern, recordTypes } from './dns-resolvers.service';
+import type { Comparison, ResolverAnswer } from './dns-resolvers.service';
+import { compareAllTypes, dnsNamePattern, recordsOf, resolvers } from './dns-resolvers.service';
 
-// What the page searched for. Each search is a new object, so the same domain searched again is asked again.
-const props = defineProps<{ search: { typed: string } }>();
+// What the page searched for, and the domain WHOIS got. Each search is a new object, so the same domain searched again is asked again.
+const props = defineProps<{ search: { typed: string, domain: string } }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 
-const type = ref<RecordType>('A');
-const loading = ref(false);
-const result = ref<Comparison | null>(null);
-const typeOptions = recordTypes.map(value => ({ label: value, value }));
+const results = ref<Comparison[] | null>(null);
 
 // The name as it was typed, because www can have records of its own. Empty when it isn't a domain.
 const name = computed(() => {
@@ -24,46 +20,34 @@ const name = computed(() => {
   }
 });
 
-let latest = 0;
-async function compare() {
-  const run = ++latest;
-  loading.value = name.value !== '';
+watch(() => props.search, async (search) => {
+  results.value = null;
   if (!name.value) {
     return;
   }
-  const answer = await compareResolvers(name.value, type.value);
-  // A slower answer to an earlier question must not replace this one.
-  if (run === latest) {
-    result.value = answer;
-    loading.value = false;
+  const answers = await compareAllTypes(name.value);
+  // A slower answer to an earlier search must not replace this one.
+  if (search === props.search) {
+    results.value = answers;
   }
-}
-
-watch(() => props.search, () => {
-  result.value = null;
-  void compare();
 }, { immediate: true });
-watch(type, compare);
 
 const verdict = computed(() => {
-  if (loading.value || !result.value) {
-    return { tag: 'default', text: t('tools.domain-lookup.ui.dns.comparing') };
+  const all = results.value;
+  if (!all) {
+    return { types: [], text: t('tools.domain-lookup.ui.dns.comparing') };
   }
-  if (result.value.agree !== null) {
-    return result.value.agree
-      ? { tag: 'success', text: t('tools.domain-lookup.ui.dns.agree') }
-      : { tag: 'warning', text: t('tools.domain-lookup.ui.dns.differ') };
+  const differ = all.filter(({ agree }) => agree === false);
+  if (differ.length > 0) {
+    return { types: differ, text: t('tools.domain-lookup.ui.dns.differ') };
   }
-  const answered = result.value.resolvers.some(resolver => resolver.answered);
-  return { tag: 'info', text: answered ? t('tools.domain-lookup.ui.dns.oneAnswered') : t('tools.domain-lookup.ui.dns.noneAnswered') };
+  const open = all.filter(({ agree }) => agree === null);
+  if (open.length > 0) {
+    const answered = open.some(result => result.resolvers.some(resolver => resolver.answered));
+    return { types: open.length < all.length ? open : [], text: answered ? t('tools.domain-lookup.ui.dns.oneAnswered') : t('tools.domain-lookup.ui.dns.noneAnswered') };
+  }
+  return { types: [], text: t('tools.domain-lookup.ui.dns.agree') };
 });
-
-const typeNames: Record<number, string> = { 1: 'A', 2: 'NS', 5: 'CNAME', 15: 'MX', 16: 'TXT', 28: 'AAAA', 33: 'SRV', 46: 'RRSIG', 257: 'CAA' };
-// A record of another type, such as the CNAME on the way to an address, says which it is.
-function otherType(record: DnsRecord) {
-  const recordType = typeNames[record.type ?? 0] ?? `TYPE${record.type}`;
-  return recordType === result.value?.type ? '' : recordType;
-}
 
 function withoutRecords({ answered, status }: ResolverAnswer) {
   if (!answered) {
@@ -74,36 +58,77 @@ function withoutRecords({ answered, status }: ResolverAnswer) {
   }
   return status === 0 ? t('tools.domain-lookup.ui.dns.noRecord') : t('tools.domain-lookup.ui.dns.failed', { status });
 }
+
+// A resolver that has the same trouble with every type says so once, under its name.
+const columns = computed(() => resolvers.map((resolver, i) => {
+  const own = results.value?.map(result => result.resolvers[i]) ?? [];
+  const trouble = own.every(({ status }) => status !== 0 && status === own[0].status);
+  return { name: resolver.name, trouble: own.length > 0 && trouble ? withoutRecords(own[0]) : '' };
+}));
+
+const seconds = computed(() => new Intl.NumberFormat(locale.value, { style: 'unit', unit: 'second', unitDisplay: 'narrow', numberingSystem: 'latn' }));
+
+function isEmpty({ type, resolvers: answers }: Comparison) {
+  const answered = answers.filter(resolver => resolver.answered);
+  return answered.length > 0 && answered.every(resolver => resolver.status === 0 && recordsOf(resolver, type).length === 0);
+}
+const empty = computed(() => results.value?.filter(isEmpty) ?? []);
+
+const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(result)).map((result) => {
+  const sides = result.resolvers.filter((_, i) => !columns.value[i].trouble).map(resolver => ({
+    name: resolver.name,
+    records: recordsOf(resolver, result.type),
+    without: withoutRecords(resolver),
+    ttl: resolver.ttl === null ? [] : [{ of: '', seconds: resolver.ttl }],
+  }));
+  // Texts are long and there can be dozens, so the same ones aren't shown twice.
+  const once = result.type === 'TXT' && result.agree && sides.length > 1;
+  return {
+    type: result.type,
+    tag: { true: 'success', false: 'warning', null: 'default' }[`${result.agree}`],
+    sides: once ? [{ ...sides[0], name: 'both', ttl: sides.flatMap(side => side.ttl.map(ttl => ({ ...ttl, of: side.name }))) }] : sides,
+  };
+}).filter(row => row.sides.length > 0));
 </script>
 
 <template>
-  <div v-if="name" class="dc-terminal" :aria-busy="loading">
+  <div v-if="name" class="dc-terminal" :aria-busy="!results">
     <div class="dc-terminal-bar">
       <span class="dc-terminal-title">{{ t('tools.domain-lookup.ui.dns.title') }}</span>
-      <bdi class="dc-name">{{ name }}</bdi>
-      <KtSelect v-model:value="type" class="dc-type" :options="typeOptions" :aria-label="t('tools.domain-lookup.ui.dns.type')" />
-    </div>
-
-    <div class="dc-verdict" role="status">
-      <span class="kt-tag" :class="`kt-tag-${verdict.tag}`">{{ type }}</span>
-      <span>{{ verdict.text }}</span>
-    </div>
-    <div v-if="result" class="dc-answers" :class="{ 'dc-answers-old': loading }">
-      <div v-for="resolver in result.resolvers" :key="resolver.name" class="dc-resolver" :data-test-id="`dns-${resolver.name}`">
-        <div class="dc-resolver-bar">
-          <span class="dc-resolver-name">{{ resolver.name }}</span>
-          <span v-if="resolver.ttl !== null" class="dc-ttl">{{ t('tools.domain-lookup.ui.dns.ttl', { seconds: resolver.ttl }) }}</span>
-        </div>
-        <div v-for="(record, i) in resolver.answers" :key="i" class="dc-record">
-          <span v-if="otherType(record)" class="dc-other">{{ otherType(record) }}</span>
-          <bdi>{{ record.data }}</bdi>
-        </div>
-        <div v-if="resolver.answers.length === 0" class="dc-note">
-          {{ withoutRecords(resolver) }}
-        </div>
+      <bdi v-if="name !== search.domain" class="dc-name">{{ name }}</bdi>
+      <div class="dc-verdict" role="status" data-test-id="dns-verdict">
+        <span v-for="{ type, agree } in verdict.types" :key="type" class="kt-tag" :class="agree === false ? 'kt-tag-warning' : 'kt-tag-default'">{{ type }}</span>
+        <span>{{ verdict.text }}</span>
       </div>
     </div>
-    <div class="dc-note">
+
+    <div v-if="results" class="dc-answers">
+      <div class="dc-row">
+        <span />
+        <div v-for="column in columns" :key="column.name">
+          <span class="dc-resolver-name">{{ column.name }}</span>
+          <span v-if="column.trouble" class="dc-dim">{{ column.trouble }}</span>
+        </div>
+      </div>
+      <div v-for="row in rows" :key="row.type" class="dc-row">
+        <span class="kt-tag" :class="`kt-tag-${row.tag}`">{{ row.type }}</span>
+        <div v-for="side in row.sides" :key="side.name" :class="{ 'dc-alone': row.sides.length === 1 }" :data-test-id="`dns-${row.type}-${side.name}`">
+          <div v-for="(record, i) in side.records" :key="i" class="dc-record">
+            <bdi>{{ record }}</bdi>
+            <template v-if="i === side.records.length - 1">
+              <span v-for="ttl in side.ttl" :key="ttl.of" class="dc-dim" :title="t('tools.domain-lookup.ui.dns.ttl', { seconds: ttl.seconds })">{{ `${ttl.of} ${seconds.format(ttl.seconds)}`.trim() }}</span>
+            </template>
+          </div>
+          <span v-if="side.records.length === 0" class="dc-dim">{{ side.without }}</span>
+        </div>
+      </div>
+      <div v-if="empty.length > 0" class="dc-none" data-test-id="dns-none">
+        <span v-for="{ type } in empty" :key="type" class="kt-tag kt-tag-default">{{ type }}</span>
+        <span class="dc-dim">{{ t('tools.domain-lookup.ui.dns.noRecord') }}</span>
+      </div>
+    </div>
+    <!-- A server near you is the usual reason for another answer -->
+    <div v-if="results?.some(({ agree }) => agree === false)" class="dc-about dc-dim">
       {{ t('tools.domain-lookup.ui.dns.about') }}
     </div>
   </div>
@@ -113,12 +138,14 @@ function withoutRecords({ answered, status }: ResolverAnswer) {
 /* The same card as the results around it. Its -terminal names take the shared title and light theme rules. */
 .dc-terminal {
   align-self: start;
-  padding-bottom: 4px;
+  padding-bottom: 6px;
   background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
   border-radius: 6px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-size: 0.75rem;
+  line-height: 1.4;
   transition: border-color 0.15s;
 }
 
@@ -131,80 +158,76 @@ function withoutRecords({ answered, status }: ResolverAnswer) {
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
-  padding: 8px 10px 2px;
+  padding: 10px 10px 2px;
 }
 
-.dc-name {
-  flex: 1 1 100px;
-  min-width: 0;
-  font-size: 0.72rem;
+.dc-name,
+.dc-dim {
+  font-size: 0.7rem;
   color: rgba(255, 255, 255, 0.5);
   overflow-wrap: anywhere;
 }
 
-.dc-type {
-  flex: 0 0 110px;
-}
-
-.dc-verdict {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.dc-answers {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  transition: opacity 0.15s;
-}
-
-/* The answer for the type before, until the new one is here */
-.dc-answers-old {
-  opacity: 0.4;
-}
-
-.dc-resolver-bar {
+.dc-verdict,
+.dc-none {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 2px 10px;
-  padding: 6px 12px 4px;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.dc-none {
+  padding: 3px 12px;
+}
+
+.dc-verdict,
+.dc-resolver-name {
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .dc-resolver-name {
-  font-size: 0.75rem;
+  margin-inline-end: 8px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.82);
 }
 
-.dc-ttl {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.5);
+.dc-row {
+  display: grid;
+  grid-template-columns: 58px 1fr 1fr;
+  gap: 0 10px;
+  align-items: start;
+  padding: 3px 12px;
+}
+
+.dc-row > * {
+  min-width: 0;
+}
+
+.dc-row > .kt-tag {
+  justify-self: start;
+}
+
+.dc-row + .dc-row,
+.dc-none {
+  border-top: 1px solid rgba(var(--kt-accent-rgb), 0.07);
+}
+
+/* The other resolver gave no answers, so this one has its room */
+.dc-alone {
+  grid-column: 2 / -1;
 }
 
 .dc-record {
-  padding: 4px 12px;
-  font-size: 0.75rem;
-  line-height: 1.5;
   color: var(--kt-accent);
   overflow-wrap: anywhere;
 }
 
-.dc-other {
-  margin-inline-end: 6px;
-  color: rgba(255, 255, 255, 0.5);
+.dc-record .dc-dim {
+  margin-inline-start: 6px;
+  white-space: nowrap;
 }
 
-.dc-note {
-  padding: 4px 12px 6px;
-  font-size: 0.7rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.5);
+.dc-about {
+  padding: 3px 12px 0;
 }
 
 html:not(.dark) .dc-verdict,
@@ -213,9 +236,7 @@ html:not(.dark) .dc-resolver-name {
 }
 
 html:not(.dark) .dc-name,
-html:not(.dark) .dc-ttl,
-html:not(.dark) .dc-other,
-html:not(.dark) .dc-note {
+html:not(.dark) .dc-dim {
   color: rgba(0, 0, 0, 0.65) !important;
 }
 </style>

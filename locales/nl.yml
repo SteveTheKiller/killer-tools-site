@@ -1346,11 +1346,10 @@ tools:
     description: Gratis shell voor powerusers. Een bestandsbrowser, een terminal en een teksteditor delen één venster, één tabbalk en één set toetsen.
   domain-lookup:
     title: Domein opzoeken
-    description: WHOIS-registratiegegevens, DNS-controles voor e-mail (MX, SPF, DKIM, DMARC) en een DNS-record vergeleken tussen Cloudflare en Google.
+    description: WHOIS-registratiegegevens, DNS-controles voor e-mail (MX, SPF, DKIM, DMARC) en DNS-records vergeleken tussen Cloudflare en Google.
     ui:
       dns:
         title: DNS-records vergelijken
-        type: Recordtype
         comparing: Vergelijken...
         agree: Beide resolvers geven hetzelfde antwoord.
         differ: De antwoorden verschillen. Een recente wijziging kan tot het verlopen van de time to live duren.
@@ -1358,7 +1357,7 @@ tools:
         noneAnswered: Geen enkele resolver heeft geantwoord.
         noAnswer: Geen antwoord. Het netwerk blokkeert dit mogelijk.
         noName: Deze naam bestaat niet.
-        noRecord: Er is geen record van dit type.
+        noRecord: Geen records
         failed: De resolver is mislukt (status {status}).
         ttl: nog {seconds} s in de cache
         about: Dit zijn openbare resolvers, geen servers in veel steden. Elke resolver antwoordt vanaf de locatie die het dichtst bij je is.

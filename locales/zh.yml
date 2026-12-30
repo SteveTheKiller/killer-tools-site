@@ -1632,7 +1632,6 @@ tools:
     ui:
       dns:
         title: "DNS 记录比较"
-        type: "记录类型"
         comparing: "正在比较..."
         agree: "两个解析器给出相同的结果。"
         differ: "结果不同。最近的更改可能要等到生存时间（TTL）结束才会生效。"
@@ -1640,7 +1639,7 @@ tools:
         noneAnswered: "没有解析器作出回答。"
         noAnswer: "没有回答。网络可能阻止了它。"
         noName: "此名称不存在。"
-        noRecord: "没有此类型的记录。"
+        noRecord: "没有记录"
         failed: "解析器出错（状态 {status}）。"
         ttl: "缓存还剩 {seconds} 秒"
         about: "这些是公共解析器，不是分布在许多城市的服务器。每个解析器都从离你最近的位置回答。"
