@@ -16,7 +16,7 @@ defineProps<{ apps: { name: string, icon: string, url: string }[], label: string
 
 <style scoped>
 .app-icons { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 12px 4px; margin: 28px 0 24px; }
-.app-icons a { display: grid; justify-items: center; gap: 4px; border-radius: 6px; color: inherit; font-size: 12px; text-align: center; text-decoration: none; transition: transform .12s; }
+.app-icons a { display: grid; justify-items: center; gap: 4px; border-radius: var(--kt-corner); color: inherit; font-size: 12px; text-align: center; text-decoration: none; transition: transform .12s; }
 /* The family pop, as on the cards */
 .app-icons a:hover { transform: translateY(-3px); }
 .app-icons a:focus-visible { outline: 2px solid var(--kt-accent); outline-offset: 2px; }

@@ -100,11 +100,11 @@ useHead({
   gap: 0;
 }
 
-/* Hero banner: frameless image block, just the family corner rounding */
+/* Hero banner: frameless image block */
 .hero-card {
   margin-top: 12px;
   line-height: 0;
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
 }
 
@@ -154,7 +154,7 @@ html:not(.dark) .robot-attrib { color: rgba(0, 0, 0, 0.4); }
   background: var(--kt-modal, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat;
   background-size: 256px 256px;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   padding: 18px 24px 22px;
   transition: border-color 0.15s, box-shadow 0.12s, transform 0.12s;
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onClickOutside } from '@vueuse/core';
+import KtSelect from '@/components/KtSelect.vue';
 import { buildDmarcRecord, buildSpfRecord, findInvalidIp } from './email-record-generator.service';
 
 const { t } = useI18n();
@@ -65,14 +65,6 @@ const spfRecord = computed(() => spfInvalidIp.value === undefined
 
 const spfLookupCount = computed(() => spfProviders.value.length);
 
-// SPF enforcement dropdown
-const spfEnfMenu = ref(false);
-const spfEnfRef = ref<HTMLElement | null>(null);
-onClickOutside(spfEnfRef, () => {
-  spfEnfMenu.value = false;
-});
-const spfEnfLabel = computed(() => spfEnforcementOptions.value.find(o => o.value === spfEnforcement.value)?.label ?? spfEnforcement.value);
-
 // --- DMARC ---
 const dmarcPolicy = ref('reject');
 const dmarcSubdomainPolicy = ref('');
@@ -93,22 +85,7 @@ const dmarcAlignmentOptions = computed(() => [
   { label: t('tools.email-record-generator.ui.strict'), value: 's' },
 ]);
 
-// DMARC policy dropdown
-const dmarcPolMenu = ref(false);
-const dmarcPolRef = ref<HTMLElement | null>(null);
-onClickOutside(dmarcPolRef, () => {
-  dmarcPolMenu.value = false;
-});
-const dmarcPolLabel = computed(() => dmarcPolicyOptions.value.find(o => o.value === dmarcPolicy.value)?.label ?? dmarcPolicy.value);
-
-// DMARC subdomain policy dropdown
-const dmarcSpMenu = ref(false);
-const dmarcSpRef = ref<HTMLElement | null>(null);
-onClickOutside(dmarcSpRef, () => {
-  dmarcSpMenu.value = false;
-});
 const dmarcSpOptions = computed(() => [{ label: t('tools.email-record-generator.ui.sameAsMainPolicy'), value: '' }, ...dmarcPolicyOptions.value]);
-const dmarcSpLabel = computed(() => dmarcSpOptions.value.find(o => o.value === dmarcSubdomainPolicy.value)?.label ?? t('tools.email-record-generator.ui.sameAsMainPolicy'));
 
 const dmarcRecord = computed(() => buildDmarcRecord({
   policy: dmarcPolicy.value,
@@ -187,7 +164,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
       <div class="erg-input-area">
         <input
           v-model="spfCustomIps"
-          class="erg-input"
+          class="erg-input kt-field"
           :placeholder="`${t('tools.email-record-generator.ui.examplePrefix')} 203.0.113.5, 198.51.100.0/24`"
           spellcheck="false"
         >
@@ -197,28 +174,8 @@ const dmarcRecord = computed(() => buildDmarcRecord({
       <div class="erg-section-header">
         {{ t('tools.email-record-generator.ui.enforcement') }}
       </div>
-      <div ref="spfEnfRef" class="erg-dropdown-area">
-        <button
-          type="button"
-          class="erg-dd-btn"
-          :class="{ 'erg-dd-btn-open': spfEnfMenu }"
-          @click="spfEnfMenu = !spfEnfMenu"
-        >
-          <span class="erg-dd-label">{{ spfEnfLabel }}</span>
-          <span class="erg-dd-caret">{{ spfEnfMenu ? '▴' : '▾' }}</span>
-        </button>
-        <div v-if="spfEnfMenu" class="erg-dd-menu">
-          <button
-            v-for="opt in spfEnforcementOptions"
-            :key="opt.value"
-            type="button"
-            class="erg-dd-option"
-            :class="{ 'erg-dd-option-active': spfEnforcement === opt.value }"
-            @click="spfEnforcement = opt.value; spfEnfMenu = false"
-          >
-            {{ opt.label }}
-          </button>
-        </div>
+      <div class="erg-dropdown-area">
+        <KtSelect v-model:value="spfEnforcement" class="erg-select" :options="spfEnforcementOptions" :label="t('tools.email-record-generator.ui.enforcement')" />
       </div>
     </div>
 
@@ -240,56 +197,16 @@ const dmarcRecord = computed(() => buildDmarcRecord({
       <div class="erg-section-header">
         {{ t('tools.email-record-generator.ui.policy') }}
       </div>
-      <div ref="dmarcPolRef" class="erg-dropdown-area">
-        <button
-          type="button"
-          class="erg-dd-btn"
-          :class="{ 'erg-dd-btn-open': dmarcPolMenu }"
-          @click="dmarcPolMenu = !dmarcPolMenu"
-        >
-          <span class="erg-dd-label">{{ dmarcPolLabel }}</span>
-          <span class="erg-dd-caret">{{ dmarcPolMenu ? '▴' : '▾' }}</span>
-        </button>
-        <div v-if="dmarcPolMenu" class="erg-dd-menu">
-          <button
-            v-for="opt in dmarcPolicyOptions"
-            :key="opt.value"
-            type="button"
-            class="erg-dd-option"
-            :class="{ 'erg-dd-option-active': dmarcPolicy === opt.value }"
-            @click="dmarcPolicy = opt.value; dmarcPolMenu = false"
-          >
-            {{ opt.label }}
-          </button>
-        </div>
+      <div class="erg-dropdown-area">
+        <KtSelect v-model:value="dmarcPolicy" class="erg-select" :options="dmarcPolicyOptions" :label="t('tools.email-record-generator.ui.policy')" />
       </div>
 
       <!-- Subdomain policy -->
       <div class="erg-section-header">
         {{ t('tools.email-record-generator.ui.subdomainPolicy') }}
       </div>
-      <div ref="dmarcSpRef" class="erg-dropdown-area">
-        <button
-          type="button"
-          class="erg-dd-btn"
-          :class="{ 'erg-dd-btn-open': dmarcSpMenu }"
-          @click="dmarcSpMenu = !dmarcSpMenu"
-        >
-          <span class="erg-dd-label">{{ dmarcSpLabel }}</span>
-          <span class="erg-dd-caret">{{ dmarcSpMenu ? '▴' : '▾' }}</span>
-        </button>
-        <div v-if="dmarcSpMenu" class="erg-dd-menu">
-          <button
-            v-for="opt in dmarcSpOptions"
-            :key="opt.value"
-            type="button"
-            class="erg-dd-option"
-            :class="{ 'erg-dd-option-active': dmarcSubdomainPolicy === opt.value }"
-            @click="dmarcSubdomainPolicy = opt.value; dmarcSpMenu = false"
-          >
-            {{ opt.label }}
-          </button>
-        </div>
+      <div class="erg-dropdown-area">
+        <KtSelect v-model:value="dmarcSubdomainPolicy" class="erg-select" :options="dmarcSpOptions" :label="t('tools.email-record-generator.ui.subdomainPolicy')" />
       </div>
 
       <!-- Percentage -->
@@ -317,7 +234,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
       <div class="erg-input-area">
         <input
           v-model="dmarcRuaEmail"
-          class="erg-input"
+          class="erg-input kt-field"
           placeholder="e.g. dmarc-reports@yourdomain.com"
           spellcheck="false"
         >
@@ -330,7 +247,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
       <div class="erg-input-area">
         <input
           v-model="dmarcRufEmail"
-          class="erg-input"
+          class="erg-input kt-field"
           placeholder="e.g. dmarc-forensic@yourdomain.com"
           spellcheck="false"
         >
@@ -396,7 +313,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
   font-weight: 700;
   letter-spacing: 0.08em;
   padding: 6px 20px;
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
   background: rgba(0, 0, 0, 0.3);
   color: rgba(255, 255, 255, 0.4);
@@ -413,12 +330,6 @@ const dmarcRecord = computed(() => buildDmarcRecord({
   background: rgba(var(--kt-accent-rgb), 0.15) !important;
   border-color: var(--kt-accent) !important;
   color: var(--kt-accent) !important;
-}
-
-/* ── Terminal panel ── */
-/* Surface, border and radius come from the shared .kt-terminal card */
-.erg-terminal {
-  overflow: visible; /* allow dropdown menus to escape the card */
 }
 
 /* ── Record output ── */
@@ -518,28 +429,10 @@ const dmarcRecord = computed(() => buildDmarcRecord({
   border-bottom: 1px solid var(--kt-term-bar-border);
 }
 
-/* KillerUI text field: theme field fill, rounded, chrome border that goes
-   to the input-hover tone on hover and the accent on focus */
-.erg-input,
-.erg-dd-btn {
-  box-sizing: border-box;
-  border: 1px solid var(--kt-chrome-border, #2e2e2e) !important;
-  border-radius: 4px;
-  padding: 6px 10px !important;
-  transition: border-color 0.12s;
-}
-.erg-input:hover,
-.erg-dd-btn:hover {
-  border-color: var(--kt-input-hover, rgba(var(--kt-accent-rgb), 0.6)) !important;
-}
-.erg-input:focus,
-.erg-dd-btn-open {
-  border-color: var(--kt-accent) !important;
-}
-
 .erg-input {
+  box-sizing: border-box;
+  padding: 6px 10px !important;
   width: 100%;
-  outline: none;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.85);
@@ -547,7 +440,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
 }
 
 .erg-input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Slider ── */
@@ -562,7 +455,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
   width: 100%;
   height: 4px;
   background: rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 2px;
+  border-radius: 0;
   outline: none;
   cursor: pointer;
   margin-bottom: 6px;
@@ -597,84 +490,16 @@ const dmarcRecord = computed(() => buildDmarcRecord({
   line-height: 1.4;
 }
 
-/* ── Custom dropdowns ── */
+/* ── Dropdowns ── */
 .erg-dropdown-area {
   padding: 10px 12px;
   border-bottom: 1px solid var(--kt-term-bar-border);
-  position: relative;
 }
 
-.erg-dd-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  /* Combo field: same fill as the text fields */
-  background: var(--kt-input, #1a1a1a) !important;
-  outline: none;
-  cursor: pointer;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.75);
-  transition: color 0.12s;
-  /* Combo sized to its options, not the card */
+/* Sized to its options, not the card */
+.erg-dropdown-area .erg-select {
   width: 340px;
   max-width: 100%;
-}
-
-html:not(.dark) .erg-dd-btn { background: #ffffff !important; color: rgba(0, 0, 0, 0.8); }
-
-.erg-dd-label {
-  flex: 1;
-  text-align: left;
-}
-
-.erg-dd-caret {
-  font-size: 0.7rem;
-  color: rgba(var(--kt-accent-rgb), 0.65);
-}
-
-.erg-dd-menu {
-  position: absolute;
-  top: calc(100% - 6px);
-  left: 12px;
-  width: 340px;
-  max-width: calc(100% - 24px);
-  background: var(--kt-modal, #121212);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.5);
-  border-radius: 6px;
-  padding: 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  z-index: 50;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
-}
-
-.erg-dd-option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 7px 12px;
-  background: transparent !important;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.65);
-  cursor: pointer;
-  transition: background 0.1s, border-color 0.1s, color 0.1s;
-}
-
-.erg-dd-option:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-  color: var(--kt-accent);
-}
-
-.erg-dd-option-active {
-  background: rgba(var(--kt-accent-rgb), 0.15);
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  color: var(--kt-accent);
 }
 
 /* ── Light mode ── */
@@ -694,38 +519,7 @@ html:not(.dark) .erg-copy-hint    { color: rgba(var(--kt-accent-rgb), 0.50) !imp
 html:not(.dark) .erg-record-text  { color: var(--kt-accent) !important; }
 
 html:not(.dark) .erg-input { color: rgba(0, 0, 0, 0.80) !important; }
-html:not(.dark) .erg-input::placeholder { color: rgba(0, 0, 0, 0.25) !important; }
+html:not(.dark) .erg-input::placeholder { color: rgba(0, 0, 0, 0.45) !important; }
 
 html:not(.dark) .erg-slider-hint { color: rgba(0, 0, 0, 0.40) !important; }
-
-/* .erg-dd-btn contains "-btn" → systemic rule gives rgba(var(--kt-accent-rgb),0.08) bg;
-   base: scoped (0,3,0) beats systemic (0,2,0)
-   hover: systemic :hover rule is (0,4,0); doubled class reaches (0,5,0) to win */
-html:not(.dark) .erg-dd-btn {
-  background: transparent !important;
-  color: rgba(0, 0, 0, 0.70) !important;
-}
-html:not(.dark) .erg-dd-btn.erg-dd-btn:hover,
-html:not(.dark) .erg-dd-btn.erg-dd-btn-open {
-  background: transparent !important;
-  color: var(--kt-accent) !important;
-}
-html:not(.dark) .erg-dd-caret { color: rgba(var(--kt-accent-rgb), 0.60) !important; }
-
-html:not(.dark) .erg-dd-menu {
-  background: #ffffff !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.40) !important;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
-}
-html:not(.dark) .erg-dd-option { color: rgba(0, 0, 0, 0.65) !important; }
-html:not(.dark) .erg-dd-option:hover {
-  background: rgba(var(--kt-accent-rgb), 0.08) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.30) !important;
-  color: var(--kt-accent) !important;
-}
-html:not(.dark) .erg-dd-option-active {
-  background: rgba(var(--kt-accent-rgb), 0.10) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.45) !important;
-  color: var(--kt-accent) !important;
-}
 </style>

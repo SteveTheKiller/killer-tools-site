@@ -118,9 +118,9 @@ async function copy(val: string) {
         <div class="rc-field-label">
           {{ t('tools.reciprocity-calculator.ui.fieldFilmStock') }}
         </div>
-        <KtSelect v-model:value="selectedId" :options="selectOptions" />
+        <KtSelect v-model:value="selectedId" :options="selectOptions" :label="t('tools.reciprocity-calculator.ui.fieldFilmStock')" wheel />
         <div v-if="selected" class="rc-meta-row">
-          <span class="rc-badge" :class="`rc-badge-${selected.type}`">
+          <span class="rc-badge kt-cut-tag" :class="`rc-badge-${selected.type}`">
             {{ typeLabel(selected.type) }}
           </span>
           <span v-if="selected.noFailureUpTo" class="rc-meta-tag">
@@ -140,7 +140,7 @@ async function copy(val: string) {
         <div class="rc-row">
           <input
             v-model="meteredInput"
-            class="rc-num"
+            class="rc-num kt-field"
             type="number"
             placeholder="0"
             min="0.1"
@@ -273,25 +273,6 @@ async function copy(val: string) {
   margin: 4px 0;
 }
 
-/* ── Select ── */
-.rc-select {
-  width: 100%;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  padding: 7px 10px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.85);
-  outline: none;
-  cursor: pointer;
-  transition: border-color 0.15s;
-}
-
-.rc-select:focus {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
 /* ── Meta row ── */
 .rc-meta-row {
   display: flex;
@@ -304,28 +285,24 @@ async function copy(val: string) {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.7rem;
   font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 3px;
+  padding: 3px 8px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .rc-badge-bw {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .rc-badge-color-neg {
   background: rgba(255, 160, 50, 0.1);
   color: rgba(255, 160, 50, 0.85);
-  border: 1px solid rgba(255, 160, 50, 0.25);
 }
 
 .rc-badge-slide {
   background: rgba(100, 160, 255, 0.1);
   color: rgba(100, 160, 255, 0.85);
-  border: 1px solid rgba(100, 160, 255, 0.25);
 }
 
 .rc-meta-tag {
@@ -344,15 +321,10 @@ async function copy(val: string) {
 /* ── Number input ── */
 .rc-num {
   width: 120px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 7px 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.85);
-  outline: none;
-  transition: border-color 0.15s;
   appearance: textfield;
   -moz-appearance: textfield;
 }
@@ -363,11 +335,7 @@ async function copy(val: string) {
 }
 
 .rc-num::placeholder {
-  color: rgba(255, 255, 255, 0.2);
-}
-
-.rc-num:focus {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .rc-unit {
@@ -431,7 +399,7 @@ async function copy(val: string) {
   font-size: 0.78rem;
   line-height: 1.5;
   padding: 8px 10px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
   border-left: 3px solid transparent;
 }
 
@@ -470,33 +438,20 @@ async function copy(val: string) {
 }
 
 /* ── Light mode ── */
-html:not(.dark) .rc-select {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(var(--kt-accent-rgb), 0.2);
-  color: rgba(0, 0, 0, 0.8);
-}
-
-html:not(.dark) .rc-select:focus { border-color: rgba(var(--kt-accent-rgb), 0.5); }
-
 html:not(.dark) .rc-panel-bar { color: rgba(0, 0, 0, 0.70) !important; }
 html:not(.dark) .rc-panel-bar .kt-terminal-bar-title { color: rgba(0, 0, 0, 0.70) !important; }
 
 html:not(.dark) .rc-badge-bw {
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.16);
   color: rgba(0, 0, 0, 0.55);
-  border-color: rgba(0, 0, 0, 0.15);
 }
 
 html:not(.dark) .rc-unit,
 html:not(.dark) .rc-formatted { color: rgba(0, 0, 0, 0.35); }
 
 html:not(.dark) .rc-num {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(var(--kt-accent-rgb), 0.2);
   color: rgba(0, 0, 0, 0.8);
 }
-
-html:not(.dark) .rc-num:focus { border-color: rgba(var(--kt-accent-rgb), 0.5); }
 
 html:not(.dark) .rc-result-time { color: var(--kt-accent); }
 html:not(.dark) .rc-result-empty { color: rgba(0, 0, 0, 0.15) !important; }

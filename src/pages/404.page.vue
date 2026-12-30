@@ -22,7 +22,7 @@ useHead({ title: computed(() => `Killer Tools | ${t('404.notFound')}`) });
         bash: cd: /{{ $route.path.replace('/', '') }}: {{ t('pages.notFound.noSuchFile') }}
       </p>
       <p class="code">
-        <span class="dim">{{ t('pages.notFound.exitCode') }} </span><span class="green">404</span>
+        <span class="dim">{{ t('pages.notFound.exitCode') }}</span> <span class="green">404</span>
       </p>
     </div>
 
@@ -46,7 +46,6 @@ useHead({ title: computed(() => `Killer Tools | ${t('404.notFound')}`) });
    the global .kt-terminal recipe */
 .terminal-block {
   font-family: 'Cascadia Code', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
-  border-radius: 8px;
   padding: 28px 36px;
   min-width: 380px;
   max-width: 560px;

@@ -95,11 +95,11 @@ function onDrop(e: DragEvent) {
         <div class="bf-row">
           <div class="bf-field bf-field-grow">
             <span class="bf-label">{{ t('tools.base64-file-converter.ui.fileNameLabel') }}</span>
-            <input v-model="fileName" class="bf-input" type="text" :placeholder="t('tools.base64-file-converter.ui.fileNamePlaceholder')" spellcheck="false">
+            <input v-model="fileName" class="bf-input kt-field" type="text" :placeholder="t('tools.base64-file-converter.ui.fileNamePlaceholder')" spellcheck="false">
           </div>
           <div class="bf-field">
             <span class="bf-label">{{ t('tools.base64-file-converter.ui.extensionLabel') }}</span>
-            <input v-model="fileExtension" class="bf-input" type="text" :placeholder="t('tools.base64-file-converter.ui.extensionPlaceholder')" spellcheck="false">
+            <input v-model="fileExtension" class="bf-input kt-field" type="text" :placeholder="t('tools.base64-file-converter.ui.extensionPlaceholder')" spellcheck="false">
           </div>
         </div>
 
@@ -107,8 +107,8 @@ function onDrop(e: DragEvent) {
           <span class="bf-label">{{ t('tools.base64-file-converter.ui.base64StringLabel') }}</span>
           <textarea
             v-model="base64Input"
-            class="bf-textarea"
-            :class="{ 'bf-textarea-error': !b64IsValid }"
+            class="bf-textarea kt-field"
+            :aria-invalid="!b64IsValid"
             :placeholder="t('tools.base64-file-converter.ui.base64InputPlaceholder')"
             rows="6"
             spellcheck="false"
@@ -172,7 +172,7 @@ function onDrop(e: DragEvent) {
         <div class="bf-field">
           <span class="bf-label">{{ t('tools.base64-file-converter.ui.fileInBase64Label') }}</span>
           <textarea
-            class="bf-textarea bf-textarea-output"
+            class="bf-textarea bf-textarea-output kt-field"
             :value="fileBase64"
             :placeholder="t('tools.base64-file-converter.ui.fileOutputPlaceholder')"
             rows="6"
@@ -252,47 +252,34 @@ function onDrop(e: DragEvent) {
 /* ── Inputs ── */
 .bf-input {
   height: 32px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 0 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.75);
-  outline: none;
-  transition: border-color 0.15s;
   width: 100%;
   box-sizing: border-box;
 }
 
-.bf-input:focus { border-color: rgba(var(--kt-accent-rgb), 0.5); }
-.bf-input::placeholder { color: rgba(255, 255, 255, 0.2); }
+.bf-input::placeholder { color: rgba(255, 255, 255, 0.45); }
 
 .bf-textarea {
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 8px 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
   color: rgba(255, 255, 255, 0.75);
-  outline: none;
   resize: vertical;
-  transition: border-color 0.15s;
   width: 100%;
   box-sizing: border-box;
   line-height: 1.5;
 }
 
-.bf-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.5); }
-.bf-textarea::placeholder { color: rgba(255, 255, 255, 0.2); }
+.bf-textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
 .bf-textarea-output { color: var(--kt-accent); cursor: default; resize: none; }
-.bf-textarea-error { border-color: rgba(200, 50, 50, 0.5) !important; }
 
 /* ── Drop zone ── */
 .bf-dropzone {
   border: 2px dashed rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   padding: 28px 16px;
   display: flex;
   flex-direction: column;
@@ -355,23 +342,13 @@ function onDrop(e: DragEvent) {
 /* ── Light mode ── */
 html:not(.dark) .bf-label { color: rgba(0, 0, 0, 0.60); }
 
-html:not(.dark) .bf-input {
-  background: #f0f0f0;
-  border-color: rgba(0, 0, 0, 0.20);
-  color: rgba(0, 0, 0, 0.85);
-}
+html:not(.dark) .bf-input { color: rgba(0, 0, 0, 0.85); }
 
 html:not(.dark) .bf-input::placeholder { color: rgba(0, 0, 0, 0.32); }
-html:not(.dark) .bf-input:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 
-html:not(.dark) .bf-textarea {
-  background: #f0f0f0;
-  border-color: rgba(0, 0, 0, 0.20);
-  color: rgba(0, 0, 0, 0.85);
-}
+html:not(.dark) .bf-textarea { color: rgba(0, 0, 0, 0.85); }
 
 html:not(.dark) .bf-textarea::placeholder { color: rgba(0, 0, 0, 0.32); }
-html:not(.dark) .bf-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 html:not(.dark) .bf-textarea-output { color: var(--kt-accent); }
 
 html:not(.dark) .bf-dropzone {

@@ -57,7 +57,7 @@ function copyId(id: number) {
     <div v-for="{ events, category, log } of filtered" :key="category" class="wel-section">
       <div class="wel-category-header">
         <span class="kt-heading">{{ tr(category) }}</span>
-        <span v-if="log" class="wel-log-badge">{{ log }}</span>
+        <span v-if="log" class="wel-log-badge kt-cut-tag">{{ log }}</span>
       </div>
 
       <div class="wel-grid">
@@ -73,7 +73,7 @@ function copyId(id: number) {
             @click="copyId(id)"
           >
             <code class="wel-id">{{ copiedId === id ? `✓ ${t('tools.windows-event-lookup.ui.copiedShort')}` : id }}</code>
-            <span class="wel-severity" :class="`wel-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
+            <span class="wel-severity kt-cut-tag" :class="`wel-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
           </div>
 
           <div class="wel-body">
@@ -117,11 +117,9 @@ function copyId(id: number) {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
   background: rgba(0, 0, 0, 0.35);
   color: var(--kt-accent);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   white-space: nowrap;
 }
@@ -173,15 +171,14 @@ function copyId(id: number) {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
   white-space: nowrap;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
-.wel-sev-default  { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
-.wel-sev-warning  { background: rgba(234,179,8,0.12);   color: #ca8a04; border: 1px solid rgba(234,179,8,0.3); }
-.wel-sev-error    { background: rgba(239,68,68,0.12);   color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.wel-sev-default  { background: rgba(255,255,255,0.16); color: rgba(255,255,255,0.5); }
+.wel-sev-warning  { background: rgba(234,179,8,0.12);   color: #ca8a04; }
+.wel-sev-error    { background: rgba(239,68,68,0.12);   color: #f87171; }
 
 .wel-body {
   padding: 16px;
@@ -216,14 +213,13 @@ html:not(.dark) .wel-category-header { color: var(--kt-accent) !important; borde
 html:not(.dark) .wel-log-badge {
   background: rgba(var(--kt-accent-rgb), 0.10) !important;
   color: var(--kt-accent) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.35) !important;
 }
 
 html:not(.dark) .wel-id           { color: rgba(0, 0, 0, 0.85) !important; text-shadow: none; }
 html:not(.dark) .wel-name         { color: var(--kt-accent) !important; }
 html:not(.dark) .wel-desc         { color: rgba(0, 0, 0, 0.60) !important; border-top-color: rgba(0, 0, 0, 0.08) !important; }
 
-html:not(.dark) .wel-sev-default  { background: rgba(0,0,0,0.06) !important; color: rgba(0,0,0,0.45) !important; border-color: rgba(0,0,0,0.12) !important; }
-html:not(.dark) .wel-sev-warning  { color: #92600a !important; border-color: rgba(180,120,0,0.35) !important; }
-html:not(.dark) .wel-sev-error    { color: #b02020 !important; border-color: rgba(176,32,32,0.35) !important; background: rgba(176,32,32,0.08) !important; }
+html:not(.dark) .wel-sev-default  { background: rgba(0,0,0,0.16) !important; color: rgba(0,0,0,0.45) !important; }
+html:not(.dark) .wel-sev-warning  { color: #92600a !important; }
+html:not(.dark) .wel-sev-error    { color: #b02020 !important; background: rgba(176,32,32,0.16) !important; }
 </style>

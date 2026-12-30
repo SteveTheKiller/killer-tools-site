@@ -249,7 +249,7 @@ async function copy(val: string) {
           <input
             v-if="isCustomSpeed"
             v-model="customSpeed"
-            class="nd-num nd-num-inline"
+            class="nd-num nd-num-inline kt-field"
             type="number"
             :placeholder="t('tools.nd-filter-calculator.ui.secPlaceholder')"
             min="0.0001"
@@ -279,7 +279,7 @@ async function copy(val: string) {
         <input
           v-if="isCustomFilter"
           v-model="customStops"
-          class="nd-num"
+          class="nd-num kt-field"
           type="number"
           :placeholder="t('tools.nd-filter-calculator.ui.stopsPlaceholder')"
           min="0.5"
@@ -512,15 +512,10 @@ async function copy(val: string) {
 
 .nd-num {
   width: 140px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 7px 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.85);
-  outline: none;
-  transition: border-color 0.15s;
   appearance: textfield;
   -moz-appearance: textfield;
 }
@@ -534,8 +529,6 @@ async function copy(val: string) {
 
 .nd-num::-webkit-inner-spin-button,
 .nd-num::-webkit-outer-spin-button { -webkit-appearance: none; }
-
-.nd-num:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 
 .nd-result-row {
   display: flex;
@@ -579,7 +572,7 @@ async function copy(val: string) {
   background: rgba(var(--kt-accent-rgb), 0.06);
   border-left: 3px solid rgba(var(--kt-accent-rgb), 0.4);
   padding: 8px 10px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
 }
 
 .nd-alert-icon { flex-shrink: 0; opacity: 0.7; }
@@ -634,8 +627,7 @@ html:not(.dark) .nd-dial-label { color: rgba(0,0,0,0.3); }
 html:not(.dark) .nd-dial-item.dial-active .nd-dial-label { color: var(--kt-accent); }
 html:not(.dark) .nd-dial-item:not(.dial-active):hover .nd-dial-label { color: rgba(0,0,0,0.6); }
 html:not(.dark) .nd-dial-item:not(.dial-active):hover .nd-dial-tick { background: rgba(0,0,0,0.35); }
-html:not(.dark) .nd-num { background: rgba(0,0,0,0.04); border-color: rgba(var(--kt-accent-rgb),0.2); color: rgba(0,0,0,0.8); }
-html:not(.dark) .nd-num:focus { border-color: rgba(var(--kt-accent-rgb),0.5); }
+html:not(.dark) .nd-num { color: rgba(0,0,0,0.8); }
 html:not(.dark) .nd-result-time { color: var(--kt-accent); }
 html:not(.dark) .nd-result-empty { color: rgba(0,0,0,0.15) !important; }
 html:not(.dark) .nd-result-sub { color: rgba(var(--kt-accent-rgb),0.55); }

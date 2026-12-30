@@ -211,7 +211,7 @@ onBeforeUnmount(() => {
 
 .content {
   /* Inset pane: a grained chrome gutter lines all four sides, fully
-     enclosing the rounded pane (KillerFind results-pane style) */
+     enclosing the pane (KillerFind results-pane style) */
   height: calc(100% - 8px);
   /* 2px left: the pane (and its shadow) hugs the sidebar so the selected
      menu pill reads directly against the content edge. No bottom margin:
@@ -221,7 +221,7 @@ onBeforeUnmount(() => {
   margin-inline: 2px 8px;
   transition: margin-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 14px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   /* Raised pane: the shadow falls OUTWARD onto the sidebar, top bar, and
      footer, so the chrome reads lower than the content */
@@ -459,7 +459,7 @@ html:not(.dark) .kt-statusbar .kt-grip {
   background: var(--kt-modal, #141414);
   color: #e8e8e8;
   border: 1px solid var(--kt-accent, #35a854);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   padding: 11px 20px;
   font-family: Consolas, monospace;
   font-size: 13px;

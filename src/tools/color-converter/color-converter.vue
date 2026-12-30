@@ -86,7 +86,6 @@ async function copyValue(key: string, value: string) {
         v-for="key in outputKeys"
         :key="key"
         class="color-row"
-        :class="{ 'color-row-error': formats[key].validation.attrs.validationStatus === 'error' }"
       >
         <span class="color-prompt">&gt;_</span>
         <span class="color-label">
@@ -95,7 +94,8 @@ async function copyValue(key: string, value: string) {
         </span>
         <input
           v-model="formats[key].value.value"
-          class="color-value-input"
+          class="color-value-input kt-field"
+          :aria-invalid="formats[key].validation.attrs.validationStatus === 'error'"
           :placeholder="formats[key].placeholder"
           spellcheck="false"
           autocomplete="off"
@@ -127,7 +127,7 @@ async function copyValue(key: string, value: string) {
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
@@ -152,7 +152,7 @@ async function copyValue(key: string, value: string) {
 .color-swatch {
   width: 36px;
   height: 36px;
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   border: 1px solid rgba(255, 255, 255, 0.12);
   flex-shrink: 0;
   transition: background 0.15s;
@@ -177,8 +177,6 @@ async function copyValue(key: string, value: string) {
 .color-row:last-child { border-bottom: none; }
 .color-row:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 
-.color-row-error .color-value-input { color: #e05555; }
-
 .color-prompt {
   color: rgba(var(--kt-accent-rgb), 0.75);
   font-weight: 600;
@@ -193,9 +191,8 @@ async function copyValue(key: string, value: string) {
 }
 
 .color-value-input {
-  background: transparent !important;
-  border: none;
-  outline: none;
+  padding: 0 5px;
+  box-sizing: border-box;
   color: var(--kt-accent);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
@@ -205,7 +202,9 @@ async function copyValue(key: string, value: string) {
   cursor: text;
 }
 
-.color-value-input::placeholder { color: rgba(var(--kt-accent-rgb), 0.25); }
+.color-value-input[aria-invalid='true'] { color: #e05555; }
+
+.color-value-input::placeholder { color: rgba(255, 255, 255, 0.45); }
 
 .color-copy {
   display: inline-flex;
@@ -227,11 +226,9 @@ async function copyValue(key: string, value: string) {
 html:not(.dark) .color-field-label { color: rgba(0, 0, 0, 0.55); }
 html:not(.dark) .color-swatch      { border-color: rgba(0, 0, 0, 0.18); }
 
-/* color-value-input: systemic bare input rule (specificity 0,6,2 + !important) overrides
-   the scoped transparent bg. Match that specificity by repeating classes so this wins. */
+/* color-value-input: the systemic light text color of a field is !important. Repeating
+   classes makes this win. */
 html:not(.dark) .color-terminal.color-terminal .color-row.color-row input.color-value-input {
-  background: transparent !important;
   color: var(--kt-accent) !important;
-  border: none !important;
 }
 </style>

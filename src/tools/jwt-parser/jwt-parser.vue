@@ -1,14 +1,11 @@
 <script setup lang="ts">
 import { useDataI18n } from '@/composable/dataI18n';
-import { useStyleStore } from '@/stores/style.store';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
 import { decodeJwt } from './jwt-parser.service';
 
 const { t } = useI18n();
 const tr = useDataI18n(import.meta.glob('./locales/*.json'));
-const styleStore = useStyleStore();
-const isLight = computed(() => !styleStore.isDarkTheme);
 
 const rawJwt = ref(
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c',
@@ -46,21 +43,18 @@ async function copyValue(key: string, value: string) {
   <div class="jwt-wrap">
     <!-- Input -->
     <div class="jwt-top-box">
-      <div
-        class="jwt-field-wrap kt-terminal"
-        :class="{ 'jwt-textarea-error': rawJwt && !isValid }"
-      >
+      <div class="jwt-field-wrap kt-terminal">
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.jwt-parser.ui.jwtToDecodeTitle') }}</span>
         </div>
         <textarea
           v-model="rawJwt"
-          class="jwt-textarea"
+          class="jwt-textarea kt-field"
+          :aria-invalid="!!rawJwt && !isValid"
           :placeholder="t('tools.jwt-parser.ui.tokenPlaceholder')"
           rows="4"
           spellcheck="false"
           autofocus
-          :style="isLight ? 'background: #f0f0f0 !important; color: rgba(0,0,0,0.85) !important' : 'background: #121212 !important; color: rgba(255,255,255,0.85) !important'"
         />
       </div>
       <ErrorText v-if="rawJwt && !isValid">
@@ -120,20 +114,9 @@ async function copyValue(key: string, value: string) {
   flex-direction: column;
 }
 
-.jwt-field-wrap:focus-within {
-  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
-}
-
-.jwt-textarea-error {
-  border-color: rgba(224, 85, 85, 0.5) !important;
-}
-
 .jwt-textarea {
   width: 100%;
-  background: #121212;
-  border: none;
-  outline: none;
-  padding: 8px 10px;
+  padding: 7px 9px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.85);
@@ -144,7 +127,7 @@ async function copyValue(key: string, value: string) {
 }
 
 .jwt-textarea::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Terminal ── */

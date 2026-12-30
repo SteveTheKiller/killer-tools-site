@@ -46,7 +46,7 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
           <span class="b6-label">{{ t('tools.base64-string-converter.ui.stringToEncodeLabel') }}</span>
           <textarea
             v-model="textInput"
-            class="b6-textarea"
+            class="b6-textarea kt-field"
             :placeholder="t('tools.base64-string-converter.ui.stringInputPlaceholder')"
             rows="5"
             spellcheck="false"
@@ -56,7 +56,7 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
         <div class="b6-field">
           <span class="b6-label">{{ t('tools.base64-string-converter.ui.base64OutputLabel') }}</span>
           <textarea
-            class="b6-textarea b6-textarea-output"
+            class="b6-textarea b6-textarea-output kt-field"
             :value="base64Output"
             :placeholder="t('tools.base64-string-converter.ui.base64OutputPlaceholder')"
             rows="5"
@@ -97,8 +97,8 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
           <span class="b6-label">{{ t('tools.base64-string-converter.ui.base64ToDecodeLabel') }}</span>
           <textarea
             v-model="base64Input"
-            class="b6-textarea"
-            :class="{ 'b6-textarea-error': !b64IsValid }"
+            class="b6-textarea kt-field"
+            :aria-invalid="!b64IsValid"
             :placeholder="t('tools.base64-string-converter.ui.base64InputPlaceholder')"
             rows="5"
             spellcheck="false"
@@ -111,7 +111,7 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
         <div class="b6-field">
           <span class="b6-label">{{ t('tools.base64-string-converter.ui.decodedStringLabel') }}</span>
           <textarea
-            class="b6-textarea b6-textarea-output"
+            class="b6-textarea b6-textarea-output kt-field"
             :value="textOutput"
             :placeholder="t('tools.base64-string-converter.ui.decodedOutputPlaceholder')"
             rows="5"
@@ -197,25 +197,18 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
 }
 
 .b6-textarea {
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 8px 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.75);
-  outline: none;
   resize: vertical;
-  transition: border-color 0.15s;
   width: 100%;
   box-sizing: border-box;
   line-height: 1.5;
 }
 
-.b6-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.5); }
-.b6-textarea::placeholder { color: rgba(255, 255, 255, 0.38); }
+.b6-textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
 .b6-textarea-output { color: var(--kt-accent); cursor: default; resize: none; }
-.b6-textarea-error { border-color: rgba(200, 50, 50, 0.5) !important; }
 
 .b6-actions {
   display: flex;
@@ -237,12 +230,9 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
 html:not(.dark) .b6-label { color: rgba(0, 0, 0, 0.60); }
 
 html:not(.dark) .b6-textarea {
-  background: #f0f0f0;
-  border-color: rgba(0, 0, 0, 0.20);
   color: rgba(0, 0, 0, 0.85);
 }
 
 html:not(.dark) .b6-textarea::placeholder { color: rgba(0, 0, 0, 0.32); }
-html:not(.dark) .b6-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 html:not(.dark) .b6-textarea-output { color: var(--kt-accent); }
 </style>

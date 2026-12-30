@@ -28,7 +28,7 @@ const theme = useThemeVars();
   .badge {
     position: absolute;
     background-color: v-bind('theme.primaryColor');
-    border-radius: 10px;
+    border-radius: 50%;
     line-height: 1;
     top: 3px;
     left: -6px;

@@ -112,7 +112,7 @@ const notes = computed(() => {
     <form class="ip-form" @submit.prevent="lookUp">
       <input
         v-model="address"
-        class="ip-input"
+        class="ip-input kt-field"
         type="text"
         autocapitalize="none"
         autocomplete="off"
@@ -173,21 +173,13 @@ const notes = computed(() => {
   box-sizing: border-box;
   height: 34px;
   padding: 0 10px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   font: inherit;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.85);
-  outline: none;
-}
-
-.ip-input:focus {
-  border-color: var(--kt-accent);
 }
 
 .ip-input::placeholder {
-  color: rgba(255, 255, 255, 0.4);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .ip-button {
@@ -204,7 +196,7 @@ const notes = computed(() => {
   background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat;
   background-size: 256px 256px;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   transition: border-color 0.15s;
 }
 

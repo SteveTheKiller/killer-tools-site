@@ -334,6 +334,222 @@ html[dir='rtl'] .kt-cut::after {
   .kt-cut.kt-cut.kt-cut::after { content: none; }
 }
 
+/* ── Corners ─────────────────────────────────────────────────────────────────
+   Panes, panels, dialogs, menus and flyouts are square with the smallest corner. */
+:root { --kt-corner: 2PX; }
+
+/* The way a slider fills up */
+:root { --kt-forward: to right; }
+[dir='rtl'] { --kt-forward: to left; }
+
+/* ── Text boxes and dropdown fields cut from paper ───────────────────────────
+   Clipped to the cut, with a thin line along it that is a picture in the background
+   (utils/cut-fields.ts). Every edge stays inside the box, so nothing moves. The class
+   goes on the box that shows the field: the input itself, or what is around an input
+   and its buttons. */
+.kt-field {
+  --field-cut: var(--field-cut-1);
+  --field-line: var(--field-line-1);
+  --field-hover: var(--field-hover-1);
+  --field-focus: var(--field-focus-1);
+  --field-error: var(--field-error-1);
+}
+.kt-field:nth-child(3n + 2) {
+  --field-cut: var(--field-cut-2);
+  --field-line: var(--field-line-2);
+  --field-hover: var(--field-hover-2);
+  --field-focus: var(--field-focus-2);
+  --field-error: var(--field-error-2);
+}
+.kt-field:nth-child(3n) {
+  --field-cut: var(--field-cut-3);
+  --field-line: var(--field-line-3);
+  --field-hover: var(--field-hover-3);
+  --field-focus: var(--field-focus-3);
+  --field-error: var(--field-error-3);
+}
+html[data-kt-theme] .kt-field.kt-field.kt-field {
+  background: var(--field-line) 0 0 / 100% 100% no-repeat border-box border-box, var(--kt-input) !important;
+  border: 1PX solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none;
+  clip-path: var(--field-cut);
+  transition: none;
+}
+@media (hover: hover) {
+  html[data-kt-theme] .kt-field.kt-field:hover { --field-line: var(--field-hover); }
+}
+html[data-kt-theme] .kt-field.kt-field.kt-field:is(:focus, :focus-within, [aria-expanded='true']) { --field-line: var(--field-focus); }
+/* A button inside a field has a frame of its own */
+html[data-kt-theme] .kt-field.kt-field.kt-field:has(button:focus-visible) { --field-line: var(--field-hover); }
+html[data-kt-theme] .kt-field.kt-field.kt-field:is([aria-invalid='true'], .c-input-text.error *) { --field-line: var(--field-error); }
+.kt-field:is(:disabled, [aria-disabled='true']) { opacity: 0.5; }
+html[data-kt-theme] .kt-field :is(input, textarea) {
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  outline: none;
+}
+/* The color picker's own field, with the color inside it */
+html[data-kt-theme] .n-color-picker .n-color-picker-trigger.n-color-picker-trigger {
+  --field-line: var(--field-line-2);
+  background: var(--field-line) 0 0 / 100% 100% no-repeat border-box border-box, var(--kt-input);
+  border: 1PX solid transparent;
+  border-radius: 0;
+  clip-path: var(--field-cut-2);
+}
+@media (hover: hover) {
+  html[data-kt-theme] .n-color-picker .n-color-picker-trigger:hover { --field-line: var(--field-hover-2) !important; }
+}
+html[data-kt-theme] .n-color-picker .n-color-picker-trigger :is(.n-color-picker-trigger__fill, .n-color-picker-checkboard) { border-radius: 0; }
+@media (forced-colors: active) {
+  html[data-kt-theme] .kt-field.kt-field.kt-field { border-color: FieldText !important; clip-path: none; }
+  html[data-kt-theme] .kt-field.kt-field.kt-field:is(:focus, :focus-within) { border-color: Highlight !important; }
+}
+
+/* A box that only shows a result: the field's paper in a square pane, which stays the same under the pointer */
+html[data-kt-theme] .kt-out.kt-out {
+  background: var(--kt-input) !important;
+  border: 1PX solid var(--kt-menu-border, #404040) !important;
+  border-radius: var(--kt-corner) !important;
+}
+
+/* ── The list of a dropdown ──────────────────────────────────────────────────
+   It hangs from its cut field, so its own corners are sharp. The rows are pieces of
+   paper that lie inside the row, as in the sidebar. */
+html[data-kt-theme] .kt-list.kt-list {
+  padding: 4PX 0;
+  background: var(--kt-modal) var(--kt-grain-img, none) 0 0 / 256PX 256PX local;
+  border: 1PX solid var(--kt-menu-border, #404040);
+  border-radius: 0;
+  box-shadow: 0 6PX 18PX rgba(0, 0, 0, 0.4);
+}
+html[data-kt-theme='light'] .kt-list.kt-list { box-shadow: 0 6PX 18PX rgba(0, 0, 0, 0.2); }
+html[data-kt-theme] .kt-list-row.kt-list-row {
+  --cut: polygon(0 1PX, calc(100% - 2PX) 0, 100% calc(100% - 1PX), 1PX 100%);
+  position: relative;
+  isolation: isolate;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+html[data-kt-theme='light'] .kt-list-row.kt-list-row { color: #24231C; }
+html[data-kt-theme] .kt-list-row.kt-list-row:nth-child(3n + 2) { --cut: polygon(2PX 0, 100% 1PX, calc(100% - 1PX) 100%, 0 calc(100% - 1PX)); }
+html[data-kt-theme] .kt-list-row.kt-list-row:nth-child(3n) { --cut: polygon(1PX 1PX, 100% 0, calc(100% - 2PX) calc(100% - 1PX), 0 100%); }
+.kt-list-row::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 3PX;
+  clip-path: var(--cut);
+}
+.kt-list-row:is(:hover, .kt-list-row-at):not(:disabled)::before { background: color-mix(in srgb, #fff 20%, var(--kt-modal)); }
+html[data-kt-theme='light'] .kt-list-row:is(:hover, .kt-list-row-at):not(:disabled)::before { background: color-mix(in srgb, #000 17%, var(--kt-modal)); }
+html[data-kt-theme] .kt-list-row.kt-list-row:is([aria-selected='true'], [aria-checked='true']) { color: var(--kt-selection-text); }
+html[data-kt-theme] .kt-list-row.kt-list-row:is([aria-selected='true'], [aria-checked='true'])::before { background: var(--kt-selection); }
+html[data-kt-theme] .kt-list-row.kt-list-row:is([aria-selected='true'], [aria-checked='true']):is(:hover, .kt-list-row-at)::before { background: linear-gradient(var(--kt-selection-hover), var(--kt-selection-hover)), var(--kt-selection); }
+html[data-kt-theme] .kt-list-row.kt-list-row:disabled { opacity: 0.4; cursor: default; }
+html[data-kt-theme] .kt-list-row.kt-list-row:focus-visible { outline: 1PX solid var(--kt-accent); outline-offset: -2PX; }
+
+/* The rows of the language menu, which Naive UI draws */
+html[data-kt-theme] .n-dropdown-menu .n-dropdown-option-body.n-dropdown-option-body::before {
+  border-radius: 0;
+  clip-path: polygon(0 1PX, calc(100% - 2PX) 0, 100% calc(100% - 1PX), 1PX 100%);
+}
+html[data-kt-theme] .n-dropdown-menu .n-dropdown-option-body--pending::before { background: color-mix(in srgb, #fff 20%, var(--kt-modal)) !important; }
+html[data-kt-theme='light'] .n-dropdown-menu .n-dropdown-option-body--pending::before { background: color-mix(in srgb, #000 17%, var(--kt-modal)) !important; }
+html[data-kt-theme] .n-dropdown-menu .n-dropdown-option:nth-child(3n) .n-dropdown-option-body::before { clip-path: polygon(2PX 0, 100% 1PX, calc(100% - 1PX) 100%, 0 calc(100% - 1PX)); }
+
+/* ── Tabs cut from paper ─────────────────────────────────────────────────────
+   The apps' tabs (Controls/CutTab.cs): the open one is a piece of the page below it,
+   with its name on a marker stroke, and the others are only words. The row stands right
+   above its page, a .kt-terminal, and covers its top line under the open tab. */
+.kt-tabs {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4PX;
+  margin-bottom: -1PX;
+  padding: 0 6PX;
+}
+html[data-kt-theme] .kt-tab.kt-tab {
+  --tab: 0PX 0PX, calc(100% - 2PX) 3PX, calc(100% - 5PX) 100%, 5PX 100%;
+  position: relative;
+  isolation: isolate;
+  padding: 10px 20px 9px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  font-family: var(--kt-font-menu);
+  font-size: 0.88rem;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+}
+html[data-kt-theme] .kt-tab.kt-tab:nth-child(2n) { --tab: 6PX 4PX, 100% 0PX, calc(100% - 5PX) 100%, 4PX 100%; }
+html[data-kt-theme] .kt-tab.kt-tab:nth-child(3n) { --tab: 1PX 1PX, calc(100% - 3PX) 4PX, calc(100% - 5PX) 100%, 5PX 100%; }
+html[data-kt-theme='light'] .kt-tab.kt-tab { color: rgba(0, 0, 0, 0.72); }
+html[data-kt-theme] .kt-tab.kt-tab[aria-selected='true'] { cursor: default; }
+.kt-tab-name { display: inline-block; }
+.kt-tab[aria-selected='true'] .kt-tab-name { --marker: 1; }
+.kt-tab[aria-selected='true']::before,
+.kt-tab[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  clip-path: polygon(var(--tab));
+  background: var(--kt-term-bg) var(--kt-grain-img, none) 0 0 / 256PX 256PX;
+}
+/* The page's line, which goes on around the tab */
+.kt-tab[aria-selected='true']::before {
+  z-index: -2;
+  inset: -1PX -1PX 0;
+  background: var(--kt-chrome-border, #1f1f1f);
+}
+html[data-kt-theme='light'] .kt-tab[aria-selected='true']::before { background: #a8a8a8; }
+@media (hover: hover) {
+  html[data-kt-theme] .kt-tab.kt-tab:not([aria-selected='true']):hover { color: #fff; }
+  html[data-kt-theme='light'] .kt-tab.kt-tab:not([aria-selected='true']):hover { color: #000; }
+  .kt-tab:not([aria-selected='true']):hover::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4PX 4PX 3PX;
+    clip-path: polygon(0 2PX, 100% 0, calc(100% - 2PX) 100%, 2PX calc(100% - 1PX));
+    background: color-mix(in srgb, #fff 15%, var(--kt-bg));
+  }
+  html[data-kt-theme='light'] .kt-tab:not([aria-selected='true']):hover::after { background: color-mix(in srgb, #000 15%, var(--kt-bg)); }
+}
+/* Light's panels have no grain */
+html[data-kt-theme='light'] .kt-tab[aria-selected='true']::after { background: var(--kt-term-bg); }
+/* The open tab and its page are one piece of paper, so the page stays where it is under the pointer */
+html[data-kt-theme] .kt-tab-page.kt-tab-page:hover {
+  transform: none;
+  border-color: var(--kt-chrome-border, #1f1f1f) !important;
+  box-shadow: none;
+}
+html[data-kt-theme='light'] .kt-tab-page.kt-tab-page { border-color: #a8a8a8 !important; }
+html[data-kt-theme] .kt-tab.kt-tab:focus-visible { outline: 2PX solid var(--kt-accent); outline-offset: -4PX; }
+
+/* ── Tags cut from paper ─────────────────────────────────────────────────────
+   A small label that can't be clicked: a flat piece in its own color, without a line. */
+html .kt-tag.kt-tag.kt-tag,
+html .kt-cut-tag.kt-cut-tag.kt-cut-tag {
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 1PX, calc(100% - 2PX) 0, 100% calc(100% - 1.5PX), 1.5PX 100%);
+}
+html .kt-tag.kt-tag.kt-tag:nth-child(2n),
+html .kt-cut-tag.kt-cut-tag.kt-cut-tag:nth-child(2n) { clip-path: polygon(2PX 0, 100% 1.5PX, calc(100% - 1PX) 100%, 0 calc(100% - 1PX)); }
+
 /* ── Cards cut from paper ────────────────────────────────────────────────────
    A card is a link (kt-cut-card) with its face (kt-cut-face) inside. The face is
    clipped inside its own box, so cards keep their places and gaps, and the cut is

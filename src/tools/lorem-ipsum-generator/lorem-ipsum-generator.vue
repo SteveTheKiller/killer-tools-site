@@ -129,7 +129,7 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
           <span class="li-stat">{{ t('tools.lorem-ipsum-generator.ui.charCount', { count: charCount.toLocaleString() }) }}</span>
         </div>
       </div>
-      <textarea class="li-output" :value="loremIpsumText" readonly />
+      <textarea class="li-output kt-field" :value="loremIpsumText" readonly />
     </div>
     <div class="li-actions">
       <button type="button" class="li-btn kt-cut kt-cut-main" @click="copy()">
@@ -157,7 +157,7 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
 .li-controls {
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
@@ -207,9 +207,9 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
   left: 0;
   right: 0;
   height: 4px;
-  border-radius: 2px;
+  border-radius: 0;
   background: linear-gradient(
-    to right,
+    var(--kt-forward),
     rgba(var(--kt-accent-rgb), 0.18) var(--min, 0%),
     var(--kt-accent) var(--min, 0%),
     var(--kt-accent) var(--max, 100%),
@@ -262,11 +262,11 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
-  border-radius: 2px;
+  border-radius: 0;
   outline: none;
   cursor: pointer;
   background: linear-gradient(
-    to right,
+    var(--kt-forward),
     var(--kt-accent) calc(var(--val, 50) * 1%),
     rgba(var(--kt-accent-rgb), 0.18) calc(var(--val, 50) * 1%)
   );
@@ -341,10 +341,7 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
   display: block;
   width: 100%;
   min-height: 260px;
-  background: transparent;
-  border: none;
-  outline: none;
-  padding: 14px;
+  padding: 13px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: var(--kt-accent);
@@ -378,7 +375,7 @@ html:not(.dark) .li-val      { color: var(--kt-accent); }
 
 html:not(.dark) .li-dual-range::before {
   background: linear-gradient(
-    to right,
+    var(--kt-forward),
     rgba(var(--kt-accent-rgb), 0.15) var(--min, 0%),
     var(--kt-accent-sel)var(--min, 0%),
     var(--kt-accent-sel)var(--max, 100%),
@@ -392,7 +389,7 @@ html:not(.dark) .li-dual-max::-moz-range-thumb { background: var(--kt-accent); b
 
 html:not(.dark) .li-slider {
   background: linear-gradient(
-    to right,
+    var(--kt-forward),
     var(--kt-accent-sel)calc(var(--val, 50) * 1%),
     rgba(var(--kt-accent-rgb), 0.18) calc(var(--val, 50) * 1%)
   );
@@ -403,5 +400,5 @@ html:not(.dark) .li-slider::-moz-range-thumb     { background: var(--kt-accent);
 html:not(.dark) .li-stat          { color: rgba(var(--kt-accent-rgb), 0.70); }
 html:not(.dark) .li-stat-sep      { color: rgba(0, 0, 0, 0.25); }
 
-html:not(.dark) .li-output.li-output { background: transparent !important; color: rgba(0, 0, 0, 0.75) !important; }
+html:not(.dark) .li-output.li-output { color: rgba(0, 0, 0, 0.75) !important; }
 </style>

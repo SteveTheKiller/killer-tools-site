@@ -36,7 +36,7 @@ const rawJsonValidation = useValidation({
       <!-- Indent size stepper -->
       <div class="jv-control">
         <span class="jv-control-label">{{ t('tools.json-viewer.ui.indentSize') }}</span>
-        <div class="jv-stepper">
+        <div class="jv-stepper kt-field">
           <button class="jv-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="indentSize <= 0" @click="indentSize = Math.max(0, indentSize - 1)">
             −
           </button>
@@ -119,10 +119,6 @@ const rawJsonValidation = useValidation({
 .jv-stepper {
   display: inline-flex;
   align-items: center;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  overflow: hidden;
 }
 
 .jv-step-btn {
@@ -146,6 +142,5 @@ const rawJsonValidation = useValidation({
 /* ── Light mode ── */
 html:not(.dark) .jv-control-label { color: rgba(0, 0, 0, 0.55); }
 
-html:not(.dark) .jv-stepper { background: #f0f0f0; border-color: rgba(0, 0, 0, 0.18); }
 html:not(.dark) .jv-step-val { color: var(--kt-accent); }
 </style>

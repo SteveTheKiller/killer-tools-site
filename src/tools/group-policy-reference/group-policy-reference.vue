@@ -82,7 +82,7 @@ function copyValue(value: string) {
           <!-- Titlebar: category + severity pill -->
           <div class="kt-terminal-bar gpr-bar">
             <span class="gpr-category">{{ tr(category) }}</span>
-            <span class="gpr-severity" :class="`gpr-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
+            <span class="gpr-severity kt-cut-tag" :class="`gpr-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
           </div>
 
           <!-- Body -->
@@ -181,14 +181,13 @@ html:not(.dark) .gpr-category {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
-.gpr-sev-default { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
-.gpr-sev-warning  { background: rgba(234,179,8,0.12);  color: #ca8a04; border: 1px solid rgba(234,179,8,0.3); }
-.gpr-sev-error    { background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.gpr-sev-default { background: rgba(255,255,255,0.16); color: rgba(255,255,255,0.5); }
+.gpr-sev-warning  { background: rgba(234,179,8,0.12);  color: #ca8a04; }
+.gpr-sev-error    { background: rgba(239,68,68,0.12);  color: #f87171; }
 
 .gpr-body {
   padding: 16px;
@@ -216,7 +215,7 @@ html:not(.dark) .gpr-category {
   word-break: normal;
   cursor: pointer;
   padding: 3px 6px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
   border: 1px solid rgba(34, 211, 238, 0.2);
   background: rgba(34, 211, 238, 0.05);
   transition: background 0.1s;
@@ -234,7 +233,7 @@ html:not(.dark) .gpr-category {
 }
 
 .gpr-kv-block {
-  border-radius: 5px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
 }
 

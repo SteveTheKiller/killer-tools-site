@@ -128,7 +128,7 @@ async function start() {
   background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat;
   background-size: 256px 256px;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   transition: border-color 0.15s;
 }
@@ -151,7 +151,7 @@ async function start() {
   padding: 10px 12px;
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid transparent;
-  border-radius: 5px;
+  border-radius: var(--kt-corner);
 }
 
 .st-cell-on {
@@ -182,7 +182,7 @@ async function start() {
   margin: 12px 0;
   overflow: hidden;
   background: rgba(var(--kt-accent-rgb), 0.12);
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 .st-bar-fill {

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { removeBackground } from '@imgly/background-removal';
 import SignaturePad from 'signature_pad';
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
+import KtTabs from '@/components/KtTabs.vue';
 import SaveFileNote from '@/components/SaveFileNote.vue';
 import { useSaveFile } from '@/composable/saveFile';
 
@@ -11,6 +12,10 @@ const { t } = useI18n();
 const { canSaveFiles, saveFile } = useSaveFile();
 
 const mode = ref<Mode>('draw');
+const tabs = computed<{ value: Mode, label: string }[]>(() => [
+  { value: 'draw', label: t('tools.signature-creator.ui.drawSignatureTab') },
+  { value: 'removebg', label: t('tools.signature-creator.ui.removeBackgroundTab') },
+]);
 
 // ── Draw mode ──────────────────────────────────────────────────────
 const canvasRef = ref<HTMLCanvasElement | null>(null);
@@ -248,27 +253,7 @@ onUnmounted(() => {
     <div class="sig-columns">
       <!-- LEFT: controls -->
       <div class="sig-col sig-left">
-        <div class="kt-terminal sig-panel">
-          <!-- Tab bar -->
-          <div class="kt-terminal-bar sig-bar">
-            <button
-              type="button"
-              class="sig-tab"
-              :class="{ 'sig-tab-active': mode === 'draw' }"
-              @click="mode = 'draw'"
-            >
-              {{ t('tools.signature-creator.ui.drawSignatureTab') }}
-            </button>
-            <button
-              type="button"
-              class="sig-tab"
-              :class="{ 'sig-tab-active': mode === 'removebg' }"
-              @click="mode = 'removebg'"
-            >
-              {{ t('tools.signature-creator.ui.removeBackgroundTab') }}
-            </button>
-          </div>
-
+        <KtTabs v-model:value="mode" :tabs="tabs">
           <div class="sig-body">
             <!-- ── Draw mode controls ── -->
             <template v-if="mode === 'draw'">
@@ -388,7 +373,7 @@ onUnmounted(() => {
 
             <SaveFileNote v-if="!canSaveFiles" />
           </div>
-        </div>
+        </KtTabs>
       </div>
 
       <!-- RIGHT: preview -->
@@ -481,82 +466,6 @@ onUnmounted(() => {
   }
 }
 
-/* ── Terminal card ── */
-.kt-terminal-bar { background: var(--kt-term-bar-bg) !important; }
-
-/* KillerPDF tab rule: the accent stripe belongs to each TAB, not the card:
-   the card-wide line must not run above the inactive tab. */
-.sig-panel::after {
-  display: none;
-}
-
-.sig-bar {
-  padding: 0 !important;
-  display: flex;
-  align-items: stretch;
-  gap: 0;
-  min-height: 32px;
-}
-
-.sig-bar::before { display: none !important; }
-
-.sig-tab {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.85rem;
-  font-weight: normal;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-family: var(--kt-font-menu);
-  padding: 0 12px;
-  border: none;
-  /* Muted family stripe at rest (accent-sel), full accent when active */
-  border-top: 2px solid var(--kt-tab-edge, var(--kt-accent-sel, rgba(var(--kt-accent-rgb), 0.35)));
-  border-bottom: 2px solid transparent;
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
-  background: transparent;
-  color: rgba(255, 255, 255, 0.28);
-  cursor: pointer;
-  transition: color 0.12s, border-color 0.12s, background 0.12s;
-  white-space: nowrap;
-}
-
-.sig-tab:last-child { border-right: none; }
-
-.sig-tab::before {
-  content: '';
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  flex-shrink: 0;
-  transition: background 0.12s;
-}
-
-.sig-tab:hover {
-  color: rgba(var(--kt-accent-rgb), 0.8);
-  background: rgba(var(--kt-accent-rgb), 0.06);
-}
-
-.sig-tab:hover::before { background: rgba(var(--kt-accent-rgb), 0.5); }
-
-.sig-tab-active {
-  /* Active tab: white family voice with the text stroke */
-  color: rgba(255, 255, 255, 0.94) !important;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-  border-top-color: var(--kt-accent) !important;
-  background: rgba(var(--kt-accent-rgb), 0.08) !important;
-}
-
-html:not(.dark) .sig-tab-active {
-  text-shadow: none;
-}
-
-.sig-tab-active::before { background: var(--kt-accent) !important; }
-
 .sig-body {
   padding: 14px 16px;
   display: flex;
@@ -605,7 +514,7 @@ html:not(.dark) .sig-tab-active {
 /* ── Drop zone ── */
 .sig-dropzone {
   border: 1px dashed rgba(var(--kt-accent-rgb), 0.4);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
@@ -680,7 +589,7 @@ html:not(.dark) .sig-tab-active {
     ),
     #f9f9f8;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.45);
-  border-radius: 2px;
+  border-radius: var(--kt-corner);
   box-shadow:
     0 0 0 1px rgba(var(--kt-accent-rgb), 0.08),
     0 2px 12px rgba(0, 0, 0, 0.18),
@@ -704,7 +613,7 @@ html:not(.dark) .sig-tab-active {
   inset: 0;
   width: 100%;
   height: 100%;
-  border-radius: 2px;
+  border-radius: var(--kt-corner);
   touch-action: none;
 }
 
@@ -729,13 +638,13 @@ html:not(.dark) .sig-tab-active {
   height: auto;
   max-height: 560px;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Checkerboard background to show transparency */
 .sig-result-frame {
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   background-image:
     linear-gradient(45deg, #3a3a3a 25%, transparent 25%),

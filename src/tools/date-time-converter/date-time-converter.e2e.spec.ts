@@ -15,7 +15,7 @@ test.describe('Tool - Date-time converter', () => {
   });
 
   test('Format is auto detected from a date and the date is correctly converted', async ({ page }) => {
-    const format = page.locator('.dt-fmt-label');
+    const format = page.getByRole('combobox');
     await expect(format).toHaveText('Timestamp');
 
     await page.locator('.dt-input').fill('2023-04-12T23:10:24+02:00');

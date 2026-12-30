@@ -143,7 +143,7 @@ async function copyGif(gif: GifResult) {
 
 .gif-card {
   position: relative;
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.05);
@@ -188,7 +188,7 @@ async function copyGif(gif: GifResult) {
 }
 
 .gif-shimmer {
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   aspect-ratio: 1 / 1;
   background: linear-gradient(
     90deg,

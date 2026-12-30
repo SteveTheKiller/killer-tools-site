@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Capacitor } from '@capacitor/core';
 import _ from 'lodash';
+import KtSelect from '@/components/KtSelect.vue';
 import { useMediaRecorder } from './useMediaRecorder';
 
 interface Media { type: 'image' | 'video', value: string, createdAt: Date }
@@ -114,21 +115,8 @@ const recordingTime = computed(() => {
   return `${m}:${s}`;
 });
 
-// Custom dropdowns
-const cameraOpen = ref(false);
-const micOpen = ref(false);
-
-const cameraLabel = computed(() => cameras.value.find(c => c.deviceId === currentCamera.value)?.label ?? t('tools.camera-recorder.ui.selectCamera'));
-const micLabel = computed(() => microphones.value.find(m => m.deviceId === currentMicrophone.value)?.label ?? t('tools.camera-recorder.ui.selectMicrophone'));
-
-function closeOnBlur(set: (val: boolean) => void) {
-  return (e: FocusEvent) => {
-    const rel = e.relatedTarget as HTMLElement | null;
-    if (!rel?.closest?.('.cr-dropdown')) {
-      set(false);
-    }
-  };
-}
+const cameraOptions = computed(() => cameras.value.map(cam => ({ label: cam.label, value: cam.deviceId })));
+const micOptions = computed(() => microphones.value.map(mic => ({ label: mic.label, value: mic.deviceId })));
 
 function formatDate(d: Date) {
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
@@ -163,43 +151,31 @@ function formatDate(d: Date) {
         <!-- Camera dropdown -->
         <div class="cr-device-field">
           <span class="cr-sublabel">{{ t('tools.camera-recorder.ui.video') }}</span>
-          <div class="cr-dropdown" tabindex="0" @blur="closeOnBlur(v => cameraOpen = v)($event)">
-            <button type="button" class="cr-dropdown-trigger" @click="cameraOpen = !cameraOpen">
+          <KtSelect
+            v-model:value="currentCamera"
+            :options="cameraOptions"
+            :label="t('tools.camera-recorder.ui.video')"
+            :placeholder="t('tools.camera-recorder.ui.selectCamera')"
+          >
+            <template #prefix>
               <icon-mdi-camera class="cr-device-icon" />
-              <span class="cr-dropdown-text">{{ cameraLabel }}</span>
-              <icon-mdi-chevron-down class="cr-chevron" :class="{ 'cr-chevron-open': cameraOpen }" />
-            </button>
-            <div v-if="cameraOpen" class="cr-dropdown-menu">
-              <button
-                v-for="cam in cameras" :key="cam.deviceId" type="button"
-                class="cr-dropdown-item" :class="{ 'cr-dropdown-item-active': cam.deviceId === currentCamera }"
-                @click="currentCamera = cam.deviceId; cameraOpen = false"
-              >
-                {{ cam.label }}
-              </button>
-            </div>
-          </div>
+            </template>
+          </KtSelect>
         </div>
 
         <!-- Mic dropdown -->
         <div v-if="microphones.length > 0" class="cr-device-field">
           <span class="cr-sublabel">{{ t('tools.camera-recorder.ui.audio') }}</span>
-          <div class="cr-dropdown" tabindex="0" @blur="closeOnBlur(v => micOpen = v)($event)">
-            <button type="button" class="cr-dropdown-trigger" @click="micOpen = !micOpen">
+          <KtSelect
+            v-model:value="currentMicrophone"
+            :options="micOptions"
+            :label="t('tools.camera-recorder.ui.audio')"
+            :placeholder="t('tools.camera-recorder.ui.selectMicrophone')"
+          >
+            <template #prefix>
               <icon-mdi-microphone class="cr-device-icon" />
-              <span class="cr-dropdown-text">{{ micLabel }}</span>
-              <icon-mdi-chevron-down class="cr-chevron" :class="{ 'cr-chevron-open': micOpen }" />
-            </button>
-            <div v-if="micOpen" class="cr-dropdown-menu">
-              <button
-                v-for="mic in microphones" :key="mic.deviceId" type="button"
-                class="cr-dropdown-item" :class="{ 'cr-dropdown-item-active': mic.deviceId === currentMicrophone }"
-                @click="currentMicrophone = mic.deviceId; micOpen = false"
-              >
-                {{ mic.label }}
-              </button>
-            </div>
-          </div>
+            </template>
+          </KtSelect>
         </div>
       </div>
 
@@ -214,7 +190,7 @@ function formatDate(d: Date) {
       <!-- Video + controls -->
       <div v-else class="cr-video-wrap">
         <!-- Recording indicator -->
-        <div v-if="recordingState !== 'stopped'" class="cr-rec-badge" :class="{ 'cr-rec-paused': recordingState === 'paused' }">
+        <div v-if="recordingState !== 'stopped'" class="cr-rec-badge kt-cut-tag" :class="{ 'cr-rec-paused': recordingState === 'paused' }">
           <span class="cr-rec-dot" />
           {{ recordingState === 'paused' ? t('tools.camera-recorder.ui.paused') : t('tools.camera-recorder.ui.rec') }}
           <span class="cr-rec-time">{{ recordingTime }}</span>
@@ -266,7 +242,7 @@ function formatDate(d: Date) {
       </div>
       <div class="cr-gallery-grid">
         <div v-for="(media, index) in medias" :key="index" class="cr-media-card">
-          <div class="cr-media-badge">
+          <div class="cr-media-badge kt-cut-tag">
             {{ media.type === 'image' ? 'PNG' : 'WEBM' }}
           </div>
           <img v-if="media.type === 'image'" :src="media.value" class="cr-media-preview" :alt="t('tools.camera-recorder.ui.screenshotAlt')">
@@ -301,7 +277,7 @@ function formatDate(d: Date) {
 .cr-panel {
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   padding: 16px;
   display: flex;
@@ -327,7 +303,7 @@ function formatDate(d: Date) {
   font-size: 0.75rem;
   background: rgba(224,85,85,0.1);
   border: 1px solid rgba(224,85,85,0.25);
-  border-radius: 5px;
+  border-radius: var(--kt-corner);
   padding: 8px 12px;
   max-width: 400px;
 }
@@ -362,87 +338,6 @@ function formatDate(d: Date) {
   font-size: 0.9rem;
 }
 
-/* ── Custom dropdown ── */
-.cr-dropdown {
-  position: relative;
-  outline: none;
-}
-
-.cr-dropdown-trigger {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  padding: 7px 10px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.78rem;
-  color: rgba(255,255,255,0.75);
-  cursor: pointer;
-  transition: border-color 0.15s;
-  text-align: left;
-  box-sizing: border-box;
-}
-
-.cr-dropdown-trigger:hover,
-.cr-dropdown:focus-within .cr-dropdown-trigger {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
-.cr-dropdown-text {
-  flex: 1 1 0;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cr-chevron {
-  margin-left: auto;
-  color: rgba(var(--kt-accent-rgb), 0.5);
-  transition: transform 0.15s;
-  flex-shrink: 0;
-}
-
-.cr-chevron-open { transform: rotate(180deg); }
-
-.cr-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  right: 0;
-  background: rgba(10,10,10,0.97);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 6px;
-  overflow: hidden;
-  z-index: 100;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.6);
-}
-
-.cr-dropdown-item {
-  display: block;
-  width: 100%;
-  padding: 7px 14px;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.06);
-  text-align: left;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.55);
-  cursor: pointer;
-  transition: background 0.1s, color 0.1s;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.cr-dropdown-item:last-child { border-bottom: none; }
-.cr-dropdown-item:hover { background: rgba(var(--kt-accent-rgb), 0.1); color: #fff; }
-.cr-dropdown-item-active { color: var(--kt-accent); background: rgba(var(--kt-accent-rgb), 0.08); }
-
 /* ── Video ── */
 .cr-start-wrap {
   display: flex;
@@ -459,7 +354,7 @@ function formatDate(d: Date) {
 
 .cr-video {
   width: 100%;
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.15);
   background: #000;
   display: block;
@@ -472,9 +367,7 @@ function formatDate(d: Date) {
   gap: 6px;
   align-self: flex-start;
   background: rgba(224,85,85,0.15);
-  border: 1px solid rgba(224,85,85,0.4);
-  border-radius: 4px;
-  padding: 3px 10px;
+  padding: 4px 11px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.7rem;
   font-weight: 700;
@@ -484,7 +377,6 @@ function formatDate(d: Date) {
 
 .cr-rec-paused {
   background: rgba(224,160,32,0.15);
-  border-color: rgba(224,160,32,0.4);
   color: #e0a020;
 }
 
@@ -571,7 +463,7 @@ function formatDate(d: Date) {
 .cr-media-card {
   background: rgba(0,0,0,0.45);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   position: relative;
 }
@@ -581,9 +473,7 @@ function formatDate(d: Date) {
   top: 8px;
   left: 8px;
   background: rgba(0,0,0,0.7);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 3px;
-  padding: 1px 6px;
+  padding: 2px 7px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.6rem;
   font-weight: 700;
@@ -652,7 +542,6 @@ html:not(.dark) .cr-media-time {
 
 html:not(.dark) .cr-media-badge {
   background: rgba(255, 255, 255, 0.75) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.30) !important;
   color: var(--kt-accent) !important;
 }
 </style>

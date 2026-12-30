@@ -41,7 +41,7 @@ const headers = computed(() => {
 </script>
 
 <template>
-  <div class="relative overflow-x-auto rounded">
+  <div class="relative overflow-x-auto" style="border-radius: var(--kt-corner)">
     <table class="w-full border-collapse text-left text-sm text-gray-500 dark:text-gray-400" role="table" :aria-label="description">
       <thead v-if="!hideHeaders" class="bg-#ffffff text-gray-700 uppercase dark:bg-#333333 dark:text-gray-400" border-b="1px #efeff5 solid dark:transparent">
         <tr>

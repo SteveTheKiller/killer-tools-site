@@ -37,7 +37,7 @@ const { t } = useI18n();
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.1);
   background: rgba(0, 0, 0, 0.2);
   cursor: pointer;

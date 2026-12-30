@@ -40,7 +40,7 @@ async function copyUnescape() {
       <div class="he-body-area">
         <textarea
           v-model="escapeInput"
-          class="he-textarea"
+          class="he-textarea kt-field"
           :placeholder="t('tools.html-entities.ui.escapePlaceholder')"
           rows="4"
           spellcheck="false"
@@ -53,7 +53,7 @@ async function copyUnescape() {
 
       <div class="he-output-area">
         <textarea
-          class="he-textarea he-textarea-readonly"
+          class="he-textarea he-textarea-readonly kt-field"
           :value="escapeOutput"
           readonly
           rows="4"
@@ -78,7 +78,7 @@ async function copyUnescape() {
       <div class="he-body-area">
         <textarea
           v-model="unescapeInput"
-          class="he-textarea"
+          class="he-textarea kt-field"
           :placeholder="t('tools.html-entities.ui.unescapePlaceholder')"
           rows="4"
           spellcheck="false"
@@ -91,7 +91,7 @@ async function copyUnescape() {
 
       <div class="he-output-area">
         <textarea
-          class="he-textarea he-textarea-readonly"
+          class="he-textarea he-textarea-readonly kt-field"
           :value="unescapeOutput"
           readonly
           rows="4"
@@ -139,18 +139,15 @@ async function copyUnescape() {
 }
 
 /* ── Body area ── */
+/* Here and around the output, this with the field's line and padding makes 10px 12px */
 .he-body-area {
-  padding: 10px 12px;
+  padding: 2px 3px;
   border-bottom: 1px solid var(--kt-term-bar-border);
 }
 
 .he-textarea {
   width: 100%;
-  background: transparent !important;
-  border: none;
-  outline: none;
-  box-shadow: none;
-  padding: 0;
+  padding: 7px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.85);
@@ -160,7 +157,7 @@ async function copyUnescape() {
 }
 
 .he-textarea::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Section header ── */
@@ -182,7 +179,7 @@ async function copyUnescape() {
 
 /* ── Output area ── */
 .he-output-area {
-  padding: 10px 12px;
+  padding: 2px 3px;
   border-bottom: 1px solid var(--kt-term-bar-border);
   flex: 1;
 }

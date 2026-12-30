@@ -471,7 +471,7 @@ const rangeBar = computed(() => {
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   container-type: inline-size;
@@ -650,7 +650,7 @@ const rangeBar = computed(() => {
   min-height: 120px;
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   cursor: pointer;
   color: rgba(255,255,255,0.55);
   display: flex;
@@ -699,7 +699,7 @@ const rangeBar = computed(() => {
   width: 360px;
   overflow-y: auto;
   max-height: calc(100vh - 80px);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   padding: 14px;
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
@@ -708,7 +708,7 @@ const rangeBar = computed(() => {
 
 .cs-panel::-webkit-scrollbar { width: 4px; }
 .cs-panel::-webkit-scrollbar-track { background: transparent !important; }
-.cs-panel::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.35); border-radius: 4px; }
+.cs-panel::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.35); border-radius: 0; }
 .cs-panel::-webkit-scrollbar-thumb:hover { background: var(--kt-accent); }
 
 .cs-grid {
@@ -763,13 +763,13 @@ const rangeBar = computed(() => {
 .range-bar {
   display: flex;
   height: 32px;
-  border-radius: 5px;
+  border-radius: 0;
   overflow: hidden;
   gap: 2px;
 }
 
 .rb-seg {
-  border-radius: 3px;
+  border-radius: 0;
   transition: width 0.25s ease;
 }
 
@@ -871,7 +871,7 @@ const rangeBar = computed(() => {
   display: inline-block;
   width: 12px;
   height: 12px;
-  border-radius: 2px;
+  border-radius: var(--kt-corner);
   background: #1ea54c;
 }
 
@@ -879,7 +879,7 @@ const rangeBar = computed(() => {
   display: inline-block;
   width: 12px;
   height: 12px;
-  border-radius: 2px;
+  border-radius: var(--kt-corner);
   background: rgba(224, 160, 32, 0.25);
   border: 1px solid rgba(224, 160, 32, 0.6);
 }
@@ -907,7 +907,7 @@ const rangeBar = computed(() => {
 .bit-sq {
   width: 26px;
   height: 26px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
   border: 1px solid transparent;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.72rem;
@@ -968,9 +968,9 @@ const rangeBar = computed(() => {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
-  border-radius: 2px;
+  border-radius: 0;
   background: linear-gradient(
-    to right,
+    var(--kt-forward),
     var(--kt-accent) calc((var(--val, 24) - 1) / 31 * 100%),
     rgba(var(--kt-accent-rgb), 0.2) calc((var(--val, 24) - 1) / 31 * 100%)
   );

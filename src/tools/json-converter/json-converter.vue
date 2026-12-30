@@ -88,8 +88,8 @@ function copyOutput() {
           </c-button>
         </div>
         <div
-          class="rounded"
-          style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); min-height: 460px; max-height: 460px; overflow: auto; padding: 10px 12px;"
+          class="kt-out"
+          style="min-height: 460px; max-height: 460px; overflow: auto; padding: 10px 12px;"
         >
           <pre style="margin: 0; font-size: 0.8rem; white-space: pre; word-break: normal; opacity: 0.9;">{{ output }}</pre>
         </div>

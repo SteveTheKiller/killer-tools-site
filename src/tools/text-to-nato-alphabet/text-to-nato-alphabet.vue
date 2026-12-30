@@ -36,7 +36,7 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
     <!-- Input panel -->
     <div class="nato-input-panel">
       <span class="nato-sublabel">{{ t('tools.text-to-nato-alphabet.ui.yourText') }}</span>
-      <div class="nato-input-row">
+      <div class="nato-input-row kt-field">
         <input
           v-model="input"
           class="nato-input"
@@ -44,7 +44,7 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
           spellcheck="false"
           autofocus
         >
-        <button v-if="input" class="nato-clear-btn kt-cut kt-cut-bare kt-cut-icon" :aria-label="t('tools.hmac-generator.ui.clear')" @click="input = ''">
+        <button v-if="input" class="nato-clear-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside" :aria-label="t('tools.hmac-generator.ui.clear')" @click="input = ''">
           ✕
         </button>
       </div>
@@ -106,37 +106,27 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
 }
 
 .nato-input-row {
-  position: relative;
   display: flex;
   align-items: center;
 }
 
 .nato-input {
   width: 100%;
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  padding: 9px 36px 9px 12px;
+  min-width: 0;
+  padding: 9px 12px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.85);
-  outline: none;
   box-sizing: border-box;
-  transition: border-color 0.15s;
 }
 
 .nato-input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
-}
-
-.nato-input:focus {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .nato-clear-btn {
-  position: absolute;
-  right: 10px;
+  flex: none;
+  margin-right: 10px;
   font-size: 0.7rem;
   padding: 0;
   line-height: 1;
@@ -147,7 +137,7 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
@@ -218,18 +208,11 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
 /* ── Light mode ── */
 html:not(.dark) .nato-sublabel { color: rgba(0, 0, 0, 0.65); }
 
-html:not(.dark) .nato-input {
-  background: #f0f0f0 !important;
-  border-color: rgba(0, 0, 0, 0.18);
-  color: rgba(0, 0, 0, 0.85);
-}
-html:not(.dark) .nato-input::placeholder { color: rgba(0, 0, 0, 0.28); }
-html:not(.dark) .nato-input:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
+html:not(.dark) .nato-input { color: rgba(0, 0, 0, 0.85); }
+html:not(.dark) .nato-input::placeholder { color: rgba(0, 0, 0, 0.45); }
 
 /* .nato-input-panel matched by systemic [class*="-panel"] → gets #cccccc bg, visible on page */
 html:not(.dark) .nato-input-panel { background: transparent !important; border: none !important; }
-/* .nato-input-row caught by systemic [class*="-input-row"] → reset it */
-html:not(.dark) .nato-input-row { background: transparent !important; border: none !important; }
 
 html:not(.dark) .nato-terminal-header {
   background: rgba(0, 0, 0, 0.05);

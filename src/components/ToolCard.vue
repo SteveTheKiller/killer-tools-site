@@ -36,7 +36,7 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
           </template>
         </div>
         <div class="tc-bar-right">
-          <div v-if="tool.isNew || tool.isUpdated" class="tc-new">
+          <div v-if="tool.isNew || tool.isUpdated" class="tc-new kt-cut-tag">
             {{ tool.isNew ? $t('toolCard.new') : $t('toolCard.updated') }}
           </div>
           <FavoriteButton :tool="tool" />
@@ -140,7 +140,6 @@ html:not(.dark) .tc-wm-light {
 }
 
 .tc-new {
-  border-radius: 999px;
   padding: 2px 8px;
   font-size: 0.65rem;
   font-weight: 600;

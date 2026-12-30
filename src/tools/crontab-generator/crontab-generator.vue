@@ -175,7 +175,7 @@ const cronValidationRules = computed(() => [
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   padding: 14px 18px;
   margin: 5px 0 15px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
@@ -283,7 +283,7 @@ const cronValidationRules = computed(() => [
   color: var(--kt-accent);
   background: rgba(var(--kt-accent-rgb), 0.1);
   padding: 1px 6px;
-  border-radius: 3px;
+  border-radius: var(--kt-corner);
   font-size: 0.8rem;
 }
 
@@ -311,7 +311,7 @@ const cronValidationRules = computed(() => [
   color: var(--kt-accent);
   background: rgba(var(--kt-accent-rgb), 0.1);
   padding: 1px 6px;
-  border-radius: 3px;
+  border-radius: var(--kt-corner);
   font-size: 0.76rem;
 }
 

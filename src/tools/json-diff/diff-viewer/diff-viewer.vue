@@ -68,7 +68,7 @@ const showResults = computed(() => !_.isUndefined(leftJson.value) && !_.isUndefi
 
         &.added {
           padding: 3px 5px;
-          border-radius: 4px;
+          border-radius: var(--kt-corner);
           background-color: v-bind('appTheme.success.colorFaded');
           color: v-bind('appTheme.success.color');
           .key {
@@ -78,7 +78,7 @@ const showResults = computed(() => !_.isUndefined(leftJson.value) && !_.isUndefi
 
         &.removed {
           padding: 3px 5px;
-          border-radius: 4px;
+          border-radius: var(--kt-corner);
           background-color: v-bind('appTheme.error.colorFaded');
           color: v-bind('appTheme.error.color');
 

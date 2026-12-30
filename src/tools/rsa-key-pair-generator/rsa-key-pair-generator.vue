@@ -40,7 +40,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
     <div class="rsa-controls">
       <div class="rsa-bits-field">
         <span class="rsa-label">{{ t('tools.rsa-key-pair-generator.ui.bitsLabel') }}</span>
-        <div class="rsa-input-row" :class="{ 'rsa-input-error': bitsValidation.status === 'error' }">
+        <div class="rsa-input-row kt-field" :aria-invalid="bitsValidation.status === 'error'">
           <button class="rsa-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="bits <= 256" @click="bits = Math.max(256, bits - 8)">
             −
           </button>
@@ -136,19 +136,6 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
 .rsa-input-row {
   display: flex;
   align-items: center;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  overflow: hidden;
-  transition: border-color 0.15s;
-}
-
-.rsa-input-row:focus-within {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
-.rsa-input-error {
-  border-color: rgba(224, 85, 85, 0.5) !important;
 }
 
 .rsa-step-btn {
@@ -163,9 +150,6 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
 
 .rsa-bits-input {
   width: 80px;
-  background: transparent;
-  border: none;
-  outline: none;
   padding: 6px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
@@ -257,5 +241,5 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
 /* ── Light mode ── */
 html:not(.dark) .rsa-key-text    { color: var(--kt-accent); }
 html:not(.dark) .rsa-generating  { color: rgba(var(--kt-accent-rgb), 0.55); }
-html:not(.dark) .rsa-bits-input  { color: var(--kt-accent) !important; background: transparent !important; }
+html:not(.dark) .rsa-bits-input  { color: var(--kt-accent) !important; }
 </style>

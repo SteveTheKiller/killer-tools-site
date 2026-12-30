@@ -406,7 +406,7 @@ html:not(.dark) .acc-trigger {
   gap: 8px;
   padding: 12px;
   border: 1px solid var(--kt-menu-border, #404040);
-  border-radius: 9px;
+  border-radius: var(--kt-corner);
   background: var(--kt-modal) var(--kt-grain-img) repeat;
   background-size: 256px 256px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
@@ -461,7 +461,7 @@ html:not(.dark) .tgrp-sep {
     gap: 8px;
     padding: 12px;
     border: 1px solid var(--kt-menu-border, #404040);
-    border-radius: 9px;
+    border-radius: var(--kt-corner);
     background: var(--kt-modal) var(--kt-grain-img) repeat;
     background-size: 256px 256px;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
@@ -490,7 +490,7 @@ html:not(.dark) .tgrp-sep {
 
 <style lang="less">
 /* Popup is teleported to <body>, so its chrome lives unscoped. Family menu
-   look: grained modal surface, neutral menu border, rounded, drop shadow. */
+   look: grained modal surface, neutral menu border, drop shadow. */
 .acc-popup {
   position: fixed;
   z-index: 4000;
@@ -498,8 +498,8 @@ html:not(.dark) .tgrp-sep {
   align-items: center;
   gap: 9px;
   padding: 8px 10px;
-  /* Docked to the pane's top edge: square on top, rounded below */
-  border-radius: 0 0 9px 9px;
+  /* Docked to the pane's top edge */
+  border-radius: 0 0 var(--kt-corner) var(--kt-corner);
   background: var(--kt-modal, #111111) var(--kt-grain-img, url('/grain-a12.png')) repeat;
   background-size: 256px 256px;
   border: 1px solid var(--kt-menu-border, #404040);

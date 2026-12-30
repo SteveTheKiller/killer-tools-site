@@ -49,7 +49,7 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
   background: var(--kt-modal, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat;
   background-size: 256px 256px;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
 }
 

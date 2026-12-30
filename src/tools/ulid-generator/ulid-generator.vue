@@ -26,7 +26,7 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
       <div class="ul-controls">
         <div class="ul-field">
           <span class="ul-sublabel">{{ t('tools.ulid-generator.ui.quantity') }}</span>
-          <div class="ul-stepper">
+          <div class="ul-stepper kt-field">
             <button class="ul-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="amount <= 1" @click="amount = Math.max(1, amount - 1)">
               −
             </button>
@@ -63,7 +63,7 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
       <!-- Output -->
       <div class="ul-output-wrap">
         <span class="ul-sublabel">{{ t('tools.ulid-generator.ui.output') }}</span>
-        <div class="ul-output" data-test-id="ulids">
+        <div class="ul-output kt-out" data-test-id="ulids">
           <pre class="ul-output-text">{{ ulids }}</pre>
         </div>
       </div>
@@ -92,7 +92,7 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 .ul-panel {
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -124,10 +124,6 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 .ul-stepper {
   display: flex;
   align-items: center;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  overflow: hidden;
 }
 
 .ul-step-btn {
@@ -169,9 +165,6 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 }
 
 .ul-output {
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.15);
-  border-radius: 5px;
   padding: 10px 14px;
   min-height: 42px;
 }

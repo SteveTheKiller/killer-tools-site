@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { lib } from 'crypto-js';
-import { onClickOutside } from '@vueuse/core';
 import { enc, MD5, RIPEMD160, SHA1, SHA3, SHA224, SHA256, SHA384, SHA512 } from 'crypto-js';
+import KtSelect from '@/components/KtSelect.vue';
 import { useQueryParam } from '@/composable/queryParams';
 import { convertHexToBin } from './hash-text.service';
 
@@ -48,27 +48,12 @@ async function copyHash(algo: AlgoNames) {
 
 const { t } = useI18n();
 
-const encodingOptions = computed(() => [
+const encodingOptions = computed<{ label: string, value: Encoding }[]>(() => [
   { label: t('tools.hash-text.ui.encodingBinary'), value: 'Bin' },
   { label: t('tools.hash-text.ui.encodingHex'), value: 'Hex' },
   { label: t('tools.hash-text.ui.encodingBase64'), value: 'Base64' },
   { label: t('tools.hash-text.ui.encodingBase64url'), value: 'Base64url' },
 ]);
-
-const encodingMenuOpen = ref(false);
-const encodingMenuRef = ref<HTMLElement | null>(null);
-onClickOutside(encodingMenuRef, () => {
-  encodingMenuOpen.value = false;
-});
-
-const currentEncodingLabel = computed(
-  () => encodingOptions.value.find(o => o.value === encoding.value)?.label ?? encoding.value,
-);
-
-function selectEncoding(val: Encoding) {
-  encoding.value = val;
-  encodingMenuOpen.value = false;
-}
 </script>
 
 <template>
@@ -85,28 +70,10 @@ function selectEncoding(val: Encoding) {
     />
 
     <!-- Encoding selector -->
-    <div ref="encodingMenuRef" class="hash-encoding-outer" mb-3>
+    <div class="hash-encoding-outer" mb-3>
       <span class="hash-enc-outer-label">{{ t('tools.hash-text.ui.encoding') }}</span>
-      <button
-        type="button"
-        class="hash-enc-trigger"
-        :class="{ 'hash-enc-trigger-open': encodingMenuOpen }"
-        @click="encodingMenuOpen = !encodingMenuOpen"
-      >
-        <span class="hash-enc-label">{{ currentEncodingLabel }}</span>
-        <span class="hash-enc-caret">{{ encodingMenuOpen ? '▴' : '▾' }}</span>
-      </button>
-      <div v-if="encodingMenuOpen" class="hash-enc-menu">
-        <button
-          v-for="opt in encodingOptions"
-          :key="opt.value"
-          type="button"
-          class="hash-enc-option"
-          :class="{ 'hash-enc-option-active': encoding === opt.value }"
-          @click="selectEncoding(opt.value as Encoding)"
-        >
-          {{ opt.label }}
-        </button>
+      <div class="hash-enc-select">
+        <KtSelect v-model:value="encoding" :options="encodingOptions" :label="t('tools.hash-text.ui.encoding')" />
       </div>
     </div>
 
@@ -144,7 +111,7 @@ function selectEncoding(val: Encoding) {
 .hash-terminal {
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
@@ -154,7 +121,6 @@ function selectEncoding(val: Encoding) {
   display: flex;
   align-items: center;
   gap: 10px;
-  position: relative;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
@@ -165,86 +131,9 @@ function selectEncoding(val: Encoding) {
   user-select: none;
 }
 
-.hash-enc-trigger {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: transparent !important;
-  border: none;
-  outline: none;
-  padding: 2px 0;
-  cursor: pointer;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.75);
-  transition: color 0.12s;
-  max-width: 360px;
-}
-
-.hash-enc-trigger:hover,
-.hash-enc-trigger-open {
-  color: var(--kt-accent);
-}
-
-html:not(.dark) .hash-enc-trigger {
-  background: rgba(var(--kt-accent-rgb), 0.08) !important;
-  color: var(--kt-accent);
-}
-
-html:not(.dark) .hash-enc-trigger:hover {
-  background: rgba(var(--kt-accent-rgb), 0.16) !important;
-}
-
-.hash-enc-label {
+.hash-enc-select {
   flex: 1;
-}
-
-.hash-enc-caret {
-  font-size: 0.7rem;
-  color: rgba(var(--kt-accent-rgb), 0.65);
-}
-
-.hash-enc-menu {
-  position: absolute;
-  top: calc(100% + 2px);
-  left: 0;
-  min-width: 260px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.5);
-  border-radius: 6px;
-  padding: 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  z-index: 50;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
-}
-
-.hash-enc-option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 7px 12px;
-  background: transparent !important;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.65);
-  cursor: pointer;
-  transition: background 0.1s, border-color 0.1s, color 0.1s;
-}
-
-.hash-enc-option:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-  color: var(--kt-accent);
-}
-
-.hash-enc-option-active {
-  background: rgba(var(--kt-accent-rgb), 0.15);
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  color: var(--kt-accent);
+  max-width: 360px;
 }
 
 /* ── Section header (kt-terminal-bar handles bg/border/dot/hover) ── */

@@ -78,7 +78,7 @@ function copyValue(value: string) {
             @click="copyValue(hex)"
           >
             <code class="wec-hex">{{ copiedValue === hex ? `✓ ${t('tools.windows-error-codes.ui.copiedShort')}` : hex }}</code>
-            <span class="wec-severity" :class="`wec-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
+            <span class="wec-severity kt-cut-tag" :class="`wec-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
           </div>
 
           <div class="wec-body">
@@ -163,14 +163,13 @@ html:not(.dark) .wec-hex {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 2px 7px;
-  border-radius: 4px;
   white-space: nowrap;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
-.wec-sev-default { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
-.wec-sev-warning  { background: rgba(234,179,8,0.12);  color: #ca8a04; border: 1px solid rgba(234,179,8,0.3); }
-.wec-sev-error    { background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.wec-sev-default { background: rgba(255,255,255,0.16); color: rgba(255,255,255,0.5); }
+.wec-sev-warning  { background: rgba(234,179,8,0.12);  color: #ca8a04; }
+.wec-sev-error    { background: rgba(239,68,68,0.12);  color: #f87171; }
 
 .wec-body {
   padding: 16px;

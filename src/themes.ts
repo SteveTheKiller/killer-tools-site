@@ -257,6 +257,9 @@ interface DarkPalette {
   textAccent?: string
 }
 
+// The site's one corner (--kt-corner in kt-cut-paper.css), for what Naive UI draws
+const CORNERS = { borderRadius: '2px', borderRadiusSmall: '2px' };
+
 // The selected row of the side menu. Its fill can be a gradient, which Naive UI can't draw, so App.vue does.
 const SELECTED_ITEM = {
   itemColorActive: 'transparent',
@@ -275,6 +278,7 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
   const text = p.text ?? 'rgba(255, 255, 255, 0.85)';
   return {
     common: {
+      ...CORNERS,
       primaryColor: `${p.accentHex}FF`,
       primaryColorHover: `${p.accentHover}FF`,
       primaryColorPressed: `${p.accentPressed}FF`,
@@ -376,7 +380,6 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
       textColorHover: p.accentSmall,
       textColorPressed: p.accentHover,
       textColorFocus: p.accentSmall,
-      borderRadius: '12px',
       fontWeight: '500',
     },
 
@@ -429,6 +432,7 @@ function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
     Progress: { fillColor: t.sel },
 
     common: {
+      ...CORNERS,
       primaryColor: `${t.base}FF`,
       primaryColorHover: `${t.hover}FF`,
       primaryColorPressed: `${t.pressed}FF`,

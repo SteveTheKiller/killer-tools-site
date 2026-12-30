@@ -73,7 +73,7 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
       <!-- Quantity -->
       <div class="uu-field">
         <span class="uu-sublabel">{{ t('tools.uuid-generator.ui.quantity') }}</span>
-        <div class="uu-stepper">
+        <div class="uu-stepper kt-field">
           <button class="uu-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="count <= 1" @click="count = Math.max(1, count - 1)">
             −
           </button>
@@ -106,8 +106,8 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
           <span class="uu-sublabel">{{ t('tools.uuid-generator.ui.namespaceUuid') }}</span>
           <input
             v-model="v35Namespace"
-            class="uu-input"
-            :class="{ 'uu-input-error': !namespaceValid }"
+            class="uu-input kt-field"
+            :aria-invalid="!namespaceValid"
             placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
             spellcheck="false"
           >
@@ -120,7 +120,7 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
           <span class="uu-sublabel">{{ t('tools.uuid-generator.ui.name') }}</span>
           <input
             v-model="v35Name"
-            class="uu-input"
+            class="uu-input kt-field"
             :placeholder="t('tools.uuid-generator.ui.namePlaceholder')"
             spellcheck="false"
           >
@@ -130,7 +130,7 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
       <!-- Output -->
       <div class="uu-output-wrap">
         <span class="uu-sublabel">{{ t('tools.uuid-generator.ui.output') }}</span>
-        <div class="uu-output">
+        <div class="uu-output kt-out">
           <pre class="uu-output-text">{{ uuids }}</pre>
         </div>
       </div>
@@ -159,7 +159,7 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 .uu-panel {
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -197,10 +197,6 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 .uu-stepper {
   display: inline-flex;
   align-items: center;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  overflow: hidden;
   align-self: flex-start;
 }
 
@@ -225,28 +221,15 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 /* ── Text inputs (v3/v5) ── */
 .uu-input {
   width: 100%;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 7px 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.85);
-  outline: none;
   box-sizing: border-box;
-  transition: border-color 0.15s;
 }
 
 .uu-input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
-}
-
-.uu-input:focus {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
-.uu-input-error {
-  border-color: rgba(224, 85, 85, 0.5) !important;
+  color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Output ── */
@@ -257,9 +240,6 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 }
 
 .uu-output {
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.15);
-  border-radius: 5px;
   padding: 10px 14px;
   min-height: 42px;
 }

@@ -178,7 +178,7 @@ html:not(.dark) .km-desc { color: rgba(0, 0, 0, 0.68); }
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.72rem;
   padding: 3px 7px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.82);
@@ -221,7 +221,7 @@ html:not(.dark) .km-req-text { color: rgba(0, 0, 0, 0.55); }
   font-size: 0.74rem;
   line-height: 1.5;
   padding: 8px 10px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.85);

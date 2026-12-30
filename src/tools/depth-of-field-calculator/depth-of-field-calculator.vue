@@ -253,7 +253,7 @@ function toggleUnit() {
         <input
           v-if="isCustomCoc"
           v-model="customCoc"
-          class="dof-num"
+          class="dof-num kt-field"
           type="number"
           :placeholder="t('tools.depth-of-field-calculator.ui.cocPlaceholder')"
           min="0.001"
@@ -268,7 +268,7 @@ function toggleUnit() {
         </div>
         <input
           v-model.number="focalLength"
-          class="dof-num dof-num-wide"
+          class="dof-num dof-num-wide kt-field"
           type="number"
           placeholder="mm"
           min="1"
@@ -315,7 +315,7 @@ function toggleUnit() {
         <div class="dof-distance-row">
           <input
             v-model.number="focusDistance"
-            class="dof-num dof-num-wide"
+            class="dof-num dof-num-wide kt-field"
             type="number"
             :placeholder="t('tools.depth-of-field-calculator.ui.distancePlaceholder')"
             min="0.1"
@@ -564,15 +564,10 @@ function toggleUnit() {
 
 .dof-num {
   width: 140px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 7px 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.85);
-  outline: none;
-  transition: border-color 0.15s;
   appearance: textfield;
   -moz-appearance: textfield;
 }
@@ -581,8 +576,6 @@ function toggleUnit() {
 
 .dof-num::-webkit-inner-spin-button,
 .dof-num::-webkit-outer-spin-button { -webkit-appearance: none; }
-
-.dof-num:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 
 .dof-distance-row {
   display: flex;
@@ -666,7 +659,7 @@ function toggleUnit() {
   background: rgba(var(--kt-accent-rgb), 0.06);
   border-left: 3px solid rgba(var(--kt-accent-rgb), 0.4);
   padding: 8px 10px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
 }
 
 .dof-alert-icon { flex-shrink: 0; opacity: 0.7; }
@@ -722,8 +715,7 @@ html:not(.dark) .dof-dial-label { color: rgba(0,0,0,0.3); }
 html:not(.dark) .dof-dial-item.dial-active .dof-dial-label { color: var(--kt-accent); }
 html:not(.dark) .dof-dial-item:not(.dial-active):hover .dof-dial-label { color: rgba(0,0,0,0.6); }
 html:not(.dark) .dof-dial-item:not(.dial-active):hover .dof-dial-tick { background: rgba(0,0,0,0.35); }
-html:not(.dark) .dof-num { background: rgba(0,0,0,0.04); border-color: rgba(var(--kt-accent-rgb),0.2); color: rgba(0,0,0,0.8); }
-html:not(.dark) .dof-num:focus { border-color: rgba(var(--kt-accent-rgb),0.5); }
+html:not(.dark) .dof-num { color: rgba(0,0,0,0.8); }
 html:not(.dark) .dof-hf-value { color: var(--kt-accent); }
 html:not(.dark) .dof-hf-hint { color: rgba(var(--kt-accent-rgb),0.5); }
 html:not(.dark) .dof-stat-value { color: rgba(0,0,0,0.75); }

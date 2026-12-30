@@ -109,8 +109,8 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
           >
             <code class="ppr-port">{{ copiedValue === String(p.port) ? t('tools.portProtocolReference.ui.copiedCheck') : p.port }}</code>
             <div class="ppr-pills">
-              <span class="ppr-proto" :class="`ppr-proto-${p.protocol === 'TCP' ? 'tcp' : p.protocol === 'UDP' ? 'udp' : 'both'}`">{{ p.protocol }}</span>
-              <span v-if="p.dangerous" class="ppr-dangerous-pill">{{ t('tools.portProtocolReference.ui.dangerousPill') }}</span>
+              <span class="ppr-proto kt-cut-tag" :class="`ppr-proto-${p.protocol === 'TCP' ? 'tcp' : p.protocol === 'UDP' ? 'udp' : 'both'}`">{{ p.protocol }}</span>
+              <span v-if="p.dangerous" class="ppr-dangerous-pill kt-cut-tag">{{ t('tools.portProtocolReference.ui.dangerousPill') }}</span>
             </div>
           </div>
 
@@ -216,26 +216,23 @@ html:not(.dark) .ppr-port {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
-.ppr-proto-tcp  { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
-.ppr-proto-udp  { background: rgba(var(--kt-accent-rgb), 0.12);  color: var(--kt-accent); border: 1px solid rgba(var(--kt-accent-rgb), 0.3); }
-.ppr-proto-both { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
+.ppr-proto-tcp  { background: rgba(59,130,246,0.15); color: #60a5fa; }
+.ppr-proto-udp  { background: rgba(var(--kt-accent-rgb), 0.12);  color: var(--kt-accent); }
+.ppr-proto-both { background: rgba(255,255,255,0.16); color: rgba(255,255,255,0.5); }
 
 .ppr-dangerous-pill {
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   background: rgba(234,179,8,0.12);
   color: #ca8a04;
-  border: 1px solid rgba(234,179,8,0.3);
 }
 
 .ppr-body {
@@ -270,7 +267,7 @@ html:not(.dark) .ppr-port {
 
 .ppr-notes {
   padding: 5px 8px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
   font-size: 0.72rem;
   line-height: 1.5;
   background: rgba(234, 179, 8, 0.08);

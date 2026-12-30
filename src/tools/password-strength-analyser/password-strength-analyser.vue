@@ -50,7 +50,7 @@ const details = computed(() => [
   <div class="ps-wrap">
     <div class="ps-panel">
       <!-- Input -->
-      <div class="ps-input-row">
+      <div class="ps-input-row kt-field">
         <input
           v-model="password"
           class="ps-input"
@@ -84,7 +84,7 @@ const details = computed(() => [
       </div>
 
       <!-- Crack time -->
-      <div class="ps-crack-block">
+      <div class="ps-crack-block kt-out">
         <span class="ps-sublabel">{{ t('tools.passwordStrengthAnalyser.ui.crackTimeSublabel') }}</span>
         <span class="ps-crack-time" data-test-id="crack-duration">{{ crackTimeEstimation.crackDurationFormatted }}</span>
       </div>
@@ -116,7 +116,7 @@ const details = computed(() => [
 .ps-panel {
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -127,23 +127,11 @@ const details = computed(() => [
 .ps-input-row {
   display: flex;
   align-items: center;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  overflow: hidden;
-  transition: border-color 0.15s;
-}
-
-.ps-input-row:focus-within {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
 }
 
 .ps-input {
   flex: 1 1 0;
   min-width: 0;
-  background: transparent;
-  border: none;
-  outline: none;
   padding: 8px 12px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
@@ -152,7 +140,7 @@ const details = computed(() => [
 }
 
 .ps-input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
   letter-spacing: normal;
 }
 
@@ -175,14 +163,14 @@ const details = computed(() => [
 
 .ps-bar-track {
   height: 4px;
-  border-radius: 2px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.07);
   overflow: hidden;
 }
 
 .ps-bar-fill {
   height: 100%;
-  border-radius: 2px;
+  border-radius: 0;
   transition: width 0.3s ease, background 0.3s ease;
 }
 
@@ -212,9 +200,6 @@ const details = computed(() => [
   flex-direction: column;
   gap: 4px;
   padding: 12px 14px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  border-radius: 6px;
 }
 
 .ps-sublabel {
@@ -237,7 +222,7 @@ const details = computed(() => [
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
 }
 
@@ -289,11 +274,6 @@ const details = computed(() => [
 }
 
 /* ── Light mode ── */
-html:not(.dark) .ps-crack-block {
-  background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(var(--kt-accent-rgb), 0.20);
-}
-
 html:not(.dark) .ps-bar-track { background: rgba(0, 0, 0, 0.12); }
 
 html:not(.dark) .ps-crack-time  { color: var(--kt-accent); }

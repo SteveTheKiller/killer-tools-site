@@ -108,7 +108,7 @@ onMounted(() => {
         </div>
         <textarea
           v-model="originalText"
-          class="cd-textarea"
+          class="cd-textarea kt-field"
           rows="10"
           spellcheck="false"
           :placeholder="t('ui.diffEditor.originalPlaceholder')"
@@ -120,7 +120,7 @@ onMounted(() => {
         </div>
         <textarea
           v-model="modifiedText"
-          class="cd-textarea"
+          class="cd-textarea kt-field"
           rows="10"
           spellcheck="false"
           :placeholder="t('ui.diffEditor.modifiedPlaceholder')"
@@ -165,22 +165,16 @@ onMounted(() => {
 }
 
 .cd-textarea {
-  width: 100%;
+  width: calc(100% - 24px);
+  margin: 6px 12px 12px;
   box-sizing: border-box;
-  background: transparent;
-  border: none;
-  padding: 10px 12px;
+  padding: 9px 11px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.80);
-  outline: none;
   resize: vertical;
   line-height: 1.6;
 }
 
-.cd-textarea::placeholder { color: rgba(255, 255, 255, 0.2); }
-
-/* Light mode */
-html:not(.dark) .cd-textarea { color: rgba(0, 0, 0, 0.80); }
-html:not(.dark) .cd-textarea::placeholder { color: rgba(0, 0, 0, 0.30); }
+.cd-textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
 </style>

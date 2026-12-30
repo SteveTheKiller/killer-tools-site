@@ -48,7 +48,7 @@ async function copyValue(label: string, value: string) {
   <div class="base-tool">
     <!-- Input outside terminal -->
     <div class="base-input-area">
-      <div class="base-input-box">
+      <div class="base-input-box kt-field">
         <input
           v-model="input"
           class="base-input"
@@ -56,14 +56,13 @@ async function copyValue(label: string, value: string) {
           spellcheck="false"
           autofocus
         >
-        <div class="base-input-divider" />
         <div class="base-stepper">
           <span class="base-stepper-label">{{ t('tools.integer-base-converter.ui.base') }}</span>
-          <button class="base-step-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="inputBase <= 2" @click="inputBase = Math.max(2, inputBase - 1)">
+          <button class="base-step-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside" :disabled="inputBase <= 2" @click="inputBase = Math.max(2, inputBase - 1)">
             −
           </button>
           <span class="base-step-val">{{ inputBase }}</span>
-          <button class="base-step-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="inputBase >= 64" @click="inputBase = Math.min(64, inputBase + 1)">
+          <button class="base-step-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside" :disabled="inputBase >= 64" @click="inputBase = Math.min(64, inputBase + 1)">
             +
           </button>
         </div>
@@ -134,7 +133,7 @@ async function copyValue(label: string, value: string) {
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
@@ -150,20 +149,11 @@ async function copyValue(label: string, value: string) {
 .base-input-box {
   display: flex;
   align-items: center;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: 6px;
-  transition: border-color 0.15s;
 }
-
-.base-input-box:focus-within { border-color: rgba(var(--kt-accent-rgb), 0.7); }
 
 .base-input {
   flex: 1 1 0;
   min-width: 0;
-  background: transparent !important;
-  border: none;
-  outline: none;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.9);
@@ -172,14 +162,7 @@ async function copyValue(label: string, value: string) {
   box-sizing: border-box;
 }
 
-.base-input::placeholder { color: rgba(255, 255, 255, 0.2); }
-
-.base-input-divider {
-  width: 1px;
-  height: 22px;
-  background: rgba(var(--kt-accent-rgb), 0.2);
-  flex-shrink: 0;
-}
+.base-input::placeholder { color: rgba(255, 255, 255, 0.45); }
 
 .base-stepper {
   display: inline-flex;
@@ -308,18 +291,11 @@ async function copyValue(label: string, value: string) {
 .base-copy-done { color: var(--kt-accent) !important; }
 
 /* ── Light mode ── */
-html:not(.dark) .base-input-box {
-  background: #f0f0f0;
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-}
-
 html:not(.dark) .base-input {
   color: rgba(0, 0, 0, 0.85);
 }
 
-html:not(.dark) .base-input::placeholder { color: rgba(0, 0, 0, 0.30); }
-
-html:not(.dark) .base-input-divider { background: rgba(var(--kt-accent-rgb), 0.20); }
+html:not(.dark) .base-input::placeholder { color: rgba(0, 0, 0, 0.45); }
 
 html:not(.dark) .base-stepper-label { color: rgba(0, 0, 0, 0.45); }
 

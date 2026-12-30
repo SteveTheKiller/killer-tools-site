@@ -79,7 +79,7 @@ function copyValue(value: string) {
             @click="copyValue(code)"
           >
             <code class="ndr-code">{{ copiedValue === code ? `✓ ${t('tools.exchange-ndr-lookup.ui.copiedShort')}` : code }}</code>
-            <span class="ndr-severity" :class="`ndr-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
+            <span class="ndr-severity kt-cut-tag" :class="`ndr-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
           </div>
 
           <div class="ndr-body">
@@ -171,15 +171,14 @@ html:not(.dark) .ndr-code {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
   white-space: nowrap;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
-.ndr-sev-default { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
-.ndr-sev-warning  { background: rgba(234,179,8,0.12);  color: #ca8a04; border: 1px solid rgba(234,179,8,0.3); }
-.ndr-sev-error    { background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+.ndr-sev-default { background: rgba(255,255,255,0.16); color: rgba(255,255,255,0.5); }
+.ndr-sev-warning  { background: rgba(234,179,8,0.12);  color: #ca8a04; }
+.ndr-sev-error    { background: rgba(239,68,68,0.12);  color: #f87171; }
 
 .ndr-body {
   padding: 16px;
@@ -206,7 +205,7 @@ html:not(.dark) .ndr-code {
 }
 
 .ndr-kv-block {
-  border-radius: 5px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
 }
 

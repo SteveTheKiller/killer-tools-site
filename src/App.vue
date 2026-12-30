@@ -409,7 +409,7 @@ html:not(.dark) .tool-header-link:hover    { color: rgba(0, 0, 0, 0.88) !importa
   background: var(--kt-modal, #111111) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid var(--kt-menu-border, #404040);
-  border-radius: 8px;
+  border-radius: var(--kt-corner) !important;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
 }
 
@@ -477,11 +477,6 @@ html[data-kt-theme='light'] .home-newest {
   padding-inline-start: 8px;
 }
 
-html[data-kt-theme='light'] .kts-opt-selected {
-  background: var(--kt-accent-sel) !important;
-  color: #24231C !important;
-}
-
 /* ── Global pill button ─────────────────────────────────────────────── */
 .kt-pill-row {
   display: flex;
@@ -507,55 +502,47 @@ html[data-kt-theme='light'] .kts-opt-selected {
   gap: 4px;
   font-size: 0.68rem;
   font-weight: 600;
-  padding: 1px 8px;
-  border-radius: 10px;
-  border: 1px solid;
+  padding: 2px 9px;
   white-space: nowrap;
   line-height: 1.7;
   vertical-align: middle;
 }
 
 .kt-tag-default {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .kt-tag-success {
   /* Semantic indicator green (Pass / healthy), deliberately NOT theme-accent -
      matches the fixed amber warning and red error tags */
-  background: rgba(30, 165, 76, 0.1);
-  border-color: rgba(30, 165, 76, 0.45);
-  color: #4dd07a;
+  background: rgba(30, 165, 76, 0.22);
+  color: #5fdc8a;
 }
 
 .kt-tag-warning {
-  background: rgba(200, 140, 0, 0.1);
-  border-color: rgba(200, 140, 0, 0.45);
-  color: rgba(255, 195, 55, 0.9);
+  background: rgba(200, 140, 0, 0.22);
+  color: rgb(255, 200, 75);
 }
 
 .kt-tag-error {
-  background: rgba(200, 50, 50, 0.1);
-  border-color: rgba(200, 50, 50, 0.45);
-  color: rgba(255, 110, 110, 0.9);
+  background: rgba(200, 50, 50, 0.26);
+  color: rgb(255, 135, 135);
 }
 
 .kt-tag-info {
-  background: rgba(60, 140, 210, 0.1);
-  border-color: rgba(60, 140, 210, 0.45);
-  color: rgba(110, 185, 255, 0.9);
+  background: rgba(60, 140, 210, 0.24);
+  color: rgb(130, 195, 255);
 }
 
 .kt-tag-primary {
-  background: rgba(var(--kt-accent-rgb),0.12);
-  border-color: rgba(var(--kt-accent-rgb),0.45);
+  background: rgba(var(--kt-accent-rgb),0.2);
   color: var(--kt-accent);
 }
 
 /* ── Global alerts ──────────────────────────────────────────────────── */
 .kt-alert {
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   padding: 10px 14px;
   font-size: 0.82rem;
   line-height: 1.5;
@@ -688,27 +675,6 @@ html:not(.dark) .gpr-registry-key {
   border-color: rgba(var(--kt-accent-rgb),0.25) !important;
 }
 
-/* ── Date-Time Converter ── */
-html:not(.dark) .dt-fmt-btn {
-  background: #f2f2f2 !important;
-  border-color: rgba(var(--kt-accent-rgb),0.35) !important;
-  color: rgba(0, 0, 0, 0.75) !important;
-}
-html:not(.dark) .dt-fmt-btn:hover,
-html:not(.dark) .dt-fmt-btn-open {
-  border-color: rgba(var(--kt-accent-rgb),0.60) !important;
-  color: #083d1a !important;
-}
-html:not(.dark) .dt-fmt-caret { color: rgba(var(--kt-accent-rgb),0.55) !important; }
-html:not(.dark) .dt-fmt-menu {
-  background: var(--kt-modal) !important;
-  border-color: rgba(var(--kt-accent-rgb),0.40) !important;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15) !important;
-}
-html:not(.dark) .dt-fmt-option { color: rgba(0, 0, 0, 0.65) !important; }
-html:not(.dark) .dt-fmt-option:hover { background: rgba(var(--kt-accent-rgb),0.10) !important; color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .dt-fmt-option-active { color: var(--kt-accent) !important; background: rgba(var(--kt-accent-rgb),0.12) !important; }
-
 /* Subnet calculator: data table, not a terminal: light mode border fix */
 html:not(.dark) .subnet-results {
   border-color: rgba(0,0,0,0.15) !important;
@@ -797,14 +763,14 @@ html:not(.dark) .ps-section-label {
    ══════════════════════════════════════════════════════════════ */
 
 html:not(.dark) .kt-tag-default {
-  background:   rgba(0, 0, 0, 0.06);
-  border-color: rgba(0, 0, 0, 0.15);
-  color:        rgba(0, 0, 0, 0.50);
+  background: rgba(0, 0, 0, 0.13);
+  color: rgba(0, 0, 0, 0.78);
 }
 html:not(.dark) .kt-tag-success { color: var(--kt-accent); }
-html:not(.dark) .kt-tag-warning { color: #92600a; }
-html:not(.dark) .kt-tag-error   { color: #b91c1c; }
-html:not(.dark) .kt-tag-info    { color: #1d5fa8; }
+html:not(.dark) .kt-tag-primary { background: var(--kt-accent-sel); }
+html:not(.dark) .kt-tag-warning { color: #6e4600; }
+html:not(.dark) .kt-tag-error   { color: #96131a; }
+html:not(.dark) .kt-tag-info    { color: #164a84; }
 
 html:not(.dark) .kt-section-label { color: rgba(0, 0, 0, 0.45); }
 
@@ -891,11 +857,6 @@ html:not(.dark) .ks-info-dl         { color: rgba(0, 0, 0, 0.55) !important; }
 html:not(.dark) .ks-name            { color: rgba(0, 0, 0, 0.88) !important; }
 html:not(.dark) .ks-desc            { color: rgba(0, 0, 0, 0.60) !important; }
 
-/* ── c-input-text (NaiveUI wrapper): global light mode fix ── */
-html:not(.dark) .c-input-text .input-wrapper         { background-color: #f2f2f2 !important; border-color: rgba(0, 0, 0, 0.20) !important; box-shadow: none !important; }
-html:not(.dark) .c-input-text .input-wrapper:hover   { border-color: rgba(var(--kt-accent-rgb),0.45) !important; }
-html:not(.dark) .c-input-text .input-wrapper:focus-within { border-color: rgba(var(--kt-accent-rgb),0.70) !important; box-shadow: none !important; }
-
 /* ── PowerShell Builder ── */
 html:not(.dark) .ps-panel-title      { color: var(--kt-accent) !important; }
 html:not(.dark) .ps-panel-body       { color: rgba(0, 0, 0, 0.80) !important; }
@@ -903,22 +864,6 @@ html:not(.dark) .command-block       { background: var(--kt-chrome) !important; 
 html:not(.dark) .notes-strip         { color: rgba(0, 0, 0, 0.72) !important; }
 html:not(.dark) .badge.module        { color: rgba(0, 0, 0, 0.55) !important; opacity: 1 !important; }
 html:not(.dark) .badge.ps-no         { opacity: 0.5 !important; }
-html:not(.dark) .ps-panel-body .c-input-text .input-wrapper         { background-color: #f2f2f2 !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; }
-html:not(.dark) .ps-panel-body .c-input-text .input-wrapper:hover   { border-color: rgba(var(--kt-accent-rgb),0.55) !important; }
-html:not(.dark) .ps-panel-body .c-input-text .input-wrapper:focus-within { background-color: #f2f2f2 !important; border-color: rgba(var(--kt-accent-rgb),0.70) !important; }
-
-/* ── CVE Lookup: custom dropdowns ── */
-html:not(.dark) .cv-trigger         { background: #f2f2f2 !important; border-color: rgba(var(--kt-accent-rgb),0.30) !important; color: rgba(0, 0, 0, 0.80) !important; }
-html:not(.dark) .cv-trigger:hover,
-html:not(.dark) .cv-dropdown:focus-within .cv-trigger { border-color: rgba(var(--kt-accent-rgb),0.65) !important; }
-html:not(.dark) .cv-placeholder     { color: rgba(0, 0, 0, 0.35) !important; }
-html:not(.dark) .cv-chevron         { color: rgba(var(--kt-accent-rgb),0.70) !important; }
-html:not(.dark) .cv-clear           { color: rgba(0, 0, 0, 0.35) !important; }
-html:not(.dark) .cv-clear:hover     { color: rgba(0, 0, 0, 0.65) !important; }
-html:not(.dark) .cv-menu            { background: var(--kt-modal) !important; border-color: rgba(var(--kt-accent-rgb),0.35) !important; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18) !important; }
-html:not(.dark) .cv-item            { color: rgba(0, 0, 0, 0.65) !important; border-bottom-color: rgba(0, 0, 0, 0.07) !important; }
-html:not(.dark) .cv-item:hover      { background: rgba(var(--kt-accent-rgb),0.10) !important; color: rgba(0, 0, 0, 0.90) !important; }
-html:not(.dark) .cv-item-active     { color: var(--kt-accent) !important; background: rgba(var(--kt-accent-rgb),0.10) !important; }
 
 /* ── CVE Lookup ── */
 html:not(.dark) .cve-card-id        { color: var(--kt-accent) !important; }
@@ -956,9 +901,7 @@ html:not(.dark) .kapp-gh-link   { background: #d8d8d8 !important; color: rgba(0,
 html:not(.dark) .erg-record-text  { color: var(--kt-accent) !important; }
 html:not(.dark) .erg-record-label { color: rgba(var(--kt-accent-rgb),0.65) !important; }
 html:not(.dark) .erg-copy-hint    { color: rgba(var(--kt-accent-rgb),0.55) !important; }
-html:not(.dark) .erg-dd-caret     { color: rgba(var(--kt-accent-rgb),0.70) !important; }
 html:not(.dark) .erg-slider-hint  { color: rgba(0, 0, 0, 0.40) !important; }
-html:not(.dark) .erg-input::placeholder { color: rgba(0, 0, 0, 0.28) !important; }
 html:not(.dark) .erg-warn         { color: #92600a !important; }
 
 /* ── Meta Tag Generator: syntax highlight in light mode ── */

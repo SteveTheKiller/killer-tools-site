@@ -23,7 +23,7 @@ const theme = useTheme();
 .c-card {
   background-color: v-bind('theme.backgroundColor');
   border: 1px solid v-bind('theme.borderColor');
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
   padding: 20px 24px;
 
   &-title {

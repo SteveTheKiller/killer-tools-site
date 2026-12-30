@@ -36,7 +36,8 @@ html[data-kt-theme='trashpolka'][data-kt-theme] .kt-statusbar {
   background-attachment: scroll, fixed !important;
 }
 
-/* Cards and tool panels: the split piece over their own tone */
+/* Cards, tool panels and the open tab on one: the split piece over their own tone */
+html[data-kt-theme='trashpolka'][data-kt-theme] .kt-tab[aria-selected='true']::after,
 html[data-kt-theme='trashpolka'][data-kt-theme] .kt-terminal,
 html[data-kt-theme='trashpolka'][data-kt-theme] .k-terminal,
 html[data-kt-theme='trashpolka'][data-kt-theme] .c-card,
@@ -73,8 +74,7 @@ html[data-kt-theme='trashpolka'][data-kt-theme] .n-base-select-menu,
 html[data-kt-theme='trashpolka'][data-kt-theme] .n-dropdown-menu,
 html[data-kt-theme='trashpolka'][data-kt-theme] .n-popover:not(.n-tooltip),
 html[data-kt-theme='trashpolka'][data-kt-theme] .palette-modal.c-modal--container,
-html[data-kt-theme='trashpolka'][data-kt-theme] [class*='-dropdown-menu'][class],
-html[data-kt-theme='trashpolka'][data-kt-theme] [class*='-dd-menu'][class],
+html[data-kt-theme='trashpolka'][data-kt-theme] .kt-list,
 html[data-kt-theme='trashpolka'][data-kt-theme] .acc-popup,
 html[data-kt-theme='trashpolka'][data-kt-theme] .tgrp.tgrp-open {
   background-color: var(--kt-modal) !important;

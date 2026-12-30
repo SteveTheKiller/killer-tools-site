@@ -248,7 +248,6 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
       height: 100%;
       content: ' ';
       background-color: v-bind('themeVars.textColor3');
-      border-radius: 2px;
       position: absolute;
       top: 0;
       inset-inline-start: 14px;

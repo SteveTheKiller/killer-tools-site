@@ -4,7 +4,7 @@ import { headingRoom, look, pickStroke, strokePath } from './marker-stroke';
 // (kt-cut-paper.css). The stroke is a picture on a layer behind the words, so the words stay where they are without it. It is
 // no mask, because the front page has about ninety of them, and masks would slow its scrolling down.
 
-const CANDIDATES = 'h1, h2, h3, h4, .kt-heading, .tc-title, .cat-name, .tool-title-compact, [class*="-bar-title"], [class*="-terminal-title"]';
+const CANDIDATES = 'h1, h2, h3, h4, .kt-heading, .kt-tab-name, .tc-title, .cat-name, .tool-title-compact, [class*="-bar-title"], [class*="-terminal-title"]';
 
 interface Marked { element: HTMLElement, key: string, drawn: string }
 
@@ -24,7 +24,7 @@ function linesOf(element: HTMLElement, box: DOMRect) {
       continue;
     }
     const one = { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top };
-    const last = lines.at(-1);
+    const last = lines[lines.length - 1];
     if (last && one.top < (last.top + last.bottom) / 2) {
       Object.assign(last, { left: Math.min(last.left, one.left), right: Math.max(last.right, one.right), top: Math.min(last.top, one.top), bottom: Math.max(last.bottom, one.bottom) });
     }

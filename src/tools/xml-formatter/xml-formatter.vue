@@ -33,7 +33,7 @@ const rules: UseValidationRule<string>[] = [
       </button>
       <div class="xf-control">
         <span class="xf-control-label">{{ t('tools.xml-formatter.ui.indentSize') }}</span>
-        <div class="xf-stepper">
+        <div class="xf-stepper kt-field">
           <button class="xf-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="indentSize <= 0" @click="indentSize = Math.max(0, indentSize - 1)">
             −
           </button>
@@ -87,7 +87,6 @@ const rules: UseValidationRule<string>[] = [
 
 .xf-stepper {
   display: inline-flex; align-items: center;
-  background: #121212; border: 1px solid rgba(var(--kt-accent-rgb), 0.2); border-radius: 5px; overflow: hidden;
 }
 .xf-step-btn {
   width: 28px; height: 28px; font-size: 1rem;
@@ -101,6 +100,5 @@ const rules: UseValidationRule<string>[] = [
 /* ── Light mode ── */
 html:not(.dark) .xf-control-label { color: rgba(0, 0, 0, 0.55); }
 
-html:not(.dark) .xf-stepper { background: #f0f0f0; border-color: rgba(0, 0, 0, 0.18); }
 html:not(.dark) .xf-step-val { color: var(--kt-accent); }
 </style>

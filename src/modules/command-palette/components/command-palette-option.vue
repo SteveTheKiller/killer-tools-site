@@ -66,10 +66,13 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
 </template>
 
 <style scoped>
-/* Hover/selected row uses the theme's KillerUI MenuHoverBrush, not an accent tint */
+/* Each row is a piece of cut paper. The one in reach uses the theme's KillerUI MenuHoverBrush, not an accent tint */
 .cp-option {
-  border-radius: 6px;
-  transition: background 0.12s ease, color 0.12s ease;
+  clip-path: polygon(0 1PX, calc(100% - 3PX) 0, 100% calc(100% - 1PX), 2PX 100%);
+}
+
+.cp-option:nth-child(2n) {
+  clip-path: polygon(3PX 0, 100% 2PX, calc(100% - 1PX) 100%, 0 calc(100% - 1PX));
 }
 
 .cp-option:hover,

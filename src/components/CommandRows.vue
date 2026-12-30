@@ -37,7 +37,7 @@ function copyCommand(command: string, label: string) {
 </template>
 
 <style scoped>
-.command-table { width: fit-content; max-width: 100%; margin: 0 0 12px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); font-size: 13px; line-height: 1.5; }
+.command-table { width: fit-content; max-width: 100%; margin: 0 0 12px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: var(--kt-corner); background: var(--kt-bg, transparent); font-size: 13px; line-height: 1.5; }
 .command-top { padding: 5px 12px; border-bottom: 1px solid var(--kt-chrome-border, #1f1f1f); }
 ul { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, max-content) auto; margin: 0; padding: 0; list-style: none; }
 li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 30px; }

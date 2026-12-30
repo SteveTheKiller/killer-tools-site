@@ -430,13 +430,14 @@ function selectBulkCount(n: number) {
             <span class="bulk-chiclet-count">&times;{{ bulkCount }}</span>
             <span class="bulk-chiclet-caret">{{ bulkMenuOpen ? '▴' : '▾' }}</span>
           </button>
-          <div v-if="bulkMenuOpen" class="bulk-chiclet-menu">
+          <div v-if="bulkMenuOpen" class="bulk-chiclet-menu kt-list" role="menu">
             <button
               v-for="n in BULK_OPTIONS"
               :key="n"
               type="button"
-              class="bulk-chiclet-option"
-              :class="{ 'bulk-chiclet-option-active': bulkCount === n }"
+              class="bulk-chiclet-option kt-list-row"
+              role="menuitemradio"
+              :aria-checked="bulkCount === n"
               @click="selectBulkCount(n)"
             >
               <span class="bulk-chiclet-option-count">&times;{{ n }}</span>
@@ -538,7 +539,7 @@ function selectBulkCount(n: number) {
   width: 100%;
   height: 5px;
   background: rgba(var(--kt-accent-rgb), 0.12);
-  border-radius: 3px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -678,7 +679,7 @@ function selectBulkCount(n: number) {
 .qr-frame {
   background: #0a0a0a;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.45);
-  border-radius: 10px;
+  border-radius: var(--kt-corner);
   padding: 12px;
   box-shadow:
     0 0 0 1px rgba(var(--kt-accent-rgb), 0.08),
@@ -756,50 +757,29 @@ function selectBulkCount(n: number) {
   top: calc(100% + 4px);
   left: 0;
   right: 0;
-  background: rgba(0, 0, 0, 0.92);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.5);
-  border-radius: 8px;
-  padding: 4px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   z-index: 50;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
 }
 
 .bulk-chiclet-option {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  padding: 7px 12px;
-  background: transparent !important;
-  border: 1px solid transparent;
-  border-radius: 5px;
+  padding: 8px 17px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  cursor: pointer;
   text-align: left;
-  transition: background 0.1s, border-color 0.1s;
-}
-
-.bulk-chiclet-option:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
-}
-
-.bulk-chiclet-option-active {
-  background: rgba(var(--kt-accent-rgb), 0.15);
-  border-color: rgba(var(--kt-accent-rgb), 0.6);
 }
 
 .bulk-chiclet-option-count {
-  color: var(--kt-accent);
   font-size: 1.05rem;
   font-weight: 600;
   min-width: 52px;
 }
 
 .bulk-chiclet-option-label {
-  color: rgba(255, 255, 255, 0.55);
+  opacity: 0.7;
   font-size: 0.8rem;
 }
 
@@ -827,7 +807,7 @@ function selectBulkCount(n: number) {
   width: 100%;
   height: 4px;
   background: rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 2px;
+  border-radius: 0;
   outline: none;
   cursor: pointer;
   margin: 6px 0 8px;
@@ -874,7 +854,7 @@ function selectBulkCount(n: number) {
 
 .bulk-body::-webkit-scrollbar-thumb {
   background: rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .bulk-body::-webkit-scrollbar-thumb:hover {
@@ -899,12 +879,6 @@ html:not(.dark) .meta-label     { color: rgba(0, 0, 0, 0.50); }
 html:not(.dark) .entropy-row    { color: var(--kt-accent); }
 html:not(.dark) .entropy-bar    { background: rgba(var(--kt-accent-rgb), 0.15); }
 html:not(.dark) .qr-caption     { color: rgba(var(--kt-accent-rgb), 0.80); }
-
-html:not(.dark) .bulk-chiclet-menu  { background: #fff; border-color: rgba(var(--kt-accent-rgb), 0.30); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15); }
-html:not(.dark) .bulk-chiclet-option-count { color: var(--kt-accent); }
-html:not(.dark) .bulk-chiclet-option-label { color: rgba(0, 0, 0, 0.55); }
-html:not(.dark) .bulk-chiclet-option:hover { background: rgba(var(--kt-accent-rgb), 0.08) !important; border-color: rgba(var(--kt-accent-rgb), 0.30); }
-html:not(.dark) .bulk-chiclet-option-active { background: rgba(var(--kt-accent-rgb), 0.12) !important; border-color: rgba(var(--kt-accent-rgb), 0.50); }
 
 html:not(.dark) .pg-section-label { color: rgba(0, 0, 0, 0.55); opacity: 1; }
 html:not(.dark) .pg-slider { background: rgba(var(--kt-accent-rgb), 0.20); }

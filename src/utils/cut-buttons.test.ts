@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // Buttons that are something else: fields that open a list, rows of a list, tabs, cells of a table, steps on a dial and swatches
-const NO_BUTTONS = /-trigger\b|-option\b|-item\b|-tab\b|"(?:acc|kts-opt)"|\b(?:erg-dd-btn|dt-fmt-btn|kts-input|palette-btn|bit-sq|ch-checkbox|cs-toggle|swatch)\b/;
+const NO_BUTTONS = /-trigger\b|-option\b|-item\b|-tab\b|"acc"|\b(?:kt-field|kt-list-row|bit-sq|ch-checkbox|cs-toggle|swatch)\b/;
 // The menu's two buttons have the bar's own quiet piece, which is plain kt-cut
 const ROLES = /\bkt-cut-(?:main|gray|bare|choice)\b|"sider-collapse kt-cut /;
 

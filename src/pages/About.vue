@@ -40,7 +40,7 @@ useHead({
            would be laid out as a grid cell of its own and break the columns. -->
       <div class="about-left">
 
-        <!-- Grunge card (family standard): dark grained surface, rounded, replaces the old terminal chrome -->
+        <!-- Grunge card (family standard): dark grained surface, replaces the old terminal chrome -->
         <div class="g-card">
           <div class="terminal-body">
             <div class="prompt-line">
@@ -243,7 +243,7 @@ useHead({
   background: var(--kt-modal, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat;
   background-size: 256px 256px;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   padding: 18px 24px 22px;
   transition: border-color 0.15s, box-shadow 0.12s, transform 0.12s;
 }
@@ -321,13 +321,13 @@ a:hover { color: var(--kt-accent-2); text-decoration: underline; }
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--kt-corner);
   transition: background 0.15s;
 }
 .app-card:hover { background: color-mix(in srgb, var(--kt-accent) 10%, transparent); text-decoration: none; }
 /* Family icon rule: the icon is a little taller than the wordmark and tagline block it
    sits beside, centered on it, with a gap of about a sixth of its height. */
-.app-icon { width: 66px; height: 66px; border-radius: 9px; flex-shrink: 0; }
+.app-icon { width: 66px; height: 66px; flex-shrink: 0; }
 .app-body { display: flex; flex-direction: column; align-items: flex-start; flex: 1; min-width: 0; container-type: inline-size; }
 /* Dark/light swap follows the site theme. The shared-window wordmarks (make-card-wordmarks.py)
    have empty canvas under the letters, so the tagline moves up into it. Only KillerPDF's long

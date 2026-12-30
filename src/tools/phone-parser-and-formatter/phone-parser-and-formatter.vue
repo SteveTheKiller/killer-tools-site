@@ -151,7 +151,7 @@ async function copyValue(key: string, value: string) {
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: visible;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
@@ -162,7 +162,7 @@ async function copyValue(key: string, value: string) {
   gap: 4px;
   padding: 12px 12px 10px;
   border-bottom: 1px solid var(--kt-term-bar-border);
-  border-radius: 8px 8px 0 0;
+  border-radius: var(--kt-corner) var(--kt-corner) 0 0;
 }
 
 .ph-country-row {

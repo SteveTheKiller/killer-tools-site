@@ -294,7 +294,7 @@ function formatShutter(seconds: number): string {
           <input
             v-if="isCustomShutter"
             v-model="customShutter"
-            class="ee-num"
+            class="ee-num kt-field"
             type="number"
             :placeholder="t('tools.exposure-equivalence.ui.secPlaceholder')"
             min="0.0001"
@@ -547,23 +547,16 @@ function formatShutter(seconds: number): string {
 .ee-num {
   flex-shrink: 0;
   width: 90px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 6px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.85);
-  outline: none;
-  transition: border-color 0.15s;
   appearance: textfield;
   -moz-appearance: textfield;
 }
 
 .ee-num::-webkit-inner-spin-button,
 .ee-num::-webkit-outer-spin-button { -webkit-appearance: none; }
-
-.ee-num:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 
 /* Results table */
 .ee-table-wrap { overflow-x: auto; }
@@ -648,8 +641,7 @@ html:not(.dark) .ee-dial-label { color: rgba(0,0,0,0.3); }
 html:not(.dark) .ee-dial-item.dial-active .ee-dial-label { color: var(--kt-accent); }
 html:not(.dark) .ee-dial-item:not(.dial-active):hover .ee-dial-label { color: rgba(0,0,0,0.6); }
 html:not(.dark) .ee-dial-item:not(.dial-active):hover .ee-dial-tick { background: rgba(0,0,0,0.35); }
-html:not(.dark) .ee-num { background: rgba(0,0,0,0.04); border-color: rgba(var(--kt-accent-rgb),0.2); color: rgba(0,0,0,0.8); }
-html:not(.dark) .ee-num:focus { border-color: rgba(var(--kt-accent-rgb),0.5); }
+html:not(.dark) .ee-num { color: rgba(0,0,0,0.8); }
 html:not(.dark) .ee-table th { color: rgba(0,0,0,0.35); }
 html:not(.dark) .ee-table td { border-bottom-color: rgba(0,0,0,0.05); }
 html:not(.dark) .ee-td-ap { color: rgba(0,0,0,0.45); }

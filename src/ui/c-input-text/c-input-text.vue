@@ -4,7 +4,6 @@ import type { UseValidationRule } from '@/composable/validation';
 import { useValidation } from '@/composable/validation';
 import { generateRandomId } from '@/utils/random';
 import { useAppTheme } from '../theme/themes';
-import { useTheme } from './c-input-text.theme';
 
 const props = withDefaults(
   defineProps<{
@@ -79,7 +78,6 @@ const validation
       watch: props.validationWatch,
     });
 
-const theme = useTheme();
 const appTheme = useAppTheme();
 
 const textareaRef = ref<HTMLTextAreaElement>();
@@ -155,7 +153,7 @@ defineExpose({
     <label v-if="label" :for="id" class="label"> {{ label }} </label>
 
     <div class="feedback-wrapper">
-      <div ref="inputWrapperRef" class="input-wrapper">
+      <div ref="inputWrapperRef" class="input-wrapper kt-field">
         <slot name="prefix" />
 
         <textarea
@@ -228,18 +226,6 @@ defineExpose({
   }
 
   &.error {
-    & > .input {
-      border-color: v-bind('appTheme.error.color');
-      &:hover,
-      &:focus {
-        border-color: v-bind('appTheme.error.color');
-      }
-
-      &:focus {
-        background-color: v-bind('appTheme.error.color + 22');
-      }
-    }
-
     & .feedback {
       color: v-bind('appTheme.error.color');
     }
@@ -260,12 +246,8 @@ defineExpose({
     display: flex;
     flex-direction: row;
     align-items: center;
-    background-color: v-bind('theme.backgroundColor');
     color: transparent;
-    border: 1px solid v-bind('theme.borderColor');
-    border-radius: 4px;
     padding: 0 4px 0 12px;
-    transition: border-color 0.2s ease-in-out;
 
     .multiline& {
       resize: vertical;
@@ -307,38 +289,10 @@ defineExpose({
         color: v-bind('appTheme.text.mutedColor');
       }
     }
-
-    &:hover {
-      border-color: v-bind('appTheme.primary.color');
-    }
-
-    &:focus-within {
-      border-color: v-bind('appTheme.primary.color');
-
-      background-color: v-bind('theme.focus.backgroundColor');
-    }
-  }
-
-  &.error .input-wrapper {
-    border-color: v-bind('appTheme.error.color');
-
-    &:hover,
-    &:focus-within {
-      border-color: v-bind('appTheme.error.color');
-    }
-
-    &:focus-within {
-      background-color: v-bind('appTheme.error.color + 22');
-    }
   }
 
   &.disabled .input-wrapper {
     opacity: 0.5;
-
-    &:hover,
-    &:focus-within {
-      border-color: v-bind('theme.borderColor');
-    }
 
     & > .input {
       cursor: not-allowed;

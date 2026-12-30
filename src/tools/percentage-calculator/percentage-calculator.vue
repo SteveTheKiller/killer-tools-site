@@ -42,12 +42,12 @@ async function copyResult(key: string, val: string) {
       </div>
       <div class="pc-row pc-body">
         <span class="pc-text">{{ t('tools.percentage-calculator.ui.whatIsLabel') }}</span>
-        <input v-model="pctX" class="pc-num" type="number" placeholder="X" data-test-id="percentageX">
+        <input v-model="pctX" class="pc-num kt-field" type="number" placeholder="X" data-test-id="percentageX">
         <span class="pc-text">{{ t('tools.percentage-calculator.ui.percentOfLabel') }}</span>
-        <input v-model="pctY" class="pc-num" type="number" placeholder="Y" data-test-id="percentageY">
+        <input v-model="pctY" class="pc-num kt-field" type="number" placeholder="Y" data-test-id="percentageY">
         <span class="pc-eq">=</span>
         <div
-          class="pc-result"
+          class="pc-result kt-out"
           :class="{ 'pc-result-active': pctResult }"
           data-test-id="percentageResult"
           @click="copyResult('pct', pctResult)"
@@ -68,12 +68,12 @@ async function copyResult(key: string, val: string) {
         <span class="kt-terminal-bar-title">{{ t('tools.percentage-calculator.ui.xIsWhatPercentOfYTitle') }}</span>
       </div>
       <div class="pc-row pc-body">
-        <input v-model="numX" class="pc-num" type="number" placeholder="X" data-test-id="numberX">
+        <input v-model="numX" class="pc-num kt-field" type="number" placeholder="X" data-test-id="numberX">
         <span class="pc-text">{{ t('tools.percentage-calculator.ui.isWhatPercentOfLabel') }}</span>
-        <input v-model="numY" class="pc-num" type="number" placeholder="Y" data-test-id="numberY">
+        <input v-model="numY" class="pc-num kt-field" type="number" placeholder="Y" data-test-id="numberY">
         <span class="pc-eq">=</span>
         <div
-          class="pc-result"
+          class="pc-result kt-out"
           :class="{ 'pc-result-active': numResult }"
           data-test-id="numberResult"
           @click="copyResult('num', numResult)"
@@ -95,12 +95,12 @@ async function copyResult(key: string, val: string) {
       </div>
       <div class="pc-row pc-body">
         <span class="pc-text">{{ t('tools.percentage-calculator.ui.fromLabel') }}</span>
-        <input v-model="fromVal" class="pc-num" type="number" placeholder="0" data-test-id="numberFrom">
+        <input v-model="fromVal" class="pc-num kt-field" type="number" placeholder="0" data-test-id="numberFrom">
         <span class="pc-text">{{ t('tools.percentage-calculator.ui.toLabel') }}</span>
-        <input v-model="toVal" class="pc-num" type="number" placeholder="0" data-test-id="numberTo">
+        <input v-model="toVal" class="pc-num kt-field" type="number" placeholder="0" data-test-id="numberTo">
         <span class="pc-eq">=</span>
         <div
-          class="pc-result"
+          class="pc-result kt-out"
           :class="{ 'pc-result-active': changeResult, 'pc-result-positive': changeResult.startsWith('+'), 'pc-result-negative': changeResult.startsWith('-') }"
           data-test-id="percentageIncreaseDecrease"
           @click="copyResult('chg', changeResult)"
@@ -162,15 +162,10 @@ async function copyResult(key: string, val: string) {
 /* ── Number input ── */
 .pc-num {
   width: 110px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 6px 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.85);
-  outline: none;
-  transition: border-color 0.15s;
   appearance: textfield;
   -moz-appearance: textfield;
 }
@@ -181,11 +176,7 @@ async function copyResult(key: string, val: string) {
 }
 
 .pc-num::placeholder {
-  color: rgba(255, 255, 255, 0.2);
-}
-
-.pc-num:focus {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Result box ── */
@@ -195,21 +186,11 @@ async function copyResult(key: string, val: string) {
   gap: 8px;
   min-width: 120px;
   padding: 6px 10px;
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  border-radius: 5px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  transition: border-color 0.12s, background 0.12s;
 }
 
 .pc-result-active {
-  border-color: rgba(var(--kt-accent-rgb), 0.3);
   cursor: pointer;
-}
-
-.pc-result-active:hover {
-  background: rgba(var(--kt-accent-rgb), 0.06);
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
 }
 
 .pc-result-val {
@@ -248,14 +229,6 @@ html:not(.dark) .pc-panel-bar { color: rgba(0, 0, 0, 0.70) !important; }
 html:not(.dark) .pc-panel-bar .kt-terminal-bar-title { color: rgba(0, 0, 0, 0.70) !important; }
 
 html:not(.dark) .pc-text { color: rgba(0, 0, 0, 0.60); }
-
-html:not(.dark) .pc-result {
-  background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(var(--kt-accent-rgb), 0.15);
-}
-
-html:not(.dark) .pc-result-active { border-color: rgba(var(--kt-accent-rgb), 0.30); }
-html:not(.dark) .pc-result-active:hover { background: rgba(var(--kt-accent-rgb), 0.06); border-color: rgba(var(--kt-accent-rgb), 0.50); }
 
 html:not(.dark) .pc-result-val { color: var(--kt-accent); }
 html:not(.dark) .pc-result-negative .pc-result-val { color: #b02020; }

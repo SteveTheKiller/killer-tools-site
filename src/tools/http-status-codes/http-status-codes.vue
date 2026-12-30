@@ -66,7 +66,7 @@ function copyValue(value: string) {
             @click="copyValue(String(code))"
           >
             <code class="hsc-code">{{ copiedValue === String(code) ? `✓ ${t('tools.http-status-codes.ui.copiedLabel')}` : code }}</code>
-            <span v-if="type !== 'HTTP'" class="hsc-type-pill hsc-type-webdav">{{ type }}</span>
+            <span v-if="type !== 'HTTP'" class="hsc-type-pill hsc-type-webdav kt-cut-tag">{{ type }}</span>
           </div>
 
           <div class="hsc-body">
@@ -142,12 +142,11 @@ function copyValue(value: string) {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
-.hsc-type-webdav { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+.hsc-type-webdav { background: rgba(59,130,246,0.15); color: #60a5fa; }
 
 .hsc-body {
   padding: 16px;

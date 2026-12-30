@@ -25,17 +25,18 @@ const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing((
     <div class="jd-panels">
       <!-- Left input -->
       <div class="jd-field-block">
-        <div class="jd-field-wrap kt-terminal" :class="{ 'jd-field-error': rawLeftJson && !leftIsValid }">
+        <div class="jd-field-wrap kt-terminal">
           <div class="kt-terminal-bar">
             <span class="kt-terminal-bar-title">{{ t('tools.json-diff.ui.firstJsonTitle') }}</span>
           </div>
           <textarea
             v-model="rawLeftJson"
-            class="jd-textarea"
+            class="jd-textarea kt-field"
+            :aria-invalid="!!rawLeftJson && !leftIsValid"
             :placeholder="t('tools.json-diff.ui.firstJsonPlaceholder')"
             rows="18"
             spellcheck="false"
-            :style="isLight ? 'background: #f0f0f0 !important; color: rgba(0,0,0,0.85) !important' : 'background: #121212 !important; color: rgba(255,255,255,0.85) !important'"
+            :style="isLight ? 'color: rgba(0,0,0,0.85) !important' : 'color: rgba(255,255,255,0.85) !important'"
           />
         </div>
         <ErrorText v-if="rawLeftJson && !leftIsValid">
@@ -45,17 +46,18 @@ const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing((
 
       <!-- Right input -->
       <div class="jd-field-block">
-        <div class="jd-field-wrap kt-terminal" :class="{ 'jd-field-error': rawRightJson && !rightIsValid }">
+        <div class="jd-field-wrap kt-terminal">
           <div class="kt-terminal-bar">
             <span class="kt-terminal-bar-title">{{ t('tools.json-diff.ui.secondJsonTitle') }}</span>
           </div>
           <textarea
             v-model="rawRightJson"
-            class="jd-textarea"
+            class="jd-textarea kt-field"
+            :aria-invalid="!!rawRightJson && !rightIsValid"
             :placeholder="t('tools.json-diff.ui.secondJsonPlaceholder')"
             rows="18"
             spellcheck="false"
-            :style="isLight ? 'background: #f0f0f0 !important; color: rgba(0,0,0,0.85) !important' : 'background: #121212 !important; color: rgba(255,255,255,0.85) !important'"
+            :style="isLight ? 'color: rgba(0,0,0,0.85) !important' : 'color: rgba(255,255,255,0.85) !important'"
           />
         </div>
         <ErrorText v-if="rawRightJson && !rightIsValid">
@@ -104,20 +106,9 @@ const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing((
   flex-direction: column;
 }
 
-.jd-field-error {
-  border-color: rgba(224, 85, 85, 0.5) !important;
-}
-
-.jd-field-wrap:focus-within {
-  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
-}
-
 .jd-textarea {
   width: 100%;
-  background: #121212;
-  border: none;
-  outline: none;
-  padding: 8px 10px;
+  padding: 7px 9px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.85);
@@ -128,7 +119,7 @@ const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing((
 }
 
 .jd-textarea::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 /* Light mode */

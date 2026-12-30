@@ -410,7 +410,7 @@ h3 { margin: 14px 0 6px; font-size: inherit; font-weight: 700; }
 
 .mcp-prompts { display: grid; align-content: start; justify-items: start; gap: 6px; }
 .mcp-prompts :is(h3, p) { margin: 0; }
-.mcp-prompts code { display: block; padding: 5px 10px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: 4px; background: var(--kt-bg, transparent); color: inherit; font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.mcp-prompts code { display: block; padding: 5px 10px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: var(--kt-corner); background: var(--kt-bg, transparent); color: inherit; font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
 :global(html[data-kt-theme='black'] .mcp-prompts code) { background: #000; }
 :global(html[dir='rtl'] .mcp-prompts code) { direction: rtl; }
 .mcp-app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; }

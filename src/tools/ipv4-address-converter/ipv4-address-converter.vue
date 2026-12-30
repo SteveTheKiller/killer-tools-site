@@ -65,7 +65,7 @@ const isError = computed(() => validationAttrs.validationStatus === 'error');
         <div
           v-for="{ label, value } in convertedSections"
           :key="label"
-          class="ip-row"
+          class="ip-row kt-out"
         >
           <span class="ip-prompt">&gt;_</span>
           <span class="ip-label">{{ label }}</span>
@@ -115,17 +115,7 @@ const isError = computed(() => validationAttrs.validationStatus === 'error');
   align-items: start;
   gap: 12px;
   padding: 10px 14px;
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 6px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  transition: border-color 0.12s, background 0.12s;
-}
-
-.ip-row:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-  background: rgba(0, 0, 0, 0.7);
 }
 
 .ip-prompt {

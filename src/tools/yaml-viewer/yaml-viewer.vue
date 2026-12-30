@@ -37,7 +37,7 @@ const rawYamlValidation = useValidation({
       </button>
       <div class="yv-control">
         <span class="yv-control-label">{{ t('tools.yaml-viewer.ui.indentSize') }}</span>
-        <div class="yv-stepper">
+        <div class="yv-stepper kt-field">
           <button class="yv-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="indentSize <= minIndentSize" @click="indentSize = toIndentSize(indentSize - 1)">
             −
           </button>
@@ -107,7 +107,6 @@ const rawYamlValidation = useValidation({
 
 .yv-stepper {
   display: inline-flex; align-items: center;
-  background: #121212; border: 1px solid rgba(var(--kt-accent-rgb), 0.2); border-radius: 5px; overflow: hidden;
 }
 .yv-step-btn {
   width: 28px; height: 28px; font-size: 1rem;
@@ -121,6 +120,5 @@ const rawYamlValidation = useValidation({
 /* ── Light mode ── */
 html:not(.dark) .yv-control-label { color: rgba(0, 0, 0, 0.55); }
 
-html:not(.dark) .yv-stepper { background: #f0f0f0; border-color: rgba(0, 0, 0, 0.18); }
 html:not(.dark) .yv-step-val { color: var(--kt-accent); }
 </style>

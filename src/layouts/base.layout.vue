@@ -160,7 +160,7 @@ const tools = computed<ToolCategory[]>(() => [
 }
 
 .tb-app:focus-visible {
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   outline: 2px solid var(--kt-accent);
   outline-offset: 2px;
 }
@@ -443,7 +443,6 @@ html[dir='rtl'] .menu-chevron.collapsed {
     .divider {
       width: 50px;
       height: 2px;
-      border-radius: 4px;
       background-color: v-bind('themeVars.primaryColor');
       margin: 0 auto 5px;
     }

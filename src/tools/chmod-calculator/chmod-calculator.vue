@@ -120,7 +120,7 @@ function digitColor(n: number) {
 .ch-panel {
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
 }
 
@@ -190,7 +190,7 @@ function digitColor(n: number) {
 .ch-checkbox {
   width: 22px;
   height: 22px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
   background: rgba(0, 0, 0, 0.3);
   cursor: pointer;

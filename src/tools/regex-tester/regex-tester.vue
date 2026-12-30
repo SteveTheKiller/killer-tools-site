@@ -264,7 +264,7 @@ const cheatsheet = [
       <div class="kt-terminal rt-card">
         <div class="kt-terminal-bar rt-bar">
           <span class="rt-title">{{ t('tools.regex-tester.ui.matchesBarTitle') }}</span>
-          <span v-if="results?.length > 0" class="rt-count">{{ results.length }}</span>
+          <span v-if="results?.length > 0" class="rt-count kt-cut-tag">{{ results.length }}</span>
         </div>
         <div class="rt-body rt-body-matches">
           <template v-if="results?.length > 0">
@@ -399,7 +399,7 @@ const cheatsheet = [
 
 .cheatsheet-panel::-webkit-scrollbar-thumb {
   background: rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 .cheatsheet-panel::-webkit-scrollbar-thumb:hover {
@@ -426,11 +426,9 @@ const cheatsheet = [
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
   background: rgba(var(--kt-accent-rgb), 0.15);
   color: var(--kt-accent);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
@@ -552,7 +550,7 @@ const cheatsheet = [
   background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat;
   background-size: 256px 256px;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   transition: border-color 0.15s;
   overflow: hidden;
 }
@@ -606,7 +604,7 @@ html:not(.dark) .rt-cs-panel-title { color: var(--kt-accent); }
   color: var(--kt-accent);
   background: rgba(var(--kt-accent-rgb), 0.1);
   padding: 1px 4px;
-  border-radius: 3px;
+  border-radius: var(--kt-corner);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 </style>

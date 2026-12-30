@@ -13,6 +13,7 @@ import {
   spanishWordList,
 } from '@it-tools/bip39';
 
+import KtSelect from '@/components/KtSelect.vue';
 import { useCopy } from '@/composable/copy';
 import { useValidation } from '@/composable/validation';
 import { isNotThrowing } from '@/utils/boolean';
@@ -92,18 +93,7 @@ function refreshEntropy() {
   entropy.value = generateEntropy();
 }
 
-const dropdownOpen = ref(false);
-function selectLanguage(lang: keyof typeof languages) {
-  language.value = lang;
-  dropdownOpen.value = false;
-}
-
-function onDropdownBlur(e: FocusEvent) {
-  const rel = e.relatedTarget as HTMLElement | null;
-  if (!rel?.closest?.('.bip-dropdown')) {
-    dropdownOpen.value = false;
-  }
-}
+const languageOptions = computed(() => (Object.keys(languages) as (keyof typeof languages)[]).map(lang => ({ label: languageLabel(lang), value: lang })));
 
 const { copy: copyEntropy } = useCopy({ source: entropy, text: t('tools.bip39-generator.ui.entropyCopied') });
 const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bip39-generator.ui.passphraseCopied') });
@@ -116,34 +106,15 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
         <!-- Language -->
         <div class="bip-lang-row">
           <span class="bip-label">{{ t('tools.bip39-generator.ui.languageLabel') }}</span>
-          <div class="bip-dropdown" tabindex="0" @blur="onDropdownBlur">
-            <button
-              class="bip-dropdown-trigger"
-              type="button"
-              @click="dropdownOpen = !dropdownOpen"
-            >
-              <span>{{ languageLabel(language) }}</span>
-              <icon-mdi-chevron-down class="bip-dropdown-chevron" :class="{ 'bip-chevron-open': dropdownOpen }" />
-            </button>
-            <div v-if="dropdownOpen" class="bip-dropdown-menu">
-              <button
-                v-for="lang in Object.keys(languages)"
-                :key="lang"
-                type="button"
-                class="bip-dropdown-item"
-                :class="{ 'bip-dropdown-item-active': lang === language }"
-                @click="selectLanguage(lang as keyof typeof languages)"
-              >
-                {{ languageLabel(lang as keyof typeof languages) }}
-              </button>
-            </div>
+          <div class="bip-dropdown">
+            <KtSelect v-model:value="language" :options="languageOptions" :label="t('tools.bip39-generator.ui.languageLabel')" />
           </div>
         </div>
 
         <!-- Entropy -->
         <div class="bip-field bip-field-col">
           <span class="bip-sublabel">{{ t('tools.bip39-generator.ui.entropyHeading') }}</span>
-          <div class="bip-input-row" :class="{ 'bip-error': entropyValidation.status === 'error' }">
+          <div class="bip-input-row kt-field" :aria-invalid="entropyValidation.status === 'error'">
             <input
               v-model="entropy"
               class="bip-input bip-mono"
@@ -165,7 +136,7 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
         <!-- Passphrase -->
         <div class="bip-field bip-field-col">
           <span class="bip-sublabel">{{ t('tools.bip39-generator.ui.passphraseHeading') }}</span>
-          <div class="bip-input-row bip-input-row-ta" :class="{ 'bip-error': mnemonicValidation.status === 'error' }">
+          <div class="bip-input-row bip-input-row-ta kt-field" :aria-invalid="mnemonicValidation.status === 'error'">
             <textarea
               :value="passphrase"
               class="bip-input bip-mono bip-passphrase"
@@ -188,7 +159,7 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
           <span
             v-for="(word, i) in passphrase.trim().split(/\s+/)"
             :key="i"
-            class="bip-word-chip"
+            class="bip-word-chip kt-cut-tag"
           >
             <span class="bip-word-idx">{{ i + 1 }}</span>
             {{ word }}
@@ -209,7 +180,7 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
 .bip-panel {
   background: rgba(0, 0, 0, 0.45);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
 }
 
@@ -271,86 +242,10 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
-/* ── Custom dropdown ── */
+/* ── Language dropdown ── */
 .bip-dropdown {
-  position: relative;
   display: inline-block;
-  outline: none;
-}
-
-.bip-dropdown-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  padding: 6px 10px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.75);
-  cursor: pointer;
-  transition: border-color 0.15s;
-  white-space: nowrap;
   min-width: 180px;
-}
-
-.bip-dropdown-trigger:hover,
-.bip-dropdown:focus-within .bip-dropdown-trigger {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
-.bip-dropdown-chevron {
-  margin-left: auto;
-  color: rgba(var(--kt-accent-rgb), 0.5);
-  transition: transform 0.15s;
-  flex-shrink: 0;
-}
-
-.bip-chevron-open {
-  transform: rotate(180deg);
-}
-
-.bip-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  min-width: 100%;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 6px;
-  overflow: hidden;
-  z-index: 100;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-}
-
-.bip-dropdown-item {
-  display: block;
-  width: 100%;
-  padding: 7px 14px;
-  background: transparent;
-  border: none;
-  text-align: left;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
-  transition: background 0.1s, color 0.1s;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.06);
-}
-
-.bip-dropdown-item:last-child {
-  border-bottom: none;
-}
-
-.bip-dropdown-item:hover {
-  background: rgba(var(--kt-accent-rgb), 0.1);
-  color: #fff;
-}
-
-.bip-dropdown-item-active {
-  color: var(--kt-accent);
-  background: rgba(var(--kt-accent-rgb), 0.08);
 }
 
 /* ── Input row (input + icon buttons) ── */
@@ -358,20 +253,7 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
   display: flex;
   align-items: center;
   width: 100%;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  overflow: hidden;
-  transition: border-color 0.15s;
   box-sizing: border-box;
-}
-
-.bip-input-row:focus-within {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
-.bip-input-row.bip-error {
-  border-color: rgba(224, 85, 85, 0.5);
 }
 
 .bip-input-row-ta {
@@ -381,9 +263,6 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
 .bip-input {
   flex: 1 1 0;
   min-width: 0;
-  background: transparent;
-  border: none;
-  outline: none;
   padding: 7px 10px;
   font-size: 0.8rem;
   color: #fff;
@@ -400,7 +279,7 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
 }
 
 .bip-input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .bip-icon-btn-ta {
@@ -435,10 +314,8 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 4px;
-  padding: 3px 8px 3px 4px;
+  background: rgba(var(--kt-accent-rgb), 0.16);
+  padding: 4px 9px 4px 5px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
   color: var(--kt-accent);
@@ -458,19 +335,7 @@ html:not(.dark) .bip-input::placeholder { color: rgba(0, 0, 0, 0.30); }
 
 html:not(.dark) .bip-word-chip {
   background: rgba(var(--kt-accent-rgb), 0.10);
-  border-color: rgba(var(--kt-accent-rgb), 0.25);
   color: var(--kt-accent);
 }
 html:not(.dark) .bip-word-idx         { color: rgba(var(--kt-accent-rgb), 0.50); }
-
-html:not(.dark) .bip-dropdown-trigger {
-  background: #f0f0f0;
-  border-color: rgba(0, 0, 0, 0.18);
-  color: rgba(0, 0, 0, 0.80);
-}
-html:not(.dark) .bip-dropdown-chevron { color: rgba(var(--kt-accent-rgb), 0.60); }
-html:not(.dark) .bip-dropdown-menu    { background: #fff; border-color: rgba(var(--kt-accent-rgb), 0.25); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
-html:not(.dark) .bip-dropdown-item    { color: rgba(0, 0, 0, 0.65); border-bottom-color: rgba(0,0,0,0.06); }
-html:not(.dark) .bip-dropdown-item:hover { background: rgba(var(--kt-accent-rgb), 0.08); color: #083d1a; }
-html:not(.dark) .bip-dropdown-item-active { color: var(--kt-accent); background: rgba(var(--kt-accent-rgb), 0.10); }
 </style>

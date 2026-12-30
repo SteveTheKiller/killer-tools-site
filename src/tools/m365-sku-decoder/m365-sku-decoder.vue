@@ -84,7 +84,7 @@ function copyValue(value: string) {
             class="kt-terminal-bar sku-bar"
             :title="copiedId === stringId ? t('tools.m365-sku-decoder.ui.copied') : t('tools.m365-sku-decoder.ui.clickToCopy')"
           >
-            <span class="sku-tier" :class="`sku-tier-${tierColor[tier]}`">{{ tr(tier) }}</span>
+            <span class="sku-tier kt-cut-tag" :class="`sku-tier-${tierColor[tier]}`">{{ tr(tier) }}</span>
           </div>
           <div
             class="sku-body"
@@ -155,17 +155,16 @@ function copyValue(value: string) {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
+  padding: 3px 8px;
   white-space: nowrap;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
-.sku-tier-info    { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
-.sku-tier-success { background: rgba(var(--kt-accent-rgb), 0.12);  color: var(--kt-accent); border: 1px solid rgba(var(--kt-accent-rgb), 0.3); }
-.sku-tier-warning { background: rgba(234, 179, 8, 0.12);  color: #ca8a04; border: 1px solid rgba(234, 179, 8, 0.3); }
-.sku-tier-error   { background: rgba(239, 68, 68, 0.12);  color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-.sku-tier-default { background: rgba(255, 255, 255, 0.05); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.1); }
+.sku-tier-info    { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+.sku-tier-success { background: rgba(var(--kt-accent-rgb), 0.12);  color: var(--kt-accent); }
+.sku-tier-warning { background: rgba(234, 179, 8, 0.12);  color: #ca8a04; }
+.sku-tier-error   { background: rgba(239, 68, 68, 0.12);  color: #f87171; }
+.sku-tier-default { background: rgba(255, 255, 255, 0.16); color: rgba(255,255,255,0.5); }
 
 .sku-body {
   padding: 16px;
@@ -219,7 +218,7 @@ html:not(.dark) .sku-name           { color: rgba(0, 0, 0, 0.85) !important; }
 html:not(.dark) .sku-string-id      { color: var(--kt-accent) !important; }
 html:not(.dark) .sku-string-id:hover { color: #083d1a !important; }
 html:not(.dark) .sku-desc           { color: rgba(0, 0, 0, 0.65) !important; }
-html:not(.dark) .sku-tier-default   { background: rgba(0,0,0,0.06) !important; color: rgba(0,0,0,0.45) !important; border-color: rgba(0,0,0,0.12) !important; }
+html:not(.dark) .sku-tier-default   { background: rgba(0,0,0,0.16) !important; color: rgba(0,0,0,0.45) !important; }
 html:not(.dark) .sku-tier-success   { color: var(--kt-accent) !important; }
-html:not(.dark) .sku-tier-error     { color: #b02020 !important; border-color: rgba(176,32,32,0.35) !important; background: rgba(176,32,32,0.10) !important; }
+html:not(.dark) .sku-tier-error     { color: #b02020 !important; background: rgba(176,32,32,0.10) !important; }
 </style>

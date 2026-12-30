@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import figlet from 'figlet';
+import KtSelect from '@/components/KtSelect.vue';
 import { useCopy } from '@/composable/copy';
 
 const { t } = useI18n();
@@ -42,108 +43,8 @@ watchEffect(async () => {
 
 const fonts = ['1Row', '3-D', '3D Diagonal', '3D-ASCII', '3x5', '4Max', '5 Line Oblique', 'AMC 3 Line', 'AMC 3 Liv1', 'AMC AAA01', 'AMC Neko', 'AMC Razor', 'AMC Razor2', 'AMC Slash', 'AMC Slider', 'AMC Thin', 'AMC Tubes', 'AMC Untitled', 'ANSI Shadow', 'ASCII New Roman', 'Acrobatic', 'Alligator', 'Alligator2', 'Alpha', 'Alphabet', 'Arrows', 'Avatar', 'B1FF', 'Banner', 'Banner3-D', 'Banner3', 'Banner4', 'Barbwire', 'Basic', 'Bear', 'Bell', 'Benjamin', 'Big Chief', 'Big Money-ne', 'Big Money-nw', 'Big Money-se', 'Big Money-sw', 'Big', 'Bigfig', 'Binary', 'Block', 'Blocks', 'Bloody', 'Bolger', 'Braced', 'Bright', 'Broadway KB', 'Broadway', 'Bubble', 'Bulbhead', 'Caligraphy', 'Caligraphy2', 'Calvin S', 'Cards', 'Catwalk', 'Chiseled', 'Chunky', 'Coinstak', 'Cola', 'Colossal', 'Computer', 'Contessa', 'Contrast', 'Cosmike', 'Crawford', 'Crawford2', 'Crazy', 'Cricket', 'Cursive', 'Cyberlarge', 'Cybermedium', 'Cybersmall', 'Cygnet', 'DANC4', 'DOS Rebel', 'DWhistled', 'Dancing Font', 'Decimal', 'Def Leppard', 'Delta Corps Priest 1', 'Diamond', 'Diet Cola', 'Digital', 'Doh', 'Doom', 'Dot Matrix', 'Double Shorts', 'Double', 'Dr Pepper', 'Efti Chess', 'Efti Font', 'Efti Italic', 'Efti Piti', 'Efti Robot', 'Efti Wall', 'Efti Water', 'Electronic', 'Elite', 'Epic', 'Fender', 'Filter', 'Fire Font-k', 'Fire Font-s', 'Flipped', 'Flower Power', 'Four Tops', 'Fraktur', 'Fun Face', 'Fun Faces', 'Fuzzy', 'Georgi16', 'Georgia11', 'Ghost', 'Ghoulish', 'Glenyn', 'Goofy', 'Gothic', 'Graceful', 'Gradient', 'Graffiti', 'Greek', 'Heart Left', 'Heart Right', 'Henry 3D', 'Hex', 'Hieroglyphs', 'Hollywood', 'Horizontal Left', 'Horizontal Right', 'ICL-1900', 'Impossible', 'Invita', 'Isometric1', 'Isometric2', 'Isometric3', 'Isometric4', 'Italic', 'Ivrit', 'JS Block Letters', 'JS Bracket Letters', 'JS Capital Curves', 'JS Cursive', 'JS Stick Letters', 'Jacky', 'Jazmine', 'Jerusalem', 'Katakana', 'Kban', 'Keyboard', 'Knob', 'Konto Slant', 'Konto', 'LCD', 'Larry 3D 2', 'Larry 3D', 'Lean', 'Letters', 'Lil Devil', 'Line Blocks', 'Linux', 'Lockergnome', 'Madrid', 'Marquee', 'Maxfour', 'Merlin1', 'Merlin2', 'Mike', 'Mini', 'Mirror', 'Mnemonic', 'Modular', 'Morse', 'Morse2', 'Moscow', 'Mshebrew210', 'Muzzle', 'NScript', 'NT Greek', 'NV Script', 'Nancyj-Fancy', 'Nancyj-Improved', 'Nancyj-Underlined', 'Nancyj', 'Nipples', 'O8', 'OS2', 'Octal', 'Ogre', 'Old Banner', 'Patorjk\'s Cheese', 'Patorjk-HeX', 'Pawp', 'Peaks Slant', 'Peaks', 'Pebbles', 'Pepper', 'Poison', 'Puffy', 'Puzzle', 'Pyramid', 'Rammstein', 'Rectangles', 'Red Phoenix', 'Relief', 'Relief2', 'Reverse', 'Roman', 'Rot13', 'Rot13', 'Rotated', 'Rounded', 'Rowan Cap', 'Rozzo', 'Runic', 'Runyc', 'S Blood', 'SL Script', 'Santa Clara', 'Script', 'Serifcap', 'Shadow', 'Shimrod', 'Short', 'Slant Relief', 'Slant', 'Slide', 'Small Caps', 'Small Isometric1', 'Small Keyboard', 'Small Poison', 'Small Script', 'Small Shadow', 'Small Slant', 'Small Tengwar', 'Small', 'Soft', 'Speed', 'Spliff', 'Stacey', 'Stampate', 'Stampatello', 'Standard', 'Star Strips', 'Star Wars', 'Stellar', 'Stforek', 'Stick Letters', 'Stop', 'Straight', 'Stronger Than All', 'Sub-Zero', 'Swamp Land', 'Swan', 'Sweet', 'THIS', 'Tanja', 'Tengwar', 'Term', 'Test1', 'The Edge', 'Thick', 'Thin', 'Thorned', 'Three Point', 'Ticks Slant', 'Ticks', 'Tiles', 'Tinker-Toy', 'Tombstone', 'Train', 'Trek', 'Tsalagi', 'Tubular', 'Twisted', 'Two Point', 'USA Flag', 'Univers', 'Varsity', 'Wavy', 'Weird', 'Wet Letter', 'Whimsy', 'Wow'];
 
-// Searchable font dropdown
-const fontOpen = ref(false);
-const fontSearch = ref('');
-const fontSearchInput = ref<HTMLInputElement>();
-const fontTriggerBtn = ref<HTMLButtonElement>();
-const fontDropdownList = ref<HTMLElement>();
-const focusedIndex = ref(-1);
-
-const filteredFonts = computed(() =>
-  fontSearch.value === ''
-    ? fonts
-    : fonts.filter(f => f.toLowerCase().includes(fontSearch.value.toLowerCase())),
-);
-
-watch(fontSearch, () => {
-  focusedIndex.value = -1;
-});
-
-function openFontDropdown() {
-  fontOpen.value = true;
-  fontSearch.value = '';
-  focusedIndex.value = filteredFonts.value.indexOf(font.value);
-  nextTick(() => {
-    fontSearchInput.value?.focus();
-    scrollFocusedIntoView();
-  });
-}
-
-function selectFont(f: string) {
-  font.value = f;
-  fontOpen.value = false;
-  fontSearch.value = '';
-  nextTick(() => fontTriggerBtn.value?.focus());
-}
-
-function onFontBlur(e: FocusEvent) {
-  const rel = e.relatedTarget as HTMLElement | null;
-  if (!rel?.closest?.('.aa-font-dropdown')) {
-    fontOpen.value = false;
-  }
-}
-
-function scrollFocusedIntoView() {
-  nextTick(() => {
-    const list = fontDropdownList.value;
-    if (!list) {
-      return;
-    }
-    const active = list.querySelector('.aa-dropdown-item-focused') as HTMLElement | null;
-    active?.scrollIntoView({ block: 'nearest' });
-  });
-}
-
-function onTriggerKeydown(e: KeyboardEvent) {
-  if (fontOpen.value) {
-    return;
-  }
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-    e.preventDefault();
-    const idx = fonts.indexOf(font.value);
-    if (e.key === 'ArrowDown') {
-      font.value = fonts[(idx + 1) % fonts.length];
-    }
-    else {
-      font.value = fonts[(idx - 1 + fonts.length) % fonts.length];
-    }
-  }
-}
-
-function onTriggerWheel(e: WheelEvent) {
-  if (fontOpen.value) {
-    return;
-  }
-  e.preventDefault();
-  const idx = fonts.indexOf(font.value);
-  if (e.deltaY > 0) {
-    font.value = fonts[(idx + 1) % fonts.length];
-  }
-  else {
-    font.value = fonts[(idx - 1 + fonts.length) % fonts.length];
-  }
-}
-
-function onSearchKeydown(e: KeyboardEvent) {
-  if (!filteredFonts.value.length) {
-    return;
-  }
-  if (e.key === 'ArrowDown') {
-    e.preventDefault();
-    focusedIndex.value = (focusedIndex.value + 1) % filteredFonts.value.length;
-    scrollFocusedIntoView();
-  }
-  else if (e.key === 'ArrowUp') {
-    e.preventDefault();
-    focusedIndex.value = (focusedIndex.value - 1 + filteredFonts.value.length) % filteredFonts.value.length;
-    scrollFocusedIntoView();
-  }
-  else if (e.key === 'Enter' && focusedIndex.value >= 0) {
-    e.preventDefault();
-    selectFont(filteredFonts.value[focusedIndex.value]);
-  }
-}
+// The list above has Rot13 twice, and the wheel would stop at the first of the two
+const fontOptions = [...new Set(fonts)].map(name => ({ label: name, value: name }));
 </script>
 
 <template>
@@ -158,7 +59,7 @@ function onSearchKeydown(e: KeyboardEvent) {
         <div class="aa-input-area">
           <textarea
             v-model="input"
-            class="aa-textarea"
+            class="aa-textarea kt-field"
             :placeholder="t('tools.ascii-text-drawer.ui.textPlaceholder')"
             rows="6"
             spellcheck="false"
@@ -176,45 +77,13 @@ function onSearchKeydown(e: KeyboardEvent) {
           <!-- Font searchable dropdown -->
           <div class="aa-field aa-field-grow">
             <span class="aa-label">{{ t('tools.ascii-text-drawer.ui.font') }}</span>
-            <div class="aa-font-dropdown" tabindex="0" @blur="onFontBlur($event)">
-              <button ref="fontTriggerBtn" type="button" class="aa-dropdown-trigger" @click="openFontDropdown()" @keydown="onTriggerKeydown" @wheel.prevent="onTriggerWheel">
-                <span>{{ font }}</span>
-                <icon-mdi-chevron-down class="aa-chevron" :class="{ 'aa-chevron-open': fontOpen }" />
-              </button>
-              <div v-if="fontOpen" class="aa-dropdown-menu">
-                <div class="aa-search-wrap">
-                  <icon-mdi-magnify class="aa-search-icon" />
-                  <input
-                    ref="fontSearchInput"
-                    v-model="fontSearch"
-                    class="aa-search-input"
-                    :placeholder="t('tools.ascii-text-drawer.ui.searchFonts')"
-                    type="text"
-                    spellcheck="false"
-                    @keydown="onSearchKeydown"
-                  >
-                </div>
-                <div ref="fontDropdownList" class="aa-dropdown-list">
-                  <button
-                    v-for="(f, i) in filteredFonts" :key="f" type="button"
-                    class="aa-dropdown-item"
-                    :class="{ 'aa-dropdown-item-active': f === font, 'aa-dropdown-item-focused': i === focusedIndex }"
-                    @click="selectFont(f)"
-                  >
-                    {{ f }}
-                  </button>
-                  <div v-if="filteredFonts.length === 0" class="aa-no-results">
-                    {{ t('tools.ascii-text-drawer.ui.noFontsMatch') }}
-                  </div>
-                </div>
-              </div>
-            </div>
+            <KtSelect v-model:value="font" :options="fontOptions" :label="t('tools.ascii-text-drawer.ui.font')" searchable wheel />
           </div>
 
           <!-- Width stepper -->
           <div class="aa-field">
             <span class="aa-label">{{ t('tools.ascii-text-drawer.ui.width') }}</span>
-            <div class="aa-stepper">
+            <div class="aa-stepper kt-field">
               <button class="aa-step-btn kt-cut kt-cut-bare kt-cut-inside" :disabled="width <= 0" @click="width = Math.max(0, width - 5)">
                 −
               </button>
@@ -303,17 +172,15 @@ function onSearchKeydown(e: KeyboardEvent) {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
+/* The field's line and padding and this make 10px 12px, so the words stay where they were */
 .aa-input-area {
-  padding: 10px 12px;
+  padding: 2px 3px;
 }
 
 .aa-textarea {
   width: 100%;
   box-sizing: border-box;
-  background: transparent !important;
-  border: none;
-  outline: none;
-  padding: 0;
+  padding: 7px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.85);
@@ -321,7 +188,7 @@ function onSearchKeydown(e: KeyboardEvent) {
   line-height: 1.6;
 }
 
-.aa-textarea::placeholder { color: rgba(255, 255, 255, 0.2); }
+.aa-textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
 
 /* ── Controls card ── */
 .aa-controls {
@@ -352,133 +219,10 @@ function onSearchKeydown(e: KeyboardEvent) {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
-/* ── Controls card: allow dropdown to escape the card boundary ── */
-/* kt-terminal sets overflow: hidden for rounded corners, which clips the
-   absolutely-positioned font menu. Override for this specific card only. */
-.aa-controls {
-  overflow: visible !important;
-}
-
-/* Re-apply overflow: hidden only to the terminal bar so its border-radius
-   still clips correctly at the top of the card */
-.aa-controls .kt-terminal-bar {
-  border-radius: 6px 6px 0 0;
-  overflow: hidden;
-}
-
-/* ── Font dropdown ── */
-.aa-font-dropdown { position: relative; outline: none; }
-
-.aa-dropdown-trigger {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  background: #1a1a1a;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  padding: 7px 10px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.75);
-  cursor: pointer;
-  transition: border-color 0.15s;
-  text-align: left;
-}
-
-.aa-dropdown-trigger:hover,
-.aa-font-dropdown:focus-within .aa-dropdown-trigger {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
-.aa-chevron {
-  margin-left: auto;
-  color: rgba(var(--kt-accent-rgb), 0.5);
-  transition: transform 0.15s;
-  flex-shrink: 0;
-}
-
-.aa-chevron-open { transform: rotate(180deg); }
-
-.aa-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 0;
-  width: 100%;
-  min-width: 240px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 6px;
-  overflow: hidden;
-  z-index: 200;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
-}
-
-.aa-search-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  background: rgba(var(--kt-accent-rgb), 0.08);
-}
-
-.aa-search-icon { color: rgba(var(--kt-accent-rgb), 0.4); flex-shrink: 0; }
-
-.aa-search-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.75);
-}
-
-.aa-search-input::placeholder { color: rgba(255, 255, 255, 0.2); }
-
-.aa-dropdown-list {
-  max-height: 260px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(var(--kt-accent-rgb), 0.3) transparent;
-}
-
-.aa-dropdown-item {
-  display: block;
-  width: 100%;
-  padding: 6px 14px;
-  background: transparent;
-  border: none;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.04);
-  text-align: left;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.55);
-  cursor: pointer;
-  transition: background 0.1s, color 0.1s;
-}
-
-.aa-dropdown-item:last-child { border-bottom: none; }
-.aa-dropdown-item:hover { background: rgba(var(--kt-accent-rgb), 0.1); color: #fff; }
-.aa-dropdown-item-active { color: var(--kt-accent); background: rgba(var(--kt-accent-rgb), 0.08); }
-.aa-dropdown-item-focused { background: rgba(var(--kt-accent-rgb), 0.15); color: #fff; outline: none; }
-
-.aa-no-results {
-  padding: 12px 14px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.5);
-}
-
 /* ── Width stepper ── */
 .aa-stepper {
   display: inline-flex;
   align-items: center;
-  background: #1a1a1a;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  overflow: hidden;
   height: 32px;
 }
 
@@ -494,13 +238,10 @@ function onSearchKeydown(e: KeyboardEvent) {
 
 .aa-step-input {
   width: 56px;
-  background: transparent;
-  border: none;
   text-align: center;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
   color: var(--kt-accent);
-  outline: none;
   appearance: textfield;
   -moz-appearance: textfield;
 }

@@ -68,14 +68,14 @@ async function copyValue(key: string, value: string) {
       <div class="url-input-area">
         <textarea
           v-model="urlToParse"
-          class="url-textarea"
-          :class="{ 'url-textarea-error': isError }"
+          class="url-textarea kt-field"
+          :aria-invalid="isError"
           placeholder="https://me:pwd@example.com:3000/path?key=value#hash"
           rows="2"
           spellcheck="false"
           autofocus
         />
-        <ErrorText v-if="isError">
+        <ErrorText v-if="isError" class="url-error">
           {{ t('tools.url-parser.ui.invalidUrl') }}
         </ErrorText>
       </div>
@@ -156,15 +156,17 @@ async function copyValue(key: string, value: string) {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 10px 12px;
+  /* With the field's line and padding this makes 10px 12px */
+  padding: 2px 3px;
+}
+
+.url-error {
+  margin: 0 9px 8px;
 }
 
 .url-textarea {
   width: 100%;
-  background: transparent !important;
-  border: none;
-  outline: none;
-  padding: 0;
+  padding: 7px 8px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.85);
@@ -173,8 +175,8 @@ async function copyValue(key: string, value: string) {
   box-sizing: border-box;
 }
 
-.url-textarea::placeholder { color: rgba(255, 255, 255, 0.2); }
-.url-textarea-error { color: #e05555; }
+.url-textarea::placeholder { color: rgba(255, 255, 255, 0.45); }
+.url-textarea[aria-invalid='true'] { color: #e05555; }
 
 /* ── Section card grid ── */
 .url-grid {

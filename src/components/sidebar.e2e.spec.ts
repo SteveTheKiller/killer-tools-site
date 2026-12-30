@@ -25,7 +25,7 @@ function look(page: Page, path: string) {
     const piece = getComputedStyle(element, '::before');
     // Each layer is a gradient of one or two colors. The words must be readable on the first and on the last.
     const layers = piece.backgroundImage === 'none' ? [] : piece.backgroundImage.split(/,\s*(?=linear-gradient)/).map(layer => layer.match(/rgba?\([^)]*\)|color\([^)]*\)/g)!).reverse();
-    const ends = [0, -1].map(end => [chrome, piece.backgroundColor, ...layers.map(colors => colors.at(end)!)]);
+    const ends = [true, false].map(first => [chrome, piece.backgroundColor, ...layers.map(colors => colors[first ? 0 : colors.length - 1])]);
     const words = getComputedStyle(element.querySelector('.n-menu-item-content-header a, .n-menu-item-content-header')!).color;
     const contrast = Math.min(...ends.map((colors) => {
       const [a, b] = [over(...colors), over(...colors, words)].sort((x, y) => y - x);

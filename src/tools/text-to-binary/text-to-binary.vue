@@ -63,7 +63,7 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
           </div>
           <textarea
             v-model="text"
-            class="tb-textarea"
+            class="tb-textarea kt-field"
             :placeholder="t('tools.text-to-binary.ui.textPlaceholder')"
             rows="8"
             spellcheck="false"
@@ -92,8 +92,8 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
           </div>
           <textarea
             v-model="binary"
-            class="tb-textarea tb-textarea-binary"
-            :class="{ 'tb-textarea-error': binary && !binaryValid }"
+            class="tb-textarea tb-textarea-binary kt-field"
+            :aria-invalid="!!binary && !binaryValid"
             placeholder="e.g. 01001000 01100101 01101100 01101100 01101111"
             rows="8"
             spellcheck="false"
@@ -156,36 +156,23 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
 /* ── Textarea ── */
 .tb-textarea {
   width: 100%;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 10px 12px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.85);
   resize: vertical;
   line-height: 1.65;
-  outline: none;
   box-sizing: border-box;
-  transition: border-color 0.15s;
 }
 
 .tb-textarea::placeholder {
-  color: rgba(255, 255, 255, 0.2);
-}
-
-.tb-textarea:focus {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 .tb-textarea-binary {
   color: var(--kt-accent);
   font-size: 0.75rem;
   word-break: break-all;
-}
-
-.tb-textarea-error {
-  border-color: rgba(224, 85, 85, 0.45) !important;
 }
 
 /* ── Divider ── */
@@ -249,12 +236,9 @@ html:not(.dark) .tb-arrows { color: rgba(var(--kt-accent-rgb), 0.45); }
 html:not(.dark) .tb-divider-label { color: rgba(0, 0, 0, 0.30); }
 
 html:not(.dark) .tb-textarea {
-  background: #f0f0f0;
-  border-color: rgba(0, 0, 0, 0.18);
   color: rgba(0, 0, 0, 0.85);
 }
 
 html:not(.dark) .tb-textarea::placeholder { color: rgba(0, 0, 0, 0.25); }
-html:not(.dark) .tb-textarea:focus { border-color: rgba(var(--kt-accent-rgb), 0.55); }
 html:not(.dark) .tb-textarea-binary { color: var(--kt-accent); }
 </style>

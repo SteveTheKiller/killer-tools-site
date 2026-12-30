@@ -61,7 +61,7 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
         <!-- Arabic side -->
         <div class="rn-side">
           <span class="rn-sublabel">{{ t('tools.roman-numeral-converter.ui.arabicSideLabel') }}</span>
-          <div class="rn-input-wrap" :class="{ 'rn-input-error': arabic && !arabicValid }">
+          <div class="rn-input-wrap kt-field" :aria-invalid="!!arabic && !arabicValid">
             <input
               v-model="arabic"
               class="rn-input"
@@ -93,7 +93,7 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
         <!-- Roman side -->
         <div class="rn-side">
           <span class="rn-sublabel">{{ t('tools.roman-numeral-converter.ui.romanSideLabel') }}</span>
-          <div class="rn-input-wrap" :class="{ 'rn-input-error': roman && !romanValid }">
+          <div class="rn-input-wrap kt-field" :aria-invalid="!!roman && !romanValid">
             <input
               v-model="roman"
               class="rn-input rn-input-roman"
@@ -157,26 +157,8 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
 }
 
 /* ── Input ── */
-.rn-input-wrap {
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
-  overflow: hidden;
-  transition: border-color 0.15s;
-}
-
-.rn-input-wrap:focus-within {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
-.rn-input-error {
-  border-color: rgba(224, 85, 85, 0.45) !important;
-}
-
 .rn-input {
   width: 100%;
-  background: #121212;
-  border: none;
-  outline: none;
   padding: 10px 12px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 1.4rem;
@@ -193,7 +175,7 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
 }
 
 .rn-input::placeholder {
-  color: rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.45);
   font-weight: 400;
   font-size: 1rem;
 }
@@ -230,14 +212,9 @@ html:not(.dark) .rn-sublabel { color: rgba(0, 0, 0, 0.55); }
 
 html:not(.dark) .rn-arrows { color: rgba(var(--kt-accent-rgb), 0.45); }
 
-/* .rn-input-wrap matches systemic [class*="-input"] → keep bg transparent (input inside gets f0f0f0) */
-html:not(.dark) .rn-input-wrap { background: transparent !important; border-color: rgba(var(--kt-accent-rgb), 0.25); }
-html:not(.dark) .rn-input-wrap:focus-within { border-color: rgba(var(--kt-accent-rgb), 0.55); }
-
 html:not(.dark) .rn-input {
-  background: #f0f0f0;
   color: var(--kt-accent);
 }
 
-html:not(.dark) .rn-input::placeholder { color: rgba(0, 0, 0, 0.25); }
+html:not(.dark) .rn-input::placeholder { color: rgba(0, 0, 0, 0.45); }
 </style>

@@ -142,7 +142,7 @@ const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(resu
   background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.75rem;
   line-height: 1.4;

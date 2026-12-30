@@ -471,7 +471,7 @@ const caption = computed(() => {
   background: #0a0a0a;
   /* Family card frame: chrome-gray at rest, muted accent stripe on top only */
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 12px;
+  border-radius: var(--kt-corner);
   position: relative;
   overflow: hidden;
   padding: 18px;

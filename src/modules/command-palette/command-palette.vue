@@ -121,14 +121,14 @@ function activateOption(option: PaletteOption) {
     <button
       v-if="!styleStore.isSmallScreen"
       type="button"
-      class="palette-btn"
+      class="palette-btn kt-field"
       :aria-label="t('commandPalette.searchAriaLabel')"
       @click="isModalOpen = true"
     >
       <span flex items-center gap-3 op-40>
         <icon-mdi-search />
         {{ $t('search.label') }}
-        <span flex-1 border border-current border-op-40 rounded border-solid px-5px py-3px hidden sm:inline>
+        <span flex-1 border border-current border-op-40 border-solid px-5px py-3px hidden sm:inline>
           {{ isMac ? 'Cmd' : 'Ctrl' }}&nbsp;+&nbsp;K
         </span>
       </span>
@@ -204,17 +204,13 @@ html:not(.dark) .search-icon-trigger {
 </style>
 
 <style lang="less">
-/* The search field in the top bar. In Black the panel color is the bar's own color too, so there the field
-   takes the surface and grain of the site's cards, and its text gets brighter. */
+/* The search field in the top bar. In Black its text gets brighter. */
 .palette-btn {
   display: flex;
   align-items: center;
   width: 100%;
   height: 34px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 2PX;
-  background: var(--kt-panel, #141414);
+  padding: 0 13px;
   color: rgba(255, 255, 255, 0.82);
   font-family: inherit;
   font-size: 14px;
@@ -224,22 +220,16 @@ html:not(.dark) .search-icon-trigger {
 html:not(.dark) .palette-btn {
   color: rgba(0, 0, 0, 0.82);
 }
-html[data-kt-theme='black'] .palette-btn {
-  background: var(--kt-modal) var(--kt-grain-img) repeat;
-  background-size: 256px 256px;
-
-  > span {
-    opacity: 0.8;
-  }
+html[data-kt-theme='black'] .palette-btn > span {
+  opacity: 0.8;
 }
 
-/* Family menu chrome for the palette box: grained modal surface, accent
-   border, rounded corners, drop shadow (the dropdown-menu rule) */
+/* Family menu chrome for the palette box: grained modal surface, menu border, drop shadow */
 .palette-modal.c-modal--container {
   background: var(--kt-modal, #111111) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid var(--kt-menu-border, #404040);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
 }
 </style>

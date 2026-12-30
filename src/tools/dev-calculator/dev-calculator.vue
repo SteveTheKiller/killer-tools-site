@@ -410,6 +410,8 @@ onUnmounted(() => {
         <KtSelect
           v-model:value="selectedFilmName"
           :options="filmOptions"
+          :label="t('tools.dev-calculator.ui.filmStock')"
+          wheel
         />
 
         <div class="dc-divider" />
@@ -426,7 +428,7 @@ onUnmounted(() => {
           <input
             v-model.number="customBaseSeconds"
             type="number"
-            class="dc-num dc-num-sm"
+            class="dc-num dc-num-sm kt-field"
             :placeholder="t('tools.dev-calculator.ui.overridePlaceholder')"
             min="1"
           >
@@ -500,7 +502,7 @@ onUnmounted(() => {
           <input
             v-model.number="customTankVolume"
             type="number"
-            class="dc-num dc-num-sm"
+            class="dc-num dc-num-sm kt-field"
             :placeholder="t('tools.dev-calculator.ui.customMlPlaceholder')"
             min="1"
           >
@@ -595,7 +597,7 @@ onUnmounted(() => {
       <div class="dc-panel dc-timer-panel kt-terminal">
         <div class="dc-panel-bar kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.dev-calculator.ui.processTimer') }}</span>
-          <span class="dc-timer-proc-badge">{{ film.process ?? 'B&W' }}</span>
+          <span class="dc-timer-proc-badge kt-cut-tag">{{ film.process ?? 'B&W' }}</span>
         </div>
 
         <!-- Stage strip -->
@@ -809,15 +811,10 @@ html:not(.dark) .dc-divider {
 
 /* Number inputs */
 .dc-num {
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 4px;
   padding: 6px 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.85);
-  outline: none;
-  transition: border-color 0.15s;
   appearance: textfield;
   -moz-appearance: textfield;
 }
@@ -827,13 +824,7 @@ html:not(.dark) .dc-divider {
   -webkit-appearance: none;
 }
 
-.dc-num:focus {
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
-
 html:not(.dark) .dc-num {
-  background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(var(--kt-accent-rgb), 0.25);
   color: rgba(0, 0, 0, 0.8);
 }
 
@@ -847,6 +838,12 @@ html:not(.dark) .dc-num {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+
+/* Room for the longest hint in any language */
+.dc-base-row .dc-num {
+  flex: 0 1 190px;
+  min-width: 0;
 }
 
 .dc-base-db {
@@ -884,11 +881,11 @@ html:not(.dark) .dc-base-sep {
   -webkit-appearance: none;
   appearance: none;
   height: 4px;
-  border-radius: 2px;
+  border-radius: 0;
   outline: none;
   cursor: pointer;
   background: linear-gradient(
-    to right,
+    var(--kt-forward),
     var(--kt-accent) calc(var(--val, 50) * 1%),
     rgba(var(--kt-accent-rgb), 0.18) calc(var(--val, 50) * 1%)
   );
@@ -916,7 +913,7 @@ html:not(.dark) .dc-base-sep {
 
 html:not(.dark) .dc-slider {
   background: linear-gradient(
-    to right,
+    var(--kt-forward),
     var(--kt-accent-sel) calc(var(--val, 50) * 1%),
     rgba(var(--kt-accent-rgb), 0.18) calc(var(--val, 50) * 1%)
   );
@@ -1062,7 +1059,7 @@ html:not(.dark) .dc-mix-plus {
   background: rgba(var(--kt-accent-rgb), 0.06);
   border-left: 3px solid rgba(var(--kt-accent-rgb), 0.4);
   padding: 7px 10px;
-  border-radius: 4px;
+  border-radius: var(--kt-corner);
 }
 
 .dc-alert-warn {
@@ -1096,15 +1093,12 @@ html:not(.dark) .dc-source-note {
   font-weight: 700;
   letter-spacing: 0.08em;
   background: rgba(var(--kt-accent-rgb), 0.14);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.4);
   color: var(--kt-accent);
-  padding: 1px 8px;
-  border-radius: 3px;
+  padding: 2px 9px;
 }
 
 html:not(.dark) .dc-timer-proc-badge {
   background: rgba(var(--kt-accent-rgb), 0.1);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
   color: var(--kt-accent);
 }
 
@@ -1132,7 +1126,7 @@ html:not(.dark) .dc-stage-strip {
   align-items: center;
   gap: 2px;
   padding: 6px 10px;
-  border-radius: 5px;
+  border-radius: var(--kt-corner);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.12);
   min-width: 72px;
   flex-shrink: 0;
@@ -1235,7 +1229,7 @@ html:not(.dark) .dc-timer-stage-label {
 .dc-timer-prog-track {
   height: 4px;
   background: rgba(var(--kt-accent-rgb), 0.12);
-  border-radius: 2px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -1246,7 +1240,7 @@ html:not(.dark) .dc-timer-prog-track {
 .dc-timer-prog-fill {
   height: 100%;
   background: var(--kt-accent);
-  border-radius: 2px;
+  border-radius: 0;
   transition: width 0.9s linear;
 }
 

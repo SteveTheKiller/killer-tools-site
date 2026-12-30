@@ -261,9 +261,9 @@ const cheatsheet = computed(() => [
           <div class="kt-terminal-bar ps-panel-bar">
             <span class="kt-terminal-bar-title ps-panel-title">{{ t('tools.powershellBuilder.ui.cmdletBrowser') }}</span>
             <span v-if="selectedCmdlet" class="ps-panel-bar-right">
-              <span class="badge" :class="selectedCmdlet.ps51 ? 'ps-yes' : 'ps-no'">PS 5.1</span>
-              <span class="badge" :class="selectedCmdlet.ps7 ? 'ps-yes' : 'ps-no'">PS 7</span>
-              <span v-if="selectedCmdlet.requiresAdmin" class="badge admin">⚠ {{ t('tools.powershellBuilder.ui.adminBadge') }}</span>
+              <span class="badge kt-cut-tag" :class="selectedCmdlet.ps51 ? 'ps-yes' : 'ps-no'">PS 5.1</span>
+              <span class="badge kt-cut-tag" :class="selectedCmdlet.ps7 ? 'ps-yes' : 'ps-no'">PS 7</span>
+              <span v-if="selectedCmdlet.requiresAdmin" class="badge kt-cut-tag admin">⚠ {{ t('tools.powershellBuilder.ui.adminBadge') }}</span>
             </span>
           </div>
           <div class="ps-panel-body">
@@ -298,7 +298,7 @@ const cheatsheet = computed(() => [
               >
                 <div class="cmdlet-row-top">
                   <code class="cmdlet-row-name">{{ c.cmdlet }}</code>
-                  <span class="cmdlet-row-badge">{{ c.module }}</span>
+                  <span class="cmdlet-row-badge kt-cut-tag">{{ c.module }}</span>
                 </div>
                 <div class="cmdlet-row-desc">
                   {{ tr(c.description) }}
@@ -328,7 +328,7 @@ const cheatsheet = computed(() => [
           </div>
           <div class="ps-panel-body">
             <template v-if="selectedCmdlet">
-              <div class="command-block">
+              <div class="command-block kt-out">
                 <pre class="ps-command-text" style="margin: 0; white-space: pre-wrap; word-break: break-all; font-size: 0.83rem; color: var(--kt-accent); line-height: 1.65; font-family: 'Cascadia Code', 'Fira Code', monospace;">{{ assembledCommand }}</pre>
               </div>
               <div style="margin-top: 10px;">
@@ -474,7 +474,7 @@ const cheatsheet = computed(() => [
                   style="border-bottom: 1px solid rgba(255,255,255,0.05);"
                 >
                   <td style="padding: 3px 8px 3px 0; white-space: nowrap; width: 1%;">
-                    <code style="font-size: 0.72rem; color: var(--kt-accent); background: rgba(var(--kt-accent-rgb), 0.1); padding: 1px 4px; border-radius: 3px;">{{ row.expr }}</code>
+                    <code style="font-size: 0.72rem; color: var(--kt-accent); background: rgba(var(--kt-accent-rgb), 0.1); padding: 1px 4px; border-radius: var(--kt-corner);">{{ row.expr }}</code>
                   </td>
                   <td style="padding: 3px 0; font-size: 0.72rem; opacity: 0.7;">
                     {{ row.desc }}
@@ -526,7 +526,7 @@ const cheatsheet = computed(() => [
 
 .ps-left::-webkit-scrollbar { width: 4px; }
 .ps-left::-webkit-scrollbar-track { background: transparent; }
-.ps-left::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.27); border-radius: 4px; }
+.ps-left::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.27); border-radius: 0; }
 
 .ps-right {
   flex: 1 1 0;
@@ -554,7 +554,7 @@ const cheatsheet = computed(() => [
   min-height: 120px;
   background: rgba(255,255,255,0.05);
   border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   cursor: pointer;
   color: rgba(255,255,255,0.55);
   display: flex;
@@ -607,14 +607,14 @@ const cheatsheet = computed(() => [
   max-height: calc(100vh - 80px);
   /* Headroom so the hover lift isn't clipped by this scroll container */
   padding-top: 4px;
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 /* Cheatsheet scrollbars */
 .cheatsheet-panel::-webkit-scrollbar { width: 4px; }
 .cheatsheet-panel::-webkit-scrollbar-track { background: transparent; }
-.cheatsheet-panel::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.33); border-radius: 4px; }
+.cheatsheet-panel::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.33); border-radius: 0; }
 .cheatsheet-panel::-webkit-scrollbar-thumb:hover { background: var(--kt-accent); }
 
 /* ── Terminal-style panels ── */
@@ -623,7 +623,7 @@ const cheatsheet = computed(() => [
   background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat;
   background-size: 256px 256px;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   transition: border-color 0.15s;
   overflow: hidden;
 }
@@ -664,28 +664,25 @@ const cheatsheet = computed(() => [
   color: var(--kt-accent);
   background: rgba(var(--kt-accent-rgb), 0.1);
   padding: 1px 5px;
-  border-radius: 3px;
+  border-radius: var(--kt-corner);
 }
 
 /* ── Badges ── */
-.badge { font-size: 0.68rem; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+.badge { font-size: 0.68rem; padding: 2px 8px; font-weight: 500; }
 .badge.module { background: rgba(255,255,255,0.08); opacity: 0.65; font-family: monospace; font-size: 0.65rem; }
 .badge.ps-yes { background: rgba(var(--kt-accent-rgb), 0.15); color: var(--kt-accent); }
-.badge.ps-no { background: rgba(255,255,255,0.05); opacity: 0.35; text-decoration: line-through; }
+.badge.ps-no { background: rgba(255,255,255,0.16); opacity: 0.35; text-decoration: line-through; }
 .badge.admin { background: rgba(232,112,64,0.15); color: #e87040; }
 
 /* ── Command output block ── */
 .command-block {
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 6px;
   padding: 12px 14px;
   min-height: 50px;
 }
 
 /* ── Snippet rows ── */
 .snippet-row {
-  padding: 8px 10px; border-radius: 5px; cursor: pointer; margin-bottom: 6px;
+  padding: 8px 10px; border-radius: var(--kt-corner); cursor: pointer; margin-bottom: 6px;
   background: #121212; border: 1px solid rgba(var(--kt-accent-rgb), 0.12);
   transition: background 0.1s;
 }
@@ -721,12 +718,12 @@ const cheatsheet = computed(() => [
 
 .cmdlet-list::-webkit-scrollbar { width: 4px; }
 .cmdlet-list::-webkit-scrollbar-track { background: transparent; }
-.cmdlet-list::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.27); border-radius: 4px; }
+.cmdlet-list::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.27); border-radius: 0; }
 .cmdlet-list::-webkit-scrollbar-thumb:hover { background: var(--kt-accent); }
 
 .cmdlet-row {
   padding: 7px 9px;
-  border-radius: 5px;
+  border-radius: var(--kt-corner);
   cursor: pointer;
   margin-bottom: 3px;
   border: 1px solid transparent;
@@ -766,8 +763,7 @@ const cheatsheet = computed(() => [
 .cmdlet-row-badge {
   font-size: 0.6rem;
   padding: 1px 6px;
-  border-radius: 8px;
-  background: rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.16);
   color: rgba(255,255,255,0.35);
   font-family: monospace;
   white-space: nowrap;
@@ -869,21 +865,6 @@ const cheatsheet = computed(() => [
     width: max-content;
     min-width: 100%;
   }
-}
-
-/* ── Elevate c-input-text inside terminal panels so they're visible ── */
-.ps-panel-body :deep(.c-input-text .input-wrapper) {
-  background-color: #121212 !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.2) !important;
-}
-
-.ps-panel-body :deep(.c-input-text .input-wrapper:hover) {
-  border-color: rgba(var(--kt-accent-rgb), 0.45) !important;
-}
-
-.ps-panel-body :deep(.c-input-text .input-wrapper:focus-within) {
-  background-color: #121212 !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.65) !important;
 }
 
 /* ── Notes strip ── */

@@ -5,6 +5,7 @@ import { defineStore } from 'pinia';
 import { computed, nextTick, watch, watchEffect } from 'vue';
 import { FIRST_LOOK } from '@/first-look';
 import { accentCache, accentTriple, accentVars, mainButtonVars, selectionVars, themeInputColor } from '@/themes';
+import { fieldVars } from '@/utils/cut-fields';
 import { grainTileUrl, parseColor } from '@/utils/grain-tile';
 import { SCALE } from '@/utils/real-sizes';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
@@ -78,19 +79,16 @@ export const useStyleStore = defineStore('style', {
         catch {}
       }
 
-      // Raw tool fields follow the theme's own input fill (Naive inputs already do)
-      const field = themeInputColor(ktTheme.value);
-      if (field) {
-        d.style.setProperty('--kt-input', field);
-      }
-      else {
-        d.style.removeProperty('--kt-input');
+      const css = getComputedStyle(d);
+
+      // Text boxes and dropdowns. The one in use has the accent's line, which is dark in Light.
+      for (const [name, value] of Object.entries(fieldVars(ktTheme.value, css.getPropertyValue('--kt-accent').trim(), themeInputColor(ktTheme.value)))) {
+        d.style.setProperty(name, value);
       }
 
       // Family film grain (KillerUI GrainTexture port): one tile for every
       // grained surface, leaning toward the accent's complement, at the
       // theme's GrainOpacity (Black 0.18 highlights only, Light 0.30, others 0.24).
-      const css = getComputedStyle(d);
       const accent = parseColor(css.getPropertyValue('--kt-accent'));
       const bg = parseColor(css.getPropertyValue('--kt-bg'));
       if (accent && bg) {

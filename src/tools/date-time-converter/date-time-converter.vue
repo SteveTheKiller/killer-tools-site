@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { DateFormat, ToDateMapper } from './date-time-converter.types';
-import { onClickOutside } from '@vueuse/core';
 import {
   formatISO,
   formatISO9075,
@@ -13,6 +12,7 @@ import {
   isValid,
   parseISO,
 } from 'date-fns';
+import KtSelect from '@/components/KtSelect.vue';
 import { useValidation } from '@/composable/validation';
 import { withDefaultOnError } from '@/utils/defaults';
 import {
@@ -119,12 +119,7 @@ async function copyValue(name: string, value: string) {
   }, 2000);
 }
 
-// Format dropdown
-const fmtMenuOpen = ref(false);
-const fmtMenuRef = ref<HTMLElement | null>(null);
-onClickOutside(fmtMenuRef, () => {
-  fmtMenuOpen.value = false;
-});
+const formatOptions = computed(() => formats.map((fmt, i) => ({ label: formatLabel(fmt.name), value: i })));
 </script>
 
 <template>
@@ -134,35 +129,15 @@ onClickOutside(fmtMenuRef, () => {
       <div class="dt-input-row">
         <input
           v-model="inputDate"
-          class="dt-input"
+          class="dt-input kt-field"
           :placeholder="t('tools.date-time-converter.ui.inputPlaceholder')"
           spellcheck="false"
           autofocus
-          :class="{ 'dt-input-error': inputDate && !validation.isValid }"
+          :aria-invalid="!!inputDate && !validation.isValid"
           @input="onDateInputChanged(($event.target as HTMLInputElement).value)"
         >
-        <div ref="fmtMenuRef" class="dt-format-wrap">
-          <button
-            type="button"
-            class="dt-fmt-btn"
-            :class="{ 'dt-fmt-btn-open': fmtMenuOpen }"
-            @click="fmtMenuOpen = !fmtMenuOpen"
-          >
-            <span class="dt-fmt-label">{{ formatLabel(formats[formatIndex].name) }}</span>
-            <span class="dt-fmt-caret">{{ fmtMenuOpen ? '▴' : '▾' }}</span>
-          </button>
-          <div v-if="fmtMenuOpen" class="dt-fmt-menu">
-            <button
-              v-for="(fmt, i) in formats"
-              :key="fmt.name"
-              type="button"
-              class="dt-fmt-option"
-              :class="{ 'dt-fmt-option-active': formatIndex === i }"
-              @click="formatIndex = i; fmtMenuOpen = false"
-            >
-              {{ formatLabel(fmt.name) }}
-            </button>
-          </div>
+        <div class="dt-format-wrap">
+          <KtSelect v-model:value="formatIndex" :options="formatOptions" />
         </div>
       </div>
       <ErrorText v-if="inputDate && !validation.isValid">
@@ -208,7 +183,7 @@ onClickOutside(fmtMenuRef, () => {
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
@@ -229,88 +204,21 @@ onClickOutside(fmtMenuRef, () => {
 .dt-input {
   flex: 1 1 0;
   min-width: 0;
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: 6px;
-  outline: none;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.9);
   line-height: 1.6;
   padding: 7px 12px;
   box-sizing: border-box;
-  transition: border-color 0.15s;
 }
 
-.dt-input:focus { border-color: rgba(var(--kt-accent-rgb), 0.7); }
-.dt-input::placeholder { color: rgba(255, 255, 255, 0.2); }
-.dt-input-error { border-color: rgba(224, 85, 85, 0.5); color: #e05555; }
+.dt-input::placeholder { color: rgba(255, 255, 255, 0.45); }
+.dt-input[aria-invalid='true'] { color: #e05555; }
 
 /* ── Format dropdown ── */
 .dt-format-wrap {
   flex: 0 0 auto;
-  position: relative;
 }
-
-.dt-fmt-btn {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: 6px;
-  outline: none;
-  padding: 7px 12px;
-  cursor: pointer;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.65);
-  transition: color 0.12s, border-color 0.15s;
-  white-space: nowrap;
-}
-
-.dt-fmt-btn:hover,
-.dt-fmt-btn-open { color: var(--kt-accent); border-color: rgba(var(--kt-accent-rgb), 0.7); }
-
-.dt-fmt-label { flex: 1; }
-.dt-fmt-caret { font-size: 0.7rem; color: rgba(var(--kt-accent-rgb), 0.65); }
-
-.dt-fmt-menu {
-  position: absolute;
-  top: calc(100% + 4px);
-  right: 0;
-  min-width: 220px;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.5);
-  border-radius: 6px;
-  padding: 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  z-index: 50;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
-}
-
-.dt-fmt-option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 6px 10px;
-  background: transparent !important;
-  border: 1px solid transparent;
-  border-radius: 4px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.65);
-  cursor: pointer;
-  transition: background 0.1s, color 0.1s;
-  white-space: nowrap;
-}
-
-.dt-fmt-option:hover { background: rgba(var(--kt-accent-rgb), 0.1); color: var(--kt-accent); }
-.dt-fmt-option-active { background: rgba(var(--kt-accent-rgb), 0.15); border-color: rgba(var(--kt-accent-rgb), 0.55); color: var(--kt-accent); }
 
 /* ── Section header ── */
 .dt-section-header {
@@ -406,7 +314,6 @@ onClickOutside(fmtMenuRef, () => {
 
 @container (max-width: 580px) {
   .dt-input-row { flex-direction: column; align-items: stretch; gap: 8px; }
-  .dt-fmt-btn { width: 100%; }
   .dt-row { grid-template-columns: auto 1fr auto; gap: 8px; }
   .dt-prompt { display: none; }
   .dt-label { font-size: 0.7rem; }

@@ -101,8 +101,8 @@ html:not(.dark) .slider-label        { color: rgba(0, 0, 0, 0.50); }
 html:not(.dark) .k-row               { border-bottom-color: rgba(0, 0, 0, 0.10); }
 
 /* ── Killer App landing page terminals (.terminal, .t-*) ── */
-.hero-terminal                       { border-radius: 6px; overflow: hidden; }
-.terminal-bar                        { border-radius: 5px 5px 0 0; }
+.hero-terminal                       { border-radius: var(--kt-corner); overflow: hidden; }
+.terminal-bar                        { border-radius: var(--kt-corner) var(--kt-corner) 0 0; }
 html:not(.dark) .hero-terminal       { background: var(--kt-term-bg); }
 html:not(.dark) .terminal            { background: var(--kt-term-bg) !important; border-color: var(--kt-term-border) !important; }
 html:not(.dark) .terminal-bar        { border-bottom-color: var(--kt-term-bar-border) !important; }
@@ -113,114 +113,25 @@ html:not(.dark) .t-out               { color: rgba(0, 0, 0, 0.60); }
 /* Tool-specific green accents: override the broad dark rule above */
 html:not(.dark) .ks-acronym          { color: var(--kt-accent); }
 
-/* ── Fields that open a list and are named like buttons ── */
-html:not(.dark) :is(.erg-dd-btn, .dt-fmt-btn) {
-  color: var(--kt-accent) !important;
-  border-color: rgba(var(--kt-accent-rgb),0.45) !important;
-  background: rgba(var(--kt-accent-rgb),0.08) !important;
+/* ── The words in every field. Its paper and its line are .kt-field's (kt-cut-paper.css). ── */
+html:not(.dark) :is(textarea, select, input:not([type="color"], [type="checkbox"], [type="radio"], [type="range"], [type="hidden"])) {
+  color: rgba(0, 0, 0, 0.85) !important;
 }
-html:not(.dark) :is(.erg-dd-btn, .dt-fmt-btn):hover {
-  border-color: rgba(var(--kt-accent-rgb),0.70) !important;
-  background: rgba(var(--kt-accent-rgb),0.16) !important;
+html:not(.dark) :is(input, textarea)::placeholder {
+  color: rgba(0, 0, 0, 0.45) !important;
 }
 
-/* ── Systemic: all tool inputs and textareas → light bg in light mode ───────
-   Targets plain input/textarea elements. Excludes color/checkbox/radio/range
-   which have their own rendering. NaiveUI wraps its own inputs so those are
-   unaffected. Container boxes with *-input-box class are also caught.
-   The [class*="-textarea"] and [class*="-input"] rules use [0,2,1] specificity
-   to beat scoped `!important` rules at [0,2,0] specificity.                ── */
-html:not(.dark) input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]) {
-  background: #f2f2f2 !important;
-  color: rgba(0, 0, 0, 0.85) !important;
-  border-color: rgba(0, 0, 0, 0.20) !important;
-}
-html:not(.dark) input:not([type="color"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"])::placeholder {
-  color: rgba(0, 0, 0, 0.32) !important;
-}
-html:not(.dark) textarea {
-  background: #f2f2f2 !important;
-  color: rgba(0, 0, 0, 0.85) !important;
-  border-color: rgba(0, 0, 0, 0.20) !important;
-}
-html:not(.dark) textarea::placeholder {
-  color: rgba(0, 0, 0, 0.32) !important;
-}
-/* Higher-specificity textarea class override: beats scoped !important at [0,2,0] */
-html:not(.dark) [class*="-textarea"] {
-  background: #f2f2f2 !important;
-  color: rgba(0, 0, 0, 0.85) !important;
-  border-color: rgba(0, 0, 0, 0.20) !important;
-}
-html:not(.dark) [class*="-textarea"]::placeholder { color: rgba(0, 0, 0, 0.32) !important; }
-html:not(.dark) [class*="-textarea"]:focus        { border-color: rgba(var(--kt-accent-rgb),0.55) !important; }
-
-/* Higher-specificity input class override: beats scoped !important at [0,2,0] */
-html:not(.dark) [class*="-input"]:not([class*="-input-text"]):not([class*="-input-row"]):not([class*="-input-box"]):not([class*="-input-error"]):not([class*="-input-area"]):not([class*="-input-panel"]):not([class*="-input-wrap"]) {
-  background: #f2f2f2 !important;
-  color: rgba(0, 0, 0, 0.85) !important;
-  border-color: rgba(0, 0, 0, 0.20) !important;
-}
-html:not(.dark) [class*="-input"]:not([class*="-input-text"])::placeholder { color: rgba(0, 0, 0, 0.32) !important; }
-
-html:not(.dark) [class*="-input-box"] {
-  background: #f2f2f2 !important;
-  border-color: rgba(var(--kt-accent-rgb),0.35) !important;
-}
-html:not(.dark) select {
-  background: #f2f2f2 !important;
-  color: rgba(0, 0, 0, 0.85) !important;
-  border-color: rgba(0, 0, 0, 0.20) !important;
-}
-
-/* ── Systemic: active pills/tabs use var(--kt-accent) !important in dark mode:
-   override site-wide so every tool's active state is readable in light mode ── */
-html.light[data-kt-theme]:not(.dark) :is(
-  [class*="-pill-active"],
-  [class*="-btn-active"]:not([class*="-dangerous-btn-active"]),
-  [class*="-chip-active"],
-  [class*="-choice-active"],
-  [class*="-unit-active"],
-  [class*="-sensor-active"],
-  [class*="-filter-active"],
-  [class*="-row-active"],
-  [class*="-toggle-on"],
-  [class*="-checkbox-on"]
-) {
+/* ── What is picked in a table or a row of steps ── */
+html.light[data-kt-theme]:not(.dark) :is([class*="-chip-active"], [class*="-row-active"], [class*="-checkbox-on"]) {
   color: var(--kt-accent) !important;
   background: var(--kt-accent-sel) !important;
   border-color: var(--kt-accent) !important;
 }
-html:not(.dark) [class*="-tab-active"]  { color: var(--kt-accent) !important; border-color: rgba(var(--kt-accent-rgb),0.60) !important; }
 
 /* ── Light's small fills: badges, progress bars and the marks of what is selected ── */
 html.light[data-kt-theme]:not(.dark) :is(.tc-new, .mcp-action:hover, .dc-timer-prog-fill, .otp-progress-bar, .entropy-fill[style*="--kt-accent"]) {
   color: var(--kt-accent) !important;
   background: var(--kt-accent-sel) !important;
-}
-
-/* ── Systemic: floating dropdown menus (*-dd-menu and *-dropdown-menu) ──────
-   Covers .erg-dd-menu, .sq-dropdown-menu, .mg-dropdown-menu, etc.         ── */
-html:not(.dark) [class*="-dd-menu"],
-html:not(.dark) [class*="-dropdown-menu"]         { background: var(--kt-modal) !important; border-color: rgba(var(--kt-accent-rgb),0.45) !important; box-shadow: 0 6px 24px rgba(0,0,0,0.18) !important; }
-html:not(.dark) [class*="-dd-option"],
-html:not(.dark) [class*="-dropdown-item"]         { color: rgba(0, 0, 0, 0.65) !important; border-color: rgba(0, 0, 0, 0.07) !important; background: transparent !important; }
-html:not(.dark) [class*="-dd-option"]:hover,
-html:not(.dark) [class*="-dropdown-item"]:hover   { background: rgba(var(--kt-accent-rgb),0.10) !important; color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) [class*="-dd-option-active"],
-html:not(.dark) [class*="-dropdown-item-active"]  { color: var(--kt-accent) !important; background: var(--kt-accent-sel) !important; }
-
-/* ── Systemic: dropdown trigger buttons (*-dropdown-trigger) ─────────────────
-   Covers .sq-dropdown-trigger, .mg-dropdown-trigger, etc.
-   Note: also caught by *-btn but these have non-standard background #0f0f11. ── */
-html:not(.dark) [class*="-dropdown-trigger"] {
-  background: #f2f2f2 !important;
-  border-color: rgba(0, 0, 0, 0.18) !important;
-  color: rgba(0, 0, 0, 0.75) !important;
-}
-html:not(.dark) [class*="-dropdown-trigger"]:hover,
-html:not(.dark) [class*="-dropdown"]:focus-within [class*="-dropdown-trigger"] {
-  border-color: rgba(var(--kt-accent-rgb),0.50) !important;
 }
 
 /* ── Systemic: sublabels and labels (*-sublabel, *-label) above form fields ──
@@ -236,12 +147,6 @@ html:not(.dark) [class*="-panel-title"] { color: rgba(0, 0, 0, 0.55) !important;
 html:not(.dark) [class*="-panel-header"] {
   background: rgba(0, 0, 0, 0.04) !important;
   border-bottom-color: rgba(0, 0, 0, 0.10) !important;
-}
-
-/* stepper container rows (e.g. rsa-input-row) that aren't named *-stepper */
-html:not(.dark) [class*="-input-row"] {
-  background: #f2f2f2 !important;
-  border-color: rgba(0, 0, 0, 0.18) !important;
 }
 
 /* ── Systemic: tool panel containers (*-panel) ───────────────────────────────
@@ -270,65 +175,7 @@ html:not(.dark) [class*="-output"]:not(.cron-output):not([class*="-text"]):not([
   border-color: rgba(0, 0, 0, 0.18) !important;
 }
 
-/* ── Systemic: stepper containers (*-stepper) ────────────────────────────────
-   Covers .sq-stepper, .yv-stepper, .xf-stepper, .sp-stepper, etc.        ── */
-html:not(.dark) [class*="-stepper"] {
-  background: #f2f2f2 !important;
-  border-color: rgba(0, 0, 0, 0.18) !important;
-}
 html:not(.dark) [class*="-step-val"] { color: var(--kt-accent) !important; }
-
-/* ── Dark mode: tool inputs, textareas, dropdowns → the theme's field fill
-   (--kt-input from the style store on colored themes, #1a1a1a on Dark) ─────
-   Uses class-based selectors (not bare input/textarea) so NaiveUI components
-   are unaffected. Specificity [0,2,1] beats scoped [data-v-xxx].class.      ── */
-/* Solid backgrounds: rgba(0,0,0,0.35) on the grain texture created visible stripe
-   artifacts. These values are the opaque equivalent on #2b2b2b (n-layout dark bg). */
-html.dark [class*="-input"]:not(.c-input-text):not([class*="-input-text"]):not([class*="-input-row"]):not([class*="-input-box"]):not([class*="-input-error"]):not([class*="-input-area"]):not([class*="-input-card"]):not([class*="-input-panel"]):not([class*="-input-label"]):not([class*="-input-wrap"]) {
-  background: var(--kt-input, #1a1a1a) !important;
-}
-html.dark [class*="-textarea"] {
-  background: var(--kt-input, #1a1a1a) !important;
-}
-html.dark [class*="-dropdown-trigger"] {
-  background: var(--kt-input, #1a1a1a) !important;
-}
-html.dark [class*="-dropdown-menu"] {
-  background: var(--kt-modal, #111111) !important;
-}
-html.dark [class*="-stepper"] {
-  background: var(--kt-input, #1a1a1a) !important;
-}
-
-/* ── Black theme: the #1a1a1a field tone (tuned for Dark's lighter surfaces)
-   barely shows on Black's #202020 cards: drop fields to near-black.
-   Dropdown menus keep the theme's menu tone from the html.dark rule.
-   Same specificity as the html.dark rules; later in the file wins. ── */
-html[data-kt-theme='black'] [class*="-input"]:not(.c-input-text):not([class*="-input-text"]):not([class*="-input-row"]):not([class*="-input-box"]):not([class*="-input-error"]):not([class*="-input-area"]):not([class*="-input-card"]):not([class*="-input-panel"]):not([class*="-input-label"]):not([class*="-input-wrap"]) {
-  background: #0e0e0e !important;
-}
-html[data-kt-theme='black'] [class*="-textarea"] {
-  background: #0e0e0e !important;
-}
-html[data-kt-theme='black'] [class*="-dropdown-trigger"] {
-  background: #0e0e0e !important;
-}
-html[data-kt-theme='black'] [class*="-stepper"] {
-  background: #0e0e0e !important;
-}
-
-/* Every floating menu carries the family grain on top of its tone above and
-   the neutral menu border (never the accent). Local attachment keeps the
-   grain under the items when the menu scrolls. The [class] bump gives
-   (0,3,1) over the tone rules' background shorthand. */
-html[data-kt-theme] [class*="-dropdown-menu"][class],
-html[data-kt-theme] [class*="-dd-menu"][class] {
-  border-color: var(--kt-menu-border, #404040) !important;
-  background-image: var(--kt-grain-img, url('/grain-a17.png')) !important;
-  background-repeat: repeat !important;
-  background-size: 256px 256px !important;
-  background-attachment: local !important;
-}
 
 /* ── Systemic: any [prefix]-terminal container → light bg in light mode ──────
    Attribute-selector approach catches .ehp-terminal, .whois-terminal, and any
@@ -381,13 +228,13 @@ html:not(.dark) [class*="-terminal-sub"]    { color: rgba(0, 0, 0, 0.45) !import
   background: rgba(var(--kt-accent-rgb), 0.6) !important;
 }
 
-/* Landing feature-card recipe: grained panel, 1px pane border, 6px radius;
+/* Landing feature-card recipe: grained panel, 1px pane border, the site's one corner;
    on hover the whole border turns accent and the card lifts with a shadow */
 .kt-terminal {
   background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   position: relative;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
@@ -635,7 +482,7 @@ html [class*="-category-header"][class] {
   max-width: min(420px, calc(100vw - 8PX));
   padding: 4px 10px;
   border: 1px solid var(--kt-menu-border, var(--kt-chrome-border, #1f1f1f));
-  border-radius: 2PX;
+  border-radius: var(--kt-corner);
   background: var(--kt-modal, #141414);
   color: rgba(255, 255, 255, 0.9);
   font-family: var(--kt-font-killer);

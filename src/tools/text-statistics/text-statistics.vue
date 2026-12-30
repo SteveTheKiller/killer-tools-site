@@ -17,7 +17,7 @@ const byteSize = computed(() => formatBytes(stats.value.byteSize));
   <div class="ts-wrap">
     <textarea
       v-model="text"
-      class="ts-input"
+      class="ts-input kt-field"
       :placeholder="t('tools.text-statistics.ui.textPlaceholder')"
       rows="8"
       spellcheck="false"
@@ -59,21 +59,15 @@ const byteSize = computed(() => formatBytes(stats.value.byteSize));
 .ts-input {
   width: 100%;
   box-sizing: border-box;
-  background: #121212;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 6px;
   padding: 12px 14px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.75);
-  outline: none;
   resize: vertical;
   line-height: 1.6;
-  transition: border-color 0.15s;
 }
 
-.ts-input:focus { border-color: rgba(var(--kt-accent-rgb), 0.5); }
-.ts-input::placeholder { color: rgba(255, 255, 255, 0.2); }
+.ts-input::placeholder { color: rgba(255, 255, 255, 0.45); }
 
 /* Stats bar */
 .ts-stats {
@@ -81,7 +75,7 @@ const byteSize = computed(() => formatBytes(stats.value.byteSize));
   align-items: center;
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 6px;
+  border-radius: var(--kt-corner);
   padding: 16px 0;
 }
 
@@ -121,11 +115,8 @@ const byteSize = computed(() => formatBytes(stats.value.byteSize));
 
 /* ── Light mode ── */
 html:not(.dark) .ts-input {
-  background: #f5f5f5;
-  border-color: rgba(0, 0, 0, 0.15);
   color: rgba(0, 0, 0, 0.80);
 }
-html:not(.dark) .ts-input:focus       { border-color: rgba(var(--kt-accent-rgb), 0.50); }
 html:not(.dark) .ts-input::placeholder { color: rgba(0, 0, 0, 0.30); }
 
 html:not(.dark) .ts-stats {

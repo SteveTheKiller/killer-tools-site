@@ -86,7 +86,7 @@ const details = computed(() => [
             <span class="kt-terminal-bar-title">{{ t('tools.otpCodeGeneratorAndValidator.ui.secretLabel') }}</span>
           </div>
           <div class="otp-input-area">
-            <div class="otp-input-row">
+            <div class="otp-input-row kt-field">
               <input
                 v-model="secret"
                 class="otp-input"
@@ -94,7 +94,7 @@ const details = computed(() => [
                 autocomplete="off"
                 :placeholder="t('tools.otpCodeGeneratorAndValidator.ui.secretPlaceholder')"
               >
-              <button class="otp-refresh-btn kt-cut kt-cut-bare kt-cut-icon" :title="t('tools.otpCodeGeneratorAndValidator.ui.generateNewSecret')" :aria-label="t('tools.otpCodeGeneratorAndValidator.ui.generateNewSecret')" @click="refreshSecret">
+              <button class="otp-refresh-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside" :title="t('tools.otpCodeGeneratorAndValidator.ui.generateNewSecret')" :aria-label="t('tools.otpCodeGeneratorAndValidator.ui.generateNewSecret')" @click="refreshSecret">
                 <icon-mdi-refresh />
               </button>
             </div>
@@ -219,7 +219,7 @@ const details = computed(() => [
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
@@ -229,7 +229,7 @@ const details = computed(() => [
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 12px 12px 10px;
+  padding: 6px 4px 4px;
   border-bottom: 1px solid var(--kt-term-bar-border);
 }
 
@@ -243,19 +243,17 @@ const details = computed(() => [
   display: flex;
   align-items: center;
   gap: 6px;
+  padding: 5px 7px;
 }
 
 .otp-input {
   flex: 1;
-  background: transparent !important;
-  border: none;
-  outline: none;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.6;
   min-width: 0;
-  &::placeholder { color: rgba(255, 255, 255, 0.2); }
+  &::placeholder { color: rgba(255, 255, 255, 0.45); }
 }
 
 .otp-refresh-btn {
@@ -396,7 +394,7 @@ const details = computed(() => [
   background: #0a0a0a;
   /* Family card frame: chrome-gray at rest, full accent border on hover */
   border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 12px;
+  border-radius: var(--kt-corner);
   position: relative;
   overflow: hidden;
   padding: 18px;

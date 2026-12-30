@@ -19,7 +19,7 @@ const GROUPS = 6;
 
 for (const theme of ['dark', 'light']) {
   for (let group = 0; group < GROUPS; group++) {
-    test(`every button is one clean piece of paper in ${theme}, part ${group + 1} of ${GROUPS}`, async ({ page }) => {
+    test(`every button and field is one clean piece of paper in ${theme}, part ${group + 1} of ${GROUPS}`, async ({ page }) => {
       test.setTimeout(240_000);
       expect(PATHS.length).toBeGreaterThan(70);
       await page.addInitScript(theme => localStorage.setItem('kt-theme', theme), theme);
@@ -57,6 +57,19 @@ for (const theme of ['dark', 'light']) {
                 }
                 break;
               }
+            }
+          }
+          // A field in a field, a box behind the text in one, and corners rounder than the site's
+          for (const inner of document.querySelectorAll<HTMLElement>('.n-layout.content .kt-field :is(input, textarea, .kt-field)')) {
+            const style = getComputedStyle(inner);
+            if (inner.offsetWidth && (inner.matches('.kt-field') || style.backgroundColor !== 'rgba(0, 0, 0, 0)' || style.borderTopWidth !== '0px')) {
+              found.push(`${path} .${inner.className.split(' ')[0]}: a box inside a field`);
+            }
+          }
+          for (const box of document.querySelectorAll<HTMLElement>('.n-layout.content :not(svg *)')) {
+            const corner = getComputedStyle(box).borderTopLeftRadius;
+            if (box.offsetWidth && !corner.includes('%') && Number.parseFloat(corner) > 2 && !box.matches('[class*="n-color-picker"], [class*="n-scrollbar"]')) {
+              found.push(`${path} .${box.className.toString().split(' ')[0]}: corner of ${corner}`);
             }
           }
           return [...new Set(found)];

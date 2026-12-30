@@ -67,7 +67,7 @@ update('kelvin');
         <span class="tc-label">{{ title }}</span>
         <input
           v-model.number="units[key].ref"
-          class="tc-input"
+          class="tc-input kt-field"
           type="number"
           spellcheck="false"
           @input="update(key as TemperatureScale)"
@@ -91,7 +91,7 @@ update('kelvin');
   background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
   border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: 8px;
+  border-radius: var(--kt-corner);
   overflow: hidden;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
@@ -128,12 +128,7 @@ update('kelvin');
 }
 
 .tc-input {
-  background: transparent !important;
-  border: none;
-  border-left: 1px solid rgba(var(--kt-accent-rgb), 0.08);
-  border-right: 1px solid rgba(var(--kt-accent-rgb), 0.08);
-  outline: none;
-  padding: 9px 12px;
+  padding: 8px 12px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.9rem;
   color: var(--kt-accent);

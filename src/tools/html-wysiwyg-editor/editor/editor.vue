@@ -66,7 +66,7 @@ tryOnBeforeUnmount(() => {
   code {
     background-color: v-bind('themeVars.codeColor');
     padding: 2px 4px;
-    border-radius: 5px;
+    border-radius: var(--kt-corner);
     font-size: 85%;
   }
 
@@ -74,7 +74,7 @@ tryOnBeforeUnmount(() => {
     background: v-bind('themeVars.codeColor');
     font-family: monospace;
     padding: 0.75rem 1rem;
-    border-radius: 0.5rem;
+    border-radius: var(--kt-corner);
 
     code {
       color: inherit;

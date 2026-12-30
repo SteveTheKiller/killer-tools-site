@@ -42,7 +42,7 @@ const compareMatch = computed(() => {
           <span class="bc-label">{{ t('tools.bcrypt.ui.stringLabel') }}</span>
           <input
             v-model="input"
-            class="bc-input"
+            class="bc-input kt-field"
             :placeholder="t('tools.bcrypt.ui.stringPlaceholder')"
             type="text"
           >
@@ -53,12 +53,12 @@ const compareMatch = computed(() => {
 
         <div class="bc-field">
           <span class="bc-label">{{ t('tools.bcrypt.ui.saltRoundsLabel') }}</span>
-          <div class="bc-salt-row">
-            <button class="bc-salt-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="saltCount <= minRounds" @click="saltCount--">
+          <div class="bc-salt-row kt-field">
+            <button class="bc-salt-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside" :disabled="saltCount <= minRounds" @click="saltCount--">
               −
             </button>
             <span class="bc-salt-val">{{ saltCount }}</span>
-            <button class="bc-salt-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="saltCount >= maxRounds" @click="saltCount++">
+            <button class="bc-salt-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside" :disabled="saltCount >= maxRounds" @click="saltCount++">
               +
             </button>
           </div>
@@ -66,7 +66,7 @@ const compareMatch = computed(() => {
 
         <div class="bc-output-wrap">
           <span class="bc-section-label">{{ t('tools.bcrypt.ui.outputLabel') }}</span>
-          <div class="bc-output">
+          <div class="bc-output kt-out">
             <span class="bc-hash-text">{{ hashed }}</span>
           </div>
         </div>
@@ -91,7 +91,7 @@ const compareMatch = computed(() => {
           <span class="bc-label">{{ t('tools.bcrypt.ui.stringLabel') }}</span>
           <input
             v-model="compareString"
-            class="bc-input"
+            class="bc-input kt-field"
             :placeholder="t('tools.bcrypt.ui.compareStringPlaceholder')"
             type="text"
           >
@@ -104,7 +104,7 @@ const compareMatch = computed(() => {
           <span class="bc-label">{{ t('tools.bcrypt.ui.hashLabel') }}</span>
           <input
             v-model="compareHash"
-            class="bc-input"
+            class="bc-input kt-field"
             :placeholder="t('tools.bcrypt.ui.compareHashPlaceholder')"
             type="text"
           >
@@ -179,32 +179,24 @@ const compareMatch = computed(() => {
 /* ── Text input ── */
 .bc-input {
   width: 100%;
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: 5px;
   padding: 6px 10px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.8rem;
   color: #fff;
-  outline: none;
   box-sizing: border-box;
-  transition: border-color 0.15s;
 }
 
 .bc-input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
-}
-
-.bc-input:focus {
-  border-color: rgba(var(--kt-accent-rgb), 0.6);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Salt stepper ── */
 .bc-salt-row {
   display: flex;
+  justify-self: start;
   align-items: center;
   gap: 10px;
+  padding: 2px;
 }
 
 .bc-salt-btn {
@@ -241,10 +233,6 @@ const compareMatch = computed(() => {
 }
 
 .bc-output {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.15);
-  border-radius: 5px;
   padding: 8px 12px;
   min-height: 40px;
   display: flex;

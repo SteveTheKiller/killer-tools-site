@@ -70,7 +70,7 @@ const sections = computed(() => {
       <div class="ua-input-area">
         <textarea
           v-model="ua"
-          class="ua-input"
+          class="ua-input kt-field"
           :placeholder="t('tools.user-agent-parser.ui.placeholder')"
           rows="2"
           spellcheck="false"
@@ -138,17 +138,14 @@ const sections = computed(() => {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
+/* The area's and the field's paddings and the field's line add up to 10px 12px around the text */
 .ua-input-area {
-  padding: 10px 12px;
+  padding: 4px 6px;
 }
 
 .ua-input {
   width: 100%;
-  background: transparent !important;
-  border: none;
-  outline: none;
-  box-shadow: none;
-  padding: 0;
+  padding: 5px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.85);
@@ -158,7 +155,7 @@ const sections = computed(() => {
 }
 
 .ua-input::placeholder {
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Section card grid ── */
