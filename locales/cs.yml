@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "Porovnání záznamů DNS"
-        name: "Název"
-        placeholder: "např. www.killertools.net"
         type: "Typ záznamu"
-        compare: "Porovnat"
         comparing: "Porovnávám..."
-        invalid: "Zadejte název, například www.example.com."
         agree: "Oba servery DNS dávají stejnou odpověď."
         differ: "Odpovědi se liší. Nedávná změna může trvat, dokud nevyprší doba platnosti (TTL)."
         oneAnswered: "Odpověděl jen jeden server DNS, takže není co porovnávat."

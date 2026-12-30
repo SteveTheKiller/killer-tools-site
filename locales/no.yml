@@ -1358,12 +1358,8 @@ tools:
     ui:
       dns:
         title: "Sammenlign DNS-poster"
-        name: "Navn"
-        placeholder: "f.eks. www.killertools.net"
         type: "Posttype"
-        compare: "Sammenlign"
         comparing: "Sammenligner..."
-        invalid: "Skriv inn et navn som www.example.com."
         agree: "Begge DNS-serverne gir samme svar."
         differ: "Svarene er forskjellige. En ny endring kan ta tid til levetiden (TTL) er utløpt."
         oneAnswered: "Bare én DNS-server svarte, så det er ingenting å sammenligne."

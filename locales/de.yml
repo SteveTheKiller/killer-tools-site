@@ -1190,12 +1190,8 @@ tools:
     ui:
       dns:
         title: "DNS-Eintrag vergleichen"
-        name: "Name"
-        placeholder: "z. B. www.killertools.net"
         type: "Eintragstyp"
-        compare: "Vergleichen"
         comparing: "Vergleiche..."
-        invalid: "Gib einen Namen wie www.example.com ein."
         agree: "Beide Resolver geben dieselbe Antwort."
         differ: "Die Antworten unterscheiden sich. Eine neue Änderung kann dauern, bis die Gültigkeitsdauer (TTL) abgelaufen ist."
         oneAnswered: "Nur ein Resolver hat geantwortet, also gibt es nichts zu vergleichen."

@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "Primerjava zapisov DNS"
-        name: "Ime"
-        placeholder: "npr. www.killertools.net"
         type: "Vrsta zapisa"
-        compare: "Primerjaj"
         comparing: "Primerjam..."
-        invalid: "Vnesite ime, na primer www.example.com."
         agree: "Oba strežnika DNS dajeta enak odgovor."
         differ: "Odgovora se razlikujeta. Nedavna sprememba lahko traja, dokler ne poteče čas veljavnosti (TTL)."
         oneAnswered: "Odgovoril je le en strežnik DNS, zato ni česa primerjati."

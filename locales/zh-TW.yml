@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "DNS 記錄比較"
-        name: "名稱"
-        placeholder: "例如 www.killertools.net"
         type: "記錄類型"
-        compare: "比較"
         comparing: "正在比較..."
-        invalid: "請輸入類似 www.example.com 的名稱。"
         agree: "兩個解析器給出相同的結果。"
         differ: "結果不同。最近的變更可能要等到存留時間（TTL）結束才會生效。"
         oneAnswered: "只有一個解析器回應，因此無法比較。"

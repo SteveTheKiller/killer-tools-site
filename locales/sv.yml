@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "Jämför DNS-poster"
-        name: "Namn"
-        placeholder: "t.ex. www.killertools.net"
         type: "Posttyp"
-        compare: "Jämför"
         comparing: "Jämför..."
-        invalid: "Ange ett namn som www.example.com."
         agree: "Båda DNS-servrarna ger samma svar."
         differ: "Svaren skiljer sig åt. En ny ändring kan dröja tills livslängden (TTL) har gått ut."
         oneAnswered: "Bara en DNS-server svarade, så det finns inget att jämföra."

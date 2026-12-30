@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "DNSレコードの比較"
-        name: "名前"
-        placeholder: "例: www.killertools.net"
         type: "レコードの種類"
-        compare: "比較"
         comparing: "比較中..."
-        invalid: "www.example.com のような名前を入力してください。"
         agree: "両方のリゾルバーの回答は同じです。"
         differ: "回答が異なります。最近の変更は、有効期間（TTL）が切れるまで反映に時間がかかることがあります。"
         oneAnswered: "回答したリゾルバーが1つだけなので、比較できません。"

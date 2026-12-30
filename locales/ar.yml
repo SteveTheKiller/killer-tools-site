@@ -1351,12 +1351,8 @@ tools:
     ui:
       dns:
         title: "مقارنة سجلات DNS"
-        name: "الاسم"
-        placeholder: "مثال: www.killertools.net"
         type: "نوع السجل"
-        compare: "قارن"
         comparing: "جارٍ المقارنة..."
-        invalid: "أدخل اسمًا مثل www.example.com."
         agree: "يعطي كلا الخادمين الإجابة نفسها."
         differ: "الإجابات مختلفة. قد يستغرق التغيير الحديث حتى انتهاء مدة البقاء (TTL)."
         oneAnswered: "أجاب خادم DNS واحد فقط، لذا لا يوجد ما يُقارن."

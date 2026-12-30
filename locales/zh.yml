@@ -1632,12 +1632,8 @@ tools:
     ui:
       dns:
         title: "DNS 记录比较"
-        name: "名称"
-        placeholder: "例如 www.killertools.net"
         type: "记录类型"
-        compare: "比较"
         comparing: "正在比较..."
-        invalid: "请输入类似 www.example.com 的名称。"
         agree: "两个解析器给出相同的结果。"
         differ: "结果不同。最近的更改可能要等到生存时间（TTL）结束才会生效。"
         oneAnswered: "只有一个解析器作出回答，因此无法比较。"

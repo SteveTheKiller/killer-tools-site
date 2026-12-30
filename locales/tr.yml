@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "DNS kaydı karşılaştırma"
-        name: "Ad"
-        placeholder: "ör. www.killertools.net"
         type: "Kayıt türü"
-        compare: "Karşılaştır"
         comparing: "Karşılaştırılıyor..."
-        invalid: "www.example.com gibi bir ad girin."
         agree: "İki çözümleyici de aynı yanıtı veriyor."
         differ: "Yanıtlar farklı. Yeni bir değişiklik, yaşam süresi (TTL) dolana kadar sürebilir."
         oneAnswered: "Yalnızca bir çözümleyici yanıt verdi, bu yüzden karşılaştırılacak bir şey yok."

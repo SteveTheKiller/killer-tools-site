@@ -965,12 +965,8 @@ tools:
     ui:
       dns:
         title: "Comparação de registros DNS"
-        name: "Nome"
-        placeholder: "ex.: www.killertools.net"
         type: "Tipo de registro"
-        compare: "Comparar"
         comparing: "Comparando..."
-        invalid: "Digite um nome como www.example.com."
         agree: "Os dois resolvedores dão a mesma resposta."
         differ: "As respostas são diferentes. Uma mudança recente pode levar até o tempo de vida (TTL) acabar."
         oneAnswered: "Só um resolvedor respondeu, então não há o que comparar."

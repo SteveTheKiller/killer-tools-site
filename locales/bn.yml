@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "DNS রেকর্ডের তুলনা"
-        name: "নাম"
-        placeholder: "যেমন www.killertools.net"
         type: "রেকর্ডের ধরন"
-        compare: "তুলনা করুন"
         comparing: "তুলনা করা হচ্ছে..."
-        invalid: "www.example.com-এর মতো একটি নাম লিখুন।"
         agree: "দুটি DNS সার্ভারই একই উত্তর দেয়।"
         differ: "উত্তরগুলো আলাদা। সাম্প্রতিক পরিবর্তনে মেয়াদ (TTL) শেষ হওয়া পর্যন্ত সময় লাগতে পারে।"
         oneAnswered: "মাত্র একটি DNS সার্ভার উত্তর দিয়েছে, তাই তুলনা করার কিছু নেই।"

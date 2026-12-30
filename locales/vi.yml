@@ -1354,12 +1354,8 @@ tools:
     ui:
       dns:
         title: "So sánh bản ghi DNS"
-        name: "Tên"
-        placeholder: "ví dụ: www.killertools.net"
         type: "Loại bản ghi"
-        compare: "So sánh"
         comparing: "Đang so sánh..."
-        invalid: "Nhập một tên như www.example.com."
         agree: "Cả hai máy chủ phân giải đều cho cùng một câu trả lời."
         differ: "Các câu trả lời khác nhau. Một thay đổi gần đây có thể mất thời gian cho đến khi hết thời gian tồn tại (TTL)."
         oneAnswered: "Chỉ một máy chủ phân giải trả lời nên không có gì để so sánh."

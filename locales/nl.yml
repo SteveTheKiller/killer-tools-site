@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: DNS-records vergelijken
-        name: Naam
-        placeholder: bijv. www.killertools.net
         type: Recordtype
-        compare: Vergelijken
         comparing: Vergelijken...
-        invalid: Voer een naam in, zoals www.example.com.
         agree: Beide resolvers geven hetzelfde antwoord.
         differ: De antwoorden verschillen. Een recente wijziging kan tot het verlopen van de time to live duren.
         oneAnswered: Slechts één resolver heeft geantwoord, dus er valt niets te vergelijken.

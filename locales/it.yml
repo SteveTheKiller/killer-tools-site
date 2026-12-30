@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "Confronto di record DNS"
-        name: "Nome"
-        placeholder: "es. www.killertools.net"
         type: "Tipo di record"
-        compare: "Confronta"
         comparing: "Confronto..."
-        invalid: "Inserisci un nome come www.example.com."
         agree: "I due resolver danno la stessa risposta."
         differ: "Le risposte sono diverse. Una modifica recente può richiedere fino alla scadenza del tempo di vita (TTL)."
         oneAnswered: "Ha risposto un solo resolver, quindi non c'è nulla da confrontare."

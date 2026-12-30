@@ -5,7 +5,7 @@ import DnsComparison from './dns-comparison.vue';
 const { t } = useI18n();
 
 const domain = ref('');
-const dnsComparison = ref<InstanceType<typeof DnsComparison> | null>(null);
+const searched = ref<{ typed: string } | null>(null);
 const loading = ref(false);
 
 // ---- Helpers ----
@@ -96,7 +96,8 @@ function getContact(entities: any[], role: string): Contact | null {
   const name = vcardGet(entity.vcardArray, 'fn');
   const org = vcardGet(entity.vcardArray, 'org');
   const email = vcardGet(entity.vcardArray, 'email');
-  const phone = vcardGet(entity.vcardArray, 'tel');
+  // Registries give it as text or as a tel: address.
+  const phone = vcardGet(entity.vcardArray, 'tel').replace(/^tel:/i, '');
   if (!name && !org && !email && !phone) {
     return null;
   }
@@ -461,7 +462,7 @@ async function runLookup() {
     dmarc: { status: 'loading', value: [] },
   };
 
-  void dnsComparison.value?.show(domain.value);
+  searched.value = { typed: domain.value };
   await Promise.allSettled([runWhois(d), runEmailChecks(d)]);
   loading.value = false;
 }
@@ -488,8 +489,6 @@ async function runLookup() {
         {{ loading ? t('tools.domain-lookup.ui.searching') : t('tools.domain-lookup.ui.search') }}
       </button>
     </div>
-
-    <DnsComparison ref="dnsComparison" />
 
     <!-- Alerts -->
     <div v-if="whoisError" class="kt-alert kt-alert-error" style="margin-bottom: 16px;">
@@ -533,9 +532,10 @@ async function runLookup() {
     </template>
 
     <!-- ============================================================= -->
-    <!-- Two-column results: WHOIS left, Email DNS right                -->
+    <!-- Two-column results: WHOIS left, Email DNS right, then the DNS comparison -->
     <!-- ============================================================= -->
-    <div v-if="!loading && (whoisResult || emailChecked)" class="grid grid-cols-1 gap-12px lg:grid-cols-2">
+    <!-- Hidden while it loads instead of left out, so the comparison starts together with the rest -->
+    <div v-if="searched" v-show="!loading" class="dl-results grid grid-cols-1 gap-12px lg:grid-cols-2">
       <!-- LEFT: WHOIS -->
       <div v-if="whoisResult" class="grid grid-cols-1 gap-12px" style="align-content: start;">
         <!-- Registration -->
@@ -563,7 +563,7 @@ async function runLookup() {
           </div>
           <div class="whois-body-text">
             <template v-if="dnssec.signed">
-              {{ t('tools.domain-lookup.ui.delegationSigned') }}<span v-if="dnssec.dsCount"> {{ dnssec.dsCount !== 1 ? t('tools.domain-lookup.ui.dsRecords', { count: dnssec.dsCount }) : t('tools.domain-lookup.ui.dsRecord', { count: dnssec.dsCount }) }}</span><span v-if="dnssec.keyCount"> {{ dnssec.keyCount !== 1 ? t('tools.domain-lookup.ui.keyRecords', { count: dnssec.keyCount }) : t('tools.domain-lookup.ui.keyRecord', { count: dnssec.keyCount }) }}</span>
+              {{ t('tools.domain-lookup.ui.delegationSigned') }}<span v-if="dnssec.dsCount" class="dl-next-sentence">{{ dnssec.dsCount !== 1 ? t('tools.domain-lookup.ui.dsRecords', { count: dnssec.dsCount }) : t('tools.domain-lookup.ui.dsRecord', { count: dnssec.dsCount }) }}</span><span v-if="dnssec.keyCount" class="dl-next-sentence">{{ dnssec.keyCount !== 1 ? t('tools.domain-lookup.ui.keyRecords', { count: dnssec.keyCount }) : t('tools.domain-lookup.ui.keyRecord', { count: dnssec.keyCount }) }}</span>
             </template>
             <template v-else>
               {{ t('tools.domain-lookup.ui.dnssecUnsigned') }}
@@ -645,7 +645,7 @@ async function runLookup() {
       </div>
 
       <!-- RIGHT: Email DNS -->
-      <div v-if="emailChecked || loading" class="grid grid-cols-1 gap-12px" style="align-content: start;">
+      <div v-if="emailChecked" class="dl-email grid grid-cols-1 gap-12px" style="align-content: start;">
         <!-- Nameservers -->
         <div v-if="whoisResult?.nameservers?.length" class="whois-terminal">
           <div class="whois-terminal-bar">
@@ -770,11 +770,33 @@ async function runLookup() {
           </div>
         </div>
       </div>
+
+      <DnsComparison :search="searched" :class="{ 'dl-under-whois': whoisResult }" />
     </div>
   </div>
 </template>
 
 <style scoped>
+/* The comparison comes last. With two columns it takes the room under WHOIS, beside the longer mail records. */
+@media (min-width: 870px) {
+  .dl-results {
+    grid-template-rows: auto 1fr;
+  }
+
+  .dl-email {
+    grid-row: 1 / span 2;
+  }
+
+  .dl-under-whois {
+    grid-area: 2 / 1;
+  }
+}
+
+/* Vue drops a space at the start of a span */
+.dl-next-sentence {
+  margin-inline-start: 1ch;
+}
+
 .dl-lookup-btn {
   display: inline-flex;
   align-items: center;

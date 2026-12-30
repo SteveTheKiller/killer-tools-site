@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "Perbandingan catatan DNS"
-        name: "Nama"
-        placeholder: "mis. www.killertools.net"
         type: "Jenis catatan"
-        compare: "Bandingkan"
         comparing: "Membandingkan..."
-        invalid: "Masukkan nama seperti www.example.com."
         agree: "Kedua resolver memberi jawaban yang sama."
         differ: "Jawabannya berbeda. Perubahan baru bisa memakan waktu sampai masa berlaku (TTL) habis."
         oneAnswered: "Hanya satu resolver yang menjawab, jadi tidak ada yang bisa dibandingkan."

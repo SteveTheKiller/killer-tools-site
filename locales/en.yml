@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "DNS record comparison"
-        name: "Name"
-        placeholder: "e.g. www.killertools.net"
         type: "Record type"
-        compare: "Compare"
         comparing: "Comparing..."
-        invalid: "Enter a name such as www.example.com."
         agree: "Both resolvers give the same answer."
         differ: "The answers differ. A recent change can take until the time to live runs out."
         oneAnswered: "Only one resolver answered, so there is nothing to compare."

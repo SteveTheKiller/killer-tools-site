@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "DNS ریکارڈز کا موازنہ"
-        name: "نام"
-        placeholder: "مثلاً www.killertools.net"
         type: "ریکارڈ کی قسم"
-        compare: "موازنہ کریں"
         comparing: "موازنہ ہو رہا ہے..."
-        invalid: "www.example.com جیسا نام درج کریں۔"
         agree: "دونوں DNS سرور ایک ہی جواب دیتے ہیں۔"
         differ: "جوابات مختلف ہیں۔ حالیہ تبدیلی میں میعاد (TTL) ختم ہونے تک وقت لگ سکتا ہے۔"
         oneAnswered: "صرف ایک DNS سرور نے جواب دیا، اس لیے موازنے کے لیے کچھ نہیں۔"

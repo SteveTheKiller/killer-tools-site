@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "DNS-rekordok összehasonlítása"
-        name: "Név"
-        placeholder: "pl. www.killertools.net"
         type: "Rekordtípus"
-        compare: "Összehasonlítás"
         comparing: "Összehasonlítás..."
-        invalid: "Adjon meg egy nevet, például www.example.com."
         agree: "Mindkét DNS-kiszolgáló ugyanazt válaszolja."
         differ: "A válaszok eltérnek. Egy friss módosítás az élettartam (TTL) lejártáig is eltarthat."
         oneAnswered: "Csak egy DNS-kiszolgáló válaszolt, ezért nincs mit összehasonlítani."

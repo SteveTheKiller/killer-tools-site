@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: เปรียบเทียบระเบียน DNS
-        name: ชื่อ
-        placeholder: เช่น www.killertools.net
         type: ประเภทระเบียน
-        compare: เปรียบเทียบ
         comparing: กำลังเปรียบเทียบ...
-        invalid: ป้อนชื่ออย่างเช่น www.example.com
         agree: ตัวแปลงชื่อทั้งสองให้คำตอบตรงกัน
         differ: คำตอบไม่ตรงกัน การเปลี่ยนแปลงล่าสุดอาจต้องรอจนกว่าค่า time to live จะหมด
         oneAnswered: มีตัวแปลงชื่อตอบกลับเพียงตัวเดียว จึงไม่มีอะไรให้เปรียบเทียบ

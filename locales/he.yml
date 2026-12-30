@@ -1350,12 +1350,8 @@ tools:
     ui:
       dns:
         title: "השוואת רשומות DNS"
-        name: "שם"
-        placeholder: "למשל www.killertools.net"
         type: "סוג הרשומה"
-        compare: "השווה"
         comparing: "משווה..."
-        invalid: "הזינו שם כמו www.example.com."
         agree: "שני שרתי ה-DNS נותנים אותה תשובה."
         differ: "התשובות שונות. שינוי חדש יכול להימשך עד שזמן החיים (TTL) יסתיים."
         oneAnswered: "רק שרת DNS אחד ענה, ולכן אין מה להשוות."

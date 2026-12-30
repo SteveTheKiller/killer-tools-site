@@ -441,12 +441,8 @@ tools:
     ui:
       dns:
         title: "Comparaison d'enregistrements DNS"
-        name: "Nom"
-        placeholder: "p. ex. www.killertools.net"
         type: "Type d'enregistrement"
-        compare: "Comparer"
         comparing: "Comparaison..."
-        invalid: "Saisissez un nom comme www.example.com."
         agree: "Les deux résolveurs donnent la même réponse."
         differ: "Les réponses diffèrent. Un changement récent peut prendre jusqu'à la fin de la durée de vie (TTL)."
         oneAnswered: "Un seul résolveur a répondu, il n'y a donc rien à comparer."
