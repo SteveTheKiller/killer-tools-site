@@ -21,8 +21,8 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
 </script>
 
 <template>
-  <router-link :to="tool.path" class="tc-link decoration-none outline-none">
-    <div class="kt-terminal tc-card">
+  <router-link :to="tool.path" class="tc-link kt-cut-card">
+    <div class="kt-terminal tc-card kt-cut-face">
       <div class="kt-terminal-bar tc-bar">
         <div class="tc-bar-left">
           <template v-if="brand">
@@ -54,17 +54,14 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
 
 <style scoped>
 .tc-link {
-  display: block;
   height: 100%;
 }
 
-/* Card surface comes from the global kt-terminal skin (panel + grain + accent
-   top edge) - same recipe as the killer-scripts cards */
+/* The surface comes from the global kt-terminal skin (panel and grain), the shape from kt-cut-paper.css */
 .tc-card {
   height: 100%;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s;
 }
 
 .tc-bar {
@@ -134,6 +131,9 @@ html:not(.dark) .tc-wm-light {
   color: var(--kt-heading, var(--kt-accent));
   letter-spacing: 0.5px;
   line-height: 1.25;
+  /* A long word such as "encoder/decoder" breaks in a narrow card instead of running out of it */
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-family: var(--kt-font-card-title);
   text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
 }
@@ -168,5 +168,17 @@ html:not(.dark) .tc-title {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+/* The card is lighter under the pointer, so its words are too */
+@media (hover: hover) {
+  html.dark .tc-link:hover .tc-desc {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  html.dark .tc-link:hover .tc-title,
+  html.dark .tc-link:hover .tc-icon {
+    color: #fff;
+  }
 }
 </style>

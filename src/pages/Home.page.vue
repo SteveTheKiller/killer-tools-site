@@ -59,6 +59,11 @@ function onUpdateFavoriteTools() {
 // ── Sort ──────────────────────────────────────────────────────────────────
 type SortMode = 'popular' | 'az' | 'za';
 const sortMode = ref<SortMode>('popular');
+const sortOrders = computed<{ mode: SortMode, name: string }[]>(() => [
+  { mode: 'popular', name: t('pages.home.sortPopular') },
+  { mode: 'az', name: t('pages.home.sortAZ') },
+  { mode: 'za', name: t('pages.home.sortZA') },
+]);
 
 const popularityMap = popularity as Record<string, number>;
 
@@ -91,11 +96,13 @@ const sortedTools = computed(() => {
   <div>
     <div class="grid-wrapper">
       <!-- KillerSetup installs the desktop apps and is no tool of this site, so it stands above the tools -->
-      <RouterLink to="/setup" class="home-setup">
-        <img class="home-setup-mark" v-bind="picture('/brand/killersetup.png?v=71e9955f', 28)" alt="">
-        <img class="home-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 118)" alt="KillerSetup">
-        <img class="home-setup-wm on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 118)" alt="KillerSetup">
-        <span>{{ t('tools.setup.description') }}</span>
+      <RouterLink to="/setup" class="home-setup-link kt-cut-card">
+        <div class="home-setup kt-terminal kt-cut-face">
+          <img class="home-setup-mark" v-bind="picture('/brand/killersetup.png?v=71e9955f', 28)" alt="">
+          <img class="home-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 118)" alt="KillerSetup">
+          <img class="home-setup-wm on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 118)" alt="KillerSetup">
+          <span>{{ t('tools.setup.description') }}</span>
+        </div>
       </RouterLink>
       <div class="grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
         <ColoredCard v-if="config.showBanner" :title="$t('home.follow.title')" :icon="IconHeart">
@@ -148,33 +155,19 @@ const sortedTools = computed(() => {
         :class="{ 'home-all-tools-leading': !config.showBanner && toolStore.favoriteTools.length === 0 && toolStore.newTools.length === 0 }"
         style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;"
       >
-        <h3 class="home-all-tools" style="margin: 0;">
+        <h3 id="home-all-tools" class="home-all-tools" style="margin: 0;">
           {{ $t('home.categories.allTools') }}
         </h3>
-        <div class="home-sort-group">
+        <div class="home-sort" role="group" aria-labelledby="home-all-tools">
           <button
-            class="home-sort-btn"
-            :class="{ 'home-sort-btn-active': sortMode === 'popular' }"
+            v-for="order in sortOrders"
+            :key="order.mode"
+            class="kt-cut kt-cut-choice"
             type="button"
-            @click="sortMode = 'popular'"
+            :aria-pressed="sortMode === order.mode"
+            @click="sortMode = order.mode"
           >
-            {{ t('pages.home.sortPopular') }}
-          </button>
-          <button
-            class="home-sort-btn"
-            :class="{ 'home-sort-btn-active': sortMode === 'az' }"
-            type="button"
-            @click="sortMode = 'az'"
-          >
-            {{ t('pages.home.sortAZ') }}
-          </button>
-          <button
-            class="home-sort-btn"
-            :class="{ 'home-sort-btn-active': sortMode === 'za' }"
-            type="button"
-            @click="sortMode = 'za'"
-          >
-            {{ t('pages.home.sortZA') }}
+            {{ order.name }}
           </button>
         </div>
       </div>
@@ -187,32 +180,19 @@ const sortedTools = computed(() => {
 
 <style scoped lang="less">
 /* One slim row, so the tools stay on the first screen */
+.home-setup-link {
+  margin-bottom: 12px;
+}
+
 .home-setup {
   display: flex;
   align-items: center;
   gap: 4px;
-  min-height: 40px;
-  margin-bottom: 12px;
-  padding: 2px 8px;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
-  background: var(--kt-modal, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) 0 0 / 256px 256px repeat;
+  min-height: 42px;
+  padding: 3px 12px;
   color: rgba(255, 255, 255, 0.85);
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 12px;
   line-height: 1.35;
-  text-decoration: none;
-  transition: border-color 0.15s;
-
-  &:hover,
-  &:focus-visible {
-    border-color: var(--kt-accent);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--kt-accent);
-    outline-offset: 2px;
-  }
 
   span {
     margin-inline-start: 10px;
@@ -324,65 +304,31 @@ html:not(.dark) .home-all-tools {
   }
 }
 
-.home-sort-group {
-  display: inline-flex;
-  /* No base of its own: the systemic *-sort-group base in kt-terminal.css would show
-     past the rounded outer corners of the buttons */
-  background: transparent;
-}
+/* Three separate pieces of paper (kt-cut-paper.css). They wrap where a long language has no room for them. */
+.home-sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 
-/* Joined family buttons: each one is a full button (the site button fill and accent
-   outline), they just touch. The active one takes the family selection fill, the same
-   SelectionBg and SelectionFg the sidebar uses for the current tool. */
-.home-sort-btn {
-  position: relative;
-  padding: 3px 12px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.45);
-  border-radius: 0;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.6);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
-
-  & + & {
-    margin-inline-start: -1px;
-  }
-
-  /* Logical corners so the group's rounded ends mirror in right to left */
-  &:first-child {
-    border-start-start-radius: 5px;
-    border-end-start-radius: 5px;
-  }
-
-  &:last-child {
-    border-start-end-radius: 5px;
-    border-end-end-radius: 5px;
-  }
-
-  &:hover {
-    z-index: 1;
-    border-color: rgba(var(--kt-accent-rgb), 0.75);
-    color: var(--kt-accent);
+  button {
+    min-width: 58px;
+    min-height: 34px;
+    padding: 4px 16px;
+    font-family: var(--kt-font-ui);
+    font-size: 15px;
+    white-space: nowrap;
+    cursor: pointer;
   }
 }
 
-.home-sort-btn.home-sort-btn-active {
-  z-index: 2;
-  background: var(--kt-selection);
-  border-color: var(--kt-accent);
-  color: var(--kt-selection-text);
-  text-shadow: var(--kt-selection-shadow);
-}
+/* On phones the pieces are as large as a finger needs, and KillerSetup's text has several lines */
+@media (max-width: 765px) {
+  .home-setup {
+    padding-block: 9px;
+  }
 
-/* Light: the inactive look comes from the systemic light *-btn rule in kt-terminal.css,
-   which is !important, so the selection fill has to be too. */
-html:not(.dark) .home-sort-btn.home-sort-btn-active {
-  background: var(--kt-accent-sel) !important;
-  border-color: var(--kt-accent-sel) !important;
-  color: var(--kt-accent) !important;
-  text-shadow: none;
+  .home-sort button {
+    min-height: 42px;
+  }
 }
 </style>
