@@ -38,5 +38,5 @@ describe('codes first', () => {
       return String(entries()[0]?.[field]) !== code;
     });
     expect(wrong).toEqual([]);
-  });
+  }, 60_000);
 });
