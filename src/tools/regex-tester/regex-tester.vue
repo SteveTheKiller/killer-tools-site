@@ -594,7 +594,7 @@ html:not(.dark) .rt-cs-panel-title { color: var(--kt-accent); }
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.07em;
-  opacity: 0.5;
+  opacity: 0.7;
   margin-bottom: 6px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }

@@ -89,7 +89,7 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
       </button>
     </div>
 
-    <div class="mb-4 text-xs op-40">
+    <div class="mb-4 text-xs op-65">
       {{ t('tools.portProtocolReference.ui.showingPorts', { count: totalVisible }) }}
     </div>
 

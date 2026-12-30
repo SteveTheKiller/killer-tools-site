@@ -471,5 +471,5 @@ html:not(.dark) .rc-alert-info {
 
 html:not(.dark) .rc-notes { color: rgba(0, 0, 0, 0.3); }
 html:not(.dark) .rc-footnote { color: rgba(0, 0, 0, 0.6); }
-html:not(.dark) .rc-source { color: rgba(0, 0, 0, 0.35); }
+html:not(.dark) .rc-source { color: rgba(0, 0, 0, 0.65); opacity: 1; }
 </style>

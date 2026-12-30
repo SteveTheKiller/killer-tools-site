@@ -630,8 +630,8 @@ function formatShutter(seconds: number): string {
 .ee-footnote em { font-style: normal; color: rgba(var(--kt-accent-rgb), 0.45); }
 
 /* ── Light mode ── */
-html:not(.dark) .ee-field-label { color: rgba(0, 0, 0, 0.4); }
-html:not(.dark) .ee-field-hint { color: rgba(0, 0, 0, 0.18); }
+html:not(.dark) .ee-field-label { color: rgba(0, 0, 0, 0.65); }
+html:not(.dark) .ee-field-hint { color: rgba(0, 0, 0, 0.6); }
 html:not(.dark) .ee-divider { background: rgba(0,0,0,0.08); }
 html:not(.dark) .ee-dial-track { border-top-color: rgba(0,0,0,0.12); }
 html:not(.dark) .ee-dial-notch { border-top-color: rgba(var(--kt-accent-rgb),0.7); }
@@ -650,9 +650,9 @@ html:not(.dark) .ee-td-empty { color: rgba(0,0,0,0.2) !important; }
 html:not(.dark) .ee-row-active { background: rgba(var(--kt-accent-rgb),0.06); }
 html:not(.dark) .ee-row-active .ee-td-ap { color: var(--kt-accent); }
 html:not(.dark) .ee-row-active .ee-td-ss { color: var(--kt-accent); }
-html:not(.dark) .ee-footnote { color: rgba(0,0,0,0.25); }
-html:not(.dark) .ee-footnote-formulas { color: rgba(0,0,0,0.28); }
-html:not(.dark) .ee-footnote-legend { color: rgba(0,0,0,0.2); }
-html:not(.dark) .ee-fn-sep { color: rgba(var(--kt-accent-rgb),0.25); }
-html:not(.dark) .ee-footnote em { color: rgba(var(--kt-accent-rgb),0.5); }
+html:not(.dark) .ee-footnote,
+html:not(.dark) .ee-footnote-formulas,
+html:not(.dark) .ee-footnote-legend { color: rgba(0,0,0,0.65); }
+html:not(.dark) .ee-fn-sep,
+html:not(.dark) .ee-footnote em { color: #24231C; }
 </style>

@@ -482,6 +482,8 @@ onUnmounted(() => {
   font-weight: 500;
 }
 
+html:not(.dark) .sig-section-label { color: #24231C !important; opacity: 0.72; }
+
 .sig-body .sig-section-label:first-child { margin-top: 0; }
 
 .sig-pill-row {

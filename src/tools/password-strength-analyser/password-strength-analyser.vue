@@ -193,6 +193,7 @@ const details = computed(() => [
   opacity: 0.7;
   transition: color 0.3s;
 }
+html:not(.dark) .ps-score-val { opacity: 1; }
 
 /* ── Crack time ── */
 .ps-crack-block {

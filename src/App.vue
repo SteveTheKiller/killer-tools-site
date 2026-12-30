@@ -309,7 +309,7 @@ html[dir='rtl'] .v-binder-follower-content { left: 0; }
    The chrome vars drive the frame rails (titlebar, sidebar, statusbar); bg
    drives the content pane. data-kt-theme is set by the style store. ── */
 html[data-kt-theme='black']    { --kt-bg: #161616; --kt-chrome: #000000; --kt-chrome-border: #2a2a2a; --kt-panel: #000000; --kt-modal: #202020; --kt-accent: #0AFFE7; --kt-accent-2: #08CCB9; --kt-accent-sel: #003832; --kt-accent-rgb: 10, 255, 231; --kt-rail-text: #888888; --kt-grain-img: url('/grain-a17-highlights.png'); }
-html[data-kt-theme='dark']     { --kt-bg: #333333; --kt-chrome: #1c1c1c; --kt-chrome-border: #2e2e2e; --kt-panel: #3a3a3a; --kt-modal: #141414; --kt-accent: #50AEE8; --kt-accent-2: #3E93C9; --kt-accent-sel: #1C3B5E; --kt-accent-rgb: 80, 174, 232; --kt-rail-text: #9a9a9a; --kt-grain-img: url('/grain-a17.png'); }
+html[data-kt-theme='dark']     { --kt-bg: #333333; --kt-chrome: #1c1c1c; --kt-chrome-border: #3f3f3f; --kt-panel: #3a3a3a; --kt-modal: #141414; --kt-accent: #50AEE8; --kt-accent-2: #3E93C9; --kt-accent-sel: #1C3B5E; --kt-accent-rgb: 80, 174, 232; --kt-rail-text: #9a9a9a; --kt-grain-img: url('/grain-a17.png'); }
 html[data-kt-theme='light']    { --kt-bg: #e0e0e0; --kt-chrome: #cccccc; --kt-chrome-border: #b0b0b0; --kt-panel: #e6e6e6; --kt-modal: #d6d6d6; --kt-accent: #24231C; --kt-accent-2: #24231C; --kt-accent-sel: #5CC4FF; --kt-accent-rgb: 36, 35, 28; --kt-rail-text: #555555; --kt-grain-img: url('/grain-a28.png'); }
 /* Colored themes: accent = the warm family cream (KillerPDF voice), off-white
    #fffde8 is the TEXT tone (accent-2), never the accent */
@@ -331,7 +331,7 @@ html[data-kt-theme='delirium']  { --kt-bg: #343344; --kt-chrome: #3e3c50; --kt-c
 html[data-kt-theme='mourning']  { --kt-bg: #554c5d; --kt-chrome: #3b3642; --kt-chrome-border: #756b79; --kt-panel: #554c5d; --kt-modal: #2b2730; --kt-accent: #ffa9bd; --kt-accent-2: #e85e80; --kt-accent-sel: rgba(255, 169, 189, 0.42); --kt-accent-rgb: 255, 169, 189; --kt-outline-btn: #ffb199; --kt-outline-btn-rgb: 255, 177, 153; --kt-rail-text: #b4b6b1; --kt-grain-img: url('/grain-a17.png'); }
 /* Trash Polka (KillerUI Themes/TrashPolka.xaml): accent vars come inline from the
    style store (its own accent family, Red by default); the ink lives in kt-trash-polka.css */
-html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-chrome-border: #2e2e2e; --kt-panel: #3a3a3a; --kt-modal: #121212; --kt-accent: #D7263D; --kt-accent-2: #D7263D; --kt-accent-sel: #4A1218; --kt-accent-rgb: 215, 38, 61; --kt-rail-text: #bdbdbd; --kt-grain-img: url('/grain-a17.png'); }
+html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-chrome-border: #3f3f3f; --kt-panel: #3a3a3a; --kt-modal: #121212; --kt-accent: #D7263D; --kt-accent-2: #D7263D; --kt-accent-sel: #4A1218; --kt-accent-rgb: 215, 38, 61; --kt-rail-text: #bdbdbd; --kt-grain-img: url('/grain-a17.png'); }
 
 /* The wordmarks, and large text and icons (24px and up, or 18.66px and bold), keep the accent itself.
    Everything smaller may get a lighter one (accent-text.ts). */
@@ -840,7 +840,7 @@ html:not(.dark) .hsc-name           { color: rgba(0, 0, 0, 0.88) !important; }
 html:not(.dark) .hsc-desc           { color: rgba(0, 0, 0, 0.58) !important; border-top-color: rgba(0,0,0,0.08) !important; }
 
 /* ── Port Protocol Reference ── */
-html:not(.dark) .ppr-category       { color: rgba(0, 0, 0, 0.38) !important; }
+html:not(.dark) .ppr-category       { color: rgba(0, 0, 0, 0.65) !important; }
 html:not(.dark) .ppr-service        { color: rgba(0, 0, 0, 0.88) !important; }
 html:not(.dark) .ppr-desc           { color: rgba(0, 0, 0, 0.58) !important; border-top-color: rgba(0,0,0,0.08) !important; }
 html:not(.dark) .ppr-proto-both     { background: rgba(0,0,0,0.05) !important; color: rgba(0,0,0,0.50) !important; border-color: rgba(0,0,0,0.12) !important; }

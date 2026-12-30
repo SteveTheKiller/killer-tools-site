@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { Tool } from '@/tools/tools.types';
-import { useThemeVars } from 'naive-ui';
 import { picture } from '@/utils/px';
 
 // `src` is the Killer app entries' own brand icon. They render an <img> instead of the
@@ -9,8 +8,6 @@ import { picture } from '@/utils/px';
 // KillerNotes were both new and both undotted).
 const props = defineProps<{ tool: Pick<Tool, 'isNew' | 'isUpdated'> & Partial<Pick<Tool, 'icon'>>, src?: string }>();
 const { tool } = toRefs(props);
-
-const theme = useThemeVars();
 </script>
 
 <template>
@@ -27,7 +24,7 @@ const theme = useThemeVars();
 
   .badge {
     position: absolute;
-    background-color: v-bind('theme.primaryColor');
+    background-color: var(--kt-accent);
     border-radius: 50%;
     line-height: 1;
     top: 3px;
