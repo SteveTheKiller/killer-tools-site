@@ -46,10 +46,9 @@ const tools = computed<ToolCategory[]>(() => [
           <NIcon size="25" :component="ChevronLeft" />
         </button>
         <RouterLink to="/" class="sider-logo" :aria-label="t('layouts.base.homeLabel')">
-          <!-- Brand icon: large behind the wordmark, fading toward the bottom -->
-          <img class="wm-bg" v-bind="picture('/app-icon-512.png', 150)" alt="" aria-hidden="true">
-          <!-- Generated wordmark art -->
-          <img class="wm" v-bind="picture(wmSrc, 236)" alt="KillerTOOLS">
+          <!-- The icon, and the name beside it. They come out 40 and 163 pixels wide on desktop screens. -->
+          <img class="wm-bg" v-bind="picture('/app-icon-512.png', 47)" alt="" aria-hidden="true">
+          <img class="wm" v-bind="picture(wmSrc, 192)" alt="KillerTOOLS">
         </RouterLink>
 
         <CollapsibleToolMenu :tools-by-category="tools" />
@@ -381,51 +380,30 @@ html[dir='rtl'] .menu-chevron.collapsed {
   transform: none;
 }
 
-/* Sider wordmark: chrome block at the top of the sidebar, matching the titlebar
-   band height so the frame line runs continuously across the corner */
+/* The icon beside the name. On phones the start side leaves room for the menu's back arrow. */
 .sider-logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* Top padding sets how far the taller wordmark sits below the brand icon's
-     top edge so the icon still shows; 8px below so the art's baked shadow
-     never touches the clip edge */
-  padding: 64px 3px 6px;
+  gap: 2px;
+  padding: 10px 5px 8px;
+  padding-inline-start: 46px;
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  /* Hard guarantee: the block is always taller than the icon's fade extent
-     (10px top + 150px x 86% mask = 139px), so the icon can NEVER flat-cut
-     against the clip edge no matter how the wordmark sizing changes */
-  min-height: 140px;
 
-  /* Brand icon behind the wordmark: large, dimmed, anchored to the top of the
-     block (never clipped) and fading out toward the bottom */
   .wm-bg {
-    position: absolute;
-    left: 50%;
-    top: 10px;
-    transform: translateX(-50%);
-    width: 150px;
-    height: 150px;
+    flex: none;
+    width: 40px;
+    height: 40px;
     object-fit: contain;
-    opacity: 0.85;
     pointer-events: none;
-    /* Fade must reach FULL transparency before the container's clip edge
-       (~147px block now that the wordmark art is a ~77px-tall image), otherwise
-       the icon flat-cuts at the bottom */
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 86%);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 86%);
-    z-index: 0;
   }
 
-  /* Generated wordmark art (shadow + bevel baked into the PNG) */
   .wm {
-    position: relative;
-    z-index: 1;
+    flex: none;
     display: block;
-    /* Leaves the menu's own margin on both sides */
-    width: 236px;
+    width: 163px;
     height: auto;
   }
 }
@@ -504,9 +482,11 @@ html:not(.dark) .sider-collapse {
   }
 }
 
-/* Centered by hand, so that no picture lies between two pixels */
+/* Centered by hand, so that no picture lies between two pixels. The sidebar's logo is as large as on phones. */
 @media (min-width: 766px) {
   .tb-app { height: 30PX; }
-  .sider-logo .wm-bg { left: 46PX; transform: none; }
+  .sider-logo { padding: 10PX 8PX 8PX; }
+  .sider-logo .wm-bg { width: 40PX; height: 40PX; }
+  .sider-logo .wm { width: 163PX; }
 }
 </style>

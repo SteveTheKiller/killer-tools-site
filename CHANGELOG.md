@@ -76,6 +76,7 @@ All notable changes to this project will be documented in this file. See [standa
 - The Killer apps have the same order everywhere, KillerSetup's, and KillerMCP is the last one in the sidebar.
 - Replaced the typewriter heading font with Killer Sans and Freckle Face, set per heading type from one list of font roles.
 - Redrew the KillerTools and app wordmarks in the new fonts, including the yellow and magenta accents.
+- The site has a new icon, crossed tools in a toolbox. In the sidebar it stands beside the name, which leaves more room for the tools.
 - The menu's text is sharper in Firefox on Windows.
 - Phones keep the KillerTools wordmark in the top bar and drop the icon instead, as the app landing pages do. Below 360px the icon returns.
 

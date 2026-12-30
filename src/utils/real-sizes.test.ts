@@ -115,4 +115,18 @@ describe('every page', () => {
     }
     expect(missing).toEqual([]);
   });
+
+  it('has the sidebar logo as wide on desktop screens as its pictures', async () => {
+    const { template, styles } = parse(read('src/layouts/base.layout.vue')).descriptor;
+    const css = flat(await built(styles[0].content.replace(/v-bind\([^)]*\)/g, 'var(--bound)'), 'layouts/base.layout.less'));
+    const shown = (part: string) => Number([...css.matchAll(new RegExp(`\\.sider-logo \\.${part}\\{[^}]*?(?<![-\\w])width: (\\d+)px`, 'g'))].at(-1)![1]);
+    const asked = (part: string) => realSide(Number(template!.content.match(new RegExp(`class="${part}" v-bind="picture\\([^,]+, (\\d+)\\)`))![1]));
+    expect([shown('wm-bg'), shown('wm')]).toEqual([40, 163]);
+    expect([asked('wm-bg'), asked('wm')]).toEqual([40, 163]);
+
+    // A PNG has its width in the four bytes from the 16th on.
+    const wide = (file: string) => existsSync(resolve(root, 'public', file)) && readFileSync(resolve(root, 'public', file)).readUInt32BE(16);
+    expect([1, 2].flatMap(n => [`app-icon-512-${40 * n}w`, `brand/killertools-wordmark-dark-${163 * n}w`, `brand/killertools-wordmark-light-${163 * n}w`].map(f => wide(`${f}.png`))))
+      .toEqual([40, 163, 163, 80, 326, 326]);
+  });
 });
