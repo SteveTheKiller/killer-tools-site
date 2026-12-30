@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "קובע את יום הסריקה המתוזמנת. 0 הוא כל יום, מ-1 ליום ראשון עד 7 לשבת, ו-8 הוא אף פעם.",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "מונע מהמשתמש לפתוח את שורת הפקודה. הערך 1 חוסם גם קובצי ‎.bat ו-‎.cmd, והערך 2 עדיין מאפשר להם לפעול, וזה נחוץ לסקריפטים של כניסה.",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "מבצע ביקורת על כניסות עם הרשאות שוות ערך למנהל (אירוע 4672) ועל כניסות של חברים בקבוצות מיוחדות שתגדירו (אירוע 4964).",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "מניעת הודעת האבטחה של Internet Explorer עבור סקריפטים של Windows Installer",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "עם הערך 1, סקריפט של דף אינטרנט יכול להתקין תוכנה בלי לשאול את המשתמש. השאירו על 0.",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 אינו מבקש חתימה, 1 חותם כשהשרת תומך בכך, ו-2 דוחה שרתים שאינם חותמים. מונע התקפות LDAP relay.",
+  "Negotiate signing (1)": "משא ומתן על חתימה (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "מתג ההפעלה והכיבוי של המדיניות. הערך 1 מאפשר להריץ סקריפטים של PowerShell לפי מה שהערך ExecutionPolicy מתיר, והערך 0 חוסם את כולם.",
   "Do not include drivers with Windows Updates": "אל תכלול מנהלי התקנים בעדכוני Windows",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "מגן על כניסות דרך שולחן עבודה מרוחק מפני CVE-2018-0886. הערך 0 דוחה לקוחות ושרתים בלי התיקון, הערך 1 (Mitigated) עדיין מקבל לקוחות בלי התיקון, והערך 2 (Vulnerable) מאפשר את המתקפה. השתמשו ב-0 ברגע שהתיקון מותקן בכל המחשבים.",

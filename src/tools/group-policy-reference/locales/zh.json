@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "设置计划扫描的日期。0 表示每天，1 为星期日，依次至 7 为星期六，8 表示从不扫描。",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "禁止用户打开命令提示符。1 还会阻止 .bat 和 .cmd 文件，2 仍允许运行这些文件，而登录脚本需要它们。",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "审核具有管理员级权限的登录（事件 4672），以及您所列特殊组成员的登录（事件 4964）。",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "阻止 Internet Explorer 对 Windows Installer 脚本显示安全提示",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "设为 1 时，网页的脚本可以不询问用户就安装软件。请保持为 0。",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 不要求签名，1 在服务器支持时签名，2 拒绝不签名的服务器。防止 LDAP 中继攻击。",
+  "Negotiate signing (1)": "协商签名(1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "该策略的开关。1 表示按照其 ExecutionPolicy 值允许的方式运行 PowerShell 脚本，0 表示阻止所有脚本。",
   "Do not include drivers with Windows Updates": "Windows 更新不包括驱动程序",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "保护远程桌面登录免受 CVE-2018-0886 攻击。0 拒绝未打补丁的客户端和服务器，1 (Mitigated) 仍允许未打补丁的客户端连入，2 (Vulnerable) 则让攻击有机可乘。所有计算机都打好补丁后，请使用 0。",

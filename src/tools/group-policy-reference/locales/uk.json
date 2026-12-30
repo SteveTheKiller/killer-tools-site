@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "Задає день запланованої перевірки. 0 означає щодня, від 1 для неділі до 7 для суботи, а 8 означає ніколи.",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "Не дає користувачеві відкрити командний рядок. Значення 1 також блокує файли .bat і .cmd, а значення 2 і далі дозволяє їх запуск, потрібний сценаріям входу.",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "Перевіряє входи в систему з привілеями, еквівалентними правам адміністратора (подія 4672), і входи членів указаних вами спеціальних груп (подія 4964).",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Вимкнути попередження безпеки Internet Explorer для сценаріїв Windows Installer",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "За значення 1 сценарій вебсторінки може встановити програму, не питаючи користувача. Залиште 0.",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 не запитує підписування, 1 підписує, якщо сервер це підтримує, а 2 відхиляє сервери, які не підписують. Запобігає атакам ретрансляції LDAP.",
+  "Negotiate signing (1)": "Узгоджувати підписування (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Вимикач цієї політики. 1 дозволяє запускати скрипти PowerShell так, як дозволяє значення ExecutionPolicy, а 0 блокує всі скрипти.",
   "Do not include drivers with Windows Updates": "Не включати драйвери до оновлень Windows",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Захищає вхід через віддалений робочий стіл від CVE-2018-0886. 0 відхиляє клієнтів і сервери без виправлення, 1 (Mitigated) ще впускає клієнтів без виправлення, а 2 (Vulnerable) допускає атаку. Використовуйте 0, коли виправлення є на всіх комп'ютерах.",

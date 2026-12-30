@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "طے شدہ اسکین کا دن مقرر کرتا ہے۔ 0 کا مطلب ہر روز، 1 اتوار سے لے کر 7 ہفتہ تک، اور 8 کا مطلب کبھی نہیں۔",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "صارف کو Command Prompt کھولنے سے روکتا ہے۔ 1 ‎.bat اور ‎.cmd فائلوں کو بھی روکتا ہے، اور 2 انہیں چلنے دیتا ہے، جس کی لاگ آن اسکرپٹس کو ضرورت ہوتی ہے۔",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "ایڈمن کے برابر استحقاق والے لاگ آنز (ایونٹ 4672) اور آپ کے درج کردہ خصوصی گروپس کے اراکین کے لاگ آنز (ایونٹ 4964) کا آڈٹ کرتا ہے۔",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Windows Installer اسکرپٹس کے لیے Internet Explorer کا سیکیورٹی پیغام روکیں",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "1 ہونے پر کسی ویب صفحے کی اسکرپٹ صارف سے پوچھے بغیر سافٹ ویئر انسٹال کر سکتی ہے۔ اسے 0 پر رہنے دیں۔",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 سائننگ نہیں مانگتا، 1 سرور کی سپورٹ ہونے پر سائن کرتا ہے، اور 2 سائن نہ کرنے والے سرورز کو مسترد کرتا ہے۔ LDAP ریلے حملوں کو روکتا ہے۔",
+  "Negotiate signing (1)": "سائننگ پر اتفاق (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "اس پالیسی کو آن اور آف کرنے والی ویلیو۔ 1 پر PowerShell اسکرپٹس ExecutionPolicy ویلیو کی اجازت کے مطابق چلتی ہیں، اور 0 پر ہر اسکرپٹ بلاک ہو جاتی ہے۔",
   "Do not include drivers with Windows Updates": "Windows اپ ڈیٹس میں ڈرائیورز شامل نہ کریں",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "ریموٹ ڈیسک ٹاپ سائن ان کو CVE-2018-0886 سے بچاتا ہے۔ 0 بغیر پیچ والے کلائنٹس اور سرورز کو مسترد کرتا ہے، 1 (Mitigated) بغیر پیچ والے کلائنٹس کو اب بھی آنے دیتا ہے، اور 2 (Vulnerable) حملے کی گنجائش چھوڑ دیتا ہے۔ جب تمام مشینوں پر پیچ لگ جائے تو 0 استعمال کریں۔",

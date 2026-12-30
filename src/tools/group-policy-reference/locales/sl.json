@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "Določa dan načrtovanega pregleda. 0 pomeni vsak dan, od 1 za nedeljo do 7 za soboto, 8 pa pomeni nikoli.",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "Uporabniku prepreči odpiranje ukaznega poziva. Vrednost 1 blokira tudi datoteke .bat in .cmd, vrednost 2 pa še vedno dovoli njihovo izvajanje, kar potrebujejo prijavni skripti.",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "Nadzoruje prijave s pravicami, enakovrednimi skrbniškim (dogodek 4672), in prijave članov posebnih skupin, ki jih navedete (dogodek 4964).",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Prepreči varnostni poziv Internet Explorerja za skripte Windows Installer",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "Z vrednostjo 1 lahko skript spletne strani namesti programsko opremo, ne da bi vprašal uporabnika. Pustite 0.",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 ne zahteva podpisovanja, 1 podpisuje, kadar strežnik to podpira, 2 pa zavrne strežnike, ki ne podpisujejo. Preprečuje posredniške napade LDAP.",
+  "Negotiate signing (1)": "Dogovori se o podpisovanju (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Stikalo za vklop in izklop pravilnika. 1 dovoli zagon skriptov PowerShell, kot določa vrednost ExecutionPolicy, 0 pa blokira vse skripte.",
   "Do not include drivers with Windows Updates": "Ne vključuj gonilnikov v posodobitve sistema Windows",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Ščiti prijave prek oddaljenega namizja pred CVE-2018-0886. 0 zavrne odjemalce in strežnike brez popravka, 1 (Mitigated) odjemalce brez popravka še spusti noter, 2 (Vulnerable) pa napad dopušča. Ko imajo popravek vsi računalniki, uporabite 0.",

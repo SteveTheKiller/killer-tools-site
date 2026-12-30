@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "Bepaalt de dag van de geplande scan. 0 is elke dag, 1 is zondag tot en met 7 voor zaterdag, en 8 is nooit.",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "Voorkomt dat de gebruiker de opdrachtprompt opent. 1 blokkeert ook .bat- en .cmd-bestanden, en 2 laat ze nog wel uitvoeren, wat aanmeldingsscripts nodig hebben.",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "Controleert aanmeldingen met bevoegdheden die gelijkstaan aan die van een administrator (gebeurtenis 4672) en aanmeldingen van leden van speciale groepen die u opgeeft (gebeurtenis 4964).",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Beveiligingsvraag van Internet Explorer voor Windows Installer-scripts voorkomen",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "Met 1 kan het script van een webpagina software installeren zonder het de gebruiker te vragen. Laat dit op 0 staan.",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 vraagt geen ondertekening, 1 ondertekent als de server dat ondersteunt, en 2 weigert servers die niet ondertekenen. Voorkomt LDAP-relay-aanvallen.",
+  "Negotiate signing (1)": "Over ondertekening onderhandelen (1)",
   "0": "0",
   "1": "1",
   "2": "2",

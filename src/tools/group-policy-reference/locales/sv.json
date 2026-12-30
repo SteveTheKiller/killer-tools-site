@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "Anger dagen för den schemalagda genomsökningen. 0 är varje dag, 1 är söndag till och med 7 för lördag, och 8 är aldrig.",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "Hindrar användaren från att öppna Kommandotolken. 1 blockerar även .bat- och .cmd-filer, och 2 låter dem fortfarande köras, vilket inloggningsskript behöver.",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "Granskar inloggningar med privilegier motsvarande administratör (händelse 4672) och inloggningar av medlemmar i särskilda grupper som du anger (händelse 4964).",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Förhindra säkerhetsfrågan i Internet Explorer för Windows Installer-skript",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "Med 1 kan skriptet på en webbsida installera program utan att fråga användaren. Låt värdet vara 0.",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 begär ingen signering, 1 signerar när servern stöder det, och 2 nekar servrar som inte signerar. Förhindrar LDAP relay-attacker.",
+  "Negotiate signing (1)": "Förhandla om signering (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Principens av- och påknapp. 1 låter PowerShell-skript köras så som värdet ExecutionPolicy tillåter, och 0 blockerar alla skript.",
   "Do not include drivers with Windows Updates": "Ta inte med drivrutiner i Windows-uppdateringar",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Skyddar inloggningar med Fjärrskrivbord mot CVE-2018-0886. 0 nekar klienter och servrar utan korrigeringen, 1 (Mitigated) släpper fortfarande in klienter utan den och 2 (Vulnerable) tillåter attacken. Använd 0 när alla datorer har korrigeringen.",

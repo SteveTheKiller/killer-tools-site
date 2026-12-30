@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "スケジュールされたスキャンの曜日を設定します。0 は毎日、1 の日曜日から 7 の土曜日まで、8 は実行しないことを表します。",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "ユーザーがコマンド プロンプトを開けないようにします。1 は .bat と .cmd ファイルもブロックし、2 はログオン スクリプトに必要なこれらの実行を引き続き許可します。",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "管理者相当の特権によるログオン (イベント 4672) と、指定した特別なグループのメンバーによるログオン (イベント 4964) を監査します。",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Windows インストーラー スクリプトに対する Internet Explorer のセキュリティ確認を表示しない",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "1 にすると、Web ページのスクリプトがユーザーに確認せずにソフトウェアをインストールできます。0 のままにしてください。",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 は署名を要求せず、1 はサーバーが対応していれば署名し、2 は署名しないサーバーを拒否します。LDAP リレー攻撃を防ぎます。",
+  "Negotiate signing (1)": "署名をネゴシエートする (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "このポリシーのオンとオフを切り替える値です。1ではExecutionPolicyの値が許す範囲でPowerShellスクリプトを実行でき、0ではすべてのスクリプトがブロックされます。",
   "Do not include drivers with Windows Updates": "Windows Updateからドライバーを除外する",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "リモートデスクトップのサインインをCVE-2018-0886から保護します。0は修正プログラムのないクライアントとサーバーを拒否し、1 (Mitigated) は修正プログラムのないクライアントをまだ受け入れ、2 (Vulnerable) は攻撃を許してしまいます。すべてのコンピューターに修正プログラムが入ったら0を使用してください。",

@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "Angir dagen for den planlagte skanningen. 0 er hver dag, 1 er søndag til og med 7 for lørdag, og 8 er aldri.",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "Hindrer brukeren i å åpne ledeteksten. 1 blokkerer også .bat- og .cmd-filer, og 2 lar dem fortsatt kjøre, noe påloggingsskript trenger.",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "Reviderer pålogginger med rettigheter tilsvarende en administrator (hendelse 4672) og pålogginger fra medlemmer av spesielle grupper du angir (hendelse 4964).",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Hindre sikkerhetsspørsmål fra Internet Explorer for Windows Installer-skript",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "Med 1 kan skriptet på en nettside installere programvare uten å spørre brukeren. La verdien stå på 0.",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 ber ikke om signering, 1 signerer når serveren støtter det, og 2 avviser servere som ikke signerer. Hindrer LDAP-relé-angrep.",
+  "Negotiate signing (1)": "Forhandle om signering (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Av- og påbryteren for policyen. 1 lar PowerShell-skript kjøre slik verdien ExecutionPolicy tillater, og 0 blokkerer alle skript.",
   "Do not include drivers with Windows Updates": "Ikke ta med drivere i Windows-oppdateringer",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Beskytter pålogging med Eksternt skrivebord mot CVE-2018-0886. 0 avviser klienter og servere uten oppdateringen, 1 (Mitigated) slipper fortsatt inn klienter uten den, og 2 (Vulnerable) tillater angrepet. Bruk 0 når alle maskiner har oppdateringen.",

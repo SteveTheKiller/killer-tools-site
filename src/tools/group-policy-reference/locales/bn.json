@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "নির্ধারিত স্ক্যানের দিন ঠিক করে। 0 মানে প্রতিদিন, 1 মানে রবিবার থেকে 7 মানে শনিবার, আর 8 মানে কখনোই নয়।",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "ব্যবহারকারীকে কমান্ড প্রম্পট খুলতে দেয় না। 1 হলে .bat ও .cmd ফাইলও আটকায়, আর 2 হলে সেগুলো চলতে পারে, যা লগঅন স্ক্রিপ্টের জন্য দরকার।",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "প্রশাসক-সমতুল্য সুবিধাসহ লগঅন (ইভেন্ট 4672) এবং আপনার তালিকাভুক্ত বিশেষ গ্রুপের সদস্যদের লগঅন (ইভেন্ট 4964) নিরীক্ষা করে।",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Windows Installer স্ক্রিপ্টের জন্য Internet Explorer-এর নিরাপত্তা প্রম্পট বন্ধ করুন",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "1 হলে কোনো ওয়েব পৃষ্ঠার স্ক্রিপ্ট ব্যবহারকারীকে জিজ্ঞাসা না করেই সফটওয়্যার ইনস্টল করতে পারে। 0 রাখুন।",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 কোনো স্বাক্ষর চায় না, 1 সার্ভার সমর্থন করলে স্বাক্ষর করে, আর 2 স্বাক্ষর না করা সার্ভার প্রত্যাখ্যান করে। LDAP রিলে আক্রমণ প্রতিরোধ করে।",
+  "Negotiate signing (1)": "সাইনিং নিয়ে আলোচনা করুন (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "এই নীতি চালু ও বন্ধ করার মান। 1 হলে PowerShell স্ক্রিপ্ট ExecutionPolicy মান যতটা অনুমতি দেয় সেভাবে চলে, আর 0 হলে সব স্ক্রিপ্ট ব্লক হয়।",
   "Do not include drivers with Windows Updates": "Windows আপডেটে ড্রাইভার অন্তর্ভুক্ত করবেন না",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "রিমোট ডেস্কটপ সাইন-ইনকে CVE-2018-0886 থেকে রক্ষা করে। 0 প্যাচবিহীন ক্লায়েন্ট ও সার্ভার প্রত্যাখ্যান করে, 1 (Mitigated) প্যাচবিহীন ক্লায়েন্টকে এখনও ঢুকতে দেয়, আর 2 (Vulnerable) আক্রমণের সুযোগ রেখে দেয়। সব মেশিনে প্যাচ বসানো হলে 0 ব্যবহার করুন।",

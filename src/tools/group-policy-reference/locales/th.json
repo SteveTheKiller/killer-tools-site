@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "กำหนดวันของการสแกนตามกำหนดเวลา 0 คือทุกวัน 1 คือวันอาทิตย์ไปจนถึง 7 คือวันเสาร์ และ 8 คือไม่สแกนเลย",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "ไม่ให้ผู้ใช้เปิดพร้อมท์คำสั่ง ค่า 1 จะบล็อกไฟล์ .bat และ .cmd ด้วย ส่วนค่า 2 ยังให้ไฟล์เหล่านี้ทำงานได้ ซึ่งสคริปต์การเข้าสู่ระบบจำเป็นต้องใช้",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "ตรวจสอบการเข้าสู่ระบบที่มีสิทธิพิเศษเทียบเท่าผู้ดูแลระบบ (เหตุการณ์ 4672) และการเข้าสู่ระบบของสมาชิกกลุ่มพิเศษที่คุณระบุ (เหตุการณ์ 4964)",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "ไม่ให้ Internet Explorer แสดงข้อความเตือนความปลอดภัยสำหรับสคริปต์ Windows Installer",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "เมื่อเป็น 1 สคริปต์ของหน้าเว็บจะติดตั้งซอฟต์แวร์ได้โดยไม่ถามผู้ใช้ ให้คงค่าไว้ที่ 0",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 ไม่ขอการลงนาม 1 ลงนามเมื่อเซิร์ฟเวอร์รองรับ และ 2 ปฏิเสธเซิร์ฟเวอร์ที่ไม่ลงนาม ป้องกันการโจมตีแบบ LDAP relay",
+  "Negotiate signing (1)": "เจรจาการลงนาม (1)",
   "0": "0",
   "1": "1",
   "2": "2",

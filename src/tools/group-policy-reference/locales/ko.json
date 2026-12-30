@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "예약된 검사 요일을 설정합니다. 0은 매일, 1은 일요일부터 7은 토요일까지, 8은 검사하지 않음입니다.",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "사용자가 명령 프롬프트를 열지 못하게 합니다. 1은 .bat 및 .cmd 파일도 차단하고, 2는 로그온 스크립트에 필요한 이 파일들의 실행을 계속 허용합니다.",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "관리자에 준하는 권한을 가진 로그온(이벤트 4672)과 지정한 특수 그룹 구성원의 로그온(이벤트 4964)을 감사합니다.",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Windows Installer 스크립트에 대한 Internet Explorer 보안 확인 표시 안 함",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "1이면 웹 페이지의 스크립트가 사용자에게 묻지 않고 소프트웨어를 설치할 수 있습니다. 0으로 두세요.",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0은 서명을 요청하지 않고, 1은 서버가 지원하면 서명하며, 2는 서명하지 않는 서버를 거부합니다. LDAP 릴레이 공격을 방지합니다.",
+  "Negotiate signing (1)": "서명 협상(1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "이 정책을 켜고 끄는 값입니다. 1이면 ExecutionPolicy 값이 허용하는 대로 PowerShell 스크립트가 실행되고, 0이면 모든 스크립트가 차단됩니다.",
   "Do not include drivers with Windows Updates": "Windows 업데이트에 드라이버 포함 안 함",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "원격 데스크톱 로그인을 CVE-2018-0886으로부터 보호합니다. 0은 패치되지 않은 클라이언트와 서버를 거부하고, 1 (Mitigated)은 패치되지 않은 클라이언트를 여전히 받아들이며, 2 (Vulnerable)는 공격을 허용합니다. 모든 컴퓨터에 패치가 설치되면 0을 사용하세요.",

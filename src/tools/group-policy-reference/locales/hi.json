@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "निर्धारित स्कैन का दिन तय करता है। 0 का मतलब हर दिन, 1 रविवार से लेकर 7 शनिवार तक, और 8 का मतलब कभी नहीं।",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "उपयोगकर्ता को Command Prompt खोलने से रोकता है। 1 .bat और .cmd फ़ाइलों को भी रोकता है, और 2 उन्हें चलने देता है, जिसकी लॉगऑन स्क्रिप्ट को ज़रूरत होती है।",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "व्यवस्थापक के समकक्ष विशेषाधिकार वाले लॉगऑन (इवेंट 4672) और आपके सूचीबद्ध विशेष समूहों के सदस्यों के लॉगऑन (इवेंट 4964) का ऑडिट करता है।",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Windows Installer स्क्रिप्ट के लिए Internet Explorer का सुरक्षा संकेत रोकें",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "1 होने पर किसी वेब पेज की स्क्रिप्ट उपयोगकर्ता से पूछे बिना सॉफ़्टवेयर इंस्टॉल कर सकती है। इसे 0 पर ही रखें।",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 साइनिंग नहीं माँगता, 1 सर्वर के समर्थन करने पर साइन करता है, और 2 साइन न करने वाले सर्वर को अस्वीकार करता है। LDAP रिले हमलों को रोकता है।",
+  "Negotiate signing (1)": "साइनिंग पर सहमति बनाएँ (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "इस नीति को चालू और बंद करने वाला मान। 1 होने पर PowerShell स्क्रिप्ट ExecutionPolicy मान की अनुमति के अनुसार चलती हैं, और 0 होने पर हर स्क्रिप्ट ब्लॉक होती है।",
   "Do not include drivers with Windows Updates": "Windows अपडेट में ड्राइवर शामिल न करें",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "रिमोट डेस्कटॉप साइन-इन को CVE-2018-0886 से बचाता है। 0 बिना पैच वाले क्लाइंट और सर्वर को अस्वीकार करता है, 1 (Mitigated) बिना पैच वाले क्लाइंट को अब भी आने देता है, और 2 (Vulnerable) हमले की गुंजाइश छोड़ता है। सभी मशीनों पर पैच लग जाने के बाद 0 का उपयोग करें।",

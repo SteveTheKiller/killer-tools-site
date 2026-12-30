@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "Určuje den naplánované kontroly. 0 je každý den, 1 je neděle až 7 pro sobotu a 8 znamená nikdy.",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "Brání uživateli otevřít příkazový řádek. Hodnota 1 blokuje i soubory .bat a .cmd, hodnota 2 je nechá spouštět, což potřebují přihlašovací skripty.",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "Audituje přihlášení s oprávněními odpovídajícími administrátorovi (událost 4672) a přihlášení členů zvláštních skupin, které určíte (událost 4964).",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Potlačit výzvu zabezpečení aplikace Internet Explorer u skriptů Instalační služby systému Windows",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "S hodnotou 1 může skript webové stránky nainstalovat software, aniž by se zeptal uživatele. Ponechte 0.",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 podepisování nepožaduje, 1 podepisuje, když to server podporuje, a 2 odmítá servery, které nepodepisují. Zabraňuje útokům typu LDAP relay.",
+  "Negotiate signing (1)": "Vyjednat podepisování (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Vypínač této zásady. Hodnota 1 povolí skripty PowerShellu v rozsahu hodnoty ExecutionPolicy, hodnota 0 zablokuje všechny skripty.",
   "Do not include drivers with Windows Updates": "Nezahrnovat ovladače do aktualizací Windows",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Chrání přihlašování přes Vzdálenou plochu před CVE-2018-0886. 0 odmítá klienty a servery bez opravy, 1 (Mitigated) klienty bez opravy ještě pustí dovnitř a 2 (Vulnerable) útok umožňuje. Jakmile mají opravu všechny počítače, použijte 0.",

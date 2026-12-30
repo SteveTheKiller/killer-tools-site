@@ -1,4 +1,11 @@
 {
+  "Sets the day of the scheduled scan. 0 is every day, 1 is Sunday through 7 for Saturday, and 8 is never.": "Đặt ngày quét theo lịch. 0 là mỗi ngày, từ 1 cho Chủ nhật đến 7 cho thứ Bảy, và 8 là không bao giờ.",
+  "Stops the user from opening Command Prompt. 1 also blocks .bat and .cmd files, and 2 still lets them run, which logon scripts need.": "Ngăn người dùng mở Command Prompt. Giá trị 1 cũng chặn các tệp .bat và .cmd, còn giá trị 2 vẫn cho chúng chạy, điều mà các script đăng nhập cần.",
+  "Audits logons with administrator-equivalent privileges (event 4672) and logons by members of special groups you list (event 4964).": "Kiểm tra các lần đăng nhập với đặc quyền tương đương quản trị viên (sự kiện 4672) và các lần đăng nhập của thành viên thuộc nhóm đặc biệt mà bạn liệt kê (sự kiện 4964).",
+  "Prevent Internet Explorer security prompt for Windows Installer scripts": "Ngăn lời nhắc bảo mật của Internet Explorer đối với script Windows Installer",
+  "With 1, a web page's script can install software without asking the user. Leave it at 0.": "Với giá trị 1, script của một trang web có thể cài đặt phần mềm mà không hỏi người dùng. Hãy để ở 0.",
+  "0 asks for no signing, 1 signs when the server supports it, and 2 refuses servers that don't sign. Prevents LDAP relay attacks.": "0 không yêu cầu ký, 1 ký khi máy chủ hỗ trợ, và 2 từ chối các máy chủ không ký. Ngăn chặn các cuộc tấn công chuyển tiếp LDAP.",
+  "Negotiate signing (1)": "Thương lượng việc ký (1)",
   "The on and off switch of the policy. 1 lets PowerShell scripts run as its ExecutionPolicy value allows, and 0 blocks every script.": "Công tắc bật tắt của chính sách. 1 cho phép tập lệnh PowerShell chạy theo giá trị ExecutionPolicy, còn 0 chặn mọi tập lệnh.",
   "Do not include drivers with Windows Updates": "Không đưa trình điều khiển vào bản cập nhật Windows",
   "Protects Remote Desktop sign-ins against CVE-2018-0886. 0 refuses unpatched clients and servers, 1 (Mitigated) still lets unpatched clients in, and 2 (Vulnerable) allows the attack. Use 0 once every machine has the patch.": "Bảo vệ đăng nhập Remote Desktop trước CVE-2018-0886. 0 từ chối máy khách và máy chủ chưa vá, 1 (Mitigated) vẫn cho máy khách chưa vá vào, còn 2 (Vulnerable) để ngỏ cho cuộc tấn công. Dùng 0 khi mọi máy đã có bản vá.",
