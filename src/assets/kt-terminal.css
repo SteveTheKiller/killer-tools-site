@@ -748,7 +748,8 @@ html:not(.dark) [class*="-category-header"][class] {
   position: relative;
 }
 
-[data-tip]:hover::after {
+/* A button whose menu is open has none, because the menu would cover half of it. */
+[data-tip]:not([aria-expanded='true']):hover::after {
   content: attr(data-tip);
   position: absolute;
   top: calc(100% + 6px);
@@ -770,7 +771,7 @@ html:not(.dark) [class*="-category-header"][class] {
   pointer-events: none;
 }
 
-html:not(.dark) [data-tip]:hover::after {
+html:not(.dark) [data-tip]:not([aria-expanded='true']):hover::after {
   color: rgba(0, 0, 0, 0.8);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }
