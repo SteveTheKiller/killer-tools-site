@@ -10,6 +10,7 @@ import { i18nPlugin } from './plugins/i18n.plugin';
 import { naive } from './plugins/naive.plugin';
 import router from './router';
 import { keepForOffline, refreshOpenedPages, rememberOpenedPages } from './utils/keepForOffline';
+import { drawMarkerHeadings } from './utils/marker-headings';
 import { followNewBuild } from './utils/newBuild';
 import 'virtual:uno.css';
 import '@/assets/kt-terminal.css';
@@ -83,3 +84,4 @@ app.use(naive);
 app.use(shadow);
 
 app.mount('#app');
+drawMarkerHeadings();

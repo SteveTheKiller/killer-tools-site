@@ -607,19 +607,17 @@ html .erg-tab[class] {
 }
 
 /* Colored subsection headers (LOGON & AUTHENTICATION, 5.7.X groups, ...):
-   keep each tool's accent color, add the family face and text stroke.
+   the family face, on a marker stroke that starts where the cards below do.
    Catches wel-category-header, ndr-category-header, and future
    *-category-header classes. */
 html [class*="-category-header"][class] {
+  padding-inline: 9px;
   font-family: var(--kt-font-section);
   font-size: 1rem;
   font-weight: normal;
   letter-spacing: 0.08em;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-html:not(.dark) [class*="-category-header"][class] {
-  text-shadow: none;
+  /* Ends the stroke clear of a badge beside it */
+  column-gap: 16px;
 }
 
 /* Each tool sets its own grid-template-columns on .kt-row */

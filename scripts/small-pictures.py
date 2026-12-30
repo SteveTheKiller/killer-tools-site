@@ -19,6 +19,8 @@ WIDE = {
     'brand/killersetup-icon': (30, 162),
     'brand/killersetup-wordmark-dark': (118, 126, 441),
     'brand/killersetup-wordmark-light': (118, 126, 441),
+    'brand/killermcp-wordmark-dark': (370,),
+    'brand/killermcp-wordmark-light': (370,),
     'brand/mcp': (21, 44, 162),
     **{f'brand/{app}-icon': (21, 30, 34, 44, 66) for app in ('kp', 'kn', 'ks', 'ksh', 'kd', 'kb', 'kst')},
     # The site's own name

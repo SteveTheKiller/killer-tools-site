@@ -1,0 +1,105 @@
+import { headingRoom, look, pickStroke, strokePath } from './marker-stroke';
+
+// Draws the marker stroke behind the headings. The stylesheet says which ones have one, with --marker: 1, and in which ink
+// (kt-cut-paper.css). The stroke is a picture on a layer behind the words, so the words stay where they are without it. It is
+// no mask, because the front page has about ninety of them, and masks would slow its scrolling down.
+
+const CANDIDATES = 'h1, h2, h3, h4, .kt-heading, .tc-title, .cat-name, .tool-title-compact, [class*="-bar-title"], [class*="-terminal-title"]';
+
+interface Marked { element: HTMLElement, key: string, drawn: string }
+
+let marked: Marked[] = [];
+let waiting = 0;
+let sizes: ResizeObserver | undefined;
+
+const asks = (element: Element) => getComputedStyle(element).getPropertyValue('--marker').trim() === '1';
+
+/** The lines of the words in the heading's own pixels, from its top left corner. */
+function linesOf(element: HTMLElement, box: DOMRect) {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const lines: { left: number, right: number, top: number, bottom: number }[] = [];
+  for (const r of range.getClientRects()) {
+    if (!r.width) {
+      continue;
+    }
+    const one = { left: r.left - box.left, right: r.right - box.left, top: r.top - box.top, bottom: r.bottom - box.top };
+    const last = lines.at(-1);
+    if (last && one.top < (last.top + last.bottom) / 2) {
+      Object.assign(last, { left: Math.min(last.left, one.left), right: Math.max(last.right, one.right), top: Math.min(last.top, one.top), bottom: Math.max(last.bottom, one.bottom) });
+    }
+    else {
+      lines.push(one);
+    }
+  }
+  return lines;
+}
+
+function draw(mark: Marked) {
+  const { element, key } = mark;
+  const box = element.getBoundingClientRect();
+  const lines = linesOf(element, box);
+  if (!lines.length) {
+    return;
+  }
+  const style = getComputedStyle(element);
+  const room = headingRoom(Number.parseFloat(style.fontSize));
+  const { left, right, edge } = room;
+  // The picture is as large as the heading and the room around it, the same as its layer in the stylesheet.
+  // Lines closer than their strokes are high share the space between them, so that each still has its own.
+  const paths = lines.map((line, i) => {
+    const above = lines[i - 1];
+    const below = lines[i + 1];
+    const top = above ? Math.max(line.top - edge, (above.bottom + line.top) / 2 + 0.5) : line.top - edge;
+    const bottom = below ? Math.min(line.bottom + edge, (line.bottom + below.top) / 2 - 0.5) : line.bottom + edge;
+    return strokePath(line.right - line.left + left + right, bottom - top, i ? `${key} line ${i}` : key, room, line.left, top + edge);
+  });
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box.width + left + right} ${box.height + 2 * edge}" preserveAspectRatio="none"><path fill="${style.getPropertyValue('--marker-ink').trim()}" d="${paths.join('')}"/></svg>`;
+  if (svg !== mark.drawn) {
+    mark.drawn = svg;
+    element.style.setProperty('--marker-stroke', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    // The letters are only dark once there is a stroke behind them
+    element.setAttribute('data-marker', '');
+  }
+}
+
+function find() {
+  waiting = 0;
+  const before = new Map(marked.map(mark => [mark.element, mark]));
+  const near: ReturnType<typeof look>[] = [];
+  marked = [];
+  for (const element of document.querySelectorAll<HTMLElement>(CANDIDATES)) {
+    if (!asks(element) || (element.parentElement && asks(element.parentElement))) {
+      continue;
+    }
+    const key = pickStroke(element.textContent!.trim(), near.slice(-7));
+    near.push(look(key));
+    const mark = before.get(element) ?? { element, key, drawn: '' };
+    mark.key = key;
+    marked.push(mark);
+    if (!before.delete(element)) {
+      sizes?.observe(element);
+    }
+  }
+  marked.forEach(draw);
+  for (const { element } of before.values()) {
+    sizes?.unobserve(element);
+    element.style.removeProperty('--marker-stroke');
+    element.removeAttribute('data-marker');
+  }
+}
+
+function later() {
+  if (!waiting) {
+    waiting = window.setTimeout(find, 60);
+  }
+}
+
+/** Starts drawing, and draws again when the page, the theme, the language or a heading's size changes. */
+export function drawMarkerHeadings() {
+  sizes = new ResizeObserver(seen => marked.filter(mark => seen.some(entry => entry.target === mark.element)).forEach(draw));
+  new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['data-kt-theme', 'data-kt-accent', 'lang', 'dir'] });
+  new MutationObserver(later).observe(document.body, { childList: true, subtree: true, characterData: true });
+  document.fonts.addEventListener('loadingdone', later);
+  find();
+}

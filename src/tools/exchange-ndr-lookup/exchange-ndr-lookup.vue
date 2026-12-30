@@ -63,7 +63,7 @@ function copyValue(value: string) {
 
     <div v-for="{ codes, category } of filtered" :key="category" class="ndr-section">
       <div class="ndr-category-header">
-        {{ tr(category) }}
+        <span class="kt-heading">{{ tr(category) }}</span>
       </div>
 
       <div class="ndr-grid">

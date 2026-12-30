@@ -4,7 +4,8 @@ import { expect, test } from '@playwright/test';
 const LANGUAGES = readdirSync('locales').filter(file => file.endsWith('.yml')).map(file => file.replace('.yml', ''));
 
 test('the sort pieces fit a phone in every language, are large enough for a finger, and none is cut off', async ({ page }) => {
-  test.setTimeout(120_000);
+  // 30 languages take Firefox more than a minute and a half
+  test.setTimeout(300_000);
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto('/');
   await page.locator('.home-sort button').first().waitFor();

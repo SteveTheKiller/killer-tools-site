@@ -62,7 +62,7 @@ function copyValue(value: string) {
 
     <div v-for="{ errors, category } of filtered" :key="category" class="wec-section">
       <div class="wec-category-header">
-        {{ tr(category) }}
+        <span class="kt-heading">{{ tr(category) }}</span>
       </div>
 
       <div class="wec-grid">

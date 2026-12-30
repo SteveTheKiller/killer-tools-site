@@ -77,7 +77,8 @@ for (const theme of ['black', 'dark', 'light', 'blood', 'greed', 'cyanotic', 'ec
       };
       const lightness = (y: number) => y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y;
       const paper = getComputedStyle(element).backgroundColor;
-      const contrast = Math.min(...[...element.querySelectorAll('.tc-title, .tc-desc')].map((words) => {
+      // The title is on its marker stroke, which has its own test (marker-headings.e2e.spec.ts)
+      const contrast = Math.min(...[...element.querySelectorAll('.tc-desc')].map((words) => {
         const [a, b] = [luminance(paper), luminance(paper, getComputedStyle(words).color)].sort((x, y) => y - x);
         return (a + 0.05) / (b + 0.05);
       }));

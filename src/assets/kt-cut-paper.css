@@ -1,3 +1,40 @@
+/* ── Headings on a marker stroke ─────────────────────────────────────────────
+   Killer Sans in black on a stroke in the heading color (utils/marker-headings.ts
+   draws it). The room around the words is the apps' own: 7px left, 8px right and
+   3px above and below at 13px. The sides grow with the letters. */
+:is(.kt-heading, .site-title, .tc-title, .cat-name, .tool-title-compact, .kt-terminal-bar-title, [class*="-terminal-bar-title"], [class*="-terminal-title"]:not([class*="-sub"])),
+html[data-kt-theme='light'] :is(.n-layout h2, .home-all-tools, .home-newest) {
+  --marker: 1;
+}
+
+html [data-marker][data-marker][data-marker] {
+  --marker-ink: var(--kt-heading, var(--kt-accent));
+  position: relative;
+  /* Keeps the stroke above the card and below the words */
+  isolation: isolate;
+  color: #000 !important;
+  opacity: 1;
+  filter: none;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0;
+}
+html[data-kt-theme='light'] [data-marker][data-marker][data-marker] {
+  --marker-ink: var(--kt-accent-sel);
+  color: #24231C !important;
+}
+[data-marker]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -3PX calc(-8em / 13) -3PX calc(-7em / 13);
+  background: var(--marker-stroke) no-repeat 0 0 / 100% 100%;
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  [data-marker]::before { content: none; }
+}
+
 /* ── Buttons cut from paper ──────────────────────────────────────────────────
    The apps' button shape (Controls/CutFace.cs in KillerUI): four straight edges,
    none quite level. The piece covers the button's box and reaches past it by up to

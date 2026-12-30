@@ -103,7 +103,7 @@ function onMenuSelect() {
       <span class="cat-arrow" :class="{ 'rotate-0': isCollapsed, 'rotate-90': !isCollapsed }" text-16px lh-1 op-30 transition-transform>
         <icon-mdi-chevron-right />
       </span>
-      <span class="cat-name" ml-8px>
+      <span class="cat-name">
         {{ name }}
       </span>
     </div>
@@ -154,19 +154,16 @@ function onMenuSelect() {
 /* NOTE: the first/other category-header top margins are owned by App.vue
    (".sider-content > div..." rules, !important) - adjust them THERE. A rule
    here loses to them silently. */
-/* Category headers: family section-header voice (small caps, spaced) in the
-   theme accent, a step larger than the 16px menu items; hover brightens it */
+/* Category headers: family section-header voice (small caps, spaced) on a marker
+   stroke, a step larger than the 16px menu items. The margin keeps the stroke clear
+   of the arrow. */
 .cat-name {
+  margin-inline-start: 11px;
   font-family: var(--kt-font-section);
-  font-size: 19px;
+  font-size: 18px;
   text-transform: uppercase;
   letter-spacing: 1.2px;
   color: var(--kt-accent);
-  opacity: 0.85;
-  transition: opacity 0.15s ease;
-}
-.cat-header:hover .cat-name {
-  opacity: 1;
 }
 /* A closed category's arrow points at its name, which is on the left in right-to-left languages. */
 :global(html[dir='rtl'] .cat-arrow.rotate-0) {

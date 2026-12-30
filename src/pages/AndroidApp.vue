@@ -195,10 +195,10 @@ html:not(.dark) .robot-attrib { color: rgba(0, 0, 0, 0.4); }
 
 .site-title {
   font-size: 22px;
-  font-weight: 700;
+  font-weight: normal;
   color: var(--kt-accent);
-  margin: 0;
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
+  /* Room for the marker stroke beside the icon */
+  margin: 0 calc(7em / 13);
 }
 
 p { margin: 0 0 10px 0; line-height: 1.65; color: rgba(255, 255, 255, 0.85); }

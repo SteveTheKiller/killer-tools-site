@@ -68,7 +68,7 @@ function copyValue(value: string) {
 
     <div v-for="{ skus, category } of filtered" :key="category" class="sku-section">
       <div class="sku-category-header">
-        {{ tr(category) }}
+        <span class="kt-heading">{{ tr(category) }}</span>
       </div>
 
       <div class="sku-grid">

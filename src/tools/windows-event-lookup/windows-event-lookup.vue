@@ -56,7 +56,7 @@ function copyId(id: number) {
 
     <div v-for="{ events, category, log } of filtered" :key="category" class="wel-section">
       <div class="wel-category-header">
-        {{ tr(category) }}
+        <span class="kt-heading">{{ tr(category) }}</span>
         <span v-if="log" class="wel-log-badge">{{ log }}</span>
       </div>
 

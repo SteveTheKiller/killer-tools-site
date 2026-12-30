@@ -272,8 +272,8 @@ html.dark body {
   font-display: swap;
 }
 
-/* Header font roles. Lacquer is the primary heading face (page titles) and
-   Killer Sans the secondary one; swap a role between the two to try it. Wordmark spans use
+/* Header font roles. Headings are in Killer Sans, and those in the heading color stand on a marker
+   stroke (kt-cut-paper.css). Lacquer is for the apps' names. Wordmark spans use
    var(--kt-font-wordmark) and var(--kt-font-accent) directly, never a role. In a
    wordmark the app name is set at 1.28em with no lift, which makes its capitals
    1.55x the height of the "Killer" capitals with no gap between them. */
@@ -281,9 +281,9 @@ html.dark body {
   --kt-font-killer: 'KtKiller', 'Courier New', monospace;
   --kt-font-wordmark: 'KtPunk', 'KtKiller', 'Courier New', monospace;
   --kt-font-accent: 'KtAccent', 'KtKiller', 'Courier New', monospace;
-  --kt-font-page-title: var(--kt-font-accent);   /* tool page titles, About and Android h1, MCP h2 */
-  --kt-font-card-title: var(--kt-font-accent);   /* card and terminal titles, home and About section heads */
-  --kt-font-section: var(--kt-font-accent);      /* section rows and category headers, including the sidebar's */
+  --kt-font-page-title: var(--kt-font-killer);   /* tool page titles, About and Android h1, MCP h2 */
+  --kt-font-card-title: var(--kt-font-killer);   /* card and terminal titles, home and About section heads */
+  --kt-font-section: var(--kt-font-killer);      /* section rows and category headers, including the sidebar's */
   --kt-font-menu: var(--kt-font-killer);         /* sidebar menu items, tabs and card buttons */
   --kt-font-code: var(--kt-font-killer);         /* large ids: error hex, ports, event ids, NDR codes, acronyms */
   --kt-font-ui: var(--kt-font-killer);           /* small chrome such as the titlebar KillerMCP button */
@@ -505,42 +505,18 @@ html:not(.dark) body {
 }
 
 /* ── Light: accents are highlighter inks. Thin things are dark (themes.ts), headings
-   stand on a marker stroke (public/landing-ink.js), filled things take the ink ── */
-html[data-kt-theme='light'] :is(.on-marker, .n-layout h2, .site-title, .home-all-tools, .home-newest) {
-  --marker: 1;
-  --accent: var(--kt-accent-sel);
-  width: fit-content;
-  padding: 1px 6px;
-  text-shadow: none !important;
+   stand on a marker stroke (kt-cut-paper.css), filled things take the ink ── */
+html[data-kt-theme='light'] :focus-visible {
+  outline-color: #24231C !important;
 }
 
-/* The stroke's right end needs room before the sort buttons */
+/* The home page's two headings have a stroke in Light only. It needs room before the sort buttons, and
+   "Newest tools" stands as far in as "All the tools". */
 html[data-kt-theme='light'] .home-all-tools-row {
-  column-gap: 34px !important;
+  column-gap: 24px !important;
 }
-
-/* KillerMCP's name has its own magenta in every theme and accent, like the other apps' names, which are pictures.
-   In Light, the magenta is the marker stroke behind it. */
-.mcp-wordmark span,
-.killermcp-wordmark span {
-  color: #FF2BBD;
-}
-
-html[data-kt-theme='light'] .mcp-wordmark {
-  isolation: isolate;
-}
-
-html[data-kt-theme='light'] .killermcp-wordmark span {
-  color: inherit;
-  text-shadow: none !important;
-  -webkit-text-stroke: 0 !important;
-}
-
-html[data-kt-theme='light'] .mcp-wordmark .on-marker {
-  --accent: #FF7AD0;
-  padding: 0 4px;
-  color: #24231C;
-  isolation: auto;
+html[data-kt-theme='light'] .home-newest {
+  padding-inline-start: 8px;
 }
 
 html[data-kt-theme='light'] .kts-opt-selected {
@@ -1263,9 +1239,8 @@ body {
   overflow-x: hidden !important;
 }
 
-/* --- Family bevel on accent headings (KillerUI AccentShadow/HeadingAccent):
-   raised lettering in the heading's own color replaces the dark text stroke.
-   High Contrast (forced colors) drops it, as the apps do. --- */
+/* --- Family bevel (KillerUI AccentShadow): raised lettering on the home page's two plain
+   headings. High Contrast (forced colors) drops it, as the apps do. --- */
 .kt-bevel-defs {
   position: absolute;
   width: 0;
@@ -1273,26 +1248,14 @@ body {
   overflow: hidden;
   pointer-events: none;
 }
-html .tc-title,
 html .home-newest,
-html .home-all-tools,
-html .cat-name,
-html .tool-title-compact,
-html .kt-terminal-bar-title[class],
-html [class*="-terminal-bar-title"][class],
-html [class*="-terminal-title"][class]:not([class*="-sub"]) {
+html .home-all-tools {
   text-shadow: none !important;
   filter: url('#kt-bevel');
 }
 @media (forced-colors: active) {
-  html .tc-title,
   html .home-newest,
-  html .home-all-tools,
-  html .cat-name,
-  html .tool-title-compact,
-  html .kt-terminal-bar-title[class],
-  html [class*="-terminal-bar-title"][class],
-  html [class*="-terminal-title"][class]:not([class*="-sub"]) {
+  html .home-all-tools {
     filter: none;
   }
 }

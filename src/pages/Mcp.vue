@@ -174,8 +174,9 @@ useHead({
       <template #name>
         <div class="mcp-heading">
           <img class="mcp-mark" v-bind="picture('/brand/mcp.png?v=c11f3506', 162)" alt="" aria-hidden="true">
-          <h1 class="mcp-wordmark">
-            Killer<span class="on-marker">MCP</span>
+          <h1>
+            <img class="on-dark" v-bind="picture('/brand/killermcp-wordmark-dark.png', 370)" alt="KillerMCP">
+            <img class="on-light" v-bind="picture('/brand/killermcp-wordmark-light.png', 370)" alt="KillerMCP">
           </h1>
         </div>
       </template>
@@ -355,11 +356,11 @@ useHead({
       <section id="processes">
         <i18n-t v-if="te('pages.mcp.twice.title')" keypath="pages.mcp.twice.title" tag="h2" class="kt-terminal-bar-title">
           <template #km>
-            <span class="killermcp-wordmark">Killer<span>MCP</span></span>
+            <bdi dir="ltr">KillerMCP</bdi>
           </template>
         </i18n-t>
         <h2 v-else class="kt-terminal-bar-title">
-          Why <span class="killermcp-wordmark">Killer<span>MCP</span></span> runs twice
+          Why KillerMCP runs twice
         </h2>
         <TextLines list :text="t('pages.mcp.twice.body')" />
       </section>
@@ -375,13 +376,13 @@ html:not(.dark) .mcp-page { color: rgba(0, 0, 0, .75); }
 .mcp-page a { color: var(--kt-accent); }
 .mcp-page p { margin: 0 0 10px; }
 /* The name is as high as on the apps' sites: the mark 162px, and "Killer" in the wordmark as big as there. */
-.mcp-heading { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: min(64px, 9.4vw); direction: ltr; }
-.mcp-mark { flex: none; width: min(162px, 23.8vw); height: min(162px, 23.8vw); object-fit: contain; }
-.mcp-wordmark { display: flex; align-items: baseline; margin: 0; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-size: 1em; font-weight: normal; }
-.mcp-wordmark span { position: relative;font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; }
-.killermcp-wordmark { display: inline-block; direction: ltr; unicode-bidi: isolate; color: var(--kt-text, #fff); font-family: var(--kt-font-wordmark); font-weight: normal; white-space: nowrap; }
-.killermcp-wordmark span { display: inline-block;font-family: var(--kt-font-accent); font-size: 1.28em; line-height: 1; vertical-align: 0; -webkit-text-stroke: .012em rgba(0, 0, 0, .7); text-shadow: 0 .08em 0 rgba(0, 0, 0, .5), 0 .16em .24em rgba(0, 0, 0, .35); }
-html:not(.dark) .mcp-wordmark, html:not(.dark) .killermcp-wordmark { color: var(--kt-text, #111); }
+.mcp-heading { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: min(58px, 8.4vw); direction: ltr; }
+.mcp-mark { flex: none; width: min(162px, 23.5vw); height: min(162px, 23.5vw); object-fit: contain; }
+/* The art has empty room under the ink, which the margin takes back. */
+h1 { width: min(370px, 53.6vw); margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
+h1 img { width: 100%; height: auto; }
+h1 .on-light, html:not(.dark) h1 .on-dark { display: none; }
+html:not(.dark) h1 .on-light { display: inline; }
 /* The window has round corners, and the shadow follows them. */
 .mcp-window { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 13px rgba(0, 0, 0, .4)); }
 

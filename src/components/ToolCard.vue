@@ -135,11 +135,8 @@ html:not(.dark) .tc-wm-light {
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: var(--kt-font-card-title);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-html:not(.dark) .tc-title {
-  text-shadow: none;
+  /* The marker stroke reaches this far past the words, and stays clear of the icon and the badge */
+  margin: 0 calc(8em / 13) 0 calc(7em / 13);
 }
 
 .tc-new {
@@ -176,7 +173,6 @@ html:not(.dark) .tc-title {
     color: rgba(255, 255, 255, 0.88);
   }
 
-  html.dark .tc-link:hover .tc-title,
   html.dark .tc-link:hover .tc-icon {
     color: #fff;
   }

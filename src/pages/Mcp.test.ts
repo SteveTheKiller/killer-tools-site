@@ -67,13 +67,10 @@ describe('mcp page', () => {
   });
 
   // An app's name has its own colors on every page, whatever the site's theme and accent are.
-  it('keeps the magenta of the name out of the site\'s accent', () => {
-    const rules = ['src/App.vue', 'src/pages/Mcp.vue', 'src/layouts/base.layout.vue']
-      .flatMap(file => readFileSync(file, 'utf8').match(/^[^\n{}]*mcp-(?:wordmark|wm)[^{}]*\{[^{}]*(?:\{[^{}]*\}[^{}]*)?\}/gm) ?? []);
-    const colors = rules.flatMap(rule => rule.match(/(?<![\w-])(?:color|--accent): [^;]+;/g) ?? []);
-    expect(colors).toContain('color: #FF2BBD;');
-    expect(colors).toContain('--accent: #FF7AD0;');
-    expect(colors.filter(color => color.includes('--kt-accent'))).toEqual([]);
+  it('shows the name as its own picture, one for dark themes and one for Light', async () => {
+    const pictures = (await open('/mcp')).findAll('h1 img');
+    expect(pictures.map(picture => [picture.classes()[0], picture.attributes('alt')])).toEqual([['on-dark', 'KillerMCP'], ['on-light', 'KillerMCP']]);
+    expect(pictures.map(picture => picture.attributes('src'))).toEqual(['/brand/killermcp-wordmark-dark.png', '/brand/killermcp-wordmark-light.png']);
   });
 
   // The top of the page uses the first sentence of longer texts.
