@@ -9,7 +9,6 @@ import NavbarButtons from '@/components/NavbarButtons.vue';
 import ThemeDots from '@/components/ThemeDots.vue';
 import { config } from '@/config';
 import { useStyleStore } from '@/stores/style.store';
-import { ACCENT_THEMES, THEME_DEFAULT_ACCENT } from '@/themes';
 import { useToolStore } from '@/tools/tools.store';
 import { picture } from '@/utils/px';
 import MenuLayout from '../components/MenuLayout.vue';
@@ -17,15 +16,8 @@ import MenuLayout from '../components/MenuLayout.vue';
 const themeVars = useThemeVars();
 const styleStore = useStyleStore();
 
-// Generated wordmark art. The marker stroke behind "Tools" is in the live accent,
-// or in the theme's own color where a theme has no accents.
-const wmSrc = computed(() => {
-  const t = styleStore.ktTheme;
-  if (!ACCENT_THEMES.includes(t)) {
-    return `/brand/killertools-wordmark-${t}.png`;
-  }
-  return `/brand/killertools-wordmark-${styleStore.activeAccent || THEME_DEFAULT_ACCENT[t]}-${t}.png`;
-});
+// The site's name is one logo in every theme and accent. Only its "Killer" is dark on Light.
+const wmSrc = computed(() => `/brand/killertools-wordmark-${styleStore.isDarkTheme ? 'dark' : 'light'}.png`);
 
 const { t } = useI18n();
 
@@ -56,7 +48,7 @@ const tools = computed<ToolCategory[]>(() => [
         <RouterLink to="/" class="sider-logo" :aria-label="t('layouts.base.homeLabel')">
           <!-- Brand icon: large behind the wordmark, fading toward the bottom -->
           <img class="wm-bg" v-bind="picture('/app-icon-512.png', 150)" alt="" aria-hidden="true">
-          <!-- Generated beveled wordmark art (per-accent files) -->
+          <!-- Generated wordmark art -->
           <img class="wm" v-bind="picture(wmSrc, 236)" alt="KillerTOOLS">
         </RouterLink>
 

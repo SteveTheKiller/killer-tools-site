@@ -6,7 +6,6 @@ src/utils/px.ts asks for them by name: kp-icon.png at 44px wide is kp-icon-37w.p
 
 Run it after a picture or a size changes:  python scripts/small-pictures.py   (needs Pillow)
 """
-import re
 from pathlib import Path
 
 from PIL import Image
@@ -22,8 +21,8 @@ WIDE = {
     'brand/killersetup-wordmark-light': (118, 126, 441),
     'brand/mcp': (21, 44, 162),
     **{f'brand/{app}-icon': (21, 30, 34, 44, 66) for app in ('kp', 'kn', 'ks', 'ksh', 'kd', 'kb', 'kst')},
-    # The site's own name, in every theme and accent
-    **{f'brand/{p.stem}': (236,) for p in sorted((PUBLIC / 'brand').glob('killertools-wordmark-*.png')) if not re.search(r'-\d+w$', p.stem)},
+    # The site's own name
+    **{f'brand/killertools-wordmark-{look}': (236,) for look in ('dark', 'light')},
 }
 HIGH = {
     f'brand/{app}-wordmark-{look}': (24.5, 26, 30, 50)
