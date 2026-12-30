@@ -33,6 +33,8 @@ HIGH = {
     f'brand/killermcp-wordmark-{look}': (26,)
     for look in ('dark', 'light')
 }
+# Drawn by hand at these sizes, so they're never made here. A new icon brings its own.
+BY_HAND = {'app-icon-512-37w', 'android-chrome-192x192-32w', 'android-chrome-192x192-37w'}
 
 
 def real(size):
@@ -47,7 +49,9 @@ def make(name, sizes, by):
         side = real(size)
         w, h = (side, round(whole.height * side / whole.width)) if by == 'w' else (round(whole.width * side / whole.height), side)
         for times in (1, 2):
-            small = whole.resize((w * times, h * times), Image.Resampling.LANCZOS).convert('RGBA')
+            if f'{name}-{side * times}{by}' in BY_HAND:
+                continue
+            small =whole.resize((w * times, h * times), Image.Resampling.LANCZOS).convert('RGBA')
             small.save(PUBLIC / f'{name}-{side * times}{by}.png', optimize=True)
 
 
