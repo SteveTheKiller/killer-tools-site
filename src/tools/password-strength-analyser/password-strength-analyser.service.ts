@@ -38,11 +38,18 @@ function isRow(text: string) {
   return text.length >= 3 && [0, 1, -1].some(step => text.split('').every((character, index, all) => index === 0 || character === next(all[index - 1], step)));
 }
 
-function prettifyExponentialNotation(exponentialNotation: number) {
-  const [base, exponent] = exponentialNotation.toString().split('e');
-  const baseAsNumber = Number.parseFloat(base);
-  const prettyBase = baseAsNumber % 1 === 0 ? baseAsNumber.toLocaleString() : baseAsNumber.toFixed(2);
-  return exponent ? `${prettyBase}e${exponent}` : prettyBase;
+const SECONDS_IN_MILLENNIUM = 31536000000;
+
+// The texts around it are English, so the comma is too, whatever the browser's language.
+const withCommas = (value: number) => value.toLocaleString('en-US');
+
+// Three digits, because nobody can know more about a time that long.
+function roundedMillennia(millennia: number) {
+  if (millennia === Infinity) {
+    return 'more than 10^100 millennia';
+  }
+  const [digits, exponent] = millennia.toExponential(2).split('e').map(Number);
+  return `${exponent < 12 ? withCommas(Math.round(digits * 10 ** exponent)) : `${digits} × 10^${exponent}`} millennia`;
 }
 
 function getHumanFriendlyDuration({ seconds }: { seconds: number }) {
@@ -54,8 +61,13 @@ function getHumanFriendlyDuration({ seconds }: { seconds: number }) {
     return 'Less than a second';
   }
 
+  // From here on a number has no room for single seconds, and the units after the first would be made up.
+  if (seconds > Number.MAX_SAFE_INTEGER) {
+    return roundedMillennia(seconds / SECONDS_IN_MILLENNIUM);
+  }
+
   const timeUnits = [
-    { unit: 'millenium', secondsInUnit: 31536000000, format: prettifyExponentialNotation, plural: 'millennia' },
+    { unit: 'millennium', secondsInUnit: SECONDS_IN_MILLENNIUM, format: withCommas, plural: 'millennia' },
     { unit: 'century', secondsInUnit: 3153600000, plural: 'centuries' },
     { unit: 'decade', secondsInUnit: 315360000, plural: 'decades' },
     { unit: 'year', secondsInUnit: 31536000, plural: 'years' },

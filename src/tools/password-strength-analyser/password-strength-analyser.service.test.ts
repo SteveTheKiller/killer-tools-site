@@ -13,6 +13,22 @@ describe('password-strength-analyser-and-crack-time-estimation', () => {
       expect(getPasswordCrackTimeEstimation({ password }).entropy).toBe(Math.log2(getCharsetLength({ password })) * password.length);
     });
 
+    // Past 2^53 seconds a remainder would be made up.
+    it.each([
+      [1.5001, '1 millennium, 5 centuries'],
+      [1_234_567.8, '1,230,000 millennia'],
+      [5.00641650247645e51, '5.01 × 10^51 millennia'],
+      [9.999e12, '1 × 10^13 millennia'],
+    ])('%d millennia are shown as %s', (millennia, shown) => {
+      const { crackDurationFormatted } = getPasswordCrackTimeEstimation({ password: 'ab', guessesPerSecond: 26 * 26 / (millennia * 31_536_000_000) });
+      expect(crackDurationFormatted).toBe(shown);
+    });
+
+    it('the time of a real password keeps its two units, and an endless one says so', () => {
+      expect(getPasswordCrackTimeEstimation({ password: 'Kv7#Lq2$wZ9!' }).crackDurationFormatted).toBe('15,091 millennia, 3 centuries');
+      expect(getPasswordCrackTimeEstimation({ password: 'x'.repeat(9) + 'Q'.repeat(700) }).crackDurationFormatted).toBe('more than 10^100 millennia');
+    });
+
     it('an empty password has no strength', () => {
       expect(getPasswordCrackTimeEstimation({ password: '' }).entropy).toBe(0);
     });
