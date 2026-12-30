@@ -19,7 +19,7 @@ beforeEach(() => {
     areas.push(this.width * this.height);
     const matrix = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
     return new Proxy({ canvas: this } as Record<string, unknown>, {
-      get: (own, name: string) => own[name] ?? (name === 'getTransform' ? () => matrix : name === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => {}),
+      get: (own: Record<string, unknown>, name: string) => own[name] ?? (name === 'getTransform' ? () => matrix : name === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => {}),
       set: Reflect.set,
     }) as unknown as CanvasRenderingContext2D;
   } as never);
