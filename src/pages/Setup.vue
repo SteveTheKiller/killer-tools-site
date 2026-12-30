@@ -2,6 +2,7 @@
 import { useHead } from '@unhead/vue';
 import AppIcons from '@/components/AppIcons.vue';
 import CommandRows from '@/components/CommandRows.vue';
+import KtTabs from '@/components/KtTabs.vue';
 import PageTop from '@/components/PageTop.vue';
 import SetupFilm from '@/components/SetupFilm.vue';
 import TextLines from '@/components/TextLines.vue';
@@ -225,37 +226,39 @@ useHead({
           {{ text('pages.setup.linuxHeading') }}
         </h2>
         <p>{{ lead('pages.setup.linuxIntro') }}</p>
-        <div class="setup-switch setup-files" role="radiogroup" aria-labelledby="setup-linux-title">
-          <label v-for="item in linuxFiles" :id="item.id" :key="item.id">
-            <input v-model="chosenFile" type="radio" name="setup-file" :value="item.id">
-            <b><bdi dir="ltr">{{ item.file }}</bdi></b>
-            <small>{{ item.systems || text('pages.setup.appImageFor') }}</small>
-            <small v-if="isLikely(item.systems)" class="setup-likely">{{ text('pages.setup.likely') }}</small>
-          </label>
-        </div>
-        <a class="setup-download kt-search-btn kt-cut kt-cut-main" :href="`${downloadUrl}#${linuxFile.id}`" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
-          <span>{{ t('pages.mcp.setup.get') }}</span>
-        </a>
-        <p>
-          <bdi dir="ltr">{{ linuxFile.name }}</bdi>
-        </p>
-        <TextLines list :text="[...details('pages.setup.linuxIntro'), text('pages.setup.linuxNote')].join(' ')" />
-        <ol class="setup-steps">
-          <li v-for="step in linuxSteps" :key="step.title">
-            <strong>{{ step.title }}</strong> <TextLines v-if="step.body" :text="step.body" />
-          </li>
-        </ol>
-        <h3>{{ text(linuxFile.id === 'appimage' ? 'pages.setup.appImageTitle' : 'pages.setup.folderTitle') }}</h3>
-        <CommandRows :rows="linuxFile.install" />
-        <p v-if="linuxFile.id === 'rpm'" class="setup-exact">
-          <TextLines :text="text('pages.setup.unsignedNote')" />
-        </p>
-        <details v-if="linuxFile.source.length" class="setup-more">
-          <summary>{{ text('pages.setup.sourceTitle') }}</summary>
-          <p><TextLines :text="text('pages.setup.sourceBody')" /></p>
-          <CommandRows :rows="linuxFile.source" />
-        </details>
+        <span v-for="item in linuxFiles" :id="item.id" :key="item.id" class="setup-anchor" />
+        <KtTabs v-model:value="chosenFile" class="setup-tabs" :tabs="linuxFiles.map(({ id, file }) => ({ value: id, label: file }))">
+          <template #tab="{ value }">
+            <small>{{ linuxFiles.find(({ id }) => id === value)!.systems }}</small>
+          </template>
+          <p class="setup-for" :class="{ 'setup-on-tab': linuxFile.systems && !isLikely(linuxFile.systems) }">
+            {{ linuxFile.systems || text('pages.setup.appImageFor') }}
+            <span v-if="isLikely(linuxFile.systems)" class="setup-likely">{{ text('pages.setup.likely') }}</span>
+          </p>
+          <a class="setup-download kt-search-btn kt-cut kt-cut-main" :href="`${downloadUrl}#${linuxFile.id}`" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
+            <span>{{ t('pages.mcp.setup.get') }}</span>
+          </a>
+          <p>
+            <bdi dir="ltr">{{ linuxFile.name }}</bdi>
+          </p>
+          <TextLines list :text="[...details('pages.setup.linuxIntro'), text('pages.setup.linuxNote')].join(' ')" />
+          <ol class="setup-steps">
+            <li v-for="step in linuxSteps" :key="step.title">
+              <strong>{{ step.title }}</strong> <TextLines v-if="step.body" :text="step.body" />
+            </li>
+          </ol>
+          <h3>{{ text(linuxFile.id === 'appimage' ? 'pages.setup.appImageTitle' : 'pages.setup.folderTitle') }}</h3>
+          <CommandRows :rows="linuxFile.install" />
+          <p v-if="linuxFile.id === 'rpm'" class="setup-exact">
+            <TextLines :text="text('pages.setup.unsignedNote')" />
+          </p>
+          <details v-if="linuxFile.source.length" class="setup-more">
+            <summary>{{ text('pages.setup.sourceTitle') }}</summary>
+            <p><TextLines :text="text('pages.setup.sourceBody')" /></p>
+            <CommandRows :rows="linuxFile.source" />
+          </details>
+        </KtTabs>
       </section>
 
       <section id="command-line" aria-labelledby="setup-cli-title">
@@ -263,14 +266,9 @@ useHead({
           {{ text('pages.setup.cliHeading') }}
         </h2>
         <p>{{ lead('pages.setup.cliIntro') }}</p>
-        <CommandRows :rows="commandRows">
-          <div class="setup-switch" role="radiogroup" aria-labelledby="setup-cli-title">
-            <label v-for="(_, name) in commandLines" :key="name">
-              <input v-model="chosenSystem" type="radio" name="setup-system" :value="name">
-              <b>{{ name }}</b>
-            </label>
-          </div>
-        </CommandRows>
+        <KtTabs v-model:value="chosenSystem" class="setup-tabs setup-commands" :tabs="Object.keys(commandLines).map(name => ({ value: name, label: name }))">
+          <CommandRows :rows="commandRows" />
+        </KtTabs>
         <TextLines class="setup-exact" list :text="[text(commandLine.note), ...details('pages.setup.cliIntro')].join(' ')" />
         <h3>{{ text('pages.setup.cliOptions') }}</h3>
         <CommandRows :rows="optionRows" />
@@ -316,20 +314,22 @@ h2 { margin: 0 0 8px; }
 .setup-steps li { position: relative; padding-inline-start: 24px; }
 .setup-steps li::before { counter-increment: step; content: counter(step) "."; position: absolute; inset-inline-start: 0; color: var(--kt-accent); }
 
-/* A choice in a line of text: the chosen word is underlined. */
-.setup-switch { display: flex; flex-wrap: wrap; gap: 2px 18px; line-height: 1.5; }
-.setup-switch label { position: relative; padding: 2px 0; border-bottom: 2px solid transparent; color: var(--kt-rail-text, #9a9a9a); cursor: pointer; scroll-margin-top: 90px; }
-/* The browser's own circle lies over the words, unseen. */
-.setup-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.setup-switch b { font-weight: inherit; }
-.setup-switch small { margin-inline-start: 6px; font-size: 12px; }
-.setup-switch .setup-likely { color: var(--kt-accent); }
-.setup-switch label:hover, .setup-switch label:has(:checked) { color: var(--kt-text, #fff); }
-html:not(.dark) .setup-switch label:hover, html:not(.dark) .setup-switch label:has(:checked) { color: var(--kt-text, #111); }
-.setup-switch label:has(:checked) { border-bottom-color: var(--kt-accent); }
-.setup-switch label:has(:checked) b { font-weight: 700; }
-.setup-switch label:has(:focus-visible) { outline: 2px solid var(--kt-accent); outline-offset: 3px; }
-.setup-files { margin: 2px 0 12px; }
+/* The tabs' pages lie on a panel, so they take the color of the window behind it. */
+.setup-tabs { --kt-term-bg: var(--kt-bg); margin-top: 12px; }
+.setup-tabs :deep(.kt-tab) { padding-inline: 14px; }
+.setup-tabs :deep(.kt-tab small) { margin-inline-start: 10px; font-size: 12px; opacity: 0.85; }
+.setup-tabs:not(.setup-commands) :deep(.kt-tab-page) { padding: 14px 16px 16px; }
+.setup-tabs:not(.setup-commands) :deep(.command-table) { background: rgba(0, 0, 0, 0.3); }
+html:not(.dark) .setup-tabs:not(.setup-commands) :deep(.command-table) { background: rgba(255, 255, 255, 0.45); }
+.setup-tabs :deep(.kt-tab-page > :last-child) { margin-bottom: 0; }
+.setup-commands { margin-bottom: 12px; }
+.setup-commands :deep(.command-table) { width: auto; margin: 0; border: 0; background: none; }
+.setup-for { margin: 0 0 10px; }
+.setup-likely { margin-inline-start: 6px; color: var(--kt-accent); }
+.setup-anchor { display: block; scroll-margin-top: 90px; }
+@media (min-width: 721px) {
+  .setup-on-tab { display: none; }
+}
 
 .setup-more { margin-top: 16px; }
 .setup-more summary { width: fit-content; color: var(--kt-accent); cursor: pointer; }
@@ -343,7 +343,6 @@ html:not(.dark) .setup-switch label:hover, html:not(.dark) .setup-switch label:h
 @media (max-width: 720px) {
   .setup-heading { gap: 8px; }
   .setup-two { padding: 14px 14px 18px; }
-  .setup-switch label { padding-block: 8px; }
-  .setup-files { flex-direction: column; align-items: flex-start; }
+  .setup-tabs :deep(.kt-tab small) { display: none; }
 }
 </style>

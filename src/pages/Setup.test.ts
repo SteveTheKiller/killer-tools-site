@@ -39,7 +39,8 @@ async function open(address: string, agent = WINDOWS) {
 
 type Page = Awaited<ReturnType<typeof open>>;
 const button = (page: Page) => page.find('.page-get').attributes('href')!.split('#')[1];
-const chosen = (page: Page, panel: string) => (page.find(`#${panel} input:checked`).element as HTMLInputElement).value;
+const chosen = (page: Page, panel: string) => page.find(`#${panel} [aria-selected=true]`).attributes('id')!.split('-').pop();
+const choose = (page: Page, name: string) => page.find(`[role=tab][id$="-${name}"]`).trigger('click');
 const commands = (page: Page, panel: string) => page.findAll(`#${panel} code`).map(code => code.text());
 
 const scrolledTo: string[] = [];
@@ -113,17 +114,17 @@ describe('setup page', () => {
   it('shows the commands of the chosen file only', async () => {
     const page = await open('/setup#deb');
     expect(commands(page, 'linux').join()).not.toMatch(/dnf|zypper|AppImage/);
-    await page.find('#rpm input').setValue();
+    await choose(page, 'rpm');
     expect(commands(page, 'linux').join()).not.toMatch(/apt|AppImage/);
     expect(commands(page, 'linux')).toHaveLength(4);
-    await page.find('#appimage input').setValue();
+    await choose(page, 'appimage');
     expect(commands(page, 'linux')).toEqual(['chmod +x KillerSetup-x86_64.AppImage./KillerSetup-x86_64.AppImage']);
   });
 
   it('shows the command line of the chosen system only', async () => {
     const page = await open('/setup#command-line');
     expect(commands(page, 'command-line').filter(command => command.startsWith('.\\KillerSetup.exe'))).toHaveLength(4);
-    await page.find('#command-line input[value=Linux]').setValue();
+    await choose(page, 'Linux');
     expect(commands(page, 'command-line').join()).not.toMatch(/\.exe|--app|--everyone/);
   });
 
@@ -131,7 +132,7 @@ describe('setup page', () => {
     const page = await open('/setup#command-line');
     await page.find('#command-line .command-copy').trigger('click');
     expect(copied.pop()).toBe('.\\KillerSetup.exe install KillerPDF KillerScan | Out-Host');
-    await page.find('#command-line input[value=Linux]').setValue();
+    await choose(page, 'Linux');
     await page.find('#command-line .command-copy').trigger('click');
     expect(copied.pop()).toBe('killersetup install KillerPDF KillerScan');
   });
@@ -146,7 +147,7 @@ describe('setup page', () => {
     const page = await open('/setup');
     for (const file of ['windows', 'deb', 'rpm', 'appimage']) {
       if (file !== 'windows') {
-        await page.find(`#${file} input`).setValue();
+        await choose(page, file);
       }
       const download = page.find(`#${file === 'windows' ? 'windows' : 'linux'} .setup-download`);
       expect(download.attributes('href')).toBe(`https://killertools.net/setup/download#${file}`);

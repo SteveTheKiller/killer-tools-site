@@ -2,6 +2,7 @@
 import type { QRCodeErrorCorrectionLevel } from 'qrcode';
 import type { EAPMethod, EAPPhase2Method, WifiEncryption } from './useQRCode';
 import { computed, ref } from 'vue';
+import KtTabs from '@/components/KtTabs.vue';
 import SaveFileNote from '@/components/SaveFileNote.vue';
 import { useDownloadFileFromBase64Refs } from '@/composable/downloadBase64';
 import { pictureToolbar, useSaveFile } from '@/composable/saveFile';
@@ -14,6 +15,10 @@ const styleStore = useStyleStore();
 type Mode = 'text' | 'wifi';
 
 const mode = ref<Mode>('text');
+const tabs = computed((): { value: Mode, label: string }[] => [
+  { value: 'text', label: t('tools.qr-code-generator.ui.tabText') },
+  { value: 'wifi', label: t('tools.qr-code-generator.ui.tabWifi') },
+]);
 
 // Text / URL input
 const text = ref('https://killertools.net');
@@ -114,25 +119,7 @@ const caption = computed(() => {
     <div class="qrg-columns">
       <!-- LEFT: controls -->
       <div class="qrg-col qrg-left">
-        <div class="kt-terminal qrg-panel">
-          <div class="kt-terminal-bar qrg-bar">
-            <button
-              type="button"
-              class="qrg-tab kt-cut kt-cut-choice kt-cut-inside"
-              :aria-pressed="mode === 'text'"
-              @click="mode = 'text'"
-            >
-              {{ t('tools.qr-code-generator.ui.tabText') }}
-            </button>
-            <button
-              type="button"
-              class="qrg-tab kt-cut kt-cut-choice kt-cut-inside"
-              :aria-pressed="mode === 'wifi'"
-              @click="mode = 'wifi'"
-            >
-              {{ t('tools.qr-code-generator.ui.tabWifi') }}
-            </button>
-          </div>
+        <KtTabs v-model:value="mode" :tabs="tabs">
           <div class="qrg-body">
             <!-- ── Text / URL mode ── -->
             <template v-if="mode === 'text'">
@@ -309,7 +296,7 @@ const caption = computed(() => {
               </button>
             </div>
           </div>
-        </div>
+        </KtTabs>
       </div>
 
       <!-- RIGHT: QR preview -->
@@ -382,40 +369,6 @@ const caption = computed(() => {
   }
 }
 
-.kt-terminal-bar { background: var(--kt-term-bar-bg) !important; }
-
-/* The card-wide accent stripe is suppressed, so no line runs above the tabs. */
-.qrg-panel::after {
-  display: none;
-}
-
-.qrg-bar {
-  padding: 0 !important;
-  display: flex;
-  align-items: stretch;
-  gap: 6px;
-  min-height: 32px;
-}
-
-/* suppress the bar's default dot */
-.qrg-bar::before {
-  display: none !important;
-}
-
-.qrg-tab {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.85rem;
-  font-weight: normal;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  font-family: var(--kt-font-menu);
-  padding: 2px 12px;
-  white-space: nowrap;
-}
-
 .qrg-body {
   padding: 14px 16px;
 }
@@ -429,6 +382,7 @@ const caption = computed(() => {
   margin: 10px 0 6px;
   font-weight: 500;
 }
+html:not(.dark) .qrg-section-label { color: #24231C !important; opacity: 0.72; }
 
 .qrg-body .qrg-section-label:first-child {
   margin-top: 0;

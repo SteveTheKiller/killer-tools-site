@@ -19,9 +19,6 @@ function copyCommand(command: string, label: string) {
 
 <template>
   <div class="command-table">
-    <div v-if="$slots.default" class="command-top">
-      <slot />
-    </div>
     <ul>
       <li v-for="row in rows" :key="row.command">
         <code dir="ltr"><span v-for="line in linesOf(row.command)" :key="line.join('')"><template v-for="(part, at) in line" :key="at"><b>{{ part }}</b><wbr></template></span></code>
@@ -38,7 +35,6 @@ function copyCommand(command: string, label: string) {
 
 <style scoped>
 .command-table { width: fit-content; max-width: 100%; margin: 0 0 12px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: var(--kt-corner); background: var(--kt-bg, transparent); font-size: 13px; line-height: 1.5; }
-.command-top { padding: 5px 12px; border-bottom: 1px solid var(--kt-chrome-border, #1f1f1f); }
 ul { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, max-content) auto; margin: 0; padding: 0; list-style: none; }
 li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 30px; }
 li + li { border-top: 1px solid var(--kt-chrome-border, #1f1f1f); }

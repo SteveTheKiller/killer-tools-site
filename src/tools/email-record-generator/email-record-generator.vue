@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import KtSelect from '@/components/KtSelect.vue';
+import KtTabs from '@/components/KtTabs.vue';
 import { buildDmarcRecord, buildSpfRecord, findInvalidIp } from './email-record-generator.service';
 
 const { t } = useI18n();
@@ -99,29 +100,9 @@ const dmarcRecord = computed(() => buildDmarcRecord({
 </script>
 
 <template>
-  <div class="erg-wrap">
-    <!-- Tab switcher: connected pill row -->
-    <div class="kt-pill-row erg-tabs">
-      <button
-        type="button"
-        class="kt-pill kt-cut kt-cut-choice"
-        :aria-pressed="activeTab === 'spf'"
-        @click="activeTab = 'spf'"
-      >
-        SPF
-      </button>
-      <button
-        type="button"
-        class="kt-pill kt-cut kt-cut-choice"
-        :aria-pressed="activeTab === 'dmarc'"
-        @click="activeTab = 'dmarc'"
-      >
-        DMARC
-      </button>
-    </div>
-
+  <KtTabs v-model:value="activeTab" class="erg-wrap" :tabs="[{ value: 'spf', label: 'SPF' }, { value: 'dmarc', label: 'DMARC' }]">
     <!-- ═══ SPF TAB ═══ -->
-    <div v-if="activeTab === 'spf'" class="kt-terminal erg-terminal">
+    <div v-if="activeTab === 'spf'">
       <div class="kt-terminal-bar">
         <span class="kt-terminal-bar-title">{{ t('tools.email-record-generator.ui.spfRecordTitle') }}</span>
       </div>
@@ -180,7 +161,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
     </div>
 
     <!-- ═══ DMARC TAB ═══ -->
-    <div v-else class="kt-terminal erg-terminal">
+    <div v-else>
       <div class="kt-terminal-bar">
         <span class="kt-terminal-bar-title">{{ t('tools.email-record-generator.ui.dmarcRecordTitle') }}</span>
       </div>
@@ -287,7 +268,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
         </button>
       </div>
     </div>
-  </div>
+  </KtTabs>
 </template>
 
 <style scoped>
@@ -295,41 +276,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
 .erg-wrap {
   flex: 1 1 900px;
   max-width: 1400px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
   container-type: inline-size;
-}
-
-/* ── Tab switcher ── */
-.erg-tabs {
-  display: flex;
-  gap: 6px;
-}
-
-.erg-tab {
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  padding: 6px 20px;
-  border-radius: var(--kt-corner);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  background: rgba(0, 0, 0, 0.3);
-  color: rgba(255, 255, 255, 0.4);
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.erg-tab:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.5);
-  color: rgba(255, 255, 255, 0.7);
-}
-
-.erg-tab-active {
-  background: rgba(var(--kt-accent-rgb), 0.15) !important;
-  border-color: var(--kt-accent) !important;
-  color: var(--kt-accent) !important;
 }
 
 /* ── Record output ── */
@@ -503,11 +450,6 @@ const dmarcRecord = computed(() => buildDmarcRecord({
 }
 
 /* ── Light mode ── */
-html:not(.dark) .erg-terminal {
-  background: var(--kt-term-bg) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.25) !important;
-}
-
 html:not(.dark) .erg-section-header {
   color: rgba(0, 0, 0, 0.45) !important;
   border-bottom-color: rgba(0, 0, 0, 0.08) !important;

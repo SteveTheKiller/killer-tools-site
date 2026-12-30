@@ -143,6 +143,11 @@ onMounted(() => {
   width: 100%;
 }
 
+/* The editor's own little toolbar */
+.cd-monaco :deep(.actions-container) {
+  border-radius: var(--kt-corner) !important;
+}
+
 .cd-narrow {
   display: flex;
   flex-direction: column;

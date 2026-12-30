@@ -39,6 +39,7 @@ function onKey(e: KeyboardEvent) {
         @click="emit('update:value', tab.value)"
       >
         <span class="kt-tab-name">{{ tab.label }}</span>
+        <slot name="tab" :value="tab.value" />
       </button>
     </div>
     <div :id="id" class="kt-terminal kt-tab-page kt-no-lift" role="tabpanel" :aria-labelledby="`${id}-${value}`">
