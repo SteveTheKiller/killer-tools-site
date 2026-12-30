@@ -56,42 +56,59 @@ export async function applyTrashPolka(accentHex: string, size: number) {
     return;
   }
   current = key;
+  document.documentElement.style.setProperty('--kt-tp-size', `${screenW}px ${screenH}px`);
 
-  const pieces = new Map<number, HTMLCanvasElement>();
-  const next: string[] = [];
-  const values: [string, string][] = [];
-  for (const l of LAYERS) {
-    let piece = pieces.get(l.seed);
-    if (!piece) {
-      piece = drawTrashPolkaInk(rgb, l.seed, w, h, dpr);
-      pieces.set(l.seed, piece);
-    }
-    const url = await inkLayerUrl(piece, l.opacity);
-    if (current !== key) {
-      // A newer accent started while this one was drawing
-      if (url) {
-        URL.revokeObjectURL(url);
-      }
-      next.forEach(u => URL.revokeObjectURL(u));
-      return;
-    }
-    if (url) {
-      next.push(url);
-      values.push([l.css, `url('${url}')`]);
+  // The sharp pieces take seconds on a 4K screen, and without ink the page is gray. So all surfaces first get
+  // the same pieces at a quarter of the size, and a moment to be shown.
+  if (await inkSurfaces(key, rgb, w, h, dpr / 4)) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+    if (current === key) {
+      await inkSurfaces(key, rgb, w, h, dpr);
     }
   }
-  pieces.forEach(p => (p.width = 0));
+}
 
+/** One picture for every surface. Says whether all of them have one, and if not, the theme draws again the next time it is asked. */
+async function inkSurfaces(key: string, rgb: [number, number, number], w: number, h: number, dpr: number): Promise<boolean> {
   const d = document.documentElement;
-  if (d.getAttribute('data-kt-theme') !== 'trashpolka') {
-    next.forEach(u => URL.revokeObjectURL(u));
-    current = '';
-    return;
+  const before = urls;
+  const pieces = new Map<number, HTMLCanvasElement>();
+  let drawn = 0;
+  try {
+    for (const l of LAYERS) {
+      let piece = pieces.get(l.seed);
+      if (!piece) {
+        piece = drawTrashPolkaInk(rgb, l.seed, w, h, dpr);
+        pieces.set(l.seed, piece);
+      }
+      const url = await inkLayerUrl(piece, l.opacity);
+      if (current !== key) {
+        // Another accent or theme was picked while this one was drawing
+        if (url) {
+          URL.revokeObjectURL(url);
+        }
+        return false;
+      }
+      if (url) {
+        // Each surface gets its ink as soon as it is drawn, the page first
+        urls = [...urls, url];
+        d.style.setProperty(l.css, `url('${url}')`);
+        drawn++;
+      }
+    }
+    return drawn === LAYERS.length;
   }
-  for (const [k, v] of values) {
-    d.style.setProperty(k, v);
+  finally {
+    pieces.forEach(p => (p.width = 0));
+    if (current === key) {
+      if (drawn === LAYERS.length) {
+        // The pictures before these were on the page until now
+        before.forEach(u => URL.revokeObjectURL(u));
+        urls = urls.filter(u => !before.includes(u));
+      }
+      else {
+        current = '';
+      }
+    }
   }
-  d.style.setProperty('--kt-tp-size', `${screenW}px ${screenH}px`);
-  urls.forEach(u => URL.revokeObjectURL(u));
-  urls = next;
 }

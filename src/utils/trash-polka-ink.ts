@@ -102,7 +102,7 @@ function rgba(c: Rgb, alphaByte: number) {
 
 class Ink {
   private readonly r: NetRandom;
-  private readonly layers: CanvasRenderingContext2D[] = [];
+  private readonly layers: { ctx: CanvasRenderingContext2D, left: number, top: number }[] = [];
 
   constructor(private ctx: CanvasRenderingContext2D, private readonly accent: Rgb, seed: number, private readonly w: number, private readonly h: number, private readonly base: DOMMatrix) {
     this.r = new NetRandom(seed);
@@ -168,17 +168,29 @@ class Ink {
   }
 
   // A group drawn at an opacity (DrawingContext.PushOpacity / PushOpacityMask): marks go to a
-  // scratch canvas with the same transform, then land on the parent in one pass.
-  private pushLayer() {
-    const depth = this.layers.length;
+  // scratch canvas with the same transform, then land on the parent in one pass. Its canvas is only
+  // as large as the marks' area: a piece has about 40 groups, and at the size of a 4K screen each
+  // they kept the page gray for many seconds.
+  private pushLayer(area?: { x: number, y: number, w: number, h: number }) {
+    const { width, height } = this.ctx.canvas;
+    const m = this.ctx.getTransform();
+    let [left, top, right, bottom] = [0, 0, width, height];
+    if (area) {
+      const corners = [[area.x, area.y], [area.x + area.w, area.y], [area.x, area.y + area.h], [area.x + area.w, area.y + area.h]];
+      const xs = corners.map(([x, y]) => m.a * x + m.c * y + m.e);
+      const ys = corners.map(([x, y]) => m.b * x + m.d * y + m.f);
+      left = clamp(Math.floor(Math.min(...xs)) - 1, 0, width - 1);
+      top = clamp(Math.floor(Math.min(...ys)) - 1, 0, height - 1);
+      right = clamp(Math.ceil(Math.max(...xs)) + 1, left + 1, width);
+      bottom = clamp(Math.ceil(Math.max(...ys)) + 1, top + 1, height);
+    }
     const c = document.createElement('canvas');
-    c.width = this.ctx.canvas.width;
-    c.height = this.ctx.canvas.height;
+    c.width = right - left;
+    c.height = bottom - top;
     const lctx = c.getContext('2d')!;
-    lctx.setTransform(this.ctx.getTransform());
-    this.layers.push(this.ctx);
+    lctx.setTransform(m.a, m.b, m.c, m.d, m.e - left, m.f - top);
+    this.layers.push({ ctx: this.ctx, left, top });
     this.ctx = lctx;
-    return depth;
   }
 
   private popLayer(opacity: number, mask?: (ctx: CanvasRenderingContext2D) => void) {
@@ -189,11 +201,12 @@ class Ink {
       mask(layer);
       layer.restore();
     }
-    this.ctx = this.layers.pop()!;
+    const { ctx, left, top } = this.layers.pop()!;
+    this.ctx = ctx;
     this.ctx.save();
     this.ctx.setTransform(1, 0, 0, 1, 0, 0);
     this.ctx.globalAlpha = opacity;
-    this.ctx.drawImage(layer.canvas, 0, 0);
+    this.ctx.drawImage(layer.canvas, left, top);
     this.ctx.restore();
     layer.canvas.width = 0;
   }
@@ -679,7 +692,9 @@ class Ink {
   }
 
   private smearBar(r: { x: number, y: number, w: number, h: number }, vertical: boolean, col: Rgb) {
-    this.pushLayer();
+    // The lines reach past the bar by up to 2, half their width, and 5% of its length
+    const past = Math.max(r.w, r.h) * 0.05 + 4;
+    this.pushLayer({ x: r.x - past, y: r.y - past, w: r.w + 2 * past, h: r.h + 2 * past });
     this.ctx.fillStyle = this.B(col, 0.55);
     this.ctx.fillRect(r.x, r.y, r.w, r.h);
     const across = vertical ? r.w : r.h;
