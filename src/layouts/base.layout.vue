@@ -1,13 +1,12 @@
 <script lang="ts" setup>
 import type { ToolCategory } from '@/tools/tools.types';
-import { ChevronLeft, Home2 } from '@vicons/tabler';
+import { ChevronLeft } from '@vicons/tabler';
 import { NIcon, useThemeVars } from 'naive-ui';
 import { storeToRefs } from 'pinia';
 import { RouterLink } from 'vue-router';
 import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
 import NavbarButtons from '@/components/NavbarButtons.vue';
 import ThemeDots from '@/components/ThemeDots.vue';
-import { config } from '@/config';
 import { useStyleStore } from '@/stores/style.store';
 import { useToolStore } from '@/tools/tools.store';
 import { picture } from '@/utils/px';
@@ -61,7 +60,7 @@ const tools = computed<ToolCategory[]>(() => [
     <template #titlebar>
       <div class="tb-row" :class="{ 'sider-collapsed': styleStore.isMenuCollapsed || styleStore.isSmallScreen }" flex items-center gap-2>
         <c-button
-          class="keep-circle"
+          class="keep-circle menu-button kt-cut kt-cut-icon"
           circle
           variant="text"
           :aria-label="$t('home.toggleMenu')"
@@ -70,23 +69,11 @@ const tools = computed<ToolCategory[]>(() => [
           <NIcon size="25" :component="ChevronLeft" class="menu-chevron" :class="{ collapsed: styleStore.isMenuCollapsed }" />
         </c-button>
 
-        <c-tooltip class="tb-home" :tooltip="$t('home.home')" position="bottom">
-          <c-button to="/" circle variant="text" :aria-label="$t('home.home')">
-            <NIcon size="25" :component="Home2" />
-          </c-button>
-        </c-tooltip>
-
         <!-- Mobile home link while the sidebar logo is hidden. -->
         <RouterLink to="/" class="tb-brand" :aria-label="t('layouts.base.homeLabel')">
           <img class="tb-brand-icon" src="/app-icon-512.png" alt="">
           <img class="tb-brand-wm" :src="wmSrc" alt="KillerTOOLS">
         </RouterLink>
-
-        <c-tooltip class="tb-uilib" :tooltip="$t('home.uiLib')" position="bottom">
-          <c-button v-if="config.app.env === 'development'" to="/c-lib" circle variant="text" :aria-label="$t('home.uiLib')">
-            <icon-mdi:brush-variant text-20px />
-          </c-button>
-        </c-tooltip>
 
         <!-- The first thing to give up width. It is never narrower than its word and shortcut. -->
         <div class="palette-wrap">
@@ -127,12 +114,26 @@ const tools = computed<ToolCategory[]>(() => [
   }
 }
 
-.tb-row > .keep-circle:first-child {
-  margin-inline-start: -42px;
+/* The menu button stands over the page's edge while the menu is open. What comes after it is as far away as the
+   buttons at the other end are from each other. */
+.tb-row > .menu-button {
+  margin-inline: -20PX 12px;
 }
 
-.tb-row.sider-collapsed > .keep-circle:first-child {
+.tb-row.sider-collapsed > .menu-button {
   margin-inline-start: 0;
+}
+
+@media (max-width: 600px) {
+  .tb-row > .menu-button {
+    margin-inline-end: 0;
+  }
+}
+
+@media (max-width: 470px) {
+  .tb-row > .menu-button {
+    margin-inline-end: 4px;
+  }
 }
 
 /* KillerSetup, its mark and its name at one height, with nothing drawn around them */
@@ -256,10 +257,6 @@ html:not(.dark) .tb-setup-wm.on-light {
   .tb-row {
     top: 0;
   }
-
-  .tb-row > .keep-circle:first-child {
-    margin-left: 0;
-  }
 }
 
 /* Titlebar brand: shown whenever the sidebar (and its logo) is collapsed or
@@ -269,10 +266,6 @@ html:not(.dark) .tb-setup-wm.on-light {
 }
 
 .tb-row.sider-collapsed {
-  .tb-home {
-    display: none; /* brand link doubles as home */
-  }
-
   .tb-brand {
     display: flex;
     flex-shrink: 0;
@@ -315,12 +308,6 @@ html:not(.dark) .tb-setup-wm.on-light {
     /* The art is transparent above and below the letters, so that part can
        overhang the row and the bar keeps its height */
     margin-block: -6px;
-  }
-
-  /* The component library button exists in development only, but its empty wrapper
-     still took a gap beside the wordmark */
-  .tb-uilib {
-    display: none;
   }
 }
 

@@ -1,0 +1,113 @@
+/* ── Buttons cut from paper ──────────────────────────────────────────────────
+   The apps' button shape (Controls/CutFace.cs in KillerUI): four straight edges,
+   none quite level. The piece covers the button's box and reaches past it by up to
+   2px at full size. The box itself stays, so nothing moves and the pointer finds it.
+   No outline, no rounding and no shadow. The states differ by their fill, and under
+   the pointer the piece rises by one pixel, with the paper's edge below it.
+   Sizes are written as PX, because these are the same on phones and desktops. */
+
+.kt-cut {
+  /* How far each corner is past the box, before it is scaled: x and y, clockwise from the top left */
+  --cut-1x: 0; --cut-1y: 3;
+  --cut-2x: 3; --cut-2y: 0;
+  --cut-3x: 0; --cut-3y: 2;
+  --cut-4x: 3; --cut-4y: 0;
+  /* 1 for a normal button, 0.6 for one with only an icon */
+  --cut-size: 1;
+  /* On the bars. An icon has no words to read, so its button can be quiet. */
+  --cut-face: color-mix(in srgb, #fff 14%, var(--kt-chrome));
+  --cut-hover: color-mix(in srgb, #fff 30%, var(--kt-chrome));
+  --cut-pressed: color-mix(in srgb, #fff 6%, var(--kt-chrome));
+  --cut-edge: color-mix(in srgb, #fff 40%, var(--cut-hover));
+  translate: 0 0;
+  transition: translate 130ms ease-out;
+}
+
+html:not(.dark) .kt-cut {
+  --cut-face: color-mix(in srgb, #000 10%, var(--kt-chrome));
+  --cut-hover: color-mix(in srgb, #000 27%, var(--kt-chrome));
+  --cut-pressed: color-mix(in srgb, #000 38%, var(--kt-chrome));
+  --cut-edge: color-mix(in srgb, #000 47%, var(--cut-hover));
+}
+
+.kt-cut-icon { --cut-size: 0.6; }
+
+html[data-kt-theme] .kt-cut.kt-cut {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+  filter: none;
+}
+
+.kt-cut::before,
+.kt-cut::after {
+  content: '';
+  position: absolute;
+  inset: -2PX;
+  clip-path: polygon(
+    calc(2PX - var(--cut-1x) * var(--cut-size) * 0.5PX) calc(2PX - var(--cut-1y) * var(--cut-size) * 0.5PX),
+    calc(100% - 2PX + var(--cut-2x) * var(--cut-size) * 0.5PX) calc(2PX - var(--cut-2y) * var(--cut-size) * 0.5PX),
+    calc(100% - 2PX + var(--cut-3x) * var(--cut-size) * 0.5PX) calc(100% - 2PX + var(--cut-3y) * var(--cut-size) * 0.5PX),
+    calc(2PX - var(--cut-4x) * var(--cut-size) * 0.5PX) calc(100% - 2PX + var(--cut-4y) * var(--cut-size) * 0.5PX)
+  );
+}
+
+.kt-cut::before {
+  z-index: -1;
+  background: var(--cut-face);
+}
+
+/* The paper's edge. It stays where the button was, so the pointer never loses the button by lifting it. */
+.kt-cut::after {
+  z-index: -2;
+  background: var(--cut-edge);
+  opacity: 0;
+  translate: 0 0;
+  transition: translate 130ms ease-out;
+}
+
+/* The other way round in right to left, like the rest of the page */
+html[dir='rtl'] .kt-cut::before,
+html[dir='rtl'] .kt-cut::after {
+  scale: -1 1;
+}
+
+@media (hover: hover) {
+  .kt-cut:not(:disabled, .disabled):hover {
+    translate: 0 -1PX;
+    transition-duration: 90ms;
+  }
+  .kt-cut:not(:disabled, .disabled):hover::before { background: var(--cut-hover); }
+  .kt-cut:not(:disabled, .disabled):hover::after {
+    opacity: 1;
+    translate: 0 1PX;
+    transition-duration: 90ms;
+  }
+}
+
+.kt-cut:not(:disabled, .disabled):active {
+  translate: 0 0;
+  transition-duration: 90ms;
+}
+.kt-cut:not(:disabled, .disabled):active::before { background: var(--cut-pressed); }
+.kt-cut:not(:disabled, .disabled):active::after {
+  translate: 0 0;
+  transition-duration: 90ms;
+}
+
+/* The keyboard's frame has the same cut, 2px wider on every side */
+.kt-cut.kt-cut:focus-visible::after {
+  inset: -4PX;
+  background: var(--kt-accent);
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (forced-colors: active) {
+  html[data-kt-theme] .kt-cut.kt-cut { border: 1PX solid ButtonText; }
+  html[data-kt-theme] .kt-cut.kt-cut:focus-visible { outline: 2PX solid Highlight; }
+  .kt-cut::before,
+  .kt-cut::after { content: none; }
+}
