@@ -739,37 +739,32 @@ html [class*="-category-header"][class] {
   cursor: not-allowed;
 }
 
-/* ── Themed tooltips (UNIVERSAL): App.vue converts every title attribute into
-   data-tip, and this renders it: modal tone, pane border, rounded. Native
-   OS tooltips are unstylable and read as a stray black bar on the dark UI. */
+/* ── The tooltip of the whole site (utils/tips.ts) ── */
 [data-tip] {
   position: relative;
 }
 
-/* A button whose menu is open has none, because the menu would cover half of it. */
-[data-tip]:not([aria-expanded='true']):hover::after {
-  content: attr(data-tip);
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--kt-modal, #141414);
-  color: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: 6px;
+.kt-tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 8PX));
   padding: 4px 10px;
-  font-family: Consolas, monospace;
-  font-size: 12px;
-  font-weight: normal;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  z-index: 400;
+  border: 1px solid var(--kt-menu-border, var(--kt-chrome-border, #1f1f1f));
+  border-radius: 2PX;
+  background: var(--kt-modal, #141414);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--kt-font-killer);
+  font-size: 13px;
+  line-height: 1.4;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   pointer-events: none;
 }
+.kt-tip[hidden] { display: none; }
 
-html:not(.dark) [data-tip]:not([aria-expanded='true']):hover::after {
-  color: rgba(0, 0, 0, 0.8);
+html:not(.dark) .kt-tip {
+  color: #24231C;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }

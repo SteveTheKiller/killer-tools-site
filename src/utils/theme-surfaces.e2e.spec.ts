@@ -28,17 +28,6 @@ for (const [theme, pane, bars] of THEMES) {
   });
 }
 
-test('the theme button hides its tooltip while its menu is open, which would cover half of it', async ({ page }) => {
-  await page.goto('/speed-test');
-  const button = page.locator('.sm-theme-trigger');
-  const tip = () => button.evaluate(element => getComputedStyle(element, '::after').content);
-  await button.hover();
-  expect(await tip()).toBe('"Theme"');
-  await button.click();
-  await expect(button).toHaveAttribute('aria-expanded', 'true');
-  expect(await tip()).toBe('""');
-});
-
 test.describe('on a 4K screen', () => {
   test.use({ viewport: { width: 3840, height: 2160 }, screen: { width: 3840, height: 2160 } });
 

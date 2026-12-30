@@ -44,6 +44,7 @@ import { useStyleStore } from './stores/style.store';
 import { buildOverridesFor } from './themes';
 import { isDesktop } from './utils/px';
 import { realNaive } from './utils/real-naive';
+import { showTips } from './utils/tips';
 
 const route = useRoute();
 const layout = computed(() => route?.meta?.layout ?? layouts.base);
@@ -144,33 +145,7 @@ watch(locale, (value) => {
   }
 }, { immediate: true });
 
-// Native title tooltips are unstylable OS chrome (they read as a stray black
-// bar over our dark UI). Convert every title attribute into data-tip, which
-// kt-terminal.css renders as a themed tooltip (pane-border, rounded, grain).
-// NaiveUI select internals get theirs stripped outright: their labels are
-// already fully visible and a tooltip there just cuts across the open menu.
-onMounted(() => {
-  const convertTitles = () => {
-    document.querySelectorAll('[title]').forEach((el) => {
-      const title = el.getAttribute('title');
-      if (!title) {
-        return;
-      }
-      el.removeAttribute('title');
-      if (!el.closest('.n-base-selection, .n-base-select-menu')) {
-        (el as HTMLElement).dataset.tip = title;
-      }
-    });
-  };
-  const observer = new MutationObserver(convertTitles);
-  observer.observe(document.body, {
-    subtree: true,
-    childList: true,
-    attributes: true,
-    attributeFilter: ['title'],
-  });
-  convertTitles();
-});
+onMounted(showTips);
 
 // KillerUI Bevel.cs: the edge is one device pixel at any zoom or DPI.
 const bevelDepth = ref(1);
