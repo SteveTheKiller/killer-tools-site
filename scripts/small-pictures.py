@@ -16,7 +16,7 @@ WIDE = {
     'app-icon-512': (44, 47),
     'android-chrome-192x192': (38, 44),
     'brand/killersetup': (28, 38, 44),
-    'brand/killersetup-icon': (162,),
+    'brand/killersetup-icon': (30, 162),
     'brand/killersetup-wordmark-dark': (118, 126, 441),
     'brand/killersetup-wordmark-light': (118, 126, 441),
     'brand/mcp': (21, 44, 162),
@@ -31,6 +31,10 @@ HIGH = {
 } | {
     # Only in the sidebar
     f'brand/killermcp-wordmark-{look}': (26,)
+    for look in ('dark', 'light')
+} | {
+    # In the search
+    f'brand/killersetup-wordmark-{look}': (30,)
     for look in ('dark', 'light')
 }
 # Drawn by hand at these sizes, so they're never made here. A new icon brings its own.

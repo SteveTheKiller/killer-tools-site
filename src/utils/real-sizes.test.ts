@@ -116,10 +116,27 @@ describe('every page', () => {
     expect(missing).toEqual([]);
   });
 
+  it('has the small pictures of every app in the lists of the menu, the cards and the search', () => {
+    const missing: string[] = [];
+    for (const file of ['src/components/ToolCard.vue', 'src/components/CollapsibleToolMenu.vue', 'src/modules/command-palette/components/command-palette-option.vue']) {
+      const code = read(file);
+      const sizes = (picture: RegExp) => [...new Set([...code.matchAll(picture)].map(m => realSide(Number(m[1]))))].flatMap(n => [n, n * 2]);
+      const icons = sizes(/picture\(brand\.icon, ([\d.]+)\)/g);
+      const names = sizes(/wordmark-(?:dark|light)\.png`, ([\d.]+), 'h'\)/g);
+      const brands = [...code.matchAll(/icon: '\/brand\/([\w-]+)\.png[^']*', wm: '(\w+)'/g)];
+      expect([brands.length >= 7, names.length]).toEqual([true, 2]);
+      missing.push(...brands.flatMap(([, icon, wm]) => [
+        ...icons.map(n => `${icon}-${n}w.png`),
+        ...names.flatMap(n => [`${wm}-wordmark-dark-${n}h.png`, `${wm}-wordmark-light-${n}h.png`]),
+      ]).filter(f => !existsSync(resolve(root, 'public/brand', f))));
+    }
+    expect(missing).toEqual([]);
+  });
+
   it('has the sidebar logo as wide on desktop screens as its pictures', async () => {
     const { template, styles } = parse(read('src/layouts/base.layout.vue')).descriptor;
     const css = flat(await built(styles[0].content.replace(/v-bind\([^)]*\)/g, 'var(--bound)'), 'layouts/base.layout.less'));
-    const shown = (part: string) => Number([...css.matchAll(new RegExp(`\\.sider-logo \\.${part}\\{[^}]*?(?<![-\\w])width: (\\d+)px`, 'g'))].at(-1)![1]);
+    const shown = (part: string) => Number([...css.matchAll(new RegExp(`\\.sider-logo \\.${part}\\{[^}]*?(?<![-\\w])width: (\\d+)px`, 'g'))].pop()![1]);
     const asked = (part: string) => realSide(Number(template!.content.match(new RegExp(`class="${part}" v-bind="picture\\([^,]+, (\\d+)\\)`))![1]));
     expect([shown('wm-bg'), shown('wm')]).toEqual([40, 163]);
     expect([asked('wm-bg'), asked('wm')]).toEqual([40, 163]);
