@@ -51,8 +51,8 @@ const filtered = computed(() => {
       :placeholder="t('tools.m365-sku-decoder.ui.searchPlaceholder')"
       autofocus
       raw-text
-      mb-4
     />
+    <SearchTip />
 
     <div class="mb-6 text-sm op-80">
       {{ tr('See also:') }} <a href="https://m365maps.com" target="_blank" rel="noopener" class="sku-link">M365 Maps</a> {{ tr('by Aaron Dinnage') }}

@@ -39,9 +39,9 @@ async function copyVendor() {
       autocapitalize="off"
       spellcheck="false"
       :validation-rules="macAddressValidationRules"
-      mb-3
       font-mono
     />
+    <SearchTip />
 
     <div class="kt-terminal">
       <div

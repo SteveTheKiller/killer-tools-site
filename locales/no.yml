@@ -1886,6 +1886,7 @@ components:
   shareLink:
     copied: Lenken er kopiert
     copy: Kopier lenke
+    tip: 'Du kan også skrive søket rett i adressen:'
   inputCopyable:
     copied: Kopiert!
     copy: Kopier til utklippstavlen

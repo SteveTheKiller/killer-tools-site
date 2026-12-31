@@ -38,8 +38,8 @@ const codesByCategoryFiltered = computed(() => {
       :placeholder="t('tools.http-status-codes.ui.searchPlaceholder')"
       autofocus
       raw-text
-      mb-4
     />
+    <SearchTip />
 
     <div v-for="{ codes, category } of codesByCategoryFiltered" :key="category" class="lookup-section">
       <div class="lookup-category-header">

@@ -1851,6 +1851,7 @@ components:
   shareLink:
     copied: Hivatkozás másolva
     copy: Hivatkozás másolása
+    tip: 'A keresést közvetlenül a címbe is beírhatod:'
   inputCopyable:
     copied: 'Másolva!'
     copy: 'Másolás vágólapra'

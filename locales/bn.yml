@@ -1851,6 +1851,7 @@ components:
   shareLink:
     copied: লিঙ্ক কপি হয়েছে
     copy: লিঙ্ক কপি করুন
+    tip: 'আপনি যা খুঁজছেন তা সরাসরি ঠিকানাতেও লিখতে পারেন:'
   inputCopyable:
     copied: কপি হয়েছে!
     copy: ক্লিপবোর্ডে কপি করুন

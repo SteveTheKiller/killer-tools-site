@@ -1882,6 +1882,7 @@ components:
   shareLink:
     copied: リンクをコピーしました
     copy: リンクをコピー
+    tip: '検索する言葉をアドレスに直接書くこともできます：'
   inputCopyable:
     copied: コピーしました!
     copy: クリップボードにコピー

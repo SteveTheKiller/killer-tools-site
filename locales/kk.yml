@@ -1882,6 +1882,7 @@ components:
   shareLink:
     copied: Сілтеме көшірілді
     copy: Сілтемені көшіру
+    tip: 'Іздейтін сөзді бірден мекенжайға жазуға да болады:'
   inputCopyable:
     copied: Көшірілді!
     copy: Буферге көшіру

@@ -145,6 +145,7 @@ const notes = computed(() => {
         {{ label('showOwn') }}
       </button>
     </form>
+    <SearchTip />
 
     <div v-if="loading" class="ip-note" role="status">
       {{ label('busy') }}

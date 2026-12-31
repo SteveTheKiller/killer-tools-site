@@ -15,5 +15,6 @@ export const tool = defineTool({
   component: () => import('./http-status-codes.vue'),
   fullscreen: true,
   icon: 'window-code',
+  searchExample: '404',
   createdAt: new Date('2023-04-13'),
 });

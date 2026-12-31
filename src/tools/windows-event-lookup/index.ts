@@ -8,5 +8,6 @@ export const tool = defineTool({
   component: () => import('./windows-event-lookup.vue'),
   fullscreen: true,
   icon: 'log-clock',
+  searchExample: '4625',
   createdAt: new Date('2026-03-31'),
 });

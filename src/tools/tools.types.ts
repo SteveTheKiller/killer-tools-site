@@ -11,6 +11,9 @@ export interface Tool {
   // The Killer apps have none, because they show their own.
   icon?: IconName
   redirectFrom?: string[]
+  // For a tool that keeps its search in the address (useShareLink): what comes after its path is looked for too, and
+  // the line on its page shows this one. A search anybody could have, never a real person's data.
+  searchExample?: string
   isNew: boolean
   isUpdated: boolean
   createdAt?: Date

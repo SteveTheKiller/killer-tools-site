@@ -46,8 +46,8 @@ const filtered = computed(() => {
       :placeholder="t('tools.exchange-ndr-lookup.ui.searchPlaceholder')"
       autofocus
       raw-text
-      mb-4
     />
+    <SearchTip />
 
     <div v-for="{ codes, category } of filtered" :key="category" class="lookup-section">
       <div class="lookup-category-header">

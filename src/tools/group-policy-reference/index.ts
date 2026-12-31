@@ -8,5 +8,6 @@ export const tool = defineTool({
   component: () => import('./group-policy-reference.vue'),
   fullscreen: true,
   icon: 'shield-list',
+  searchExample: 'password',
   createdAt: new Date('2026-03-31'),
 });

@@ -8,6 +8,7 @@ export const tool = defineTool({
   redirectFrom: ['/whois-checker', '/email-dns-checker'],
   component: () => import('./domain-lookup.vue'),
   icon: 'globe-search',
+  searchExample: 'example.com',
   fullscreen: true,
   createdAt: new Date('2026-04-09'),
   updatedAt: new Date('2026-12-29'),

@@ -492,7 +492,7 @@ async function runLookup() {
 <template>
   <div style="flex: 1 1 900px; max-width: 1400px; margin-top: 0;">
     <!-- Shared domain input -->
-    <div mb-6 flex gap-3>
+    <div mb-2 flex gap-3>
       <c-input-text
         v-model:value="domain"
         :placeholder="t('tools.domain-lookup.ui.domainPlaceholder')"
@@ -510,6 +510,8 @@ async function runLookup() {
         {{ loading ? t('tools.domain-lookup.ui.searching') : t('tools.domain-lookup.ui.search') }}
       </button>
     </div>
+
+    <SearchTip />
 
     <!-- Alerts -->
     <div v-if="whoisError" class="kt-alert kt-alert-error" style="margin-bottom: 16px;">

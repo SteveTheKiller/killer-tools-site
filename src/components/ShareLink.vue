@@ -1,6 +1,7 @@
 <script setup lang="ts">
 // Copies a link to what the open tool shows. A phone opens its own sheet for sharing instead.
 import { shared } from '@/composable/shareLink';
+import { searchLink } from '@/utils/searchPath';
 import { withoutSlash } from '@/utils/without-slash';
 
 const props = defineProps<{ title: string }>();
@@ -15,7 +16,7 @@ const isShown = computed(() => Object.keys(query.value).length > 0);
 
 async function share() {
   // The site's own address, because the Android app has another one
-  const url = `https://killertools.net${withoutSlash(route.path)}?${new URLSearchParams(query.value)}`;
+  const url = `https://killertools.net${searchLink(withoutSlash(route.path), query.value)}`;
   if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
     try {
       await navigator.share({ title: props.title, url });

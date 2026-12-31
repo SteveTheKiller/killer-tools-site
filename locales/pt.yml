@@ -1886,6 +1886,7 @@ components:
   shareLink:
     copied: Link copiado
     copy: Copiar link
+    tip: 'Você também pode escrever a busca direto no endereço:'
   inputCopyable:
     copied: Copiado!
     copy: Copiar para a área de transferência

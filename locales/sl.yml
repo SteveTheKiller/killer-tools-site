@@ -1851,6 +1851,7 @@ components:
   shareLink:
     copied: Povezava kopirana
     copy: Kopiraj povezavo
+    tip: 'Iskanje lahko vpišete tudi naravnost v naslov:'
   inputCopyable:
     copied: Kopirano!
     copy: Kopiraj v odložišče

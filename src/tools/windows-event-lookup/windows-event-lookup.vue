@@ -39,8 +39,8 @@ const filtered = computed(() => {
       :placeholder="t('tools.windows-event-lookup.ui.searchPlaceholder')"
       autofocus
       raw-text
-      mb-4
     />
+    <SearchTip />
 
     <div v-for="{ events, category, log } of filtered" :key="category" class="lookup-section">
       <div class="lookup-category-header wel-header">

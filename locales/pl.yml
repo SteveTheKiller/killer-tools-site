@@ -1882,6 +1882,7 @@ components:
   shareLink:
     copied: Skopiowano link
     copy: Kopiuj link
+    tip: 'Szukane hasło możesz też wpisać od razu w adresie:'
   inputCopyable:
     copied: Skopiowano!
     copy: Kopiuj do schowka

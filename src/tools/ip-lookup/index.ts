@@ -8,6 +8,7 @@ export const tool = defineTool({
   keywords: ['ip', 'address', 'lookup', 'whois', 'rdap', 'owner', 'provider', 'isp', 'asn', 'location', 'country', 'city', 'my ip', 'abuse', 'arin', 'ripe', 'ipv4', 'ipv6', 'network'],
   component: () => import('./ip-lookup.vue'),
   icon: 'place',
+  searchExample: '8.8.8.8',
   fullscreen: true,
   createdAt: new Date('2026-12-29'),
 });

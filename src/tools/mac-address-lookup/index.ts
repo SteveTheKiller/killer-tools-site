@@ -9,5 +9,6 @@ export const tool = defineTool({
   component: () => import('./mac-address-lookup.vue'),
   fullscreen: true,
   icon: 'network-card',
+  searchExample: '00:1B:63',
   createdAt: new Date('2023-04-06'),
 });

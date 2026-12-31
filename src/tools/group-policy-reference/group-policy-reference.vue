@@ -58,8 +58,8 @@ const filtered = computed(() => {
       :placeholder="t('tools.group-policy-reference.ui.searchPlaceholder')"
       autofocus
       raw-text
-      mb-6
     />
+    <SearchTip />
 
     <div class="lookup-grid" style="--lookup-column: 320px; --lookup-first: 110px">
       <template v-for="{ policies, category } of filtered" :key="category">

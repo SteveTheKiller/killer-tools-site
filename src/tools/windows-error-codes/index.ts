@@ -8,5 +8,6 @@ export const tool = defineTool({
   component: () => import('./windows-error-codes.vue'),
   fullscreen: true,
   icon: 'window-warning',
+  searchExample: '0x80070005',
   createdAt: new Date('2026-03-31'),
 });

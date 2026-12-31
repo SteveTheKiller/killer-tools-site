@@ -1851,6 +1851,7 @@ components:
   shareLink:
     copied: لنک کاپی ہو گیا
     copy: لنک کاپی کریں
+    tip: 'آپ اپنی تلاش سیدھے پتے میں بھی لکھ سکتے ہیں:'
   inputCopyable:
     copied: کاپی ہو گیا!
     copy: کلپ بورڈ پر کاپی کریں

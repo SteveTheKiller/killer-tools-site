@@ -8,5 +8,6 @@ export const tool = defineTool({
   component: () => import('./port-protocol-reference.vue'),
   fullscreen: true,
   icon: 'network-socket',
+  searchExample: '445',
   createdAt: new Date('2026-03-31'),
 });

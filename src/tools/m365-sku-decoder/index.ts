@@ -8,5 +8,6 @@ export const tool = defineTool({
   component: () => import('./m365-sku-decoder.vue'),
   fullscreen: true,
   icon: 'license',
+  searchExample: 'SPE_E5',
   createdAt: new Date('2026-03-31'),
 });

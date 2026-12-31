@@ -1851,6 +1851,7 @@ components:
   shareLink:
     copied: پیوند کپی شد
     copy: کپی پیوند
+    tip: 'می‌توانید عبارت جستجو را مستقیم در نشانی هم بنویسید:'
   inputCopyable:
     copied: کپی شد!
     copy: کپی در کلیپ‌بورد

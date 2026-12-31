@@ -5,6 +5,7 @@ import NotFound from './pages/404.page.vue';
 import HomePage from './pages/Home.page.vue';
 import { tools } from './tools';
 import { routes as demoRoutes } from './ui/demo/demo.routes';
+import { searchPathRoute } from './utils/searchPath';
 
 const toolsRoutes = tools.map(({ path, name, component, ...config }) => ({
   path,
@@ -71,6 +72,7 @@ const router = createRouter({
     },
     ...toolsRoutes,
     ...toolsRedirectRoutes,
+    ...tools.filter(({ searchExample }) => searchExample).map(({ path }) => searchPathRoute(path)),
     ...(config.app.env === 'development' ? demoRoutes : []),
     { path: '/:pathMatch(.*)*', name: 'NotFound', component: NotFound },
   ],

@@ -1851,6 +1851,7 @@ components:
   shareLink:
     copied: 링크 복사됨
     copy: 링크 복사
+    tip: '검색어를 주소에 바로 입력할 수도 있습니다:'
   inputCopyable:
     copied: 복사됨!
     copy: 클립보드에 복사

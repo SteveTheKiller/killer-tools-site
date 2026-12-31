@@ -55,6 +55,7 @@ const { searchResult } = useFuzzySearch({
         </template>
       </c-input-text>
     </div>
+    <SearchTip mx-auto max-w-600px />
 
     <div v-if="searchQuery.trim().length > 0">
       <div

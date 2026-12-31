@@ -8,5 +8,6 @@ export const tool = defineTool({
   component: () => import('./exchange-ndr-lookup.vue'),
   fullscreen: true,
   icon: 'mail-cross',
+  searchExample: '5.7.1',
   createdAt: new Date('2026-03-31'),
 });

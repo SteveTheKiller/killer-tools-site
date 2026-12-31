@@ -8,5 +8,6 @@ export const tool = defineTool({
   component: () => import('./gif-search.vue'),
   fullscreen: true,
   icon: 'picture-search',
+  searchExample: 'facepalm',
   createdAt: new Date('2026-05-02'),
 });

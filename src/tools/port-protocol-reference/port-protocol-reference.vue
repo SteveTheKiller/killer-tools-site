@@ -57,7 +57,7 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
 
 <template>
   <div style="flex: 1 1 900px; max-width: 1600px; margin-top: 0;">
-    <div mb-4 flex flex-wrap gap-3>
+    <div mb-2 flex flex-wrap gap-3>
       <c-input-text
         v-model:value="search"
         :placeholder="t('tools.portProtocolReference.ui.searchPlaceholder')"
@@ -78,6 +78,8 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
         {{ t('tools.portProtocolReference.ui.dangerousOnly') }}
       </button>
     </div>
+
+    <SearchTip />
 
     <div class="mb-4 text-sm op-80">
       {{ t('tools.portProtocolReference.ui.showingPorts', { count: totalVisible }) }}

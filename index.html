@@ -43,9 +43,19 @@
     <meta name="twitter:image:alt" content="KillerTools: free open-source browser tools for IT techs, killertools.net" />
 
 <script>
-    /* The visit counter never hears what somebody looked for: not from the address (data-exclude-search), and not from the title, where it stands before the last dot. */
-    function ktCount(_type, visit) {
-      return Object.assign({}, visit, { title: String(visit.title || '').split(' · ').pop() });
+    /* The visit counter never hears what somebody looked for: not from the address, where it stands after the question mark (data-exclude-search) or after the name of the tool, and not from the title, where it stands before the last dot. */
+    function ktCount(type, visit) {
+      function page(address) {
+        var own = String(address || '').indexOf(location.origin + '/') === 0;
+        return own ? address.replace(/#.*$/, '').replace(/^(\w+:\/\/[^/]+\/[^/?]+)\/[^?]+/, '$1') : address;
+      }
+      var seen = Object.assign({}, visit, { url: page(visit.url), referrer: page(visit.referrer), title: String(visit.title || '').split(' · ').pop() });
+      /* killertools.net/cve-lookup/log4shell goes on to the tool itself, which is the same visit */
+      if (type === 'event' && !visit.name) {
+        if (ktCount.last === seen.url) { return null; }
+        ktCount.last = seen.url;
+      }
+      return seen;
     }
   </script>
   <script defer src="https://koya.thekiller.net/script.js" data-website-id="1591e017-baaf-4c59-8c6d-fd43e590a58c" data-exclude-search="true" data-before-send="ktCount"></script>

@@ -1882,6 +1882,7 @@ components:
   shareLink:
     copied: Bağlantı kopyalandı
     copy: Bağlantıyı kopyala
+    tip: 'Aramanı doğrudan adrese de yazabilirsin:'
   inputCopyable:
     copied: Kopyalandı!
     copy: Panoya kopyala

@@ -1852,6 +1852,7 @@ components:
   shareLink:
     copied: تم نسخ الرابط
     copy: نسخ الرابط
+    tip: 'يمكنك أيضًا كتابة ما تبحث عنه في العنوان مباشرةً:'
   inputCopyable:
     copied: تم النسخ!
     copy: نسخ إلى الحافظة

@@ -1851,6 +1851,7 @@ components:
   shareLink:
     copied: Link copied
     copy: Copy link
+    tip: 'You can also put your search right in the address:'
   inputCopyable:
     copied: Copied!
     copy: Copy to clipboard

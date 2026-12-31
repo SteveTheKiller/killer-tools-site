@@ -1882,6 +1882,7 @@ components:
   shareLink:
     copied: 已复制链接
     copy: 复制链接
+    tip: '也可以把要搜索的内容直接写在网址里：'
   inputCopyable:
     copied: 已复制!
     copy: 复制到剪贴板

@@ -42,6 +42,13 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
+/** GitHub Pages has no file for an address with a search, and answers with 404.html, which goes on to the front page. */
+async function asOnGitHub(page: Page) {
+  await page.route(address => TOOLS.some(({ path }) => address.pathname.startsWith(`${path}/`)) || address.pathname.startsWith('/nothing'), (route) => {
+    return route.request().isNavigationRequest() ? route.fulfill({ status: 404, contentType: 'text/html', path: 'public/404.html' }) : route.fallback();
+  });
+}
+
 const field = (page: Page) => page.locator('.tool-content input').first();
 const button = (page: Page) => page.getByTestId('share-link');
 const copied = (page: Page) => page.evaluate(() => (window as unknown as { copied: string }).copied);
@@ -59,16 +66,70 @@ for (const { path, query, shows, button: waits } of TOOLS) {
     }
     await button(page).click();
     await expect(button(page)).toHaveAccessibleName('Link copied');
-    const link = new URL(await copied(page));
-    expect(link.origin + link.pathname).toBe(`https://killertools.net${path}`);
-    expect(link.searchParams.get('q')).toBe(query);
+    const link = await copied(page);
+    expect(link).toBe(`https://killertools.net${path}/${encodeURIComponent(query).replace(/%3A/g, ':')}`);
 
     // Somebody else opens it
-    await page.goto(path + link.search);
+    await asOnGitHub(page);
+    await page.goto(link.replace('https://killertools.net', ''));
+    await expect(page).toHaveURL(address => address.pathname === path && address.searchParams.get('q') === query);
     await expect(field(page)).toHaveValue(query);
     await expect(page.locator('.tool-content')).toContainText(shows);
     await expect(page).toHaveTitle(new RegExp(`^${query.replace(/[.&]/g, '\\$&')} · .+ \\| Killer Tools$`));
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://killertools.net${path}`);
+  });
+}
+
+for (const [address, path, query] of [
+  ['/cve-lookup/killerpdf', '/cve-lookup', 'killerpdf'],
+  ['/cve-lookup/log4shell', '/cve-lookup', 'log4shell'],
+  ['/domain-lookup/example.com', '/domain-lookup', 'example.com'],
+  ['/ip-lookup/10.0.0.0/24', '/ip-lookup', '10.0.0.0/24'],
+  ['/emoji-picker/thumbs up', '/emoji-picker', 'thumbs up'],
+  ['/gif-search/C++', '/gif-search', 'C++'],
+  ['/gif-search/C%23', '/gif-search', 'C#'],
+  ['/gif-search/error#5', '/gif-search', 'error#5'],
+  ['/gif-search/why%3F', '/gif-search', 'why?'],
+  ['/gif-search/100%25', '/gif-search', '100%'],
+  ['/http-status-codes/не найдено', '/http-status-codes', 'не найдено'],
+  [`/http-status-codes/${'x'.repeat(300)}`, '/http-status-codes', 'x'.repeat(200)],
+]) {
+  test(`a first visit to ${address.slice(0, 40)} looks for it, and Back leaves the page`, async ({ page }) => {
+    await asOnGitHub(page);
+    await page.goto('/about');
+    await page.goto(address);
+    await expect(field(page)).toHaveValue(query);
+    expect(new URL(page.url()).pathname).toBe(path);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/about$/);
+    await page.goForward();
+    await expect(field(page)).toHaveValue(query);
+  });
+}
+
+test('a search in the path keeps the other fields, and a tool that is not there is still not found', async ({ page }) => {
+  await asOnGitHub(page);
+  await page.goto('/port-protocol-reference/snmp?protocol=UDP');
+  await expect(field(page)).toHaveValue('snmp');
+  await expect(page.getByRole('button', { name: 'UDP', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await button(page).click();
+  expect(await copied(page)).toBe('https://killertools.net/port-protocol-reference/snmp?protocol=UDP');
+  await page.goto('/nothing/log4shell');
+  await expect(page.locator('.n-layout.content')).toContainText('404');
+});
+
+for (const { path, shows } of TOOLS) {
+  test(`${path}: the small line shows a search of its own, and it works`, async ({ page }) => {
+    await page.goto(path);
+    const link = page.locator('.search-tip a');
+    const address = (await link.textContent())!.trim();
+    expect(address).toMatch(new RegExp(`^killertools\\.net${path}/[^/]+$`));
+    await link.click();
+    await expect(field(page)).toHaveValue(address.split('/').pop()!);
+    expect(new URL(page.url()).pathname).toBe(path);
+    await expect(page.locator('.tool-content')).toContainText(path === '/mac-address-lookup' ? 'Apple, Inc.' : shows);
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
   });
 }
 
@@ -114,7 +175,7 @@ test('somebody\'s own address goes into a link by the button only', async ({ pag
   expect(page.url()).not.toContain('?');
   expect(await page.title()).not.toContain(OWN);
   await button(page).click();
-  expect(await copied(page)).toBe(`https://killertools.net/ip-lookup?q=${OWN}`);
+  expect(await copied(page)).toBe(`https://killertools.net/ip-lookup/${OWN}`);
   expect(page.url()).not.toContain(OWN);
 });
 
@@ -126,4 +187,30 @@ test('the visit counter doesn\'t hear what somebody looked for', async ({ page }
   const name = await counter.getAttribute('data-before-send');
   const sent = await page.evaluate(name => (window as any)[name!]('event', { title: document.title, url: '/http-status-codes' }), name);
   expect(sent).toEqual({ title: 'HTTP status codes | Killer Tools', url: '/http-status-codes' });
+});
+
+test('the visit counter hears of one visit to the tool from a short link, and nothing of the search', async ({ page }) => {
+  await asOnGitHub(page);
+  await page.goto('/http-status-codes/404');
+  await expect(field(page)).toHaveValue('404');
+  const sent = await page.evaluate(() => {
+    const at = (path: string) => location.origin + path;
+    const visit = (url: string, referrer = '', type = 'event', name?: string) => (window as any).ktCount(type, { title: 'x', url: at(url), referrer, name });
+    return [
+      visit('/cve-lookup/secret/word#more', 'https://www.reddit.com/r/KillerTools/comments/1'),
+      visit('/cve-lookup', at('/cve-lookup/secret')),
+      visit('/cve-lookup/secret', '', 'performance'),
+      visit('/cve-lookup/secret', '', 'event', 'a click'),
+      visit('/gif-search//secret', at('/cve-lookup/secret%20word')),
+      visit('/setup'),
+    ].map(visit => visit && [visit.url, visit.referrer].map(address => address.replace(location.origin, '')));
+  });
+  expect(sent).toEqual([
+    ['/cve-lookup', 'https://www.reddit.com/r/KillerTools/comments/1'],
+    null,
+    ['/cve-lookup', ''],
+    ['/cve-lookup', ''],
+    ['/gif-search', '/cve-lookup'],
+    ['/setup', ''],
+  ]);
 });

@@ -78,7 +78,7 @@ async function copyGif(gif: GifResult) {
 
 <template>
   <div style="flex: 1 1 900px; max-width: 1400px; margin-top: 0;">
-    <div mb-4 flex flex-wrap items-center gap-3>
+    <div mb-2 flex flex-wrap items-center gap-3>
       <c-input-text
         v-model:value="query"
         :placeholder="t('tools.gif-search.ui.searchPlaceholder')"
@@ -102,6 +102,8 @@ async function copyGif(gif: GifResult) {
         {{ loading ? t('tools.gif-search.ui.searching') : t('tools.gif-search.ui.search') }}
       </button>
     </div>
+
+    <SearchTip />
 
     <div v-if="error" class="kt-alert kt-alert-error" style="margin-bottom: 16px;">
       <button class="kt-alert-close kt-cut kt-cut-bare kt-cut-icon" @click="error = ''">

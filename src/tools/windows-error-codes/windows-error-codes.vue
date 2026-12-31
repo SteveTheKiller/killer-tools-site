@@ -45,8 +45,8 @@ const filtered = computed(() => {
       :placeholder="t('tools.windows-error-codes.ui.searchPlaceholder')"
       autofocus
       raw-text
-      mb-4
     />
+    <SearchTip />
 
     <div v-for="{ errors, category } of filtered" :key="category" class="lookup-section">
       <div class="lookup-category-header">

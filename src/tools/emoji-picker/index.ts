@@ -9,5 +9,6 @@ export const tool = defineTool({
   component: () => import('./emoji-picker.vue'),
   fullscreen: true,
   icon: 'smile',
+  searchExample: 'rocket',
   createdAt: new Date('2023-08-07'),
 });

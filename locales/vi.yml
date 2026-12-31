@@ -1886,6 +1886,7 @@ components:
   shareLink:
     copied: Đã sao chép liên kết
     copy: Sao chép liên kết
+    tip: 'Bạn cũng có thể ghi từ khóa tìm kiếm ngay trong địa chỉ:'
   inputCopyable:
     copied: Đã sao chép!
     copy: Sao chép vào clipboard
