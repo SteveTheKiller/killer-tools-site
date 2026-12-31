@@ -136,8 +136,9 @@ html:not(.dark) .tc-wm-light {
   font-family: var(--kt-font-card-title);
 }
 
-html:not(.dark) .tc-title {
-  color: #24231C;
+/* Past the gray that the shared title bar gives everything in it in Light (kt-terminal.css) */
+html:not(.dark) .tc-bar .tc-bar-left .tc-title {
+  color: #24231C !important;
 }
 
 .tc-new {

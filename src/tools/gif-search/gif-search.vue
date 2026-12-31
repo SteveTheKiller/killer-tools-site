@@ -114,14 +114,14 @@ async function copyGif(gif: GifResult) {
         <img
           :src="hoveredId === gif.id ? gif.fullUrl : gif.previewUrl"
           :alt="gif.title"
-          class="gif-img"
+          class="gif-img kt-card-fill"
           loading="lazy"
         >
-        <div v-if="copiedId === gif.id" class="gif-overlay-copied">
+        <div v-if="copiedId === gif.id" class="gif-overlay-copied kt-card-fill">
           <n-icon :component="Check" size="26" />
           <span>{{ t('tools.gif-search.ui.copied') }}</span>
         </div>
-        <div v-else-if="hoveredId === gif.id" class="gif-overlay-hover">
+        <div v-else-if="hoveredId === gif.id" class="gif-overlay-hover kt-card-fill">
           <n-icon :component="Copy" size="18" />
           <span>{{ t('tools.gif-search.ui.copyUrl') }}</span>
         </div>

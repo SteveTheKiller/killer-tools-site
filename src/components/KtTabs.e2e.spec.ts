@@ -35,7 +35,7 @@ for (const theme of ['dark', 'light', 'trashpolka']) {
 
     const at = (await closed.boundingBox())!.y;
     await closed.hover();
-    await expect.poll(() => closed.evaluate(tab => [getComputedStyle(tab).translate, getComputedStyle(tab, '::before').clipPath.startsWith('polygon'), getComputedStyle(tab, '::before').backgroundColor !== getComputedStyle(tab, '::after').backgroundColor])).toEqual(['0px -1px', true, true]);
+    await expect.poll(() => closed.evaluate(tab => [getComputedStyle(tab).translate, getComputedStyle(tab, '::before').clipPath.startsWith('polygon'), getComputedStyle(tab, '::before').backgroundImage === 'none' && getComputedStyle(tab, '::after').backgroundImage.includes('gradient')])).toEqual(['0px -1px', true, true]);
     expect((await closed.boundingBox())!.y).toBeCloseTo(at - 1, 1);
 
     await closed.click();

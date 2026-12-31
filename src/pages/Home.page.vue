@@ -222,8 +222,6 @@ html:not(.dark) .home-setup-wm.on-light {
   font-size: 1.3rem;
   font-weight: normal;
   letter-spacing: 0.5px;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 /* "All the tools": with air above the row (it follows the Newest strip) and a touch below */
@@ -249,13 +247,6 @@ html:not(.dark) .home-setup-wm.on-light {
   letter-spacing: 0.5px;
   /* Never breaks mid-title; the sort buttons wrap to the next row instead */
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.94);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-html:not(.dark) .home-all-tools {
-  color: #1a1a1a;
-  text-shadow: none;
 }
 
 .height-enter-active,

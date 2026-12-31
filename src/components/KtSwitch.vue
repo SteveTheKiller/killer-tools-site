@@ -12,7 +12,8 @@ const GAP = 3;
 const LEAN = 2;
 
 const words = ref<HTMLElement>();
-const piece = ref(NOWHERE);
+// The piece, the half of it that is dark along its edge, and the face on both
+const piece = ref({ '--piece': NOWHERE, '--piece-dark': NOWHERE, '--piece-face': NOWHERE });
 // The piece is in its first place at once and slides from there
 const moves = ref(false);
 
@@ -20,14 +21,26 @@ function place() {
   const row = words.value;
   const button = row?.children[props.options.findIndex(option => option.value === props.value)] as HTMLElement | undefined;
   if (!row || !button?.offsetWidth) {
-    piece.value = NOWHERE;
+    piece.value = { '--piece': NOWHERE, '--piece-dark': NOWHERE, '--piece-face': NOWHERE };
     return;
   }
   const left = Math.max(button.offsetLeft, GAP + LEAN);
   const right = Math.min(button.offsetLeft + button.offsetWidth, row.clientWidth - GAP - LEAN);
   const bottom = row.clientHeight - GAP;
   const lean = getComputedStyle(row).direction === 'rtl' ? -LEAN : LEAN;
-  piece.value = `polygon(${left + lean}px ${GAP + 0.5}px, ${right + lean}px ${GAP}px, ${right - lean}px ${bottom}px, ${left - lean}px ${bottom}px)`;
+  const corners = (edge: number) => [
+    `${left + lean + edge}px ${GAP + 0.5 + edge}px`,
+    `${right + lean - edge}px ${GAP + edge}px`,
+    `${right - lean - edge}px ${bottom - edge}px`,
+    `${left - lean + edge}px ${bottom - edge}px`,
+  ];
+  const [, topRight, bottomRight, bottomLeft] = corners(0);
+  piece.value = {
+    '--piece': `polygon(${corners(0).join(', ')})`,
+    // Four corners as well, so it slides along
+    '--piece-dark': `polygon(${[topRight, bottomRight, bottomRight, bottomLeft].join(', ')})`,
+    '--piece-face': `polygon(${corners(1).join(', ')})`,
+  };
 }
 
 // Another language, a font that has come or a turned phone moves the words
@@ -59,7 +72,7 @@ watch(() => props.value, place, { flush: 'post' });
           {{ option.label }}
         </button>
       </div>
-      <div class="kt-switch-words kt-switch-piece" :class="{ 'kt-switch-moves': moves }" :style="{ clipPath: piece }" aria-hidden="true">
+      <div class="kt-switch-words kt-switch-piece" :class="{ 'kt-switch-moves': moves }" :style="piece" aria-hidden="true">
         <span v-for="option in options" :key="String(option.value)" class="kt-switch-word">{{ option.label }}</span>
       </div>
     </div>

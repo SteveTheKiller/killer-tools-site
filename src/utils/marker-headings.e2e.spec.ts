@@ -87,7 +87,7 @@ for (const theme of ['black', 'dark', 'light', 'blood', 'greed', 'cyanotic', 'ec
   });
 }
 
-test('a stroke follows the theme and goes where the theme has none', async ({ page }) => {
+test('a stroke follows the theme, and the front page has its two in every theme', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('kt-theme', 'light'));
   await open(page, '/');
   const newest = page.locator('.home-newest');
@@ -96,6 +96,7 @@ test('a stroke follows the theme and goes where the theme has none', async ({ pa
   await expect(newest).toHaveAttribute('data-marker', '');
   const light = await stroke();
   await page.evaluate(() => document.documentElement.setAttribute('data-kt-theme', 'blood'));
-  await expect(newest).not.toHaveAttribute('data-marker');
   await expect.poll(stroke).not.toBe(light);
+  await expect(newest).toHaveAttribute('data-marker', '');
+  await expect(page.locator('.home-all-tools')).toHaveAttribute('data-marker', '');
 });

@@ -32,7 +32,7 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
     role="option"
     :aria-selected="selected"
     class="cp-option"
-    :class="{ 'cp-option-selected': selected }"
+    :class="{ 'cp-option-selected kt-picked-piece': selected }"
     w-full flex cursor-pointer items-center overflow-hidden
     @click="() => emit('activated', option)"
   >
@@ -86,8 +86,7 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
   }
 }
 
-.cp-option.cp-option-selected.cp-option-selected {
-  background: var(--kt-selection);
+.cp-option.cp-option-selected {
   color: var(--kt-selection-text);
 }
 

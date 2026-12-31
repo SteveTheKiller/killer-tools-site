@@ -2,10 +2,11 @@
    Killer Sans in black on a stroke in the heading color (utils/marker-headings.ts
    draws it). The room around the words is the apps' own: 7px left, 8px right and
    3px above and below at 13px. The sides grow with the letters. */
-:is(.kt-heading, .site-title, .cat-name, .tool-title-compact, .kt-terminal-bar-title, [class*="-terminal-bar-title"], [class*="-terminal-title"]:not([class*="-sub"])),
-html[data-kt-theme='light'] :is(.n-layout h2, .home-all-tools, .home-newest) {
+:is(.kt-heading, .site-title, .cat-name, .tool-title-compact, .kt-terminal-bar-title, [class*="-terminal-bar-title"], [class*="-terminal-title"]:not([class*="-sub"]), .home-all-tools, .home-newest, .n-layout h2) {
   --marker: 1;
 }
+/* As wide as its words, or the stroke's end hangs over the side of the page */
+:is(.home-newest, .n-layout h2) { width: fit-content; }
 
 html [data-marker][data-marker][data-marker] {
   --marker-ink: var(--kt-heading, var(--kt-accent));
@@ -40,18 +41,19 @@ html[data-kt-theme='light'] [data-marker][data-marker][data-marker] {
    the pointer. The slants lie inside the row, so no piece covers its neighbor, and
    nothing in a row moves. The numbers are how far each corner stands in from the
    row: x and y, clockwise from the top left. */
+html[data-kt-theme] .n-menu .n-menu-item-content { --cut: polygon(0 1PX, calc(100% - 3PX) 0, 100% calc(100% - 2PX), 2PX 100%); }
 html[data-kt-theme] .n-menu .n-menu-item-content::before {
-  --cut: polygon(0 1PX, calc(100% - 3PX) 0, 100% calc(100% - 2PX), 2PX 100%);
   background: none;
   border-radius: 0;
   clip-path: var(--cut);
   transition: none;
 }
-html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n + 2) > .n-menu-item-content::before { --cut: polygon(2PX 0, 100% 2PX, calc(100% - 2PX) 100%, 0 calc(100% - 1PX)); }
-html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n + 3) > .n-menu-item-content::before { --cut: polygon(0 0, calc(100% - 1PX) 2PX, 100% 100%, 3PX calc(100% - 1PX)); }
-html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n + 4) > .n-menu-item-content::before { --cut: polygon(3PX 2PX, 100% 0, calc(100% - 1PX) calc(100% - 1PX), 0 100%); }
-html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n) > .n-menu-item-content::before { --cut: polygon(1PX 2PX, calc(100% - 2PX) 0, 100% 100%, 0 calc(100% - 2PX)); }
+html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n + 2) > .n-menu-item-content { --cut: polygon(2PX 0, 100% 2PX, calc(100% - 2PX) 100%, 0 calc(100% - 1PX)); }
+html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n + 3) > .n-menu-item-content { --cut: polygon(0 0, calc(100% - 1PX) 2PX, 100% 100%, 3PX calc(100% - 1PX)); }
+html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n + 4) > .n-menu-item-content { --cut: polygon(3PX 2PX, 100% 0, calc(100% - 1PX) calc(100% - 1PX), 0 100%); }
+html[data-kt-theme] .n-menu .n-menu-item:nth-child(5n) > .n-menu-item-content { --cut: polygon(1PX 2PX, calc(100% - 2PX) 0, 100% 100%, 0 calc(100% - 2PX)); }
 html[data-kt-theme][dir='rtl'] .n-menu .n-menu-item-content::before { scale: -1 1; }
+html[data-kt-theme][dir='rtl'] .n-menu .n-menu-item-content::after { scale: -1 1; }
 
 /* See-through, so the sidebar's grain and its gradient stay in it */
 @media (hover: hover) {
@@ -67,13 +69,62 @@ html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected::
   html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected:hover::before { background: linear-gradient(var(--kt-selection-hover), var(--kt-selection-hover)), var(--kt-selection); }
 }
 html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected:active::before { background: linear-gradient(#00000038, #00000038), var(--kt-selection); }
+/* Its two edges lie inside the row as well, so the fill is a pixel smaller */
+html[data-kt-theme] .n-menu .n-menu-item-content--selected:not(:active) { isolation: isolate; }
+html[data-kt-theme] .n-menu .n-menu-item-content--selected:not(:active)::before { z-index: -1; margin: 1PX; }
+html[data-kt-theme] .n-menu .n-menu-item-content--selected:not(:active)::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset-block: 0;
+  /* The row's own (CollapsibleToolMenu.vue) */
+  inset-inline: 0 7px;
+  clip-path: var(--cut);
+  background: var(--kt-edges-turned), var(--kt-selection);
+}
+
+/* ── The two edges of raised paper ───────────────────────────────────────────
+   Light along the top and the left, dark along the foot and the right, one pixel
+   each. A second piece of the same cut lies behind the face and is a pixel larger
+   all round. Its fill changes at the diagonal between the other two corners. What
+   is picked and the main buttons always have them, other pieces while they are
+   raised under the pointer, and nothing has them while it is pressed. */
+html {
+  --kt-edge-light: rgba(255, 255, 255, 0.38);
+  --kt-edge-dark: rgba(0, 0, 0, 0.55);
+  /* The strips at the top and the foot are whole, or a wide piece would change its color well before the corner */
+  --kt-edge-top: linear-gradient(var(--kt-edge-light), var(--kt-edge-light)) 0 0 / 100% 3PX no-repeat;
+  --kt-edge-foot: linear-gradient(var(--kt-edge-dark), var(--kt-edge-dark)) 0 100% / 100% 3PX no-repeat;
+  --kt-edges: var(--kt-edge-top), var(--kt-edge-foot), linear-gradient(to bottom right, var(--kt-edge-light) 50%, var(--kt-edge-dark) 50%) 0 3PX / 100% calc(100% - 6PX) no-repeat;
+  /* For pieces that are drawn the other way round in right to left. The light stays on the left. */
+  --kt-edges-turned: var(--kt-edges);
+}
+html[data-kt-theme='light'] { --kt-edge-light: rgba(255, 255, 255, 0.7); --kt-edge-dark: rgba(0, 0, 0, 0.4); }
+html[dir='rtl'] { --kt-edges-turned: var(--kt-edge-top), var(--kt-edge-foot), linear-gradient(to bottom left, var(--kt-edge-light) 50%, var(--kt-edge-dark) 50%) 0 3PX / 100% calc(100% - 6PX) no-repeat; }
+
+/* Picked rows and boxes that are clipped themselves: the edges are their own fill, and the face lies on it */
+html[data-kt-theme] .kt-picked-piece.kt-picked-piece.kt-picked-piece {
+  position: relative;
+  isolation: isolate;
+  background: var(--kt-edges), var(--kt-selection) !important;
+}
+html .kt-picked-piece::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 1PX;
+  clip-path: inherit;
+  background: var(--kt-selection);
+}
+html[data-kt-theme] .kt-picked-piece.kt-picked-piece.kt-picked-piece:active { background: linear-gradient(#00000038, #00000038), var(--kt-selection) !important; }
+html .kt-picked-piece:active::before { content: none; }
 
 /* ── Buttons cut from paper ──────────────────────────────────────────────────
    The apps' button shape (Controls/CutFace.cs in KillerUI): four straight edges,
    none quite level. The piece covers the button's box and reaches past it by up to
    2px at full size. The box itself stays, so nothing moves and the pointer finds it.
    No outline, no rounding and no shadow. The states differ by their fill, and under
-   the pointer the piece rises by one pixel, with the paper's edge below it.
+   the pointer the piece rises by one pixel and gets its two edges.
    Sizes are written as PX, because these are the same on phones and desktops. */
 
 .kt-cut {
@@ -88,7 +139,6 @@ html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected:a
   --cut-face: color-mix(in srgb, #fff 14%, var(--kt-chrome));
   --cut-hover: color-mix(in srgb, #fff 30%, var(--kt-chrome));
   --cut-pressed: color-mix(in srgb, #fff 6%, var(--kt-chrome));
-  --cut-edge: color-mix(in srgb, #fff 40%, var(--cut-hover));
   --cut-ink: rgba(255, 255, 255, 0.9);
   translate: 0 0;
   transition: translate 130ms ease-out;
@@ -99,7 +149,6 @@ html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected:a
   --cut-face: color-mix(in srgb, #000 10%, var(--kt-chrome));
   --cut-hover: color-mix(in srgb, #000 27%, var(--kt-chrome));
   --cut-pressed: color-mix(in srgb, #000 38%, var(--kt-chrome));
-  --cut-edge: color-mix(in srgb, #000 47%, var(--cut-hover));
   --cut-ink: #24231C;
 }
 
@@ -117,25 +166,19 @@ html { --cut-under: var(--kt-bg); }
   --cut-face: var(--kt-main);
   --cut-hover: linear-gradient(var(--kt-main-hover), var(--kt-main-hover)), var(--kt-main);
   --cut-pressed: linear-gradient(var(--kt-main-pressed), var(--kt-main-pressed)), var(--kt-main);
-  --cut-edge: color-mix(in srgb, #fff 60%, var(--kt-accent));
   --cut-ink: var(--kt-main-text);
 }
-html:not(.dark) .kt-cut-main {
-  --cut-edge: color-mix(in srgb, #000 47%, var(--kt-accent-sel));
-  --cut-ink: var(--kt-main-text);
-}
+html:not(.dark) .kt-cut-main { --cut-ink: var(--kt-main-text); }
 .kt-cut-gray {
   --cut-face: linear-gradient(#a4a4a4, #878787);
   --cut-hover: linear-gradient(#cbcbcb, #adadad);
   --cut-pressed: linear-gradient(#939393, #767676);
-  --cut-edge: #eaeaea;
   --cut-ink: #111;
 }
 html:not(.dark) .kt-cut-gray {
   --cut-face: #b4b4b4;
   --cut-hover: #8f8f8f;
   --cut-pressed: #a1a1a1;
-  --cut-edge: #4a4a4a;
   --cut-ink: #111;
 }
 
@@ -164,11 +207,10 @@ html:not(.dark) .kt-cut-bare:focus-visible { --cut-face: color-mix(in srgb, #000
 html[data-kt-theme] .kt-cut-close.kt-cut-close.kt-cut-close {
   --cut-hover: #C42B1C;
   --cut-pressed: #8D1F14;
-  --cut-edge: color-mix(in srgb, #fff 55%, #C42B1C);
   --cut-ink: #ff6666;
 }
 html:is([data-kt-theme='decay'], [data-kt-theme='malaise'], [data-kt-theme='sepulchre'], [data-kt-theme='mourning']) .kt-cut-close.kt-cut-close.kt-cut-close { --cut-ink: #ff8a8a; }
-html[data-kt-theme='light'] .kt-cut-close.kt-cut-close.kt-cut-close { --cut-edge: #5e150e; --cut-ink: #a81c1c; }
+html[data-kt-theme='light'] .kt-cut-close.kt-cut-close.kt-cut-close { --cut-ink: #a81c1c; }
 html[data-kt-theme] .kt-cut-close.kt-cut-close.kt-cut-close:is(:active, :focus-visible) { --cut-face: #C42B1C; --cut-ink: #fff; }
 @media (hover: hover) {
   html[data-kt-theme] .kt-cut-close.kt-cut-close.kt-cut-close:hover { --cut-ink: #fff; }
@@ -214,15 +256,12 @@ html[data-kt-theme] :is(.kt-cut-choice, .kt-cut-bare).kt-cut.kt-cut[aria-pressed
   --cut-face: var(--kt-selection);
   --cut-hover: linear-gradient(var(--kt-selection-hover), var(--kt-selection-hover)), var(--kt-selection);
   --cut-pressed: linear-gradient(#00000038, #00000038), var(--kt-selection);
-  --cut-edge: color-mix(in srgb, #fff 45%, var(--kt-accent));
   --cut-ink: var(--kt-selection-text);
   translate: 0 -1PX;
 }
 html[data-kt-theme='light'] :is(.kt-cut-choice, .kt-cut-bare).kt-cut.kt-cut[aria-pressed='true'] {
   --cut-pressed: linear-gradient(#ffffff70, #ffffff70), var(--kt-selection);
-  --cut-edge: color-mix(in srgb, #000 47%, var(--kt-accent-sel));
 }
-.kt-cut[aria-pressed='true']::after { translate: 0 1PX; }
 
 html[data-kt-theme] .kt-cut.kt-cut {
   background: none;
@@ -242,7 +281,7 @@ html[data-kt-theme] .kt-cut.kt-cut:is(:disabled, .disabled) {
 
 .kt-cut:not(.kt-cut-bare)::before,
 .kt-cut-bare:not(:disabled, .disabled):is(:hover, :active, :focus-visible, [aria-pressed='true'])::before,
-.kt-cut:not(:disabled, .disabled):is(:hover, :active, :focus-visible, [aria-pressed='true'])::after {
+.kt-cut:not(:disabled, .disabled):is(:hover, :active, :focus-visible, [aria-pressed='true'], .kt-cut-main)::after {
   content: '';
   position: absolute;
   inset: calc(-2PX + var(--cut-in, 0PX));
@@ -257,7 +296,8 @@ html[data-kt-theme] .kt-cut.kt-cut:is(:disabled, .disabled) {
 /* Trash Polka's worded buttons never have a solid face. The ink shows through a dark or a light veil inside a thin
    outline of the same cut, the accent's for the main button and gray for the others, and they fill under the pointer.
    The outline is a ring: the piece's four corners, then the same four a pixel further in. */
-html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray)::after {
+html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray).kt-cut.kt-cut::after {
+  --ring: 1.25PX;
   --x1: calc(2PX - var(--cut-1x) * var(--cut-size) * 0.5PX); --y1: calc(2PX - var(--cut-1y) * var(--cut-size) * 0.5PX);
   --x2: calc(100% - 2PX + var(--cut-2x) * var(--cut-size) * 0.5PX); --y2: calc(2PX - var(--cut-2y) * var(--cut-size) * 0.5PX);
   --x3: calc(100% - 2PX + var(--cut-3x) * var(--cut-size) * 0.5PX); --y3: calc(100% - 2PX + var(--cut-3y) * var(--cut-size) * 0.5PX);
@@ -267,12 +307,15 @@ html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray)::after {
   inset: calc(-2PX + var(--cut-in, 0PX));
   clip-path: polygon(evenodd,
     var(--x1) var(--y1), var(--x2) var(--y2), var(--x3) var(--y3), var(--x4) var(--y4), var(--x1) var(--y1),
-    calc(var(--x1) + 1.25PX) calc(var(--y1) + 1.25PX), calc(var(--x2) - 1.25PX) calc(var(--y2) + 1.25PX),
-    calc(var(--x3) - 1.25PX) calc(var(--y3) - 1.25PX), calc(var(--x4) + 1.25PX) calc(var(--y4) - 1.25PX),
-    calc(var(--x1) + 1.25PX) calc(var(--y1) + 1.25PX));
+    calc(var(--x1) + var(--ring)) calc(var(--y1) + var(--ring)), calc(var(--x2) - var(--ring)) calc(var(--y2) + var(--ring)),
+    calc(var(--x3) - var(--ring)) calc(var(--y3) - var(--ring)), calc(var(--x4) + var(--ring)) calc(var(--y4) - var(--ring)),
+    calc(var(--x1) + var(--ring)) calc(var(--y1) + var(--ring)));
 }
-/* Over the veil, which would dull it */
-html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray)::after { z-index: -1; }
+/* Over the veil, which would dull it. A raised one has its two edges there instead. */
+html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray).kt-cut.kt-cut::after { z-index: -1; background: var(--cut-edge); }
+@media (hover: hover) {
+  html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray).kt-cut.kt-cut:not(:disabled, .disabled, :active):hover::after { background: var(--kt-edges-turned); }
+}
 html[data-kt-theme='trashpolka'] .kt-cut-main {
   --cut-face: rgba(0, 0, 0, 0.55);
   --cut-hover: var(--kt-selection);
@@ -303,12 +346,12 @@ html[data-kt-theme='trashpolka'] .kt-cut-gray:not(:disabled, .disabled):active {
   background: var(--kt-grain-img, none) 0 0 / 256PX 256PX, var(--kt-grain-img, none) 97PX 61PX / 256PX 256PX, var(--cut-face);
 }
 
-/* The paper's edge. It stays where the button was, so the pointer never loses the button by lifting it. */
-.kt-cut::after {
+/* The two edges, on a piece a pixel larger. It reaches down to where the button was, so the pointer never loses the
+   button by lifting it. */
+.kt-cut.kt-cut:not(:disabled, .disabled)::after {
   z-index: -2;
-  background: var(--cut-edge);
-  translate: 0 0;
-  transition: translate 130ms ease-out;
+  inset: calc(-3PX + var(--cut-in, 0PX));
+  background: var(--kt-edges-turned), var(--cut-face);
 }
 
 /* The other way round in right to left, like the rest of the page */
@@ -323,10 +366,7 @@ html[dir='rtl'] .kt-cut::after {
     transition-duration: 90ms;
   }
   .kt-cut:not(:disabled, .disabled):hover::before { background: var(--cut-hover); }
-  .kt-cut:not(:disabled, .disabled):hover::after {
-    translate: 0 1PX;
-    transition-duration: 90ms;
-  }
+  .kt-cut:not(:disabled, .disabled):hover::after { background: var(--kt-edges-turned), var(--cut-hover); }
 }
 
 .kt-cut:not(:disabled, .disabled):active {
@@ -334,16 +374,13 @@ html[dir='rtl'] .kt-cut::after {
   transition-duration: 90ms;
 }
 .kt-cut:not(:disabled, .disabled):active::before { background: var(--cut-pressed); }
-.kt-cut:not(:disabled, .disabled):active::after {
-  translate: 0 0;
-  transition-duration: 90ms;
-}
+.kt-cut:not(:disabled, .disabled):active::after { background: none; }
 
 /* The keyboard's frame has the same cut, 2px wider on every side */
-.kt-cut.kt-cut:focus-visible::after {
+html[data-kt-theme] .kt-cut.kt-cut.kt-cut:focus-visible::after {
+  --ring: 2.5PX;
   inset: -4PX;
   background: var(--kt-accent);
-  translate: 0 0;
 }
 
 @media (forced-colors: active) {
@@ -444,7 +481,9 @@ html:not(.dark) .kt-cut-quad {
   clip-path: var(--quad);
   scale: none !important;
 }
-.kt-cut.kt-cut-quad.kt-cut-quad:focus-visible::after { inset: calc(50% - 16PX); }
+.kt-cut.kt-cut-quad { --kt-edges-turned: var(--kt-edges); }
+.kt-cut.kt-cut-quad.kt-cut-quad:not(:disabled, .disabled)::after { inset: calc(50% - 14.5PX) calc(50% - 15PX); }
+html[data-kt-theme] .kt-cut.kt-cut-quad.kt-cut-quad.kt-cut-quad:focus-visible::after { inset: calc(50% - 16PX); }
 @media (forced-colors: active) {
   .kt-quad, .kt-quad::before, .kt-quad::after { forced-color-adjust: none; }
 }
@@ -572,15 +611,35 @@ html[data-kt-theme='light'] .kt-switch .kt-switch-word { color: rgba(0, 0, 0, 0.
   position: absolute;
   inset: 0;
   pointer-events: none;
-  /* The edge of the paper is a line along the piece's foot */
-  background: linear-gradient(to top, transparent 3PX, var(--piece-edge) 3PX, var(--piece-edge) 4PX, transparent 4PX), var(--kt-selection);
-  --piece-edge: color-mix(in srgb, #fff 45%, var(--kt-accent));
+  isolation: isolate;
+  /* Its clip lies over the whole row, so here the two edges are shapes of their own: all of it light, half of it dark,
+     and the face on both, a pixel smaller */
+  clip-path: var(--piece);
+  background: linear-gradient(var(--kt-edge-light), var(--kt-edge-light)), var(--kt-selection);
 }
-html[data-kt-theme='light'] .kt-switch-piece { --piece-edge: color-mix(in srgb, #000 47%, var(--kt-accent-sel)); }
+.kt-switch-piece::before,
+.kt-switch-piece::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.kt-switch-piece::before {
+  clip-path: var(--piece-dark);
+  background: linear-gradient(var(--kt-edge-dark), var(--kt-edge-dark)), var(--kt-selection);
+}
+.kt-switch-piece::after {
+  clip-path: var(--piece-face);
+  background: var(--kt-selection);
+}
 html[data-kt-theme] .kt-switch-piece .kt-switch-word { color: var(--kt-selection-text) !important; }
-.kt-switch-moves { transition: clip-path 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.kt-switch-moves,
+.kt-switch-moves::before,
+.kt-switch-moves::after { transition: clip-path 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) {
-  .kt-switch-moves { transition: none; }
+  .kt-switch-moves,
+  .kt-switch-moves::before,
+  .kt-switch-moves::after { transition: none; }
 }
 /* The keyboard's ring lies inside the word's place and over the piece */
 html[data-kt-theme] .kt-switch .kt-switch-word:focus-visible { position: relative; z-index: 1; outline: 2PX solid var(--kt-accent); outline-offset: -6PX; }
@@ -588,6 +647,8 @@ html[data-kt-theme] .kt-switch .kt-switch-word[aria-pressed='true']:focus-visibl
 @media (forced-colors: active) {
   .kt-switch { clip-path: none; border: 1PX solid ButtonText; }
   .kt-switch-piece { background: Highlight; forced-color-adjust: none; }
+  .kt-switch-piece::before,
+  .kt-switch-piece::after { content: none; }
   html[data-kt-theme] .kt-switch-piece .kt-switch-word { color: HighlightText !important; }
 }
 
@@ -610,7 +671,7 @@ html[data-kt-theme] .kt-out.kt-out-button { cursor: pointer; background-image: n
   html[data-kt-theme] .kt-out.kt-out-button:hover { --out-face: color-mix(in srgb, #fff 18%, var(--kt-term-bg)); }
   html[data-kt-theme='light'] .kt-out.kt-out-button:hover { --out-face: color-mix(in srgb, #000 12%, var(--kt-bg)); }
 }
-html[data-kt-theme] .kt-out.kt-out.kt-out-picked { background: var(--kt-selection) !important; }
+/* (.kt-picked-piece has its fill) */
 html[data-kt-theme] .kt-out.kt-out.kt-out-picked * { color: var(--kt-selection-text) !important; }
 
 /* A place to drop a file on, or to click for one */
@@ -732,13 +793,12 @@ html .kt-tab .kt-tab-name[data-marker][data-marker][data-marker] { position: sta
 @media (hover: hover) {
   html[data-kt-theme] .kt-tab.kt-tab:not([aria-selected='true']):hover { color: #fff; }
   html[data-kt-theme='light'] .kt-tab.kt-tab:not([aria-selected='true']):hover { color: #000; }
-  /* A closed tab under the pointer is a loose piece that rises by one pixel, with the paper's edge below it, as a button does */
+  /* A closed tab under the pointer is a loose piece that rises by one pixel and gets its two edges, as a button does */
   .kt-tab:not([aria-selected='true']):hover {
     --tab-face: color-mix(in srgb, #fff 24%, var(--kt-bg));
-    --tab-edge: color-mix(in srgb, #fff 52%, var(--kt-bg));
     translate: 0 -1PX;
   }
-  html[data-kt-theme='light'] .kt-tab:not([aria-selected='true']):hover { --tab-face: color-mix(in srgb, #fff 80%, var(--kt-bg)); --tab-edge: color-mix(in srgb, #000 40%, var(--kt-bg)); }
+  html[data-kt-theme='light'] .kt-tab:not([aria-selected='true']):hover { --tab-face: color-mix(in srgb, #fff 80%, var(--kt-bg)); }
   .kt-tab:not([aria-selected='true']):hover::before,
   .kt-tab:not([aria-selected='true']):hover::after {
     content: '';
@@ -750,10 +810,10 @@ html .kt-tab .kt-tab-name[data-marker][data-marker][data-marker] { position: sta
   }
   .kt-tab:nth-child(2n):not([aria-selected='true']):hover::before,
   .kt-tab:nth-child(2n):not([aria-selected='true']):hover::after { clip-path: polygon(0 2PX, 100% 0, calc(100% - 4PX) calc(100% - 1PX), 2PX 100%); }
-  .kt-tab:not([aria-selected='true']):hover::after { z-index: -2; background: var(--tab-edge); translate: 0 2PX; }
+  .kt-tab:not([aria-selected='true']):hover::after { z-index: -2; inset: 3PX 3PX 4PX; background: var(--kt-edges), var(--tab-face); }
   .kt-tab:not([aria-selected='true']):hover:active { --tab-face: color-mix(in srgb, #fff 12%, var(--kt-bg)); translate: 0 0; }
   html[data-kt-theme='light'] .kt-tab:not([aria-selected='true']):hover:active { --tab-face: color-mix(in srgb, #000 14%, var(--kt-bg)); }
-  .kt-tab:not([aria-selected='true']):hover:active::after { translate: 0 0; }
+  .kt-tab:not([aria-selected='true']):hover:active::after { background: none; }
 }
 /* The open tab and its page are one piece of paper, so the page's top is level */
 .kt-terminal.kt-tab-page.kt-tab-page {
@@ -816,6 +876,17 @@ html .kt-cut-tag.kt-cut-tag.kt-cut-tag:nth-child(2n) { clip-path: polygon(2PX 0,
 .kt-card-button.kt-card-button:focus-visible { outline: 2PX solid var(--kt-accent); outline-offset: -4PX; }
 @media (hover: hover) {
   .kt-card-button.kt-card-button:hover { --kt-term-bg: color-mix(in srgb, #fff 16%, var(--kt-bg)); top: -1PX; transition-duration: 90ms; }
+  /* Its two edges lie inside it, so a picture that fills the card (.kt-card-fill) makes room for them */
+  .kt-card-button.kt-card-button:not(.kt-cut-face):hover:not(:active) { isolation: isolate; background: var(--kt-edges), var(--kt-term-bg) !important; }
+  .kt-card-button:hover:not(:active)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 1PX;
+    clip-path: var(--cut-card);
+    background: var(--kt-term-bg);
+  }
+  .kt-card-button:hover:not(:active) > .kt-card-fill { box-sizing: border-box; border: 1PX solid transparent; background-clip: padding-box; clip-path: var(--cut-card); }
   html:not(.dark) .kt-card-button.kt-card-button:hover { --kt-term-bg: color-mix(in srgb, #000 12%, var(--kt-bg)); }
 }
 .kt-card-button.kt-card-button:active { top: 0; }
@@ -848,7 +919,7 @@ html .kt-cut-tag.kt-cut-tag.kt-cut-tag:nth-child(2n) { clip-path: polygon(2PX 0,
 :is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(7n + 6) { --cut-card: polygon(var(--cut-b) 0, 100% 2PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 5PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 2PX 100% 5PX; }
 :is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(7n) { --cut-card: polygon(0 1PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 4PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 1PX 100% 4PX 100%; }
 
-/* The edge below the face needs a layer of its own, which a card has only while the edge is there */
+/* The two edges behind the face need a layer of its own, which a card has only while they are there */
 .kt-cut-card:is(:hover, :focus-visible) { z-index: 0; }
 
 /* The lift is an offset and no transform, because a transform would tear Trash Polka's ink off the window */
@@ -866,20 +937,31 @@ html[data-kt-theme] .kt-cut-card.kt-cut-card .kt-cut-face.kt-cut-face {
 
 .kt-cut-card .kt-cut-face.kt-cut-face { background: var(--kt-term-bg) var(--kt-grain-img, none) 0 0 / 256PX 256PX !important; }
 
-/* The paper's edge below a raised card, and the keyboard's frame */
+/* The two edges of a raised card, down to where the card was, and the keyboard's frame */
 .kt-cut-card:is(:hover, :focus-visible)::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   clip-path: var(--cut-card);
-  background: color-mix(in srgb, #fff 45%, var(--kt-modal));
+  background: linear-gradient(var(--kt-edge-light), var(--kt-edge-light)), var(--kt-modal);
 }
-html:not(.dark) .kt-cut-card:hover::before { background: color-mix(in srgb, #000 50%, var(--kt-modal)); }
+/* A card is large and its slants are steep, so each edge is a whole piece, a pixel up and left or down and right */
+.kt-cut-card:hover::before { inset: -2PX 1PX 2PX -1PX; }
+.kt-cut-card:hover:not(:active, :focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: 0 -1PX 0 1PX;
+  z-index: -1;
+  clip-path: var(--cut-card);
+  background: linear-gradient(var(--kt-edge-dark), var(--kt-edge-dark)), var(--kt-modal);
+}
+.kt-cut-card:active::before { background: none; }
 
 @supports (corner-shape: bevel) {
   html[data-kt-theme] .kt-cut-card.kt-cut-card .kt-cut-face.kt-cut-face,
-  .kt-cut-card.kt-cut-card:is(:hover, :focus-visible)::before {
+  .kt-cut-card.kt-cut-card:is(:hover, :focus-visible)::before,
+  .kt-cut-card.kt-cut-card.kt-cut-card:hover::after {
     corner-shape: bevel;
     border-radius: var(--cut-corners);
     clip-path: none;
@@ -911,5 +993,6 @@ html[data-kt-theme] .kt-cut-card.kt-cut-card:focus-visible::before {
     border: 1PX solid CanvasText;
   }
   .kt-cut-card:focus-visible { outline: 2PX solid Highlight; }
-  .kt-cut-card.kt-cut-card:is(:hover, :focus-visible)::before { content: none; }
+  .kt-cut-card.kt-cut-card:is(:hover, :focus-visible)::before,
+  .kt-cut-card.kt-cut-card.kt-cut-card:hover::after { content: none; }
 }

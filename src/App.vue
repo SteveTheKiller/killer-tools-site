@@ -146,17 +146,6 @@ watch(locale, (value) => {
 }, { immediate: true });
 
 onMounted(showTips);
-
-// KillerUI Bevel.cs: the edge is one device pixel at any zoom or DPI.
-const bevelDepth = ref(1);
-let dprQuery: MediaQueryList | null = null;
-function watchDpr() {
-  dprQuery?.removeEventListener('change', watchDpr);
-  bevelDepth.value = 1 / (window.devicePixelRatio || 1);
-  dprQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
-  dprQuery.addEventListener('change', watchDpr);
-}
-onMounted(watchDpr);
 </script>
 
 <template>
@@ -176,23 +165,6 @@ onMounted(watchDpr);
       </NNotificationProvider>
     </NMessageProvider>
   </n-config-provider>
-  <!-- Family bevel (KillerUI Bevel.cs shader): the text keeps its own color,
-       its upper-left edge moves 12% toward white and its lower-right edge 22%
-       toward black, so headings read as raised lettering. -->
-  <svg class="kt-bevel-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <filter id="kt-bevel" color-interpolation-filters="sRGB">
-      <feOffset in="SourceAlpha" :dx="bevelDepth" :dy="bevelDepth" result="before" />
-      <feComposite in="SourceAlpha" in2="before" operator="arithmetic" k2="1" k3="-1" result="lit" />
-      <feOffset in="SourceAlpha" :dx="-bevelDepth" :dy="-bevelDepth" result="after" />
-      <feComposite in="SourceAlpha" in2="after" operator="arithmetic" k2="1" k3="-1" result="dark" />
-      <feFlood flood-color="#ffffff" flood-opacity="0.12" />
-      <feComposite in2="lit" operator="in" result="litTone" />
-      <feFlood flood-color="#000000" flood-opacity="0.22" />
-      <feComposite in2="dark" operator="in" result="darkTone" />
-      <feComposite in="litTone" in2="SourceGraphic" operator="atop" result="lifted" />
-      <feComposite in="darkTone" in2="lifted" operator="atop" />
-    </filter>
-  </svg>
 </template>
 
 <style>
@@ -468,13 +440,19 @@ html[data-kt-theme='light'] :focus-visible {
   outline-color: #24231C !important;
 }
 
-/* The home page's two headings have a stroke in Light only. It needs room before the sort buttons, and
+/* The home page's two headings: their stroke needs room before the sort buttons, and
    "Newest tools" stands as far in as "All the tools". */
-html[data-kt-theme='light'] .home-all-tools-row {
+html .home-all-tools-row {
   column-gap: 24px !important;
 }
-html[data-kt-theme='light'] .home-newest {
+html .home-newest {
   padding-inline-start: 8px;
+}
+/* The letters are larger on phones, and so is the stroke's end */
+@media (max-width: 765px) {
+  html :is(.home-newest, .home-all-tools-row) {
+    padding-inline-start: 12px !important;
+  }
 }
 
 /* ── Global pill button ─────────────────────────────────────────────── */
@@ -980,27 +958,6 @@ div:first-child > .menu-wrapper .n-menu-item-content {
 
 body {
   overflow-x: hidden !important;
-}
-
-/* --- Family bevel (KillerUI AccentShadow): raised lettering on the home page's two plain
-   headings. High Contrast (forced colors) drops it, as the apps do. --- */
-.kt-bevel-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-html .home-newest,
-html .home-all-tools {
-  text-shadow: none !important;
-  filter: url('#kt-bevel');
-}
-@media (forced-colors: active) {
-  html .home-newest,
-  html .home-all-tools {
-    filter: none;
-  }
 }
 
 /* --- family grain (app recipe + per-theme GrainOpacity): content pane --- */

@@ -285,8 +285,8 @@ function startDrag(e: PointerEvent) {
           >
             <span class="kt-quad kt-quad-accent" :class="`kt-quad-${i % 5 + 1}`" :style="{ '--quad-fill': accentColor(name) }" />
           </button>
-          <button class="acc-popup-close kt-cut kt-cut-bare kt-cut-icon" :aria-label="t('components.themeDots.closeAccentPicker')" @click="popupOpen = false">
-            ×
+          <button class="acc-popup-close kt-cut kt-cut-bare kt-cut-icon kt-cut-close" :aria-label="t('components.themeDots.closeAccentPicker')" @click="popupOpen = false">
+            <CloseMark />
           </button>
         </div>
       </Transition>
@@ -451,9 +451,10 @@ html:not(.dark) .tgrp-sep {
 }
 
 .acc-popup-close {
-  font-size: 1rem;
-  line-height: 1;
-  padding: 2px 6px;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  padding: 5px;
 }
 
 html:not(.dark) .acc-popup-grip { color: rgba(0, 0, 0, 0.35); }

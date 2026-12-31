@@ -293,7 +293,7 @@ const cheatsheet = computed(() => [
                 v-for="c in filteredCmdlets"
                 :key="c.cmdlet"
                 class="cmdlet-row kt-out kt-out-button"
-                :class="{ 'cmdlet-row-selected kt-out-picked': selectedCmdlet?.cmdlet === c.cmdlet }"
+                :class="{ 'cmdlet-row-selected kt-out-picked kt-picked-piece': selectedCmdlet?.cmdlet === c.cmdlet }"
                 @click="selectCmdlet(c); selectedCmdletName = c.cmdlet"
               >
                 <div class="cmdlet-row-top">
