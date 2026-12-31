@@ -185,7 +185,7 @@ useHead({
         <div class="link-divider" />
         <div class="link-group">
           <div class="link-label">{{ t('pages.about.linkLabelSupport') }}</div>
-          <a href="https://www.buymeacoffee.com/StevetheKiller" target="_blank" rel="noopener">{{ t('pages.about.buyMeCoffee') }}</a>
+          <a href="https://www.buymeacoffee.com/StevetheKiller" target="_blank" rel="noopener">{{ t('home.buyMeACoffee') }}</a>
         </div>
         <div class="link-divider" />
         <div class="link-group">
