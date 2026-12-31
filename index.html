@@ -21,8 +21,9 @@
     <link rel="icon" type="image/png" sizes="128x128" href="/favicon-128x128.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#4ADE80" />
-    <meta name="msapplication-TileColor" content="#161616" />
-    <meta name="theme-color" content="#161616" />
+    <!-- The top bar in Dark, which a first visit gets -->
+    <meta name="msapplication-TileColor" content="#1C1C1C" />
+    <meta name="theme-color" content="#1C1C1C" />
 
     <!-- open graph -->
     <meta property="og:url" content="https://killertools.net/" />
@@ -62,6 +63,14 @@
       catch (e) {}
       if (t !== 'light') { d.classList.add('dark'); }
       d.style.backgroundColor = bg[t];
+      /* Trash Polka's ink in the saved accent: the CSS has a tiny version, and the pictures start to load here */
+      if (t === 'trashpolka') {
+        var ink = 'red';
+        try { ink = (localStorage.getItem('kt-tp-accent') || ink).replace(/[^a-z]/g, '') || ink; }
+        catch (e) {}
+        d.setAttribute('data-kt-accent', ink);
+        ['page-' + ink, 'page-gray', 'chrome-' + ink, 'chrome-gray'].forEach(function (name) { new Image().src = '/brand/tp-' + name + '.avif'; });
+      }
       /* Saved accent (neutral themes only), cached by the style store */
       if ({ dark: 1, light: 1, black: 1, trashpolka: 1 }[t]) {
         try {

@@ -21,13 +21,11 @@ export function accentFamilyOf(theme: KtThemeKey): KtAccentFamily | null {
 }
 
 // Per-family accent palette, copied from the app (kf.js ACCENTS). Trash Polka
-// comes from KillerUI Themes/TrashPolka.xaml and Themes/Accents/TrashPolka,
-// except Blue: the site uses a lighter #5E8EE8 (KillerUI keeps #3A6FD0) so
-// headings read over the ink. Steve chose site-only on 2026-11-24.
+// comes from KillerUI Themes/TrashPolka.xaml and Themes/Accents/TrashPolka.
 // Light's accents are the family's highlighter inks: they fill things and never
 // color text or outlines (see accentTriple).
 export const ktAccents: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
-  trashpolka: { red: '#D7263D', orange: '#EE7B22', yellow: '#EED500', green: '#7A9A3A', teal: '#1E9A96', blue: '#5E8EE8', purple: '#8A4CC2', magenta: '#E4588E' },
+  trashpolka: { red: '#D7263D', orange: '#EE7B22', yellow: '#EED500', green: '#7A9A3A', teal: '#1E9A96', blue: '#3A6FD0', purple: '#8A4CC2', magenta: '#E4588E' },
   dark: { red: '#E25A55', orange: '#E8962C', yellow: '#EAD900', green: '#22BB56', teal: '#1FB8A8', blue: '#50AEE8', purple: '#C08FE6', magenta: '#FF6CD1' },
   light: { red: '#FF6F61', orange: '#FF9F33', yellow: '#FFE81A', green: '#6BE45C', teal: '#38DCCB', blue: '#5CC4FF', purple: '#BB80FF', magenta: '#FF7AD0' },
   black: { red: '#FF2929', orange: '#FF910A', yellow: '#FFEB00', green: '#00FF66', teal: '#0AFFE7', blue: '#298DFF', purple: '#BD37FF', magenta: '#FF2BBD' },
@@ -55,6 +53,8 @@ const LIGHT_THIN = '#24231C';
 
 // Black's red has a contrast of 4.35 on its panels, so small text is this slightly lighter red (accent-text.ts)
 const BLACK_SMALL_RED = '#FF3535';
+// Trash Polka's blue is too dark for small text on its page and cards
+const POLKA_SMALL_BLUE = '#5E8EE8';
 
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace('#', '');
@@ -95,7 +95,7 @@ export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): Acce
   }
   if (fam === 'trashpolka') {
     // KillerUI Trash Polka: hover and pressed are the base ink itself
-    return { base, hover: base, pressed: base, sel, rgb: hexToRgb(base) };
+    return { base, hover: base, pressed: base, sel, rgb: hexToRgb(base), text: name === 'blue' ? POLKA_SMALL_BLUE : undefined };
   }
   const text = fam === 'black' && name === 'red' ? BLACK_SMALL_RED : undefined;
   return { base, hover: shade(base, 0.18), pressed: shade(base, -0.2), sel, rgb: hexToRgb(base), text };

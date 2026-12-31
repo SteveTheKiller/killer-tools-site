@@ -25,6 +25,7 @@ import { accentTextPlugin } from './src/accent-text';
 import { withFirstLook } from './src/first-look';
 import { realSizesPlugin } from './src/utils/real-sizes.postcss';
 import { realSizesInTemplates } from './src/utils/real-sizes.template';
+import { tinyInkPlugin } from './src/utils/trash-polka.build';
 
 const baseUrl = process.env.BASE_URL ?? '/';
 vueCompiler.registerTS(() => typescript6);
@@ -35,6 +36,7 @@ export default defineConfig({
   plugins: [
     { name: 'first-look', transformIndexHtml: withFirstLook },
     accentTextPlugin,
+    tinyInkPlugin,
     realSizesInTemplates,
     VueI18n({
       runtimeOnly: true,
@@ -210,8 +212,8 @@ export default defineConfig({
         lang: 'en-US',
         start_url: `${baseUrl}?utm_source=pwa&utm_medium=pwa`,
         orientation: 'any',
-        theme_color: '#0B1523',
-        background_color: '#0B1523',
+        theme_color: '#1C1C1C',
+        background_color: '#333333',
         icons: [
           {
             src: '/favicon-16x16.png',

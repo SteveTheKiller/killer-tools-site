@@ -3,7 +3,7 @@ import { accentCache } from './themes';
 
 // What a first visit opens with. This is the only place to change it: the store reads it, and the build
 // writes it into the script in index.html that paints the page before the app starts.
-export const FIRST_LOOK: { theme: KtThemeKey, accent: KtAccentKey } = { theme: 'black', accent: 'red' };
+export const FIRST_LOOK: { theme: KtThemeKey, accent: KtAccentKey } = { theme: 'dark', accent: 'orange' };
 
 export function withFirstLook(html: string) {
   const { theme, accent } = FIRST_LOOK;

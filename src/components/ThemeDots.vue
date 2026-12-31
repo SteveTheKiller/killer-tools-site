@@ -5,7 +5,6 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useStyleStore } from '@/stores/style.store';
 import { ACCENT_THEMES, accentFamilyOf, ktAccents, ktThemes, THEME_DEFAULT_ACCENT } from '@/themes';
 import { px } from '@/utils/px';
-import { drawTrashPolkaInk, TP_WINDOW_SEED } from '@/utils/trash-polka-ink';
 
 const { t } = useI18n();
 const styleStore = useStyleStore();
@@ -101,42 +100,12 @@ function themeDotAccent(theme: typeof ktThemes[number]) {
   return ktAccents[family][dotAccentFor(theme.key)];
 }
 
-// Trash Polka's swatch carries a crop of its own window ink in its accent, so it
-// never reads as the plain Black swatch next to it.
-const tpSwatchCache = new Map<string, string>();
-
-function trashPolkaSwatch(accentHex: string) {
-  const cached = tpSwatchCache.get(accentHex);
-  if (cached) {
-    return cached;
-  }
-  const n = Number.parseInt(accentHex.replace('#', ''), 16);
-  const piece = drawTrashPolkaInk([(n >> 16) & 255, (n >> 8) & 255, n & 255], TP_WINDOW_SEED, 240, 240, 1);
-  const thumb = document.createElement('canvas');
-  thumb.width = 52;
-  thumb.height = 52;
-  const g = thumb.getContext('2d');
-  let url = '';
-  if (g) {
-    g.fillStyle = '#000';
-    g.fillRect(0, 0, 52, 52);
-    g.drawImage(piece, 0, 0, piece.width, piece.height, 0, 0, 52, 52);
-    url = thumb.toDataURL();
-  }
-  piece.width = 0;
-  tpSwatchCache.set(accentHex, url);
-  return url;
-}
-
 function swatchStyle(theme: typeof ktThemes[number]) {
-  const accent = themeDotAccent(theme);
   if (theme.key === 'trashpolka') {
-    const url = trashPolkaSwatch(accent);
-    if (url) {
-      return { '--quad-fill': `${theme.swatchBg} url('${url}') center / cover`, '--sw-accent': 'transparent' };
-    }
+    // A picture of its own ink in its accent, so it never reads as the plain Black one next to it
+    return { '--quad-fill': `${theme.swatchBg} url('/brand/tp-dot-${dotAccentFor(theme.key)}.webp') center / cover`, '--sw-accent': 'transparent' };
   }
-  return { '--quad-fill': theme.swatchBg, '--sw-accent': accent };
+  return { '--quad-fill': theme.swatchBg, '--sw-accent': themeDotAccent(theme) };
 }
 
 // Accent popup docks to the top rail (KillerPDF annotation-bar behavior):

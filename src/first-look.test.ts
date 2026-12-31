@@ -30,9 +30,27 @@ describe('what the site looks like on arrival', () => {
     window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: () => {}, removeEventListener: () => {} });
   });
 
-  it('is Black with red on a first visit, from the first paint on', async () => {
+  it('is Dark with orange on a first visit, from the first paint on', async () => {
+    expect(firstPaint()).toEqual(['dark', '#E8962C']);
+    expect(await app()).toEqual(['dark', 'orange', '#E8962C']);
+  });
+
+  it('stays Black with red for somebody who has that', async () => {
+    localStorage.setItem('kt-theme', 'black');
+    localStorage.setItem('kt-accent', 'red');
+    localStorage.setItem('kt-av', '#FF2929|#cc2121|255, 41, 41|#380000');
     expect(firstPaint()).toEqual(['black', '#FF2929']);
     expect(await app()).toEqual(['black', 'red', '#FF2929']);
+  });
+
+  it('gives a saved theme without an accent its own accent, and a saved accent the first theme', async () => {
+    localStorage.setItem('kt-theme', 'black');
+    firstPaint();
+    expect(await app()).toEqual(['black', '', '#0AFFE7']);
+    localStorage.clear();
+    localStorage.setItem('kt-accent', 'teal');
+    firstPaint();
+    expect(await app()).toEqual(['dark', 'teal', '#1FB8A8']);
   });
 
   it('stays what a returning visitor had', async () => {

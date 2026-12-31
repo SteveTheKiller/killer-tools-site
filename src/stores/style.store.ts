@@ -7,7 +7,6 @@ import { FIRST_LOOK } from '@/first-look';
 import { accentCache, accentTriple, accentVars, mainButtonVars, selectionVars, themeInputColor } from '@/themes';
 import { fieldVars } from '@/utils/cut-fields';
 import { grainTileUrl, parseColor } from '@/utils/grain-tile';
-import { SCALE } from '@/utils/real-sizes';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
 
 const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka'];
@@ -15,7 +14,13 @@ const VALID_ACCENTS: (KtAccentKey | '')[] = ['', 'red', 'orange', 'yellow', 'gre
 
 export const useStyleStore = defineStore('style', {
   state: () => {
-    // Six-theme engine (Grunge port). A saved choice wins over the first look.
+    // A saved choice wins over the first look. A saved theme without an accent has the theme's own one, because the
+    // first look's accent belongs to its theme.
+    let firstAccent: KtAccentKey | '' = FIRST_LOOK.accent;
+    try {
+      firstAccent = localStorage.getItem('kt-theme') ? '' : FIRST_LOOK.accent;
+    }
+    catch {}
     const ktTheme = useStorage('kt-theme', FIRST_LOOK.theme) as Ref<KtThemeKey>;
     if (!VALID_THEMES.includes(ktTheme.value)) {
       ktTheme.value = FIRST_LOOK.theme;
@@ -23,7 +28,7 @@ export const useStyleStore = defineStore('style', {
 
     // Accent override for the neutral themes (Dark/Light/Black).
     // Empty string = the theme's own default accent.
-    const ktAccent = useStorage('kt-accent', FIRST_LOOK.accent) as Ref<KtAccentKey | ''>;
+    const ktAccent = useStorage('kt-accent', firstAccent) as Ref<KtAccentKey | ''>;
     if (!VALID_ACCENTS.includes(ktAccent.value)) {
       ktAccent.value = '';
     }
@@ -100,9 +105,9 @@ export const useStyleStore = defineStore('style', {
         }
       }
 
-      // Trash Polka ink, drawn in the chosen accent (KillerUI TrashPolkaInk port)
-      if (ktTheme.value === 'trashpolka' && t) {
-        void applyTrashPolka(t.base, isSmallScreen.value ? 1 : SCALE);
+      // Trash Polka's ink in the chosen accent
+      if (ktTheme.value === 'trashpolka') {
+        applyTrashPolka(activeAccent.value || 'red');
       }
       else {
         clearTrashPolka();

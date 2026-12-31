@@ -35,8 +35,9 @@ test.describe('on a 4K screen', () => {
     await page.goto('/cve-lookup');
     await page.locator('.sm-theme-trigger').click();
     await page.getByRole('button', { name: 'Trash Polka' }).click();
-    for (const surface of ['.n-layout.content', '#kt-sider', '.kt-titlebar-shell', '.kt-statusbar']) {
-      await expect(page.locator(surface)).toHaveCSS('background-image', /blob:/, { timeout: 5000 });
+    await expect(page.locator('.n-layout.content')).toHaveCSS('background-image', /tp-page-red\.avif.*tp-page-gray\.avif/, { timeout: 5000 });
+    for (const surface of ['#kt-sider', '.kt-titlebar-shell', '.kt-statusbar']) {
+      await expect(page.locator(surface)).toHaveCSS('background-image', /tp-chrome-red\.avif.*tp-chrome-gray\.avif/, { timeout: 5000 });
     }
   });
 });
