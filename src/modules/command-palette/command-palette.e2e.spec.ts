@@ -23,6 +23,9 @@ for (const theme of ['dark', 'light', 'trashpolka']) {
     expect(card.color).toMatch(/^(rgb\(|color\((?!.*\/))/);
     expect(card.border).toBe('0px');
     expect(card.cut).toContain('polygon');
+    if (theme === 'trashpolka') {
+      await expect.poll(() => page.locator('.palette-card').evaluate(e => getComputedStyle(e).backgroundImage), { timeout: 15_000 }).toContain('blob:');
+    }
   });
 }
 

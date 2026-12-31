@@ -40,6 +40,7 @@ html[data-kt-theme='trashpolka'][data-kt-theme] .kt-statusbar {
 html[data-kt-theme='trashpolka'][data-kt-theme] .n-base-select-menu,
 html[data-kt-theme='trashpolka'][data-kt-theme] .n-dropdown-menu,
 html[data-kt-theme='trashpolka'][data-kt-theme] .n-popover:not(.n-tooltip),
+html[data-kt-theme='trashpolka'][data-kt-theme] .palette-card.kt-card,
 html[data-kt-theme='trashpolka'][data-kt-theme] .kt-list,
 html[data-kt-theme='trashpolka'][data-kt-theme] .acc-popup,
 html[data-kt-theme='trashpolka'][data-kt-theme] .tgrp.tgrp-open {
