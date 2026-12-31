@@ -43,19 +43,13 @@ const { searchResult } = useFuzzySearch({
 </script>
 
 <template>
-  <div mx-auto max-w-2400px important:flex-1>
-    <div flex items-center gap-3>
-      <c-input-text
-        v-model:value="typed"
-        :placeholder="t('tools.emoji-picker.ui.searchPlaceholder')"
-        mx-auto max-w-600px
-      >
-        <template #prefix>
-          <kt-icon name="search" mr-6px />
-        </template>
-      </c-input-text>
-    </div>
-    <SearchTip mx-auto max-w-600px />
+  <div style="flex: 1 1 900px; max-width: 1600px; margin-top: 0;">
+    <c-input-text v-model:value="typed" :placeholder="t('tools.emoji-picker.ui.searchPlaceholder')">
+      <template #prefix>
+        <kt-icon name="search" mr-6px />
+      </template>
+    </c-input-text>
+    <SearchTip />
 
     <div v-if="searchQuery.trim().length > 0">
       <div

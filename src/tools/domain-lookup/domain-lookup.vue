@@ -490,7 +490,7 @@ async function runLookup() {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: 1400px; margin-top: 0;">
+  <div style="flex: 1 1 900px; max-width: 1600px; margin-top: 0;">
     <!-- Shared domain input -->
     <div mb-2 flex gap-3>
       <c-input-text
