@@ -204,8 +204,8 @@ useHead({
 <style scoped>
 .about-wrapper {
   width: 100%;
-  font-family: monospace;
-  font-size: 13px;
+  font-family: var(--kt-font-ui);
+  font-size: 16px;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -324,7 +324,7 @@ a:hover { color: var(--kt-accent-2); text-decoration: underline; }
 .app-wm.wm-light { display: none; }
 html:not(.dark) .app-wm.wm-dark { display: none; }
 html:not(.dark) .app-wm.wm-light { display: block; }
-.app-tag { font-size: 12.5px; color: #999; }
+.app-tag { font-size: 14px; color: #999; }
 
 /* Row 2: links card (surface comes from .g-card) */
 .links-bar {
@@ -355,7 +355,7 @@ html:not(.dark) .app-wm.wm-light { display: block; }
 }
 
 .link-label {
-  font-size: 10px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 1px;
   color: #888;
@@ -363,7 +363,7 @@ html:not(.dark) .app-wm.wm-light { display: block; }
   white-space: nowrap;
 }
 
-.link-group a { font-size: 12px; white-space: nowrap; }
+.link-group a { font-size: 15px; white-space: nowrap; }
 
 @media (max-width: 892px) {
   .links-row {

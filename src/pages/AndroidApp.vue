@@ -29,7 +29,9 @@ useHead({
     <!-- Hero: horizontal lockup + Android robot. Frameless on purpose: the art
          carries its own grained background, so no g-card border/accent edge -->
     <div class="hero-card">
-      <img class="hero-img" src="/android-feature.png" :alt="t('pages.androidApp.heroAlt')">
+      <!-- The hidden one is not loaded until the theme needs it -->
+      <img class="hero-img on-dark" src="/android-feature.png" width="1772" height="291" loading="lazy" :alt="t('pages.androidApp.heroAlt')">
+      <img class="hero-img on-light" src="/android-feature-light.png" width="1772" height="291" loading="lazy" :alt="t('pages.androidApp.heroAlt')">
     </div>
     <p class="robot-attrib">
       {{ t('pages.androidApp.robotAttribution') }}
@@ -93,8 +95,8 @@ useHead({
 <style scoped>
 .android-wrapper {
   width: 100%;
-  font-family: monospace;
-  font-size: 13px;
+  font-family: var(--kt-font-ui);
+  font-size: 16px;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -114,15 +116,19 @@ useHead({
   height: auto;
 }
 
+.hero-img.on-light,
+html[data-kt-theme='light'] .hero-img.on-dark { display: none; }
+html[data-kt-theme='light'] .hero-img.on-light { display: block; }
+
 /* Google's required attribution for the Android robot */
 .robot-attrib {
-  font-size: 10px;
-  color: #777;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
   margin: 6px 2px 0;
   line-height: 1.4;
 }
 
-html:not(.dark) .robot-attrib { color: rgba(0, 0, 0, 0.4); }
+html:not(.dark) .robot-attrib { color: rgba(0, 0, 0, 0.62); }
 
 .android-main {
   display: grid;

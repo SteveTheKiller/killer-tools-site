@@ -78,7 +78,7 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-family: monospace;
+  font-family: var(--kt-font-ui);
 }
 
 .beta-title {
@@ -88,7 +88,7 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
 }
 
 .beta-sub {
-  font-size: 12px;
+  font-size: 14px;
   color: rgba(255, 255, 255, 0.72);
 }
 
