@@ -31,5 +31,10 @@
     "@cloudflare/workers-types": "5.20261209.1",
     "typescript": "7.0.2",
     "wrangler": "4.173.1"
+  },
+  "pnpm": {
+    "overrides": {
+      "miniflare>ws": "^8.23.4"
+    }
   }
 }
