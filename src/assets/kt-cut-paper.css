@@ -786,9 +786,21 @@ html .kt-tab .kt-tab-name[data-marker][data-marker][data-marker] { position: sta
   content: '';
   position: absolute;
   z-index: -2;
-  inset: 0;
+  inset: 1PX 1PX 0;
   clip-path: polygon(var(--tab));
   background: var(--kt-term-bg) var(--kt-grain-img, none) 0 0 / 256PX 256PX;
+}
+/* Its light and its dark edge. It has none at the foot, where it goes on as its page. */
+.kt-tab[aria-selected='true']::before {
+  content: '';
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  clip-path: polygon(var(--tab));
+  background:
+    linear-gradient(var(--kt-edge-light), var(--kt-edge-light)) 0 0 / 100% 4PX no-repeat,
+    linear-gradient(to right, var(--kt-edge-light) calc(100% - 8PX), var(--kt-edge-dark) calc(100% - 8PX)) 0 4PX / 100% calc(100% - 4PX) no-repeat,
+    var(--kt-term-bg);
 }
 @media (hover: hover) {
   html[data-kt-theme] .kt-tab.kt-tab:not([aria-selected='true']):hover { color: #fff; }
@@ -820,6 +832,27 @@ html .kt-tab .kt-tab-name[data-marker][data-marker][data-marker] { position: sta
   --cut-card: polygon(0 0, 100% 0, calc(100% - 3PX) calc(100% - 4PX), 4PX 100%);
   --cut-corners: 0 0 100% 4PX / 0 0 4PX 100%;
 }
+/* The page has the two edges too. It is dark itself, a light piece of its shape lies on it, a pixel up and left, and the
+   paper on both is a pixel smaller. The open tab covers the light line below itself. */
+.kt-terminal.kt-tab-page.kt-tab-page {
+  isolation: isolate;
+  background: linear-gradient(var(--kt-edge-dark), var(--kt-edge-dark)), var(--kt-term-bg) !important;
+}
+.kt-tab-page::before,
+.kt-tab-page::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1PX 1PX 1PX -1PX;
+  clip-path: var(--cut-card);
+  background: linear-gradient(var(--kt-edge-light), var(--kt-edge-light)), var(--kt-term-bg);
+}
+.kt-tab-page::after {
+  inset: 1PX;
+  background: var(--kt-term-bg) var(--kt-grain-img, none) 0 0 / 256PX 256PX;
+}
+.kt-tab-page[data-turns]::before { clip-path: var(--card-shape); }
+.kt-tab-page[data-turns]::after { clip-path: var(--card-shape); }
 html[data-kt-theme] .kt-tab.kt-tab:focus-visible { outline: 2PX solid var(--kt-accent); outline-offset: -4PX; }
 
 /* ── Tags cut from paper ─────────────────────────────────────────────────────
