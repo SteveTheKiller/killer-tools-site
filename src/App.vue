@@ -168,19 +168,24 @@ onMounted(showTips);
 </template>
 
 <style>
-/* Every size in these styles is the one phones show. Desktop pages, from 766px up, are 85% of that: the build
+/* Every size in these styles is the one phones show. Desktop pages, from 766px up, are 90% of that: the build
    works out the real whole-pixel sizes and writes them into the CSS (utils/real-sizes.ts). Never size the page with
    zoom or a transform, or every letter and line lands between two pixels and blurs. */
 @media (min-width: 766px) {
   /* Naive UI has these sizes in its own code, not in its theme. First the bar under a picture shown large. */
-  .n-image-preview-container .n-image-preview-toolbar { bottom: 34PX; height: 41PX; padding: 0 10PX; }
-  .n-image-preview-container .n-image-preview-toolbar .n-base-icon { padding: 0 7PX; font-size: 24PX; }
+  .n-image-preview-container .n-image-preview-toolbar { bottom: 36PX; height: 43PX; padding: 0 11PX; }
+  .n-image-preview-container .n-image-preview-toolbar .n-base-icon { padding: 0 7PX; font-size: 25PX; }
   /* The color picker. Its round handles stay at 12px, which its script counts with. */
-  .n-color-picker-panel.n-color-picker-panel { width: 204PX; }
-  .n-color-picker-panel .n-color-picker-control { padding: 10PX; }
-  .n-color-picker-panel .n-color-picker-pallete { height: 153PX; margin-bottom: 7PX; }
+  .n-color-picker-panel.n-color-picker-panel { width: 216PX; }
+  .n-color-picker-panel .n-color-picker-control { padding: 11PX; }
+  .n-color-picker-panel .n-color-picker-pallete { height: 162PX; margin-bottom: 7PX; }
   .n-color-picker-panel .n-color-picker-slider { margin-bottom: 7PX; }
-  .n-color-picker-panel .n-color-picker-input__mode { width: 61PX; }
+  .n-color-picker-panel .n-color-picker-input__mode { width: 65PX; }
+}
+
+/* Killer Sans has one weight. A browser that is asked for bold smears it, and it can't be read. */
+html {
+  font-synthesis-weight: none;
 }
 
 body {
@@ -308,7 +313,7 @@ html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-
 /* The wordmarks, and large text and icons (24px and up, or 18.66px and bold), keep the accent itself.
    Everything smaller may get a lighter one (accent-text.ts). */
 :is(
-  .tool-title-compact, .site-title, .mcp-page h2, .km-title, .ks-acronym,
+  .tool-title-compact, .site-title, .mcp-page h2,
   .bf-drop-icon, .cr-message-icon, .sig-dropzone-icon, .kc-key-char, .kc-key-name, .otp-token-digits, .ts-stat-value,
   .dc-result-time, .dc-timer-countdown, .dc-timer-done-check, .dof-hf-value, .nd-result-time, .rc-result-time
 ) { --kt-accent-text: var(--kt-accent); --kt-accent-text-rgb: var(--kt-accent-rgb); }
@@ -804,9 +809,8 @@ html:not(.dark) .sku-tier-default   { background: rgba(0,0,0,0.05) !important; c
 /* ── Killer Scripts ── */
 html:not(.dark) .ks-info            { background: rgba(180, 145, 0, 0.10) !important; border-color: rgba(100, 78, 0, 0.75) !important; color: rgba(0, 0, 0, 0.72) !important; }
 html:not(.dark) .ks-info-cmd        { color: var(--kt-accent) !important; }
-html:not(.dark) .ks-info-dl         { color: rgba(0, 0, 0, 0.55) !important; }
 html:not(.dark) .ks-name            { color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .ks-desc            { color: rgba(0, 0, 0, 0.60) !important; }
+html:not(.dark) .ks-desc            { color: rgba(0, 0, 0, 0.75) !important; }
 
 /* ── PowerShell Builder ── */
 html:not(.dark) .ps-panel-title      { color: var(--kt-accent) !important; }
@@ -815,18 +819,6 @@ html:not(.dark) .command-block       { background: var(--kt-chrome) !important; 
 html:not(.dark) .notes-strip         { color: rgba(0, 0, 0, 0.72) !important; }
 html:not(.dark) .badge.module        { color: rgba(0, 0, 0, 0.55) !important; opacity: 1 !important; }
 html:not(.dark) .badge.ps-no         { opacity: 0.5 !important; }
-
-/* ── CVE Lookup ── */
-html:not(.dark) .cve-card-id        { color: var(--kt-accent) !important; }
-html:not(.dark) .cve-bar-title      { color: rgba(0, 0, 0, 0.38) !important; }
-html:not(.dark) .cve-meta-label     { color: rgba(0, 0, 0, 0.50) !important; }
-html:not(.dark) .cve-meta-val       { color: rgba(0, 0, 0, 0.80) !important; }
-html:not(.dark) .cve-meta-sep       { color: rgba(0, 0, 0, 0.25) !important; }
-html:not(.dark) .cve-desc           { color: rgba(0, 0, 0, 0.85) !important; }
-html:not(.dark) .cve-section-label  { color: rgba(0, 0, 0, 0.45) !important; }
-html:not(.dark) .cve-metric-label   { color: rgba(0, 0, 0, 0.50) !important; }
-html:not(.dark) .cve-score-default  { color: rgba(0,0,0,0.50) !important; border-color: rgba(0,0,0,0.15) !important; }
-html:not(.dark) .cve-dot-default    { background: rgba(0,0,0,0.20) !important; }
 
 /* ══════════════════════════════════════════════════════════════
    MOBILE: Card grids: minmax(420px) overflows narrow viewports.

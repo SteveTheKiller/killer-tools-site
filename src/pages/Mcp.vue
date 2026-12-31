@@ -399,7 +399,7 @@ h3 { margin: 14px 0 6px; font-size: inherit; font-weight: 700; }
 .mcp-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
 .kt-search-btn svg { flex: none; width: 1.3em; height: 1.3em; fill: currentColor; }
 /* The site's button is made for one short word. Here it is as wide as its text. */
-.mcp-row .kt-search-btn { width: fit-content; max-width: 100%; }
+.mcp-row .kt-search-btn { width: fit-content; max-width: 100%; height: auto; min-height: 34px; white-space: normal; }
 .mcp-page .mcp-feedback { color: var(--kt-accent); }
 .mcp-only span { display: block; }
 .mcp-only a { white-space: nowrap; }

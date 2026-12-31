@@ -42,13 +42,12 @@ html[data-kt-theme='black'] {
 /* ── Site-wide: terminal body text → readable dark on gray bg ─────────────────
    Specificity [0,2,1] beats scoped [data-v-xxx].class [0,2,0] without !important. */
 html:not(.dark) .kt-terminal *,
-html:not(.dark) .cve-card *         { color: rgba(0, 0, 0, 0.80); }
 
 /* Tool card title names (*-name) → green to match dark mode feel */
 html:not(.dark) .kt-terminal [class*="-name"] { color: var(--kt-accent) !important; }
 
 /* BAR row: titles dark/black: not green */
-html:not(.dark) .kt-terminal-bar *     { color: rgba(0, 0, 0, 0.70) !important; }
+html:not(.dark) .kt-terminal-bar :not(.kt-cut, .kt-cut *) { color: rgba(0, 0, 0, 0.70) !important; }
 html:not(.dark) .kt-terminal-bar-title { color: #1a1a1a !important; }
 html:not(.dark) .kt-prompt             { color: rgba(var(--kt-accent-rgb),0.65) !important; }
 /* Section rows: dark */
@@ -80,9 +79,6 @@ html:not(.dark) .terminal-bar        { border-bottom-color: var(--kt-term-bar-bo
 html:not(.dark) .terminal-title      { color: var(--kt-accent) !important; }
 html:not(.dark) .t-cmd               { color: rgba(0, 0, 0, 0.85); }
 html:not(.dark) .t-out               { color: rgba(0, 0, 0, 0.60); }
-
-/* Tool-specific green accents: override the broad dark rule above */
-html:not(.dark) .ks-acronym          { color: var(--kt-accent); }
 
 /* ── The words in every field. Its paper and its line are .kt-field's (kt-cut-paper.css). ── */
 html:not(.dark) :is(textarea, select, input:not([type="color"], [type="checkbox"], [type="radio"], [type="range"], [type="hidden"])) {
@@ -190,7 +186,7 @@ html:not(.dark) [class*="-terminal-sub"]    { color: rgba(0, 0, 0, 0.45) !import
 }
 
 /* Card heading voice (UNIVERSAL): the family card-title face, white and
-   sized up (ks-acronym cousin), with the family text stroke on dark.
+   sized up, with the family text stroke on dark.
    The [class] bump gives (0,2,1) specificity so scoped per-tool title rules
    ([data-v-x].xxx-terminal-title at (0,2,0)) are overridden without hunting
    every tool file. Catches kt-terminal-bar-title, k-terminal-bar-title,
@@ -216,8 +212,6 @@ html:not(.dark) [class*="-terminal-title"][class]:not([class*="-sub"]) {
 /* Light family: card and terminal titles keep the accent. The bar rule above
    paints everything in a terminal bar near-black with !important, so these
    need the extra class to win. */
-html:not(.dark) [class*="-terminal-bar"] .ks-acronym,
-html:not(.dark) [class*="-terminal-bar"] .km-title,
 html:not(.dark) .kt-terminal-bar-title[class],
 html:not(.dark) [class*="-terminal-bar-title"][class],
 html:not(.dark) [class*="-terminal-title"][class]:not([class*="-sub"]) {
@@ -256,6 +250,24 @@ html [class*="-btn"][class],
 html .erg-tab[class] {
   font-family: var(--kt-font-menu);
 }
+
+/* How bad something is, or what kind it is: one solid piece with dark letters. Goes with kt-cut-tag. */
+.kt-piece {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  background: #a4a4a4;
+  color: #111;
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.kt-piece-high { background: #f87171; }
+.kt-piece-medium { background: #fb923c; }
+.kt-piece-low { background: #facc15; }
+.kt-piece-good { background: #4ade80; }
+.kt-piece-info { background: #60a5fa; }
 
 /* Colored subsection headers (LOGON & AUTHENTICATION, 5.7.X groups, ...):
    the family face, on a marker stroke that starts where the cards below do.
@@ -339,16 +351,15 @@ html [class*="-category-header"][class] {
   font-weight: 700;
 }
 
-/* ── Global search button: fixed width so content changes never shift layout ── */
+/* ── Global search button: wide enough that its words can change without moving what is beside it ── */
 .kt-search-btn {
   flex-shrink: 0;
   align-self: flex-start;
-  width: 110px;
+  min-width: 110px;
   height: 34px;
   padding: 0 16px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.8rem;
-  font-weight: 600;
+  font-size: 0.95rem;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
