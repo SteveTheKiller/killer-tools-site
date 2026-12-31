@@ -5,12 +5,16 @@ import Draggable from 'vuedraggable';
 import { config } from '@/config';
 import popularity from '@/data/tool-popularity.json';
 import { useToolStore } from '@/tools/tools.store';
+import { isMobileDevice } from '@/utils/mobileDevice';
 import { picture } from '@/utils/px';
 import ColoredCard from '../components/ColoredCard.vue';
 import ToolCard from '../components/ToolCard.vue';
 
 const toolStore = useToolStore();
 const { t } = useI18n();
+
+// KillerSetup runs on Windows and Linux only
+const showSetup = !isMobileDevice();
 
 // The bar stays out of the language files, because vue-i18n reads one there as a plural and cuts the text.
 const homeTitle = computed(() => `Killer Tools | ${t('metadata.homeTitle')}`);
@@ -94,7 +98,7 @@ const sortedTools = computed(() => {
   <div>
     <div class="grid-wrapper">
       <!-- KillerSetup installs the desktop apps and is no tool of this site, so it stands above the tools -->
-      <RouterLink to="/setup" class="home-setup-link kt-cut-card">
+      <RouterLink v-if="showSetup" to="/setup" class="home-setup-link kt-cut-card">
         <div class="home-setup kt-terminal kt-cut-face">
           <img class="home-setup-mark" v-bind="picture('/brand/killersetup.png?v=71e9955f', 28)" alt="">
           <img class="home-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 118)" alt="KillerSetup">
