@@ -265,7 +265,7 @@ html:not(.dark) .palette-btn {
   flex: none;
   padding: 4px 7px;
   background: color-mix(in srgb, #fff 18%, var(--kt-bg));
-  color: rgba(255, 255, 255, 0.85);
+  color: #fff;
   font-size: 12px;
   line-height: 1.15;
   clip-path: polygon(0 2PX, calc(100% - 1PX) 0, 100% calc(100% - 1PX), 2PX 100%);

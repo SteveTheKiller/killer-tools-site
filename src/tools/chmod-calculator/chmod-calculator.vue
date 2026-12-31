@@ -36,15 +36,15 @@ const styleStore = useStyleStore();
 function digitColor(n: number) {
   const dark = styleStore.isDarkTheme;
   if (n === 0) {
-    return dark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.18)';
+    return dark ? 'rgba(255,255,255,0.5)' : '#6a6a6a';
   }
   if (n >= 6) {
-    return '#1ea54c';
+    return dark ? '#1ea54c' : '#0f5c2a';
   }
   if (n >= 4) {
-    return dark ? '#8be0a8' : '#2a9650';
+    return dark ? '#8be0a8' : '#1c7a3e';
   }
-  return dark ? '#c9f5d8' : '#4db87a';
+  return dark ? '#c9f5d8' : '#2f8a52';
 }
 </script>
 
@@ -176,8 +176,8 @@ function digitColor(n: number) {
   width: 22px;
   height: 22px;
   border-radius: var(--kt-corner);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--kt-field-line);
+  background: var(--kt-input);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -283,11 +283,6 @@ html:not(.dark) .ch-cell {
 
 html:not(.dark) .ch-scope-name { color: rgba(0, 0, 0, 0.55); }
 html:not(.dark) .ch-scope-bit  { color: rgba(var(--kt-accent-rgb), 0.55); }
-
-html:not(.dark) .ch-checkbox {
-  background: rgba(0, 0, 0, 0.08);
-  border-color: rgba(var(--kt-accent-rgb), 0.30);
-}
 
 html:not(.dark) .ch-checkbox:hover {
   background: rgba(var(--kt-accent-rgb), 0.08);

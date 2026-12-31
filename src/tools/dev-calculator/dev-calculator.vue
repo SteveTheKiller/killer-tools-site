@@ -1113,7 +1113,7 @@ html:not(.dark) .dc-stage-strip {
 }
 
 .dc-stage-chip.dc-stage-chip-active {
-  --out-face: color-mix(in srgb, var(--kt-accent) 26%, var(--kt-term-bg));
+  --out-face: color-mix(in srgb, var(--kt-accent) 18%, var(--kt-term-bg));
 }
 
 .dc-stage-chip-done {

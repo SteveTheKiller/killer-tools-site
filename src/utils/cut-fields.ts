@@ -15,7 +15,7 @@ const CUTS = [
 const FIELDS: Record<KtThemeKey, [fill: string, line: string, hover: string]> = {
   black: ['#0e0e0e', '#282828', '#aaaaaa'],
   dark: ['#101010', '#2e2e2e', '#707070'],
-  light: ['#f2f2f2', '#a8a8a8', '#8a8a8a'],
+  light: ['#f2f2f2', '#8a8a8a', '#5e5e5e'],
   trashpolka: ['#000000', '#2e2e2e', '#707070'],
   blood: ['', '#633030', '#a8434f'],
   greed: ['', '#0f4a30', '#2a7a52'],
@@ -32,24 +32,29 @@ function clip([ax, ay, bx, by, cx, cy, dx, dy]: number[]) {
   return `polygon(${ax}PX ${ay}PX, calc(100% - ${bx}PX) ${by}PX, calc(100% - ${cx}PX) calc(100% - ${cy}PX), ${dx}PX calc(100% - ${dy}PX))`;
 }
 
-// Each line lies on the edge itself and is two pixels wide, and the clip takes its outer half away
-function picture([ax, ay, bx, by, cx, cy, dx, dy]: number[], color: string) {
+// Each line lies on the edge itself, and the clip takes its outer half away. The picture snaps to whole pixels and the
+// clip doesn't, so up to half a pixel more of a line can be lost. That shows in Light, where the lines are wider for it.
+function picture([ax, ay, bx, by, cx, cy, dx, dy]: number[], color: string, width: number) {
   const right = `<svg x="100%" width="1" height="100%" overflow="visible"><line x1="${-bx}" y1="0" x2="${-cx}" y2="100%"/></svg>`;
   const bottom = `<svg y="100%" width="100%" height="1" overflow="visible"><line x1="0" y1="${-dy}" x2="100%" y2="${-cy}"/></svg>`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" stroke="${color}" stroke-width="2"><line x1="0" y1="${ay}" x2="100%" y2="${by}"/><line x1="${ax}" y1="0" x2="${dx}" y2="100%"/>${right}${bottom}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" stroke="${color}" stroke-width="${width}"><line x1="0" y1="${ay}" x2="100%" y2="${by}"/><line x1="${ax}" y1="0" x2="${dx}" y2="100%"/>${right}${bottom}</svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
-/** The variables that .kt-field in kt-cut-paper.css draws with. A theme with a field color of its own gives it here. */
+/**
+ * The variables that .kt-field in kt-cut-paper.css draws with. A theme with a field color of its own gives it here.
+ * An empty check box has the same fill and the same line, from --kt-input and --kt-field-line.
+ */
 export function fieldVars(theme: KtThemeKey, focus: string, own?: string | null): Record<string, string> {
   const [fill, line, hover] = FIELDS[theme];
-  const vars: Record<string, string> = { '--kt-input': fill || own || '#101010' };
+  const vars: Record<string, string> = { '--kt-input': fill || own || '#101010', '--kt-field-line': line };
+  const width = theme === 'light' ? 3 : 2;
   CUTS.forEach((cut, i) => {
     vars[`--field-cut-${i + 1}`] = clip(cut);
-    vars[`--field-line-${i + 1}`] = picture(cut, line);
-    vars[`--field-hover-${i + 1}`] = picture(cut, hover);
-    vars[`--field-focus-${i + 1}`] = picture(cut, focus);
-    vars[`--field-error-${i + 1}`] = picture(cut, '#d6453d');
+    vars[`--field-line-${i + 1}`] = picture(cut, line, width);
+    vars[`--field-hover-${i + 1}`] = picture(cut, hover, width);
+    vars[`--field-focus-${i + 1}`] = picture(cut, focus, width);
+    vars[`--field-error-${i + 1}`] = picture(cut, '#d6453d', width);
   });
   return vars;
 }

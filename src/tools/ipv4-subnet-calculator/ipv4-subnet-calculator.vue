@@ -794,9 +794,9 @@ html[dir='rtl'] .kt-nav-btn .kt-icon { scale: -1 1; }
   max-width: 100%;
 }
 
-.rb-lbl-net .rb-lbl-tag { color: rgba(30, 165, 76, 0.75); }
+.rb-lbl-net .rb-lbl-tag { color: #3fc46c; }
 .rb-lbl-hosts .rb-lbl-tag { color: #4dd07a; }
-.rb-lbl-bcast .rb-lbl-tag { color: rgba(224, 160, 32, 0.8); }
+.rb-lbl-bcast .rb-lbl-tag { color: #e0a020; }
 
 .rb-lbl-addr {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
@@ -806,9 +806,9 @@ html[dir='rtl'] .kt-nav-btn .kt-icon { scale: -1 1; }
   max-width: 100%;
 }
 
-.rb-lbl-net .rb-lbl-addr { color: rgba(30, 165, 76, 0.85); }
+.rb-lbl-net .rb-lbl-addr { color: #3fc46c; }
 .rb-lbl-hosts .rb-lbl-addr { color: rgba(255, 255, 255, 0.55); }
-.rb-lbl-bcast .rb-lbl-addr { color: rgba(224, 160, 32, 0.7); }
+.rb-lbl-bcast .rb-lbl-addr { color: #e0a020; }
 
 .rb-lbl-range { font-size: 0.65rem; }
 
@@ -911,7 +911,7 @@ html[dir='rtl'] .kt-nav-btn .kt-icon { scale: -1 1; }
 .bit-host {
   background: rgba(224, 160, 32, 0.12);
   border-color: rgba(224, 160, 32, 0.4);
-  color: rgba(224, 160, 32, 0.8);
+  color: #e0a020;
 }
 
 .bit-host:hover {

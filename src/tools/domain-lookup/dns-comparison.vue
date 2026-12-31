@@ -103,25 +103,33 @@ const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(resu
     </div>
 
     <div v-if="results" class="dc-answers">
-      <div class="dc-row">
-        <span />
-        <div v-for="column in columns" :key="column.name">
-          <span class="dc-resolver-name">{{ column.name }}</span>
-          <span v-if="column.trouble" class="dc-dim">{{ column.trouble }}</span>
-        </div>
-      </div>
-      <div v-for="row in rows" :key="row.type" class="dc-row">
-        <span class="kt-tag" :class="`kt-tag-${row.tag}`">{{ row.type }}</span>
-        <div v-for="side in row.sides" :key="side.name" :class="{ 'dc-alone': row.sides.length === 1 }" :data-test-id="`dns-${row.type}-${side.name}`">
-          <div v-for="(record, i) in side.records" :key="i" class="dc-record">
-            <bdi>{{ record }}</bdi>
-            <template v-if="i === side.records.length - 1">
-              <span v-for="ttl in side.ttl" :key="ttl.of" class="dc-dim" :title="t('tools.domain-lookup.ui.dns.ttl', { seconds: ttl.seconds })">{{ `${ttl.of} ${seconds.format(ttl.seconds)}`.trim() }}</span>
-            </template>
-          </div>
-          <span v-if="side.records.length === 0" class="dc-dim">{{ side.without }}</span>
-        </div>
-      </div>
+      <table class="dc-table">
+        <thead>
+          <tr>
+            <td class="dc-type" />
+            <th v-for="column in columns" :key="column.name" scope="col" class="kt-head">
+              <span>{{ column.name }}<template v-if="column.trouble">: {{ column.trouble }}</template></span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="kt-rows">
+          <tr v-for="row in rows" :key="row.type">
+            <td>
+              <span class="kt-tag" :class="`kt-tag-${row.tag}`">{{ row.type }}</span>
+            </td>
+            <!-- When the other resolver gave no answers, this one has its room -->
+            <td v-for="side in row.sides" :key="side.name" :colspan="row.sides.length === 1 ? 2 : 1" :data-test-id="`dns-${row.type}-${side.name}`">
+              <div v-for="(record, i) in side.records" :key="i" class="dc-record">
+                <bdi>{{ record }}</bdi>
+                <template v-if="i === side.records.length - 1">
+                  <span v-for="ttl in side.ttl" :key="ttl.of" class="dc-dim" :title="t('tools.domain-lookup.ui.dns.ttl', { seconds: ttl.seconds })">{{ `${ttl.of} ${seconds.format(ttl.seconds)}`.trim() }}</span>
+                </template>
+              </div>
+              <span v-if="side.records.length === 0" class="dc-dim">{{ side.without }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
       <div v-if="empty.length > 0" class="dc-none" data-test-id="dns-none">
         <span v-for="{ type } in empty" :key="type" class="kt-tag kt-tag-default">{{ type }}</span>
         <span class="dc-dim">{{ t('tools.domain-lookup.ui.dns.noRecord') }}</span>
@@ -170,40 +178,34 @@ const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(resu
   padding: 3px 12px;
 }
 
-.dc-verdict,
-.dc-resolver-name {
+.dc-verdict {
   color: rgba(255, 255, 255, 0.82);
 }
 
-.dc-resolver-name {
-  margin-inline-end: 8px;
-  font-weight: 700;
+/* Room beside it, or the card's slants would cut into the headings */
+.dc-answers {
+  padding: 4px 6px 0;
 }
 
-.dc-row {
-  display: grid;
-  grid-template-columns: 58px 1fr 1fr;
-  gap: 0 10px;
-  align-items: start;
-  padding: 3px 12px;
+.dc-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
 }
 
-.dc-row > * {
-  min-width: 0;
+.dc-type {
+  width: 68px;
 }
 
-.dc-row > .kt-tag {
-  justify-self: start;
+.dc-table th {
+  padding-inline: 10px 6px;
+  text-align: start;
 }
 
-.dc-row + .dc-row,
-.dc-none {
-  border-top: 1px solid rgba(var(--kt-accent-rgb), 0.07);
-}
-
-/* The other resolver gave no answers, so this one has its room */
-.dc-alone {
-  grid-column: 2 / -1;
+.dc-table td {
+  padding-block: 5px;
+  padding-inline: 10px 6px;
+  vertical-align: top;
 }
 
 .dc-record {
@@ -220,8 +222,7 @@ const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(resu
   padding: 3px 12px 0;
 }
 
-html:not(.dark) .dc-verdict,
-html:not(.dark) .dc-resolver-name {
+html:not(.dark) .dc-verdict {
   color: rgba(0, 0, 0, 0.82);
 }
 

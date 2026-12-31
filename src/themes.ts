@@ -51,10 +51,12 @@ const ktAccentSel: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
 // What Light draws in place of the accent wherever something is thin, and the words on its inks
 const LIGHT_THIN = '#24231C';
 
-// Black's red has a contrast of 4.35 on its panels, so small text is this slightly lighter red (accent-text.ts)
-const BLACK_SMALL_RED = '#FF3535';
-// Trash Polka's blue is too dark for small text on its page and cards
-const POLKA_SMALL_BLUE = '#5E8EE8';
+// The lightest paper that small text in the accent lies on: a card with an output box in it, and the page
+const TEXT_GROUNDS: Record<Exclude<KtAccentFamily, 'light'>, [card: string, page: string]> = {
+  dark: ['#262626', '#333333'],
+  black: ['#383838', '#202020'],
+  trashpolka: ['#2a2a2a', '#333333'],
+};
 
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace('#', '');
@@ -77,8 +79,20 @@ export interface AccentTriple {
   pressed: string
   sel: string
   rgb: [number, number, number]
-  // Small text, where it isn't the base
+  // Small text on a card and on the page, where the base is too dark for it (accent-text.ts)
   text?: string
+  pageText?: string
+}
+
+// The accent, or as little lighter as it takes to read small text on this ground
+function readableOn(ground: string, accent: string): string | undefined {
+  for (let light = 0; light < 1; light += 0.01) {
+    const color = shade(accent, light);
+    if (contrast(color, ground) >= 4.7) {
+      return light === 0 ? undefined : color;
+    }
+  }
+  return '#ffffff';
 }
 
 export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): AccentTriple | null {
@@ -93,12 +107,12 @@ export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): Acce
     // Text, icons and outlines are dark; sel is the ink that fills things
     return { base: LIGHT_THIN, hover: LIGHT_THIN, pressed: LIGHT_THIN, sel, rgb: hexToRgb(LIGHT_THIN) };
   }
+  const [text, pageText] = TEXT_GROUNDS[fam].map(ground => readableOn(ground, base));
   if (fam === 'trashpolka') {
     // KillerUI Trash Polka: hover and pressed are the base ink itself
-    return { base, hover: base, pressed: base, sel, rgb: hexToRgb(base), text: name === 'blue' ? POLKA_SMALL_BLUE : undefined };
+    return { base, hover: base, pressed: base, sel, rgb: hexToRgb(base), text, pageText };
   }
-  const text = fam === 'black' && name === 'red' ? BLACK_SMALL_RED : undefined;
-  return { base, hover: shade(base, 0.18), pressed: shade(base, -0.2), sel, rgb: hexToRgb(base), text };
+  return { base, hover: shade(base, 0.18), pressed: shade(base, -0.2), sel, rgb: hexToRgb(base), text, pageText };
 }
 
 // The CSS variables of an accent. An undefined one is taken off the page.
@@ -108,8 +122,10 @@ export function accentVars(t: AccentTriple | null): Record<string, string | unde
     '--kt-accent-2': t?.pressed,
     '--kt-accent-sel': t?.sel,
     '--kt-accent-rgb': t?.rgb.join(', '),
-    '--kt-accent-text': t?.text,
-    '--kt-accent-text-rgb': t?.text && hexToRgb(t.text).join(', '),
+    '--kt-accent-text': t?.pageText,
+    '--kt-accent-text-rgb': t?.pageText && hexToRgb(t.pageText).join(', '),
+    '--kt-card-text': t?.text,
+    '--kt-card-text-rgb': t?.text && hexToRgb(t.text).join(', '),
   };
 }
 
@@ -240,6 +256,9 @@ export function accentCache(theme: KtThemeKey, accent?: KtAccentKey | ''): strin
   return triple && [triple.base, triple.pressed, triple.rgb.join(', '), triple.sel].join('|');
 }
 
+// An empty check box looks like an empty text field (utils/cut-fields.ts)
+const EMPTY_CHECK = { color: 'var(--kt-input)', border: '1px solid var(--kt-field-line)' };
+
 interface DarkPalette {
   bg: string
   chrome: string
@@ -302,7 +321,11 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
     // Checks and radios follow the theme accent (the apps' RadioAccent), not
     // primaryColor: Blood, Greed and Cyanotic keep the install-button green
     // or gold as primary, which would otherwise color every check box
+    // Naive UI's red for code is a little too dark
+    Code: { 'hue-5': '#ef8a92' },
+
     Checkbox: {
+      ...EMPTY_CHECK,
       colorChecked: 'var(--kt-accent)',
       borderChecked: '1px solid var(--kt-accent)',
       borderFocus: '1px solid var(--kt-accent)',
@@ -434,7 +457,9 @@ function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
       borderFocusPrimary: edge,
       borderPressedPrimary: edge,
     },
-    Checkbox: { colorChecked: t.sel, checkMarkColor: LIGHT_THIN, borderChecked: edge },
+    // Naive UI's own colors for code, darkened until they have 7 to 1 on a field
+    Code: { 'mono-3': '#4a4a4d', 'hue-1': '#014f70', 'hue-2': '#26478f', 'hue-3': '#7e1d7d', 'hue-4': '#295228', 'hue-5': '#803029', 'hue-5-2': '#950d32', 'hue-6': '#634401', 'hue-6-2': '#624301' },
+    Checkbox: { ...EMPTY_CHECK, colorChecked: t.sel, checkMarkColor: LIGHT_THIN, borderChecked: edge },
     Switch: { railColorActive: t.sel },
     Slider: { fillColor: t.sel, fillColorHover: t.sel },
     Progress: { fillColor: t.sel },
@@ -448,8 +473,8 @@ function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
       bodyColor: '#e0e0e0',
       textColorBase: '#1a1e22',
       textColor1: '#1a1e22',
-      textColor2: '#2e3440',
-      textColor3: '#485060',
+      textColor2: '#2b2b2b',
+      textColor3: '#2b2b2b',
       placeholderColor: '#6a7280',
     },
 

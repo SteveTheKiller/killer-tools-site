@@ -287,7 +287,7 @@ html[dir='rtl'] .v-binder-follower-content { left: 0; }
    drives the content pane. data-kt-theme is set by the style store. ── */
 html[data-kt-theme='black']    { --kt-bg: #161616; --kt-chrome: #000000; --kt-chrome-border: #2a2a2a; --kt-panel: #000000; --kt-modal: #202020; --kt-accent: #0AFFE7; --kt-accent-2: #08CCB9; --kt-accent-sel: #003832; --kt-accent-rgb: 10, 255, 231; --kt-rail-text: #888888; --kt-grain-img: url('/grain-a17-highlights.png'); }
 html[data-kt-theme='dark']     { --kt-bg: #333333; --kt-chrome: #1c1c1c; --kt-chrome-border: #3f3f3f; --kt-panel: #3a3a3a; --kt-modal: #141414; --kt-accent: #50AEE8; --kt-accent-2: #3E93C9; --kt-accent-sel: #1C3B5E; --kt-accent-rgb: 80, 174, 232; --kt-rail-text: #9a9a9a; --kt-grain-img: url('/grain-a17.png'); }
-html[data-kt-theme='light']    { --kt-bg: #e0e0e0; --kt-chrome: #cccccc; --kt-chrome-border: #b0b0b0; --kt-panel: #e6e6e6; --kt-modal: #d6d6d6; --kt-accent: #24231C; --kt-accent-2: #24231C; --kt-accent-sel: #5CC4FF; --kt-accent-rgb: 36, 35, 28; --kt-rail-text: #555555; --kt-grain-img: url('/grain-a14.png'); }
+html[data-kt-theme='light']    { --kt-bg: #e0e0e0; --kt-chrome: #cccccc; --kt-chrome-border: #b0b0b0; --kt-panel: #e6e6e6; --kt-modal: #d6d6d6; --kt-accent: #24231C; --kt-accent-2: #24231C; --kt-accent-sel: #5CC4FF; --kt-accent-rgb: 36, 35, 28; --kt-rail-text: #2b2b2b; --kt-grain-img: url('/grain-a14.png'); }
 /* Colored themes: accent = the warm family cream (KillerPDF voice), off-white
    #fffde8 is the TEXT tone (accent-2), never the accent */
 html[data-kt-theme='blood']    { --kt-bg: #4c2328; --kt-chrome: #240c0d; --kt-chrome-border: #401d1d; --kt-panel: #2c1012; --kt-modal: #160607; --kt-accent: #f8c99e; --kt-accent-2: #fffde8; --kt-accent-sel: rgba(255, 255, 255, 0.27); --kt-accent-rgb: 248, 201, 158; --kt-rail-text: #b09e9c; --kt-grain-img: url('/grain-a17.png'); }
@@ -309,6 +309,12 @@ html[data-kt-theme='mourning']  { --kt-bg: #554c5d; --kt-chrome: #3b3642; --kt-c
 /* Trash Polka (KillerUI Themes/TrashPolka.xaml): accent vars come inline from the
    style store (its own accent family, Red by default); the ink lives in kt-trash-polka.css */
 html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-chrome-border: #3f3f3f; --kt-panel: #3a3a3a; --kt-modal: #121212; --kt-accent: #D7263D; --kt-accent-2: #D7263D; --kt-accent-sel: #4A1218; --kt-accent-rgb: 215, 38, 61; --kt-rail-text: #bdbdbd; --kt-grain-img: url('/grain-a17.png'); }
+
+/* A card is darker than the page, so the accent's small text on it stays closer to the accent (accent-text.ts) */
+:is(.kt-card, .kt-terminal, .kt-cut-face, .kt-out, .kt-field, .k-terminal) {
+  --kt-accent-text: var(--kt-card-text, var(--kt-accent));
+  --kt-accent-text-rgb: var(--kt-card-text-rgb, var(--kt-accent-rgb));
+}
 
 /* The wordmarks, and large text and icons (24px and up, or 18.66px and bold), keep the accent itself.
    Everything smaller may get a lighter one (accent-text.ts). */
@@ -521,7 +527,7 @@ html .home-newest {
   line-height: 1.5;
 }
 
-.kt-alert-info { color: rgba(255, 255, 255, 0.8); }
+.kt-alert-info { color: rgba(255, 255, 255, 0.92); }
 
 .kt-alert-warning {
   --alert: rgb(200, 140, 0);
@@ -530,7 +536,7 @@ html .home-newest {
 
 .kt-alert-error {
   --alert: rgb(200, 50, 50);
-  color: rgb(255, 130, 130);
+  color: #ffb8b8;
 }
 
 .kt-alert-success {
@@ -581,30 +587,25 @@ html:not(.dark) [class$="-section-label"] {
   color: rgba(0, 0, 0, 0.45) !important;
 }
 
-/* ── General light mode: opacity-based text is unreadable on gray ── */
-
-/* UnoCSS op-*: opacity: N% kills contrast on gray surfaces */
-html:not(.dark) .op-80,
-html:not(.dark) .op-70,
-html:not(.dark) .op-60,
-html:not(.dark) .op-50,
-html:not(.dark) .op-45,
-html:not(.dark) .op-35 {
-  opacity: 1 !important;
-  color: #485060 !important;
-}
+/* ── Faded text. A faded color is raised by the build (accent-text.ts), and this is the text faded by its opacity ── */
+html :is(
+  .op-80, .op-70, .op-60, .op-50, .op-45, .op-40, .op-35, .opacity-60, [op-80], [op-70], [op-60], [op-50], [op-40],
+  .pg-section-label, .qrg-section-label, .sig-section-label, .ps-section-label, .sig-preview-label, .rt-cs-header, .ps-score-val, .rc-source,
+  .ps-muted, .cmdlet-row-desc, .cmdlet-empty, .badge.module
+) { opacity: 1 !important; }
+html:not(.dark) :is(.op-80, .op-70, .op-60, .op-50, .op-45, .op-35, .opacity-60) { color: #2b2b2b !important; }
 
 /* Tailwind / UnoCSS neutral text utilities */
 html:not(.dark) .text-neutral-400,
 html:not(.dark) .text-neutral-500,
 html:not(.dark) .text-gray-400,
 html:not(.dark) .text-gray-500 {
-  color: #485060 !important;
+  color: #2b2b2b !important;
 }
 
 /* KillerPDF feature card descriptions */
 html:not(.dark) .feature-desc {
-  color: #2e3440 !important;
+  color: #2b2b2b !important;
 }
 
 /* ── Terminal output blocks: always dark regardless of theme ── */
@@ -667,15 +668,7 @@ html:not(.dark) .cmdlet-row-badge {
   color: rgba(0,0,0,0.6) !important;
 }
 
-/* Cmdlet description text: opacity:0.5 on dark bg = invisible on light */
-html:not(.dark) .cmdlet-row-desc {
-  opacity: 1 !important;
-  color: #3a3f45 !important;
-}
-html:not(.dark) .cmdlet-empty {
-  opacity: 1 !important;
-  color: #666 !important;
-}
+html:not(.dark) :is(.cmdlet-row-desc, .cmdlet-empty) { color: #2b2b2b !important; }
 
 /* Notes strip: warm amber is washed out on gray */
 html:not(.dark) .notes-strip {

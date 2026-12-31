@@ -593,8 +593,7 @@ function formatShutter(seconds: number): string {
   font-weight: 400 !important;
 }
 
-.ee-row-active .ee-td-ap { color: var(--kt-accent); }
-.ee-row-active .ee-td-ss { color: var(--kt-accent); font-weight: 700; }
+.ee-row-active .ee-td-ss { font-weight: 700; }
 
 /* Footnote */
 .ee-footnote {
@@ -644,8 +643,6 @@ html:not(.dark) .ee-num { color: rgba(0,0,0,0.8); }
 html:not(.dark) .ee-td-ap { color: rgba(0,0,0,0.45); }
 html:not(.dark) .ee-td-ss { color: rgba(0,0,0,0.8); }
 html:not(.dark) .ee-td-empty { color: rgba(0,0,0,0.2) !important; }
-html:not(.dark) .ee-row-active .ee-td-ap { color: var(--kt-accent); }
-html:not(.dark) .ee-row-active .ee-td-ss { color: var(--kt-accent); }
 html:not(.dark) .ee-footnote,
 html:not(.dark) .ee-footnote-formulas,
 html:not(.dark) .ee-footnote-legend { color: rgba(0,0,0,0.65); }

@@ -1,5 +1,6 @@
+import type { KtAccentKey, KtThemeKey } from './themes';
 import { describe, expect, it } from 'vitest';
-import { accentText } from './accent-text';
+import { accentText, readableText } from './accent-text';
 import { accentTriple, accentVars, ktAccents } from './themes';
 
 function luminance(hex: string) {
@@ -12,25 +13,23 @@ function contrast(one: string, two: string) {
 }
 
 describe('small text in the accent color', () => {
-  // Black's panes, its page, and its bars
-  it.each(['#202020', '#161616', '#000000'])('is easy to read in red on Black, on %s', (ground) => {
-    expect(contrast(accentTriple('black', 'red')!.text!, ground)).toBeGreaterThanOrEqual(4.5);
+  // A card and the page, as App.vue has them
+  const grounds = { black: ['#2c2c2c', '#161616'], dark: ['#141414', '#333333'], trashpolka: ['#121212', '#333333'] };
+  const looks = Object.entries(grounds).flatMap(([theme, papers]) => Object.keys(ktAccents[theme as 'dark']).map(accent => [theme as KtThemeKey, accent as KtAccentKey, papers] as const));
+
+  it.each(looks)('is easy to read in %s %s on a card and on the page', (theme, accent, [card, page]) => {
+    const { base, text, pageText } = accentTriple(theme, accent)!;
+    expect(contrast(text ?? base, card)).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(pageText ?? base, page)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('is lighter for red on Black and blue on Trash Polka only, and the accent stays what it was', () => {
-    expect(accentTriple('black', 'red')).toMatchObject({ base: '#FF2929', text: '#FF3535' });
-    expect(accentTriple('trashpolka', 'blue')).toMatchObject({ base: '#3A6FD0', text: '#5E8EE8' });
-    const lighter: Record<string, string> = { 'black red': '#FF3535', 'trashpolka blue': '#5E8EE8' };
-    for (const [theme, accents] of Object.entries(ktAccents)) {
-      for (const accent of Object.keys(accents)) {
-        const { text } = accentTriple(theme as 'black', accent as 'red')!;
-        expect(text, `${theme} ${accent}`).toBe(lighter[`${theme} ${accent}`]);
-      }
-    }
+  it('is the accent itself where that is easy to read', () => {
+    expect(accentTriple('black', 'teal')).toMatchObject({ base: '#0AFFE7', text: undefined, pageText: undefined });
+    expect(accentTriple('light', 'blue')).toMatchObject({ base: '#24231C' });
   });
 
   it('leaves the page together with the accent', () => {
-    expect(accentVars(accentTriple('black', 'red'))).toMatchObject({ '--kt-accent': '#FF2929', '--kt-accent-text': '#FF3535', '--kt-accent-text-rgb': '255, 53, 53' });
+    expect(accentVars(accentTriple('trashpolka', 'red'))).toMatchObject({ '--kt-accent': '#D7263D', '--kt-accent-text': expect.stringMatching(/^#/), '--kt-card-text': expect.stringMatching(/^#/) });
     expect(accentVars(accentTriple('black', 'teal'))['--kt-accent-text']).toBeUndefined();
     expect(accentVars(null)['--kt-accent-text']).toBeUndefined();
   });
@@ -52,5 +51,23 @@ describe('the build step for it', () => {
   it('changes nothing the second time', () => {
     const once = accentText('.a { color: var(--kt-accent); } .b { color: rgba(var(--kt-accent-rgb), 0.5); }');
     expect(accentText(once)).toBe(once);
+  });
+});
+
+describe('the build step for faded text', () => {
+  it('raises white, the accent, and Light\'s black to what is easy to read', () => {
+    expect(readableText('.a { color: rgba(255, 255, 255, 0.35); }')).toBe('.a { color: rgba(255, 255, 255, 0.78); }');
+    expect(readableText('html:not(.dark) .a{color:rgba(0,0,0,.45) !important}')).toBe('html:not(.dark) .a{color:#2b2b2b !important}');
+    expect(readableText(accentText('.a { color: rgba(var(--kt-accent-rgb), 0.4); }'))).toBe('.a { color: rgba(var(--kt-accent-text-rgb, var(--kt-accent-rgb)), 1); }');
+  });
+
+  it('leaves strong text, fills and lines as they are', () => {
+    const css = '.a { color: rgba(255, 255, 255, 0.85); background: rgba(0, 0, 0, 0.1); border-color: rgba(255, 255, 255, 0.1); } .b { color: rgba(0, 0, 0, 0.9); }';
+    expect(readableText(css)).toBe(css);
+  });
+
+  it('leaves hints in empty fields and what is locked fainter', () => {
+    const css = '.a::placeholder { color: rgba(255, 255, 255, 0.45); } .b:disabled { color: rgba(0, 0, 0, 0.3); } .c.disabled .d { color: rgba(255, 255, 255, 0.3); }';
+    expect(readableText(css)).toBe(css);
   });
 });

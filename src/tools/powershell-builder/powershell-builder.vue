@@ -353,7 +353,7 @@ const cheatsheet = computed(() => [
                   <code style="font-size: 0.74rem; color: var(--kt-accent); word-break: break-all; font-family: monospace;">{{ enrichSnippet(snippet.command) }}</code>
                   <div
                     v-if="snippetCopied === snippet.command"
-                    style="font-size: 0.7rem; color: var(--kt-accent); margin-top: 3px; opacity: 0.8;"
+                    style="font-size: 0.7rem; color: var(--kt-accent); margin-top: 3px;"
                   >
                     {{ t('tools.powershellBuilder.ui.copiedCheck') }}
                   </div>
@@ -465,7 +465,7 @@ const cheatsheet = computed(() => [
               :key="section.title"
               style="margin-bottom: 16px;"
             >
-              <div style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; opacity: 0.5; margin-bottom: 6px;">
+              <div style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 6px;">
                 {{ section.title }}
               </div>
               <table style="width: 100%; border-collapse: collapse;">
@@ -477,7 +477,7 @@ const cheatsheet = computed(() => [
                   <td style="padding: 3px 8px 3px 0; white-space: nowrap; width: 1%;">
                     <code style="font-size: 0.72rem; color: var(--kt-accent); background: rgba(var(--kt-accent-rgb), 0.1); padding: 1px 4px; border-radius: var(--kt-corner);">{{ row.expr }}</code>
                   </td>
-                  <td style="padding: 3px 0; font-size: 0.72rem; opacity: 0.7;">
+                  <td style="padding: 3px 0; font-size: 0.72rem;">
                     {{ row.desc }}
                   </td>
                 </tr>
@@ -629,6 +629,11 @@ const cheatsheet = computed(() => [
   color: rgba(255, 255, 255, 0.85);
 }
 
+/* As wide as a field to type in gets in any tool (tool.layout.vue) */
+.ps-panel-body :deep(.c-input-text) {
+  max-inline-size: 860PX;
+}
+
 /* ── Param code label ── */
 .param-code {
   font-size: 0.78rem;
@@ -718,7 +723,7 @@ const cheatsheet = computed(() => [
   font-size: 0.6rem;
   padding: 1px 6px;
   background: rgba(255,255,255,0.16);
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.85);
   font-family: monospace;
   white-space: nowrap;
   flex-shrink: 0;

@@ -9,18 +9,7 @@ const crackTimeEstimation = computed(() => getPasswordCrackTimeEstimation({ pass
 
 const score = computed(() => Math.round(crackTimeEstimation.value.score * 100));
 
-const scoreColor = computed(() => {
-  if (score.value >= 80) {
-    return '#1ea54c';
-  }
-  if (score.value >= 50) {
-    return '#e0a020';
-  }
-  if (score.value >= 25) {
-    return '#e06020';
-  }
-  return '#e05555';
-});
+const scoreColor = computed(() => `var(--score-${[80, 50, 25, 0].find(least => score.value >= least)})`);
 
 const scoreLabel = computed(() => {
   if (score.value >= 80) {
@@ -108,8 +97,18 @@ const details = computed(() => [
 
 <style scoped>
 .ps-wrap {
+  --score-80: #3fc46c;
+  --score-50: #e0a020;
+  --score-25: #f0834a;
+  --score-0: #f28b8b;
   flex: 1 1 480px;
   max-width: 720px;
+}
+html:not(.dark) .ps-wrap {
+  --score-80: #0f5627;
+  --score-50: #624301;
+  --score-25: #7a3307;
+  --score-0: #8a1212;
 }
 
 /* ── Panel ── */

@@ -62,8 +62,8 @@ for (const theme of ['greed', 'light']) {
     await open(page, '/exposure-equivalence', { theme });
     const { rows, outer, lefts } = await page.locator('.ee-table').evaluate((table) => {
       const paint = (cell: Element) => {
-        const style = getComputedStyle(cell, '::before');
-        return style.content === 'none' ? '' : style.backgroundColor;
+        const { content, backgroundImage, backgroundColor } = getComputedStyle(cell, '::before');
+        return content === 'none' ? '' : backgroundImage === 'none' ? backgroundColor : backgroundImage;
       };
       const body = [...table.querySelectorAll('tbody tr')];
       const first = getComputedStyle(body[1].firstElementChild!, '::before');
@@ -82,13 +82,63 @@ for (const theme of ['greed', 'light']) {
     });
     expect(outer[0]).toEqual(outer[1]);
     expect(new Set(lefts).size).toBe(1);
-    const stripe = theme === 'light' ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.06)';
+    const stripe = theme === 'light' ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.06)';
+    // The highlighted row has the gradient of whatever else is selected
     const picked = rows.find(row => row.on)!.tone;
-    expect(['', stripe]).not.toContain(picked);
+    expect(picked).toContain('gradient');
     expect(rows.map(row => row.tone)).toEqual(rows.map((row, i) => row.on ? picked : i % 2 ? stripe : ''));
     expect(new Set(rows.map(row => row.behind))).toEqual(new Set(['rgba(0, 0, 0, 0)']));
   });
 }
+
+test('no end of a stripe looks like another one near it, and none is upright', async ({ page }) => {
+  await open(page, '/exposure-equivalence');
+  // The shapes don't depend on the tool, so the table is made longer than any tool has it
+  const ends = await page.locator('.ee-table tbody').evaluate((body) => {
+    const row = body.querySelector('tr:not(.kt-row-on)')!;
+    body.replaceChildren(...Array.from({ length: 400 }, () => row.cloneNode(true)));
+    return [...body.children].filter((_, i) => i % 2).map((row) => {
+      const [topLeft, topRight, bottomRight, bottomLeft] = getComputedStyle(row.firstElementChild!, '::before').clipPath.match(/polygon\((.*)\)/)![1].split(/,(?![^(]*\))/);
+      const inset = (corner: string) => Math.abs([...corner.trim().replace(/ (?:0|0px|100%)$/, '').matchAll(/([+-]?) ?(-?[\d.]+)px/g)].reduce((sum, [, sign, number]) => sum + Number(number) * (sign === '-' ? -1 : 1), 0));
+      return { left: [inset(topLeft), inset(bottomLeft)], right: [inset(topRight), inset(bottomRight)] };
+    });
+  });
+  expect(ends).toHaveLength(200);
+  for (const { left, right } of ends) {
+    expect(Math.abs(left[0] - left[1])).toBeGreaterThanOrEqual(4);
+    expect(Math.abs(right[0] - right[1])).toBeGreaterThanOrEqual(4);
+  }
+  // However far down you look, the stripes there don't follow the same order again
+  const shapes = ends.map(end => JSON.stringify(end));
+  for (let step = 1; step <= 150; step++) {
+    const pairs = shapes.slice(step).filter((shape, i) => shape === shapes[i]).length;
+    expect(pairs / (shapes.length - step), `every ${step} stripes`).toBeLessThan(0.25);
+  }
+});
+
+test('the matches of a regular expression are a table like the others', async ({ page }) => {
+  await open(page, '/regex-tester');
+  const [regex, text] = await page.locator('textarea').all();
+  await regex.fill('(\\w)(\\d)');
+  await text.fill('a1 b2 c3 d4');
+  await expect(page.locator('.rt-matches .kt-head')).toHaveCount(4);
+  await expect(page.locator('.rt-matches .kt-rows > tr')).toHaveCount(4);
+});
+
+test('an empty check box has the fill and the line of a text field', async ({ page }) => {
+  for (const theme of ['dark', 'light']) {
+    await open(page, '/chmod-calculator', { theme });
+    const { box, field } = await page.locator('.ch-checkbox:not(.ch-checkbox-on)').first().evaluate((box) => {
+      const { backgroundColor, borderTopColor } = getComputedStyle(box);
+      const probe = document.createElement('i');
+      probe.style.cssText = 'background: var(--kt-input); color: var(--kt-field-line)';
+      document.body.append(probe);
+      const field = getComputedStyle(probe);
+      return { box: [backgroundColor, borderTopColor], field: [field.backgroundColor, field.color] };
+    });
+    expect(box, theme).toEqual(field);
+  }
+});
 
 for (const [path, count] of [['/exposure-equivalence', 2], ['/chmod-calculator', 3]] as const) {
   test(`every column of ${path} has its own piece of paper as a heading`, async ({ page }) => {

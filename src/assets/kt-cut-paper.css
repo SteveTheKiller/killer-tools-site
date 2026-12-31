@@ -189,7 +189,7 @@ html:not(.dark) .kt-cut-gray {
   --cut-face: none;
   --cut-hover: color-mix(in srgb, #fff 22%, var(--cut-under));
   --cut-pressed: color-mix(in srgb, #fff 11%, var(--cut-under));
-  --cut-ink: var(--kt-accent);
+  --cut-ink: var(--kt-accent-text, var(--kt-accent));
 }
 html:not(.dark) .kt-cut-bare {
   --cut-face: none;
@@ -878,9 +878,9 @@ html .kt-tag.kt-tag.kt-tag:nth-child(2n),
 html .kt-cut-tag.kt-cut-tag.kt-cut-tag:nth-child(2n) { clip-path: polygon(2PX 0, 100% 1.5PX, calc(100% - 1PX) 100%, 0 calc(100% - 1PX)); }
 
 /* ── The headings of a table's columns ───────────────────────────────────────
-   One piece of paper for each column, a step lighter than what it lies on, with the
-   raised edges and a small shadow, the same as the apps' (HeadFace in KillerUI's
-   Controls/CutFace.cs). There is no strip behind them and no line below. Nothing
+   One piece of paper for each column, gray like the gray buttons and white in Light,
+   with the raised edges and a small shadow, cut the same as the apps' (HeadFace in
+   KillerUI's Controls/CutFace.cs). There is no strip behind them and no line below. Nothing
    happens on a click, so they have the paper's grain and stay where they are. The
    class goes on the cell, with its words in a span:
    <th class="kt-head"><span>Name</span></th> */
@@ -888,7 +888,7 @@ html[data-kt-theme] .kt-head.kt-head {
   /* How far each corner stands in from the piece's box: x and y, clockwise from the top left */
   --x1: 0PX; --y1: 1PX; --x2: 2PX; --y2: 0PX; --x3: 0PX; --y3: 0PX; --x4: 2PX; --y4: 1PX;
   --head-cut: polygon(var(--x1) var(--y1), calc(100% - var(--x2)) var(--y2), calc(100% - var(--x3)) calc(100% - var(--y3)), var(--x4) calc(100% - var(--y4)));
-  --head-face: color-mix(in srgb, #fff 16%, var(--cut-under));
+  --head-face: linear-gradient(#a4a4a4, #878787);
   --head-shadow: rgba(0, 0, 0, 0.32);
   /* What is free around the piece in its cell */
   --head-room: 3PX 2PX 4PX;
@@ -906,7 +906,7 @@ html[data-kt-theme] .kt-head.kt-head {
   letter-spacing: normal;
   text-transform: none;
   vertical-align: middle;
-  color: rgba(255, 255, 255, 0.92);
+  color: #111;
 }
 /* A cell of a table takes this as its smallest height */
 th.kt-head { height: 32PX; }
@@ -917,6 +917,8 @@ html[data-kt-theme='light'] .kt-head.kt-head {
   --head-shadow: rgba(0, 0, 0, 0.16);
   color: #24231C;
 }
+/* White doesn't show on Light's cards, which are nearly white themselves */
+html[data-kt-theme='light'] :is(.kt-card, .kt-terminal, .n-card) .kt-head.kt-head { --head-face: #c8c8c8; }
 .kt-head::before,
 .kt-head::after,
 .kt-head > span::before,
@@ -945,7 +947,7 @@ html[data-kt-theme='light'] .kt-head.kt-head {
   z-index: -1;
   margin: 1PX;
   clip-path: var(--head-cut);
-  background: var(--head-face) var(--kt-grain-img, none) 0 0 / 256PX 256PX;
+  background: var(--kt-grain-img, none) 0 0 / 256PX 256PX, var(--head-face);
 }
 /* The shadow. A clipped piece can't have one, so it belongs to a box just inside it. */
 .kt-head > span::before {
@@ -965,14 +967,34 @@ html[data-kt-theme='light'] .kt-head.kt-head {
    For a table with headings where the eye follows a line across. Every second row has a
    faint stripe from the first heading's edge to the last one's, with slanted ends, and no
    lines between the rows. The class goes on the tbody, and kt-row-on marks a row that
-   stands out. A row keeps its shape. */
+   stands out, with the gradient of everything else that is selected. */
 .kt-rows > tr {
-  --row-cut: polygon(5PX 0, 100% 0, calc(100% - 3PX) 100%, 0 100%);
+  /* How far the top corner of each end stands in, and how much farther the bottom one does */
+  --left: 6PX; --left-lean: -4PX; --right: 7PX; --right-lean: 4PX;
+  --row-cut: polygon(var(--left) 0, calc(100% - var(--right)) 0, calc(100% - var(--right) - var(--right-lean)) 100%, calc(var(--left) + var(--left-lean)) 100%);
   position: relative;
   isolation: isolate;
 }
-.kt-rows > tr:nth-child(3n + 2) { --row-cut: polygon(0 0, calc(100% - 6PX) 0, 100% 100%, 3PX 100%); }
-.kt-rows > tr:nth-child(3n) { --row-cut: polygon(2PX 0, 100% 0, calc(100% - 5PX) 100%, 0 100%); }
+/* These come around after 5, 3, 7 and 11 stripes, so all four together only after 1155. An end is never upright. */
+.kt-rows > tr:nth-child(10n + 2) { --left: 5PX; }
+.kt-rows > tr:nth-child(10n + 4) { --left: 9PX; }
+.kt-rows > tr:nth-child(10n + 6) { --left: 6PX; }
+.kt-rows > tr:nth-child(10n + 8) { --left: 8PX; }
+.kt-rows > tr:nth-child(10n) { --left: 7PX; }
+.kt-rows > tr:nth-child(6n + 2) { --left-lean: -5PX; }
+.kt-rows > tr:nth-child(6n + 4) { --left-lean: 4PX; }
+.kt-rows > tr:nth-child(6n) { --left-lean: -4PX; }
+.kt-rows > tr:nth-child(14n + 2) { --right: 8PX; }
+.kt-rows > tr:nth-child(14n + 4) { --right: 5PX; }
+.kt-rows > tr:nth-child(14n + 6) { --right: 7PX; }
+.kt-rows > tr:nth-child(14n + 8) { --right: 9PX; }
+.kt-rows > tr:nth-child(14n + 10) { --right: 6PX; }
+.kt-rows > tr:nth-child(14n + 12) { --right: 5PX; }
+.kt-rows > tr:nth-child(14n) { --right: 8PX; }
+.kt-rows > tr:is(:nth-child(22n + 2), :nth-child(22n + 12), :nth-child(22n + 18)) { --right-lean: 4PX; }
+.kt-rows > tr:is(:nth-child(22n + 4), :nth-child(22n + 10), :nth-child(22n + 16)) { --right-lean: -4PX; }
+.kt-rows > tr:is(:nth-child(22n + 6), :nth-child(22n + 14), :nth-child(22n + 20)) { --right-lean: -5PX; }
+.kt-rows > tr:is(:nth-child(22n + 8), :nth-child(22n)) { --right-lean: 5PX; }
 /* It belongs to the first cell, because a table makes a cell of whatever a row itself has before its cells */
 .kt-rows > tr:is(:nth-child(2n), .kt-row-on) > :first-child::before {
   content: '';
@@ -984,9 +1006,9 @@ html[data-kt-theme='light'] .kt-head.kt-head {
   background: rgba(255, 255, 255, 0.06);
   pointer-events: none;
 }
-html[data-kt-theme='light'] .kt-rows > tr:nth-child(2n) > :first-child::before { background: rgba(0, 0, 0, 0.05); }
-html[data-kt-theme] .kt-rows > tr.kt-row-on > :first-child::before { background: rgba(var(--kt-accent-rgb), 0.18); }
-html[data-kt-theme='light'] .kt-rows > tr.kt-row-on > :first-child::before { background: var(--kt-accent-sel); }
+html[data-kt-theme='light'] .kt-rows > tr:nth-child(2n) > :first-child::before { background: rgba(0, 0, 0, 0.1); }
+html[data-kt-theme] .kt-rows.kt-rows > tr.kt-row-on > :first-child::before { background: var(--kt-selection); }
+html[data-kt-theme] .kt-rows.kt-rows > tr.kt-row-on > * { color: var(--kt-selection-text) !important; text-shadow: var(--kt-selection-shadow); }
 
 /* ── Cards cut from paper ────────────────────────────────────────────────────
    One solid card for the whole site: kt-card, or kt-terminal where its words are a

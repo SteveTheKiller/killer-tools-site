@@ -213,7 +213,7 @@ const cheatsheet = [
 <template>
   <div class="regex-layout" style="flex: 1 1 auto; width: 100%; max-width: 1400px; margin-top: 0; display: flex; gap: 16px; align-items: start;">
     <!-- Left: Tester -->
-    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px;">
+    <div style="flex: 1; min-width: 0; max-width: 860PX; display: flex; flex-direction: column; gap: 10px;">
       <!-- Regex input -->
       <div class="kt-terminal rt-card">
         <div class="kt-terminal-bar rt-bar">
@@ -267,32 +267,30 @@ const cheatsheet = [
           <span v-if="results?.length > 0" class="rt-count kt-cut-tag">{{ results.length }}</span>
         </div>
         <div class="rt-body rt-body-matches">
-          <template v-if="results?.length > 0">
-            <div class="rt-match-header">
-              <span class="rt-match-col-idx">{{ t('tools.regex-tester.ui.matchIndex') }}</span>
-              <span class="rt-match-col-val">{{ t('tools.regex-tester.ui.matchValue') }}</span>
-              <span class="rt-match-col-cap">{{ t('tools.regex-tester.ui.matchCaptures') }}</span>
-              <span class="rt-match-col-grp">{{ t('tools.regex-tester.ui.matchGroups') }}</span>
-            </div>
-            <div
-              v-for="match of results"
-              :key="match.index"
-              class="rt-match-row"
-            >
-              <span class="rt-match-col-idx rt-match-idx">{{ match.index }}</span>
-              <span class="rt-match-col-val rt-match-val">{{ match.value }}</span>
-              <span class="rt-match-col-cap rt-match-meta">
-                <span v-for="capture in match.captures" :key="capture.name" class="rt-capture">
-                  "{{ capture.name }}" = {{ capture.value }} [{{ capture.start }}-{{ capture.end }}]
-                </span>
-              </span>
-              <span class="rt-match-col-grp rt-match-meta">
-                <span v-for="group in match.groups" :key="group.name" class="rt-capture">
-                  "{{ group.name }}" = {{ group.value }} [{{ group.start }}-{{ group.end }}]
-                </span>
-              </span>
-            </div>
-          </template>
+          <table v-if="results?.length > 0" class="rt-matches">
+            <thead>
+              <tr>
+                <th v-for="heading in ['matchIndex', 'matchValue', 'matchCaptures', 'matchGroups']" :key="heading" scope="col" class="kt-head">
+                  <span>{{ t(`tools.regex-tester.ui.${heading}`) }}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="kt-rows">
+              <tr v-for="match of results" :key="match.index">
+                <td class="rt-match-idx">
+                  {{ match.index }}
+                </td>
+                <td class="rt-match-val">
+                  {{ match.value }}
+                </td>
+                <td v-for="(parts, i) in [match.captures, match.groups]" :key="i">
+                  <div v-for="part in parts" :key="part.name" class="rt-capture">
+                    "{{ part.name }}" = {{ part.value }} [{{ part.start }}-{{ part.end }}]
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
           <div v-else class="rt-no-match">
             <span class="kt-prompt">&gt;_</span> {{ t('tools.regex-tester.ui.noMatch') }}
           </div>
@@ -346,7 +344,7 @@ const cheatsheet = [
                 <td style="padding: 3px 8px 3px 0; white-space: nowrap; width: 1%;">
                   <code class="rt-cs-expr">{{ row.expr }}</code>
                 </td>
-                <td style="padding: 3px 0; font-size: 0.72rem; opacity: 0.7;">
+                <td style="padding: 3px 0; font-size: 0.72rem;">
                   {{ row.desc }}
                 </td>
               </tr>
@@ -468,32 +466,32 @@ const cheatsheet = [
   padding: 0;
 }
 
-.rt-match-header {
-  display: grid;
-  grid-template-columns: 60px 1fr 1fr 1fr;
-  gap: 8px;
-  padding: 5px 14px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.35);
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.1);
+/* Room beside it, or the card's slants would cut into the headings */
+.rt-body-matches:has(table) {
+  padding: 4px 6px 6px;
 }
 
-.rt-match-row {
-  display: grid;
-  grid-template-columns: 60px 1fr 1fr 1fr;
-  gap: 8px;
-  padding: 7px 14px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.06);
+.rt-matches {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
   font-size: 0.75rem;
-  align-items: start;
 }
 
-.rt-match-row:last-child {
-  border-bottom: none;
+.rt-matches th {
+  padding-inline: 12px 6px;
+  text-align: start;
+}
+
+.rt-matches th:first-child {
+  width: 20%;
+  max-width: 90px;
+}
+
+.rt-matches td {
+  padding-block: 7px;
+  padding-inline: 12px 6px;
+  vertical-align: top;
 }
 
 .rt-match-idx {
@@ -505,12 +503,6 @@ const cheatsheet = [
   color: var(--kt-accent);
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   word-break: break-all;
-}
-
-.rt-match-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
 }
 
 .rt-capture {

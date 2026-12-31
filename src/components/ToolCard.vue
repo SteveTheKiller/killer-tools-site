@@ -155,7 +155,7 @@ html:not(.dark) .tc-bar .tc-bar-left .tc-title {
   padding: 2px 8px;
   font-size: 0.65rem;
   font-weight: 600;
-  background: var(--kt-accent);
+  background: var(--kt-accent-text, var(--kt-accent));
   color: #0a0a0a;
   white-space: nowrap;
 }

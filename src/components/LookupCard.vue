@@ -153,9 +153,9 @@ html:not(.dark) .lookup-line { border-top-color: rgba(0, 0, 0, 0.12); }
   grid-template-columns: var(--lookup-first, 60px) minmax(0, 1fr);
   gap: 8px;
 }
-.lookup-pair > :first-child { opacity: 0.85; }
+html.dark .lookup-pair > :first-child { opacity: 0.85; }
 
 /* What to do, or what is recommended. Green whatever the theme's color is, because small red writing is hard to read */
 .lookup-good { color: #4ade80; }
-html:not(.dark) .lookup-good { color: #12682f; }
+html:not(.dark) .lookup-good { color: #0f5627; }
 </style>
