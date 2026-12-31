@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 /** Every lookup tool, what is typed into it, and what then stands somewhere on its page. The ones with a button wait for it. */
@@ -188,6 +189,60 @@ test('the visit counter doesn\'t hear what somebody looked for', async ({ page }
   const sent = await page.evaluate(name => (window as any)[name!]('event', { title: document.title, url: '/http-status-codes' }), name);
   expect(sent).toEqual({ title: 'HTTP status codes | Killer Tools', url: '/http-status-codes' });
 });
+
+// Neither of the site's two counters may record a search, as public/privacy/index.html says. Umami is in index.html, and
+// Cloudflare puts its own at the end of every page, 404.html too. These two take their places. They report everything a
+// script can see, whenever something changes, and nothing of it leaves the test.
+const UMAMI = `
+  const before = window[document.currentScript.dataset.beforeSend];
+  const tell = () => { const visit = before('event', { url: location.href.split('?')[0], referrer: document.referrer, title: document.title }); visit && fetch('/caught/umami', { method: 'POST', body: JSON.stringify(visit) }); };
+  const own = history.replaceState;
+  tell();
+  history.replaceState = function (...how) { own.apply(this, how); tell(); };
+  addEventListener('load', tell);`;
+const CLOUDFLARE = `
+  const landed = location.pathname;
+  const tell = () => fetch('/caught/cloudflare', { method: 'POST', keepalive: true, body: JSON.stringify({ url: location.href, landed, referrer: document.referrer, loaded: performance.getEntriesByType('navigation')[0]?.name }) });
+  const own = history.replaceState;
+  tell();
+  history.replaceState = function (...how) { own.apply(this, how); tell(); };
+  addEventListener('load', tell);
+  addEventListener('pagehide', tell);`;
+
+for (const address of ['/cve-lookup/zebra', '/domain-lookup/zebra.example', '/http-status-codes/zebra/stripes?protocol=x#zebra', '/cve-lookup?q=zebra', '/cve-lookup/?q=zebra']) {
+  test(`neither visit counter gets the search of ${address}`, async ({ page }) => {
+    const caught: { by: string, report: Record<string, string> }[] = [];
+    await page.unroute('https://koya.thekiller.net/**');
+    await page.route('https://koya.thekiller.net/script.js', route => route.fulfill({ contentType: 'text/javascript', body: UMAMI }));
+    await page.route('https://static.cloudflareinsights.com/**', route => route.fulfill({ contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' }, body: CLOUDFLARE }));
+    await page.route('**/caught/*', (route) => {
+      caught.push({ by: route.request().url().split('/').pop()!, report: route.request().postDataJSON() });
+      return route.fulfill({ status: 204 });
+    });
+    await page.route(url => url.host === 'localhost:5050', async (route) => {
+      if (!route.request().isNavigationRequest()) {
+        return route.fallback();
+      }
+      const missing = /^\/[^/]+\/[^/]/.test(new URL(route.request().url()).pathname);
+      const html = readFileSync(missing ? 'public/404.html' : 'dist/index.html', 'utf8');
+      return route.fulfill({ status: missing ? 404 : 200, contentType: 'text/html', body: html.replace('</body>', '<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" crossorigin="anonymous"></script></body>') });
+    });
+    await page.goto(address);
+    await expect(field(page)).toHaveValue(/^zebra/);
+    await page.waitForLoadState('load');
+    await expect.poll(() => new Set(caught.map(({ by }) => by)).size).toBe(2);
+    await page.waitForTimeout(500);
+
+    const tool = `/${address.split(/[/?]/)[1]}`;
+    for (const { by, report } of caught) {
+      // Cloudflare doesn't log what comes after a question mark (developers.cloudflare.com/web-analytics/faq)
+      const kept = JSON.stringify(Object.values(report).map(value => (by === 'cloudflare' ? value.split('?')[0] : value)));
+      expect(kept, by).not.toContain('zebra');
+      expect(new URL(report.url).pathname.replace(/\/$/, ''), by).toBe(tool);
+    }
+    expect(caught.filter(({ by }) => by === 'umami')).toHaveLength(1);
+  });
+}
 
 test('the visit counter hears of one visit to the tool from a short link, and nothing of the search', async ({ page }) => {
   await asOnGitHub(page);

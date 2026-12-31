@@ -2,6 +2,10 @@
 <html>
   <head>
     <meta charset="utf-8">
+    <!-- The address may have somebody's search in it (/cve-lookup/log4shell), which no visit counter gets. Cloudflare puts
+         its own into this page too, so no script from elsewhere runs here, and the next page isn't told where it came from. -->
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-inline'">
+    <meta name="referrer" content="no-referrer">
     <script>
       var path = window.location.pathname;
       var search = window.location.search;

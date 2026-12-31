@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import { parse } from 'yaml';
-import { searchLink, searchPathRoute } from './searchPath';
+import { openSearchPath, searchLink, searchPathRoute } from './searchPath';
 
 const page = { render: () => null };
 async function open(address: string) {
@@ -58,6 +58,23 @@ describe('a search in the path', () => {
     expect((await open('/plain/log4shell')).name).toBe('NotFound');
     expect((await open('/nothing/log4shell')).name).toBe('NotFound');
     expect((await open('/toolbox/log4shell')).name).toBe('NotFound');
+  });
+});
+
+describe('the address a page is opened with', () => {
+  it.each([
+    ['/tool/log4shell', '/tool?q=log4shell'],
+    ['/tool/10.0.0.0/24?range=all', '/tool?range=all&q=10.0.0.0%2F24'],
+    ['/tool/C%2B%2B', '/tool?q=C%2B%2B'],
+    ['/tool/error#5', '/tool?q=error%235'],
+    ['/tool/', '/tool/'],
+    ['/tool?q=log4shell', '/tool?q=log4shell'],
+    ['/toolbox/log4shell', '/toolbox/log4shell'],
+    ['/nothing/log4shell', '/nothing/log4shell'],
+  ])('%s becomes %s at once', (address, now) => {
+    window.history.replaceState(null, '', address);
+    openSearchPath(['/other', '/tool']);
+    expect(window.location.pathname + window.location.search + window.location.hash).toBe(now);
   });
 });
 
