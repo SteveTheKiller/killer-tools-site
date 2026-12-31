@@ -1183,7 +1183,6 @@ tools:
       copied: کاپی ہو گیا!
       clickToCopyId: CVE ID کاپی کرنے کے لیے کلک کریں
       copiedShort: کاپی ہو گیا
-      cveDetail: CVE کی تفصیل
       published: شائع شدہ
       modified: ترمیم شدہ
       clickToCopy: کاپی کرنے کے لیے کلک کریں
@@ -1849,6 +1848,9 @@ components:
     input: ان پٹ
     inputPlaceholder: ان پٹ...
     output: آؤٹ پٹ
+  shareLink:
+    copied: لنک کاپی ہو گیا
+    copy: لنک کاپی کریں
   inputCopyable:
     copied: کاپی ہو گیا!
     copy: کلپ بورڈ پر کاپی کریں

@@ -1183,7 +1183,6 @@ tools:
       copied: คัดลอกแล้ว!
       clickToCopyId: คลิกเพื่อคัดลอก CVE ID
       copiedShort: คัดลอกแล้ว
-      cveDetail: รายละเอียด CVE
       published: เผยแพร่เมื่อ
       modified: แก้ไขเมื่อ
       clickToCopy: คลิกเพื่อคัดลอก
@@ -1849,6 +1848,9 @@ components:
     input: ข้อมูลเข้า
     inputPlaceholder: ข้อมูลเข้า...
     output: ผลลัพธ์
+  shareLink:
+    copied: คัดลอกลิงก์แล้ว
+    copy: คัดลอกลิงก์
   inputCopyable:
     copied: คัดลอกแล้ว!
     copy: คัดลอกไปยังคลิปบอร์ด

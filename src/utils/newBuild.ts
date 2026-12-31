@@ -38,7 +38,8 @@ export function followNewBuild(router: Router, page = browserPage) {
   };
 
   router.beforeEach((to, from) => {
-    if (isReady && to.fullPath !== from.fullPath) {
+    // A search that a tool puts into its address isn't another page
+    if (isReady && to.path !== from.path) {
       page.assign(router.resolve(to).href);
       return false;
     }

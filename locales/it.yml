@@ -1183,7 +1183,6 @@ tools:
       copied: Copiato!
       clickToCopyId: Clicca per copiare l'ID CVE
       copiedShort: copiato
-      cveDetail: DETTAGLI CVE
       published: Pubblicato
       modified: Modificato
       clickToCopy: Clicca per copiare
@@ -1880,6 +1879,9 @@ components:
     input: Input
     inputPlaceholder: Input...
     output: Output
+  shareLink:
+    copied: Link copiato
+    copy: Copia link
   inputCopyable:
     copied: Copiato!
     copy: Copia negli appunti

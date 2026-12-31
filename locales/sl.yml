@@ -1183,7 +1183,6 @@ tools:
       copied: Kopirano!
       clickToCopyId: Kliknite za kopiranje ID-ja CVE
       copiedShort: kopirano
-      cveDetail: PODROBNOSTI CVE
       published: Objavljeno
       modified: Spremenjeno
       clickToCopy: Kliknite za kopiranje
@@ -1849,6 +1848,9 @@ components:
     input: Vnos
     inputPlaceholder: Vnos...
     output: Rezultat
+  shareLink:
+    copied: Povezava kopirana
+    copy: Kopiraj povezavo
   inputCopyable:
     copied: Kopirano!
     copy: Kopiraj v odložišče

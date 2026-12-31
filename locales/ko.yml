@@ -1183,7 +1183,6 @@ tools:
       copied: 복사됨!
       clickToCopyId: 클릭하여 CVE ID 복사
       copiedShort: 복사됨
-      cveDetail: CVE 상세
       published: 게시일
       modified: 수정일
       clickToCopy: 클릭하여 복사
@@ -1849,6 +1848,9 @@ components:
     input: 입력
     inputPlaceholder: 입력...
     output: 출력
+  shareLink:
+    copied: 링크 복사됨
+    copy: 링크 복사
   inputCopyable:
     copied: 복사됨!
     copy: 클립보드에 복사

@@ -5,6 +5,8 @@ import { useHead } from '@unhead/vue';
 
 import { useRoute } from 'vue-router';
 import FavoriteButton from '@/components/FavoriteButton.vue';
+import ShareLink from '@/components/ShareLink.vue';
+import { shared } from '@/composable/shareLink';
 import { withoutSlash } from '@/utils/without-slash';
 import BaseLayout from './base.layout.vue';
 
@@ -64,7 +66,8 @@ const head = computed(() => {
   };
 });
 useHead({
-  title: computed(() => head.value.title),
+  // The dot is where index.html cuts it for the visit counter, which must not hear what somebody looked for
+  title: computed(() => [shared.value?.title.value, head.value.title].filter(Boolean).join(' · ')),
   link: computed(() => head.value.link),
   meta: computed(() => head.value.meta),
   script: computed(() => head.value.script),
@@ -101,6 +104,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
               {{ headerLink.label }}
             </template>
           </a>
+          <ShareLink :title="toolTitle" />
           <FavoriteButton :tool="{ name: route.meta.name, path: toolPath } as Tool" />
         </div>
       </div>
@@ -206,6 +210,8 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+  /* Clear of the name's stroke, as the icon on the other side */
+  margin-inline-start: 20PX;
 }
 
 .tool-header-link {

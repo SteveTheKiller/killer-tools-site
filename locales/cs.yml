@@ -1183,7 +1183,6 @@ tools:
       copied: Zkopírováno!
       clickToCopyId: Kliknutím zkopírujete ID CVE
       copiedShort: zkopírováno
-      cveDetail: DETAIL CVE
       published: Zveřejněno
       modified: Upraveno
       clickToCopy: Kliknutím zkopírujete
@@ -1849,6 +1848,9 @@ components:
     input: Vstup
     inputPlaceholder: Vstup...
     output: 'Výstup'
+  shareLink:
+    copied: Odkaz zkopírován
+    copy: Kopírovat odkaz
   inputCopyable:
     copied: 'Zkopírováno!'
     copy: 'Kopírovat do schránky'

@@ -1183,7 +1183,6 @@ tools:
       copied: کپی شد!
       clickToCopyId: برای کپی شناسه CVE کلیک کنید
       copiedShort: کپی شد
-      cveDetail: جزئیات CVE
       published: منتشرشده
       modified: ویرایش‌شده
       clickToCopy: برای کپی کلیک کنید
@@ -1849,6 +1848,9 @@ components:
     input: ورودی
     inputPlaceholder: ورودی...
     output: خروجی
+  shareLink:
+    copied: پیوند کپی شد
+    copy: کپی پیوند
   inputCopyable:
     copied: کپی شد!
     copy: کپی در کلیپ‌بورد

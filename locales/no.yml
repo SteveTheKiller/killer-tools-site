@@ -906,7 +906,6 @@ tools:
       copied: Kopiert!
       clickToCopyId: Klikk for å kopiere CVE-ID
       copiedShort: kopiert
-      cveDetail: CVE-DETALJER
       published: Publisert
       modified: Endret
       clickToCopy: Klikk for å kopiere
@@ -1884,6 +1883,9 @@ components:
     input: Inndata
     inputPlaceholder: Inndata...
     output: Utdata
+  shareLink:
+    copied: Lenken er kopiert
+    copy: Kopier lenke
   inputCopyable:
     copied: Kopiert!
     copy: Kopier til utklippstavlen

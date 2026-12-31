@@ -1183,7 +1183,6 @@ tools:
       copied: Gekopieerd!
       clickToCopyId: Klik om de CVE-ID te kopiëren
       copiedShort: gekopieerd
-      cveDetail: CVE-DETAILS
       published: Gepubliceerd
       modified: Gewijzigd
       clickToCopy: Klik om te kopiëren
@@ -1849,6 +1848,9 @@ components:
     input: Invoer
     inputPlaceholder: Invoer...
     output: Uitvoer
+  shareLink:
+    copied: Link gekopieerd
+    copy: Link kopiëren
   inputCopyable:
     copied: Gekopieerd!
     copy: Naar klembord kopiëren

@@ -906,7 +906,6 @@ tools:
       copied: Đã sao chép!
       clickToCopyId: Nhấp để sao chép mã CVE
       copiedShort: đã sao chép
-      cveDetail: CHI TIẾT CVE
       published: Ngày công bố
       modified: Ngày sửa đổi
       clickToCopy: Nhấp để sao chép
@@ -1884,6 +1883,9 @@ components:
     input: Đầu vào
     inputPlaceholder: Đầu vào...
     output: Đầu ra
+  shareLink:
+    copied: Đã sao chép liên kết
+    copy: Sao chép liên kết
   inputCopyable:
     copied: Đã sao chép!
     copy: Sao chép vào clipboard

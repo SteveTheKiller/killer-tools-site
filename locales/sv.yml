@@ -1183,7 +1183,6 @@ tools:
       copied: Kopierat!
       clickToCopyId: Klicka för att kopiera CVE-ID
       copiedShort: kopierat
-      cveDetail: CVE-DETALJER
       published: Publicerad
       modified: Ändrad
       clickToCopy: Klicka för att kopiera
@@ -1849,6 +1848,9 @@ components:
     input: Indata
     inputPlaceholder: Indata...
     output: Utdata
+  shareLink:
+    copied: Länken har kopierats
+    copy: Kopiera länk
   inputCopyable:
     copied: Kopierat!
     copy: Kopiera till urklipp

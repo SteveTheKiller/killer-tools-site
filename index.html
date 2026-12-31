@@ -42,7 +42,13 @@
     <meta name="twitter:image" content="https://killertools.net/og-image.jpg" />
     <meta name="twitter:image:alt" content="KillerTools: free open-source browser tools for IT techs, killertools.net" />
 
-<script defer src="https://koya.thekiller.net/script.js" data-website-id="1591e017-baaf-4c59-8c6d-fd43e590a58c"></script>
+<script>
+    /* The visit counter never hears what somebody looked for: not from the address (data-exclude-search), and not from the title, where it stands before the last dot. */
+    function ktCount(_type, visit) {
+      return Object.assign({}, visit, { title: String(visit.title || '').split(' · ').pop() });
+    }
+  </script>
+  <script defer src="https://koya.thekiller.net/script.js" data-website-id="1591e017-baaf-4c59-8c6d-fd43e590a58c" data-exclude-search="true" data-before-send="ktCount"></script>
   <script>
     /* First paint: apply the saved theme before Vue mounts, so there is no
        white flash and no theme flicker (same trick as the landing pages). */

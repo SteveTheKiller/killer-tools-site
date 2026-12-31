@@ -1183,7 +1183,6 @@ tools:
       copied: Másolva!
       clickToCopyId: Kattintson a CVE azonosító másolásához
       copiedShort: másolva
-      cveDetail: CVE RÉSZLETEK
       published: Közzétéve
       modified: Módosítva
       clickToCopy: Kattintson a másoláshoz
@@ -1849,6 +1848,9 @@ components:
     input: Bemenet
     inputPlaceholder: Bemenet...
     output: Kimenet
+  shareLink:
+    copied: Hivatkozás másolva
+    copy: Hivatkozás másolása
   inputCopyable:
     copied: 'Másolva!'
     copy: 'Másolás vágólapra'

@@ -71,6 +71,16 @@ describe('a new build of the site', () => {
     expect(load.reload).not.toHaveBeenCalled();
   });
 
+  it('leaves a tool alone that puts a search into its address', async () => {
+    const { router, load, newBuild } = await siteAt('/json-diff');
+    newBuild.ready();
+
+    await router.replace({ query: { q: 'half a wo' } });
+
+    expect(router.currentRoute.value.fullPath).toBe('/json-diff?q=half+a+wo');
+    expect(load.assign).not.toHaveBeenCalled();
+  });
+
   it('looks for a new build at once on the 404 page, and not on a tool', async () => {
     const tool = await siteAt('/json-diff');
     const check = vi.fn();

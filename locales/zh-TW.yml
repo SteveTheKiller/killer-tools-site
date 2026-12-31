@@ -1183,7 +1183,6 @@ tools:
       copied: 已複製!
       clickToCopyId: 點擊複製 CVE 編號
       copiedShort: 已複製
-      cveDetail: CVE 詳細資訊
       published: 發布日期
       modified: 修改日期
       clickToCopy: 點擊複製
@@ -1880,6 +1879,9 @@ components:
     input: 輸入
     inputPlaceholder: 輸入...
     output: 輸出
+  shareLink:
+    copied: 已複製連結
+    copy: 複製連結
   inputCopyable:
     copied: 已複製!
     copy: 複製到剪貼簿

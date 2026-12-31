@@ -907,7 +907,6 @@ tools:
       copied: Kopiert!
       clickToCopyId: Klicken, um CVE ID zu kopieren
       copiedShort: kopiert
-      cveDetail: CVE DETAILS
       published: Veröffentlicht
       modified: Geändert
       clickToCopy: Klicken zum Kopieren
@@ -1854,6 +1853,9 @@ components:
     input: Eingabe
     inputPlaceholder: Eingabe...
     output: Ausgabe
+  shareLink:
+    copied: Link kopiert
+    copy: Link kopieren
   inputCopyable:
     copied: Kopiert!
     copy: In die Zwischenablage kopieren

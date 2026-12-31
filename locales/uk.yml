@@ -1250,7 +1250,6 @@ tools:
       copied: Скопійовано!
       clickToCopyId: Натисніть, щоб скопіювати ідентифікатор CVE
       copiedShort: скопійовано
-      cveDetail: ДЕТАЛІ CVE
       published: Опубліковано
       modified: Змінено
       clickToCopy: Натисніть, щоб скопіювати
@@ -1884,6 +1883,9 @@ components:
     input: Ввід
     inputPlaceholder: Ввід...
     output: Вивід
+  shareLink:
+    copied: Посилання скопійовано
+    copy: Копіювати посилання
   inputCopyable:
     copied: Скопійовано!
     copy: Копіювати в буфер обміну

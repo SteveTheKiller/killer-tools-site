@@ -1183,7 +1183,6 @@ tools:
       copied: הועתק!
       clickToCopyId: לחצו להעתקת מזהה ה-CVE
       copiedShort: הועתק
-      cveDetail: פרטי CVE
       published: פורסם
       modified: עודכן
       clickToCopy: לחצו להעתקה
@@ -1849,6 +1848,9 @@ components:
     input: קלט
     inputPlaceholder: קלט...
     output: פלט
+  shareLink:
+    copied: הקישור הועתק
+    copy: העתקת קישור
   inputCopyable:
     copied: הועתק!
     copy: העתקה ללוח

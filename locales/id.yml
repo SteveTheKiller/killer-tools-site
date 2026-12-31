@@ -1183,7 +1183,6 @@ tools:
       copied: Tersalin!
       clickToCopyId: Klik untuk menyalin ID CVE
       copiedShort: tersalin
-      cveDetail: DETAIL CVE
       published: Dipublikasikan
       modified: Diubah
       clickToCopy: Klik untuk menyalin
@@ -1849,6 +1848,9 @@ components:
     input: Masukan
     inputPlaceholder: Masukan...
     output: Keluaran
+  shareLink:
+    copied: Tautan disalin
+    copy: Salin tautan
   inputCopyable:
     copied: Tersalin!
     copy: Salin ke papan klip

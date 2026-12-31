@@ -902,7 +902,6 @@ tools:
       copied: 已复制!
       clickToCopyId: 点击复制 CVE 编号
       copiedShort: 已复制
-      cveDetail: CVE 详情
       published: 发布时间
       modified: 修改时间
       clickToCopy: 点击复制
@@ -1880,6 +1879,9 @@ components:
     input: 输入
     inputPlaceholder: 输入...
     output: 输出
+  shareLink:
+    copied: 已复制链接
+    copy: 复制链接
   inputCopyable:
     copied: 已复制!
     copy: 复制到剪贴板

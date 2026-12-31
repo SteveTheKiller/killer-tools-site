@@ -1184,7 +1184,6 @@ tools:
       copied: تم النسخ!
       clickToCopyId: انقر لنسخ معرّف CVE
       copiedShort: تم النسخ
-      cveDetail: تفاصيل CVE
       published: تاريخ النشر
       modified: تاريخ التعديل
       clickToCopy: انقر للنسخ
@@ -1850,6 +1849,9 @@ components:
     input: الإدخال
     inputPlaceholder: الإدخال...
     output: المخرجات
+  shareLink:
+    copied: تم نسخ الرابط
+    copy: نسخ الرابط
   inputCopyable:
     copied: تم النسخ!
     copy: نسخ إلى الحافظة

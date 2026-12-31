@@ -1183,7 +1183,6 @@ tools:
       copied: Көшірілді!
       clickToCopyId: CVE идентификаторын көшіру үшін басыңыз
       copiedShort: көшірілді
-      cveDetail: CVE МӘЛІМЕТТЕРІ
       published: Жарияланды
       modified: Өзгертілді
       clickToCopy: Көшіру үшін басыңыз
@@ -1880,6 +1879,9 @@ components:
     input: Кіріс
     inputPlaceholder: Кіріс...
     output: Шығыс
+  shareLink:
+    copied: Сілтеме көшірілді
+    copy: Сілтемені көшіру
   inputCopyable:
     copied: Көшірілді!
     copy: Буферге көшіру

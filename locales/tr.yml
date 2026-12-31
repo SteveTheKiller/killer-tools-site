@@ -1183,7 +1183,6 @@ tools:
       copied: Kopyalandı!
       clickToCopyId: CVE kimliğini kopyalamak için tıklayın
       copiedShort: kopyalandı
-      cveDetail: CVE DETAYI
       published: Yayınlanma
       modified: Değiştirilme
       clickToCopy: Kopyalamak için tıklayın
@@ -1880,6 +1879,9 @@ components:
     input: Giriş
     inputPlaceholder: Giriş...
     output: Çıkış
+  shareLink:
+    copied: Bağlantı kopyalandı
+    copy: Bağlantıyı kopyala
   inputCopyable:
     copied: Kopyalandı!
     copy: Panoya kopyala

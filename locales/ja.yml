@@ -1183,7 +1183,6 @@ tools:
       copied: コピーしました！
       clickToCopyId: クリックしてCVE IDをコピー
       copiedShort: コピー済み
-      cveDetail: CVE詳細
       published: 公開日
       modified: 更新日
       clickToCopy: クリックしてコピー
@@ -1880,6 +1879,9 @@ components:
     input: 入力
     inputPlaceholder: 入力...
     output: 出力
+  shareLink:
+    copied: リンクをコピーしました
+    copy: リンクをコピー
   inputCopyable:
     copied: コピーしました!
     copy: クリップボードにコピー

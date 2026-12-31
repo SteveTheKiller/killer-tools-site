@@ -1183,7 +1183,6 @@ tools:
       copied: কপি হয়েছে!
       clickToCopyId: CVE ID কপি করতে ক্লিক করুন
       copiedShort: কপি হয়েছে
-      cveDetail: CVE বিবরণ
       published: প্রকাশিত
       modified: পরিবর্তিত
       clickToCopy: কপি করতে ক্লিক করুন
@@ -1849,6 +1848,9 @@ components:
     input: ইনপুট
     inputPlaceholder: ইনপুট...
     output: আউটপুট
+  shareLink:
+    copied: লিঙ্ক কপি হয়েছে
+    copy: লিঙ্ক কপি করুন
   inputCopyable:
     copied: কপি হয়েছে!
     copy: ক্লিপবোর্ডে কপি করুন
