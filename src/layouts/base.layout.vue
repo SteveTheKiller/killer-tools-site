@@ -230,10 +230,6 @@ html:not(.dark) .tb-setup-wm.on-light {
   .tb-about {
     gap: 8px !important;
   }
-
-  .tb-about :deep(.n-button) {
-    margin-right: 0 !important;
-  }
 }
 
 /* Step 5 (phones): every gap in the row tightens, and the wordmark gets the room */
@@ -243,7 +239,7 @@ html:not(.dark) .tb-setup-wm.on-light {
   }
 
   .tb-row > .chrome-pickers {
-    gap: 8px;
+    gap: 4px;
     margin-inline-end: 0;
     padding-inline-start: 4px;
   }

@@ -40,13 +40,12 @@ function dotAccentFor(key: KtThemeKey) {
   return (key === 'trashpolka' ? styleStore.ktTpAccent : styleStore.ktAccent) || THEME_DEFAULT_ACCENT[key] || 'teal';
 }
 
-// Mobile: the six theme swatches collapse behind the current-theme circle
-// to make room for the centered brand; tapping it expands the row.
+// The themes are in a menu behind the piece that shows the current one
 const swatchesOpen = ref(false);
 const currentTheme = computed(() => ktThemes.find(t => t.key === styleStore.ktTheme));
 const pickerRef = ref<HTMLElement>();
 
-// Accent popup (KillerScan style): opened from a single trigger circle
+// Accent popup (KillerScan style): opened from the piece that shows the accent
 const popupOpen = ref(false);
 const triggerRef = ref<HTMLElement>();
 
@@ -134,10 +133,10 @@ function swatchStyle(theme: typeof ktThemes[number]) {
   if (theme.key === 'trashpolka') {
     const url = trashPolkaSwatch(accent);
     if (url) {
-      return { 'background': `${theme.swatchBg} url('${url}') center / cover`, '--sw-accent': 'transparent' };
+      return { '--quad-fill': `${theme.swatchBg} url('${url}') center / cover`, '--sw-accent': 'transparent' };
     }
   }
-  return { 'background': theme.swatchBg, '--sw-accent': accent };
+  return { '--quad-fill': theme.swatchBg, '--sw-accent': accent };
 }
 
 // Accent popup docks to the top rail (KillerPDF annotation-bar behavior):
@@ -205,41 +204,44 @@ function startDrag(e: PointerEvent) {
 
 <template>
   <div ref="pickerRef" class="chrome-pickers">
-    <!-- Accent trigger (app style): one slightly larger circle in the current
-         accent; clicking opens the draggable accent popup -->
+    <!-- Opens the draggable accent popup -->
     <button
       v-if="accentsVisible"
       ref="triggerRef"
-      class="acc-trigger"
-      :style="{ background: accentColor(effectiveAccent) }"
+      type="button"
+      class="kt-quad-button acc-trigger"
       :title="t('components.themeDots.accentColor')"
       :aria-label="t('components.themeDots.accentColor')"
       :aria-expanded="popupOpen"
       @click="togglePopup"
-    />
+    >
+      <span class="kt-quad kt-quad-1" :style="{ '--quad-fill': accentColor(effectiveAccent) }" />
+    </button>
 
-    <!-- Mobile-only collapse trigger: shows the current theme, expands the row -->
     <button
-      class="swatch sm-theme-trigger"
-      :style="currentTheme ? swatchStyle(currentTheme) : undefined"
+      type="button"
+      class="kt-quad-button sm-theme-trigger"
       :title="t('components.themeDots.theme')"
       :aria-label="t('components.themeDots.toggleThemeSwatches')"
       :aria-expanded="swatchesOpen"
       @click="toggleSwatches"
-    />
+    >
+      <span class="kt-quad kt-quad-theme kt-quad-2" :style="currentTheme ? swatchStyle(currentTheme) : undefined" />
+    </button>
 
-    <!-- Theme swatches, ported from the landing-page picker -->
     <div class="tgrp" :class="{ 'tgrp-open': swatchesOpen }" role="group" :aria-label="t('components.themeDots.theme')">
       <button
-        v-for="theme in ktThemes"
+        v-for="(theme, i) in ktThemes"
         :key="theme.key"
-        class="swatch"
-        :style="swatchStyle(theme)"
+        type="button"
+        class="kt-quad-button swatch"
         :title="t(`components.themeDots.themes.${theme.key}`)"
         :aria-label="t(`components.themeDots.themes.${theme.key}`)"
         :aria-pressed="styleStore.ktTheme === theme.key"
         @click="selectTheme(theme.key)"
-      />
+      >
+        <span class="kt-quad kt-quad-theme" :class="`kt-quad-${i % 5 + 1}`" :style="swatchStyle(theme)" />
+      </button>
       <!-- Film Grain: its own row under the swatches, behind a faded rule (apps' theme menu) -->
       <div class="tgrp-sep" aria-hidden="true" />
       <n-checkbox
@@ -272,15 +274,17 @@ function startDrag(e: PointerEvent) {
           </span>
           <span class="acc-popup-label">{{ t('components.themeDots.accentLabel') }}</span>
           <button
-            v-for="name in ACCENT_ORDER"
+            v-for="(name, i) in ACCENT_ORDER"
             :key="name"
-            class="acc"
-            :style="{ background: accentColor(name) }"
+            type="button"
+            class="kt-quad-button acc"
             :title="accentLabel(name)"
             :aria-label="t('components.themeDots.accentNamed', { name: accentLabel(name) })"
             :aria-pressed="effectiveAccent === name"
             @click="styleStore.setAccent(name)"
-          />
+          >
+            <span class="kt-quad kt-quad-accent" :class="`kt-quad-${i % 5 + 1}`" :style="{ '--quad-fill': accentColor(name) }" />
+          </button>
           <button class="acc-popup-close kt-cut kt-cut-bare kt-cut-icon" :aria-label="t('components.themeDots.closeAccentPicker')" @click="popupOpen = false">
             ×
           </button>
@@ -294,104 +298,16 @@ function startDrag(e: PointerEvent) {
 .chrome-pickers {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-right: 12px;
+  /* As far apart as the buttons after them (NavbarButtons.vue) */
+  gap: 20px;
+  margin-inline-end: 12px;
   position: relative;
 }
 
+/* Seven in a row, so no piece has the shape of the one above it */
 .tgrp {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Accent trigger: slightly larger than the theme swatches (app style) */
-.acc-trigger {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  cursor: pointer;
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  padding: 0;
-  flex-shrink: 0;
-  transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
-
-  &:hover {
-    transform: scale(1.12);
-    border-color: rgba(255, 255, 255, 0.45);
-  }
-
-  &[aria-expanded='true'] {
-    box-shadow: 0 0 0 2px var(--kt-accent);
-  }
-}
-
-/* Theme swatches (19px, ring + inner accent dot) */
-.swatch {
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  cursor: pointer;
-  border: 2px solid rgba(255, 255, 255, 0.22);
-  padding: 0;
-  position: relative;
-  transition: transform 0.12s, border-color 0.12s;
-  flex-shrink: 0;
-
-  &:hover {
-    transform: scale(1.15);
-  }
-
-  &[aria-pressed='true'] {
-    border-color: var(--kt-accent);
-    box-shadow: 0 0 0 2px var(--kt-accent);
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border-radius: 50%;
-    background: var(--sw-accent);
-  }
-}
-
-/* Accent dots inside the popup */
-.acc {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  padding: 0;
-  transition: transform 0.12s, box-shadow 0.12s;
-  flex-shrink: 0;
-
-  &:hover {
-    transform: scale(1.2);
-  }
-
-  &[aria-pressed='true'] {
-    box-shadow: 0 0 0 2px var(--kt-accent);
-  }
-}
-
-html:not(.dark) .swatch,
-html:not(.dark) .acc,
-html:not(.dark) .acc-trigger {
-  border-color: rgba(0, 0, 0, 0.25);
-}
-
-/* Use the compact theme picker at every width. */
-.sm-theme-trigger {
-  display: block;
-  width: 26px;
-  height: 26px;
-}
-
-.tgrp {
+  --place: 30PX;
   display: none;
-  gap: 5px;
 }
 
 .tgrp.tgrp-open {
@@ -400,11 +316,11 @@ html:not(.dark) .acc-trigger {
   top: calc(100% + 10px);
   right: 0;
   z-index: 4000;
-  width: 170px;
+  box-sizing: content-box;
+  width: calc(7 * var(--place));
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  padding: 12px;
+  padding: 10px;
   border: 1px solid var(--kt-menu-border, #404040);
   border-radius: var(--kt-corner);
   background: var(--kt-modal) var(--kt-grain-img) repeat;
@@ -412,11 +328,21 @@ html:not(.dark) .acc-trigger {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
 }
 
+.swatch {
+  width: var(--place);
+  height: var(--place);
+
+  .kt-quad {
+    width: 24PX;
+    height: 23PX;
+  }
+}
+
 /* Film Grain row: full width under the swatch grid */
 .tgrp-sep {
   flex-basis: 100%;
   height: 1px;
-  margin-top: 2px;
+  margin: 6px 0 8px;
   background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 15%, rgba(255, 255, 255, 0.18) 85%, transparent 100%);
 }
 html:not(.dark) .tgrp-sep {
@@ -432,55 +358,23 @@ html:not(.dark) .tgrp-sep {
   }
 }
 
-/* Tighten the surrounding controls on narrow headers. */
-@media (max-width: 952px) {
+@media (max-width: 600px) {
   .chrome-pickers {
-    margin-right: 6px;
-  }
-
-  .sm-theme-trigger {
-    display: block;
-    width: 26px;
-    height: 26px;
-  }
-
-  .tgrp {
-    display: none;
-    gap: 5px;
-  }
-
-  .tgrp.tgrp-open {
-    display: flex;
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    z-index: 4000;
-    width: 170px;
-    flex-wrap: wrap;
-    justify-content: center;
     gap: 8px;
-    padding: 12px;
-    border: 1px solid var(--kt-menu-border, #404040);
-    border-radius: var(--kt-corner);
-    background: var(--kt-modal) var(--kt-grain-img) repeat;
-    background-size: 256px 256px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
-  }
-
-  .swatch:not(.sm-theme-trigger) {
-    width: 15px;
-    height: 15px;
-  }
-
-  .acc-trigger {
-    width: 20px;
-    height: 20px;
+    margin-inline-end: 0;
   }
 }
 
-/* Phones in a right-to-left language have the theme button near the left edge, so the
-   menu opens rightward from it to stay on the screen */
+/* On phones each piece has the room of a finger, and the menu reaches from the bar's end */
 @media (max-width: 765px) {
+  .chrome-pickers {
+    position: static;
+  }
+
+  .tgrp {
+    --place: 40PX;
+  }
+
   html[dir='rtl'] .tgrp.tgrp-open {
     right: auto;
     left: 0;
@@ -489,6 +383,31 @@ html:not(.dark) .tgrp-sep {
 </style>
 
 <style lang="less">
+/* The accents: as wide as they are apart, so that the pointer always has one */
+.acc-popup .acc {
+  width: 27PX;
+  height: 30PX;
+}
+
+.acc-popup .acc .kt-quad {
+  width: 22PX;
+  height: 21PX;
+}
+
+@media (max-width: 765px) {
+  .acc-popup .acc {
+    width: 30PX;
+    height: 40PX;
+  }
+}
+
+/* No room for the word. A screen reader still says it. */
+@media (max-width: 420px) {
+  .acc-popup .acc-popup-label {
+    display: none;
+  }
+}
+
 /* Popup is teleported to <body>, so its chrome lives unscoped. Family menu
    look: grained modal surface, neutral menu border, drop shadow. */
 .acc-popup {
@@ -496,8 +415,7 @@ html:not(.dark) .tgrp-sep {
   z-index: 4000;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
+  padding: 4px 8px;
   /* Docked to the pane's top edge */
   border-radius: 0 0 var(--kt-corner) var(--kt-corner);
   background: var(--kt-modal, #111111) var(--kt-grain-img, url('/grain-a12.png')) repeat;
@@ -529,6 +447,7 @@ html:not(.dark) .tgrp-sep {
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.75);
   user-select: none;
+  margin-inline: 8px 6px;
 }
 
 .acc-popup-close {

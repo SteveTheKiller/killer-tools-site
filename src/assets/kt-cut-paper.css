@@ -112,7 +112,7 @@ html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected:a
 html { --cut-under: var(--kt-bg); }
 :is(.kt-terminal, .k-terminal, .c-card, .n-card, [class*='-panel']) { --cut-under: var(--kt-modal); }
 
-/* The page's main button is the accent (themes.ts), the ones beside it are gray. The apps have the same two. */
+/* The page's main button has the selection's gradient (themes.ts), the ones beside it are gray. The apps have the same two. */
 .kt-cut-main {
   --cut-face: var(--kt-main);
   --cut-hover: linear-gradient(var(--kt-main-hover), var(--kt-main-hover)), var(--kt-main);
@@ -332,6 +332,102 @@ html[dir='rtl'] .kt-cut::after {
   html[data-kt-theme] .kt-cut.kt-cut:focus-visible { outline: 2PX solid Highlight; }
   .kt-cut.kt-cut.kt-cut::before,
   .kt-cut.kt-cut.kt-cut::after { content: none; }
+}
+
+/* ── Small pieces: accents, themes, flags and the icons beside them ──────────
+   Five shapes that go around by position. The corners are written for a piece of
+   28 by 27, and all of them lie inside it. A list shows them with a number of columns
+   that isn't a multiple of five, so a piece never has its neighbor's shape. */
+.kt-quad-1 { --quad: polygon(0 0, 100% 5.6%, 96.4% 100%, 3.6% 96.3%); }
+.kt-quad-2 { --quad: polygon(3.6% 7.4%, 96.4% 0, 100% 96.3%, 0 100%); }
+.kt-quad-3 { --quad: polygon(7.1% 0, 100% 3.7%, 94.6% 100%, 0 94.4%); }
+.kt-quad-4 { --quad: polygon(0 3.7%, 94.6% 0, 100% 100%, 5.4% 95.4%); }
+.kt-quad-5 { --quad: polygon(3.6% 3.7%, 100% 0, 95.4% 94.4%, 0 100%); }
+
+.kt-quad-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.kt-quad-button:focus-visible { outline: 2PX solid var(--kt-accent); }
+
+/* The piece is its edge, and what it shows lies inside with the same shape */
+.kt-quad {
+  --quad-line: 1.5PX;
+  display: block;
+  flex: none;
+  position: relative;
+  width: 28PX;
+  height: 27PX;
+  background: color-mix(in srgb, #fff 45%, var(--kt-chrome));
+  clip-path: var(--quad);
+  translate: 0 0;
+  transition: translate 130ms ease-out;
+}
+html:not(.dark) .kt-quad { background: color-mix(in srgb, #000 45%, var(--kt-chrome)); }
+.kt-quad::before,
+.kt-quad-art {
+  position: absolute;
+  inset: var(--quad-line);
+  clip-path: var(--quad);
+}
+.kt-quad::before {
+  content: '';
+  background: var(--quad-fill, none);
+}
+.kt-quad-art { overflow: hidden; line-height: 0; }
+.kt-quad-art svg { display: block; width: 100%; height: 100%; }
+/* A theme's accent, in the middle of its pane color */
+.kt-quad-theme::after {
+  content: '';
+  position: absolute;
+  inset: 27%;
+  clip-path: var(--quad);
+  background: var(--sw-accent);
+}
+html[data-kt-theme] :is([aria-pressed='true'] > .kt-quad, .kt-quad[data-picked]) {
+  --quad-line: 2PX;
+  background: var(--kt-accent);
+}
+/* The picked accent has its edge's color, so there is a gap between the two */
+[aria-pressed='true'] > .kt-quad-accent::before { background: var(--kt-modal); }
+[aria-pressed='true'] > .kt-quad-accent::after {
+  content: '';
+  position: absolute;
+  inset: 4PX;
+  clip-path: var(--quad);
+  background: var(--quad-fill);
+}
+@media (hover: hover) {
+  .kt-quad-button:hover > .kt-quad { translate: 0 -1PX; background: color-mix(in srgb, #fff 80%, var(--kt-chrome)); }
+  html:not(.dark) .kt-quad-button:hover > .kt-quad { background: color-mix(in srgb, #000 75%, var(--kt-chrome)); }
+}
+.kt-quad-button:active > .kt-quad { translate: 0 0; }
+
+/* A gray button with an icon in the same shapes. It stands beside pieces with an edge, so its face is a step clearer. */
+.kt-cut-quad {
+  --cut-face: color-mix(in srgb, #fff 24%, var(--kt-chrome));
+  --cut-hover: color-mix(in srgb, #fff 42%, var(--kt-chrome));
+}
+html:not(.dark) .kt-cut-quad {
+  --cut-face: color-mix(in srgb, #000 18%, var(--kt-chrome));
+  --cut-hover: color-mix(in srgb, #000 32%, var(--kt-chrome));
+}
+.kt-cut.kt-cut-quad::before,
+.kt-cut.kt-cut-quad:not(:disabled, .disabled):is(:hover, :active, :focus-visible)::after {
+  inset: calc(50% - 13.5PX) calc(50% - 14PX);
+  clip-path: var(--quad);
+  scale: none !important;
+}
+.kt-cut.kt-cut-quad.kt-cut-quad:focus-visible::after { inset: calc(50% - 16PX); }
+@media (forced-colors: active) {
+  .kt-quad, .kt-quad::before, .kt-quad::after { forced-color-adjust: none; }
 }
 
 /* ── Corners ─────────────────────────────────────────────────────────────────

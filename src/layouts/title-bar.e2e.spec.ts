@@ -28,7 +28,7 @@ for (const { width, lang, closed } of LAYOUTS) {
       if (document.dir === 'rtl') {
         all.reverse();
       }
-      return { button, icon: boxes('.menu-button svg')[0], next: all[1], right: boxes('.navbar-buttons .c-button'), sidebar: boxes('#kt-sider')[0], search: boxes('.palette-wrap')[0] };
+      return { button, icon: boxes('.menu-button svg')[0], next: all[1], right: boxes('.navbar-buttons :is(.c-button, .kt-quad-button)'), sidebar: boxes('#kt-sider')[0], search: boxes('.palette-wrap')[0] };
     });
     const between = (a: DOMRect, b: DOMRect) => Math.max(a.left, b.left) - Math.min(a.right, b.right);
     const middle = (b: DOMRect) => [(b.left + b.right) / 2, (b.top + b.bottom) / 2];

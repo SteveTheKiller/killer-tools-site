@@ -116,16 +116,17 @@ function localeRank(code: string) {
 }
 
 const localeOptions = computed(() =>
-  [...availableLocales].sort((a, b) => localeRank(a) - localeRank(b)).map(code => ({
+  [...availableLocales].sort((a, b) => localeRank(a) - localeRank(b)).map((code, i) => ({
     label: () => h('span', { class: 'locale-menu-name' }, [
       h('span', `${localesLong[displayKey(code)] ?? code}${code === locale.value ? ' ✓' : ''}`),
       h('span', { class: 'locale-code', style: 'opacity: 0.6;' }, localeCodes[code] ?? code),
     ]),
-    icon: () => h('span', {
-      'class': 'locale-menu-flag',
-      'aria-hidden': 'true',
-      'innerHTML': (flags[displayKey(code)] ?? flags.en).replace('<svg ', '<svg width="100%" height="100%" '),
-    }),
+    icon: () => h('span', { 'class': `kt-quad kt-quad-${i % 5 + 1} locale-menu-flag`, 'data-picked': code === locale.value || undefined, 'aria-hidden': 'true' }, [
+      h('span', {
+        class: 'kt-quad-art',
+        innerHTML: (flags[displayKey(code)] ?? flags.en).replace('<svg ', '<svg width="100%" height="100%" '),
+      }),
+    ]),
     key: code,
   })),
 );
@@ -143,31 +144,13 @@ function selectLocale(code: string) {
     :options="localeOptions"
     @select="selectLocale"
   >
-    <c-button class="locale-selector" circle variant="text" :aria-label="`${t('components.localeSelector.language')}: ${localesLong[displayKey(locale)] ?? locale}`">
-      <span class="locale-flag" aria-hidden="true" v-html="flags[displayKey(locale)] ?? flags.en" />
-    </c-button>
+    <button type="button" class="kt-quad-button locale-selector" :aria-label="`${t('components.localeSelector.language')}: ${localesLong[displayKey(locale)] ?? locale}`">
+      <span class="kt-quad kt-quad-3" aria-hidden="true">
+        <span class="kt-quad-art" v-html="flags[displayKey(locale)] ?? flags.en" />
+      </span>
+    </button>
   </NDropdown>
 </template>
-
-<style scoped>
-.locale-flag {
-  display: block;
-  width: 26px;
-  height: 26px;
-  overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  line-height: 0;
-}
-.locale-flag :deep(svg) {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.locale-selector:hover .locale-flag {
-  border-color: var(--kt-accent);
-}
-</style>
 
 <style>
 /* The menu is teleported to body, so these rules cannot be scoped. It never runs
@@ -178,7 +161,7 @@ function selectLocale(code: string) {
    Sides use logical properties so the divider and insets mirror in right to left
    languages. */
 .locale-menu-name { display: flex; justify-content: space-between; gap: 12px; min-width: 138px; }
-.locale-menu-flag { display: block; width: 18px; height: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 50%; line-height: 0; }
+.kt-quad.locale-menu-flag { width: 21PX; height: 20PX; }
 .locale-menu.n-dropdown-menu {
   max-width: calc(100vw - 16px);
   max-height: calc(100dvh - 80px);
@@ -217,9 +200,10 @@ function selectLocale(code: string) {
     gap: 12px !important;
   }
   .locale-menu.n-dropdown-menu .n-dropdown-option-body__prefix {
-    /* Flag 8px inside the highlight, 8px before the name */
-    width: 38px !important;
-    padding-inline-start: 12px;
+    /* Flag 7px inside the highlight, 8px before the name */
+    flex: none;
+    width: 40PX !important;
+    padding-inline-start: 11PX;
     justify-content: flex-start !important;
   }
   .locale-menu.n-dropdown-menu .n-dropdown-option-body__suffix {
@@ -229,11 +213,29 @@ function selectLocale(code: string) {
     padding-inline-end: 12px !important;
   }
 }
-/* On a phone the flag button sits about 52px in from the window's end edge, so
-   the end-anchored menu would run off the far side. Slide it into that spare room. */
+/* On a phone the flag button sits about 48px in from the window's end edge, so
+   the end-anchored menu would run off the far side. Slide it into that spare room.
+   Its rows are as tight as Bahasa Indonesia needs at 375px. */
 @media (max-height: 1080px) and (max-width: 420px) {
   .locale-menu.n-dropdown-menu {
     margin-inline-end: -40px;
   }
+  .locale-menu.n-dropdown-menu .n-dropdown-option-body {
+    font-size: 12.5px !important;
+  }
+  .locale-menu.n-dropdown-menu .n-dropdown-option-body__label > span {
+    gap: 6px !important;
+  }
+  .locale-menu.n-dropdown-menu .n-dropdown-option-body__prefix {
+    width: 34PX !important;
+    padding-inline-start: 7PX;
+  }
+  .locale-menu.n-dropdown-menu .n-dropdown-option-body__suffix {
+    padding-inline-end: 7px !important;
+  }
+}
+/* The smallest phones have room for the languages' names and not for their codes */
+@media (max-height: 1080px) and (max-width: 359px) {
+  .locale-menu .locale-code { display: none; }
 }
 </style>
