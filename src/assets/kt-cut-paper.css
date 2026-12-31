@@ -92,6 +92,8 @@ html[data-kt-theme] .n-menu .n-menu-item-content--selected:not(:active)::after {
 html {
   --kt-edge-light: rgba(255, 255, 255, 0.38);
   --kt-edge-dark: rgba(0, 0, 0, 0.55);
+  /* The page's pane, and an open tab with its page. They are so large that a button's light edge is too bright on them. */
+  --kt-pane-edge-light: rgba(255, 255, 255, 0.25);
   /* The strips at the top and the foot are whole, or a wide piece would change its color well before the corner */
   --kt-edge-top: linear-gradient(var(--kt-edge-light), var(--kt-edge-light)) 0 0 / 100% 3PX no-repeat;
   --kt-edge-foot: linear-gradient(var(--kt-edge-dark), var(--kt-edge-dark)) 0 100% / 100% 3PX no-repeat;
@@ -99,7 +101,7 @@ html {
   /* For pieces that are drawn the other way round in right to left. The light stays on the left. */
   --kt-edges-turned: var(--kt-edges);
 }
-html[data-kt-theme='light'] { --kt-edge-light: rgba(255, 255, 255, 0.7); --kt-edge-dark: rgba(0, 0, 0, 0.4); }
+html[data-kt-theme='light'] { --kt-edge-light: rgba(255, 255, 255, 0.7); --kt-pane-edge-light: var(--kt-edge-light); --kt-edge-dark: rgba(0, 0, 0, 0.4); }
 html[dir='rtl'] { --kt-edges-turned: var(--kt-edge-top), var(--kt-edge-foot), linear-gradient(to bottom left, var(--kt-edge-light) 50%, var(--kt-edge-dark) 50%) 0 3PX / 100% calc(100% - 6PX) no-repeat; }
 
 /* Picked rows and boxes that are clipped themselves: the edges are their own fill, and the face lies on it */
@@ -807,8 +809,8 @@ html .kt-tab .kt-tab-name[data-marker][data-marker][data-marker] { position: sta
   inset: 0;
   clip-path: polygon(var(--tab));
   background:
-    linear-gradient(var(--kt-edge-light), var(--kt-edge-light)) 0 0 / 100% 4PX no-repeat,
-    linear-gradient(to right, var(--kt-edge-light) calc(100% - 8PX), var(--kt-edge-dark) calc(100% - 8PX)) 0 4PX / 100% calc(100% - 4PX) no-repeat,
+    linear-gradient(var(--kt-pane-edge-light), var(--kt-pane-edge-light)) 0 0 / 100% 4PX no-repeat,
+    linear-gradient(to right, var(--kt-pane-edge-light) calc(100% - 8PX), var(--kt-edge-dark) calc(100% - 8PX)) 0 4PX / 100% calc(100% - 4PX) no-repeat,
     var(--kt-term-bg);
 }
 @media (hover: hover) {
@@ -854,7 +856,7 @@ html .kt-tab .kt-tab-name[data-marker][data-marker][data-marker] { position: sta
   z-index: -1;
   inset: -1PX 1PX 1PX -1PX;
   clip-path: var(--cut-card);
-  background: linear-gradient(var(--kt-edge-light), var(--kt-edge-light)), var(--kt-term-bg);
+  background: linear-gradient(var(--kt-pane-edge-light), var(--kt-pane-edge-light)), var(--kt-term-bg);
 }
 .kt-tab-page::after {
   inset: 1PX;

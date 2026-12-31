@@ -220,9 +220,9 @@ onBeforeUnmount(() => {
   margin: 8px 0 0;
   margin-inline: 2px 8px;
   transition: margin-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  /* The two edges of raised paper, as strong as a button's (kt-cut-paper.css). The light is on the left in every language. */
+  /* The two edges of raised paper (kt-cut-paper.css). The light is on the left in every language. */
   border: 1PX solid;
-  border-color: var(--kt-edge-light) var(--kt-edge-dark) var(--kt-edge-dark) var(--kt-edge-light);
+  border-color: var(--kt-pane-edge-light) var(--kt-edge-dark) var(--kt-edge-dark) var(--kt-pane-edge-light);
   border-radius: var(--kt-corner);
   overflow: hidden;
   /* Raised pane: the shadow falls OUTWARD onto the sidebar, top bar, and
@@ -261,6 +261,13 @@ html:not(.dark) .content {
    match the right-side gutter so the frame reads even on both edges */
 .content.no-sider {
   margin-inline-start: 8px;
+
+  /* On phones the sidebar lies over the page, and the light line on the left would stand there alone. The pane starts
+     one pixel later in its place, so nothing in it moves. */
+  @media (max-width: 765px) {
+    border-left-width: 0;
+    margin-left: 9px;
+  }
 }
 
 /* ── Frame titlebar shell (Grunge chrome): sidebar tone + grain + frame edge ── */
