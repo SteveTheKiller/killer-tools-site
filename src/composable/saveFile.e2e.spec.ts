@@ -128,7 +128,7 @@ test.describe('Saving a picture without its background from /signature-creator',
       body: `export const removeBackground = async () => new Blob([Uint8Array.from(atob('${onePixelPng}'), c => c.charCodeAt(0))], { type: 'image/png' });`,
     }));
     await page.goto('/signature-creator');
-    await page.getByRole('button', { name: 'Remove Background', exact: true }).click();
+    await page.getByRole('tab', { name: 'Remove Background', exact: true }).click();
     await page.locator('input[type=file]').setInputFiles({ name: 'my.photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('a picture') });
     await page.getByRole('button', { name: '⚡ Remove background' }).click();
     await expect(page.locator('img[src^="blob:"]')).toBeVisible();
