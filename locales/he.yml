@@ -1188,6 +1188,11 @@ tools:
       modified: עודכן
       clickToCopy: לחצו להעתקה
       references: הפניות
+      fromGithub: '{count} מ-GitHub'
+      githubOneName: לא בוצע חיפוש ב-GitHub, כי נדרש שם של חבילה אחת או פרויקט אחד, למשל lodash.
+      githubLimit: מגבלת החיפושים של GitHub נוצלה, ולכן התראות האבטחה שלו חסרות כאן. נסו שוב מאוחר יותר.
+      githubFailed: לא ניתן היה להתחבר ל-GitHub, ולכן התראות האבטחה שלו חסרות כאן.
+      githubNoNumber: המספר הזה לא מופיע ברשימה הציבורית של GitHub. התראה שנמצאת רק בפרויקט שלה תופיע בחיפוש לפי שם הפרויקט.
       kevActionDue: 'מועד הפעולה ב-CISA KEV:'
       cvssMetrics: מדדי CVSS
       metricAttackVector: וקטור תקיפה

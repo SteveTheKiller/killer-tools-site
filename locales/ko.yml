@@ -1188,6 +1188,11 @@ tools:
       modified: 수정일
       clickToCopy: 클릭하여 복사
       references: 참고 자료
+      fromGithub: 'GitHub {count}개'
+      githubOneName: GitHub에서 검색하려면 lodash처럼 패키지나 프로젝트 이름 하나만 필요하므로 GitHub는 검색하지 않았습니다.
+      githubLimit: GitHub 검색 한도를 모두 사용하여 GitHub 보안 권고가 여기에 없습니다. 나중에 다시 시도하세요.
+      githubFailed: GitHub에 연결할 수 없어 GitHub 보안 권고가 여기에 없습니다.
+      githubNoNumber: GitHub 공개 목록에 이 번호가 없습니다. 해당 프로젝트에만 있는 권고는 프로젝트 이름으로 검색하면 나옵니다.
       kevActionDue: 'CISA KEV 조치 기한:'
       cvssMetrics: CVSS 지표
       metricAttackVector: 공격 벡터

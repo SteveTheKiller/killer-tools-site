@@ -1188,6 +1188,11 @@ tools:
       modified: 修改日期
       clickToCopy: 點擊複製
       references: 參考資料
+      fromGithub: '其中 {count} 筆來自 GitHub'
+      githubOneName: 未搜尋 GitHub，因為它只能用單一套件或專案的名稱搜尋，例如 lodash。
+      githubLimit: GitHub 的搜尋次數已用完，因此這裡缺少它的安全公告。請稍後再試。
+      githubFailed: 無法連線到 GitHub，因此這裡缺少它的安全公告。
+      githubNoNumber: GitHub 的公開清單中沒有這個編號。只發布在自己專案中的公告，可以用專案名稱搜尋到。
       kevActionDue: 'CISA KEV 處理期限:'
       cvssMetrics: CVSS 指標
       metricAttackVector: 攻擊向量

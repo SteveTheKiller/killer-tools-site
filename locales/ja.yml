@@ -1188,6 +1188,11 @@ tools:
       modified: 更新日
       clickToCopy: クリックしてコピー
       references: 参考情報
+      fromGithub: 'うちGitHubから{count}件'
+      githubOneName: GitHubの検索には、lodashのようなパッケージ名またはプロジェクト名が1つだけ必要なため、GitHubは検索していません。
+      githubLimit: GitHubの検索回数の上限に達したため、GitHubのセキュリティ勧告は表示されていません。しばらくしてからもう一度お試しください。
+      githubFailed: GitHubに接続できなかったため、GitHubのセキュリティ勧告は表示されていません。
+      githubNoNumber: GitHubの公開リストにこの番号はありません。プロジェクト内だけで公開されている勧告は、プロジェクト名で検索すると見つかります。
       kevActionDue: 'CISA KEV対応期限:'
       cvssMetrics: CVSSメトリクス
       metricAttackVector: 攻撃元区分

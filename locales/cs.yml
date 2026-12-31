@@ -1188,6 +1188,11 @@ tools:
       modified: Upraveno
       clickToCopy: Kliknutím zkopírujete
       references: Odkazy
+      fromGithub: '{count} z GitHubu'
+      githubOneName: GitHub nebyl prohledán, protože potřebuje název jednoho balíčku nebo projektu, například lodash.
+      githubLimit: Limit vyhledávání na GitHubu je vyčerpán, proto zde chybí jeho bezpečnostní upozornění. Zkuste to později.
+      githubFailed: GitHub není dostupný, proto zde chybí jeho bezpečnostní upozornění.
+      githubNoNumber: Veřejný seznam GitHubu toto číslo neobsahuje. Upozornění, které je jen ve vlastním projektu, se zobrazí při hledání názvu projektu.
       kevActionDue: 'Termín opatření CISA KEV:'
       cvssMetrics: Metriky CVSS
       metricAttackVector: Vektor útoku

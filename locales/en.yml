@@ -1188,6 +1188,11 @@ tools:
       modified: Modified
       clickToCopy: Click to copy
       references: References
+      fromGithub: '{count} from GitHub'
+      githubOneName: GitHub wasn't searched, because it needs the name of one package or project, such as lodash.
+      githubLimit: GitHub's limit for searches is used up, so its advisories are missing here. Try again later.
+      githubFailed: GitHub couldn't be reached, so its advisories are missing here.
+      githubNoNumber: GitHub's public list doesn't have this number. An advisory that is only in its own project comes up when you search for the project's name.
       kevActionDue: 'CISA KEV action due:'
       cvssMetrics: CVSS Metrics
       metricAttackVector: Attack Vector

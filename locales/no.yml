@@ -911,6 +911,11 @@ tools:
       modified: Endret
       clickToCopy: Klikk for å kopiere
       references: Referanser
+      fromGithub: '{count} fra GitHub'
+      githubOneName: Det ble ikke søkt i GitHub, fordi det trenger navnet på én pakke eller ett prosjekt, for eksempel lodash.
+      githubLimit: Søkegrensen hos GitHub er brukt opp, så sikkerhetsvarslene derfra mangler her. Prøv igjen senere.
+      githubFailed: GitHub kunne ikke nås, så sikkerhetsvarslene derfra mangler her.
+      githubNoNumber: Den offentlige listen til GitHub har ikke dette nummeret. Et varsel som bare finnes i sitt eget prosjekt, dukker opp når du søker etter prosjektets navn.
       kevActionDue: 'CISA KEV tiltaksfrist:'
       cvssMetrics: CVSS-metrikker
       metricAttackVector: Angrepsvektor

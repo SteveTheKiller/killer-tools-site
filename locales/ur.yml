@@ -1188,6 +1188,11 @@ tools:
       modified: ترمیم شدہ
       clickToCopy: کاپی کرنے کے لیے کلک کریں
       references: حوالہ جات
+      fromGithub: '{count} GitHub سے'
+      githubOneName: GitHub میں تلاش نہیں کی گئی، کیونکہ اسے کسی ایک پیکج یا پروجیکٹ کا نام چاہیے، مثلاً lodash۔
+      githubLimit: GitHub کی تلاش کی حد ختم ہو گئی ہے، اس لیے اس کے سیکیورٹی انتباہات یہاں نہیں ہیں۔ بعد میں دوبارہ کوشش کریں۔
+      githubFailed: GitHub سے رابطہ نہیں ہو سکا، اس لیے اس کے سیکیورٹی انتباہات یہاں نہیں ہیں۔
+      githubNoNumber: GitHub کی عوامی فہرست میں یہ نمبر نہیں ہے۔ جو انتباہ صرف اپنے پروجیکٹ میں ہو، وہ پروجیکٹ کا نام تلاش کرنے پر ملتا ہے۔
       kevActionDue: 'CISA KEV کارروائی کی آخری تاریخ:'
       cvssMetrics: CVSS میٹرکس
       metricAttackVector: اٹیک ویکٹر

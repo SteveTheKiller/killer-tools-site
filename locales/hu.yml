@@ -1188,6 +1188,11 @@ tools:
       modified: Módosítva
       clickToCopy: Kattintson a másoláshoz
       references: Hivatkozások
+      fromGithub: '{count} a GitHubról'
+      githubOneName: A GitHubon nem történt keresés, mert ahhoz egyetlen csomag vagy projekt neve kell, például lodash.
+      githubLimit: A GitHub keresési korlátja elfogyott, ezért a biztonsági figyelmeztetései itt hiányoznak. Próbálja újra később.
+      githubFailed: A GitHub nem érhető el, ezért a biztonsági figyelmeztetései itt hiányoznak.
+      githubNoNumber: A GitHub nyilvános listájában nincs ilyen szám. Az a figyelmeztetés, amely csak a saját projektjében szerepel, a projekt nevére keresve jelenik meg.
       kevActionDue: 'CISA KEV intézkedési határidő:'
       cvssMetrics: CVSS metrikák
       metricAttackVector: Támadási vektor

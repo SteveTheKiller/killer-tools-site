@@ -1188,6 +1188,11 @@ tools:
       modified: Modificato
       clickToCopy: Clicca per copiare
       references: Riferimenti
+      fromGithub: '{count} da GitHub'
+      githubOneName: GitHub non è stato consultato, perché serve il nome di un solo pacchetto o progetto, ad esempio lodash.
+      githubLimit: Il limite di ricerche di GitHub è esaurito, quindi qui mancano i suoi avvisi di sicurezza. Riprova più tardi.
+      githubFailed: GitHub non è raggiungibile, quindi qui mancano i suoi avvisi di sicurezza.
+      githubNoNumber: L'elenco pubblico di GitHub non contiene questo numero. Un avviso presente solo nel proprio progetto compare cercando il nome del progetto.
       kevActionDue: 'Scadenza azione CISA KEV:'
       cvssMetrics: Metriche CVSS
       metricAttackVector: Vettore di attacco

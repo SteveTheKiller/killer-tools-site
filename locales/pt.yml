@@ -1198,6 +1198,11 @@ tools:
       modified: Modificado
       clickToCopy: Clique para copiar
       references: Referências
+      fromGithub: '{count} do GitHub'
+      githubOneName: O GitHub não foi pesquisado, porque precisa do nome de um único pacote ou projeto, como lodash.
+      githubLimit: O limite de pesquisas do GitHub acabou, por isso faltam aqui os avisos de segurança dele. Tente novamente mais tarde.
+      githubFailed: Não foi possível acessar o GitHub, por isso faltam aqui os avisos de segurança dele.
+      githubNoNumber: A lista pública do GitHub não tem este número. Um aviso que só existe no próprio projeto aparece quando você pesquisa o nome do projeto.
       kevActionDue: 'Prazo de ação do CISA KEV:'
       cvssMetrics: Métricas CVSS
       metricAttackVector: Vetor de ataque

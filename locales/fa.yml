@@ -1188,6 +1188,11 @@ tools:
       modified: ویرایش‌شده
       clickToCopy: برای کپی کلیک کنید
       references: مراجع
+      fromGithub: '{count} مورد از GitHub'
+      githubOneName: در GitHub جستجو نشد، چون به نام یک بسته یا یک پروژه نیاز دارد، مثلاً lodash.
+      githubLimit: سقف جستجوی GitHub پر شده است، بنابراین هشدارهای امنیتی آن اینجا نیست. بعداً دوباره امتحان کنید.
+      githubFailed: دسترسی به GitHub ممکن نشد، بنابراین هشدارهای امنیتی آن اینجا نیست.
+      githubNoNumber: فهرست عمومی GitHub این شماره را ندارد. هشداری که فقط در پروژه خودش آمده، با جستجوی نام پروژه پیدا می‌شود.
       kevActionDue: 'مهلت اقدام CISA KEV:'
       cvssMetrics: معیارهای CVSS
       metricAttackVector: بردار حمله

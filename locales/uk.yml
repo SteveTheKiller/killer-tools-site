@@ -1255,6 +1255,11 @@ tools:
       modified: Змінено
       clickToCopy: Натисніть, щоб скопіювати
       references: Посилання
+      fromGithub: '{count} з GitHub'
+      githubOneName: Пошук у GitHub не виконувався, бо для нього потрібна назва одного пакета або проєкту, наприклад lodash.
+      githubLimit: Ліміт пошуку GitHub вичерпано, тому його сповіщень про безпеку тут немає. Спробуйте пізніше.
+      githubFailed: Не вдалося зв'язатися з GitHub, тому його сповіщень про безпеку тут немає.
+      githubNoNumber: У загальнодоступному списку GitHub немає цього номера. Сповіщення, яке є лише у своєму проєкті, можна знайти за назвою проєкту.
       kevActionDue: 'Термін виконання за CISA KEV:'
       cvssMetrics: Метрики CVSS
       metricAttackVector: Вектор атаки

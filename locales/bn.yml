@@ -1188,6 +1188,11 @@ tools:
       modified: পরিবর্তিত
       clickToCopy: কপি করতে ক্লিক করুন
       references: তথ্যসূত্র
+      fromGithub: 'GitHub থেকে {count}টি'
+      githubOneName: GitHub-এ খোঁজা হয়নি, কারণ সেখানে একটিমাত্র প্যাকেজ বা প্রকল্পের নাম দরকার, যেমন lodash।
+      githubLimit: GitHub-এর অনুসন্ধানের সীমা শেষ, তাই তার নিরাপত্তা সতর্কতাগুলো এখানে নেই। পরে আবার চেষ্টা করুন।
+      githubFailed: GitHub-এর সঙ্গে সংযোগ করা যায়নি, তাই তার নিরাপত্তা সতর্কতাগুলো এখানে নেই।
+      githubNoNumber: GitHub-এর উন্মুক্ত তালিকায় এই নম্বর নেই। যে সতর্কতা শুধু নিজের প্রকল্পে আছে, তা প্রকল্পের নাম দিয়ে খুঁজলে পাওয়া যায়।
       kevActionDue: 'CISA KEV ব্যবস্থার সময়সীমা:'
       cvssMetrics: CVSS মেট্রিক্স
       metricAttackVector: আক্রমণ ভেক্টর

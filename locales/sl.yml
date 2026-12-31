@@ -1188,6 +1188,11 @@ tools:
       modified: Spremenjeno
       clickToCopy: Kliknite za kopiranje
       references: Viri
+      fromGithub: '{count} iz GitHuba'
+      githubOneName: GitHub ni bil preiskan, ker potrebuje ime enega paketa ali projekta, na primer lodash.
+      githubLimit: Omejitev iskanja na GitHubu je dosežena, zato tukaj manjkajo njegova varnostna obvestila. Poskusite pozneje.
+      githubFailed: GitHub ni dosegljiv, zato tukaj manjkajo njegova varnostna obvestila.
+      githubNoNumber: Javni seznam GitHuba nima te številke. Obvestilo, ki je samo v svojem projektu, se prikaže, ko iščete ime projekta.
       kevActionDue: "Rok za ukrepanje CISA KEV:"
       cvssMetrics: Merila CVSS
       metricAttackVector: Vektor napada

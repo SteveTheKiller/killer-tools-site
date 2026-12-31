@@ -1188,6 +1188,11 @@ tools:
       modified: Değiştirilme
       clickToCopy: Kopyalamak için tıklayın
       references: Referanslar
+      fromGithub: '{count} tanesi GitHub''dan'
+      githubOneName: GitHub'da arama yapılmadı, çünkü tek bir paketin veya projenin adı gerekiyor, örneğin lodash.
+      githubLimit: GitHub arama sınırı doldu, bu yüzden güvenlik bildirimleri burada eksik. Daha sonra tekrar deneyin.
+      githubFailed: GitHub'a ulaşılamadı, bu yüzden güvenlik bildirimleri burada eksik.
+      githubNoNumber: GitHub'ın herkese açık listesinde bu numara yok. Yalnızca kendi projesinde bulunan bir bildirim, projenin adıyla arandığında çıkar.
       kevActionDue: 'CISA KEV işlem son tarihi:'
       cvssMetrics: CVSS Metrikleri
       metricAttackVector: Saldırı Vektörü

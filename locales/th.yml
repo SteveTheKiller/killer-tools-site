@@ -1188,6 +1188,11 @@ tools:
       modified: แก้ไขเมื่อ
       clickToCopy: คลิกเพื่อคัดลอก
       references: แหล่งอ้างอิง
+      fromGithub: 'จาก GitHub {count} รายการ'
+      githubOneName: ไม่ได้ค้นหาใน GitHub เพราะต้องใช้ชื่อแพ็กเกจหรือโปรเจกต์เพียงชื่อเดียว เช่น lodash
+      githubLimit: ใช้โควตาการค้นหาของ GitHub หมดแล้ว จึงไม่มีประกาศด้านความปลอดภัยของ GitHub ที่นี่ โปรดลองอีกครั้งภายหลัง
+      githubFailed: ติดต่อ GitHub ไม่ได้ จึงไม่มีประกาศด้านความปลอดภัยของ GitHub ที่นี่
+      githubNoNumber: รายการสาธารณะของ GitHub ไม่มีหมายเลขนี้ ประกาศที่อยู่เฉพาะในโปรเจกต์ของตัวเองจะแสดงเมื่อค้นหาด้วยชื่อโปรเจกต์
       kevActionDue: "กำหนดดำเนินการตาม CISA KEV:"
       cvssMetrics: ตัวชี้วัด CVSS
       metricAttackVector: ช่องทางการโจมตี

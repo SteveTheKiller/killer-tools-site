@@ -1188,6 +1188,11 @@ tools:
       modified: Gewijzigd
       clickToCopy: Klik om te kopiëren
       references: Verwijzingen
+      fromGithub: '{count} van GitHub'
+      githubOneName: GitHub is niet doorzocht, omdat het de naam van één pakket of project nodig heeft, zoals lodash.
+      githubLimit: De zoeklimiet van GitHub is bereikt, dus de beveiligingsmeldingen van GitHub ontbreken hier. Probeer het later opnieuw.
+      githubFailed: GitHub is niet bereikbaar, dus de beveiligingsmeldingen van GitHub ontbreken hier.
+      githubNoNumber: De openbare lijst van GitHub heeft dit nummer niet. Een melding die alleen in het eigen project staat, verschijnt als u op de naam van het project zoekt.
       kevActionDue: "Uiterste datum voor actie volgens CISA KEV:"
       cvssMetrics: CVSS-metrieken
       metricAttackVector: Aanvalsvector

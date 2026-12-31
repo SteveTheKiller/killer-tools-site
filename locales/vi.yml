@@ -911,6 +911,11 @@ tools:
       modified: Ngày sửa đổi
       clickToCopy: Nhấp để sao chép
       references: Tài liệu tham khảo
+      fromGithub: '{count} từ GitHub'
+      githubOneName: Không tìm trên GitHub vì cần tên của một gói hoặc một dự án duy nhất, ví dụ lodash.
+      githubLimit: Đã hết giới hạn tìm kiếm của GitHub nên ở đây thiếu các cảnh báo bảo mật của GitHub. Hãy thử lại sau.
+      githubFailed: Không kết nối được với GitHub nên ở đây thiếu các cảnh báo bảo mật của GitHub.
+      githubNoNumber: Danh sách công khai của GitHub không có số này. Cảnh báo chỉ nằm trong dự án của nó sẽ hiện ra khi bạn tìm theo tên dự án.
       kevActionDue: 'Hạn xử lý theo CISA KEV:'
       cvssMetrics: Chỉ số CVSS
       metricAttackVector: Vector tấn công

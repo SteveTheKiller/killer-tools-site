@@ -1188,6 +1188,11 @@ tools:
       modified: Ändrad
       clickToCopy: Klicka för att kopiera
       references: Referenser
+      fromGithub: '{count} från GitHub'
+      githubOneName: GitHub genomsöktes inte, eftersom det behöver namnet på ett enda paket eller projekt, till exempel lodash.
+      githubLimit: GitHubs sökgräns är nådd, så säkerhetsmeddelandena därifrån saknas här. Försök igen senare.
+      githubFailed: GitHub kunde inte nås, så säkerhetsmeddelandena därifrån saknas här.
+      githubNoNumber: GitHubs offentliga lista har inte det här numret. Ett meddelande som bara finns i sitt eget projekt visas när du söker efter projektets namn.
       kevActionDue: 'Åtgärdsdatum enligt CISA KEV:'
       cvssMetrics: CVSS-mått
       metricAttackVector: Attackvektor

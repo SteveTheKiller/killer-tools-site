@@ -1189,6 +1189,11 @@ tools:
       modified: تاريخ التعديل
       clickToCopy: انقر للنسخ
       references: المراجع
+      fromGithub: '{count} من GitHub'
+      githubOneName: لم يتم البحث في GitHub لأنه يحتاج إلى اسم حزمة واحدة أو مشروع واحد، مثل lodash.
+      githubLimit: نفد حد البحث في GitHub، لذلك لا تظهر تنبيهاته الأمنية هنا. حاول مرة أخرى لاحقًا.
+      githubFailed: تعذر الوصول إلى GitHub، لذلك لا تظهر تنبيهاته الأمنية هنا.
+      githubNoNumber: لا تحتوي قائمة GitHub العامة على هذا الرقم. التنبيه الموجود في مشروعه فقط يظهر عند البحث باسم المشروع.
       kevActionDue: 'موعد إجراء CISA KEV:'
       cvssMetrics: مقاييس CVSS
       metricAttackVector: متجه الهجوم

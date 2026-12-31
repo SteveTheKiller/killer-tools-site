@@ -1,0 +1,57 @@
+{
+  "about": "What GitHub answered on 2026-12-30, cut down, and which advisories a search shows from it. killertools.net uses the same file.",
+  "cases": [
+    { "query": "killerpdf", "status": "answered", "advisories": ["GHSA-2vqv-q87c-324h", "GHSA-8grq-wm25-rvgq", "GHSA-gj98-c8jq-g2mm"] },
+    { "query": "SteveTheKiller/KillerPDF", "status": "answered", "advisories": ["GHSA-2vqv-q87c-324h", "GHSA-8grq-wm25-rvgq", "GHSA-gj98-c8jq-g2mm"] },
+    { "query": "lodash", "status": "answered", "advisories": ["GHSA-r5fr-rjxr-66jc", "GHSA-f23m-r3pf-42rh", "GHSA-xxjr-mmjv-4gpg", "GHSA-29mw-wpgm-hmr9"] },
+    { "query": "newtonsoft.json", "status": "answered", "advisories": ["GHSA-5crp-9r3c-p9vr"] },
+    { "query": "ghsa-846F-f764-76mx", "status": "answered", "advisories": ["GHSA-846f-f764-76mx"] },
+    { "query": "GHSA-2vqv-q87c-324h", "status": "answered", "advisories": [] },
+    { "query": "visual studio code", "status": "notAsked", "advisories": [] }
+  ],
+  "answers": {
+    "/advisories?affects=killerpdf&per_page=20": [],
+    "/advisories?affects=SteveTheKiller%2FKillerPDF&per_page=20": [],
+    "/advisories?affects=lodash&per_page=20": [
+      { "ghsa_id": "GHSA-r5fr-rjxr-66jc", "cve_id": "CVE-2026-4800", "html_url": "https://github.com/advisories/GHSA-r5fr-rjxr-66jc", "summary": "lodash vulnerable to Code Injection via `_.template` imports key names", "description": "The fix for CVE-2021-23337", "severity": "high", "source_code_location": "https://github.com/lodash/lodash", "published_at": "2026-04-01T23:51:12Z", "updated_at": "2026-04-01T23:51:13Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H", "score": 8.1 }, "cvss_v4": { "vector_string": null, "score": 0.0 } } },
+      { "ghsa_id": "GHSA-f23m-r3pf-42rh", "cve_id": "CVE-2026-2950", "html_url": "https://github.com/advisories/GHSA-f23m-r3pf-42rh", "summary": "lodash vulnerable to prototype pollution via array-path bypass in `_.unset`, `_.omit`, and `_.pullAt", "description": "The `_.unset`, `_.omit`, and `_.pullAt` functions", "severity": "medium", "source_code_location": "https://github.com/lodash/lodash", "published_at": "2026-04-01T23:50:27Z", "updated_at": "2026-11-03T15:37:13Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L", "score": 6.5 }, "cvss_v4": { "vector_string": null, "score": 0.0 } } },
+      { "ghsa_id": "GHSA-xxjr-mmjv-4gpg", "cve_id": "CVE-2025-13465", "html_url": "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg", "summary": "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions", "description": "", "severity": "medium", "source_code_location": "https://github.com/lodash/lodash", "published_at": "2026-01-21T23:01:22Z", "updated_at": "2026-11-04T03:08:57Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L", "score": 6.5 }, "cvss_v4": { "vector_string": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:H/SI:H/SA:H/E:P", "score": 6.9 } } },
+      { "ghsa_id": "GHSA-29mw-wpgm-hmr9", "cve_id": "CVE-2020-28500", "html_url": "https://github.com/advisories/GHSA-29mw-wpgm-hmr9", "summary": "Regular Expression Denial of Service (ReDoS) in lodash", "description": "", "severity": "medium", "source_code_location": "https://github.com/lodash/lodash", "published_at": "2022-01-06T20:30:46Z", "updated_at": "2025-09-29T20:19:46Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L", "score": 5.3 }, "cvss_v4": { "vector_string": null, "score": 0.0 } } },
+      { "ghsa_id": "GHSA-8p5q-j9m2-g8wr", "cve_id": "CVE-2021-41720", "html_url": "https://github.com/advisories/GHSA-8p5q-j9m2-g8wr", "summary": "Withdrawn: Arbitrary code execution in lodash", "description": "", "severity": "low", "source_code_location": "https://github.com/lodash/lodash", "published_at": "2021-12-03T20:37:32Z", "updated_at": "2023-02-01T05:06:10Z", "withdrawn_at": "2021-10-01T22:04:28Z", "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H", "score": 9.8 }, "cvss_v4": { "vector_string": null, "score": 0.0 } } }
+    ],
+    "/advisories?affects=newtonsoft.json&per_page=20": [
+      { "ghsa_id": "GHSA-8rfx-6mr3-5jh3", "cve_id": null, "html_url": "https://github.com/advisories/GHSA-8rfx-6mr3-5jh3", "summary": "Duplicate Advisory: Improper Handling of Exceptional Conditions in Newtonsoft.Json", "description": "", "severity": "high", "source_code_location": null, "published_at": "2024-01-03T18:30:51Z", "updated_at": "2024-09-06T21:37:40Z", "withdrawn_at": "2024-01-03T20:06:13Z", "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H", "score": 7.5 }, "cvss_v4": { "vector_string": null, "score": 0.0 } } },
+      { "ghsa_id": "GHSA-5crp-9r3c-p9vr", "cve_id": "CVE-2024-21907", "html_url": "https://github.com/advisories/GHSA-5crp-9r3c-p9vr", "summary": "Improper Handling of Exceptional Conditions in Newtonsoft.Json", "description": "", "severity": "high", "source_code_location": "https://github.com/JamesNK/Newtonsoft.Json", "published_at": "2022-06-22T15:08:47Z", "updated_at": "2024-01-03T20:06:37Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H", "score": 7.5 }, "cvss_v4": { "vector_string": null, "score": 0.0 } } }
+    ],
+    "/search/repositories?q=killerpdf+in:name": {
+      "items": [
+        { "name": "KillerPDF-Corpus", "full_name": "SteveTheKiller/KillerPDF-Corpus", "fork": false, "stargazers_count": 9 },
+        { "name": "KillerPDF", "full_name": "yunnet/KillerPDF", "fork": false, "stargazers_count": 0 },
+        { "name": "KillerPDF", "full_name": "SteveTheKiller/KillerPDF", "fork": false, "stargazers_count": 4820 }
+      ]
+    },
+    "/search/repositories?q=lodash+in:name": {
+      "items": [
+        { "name": "You-Dont-Need-Lodash-Underscore", "full_name": "you-dont-need/You-Dont-Need-Lodash-Underscore", "fork": false, "stargazers_count": 19088 },
+        { "name": "lodash", "full_name": "lodash/lodash", "fork": false, "stargazers_count": 61552 }
+      ]
+    },
+    "/search/repositories?q=newtonsoft.json+in:name": {
+      "items": [
+        { "name": "Newtonsoft.Json", "full_name": "JamesNK/Newtonsoft.Json", "fork": false, "stargazers_count": 11328 },
+        { "name": "Newtonsoft.Json", "full_name": "ayoung/Newtonsoft.Json", "fork": false, "stargazers_count": 55 }
+      ]
+    },
+    "/repos/SteveTheKiller/KillerPDF/security-advisories": [
+      { "ghsa_id": "GHSA-gj98-c8jq-g2mm", "cve_id": null, "html_url": "https://github.com/SteveTheKiller/KillerPDF/security/advisories/GHSA-gj98-c8jq-g2mm", "summary": "Deeply nested XML hangs KillerPDF and can crash it with a stack overflow", "description": "KillerPDF read XML without a limit", "severity": "medium", "state": "published", "published_at": "2026-12-30T06:29:23Z", "updated_at": "2026-12-30T06:29:23Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H", "score": 5.5 }, "cvss_v4": { "vector_string": null, "score": null } } },
+      { "ghsa_id": "GHSA-2vqv-q87c-324h", "cve_id": null, "html_url": "https://github.com/SteveTheKiller/KillerPDF/security/advisories/GHSA-2vqv-q87c-324h", "summary": "Predictable scan folder in /tmp lets another user read, change or redirect a scan on Linux", "description": "On Linux, KillerPDF 2.0.0 and 2.0.1 kept a scan in a folder", "severity": "medium", "state": "published", "published_at": "2026-12-30T06:29:23Z", "updated_at": "2026-12-30T06:29:23Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N", "score": 6.0 }, "cvss_v4": { "vector_string": null, "score": null } } },
+      { "ghsa_id": "GHSA-8grq-wm25-rvgq", "cve_id": null, "html_url": "https://github.com/SteveTheKiller/KillerPDF/security/advisories/GHSA-8grq-wm25-rvgq", "summary": "Unlocked copy of a protected PDF is readable by other users in /tmp on Linux", "description": "", "severity": "medium", "state": "published", "published_at": "2026-12-30T06:29:23Z", "updated_at": "2026-12-30T06:29:23Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:N/A:N", "score": 5.0 }, "cvss_v4": { "vector_string": null, "score": null } } }
+    ],
+    "/repos/lodash/lodash/security-advisories": [
+      { "ghsa_id": "GHSA-r5fr-rjxr-66jc", "cve_id": "CVE-2026-4800", "html_url": "https://github.com/lodash/lodash/security/advisories/GHSA-r5fr-rjxr-66jc", "summary": "lodash vulnerable to Code Injection via `_.template` imports key names", "description": "", "severity": "high", "state": "published", "published_at": "2026-03-31T19:03:35Z", "updated_at": "2026-10-15T06:01:02Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H", "score": 8.1 }, "cvss_v4": { "vector_string": null, "score": null } } },
+      { "ghsa_id": "GHSA-xxjr-mmjv-4gpg", "cve_id": "CVE-2025-13465", "html_url": "https://github.com/lodash/lodash/security/advisories/GHSA-xxjr-mmjv-4gpg", "summary": "Prototype Pollution Vulnerability in Lodash `_.unset` and `_.omit` functions", "description": "", "severity": "medium", "state": "published", "published_at": "2026-01-21T19:06:02Z", "updated_at": "2026-10-15T06:12:22Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L", "score": 6.5 }, "cvss_v4": { "vector_string": null, "score": null } } }
+    ],
+    "/repos/JamesNK/Newtonsoft.Json/security-advisories": [],
+    "/advisories/GHSA-846f-f764-76mx": { "ghsa_id": "GHSA-846f-f764-76mx", "cve_id": "CVE-2026-84008", "html_url": "https://github.com/advisories/GHSA-846f-f764-76mx", "summary": "Microsoft Security Advisory CVE-2026-84008 - .NET Denial of Service Vulnerability", "description": "Microsoft is releasing this security advisory", "severity": "high", "source_code_location": "https://github.com/dotnet/runtime", "published_at": "2026-10-13T20:03:30Z", "updated_at": "2026-10-19T19:17:43Z", "withdrawn_at": null, "cvss_severities": { "cvss_v3": { "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H", "score": 7.5 }, "cvss_v4": { "vector_string": null, "score": 0.0 } } }
+  }
+}

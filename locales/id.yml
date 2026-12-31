@@ -1188,6 +1188,11 @@ tools:
       modified: Diubah
       clickToCopy: Klik untuk menyalin
       references: Referensi
+      fromGithub: '{count} dari GitHub'
+      githubOneName: GitHub tidak dicari karena membutuhkan nama satu paket atau proyek, misalnya lodash.
+      githubLimit: Batas pencarian GitHub sudah habis, jadi peringatan keamanannya tidak ada di sini. Coba lagi nanti.
+      githubFailed: GitHub tidak dapat dihubungi, jadi peringatan keamanannya tidak ada di sini.
+      githubNoNumber: Daftar publik GitHub tidak memiliki nomor ini. Peringatan yang hanya ada di proyeknya sendiri muncul saat Anda mencari nama proyek itu.
       kevActionDue: 'Tenggat tindakan CISA KEV:'
       cvssMetrics: Metrik CVSS
       metricAttackVector: Vektor Serangan
