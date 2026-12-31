@@ -34,7 +34,7 @@ test('a copy button\'s tooltip says so at once when it has copied', async ({ pag
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   }
   await page.goto('/http-status-codes');
-  const copy = page.locator('.hsc-bar').nth(1);
+  const copy = page.locator('.lookup-code button').nth(1);
   await copy.hover();
   await expect(page.locator('.kt-tip')).toHaveText('Click to copy status code');
   await copy.click();

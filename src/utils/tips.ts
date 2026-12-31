@@ -83,7 +83,8 @@ export function showTips() {
       show(tipOf(event.target));
     }
   });
-  document.addEventListener('focusout', () => show(null));
+  // The search field loses the focus when a copy button is clicked, and that button's tooltip stays
+  document.addEventListener('focusout', event => tipOf(event.target) === owner && show(null));
   document.addEventListener('keydown', event => event.key === 'Escape' && show(null));
   document.addEventListener('scroll', () => show(null), { capture: true, passive: true });
 }
