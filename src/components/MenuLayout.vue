@@ -11,22 +11,30 @@ const siderPosition = computed(() => (isSmallScreen.value ? 'absolute' : 'static
 // (0 when the sider is collapsed or overlaid on a small screen)
 const footerLeft = computed(() => (isMenuCollapsed.value || isSmallScreen.value ? '0px' : `${px(260)}px`));
 
-// KillerUI ShadowScrollViewer: an edge cue shows only while more content lies
-// past that edge (ScrollEdgeVisibilityConverter, 0.5px threshold).
+// The page fades out at an edge of the pane while more of it lies past that edge. The fade comes and goes over its own
+// height, so nothing jumps when the page starts to move.
+const FADE = 16;
 const contentEl = ref<{ $el: HTMLElement } | null>(null);
-const cueTop = ref(false);
-const cueBottom = ref(false);
 let scroller: HTMLElement | null = null;
 let resizeObs: ResizeObserver | null = null;
 let mutationObs: MutationObserver | null = null;
-function updateCues() {
-  if (!scroller) {
+function updateFades() {
+  const pane = contentEl.value?.$el;
+  if (!scroller || !pane) {
     return;
   }
-  const offset = scroller.scrollTop;
-  const extent = scroller.scrollHeight - scroller.clientHeight;
-  cueTop.value = offset > 0.5;
-  cueBottom.value = extent - offset > 0.5;
+  const above = scroller.scrollTop;
+  const below = scroller.scrollHeight - scroller.clientHeight - above;
+  const values = {
+    '--fade-top': above > 0.5 ? Math.min(above / FADE, 1).toFixed(2) : '0',
+    '--fade-foot': below > 0.5 ? Math.min(below / FADE, 1).toFixed(2) : '0',
+    '--fade-bar': `${scroller.offsetWidth - scroller.clientWidth}px`,
+  };
+  for (const [name, value] of Object.entries(values)) {
+    if (pane.style.getPropertyValue(name) !== value) {
+      pane.style.setProperty(name, value);
+    }
+  }
 }
 function watchChildren() {
   if (!scroller || !resizeObs) {
@@ -37,21 +45,21 @@ function watchChildren() {
   for (const child of Array.from(scroller.children)) {
     resizeObs.observe(child);
   }
-  updateCues();
+  updateFades();
 }
 onMounted(() => {
   scroller = contentEl.value?.$el.querySelector<HTMLElement>(':scope > .n-layout-scroll-container') ?? null;
   if (!scroller) {
     return;
   }
-  scroller.addEventListener('scroll', updateCues, { passive: true });
-  resizeObs = new ResizeObserver(updateCues);
+  scroller.addEventListener('scroll', updateFades, { passive: true });
+  resizeObs = new ResizeObserver(updateFades);
   mutationObs = new MutationObserver(watchChildren);
   mutationObs.observe(scroller, { childList: true, subtree: true });
   watchChildren();
 });
 onBeforeUnmount(() => {
-  scroller?.removeEventListener('scroll', updateCues);
+  scroller?.removeEventListener('scroll', updateFades);
   resizeObs?.disconnect();
   mutationObs?.disconnect();
 });
@@ -81,8 +89,6 @@ onBeforeUnmount(() => {
         </div>
         <n-layout ref="contentEl" class="content" :class="{ 'has-titlebar': $slots.titlebar, 'no-sider': isMenuCollapsed || isSmallScreen }">
           <slot name="content" />
-          <div v-show="cueTop" class="scroll-cue scroll-cue-top" aria-hidden="true" />
-          <div v-show="cueBottom" class="scroll-cue scroll-cue-bottom" aria-hidden="true" />
           <transition name="fade">
             <div v-if="isSmallScreen && !isMenuCollapsed" class="overlay" @click="isMenuCollapsed = true" />
           </transition>
@@ -137,6 +143,8 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   background-color: #00000080;
+  /* Over the fades */
+  z-index: 6;
   cursor: pointer;
   transition: opacity 0.3s ease;
 }
@@ -157,6 +165,8 @@ onBeforeUnmount(() => {
     /* KillerUI card spacing: 8px from the pane edge, 8px between cards */
     padding: 8px;
     scrollbar-gutter: stable;
+    /* What is scrolled to never stops inside a fade */
+    scroll-padding-block: 16px;
 
     @media (max-width: 640px) {
       padding: 12px 6px;
@@ -233,25 +243,33 @@ onBeforeUnmount(() => {
   box-shadow: 0 0 18px 3px rgba(0, 0, 0, 0.55);
 }
 
-/* KillerUI scroll cues (ScrollTopCue 24px, ScrollBottomCue 28px): pinned to
-   the pane edges over the scrolling content, never hit-testable. */
-.scroll-cue {
+/* The page fades into the pane at its top and foot. The pane's own paper, grain and ink lie over the page there and
+   get clearer inward, which looks the same as a mask on the page. A mask would make Chrome draw all of the page's text
+   gray and scroll it more slowly. Each covers the whole pane and is cut to its strip, so the grain is in one piece with
+   the pane's. The scroll bar stays free. */
+.content::before,
+.content::after {
+  --fade-size: 16PX;
+  content: '';
   position: absolute;
-  left: 0;
-  right: 0;
-  pointer-events: none;
   z-index: 5;
+  inset: 0;
+  background: inherit;
+  pointer-events: none;
 }
-.scroll-cue-top {
-  top: 0;
-  height: 24px;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.22) 35%, rgba(0, 0, 0, 0) 100%);
+.content::before {
+  clip-path: inset(0 var(--fade-bar, 0px) calc(100% - var(--fade-size)) 0);
+  mask-image: linear-gradient(to bottom, #000, transparent var(--fade-size));
+  opacity: var(--fade-top, 0);
 }
-.scroll-cue-bottom {
-  bottom: 0;
-  height: 28px;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.22) 65%, rgba(0, 0, 0, 0.5) 100%);
+.content::after {
+  clip-path: inset(calc(100% - var(--fade-size)) var(--fade-bar, 0px) 0 0);
+  mask-image: linear-gradient(to top, #000, transparent var(--fade-size));
+  opacity: var(--fade-foot, 0);
 }
+/* The scroll bar is on the left */
+:global(html[dir='rtl'] .n-layout.content::before) { clip-path: inset(0 0 calc(100% - var(--fade-size)) var(--fade-bar, 0px)); }
+:global(html[dir='rtl'] .n-layout.content::after) { clip-path: inset(calc(100% - var(--fade-size)) 0 0 var(--fade-bar, 0px)); }
 
 html:not(.dark) .content {
   box-shadow: 0 0 16px 1px rgba(0, 0, 0, 0.26);

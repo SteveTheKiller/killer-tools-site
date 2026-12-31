@@ -55,9 +55,8 @@ function digitColor(n: number) {
       <div class="ch-grid">
         <!-- Header row -->
         <div class="ch-cell ch-header-blank" />
-        <div v-for="g in groups" :key="g.key" class="ch-cell ch-col-header">
-          {{ g.label }}
-          <span class="ch-short">({{ g.short }})</span>
+        <div v-for="g in groups" :key="g.key" class="ch-cell ch-col-header kt-head">
+          <span>{{ g.label }} ({{ g.short }})</span>
         </div>
 
         <!-- Permission rows -->
@@ -121,6 +120,8 @@ function digitColor(n: number) {
 .ch-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
+  /* Or the card's slants would cut into the headings */
+  padding: 4px 6px 0;
   border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.1);
 }
 
@@ -138,22 +139,13 @@ function digitColor(n: number) {
 }
 
 .ch-header-blank {
-  background: rgba(255, 255, 255, 0.01);
+  padding: 0;
+  border: 0;
 }
 
 .ch-col-header {
-  flex-direction: column;
-  gap: 2px;
-  font-size: 0.75rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  color: rgba(255, 255, 255, 0.5);
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.02);
-}
-
-.ch-short {
-  font-size: 0.6rem;
-  color: rgba(var(--kt-accent-rgb), 0.5);
+  padding-inline: 8px;
+  text-align: center;
 }
 
 .ch-row-label {
@@ -287,11 +279,6 @@ html:not(.dark) .ch-grid {
 html:not(.dark) .ch-cell {
   border-right-color: rgba(var(--kt-accent-rgb), 0.10);
   border-bottom-color: rgba(var(--kt-accent-rgb), 0.10);
-}
-
-html:not(.dark) .ch-col-header {
-  color: rgba(0, 0, 0, 0.55);
-  background: rgba(0, 0, 0, 0.03);
 }
 
 html:not(.dark) .ch-scope-name { color: rgba(0, 0, 0, 0.55); }

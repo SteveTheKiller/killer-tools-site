@@ -877,6 +877,90 @@ html .kt-cut-tag.kt-cut-tag.kt-cut-tag {
 html .kt-tag.kt-tag.kt-tag:nth-child(2n),
 html .kt-cut-tag.kt-cut-tag.kt-cut-tag:nth-child(2n) { clip-path: polygon(2PX 0, 100% 1.5PX, calc(100% - 1PX) 100%, 0 calc(100% - 1PX)); }
 
+/* ── The headings of a table's columns ───────────────────────────────────────
+   One piece of paper for each column, a step lighter than what it lies on, with the
+   raised edges and a small shadow, the same as the apps' (HeadFace in KillerUI's
+   Controls/CutFace.cs). There is no strip behind them and no line below. Nothing
+   happens on a click, so they have the paper's grain and stay where they are. The
+   class goes on the cell, with its words in a span:
+   <th class="kt-head"><span>Name</span></th> */
+html[data-kt-theme] .kt-head.kt-head {
+  /* How far each corner stands in from the piece's box: x and y, clockwise from the top left */
+  --x1: 0PX; --y1: 1PX; --x2: 2PX; --y2: 0PX; --x3: 0PX; --y3: 0PX; --x4: 2PX; --y4: 1PX;
+  --head-cut: polygon(var(--x1) var(--y1), calc(100% - var(--x2)) var(--y2), calc(100% - var(--x3)) calc(100% - var(--y3)), var(--x4) calc(100% - var(--y4)));
+  --head-face: color-mix(in srgb, #fff 16%, var(--cut-under));
+  --head-shadow: rgba(0, 0, 0, 0.32);
+  /* What is free around the piece in its cell */
+  --head-room: 3PX 2PX 4PX;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: 32PX;
+  padding-block: 3PX 4PX;
+  background: none;
+  border: 0;
+  font-family: var(--kt-font-ui);
+  font-size: 0.75rem;
+  font-weight: normal;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-transform: none;
+  vertical-align: middle;
+  color: rgba(255, 255, 255, 0.92);
+}
+/* A cell of a table takes this as its smallest height */
+th.kt-head { height: 32PX; }
+html[data-kt-theme] .kt-head.kt-head:nth-child(3n + 2) { --x1: 2PX; --y1: 0PX; --x2: 0PX; --y2: 1PX; --x3: 1PX; --y3: 1PX; --x4: 0PX; --y4: 0PX; }
+html[data-kt-theme] .kt-head.kt-head:nth-child(3n) { --x1: 1PX; --y1: 1PX; --x2: 0PX; --y2: 0PX; --x3: 2PX; --y3: 0PX; --x4: 0PX; --y4: 1PX; }
+html[data-kt-theme='light'] .kt-head.kt-head {
+  --head-face: color-mix(in srgb, #fff 87%, var(--kt-bg));
+  --head-shadow: rgba(0, 0, 0, 0.16);
+  color: #24231C;
+}
+.kt-head::before,
+.kt-head::after,
+.kt-head > span::before,
+.kt-head > span::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  inset: var(--head-room);
+  pointer-events: none;
+}
+/* The whole piece in the dark edge's color, and on it the light edge along the top and the left. A button's strips
+   (--kt-edges) would show as hooks on slants this flat. */
+.kt-head::before {
+  z-index: -3;
+  clip-path: var(--head-cut);
+  background: linear-gradient(var(--kt-edge-dark), var(--kt-edge-dark)), var(--head-face);
+}
+.kt-head > span::after {
+  clip-path: polygon(
+    var(--x1) var(--y1), calc(100% - var(--x2)) var(--y2), calc(100% - var(--x2) - 1PX) calc(var(--y2) + 1PX),
+    calc(var(--x1) + 1PX) calc(var(--y1) + 1PX), calc(var(--x4) + 1PX) calc(100% - var(--y4) - 1PX), var(--x4) calc(100% - var(--y4))
+  );
+  background: linear-gradient(var(--kt-edge-light), var(--kt-edge-light)), var(--head-face);
+}
+.kt-head::after {
+  z-index: -1;
+  margin: 1PX;
+  clip-path: var(--head-cut);
+  background: var(--head-face) var(--kt-grain-img, none) 0 0 / 256PX 256PX;
+}
+/* The shadow. A clipped piece can't have one, so it belongs to a box just inside it. */
+.kt-head > span::before {
+  z-index: -4;
+  margin: 1PX;
+  box-shadow: 0 1PX 1.5PX 1PX var(--head-shadow);
+}
+@media (forced-colors: active) {
+  .kt-head::before,
+  .kt-head::after,
+  .kt-head > span::before,
+  .kt-head > span::after { content: none; }
+  html[data-kt-theme] .kt-head.kt-head { border-bottom: 1PX solid CanvasText; }
+}
+
 /* ── Cards cut from paper ────────────────────────────────────────────────────
    One solid card for the whole site: kt-card, or kt-terminal where its words are a
    terminal's. It has no outline, no shadow and no state of its own. With

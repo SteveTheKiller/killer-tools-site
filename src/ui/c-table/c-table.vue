@@ -43,10 +43,10 @@ const headers = computed(() => {
 <template>
   <div class="relative overflow-x-auto" style="border-radius: var(--kt-corner)">
     <table class="w-full border-collapse text-left text-sm text-gray-500 dark:text-gray-400" role="table" :aria-label="description">
-      <thead v-if="!hideHeaders" class="bg-#ffffff text-gray-700 uppercase dark:bg-#333333 dark:text-gray-400" border-b="1px #efeff5 solid dark:transparent">
+      <thead v-if="!hideHeaders">
         <tr>
-          <th v-for="header in headers" :key="header.key" scope="col" class="px-6 py-3 text-xs">
-            {{ header.label }}
+          <th v-for="header in headers" :key="header.key" scope="col" class="kt-head px-6">
+            <span>{{ header.label }}</span>
           </th>
         </tr>
       </thead>

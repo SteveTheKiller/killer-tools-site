@@ -343,8 +343,12 @@ function formatShutter(seconds: number): string {
         <table class="ee-table">
           <thead>
             <tr>
-              <th>{{ t('tools.exposure-equivalence.ui.aperture') }}</th>
-              <th>{{ t('tools.exposure-equivalence.ui.shutterSpeed') }}</th>
+              <th class="kt-head">
+                <span>{{ t('tools.exposure-equivalence.ui.aperture') }}</span>
+              </th>
+              <th class="kt-head">
+                <span>{{ t('tools.exposure-equivalence.ui.shutterSpeed') }}</span>
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -559,7 +563,11 @@ function formatShutter(seconds: number): string {
 .ee-num::-webkit-outer-spin-button { -webkit-appearance: none; }
 
 /* Results table */
-.ee-table-wrap { overflow-x: auto; }
+/* Room at the sides, or the card's slants would cut into the headings */
+.ee-table-wrap {
+  overflow-x: auto;
+  padding-inline: 6px;
+}
 
 .ee-table {
   width: 100%;
@@ -568,16 +576,9 @@ function formatShutter(seconds: number): string {
   font-size: 0.85rem;
 }
 
-.ee-table thead tr { border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.2); }
-
 .ee-table th {
-  padding: 8px 16px;
-  text-align: left;
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.3);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  padding: 0 16px;
+  text-align: start;
 }
 
 .ee-table td {
@@ -642,7 +643,6 @@ html:not(.dark) .ee-dial-item.dial-active .ee-dial-label { color: var(--kt-accen
 html:not(.dark) .ee-dial-item:not(.dial-active):hover .ee-dial-label { color: rgba(0,0,0,0.6); }
 html:not(.dark) .ee-dial-item:not(.dial-active):hover .ee-dial-tick { background: rgba(0,0,0,0.35); }
 html:not(.dark) .ee-num { color: rgba(0,0,0,0.8); }
-html:not(.dark) .ee-table th { color: rgba(0,0,0,0.35); }
 html:not(.dark) .ee-table td { border-bottom-color: rgba(0,0,0,0.05); }
 html:not(.dark) .ee-td-ap { color: rgba(0,0,0,0.45); }
 html:not(.dark) .ee-td-ss { color: rgba(0,0,0,0.8); }
