@@ -813,17 +813,19 @@ a[href*="twitter.com"],
   position: relative;
 }
 
-/* First category header (Killer Apps): a little air below the logo block.
-   Was -12px, tucked up under the wordmark's trailing space; with the Killer
-   Apps section leading the list it needs to breathe instead. This rule is
-   !important and wins over anything in CollapsibleToolMenu - change the gap
-   HERE, nowhere else. */
+/* The room below the logo, and above every other category. A category is closer to its
+   own tools than to what comes before it. These rules are !important and win over
+   anything in CollapsibleToolMenu - change the gaps HERE, nowhere else. */
 .sider-content > div:first-of-type > div:first-child {
-  margin-top: -1px !important;
+  margin-top: 5PX !important;
 }
-/* Remaining category headers keep their normal separation. */
 .sider-content > div:not(:first-of-type) > div:first-child {
-  margin-top: 10px !important;
+  margin-top: 14PX !important;
+}
+@media (min-width: 766px) {
+  .sider-content > div:not(:first-of-type) > div:first-child {
+    margin-top: 13PX !important;
+  }
 }
 
 .logo-click-target {

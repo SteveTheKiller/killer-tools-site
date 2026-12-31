@@ -74,6 +74,34 @@ test('rows one below the other each have another cut', async ({ page }) => {
   }
 });
 
+test('there is room below the logo and above every category, more than between a category and its own tools', async ({ page }) => {
+  for (const width of [1280, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/about');
+    await page.locator('h1').first().waitFor();
+    if (width < 766) {
+      await page.locator('.menu-button').click();
+    }
+    await expect(page.locator('#kt-sider .cat-header').first()).toBeVisible();
+    await page.waitForTimeout(500);
+    const { rooms, own } = await page.evaluate(() => {
+      const box = (element: Element) => element.getBoundingClientRect();
+      const blocks = [...document.querySelectorAll('#kt-sider .cat-block')];
+      const heads = blocks.map(block => box(block.querySelector('.cat-header')!));
+      const ends = [box(document.querySelector('.sider-logo')!).bottom, ...blocks.map(block => box(block).bottom)];
+      const tools = blocks.map((block, i) => {
+        const tool = block.querySelector('.n-menu-item');
+        return tool && box(tool).height ? box(tool).top - heads[i].bottom : 0;
+      }).filter(Boolean);
+      return { rooms: heads.map((head, i) => Math.round((head.top - ends[i]) * 100) / 100), own: tools };
+    });
+    const above = width < 766 ? 14 : 13;
+    expect(rooms, `${width}`).toEqual([5, ...rooms.slice(1).map(() => above)]);
+    // Windows and Network are open
+    expect(own.map(Math.round), `${width}`).toEqual([2, 2]);
+  }
+});
+
 // GitHub Pages opens every tool's page with a slash at the end of its address
 test('a page whose address ends with a slash has its row marked and its title in the page\'s language', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('locale', 'de'));

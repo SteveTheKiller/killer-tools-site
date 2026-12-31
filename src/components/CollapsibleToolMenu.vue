@@ -162,6 +162,8 @@ function onMenuSelect() {
   margin-inline-start: 12px;
   font-family: var(--kt-font-section);
   font-size: 19px;
+  /* A whole number, or every category would lie between two pixels */
+  line-height: 30PX;
   text-transform: uppercase;
   letter-spacing: 0.8px;
   color: var(--kt-accent);
