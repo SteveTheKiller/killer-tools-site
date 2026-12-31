@@ -255,7 +255,7 @@ html .erg-tab[class] {
   padding: 3px 9px;
   background: #a4a4a4;
   color: #111;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-family: var(--kt-font-data);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.03em;

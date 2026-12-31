@@ -243,6 +243,11 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   margin-inline-start: 20PX;
 }
 
+/* On a phone a tool with this class has the link button at its results */
+@media (max-width: 765px) {
+  .tool-header-compact:has(+ .tool-content .has-own-share) ::v-deep(.share-link) { display: none; }
+}
+
 .tool-header-link {
   font-size: 0.8rem;
   opacity: 1;

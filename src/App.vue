@@ -239,6 +239,23 @@ html.dark body {
   --kt-font-menu: var(--kt-font-killer);         /* sidebar menu items, tabs and card buttons */
   --kt-font-code: var(--kt-font-killer);         /* large ids: error hex, ports, event ids, NDR codes, acronyms */
   --kt-font-ui: var(--kt-font-killer);           /* small chrome such as the titlebar KillerMCP button */
+  --kt-font-data: 'Cascadia Code', 'Fira Code', Consolas, monospace;   /* values, dropdowns, cards */
+  --kt-font-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;   /* whole sentences */
+}
+
+/* A phone has none of those faces and would show its own ones in between. There everything that isn't code is in Killer
+   Sans, and so is what has Naive UI's face, which is v-sans. */
+@media (max-width: 765px), (hover: none) and (pointer: coarse) {
+  @font-face {
+    font-family: 'v-sans';
+    src: url('/brand/KillerSans-Regular.ttf') format('truetype');
+    font-display: swap;
+    size-adjust: 110%;
+  }
+  :root {
+    --kt-font-data: var(--kt-font-killer);
+    --kt-font-text: var(--kt-font-killer);
+  }
 }
 
 /* Arabic, Hebrew, Persian, Urdu, Hindi and Thai, as on the landing pages. The brand

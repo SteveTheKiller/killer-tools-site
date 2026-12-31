@@ -246,7 +246,8 @@ defineExpose({
     flex-direction: row;
     align-items: center;
     color: transparent;
-    padding: 0 4px 0 12px;
+    padding-block: 0;
+    padding-inline: 12px 4px;
 
     .multiline& {
       resize: vertical;

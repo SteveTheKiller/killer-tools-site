@@ -313,7 +313,7 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
   width: 100%;
   padding: 7px 10px 7px 12px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-family: var(--kt-font-data);
   font-size: 0.86rem;
   line-height: 1.4;
   text-align: start;
@@ -365,7 +365,7 @@ onBeforeUnmount(() => {
   width: max-content;
   overflow-y: auto;
   overscroll-behavior: contain;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-family: var(--kt-font-data);
   font-size: 0.82rem;
 }
 
