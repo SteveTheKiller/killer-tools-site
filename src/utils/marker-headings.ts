@@ -49,41 +49,34 @@ function fill(mark: Marked, tab: HTMLElement) {
   const { width, height } = tab.getBoundingClientRect();
   const corners = cornersOf(getComputedStyle(tab, '::after').clipPath, width, height);
   if (corners.length !== 4 || width < 28) {
-    return;
+    return '';
   }
   const [a, b, c, d] = corners.map(([x, y], i) => [x + (i % 3 ? -FREE : FREE), y + (i < 2 ? FREE : -FREE)]);
   const [wide, high] = [width - 2 * FREE, height - 2 * FREE];
-  paint(mark, width, height, strokePath(wide, high, mark.key, undefined, 0, 0, 16, (x, y) => [0, 1].map((n) => {
+  return pictureOf(mark, width, height, strokePath(wide, high, mark.key, undefined, 0, 0, 16, (x, y) => [0, 1].map((n) => {
     const top = a[n] + (b[n] - a[n]) * x / wide;
     const foot = d[n] + (c[n] - d[n]) * x / wide;
     return top + (foot - top) * y / high;
   })));
 }
 
-/** Shows the stroke as the picture of the heading's layer, which has this size. */
-function paint(mark: Marked, width: number, height: number, path: string) {
-  const { element } = mark;
+/** The stroke as the picture of the heading's layer, which has this size. */
+function pictureOf({ element }: Marked, width: number, height: number, path: string) {
   const ink = getComputedStyle(element).getPropertyValue('--marker-ink').trim();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><path fill="${ink}" d="${path}"/></svg>`;
-  if (svg !== mark.drawn) {
-    mark.drawn = svg;
-    element.style.setProperty('--marker-stroke', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
-    // The letters are only dark once there is a stroke behind them
-    element.setAttribute('data-marker', '');
-  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><path fill="${ink}" d="${path}"/></svg>`;
 }
 
-function draw(mark: Marked) {
+/** The picture for a heading as it is now, or nothing when there is none to draw. */
+function measure(mark: Marked) {
   const { element, key } = mark;
   const tab = element.closest<HTMLElement>('.kt-tab');
   if (tab) {
-    fill(mark, tab);
-    return;
+    return fill(mark, tab);
   }
   const box = element.getBoundingClientRect();
   const lines = linesOf(element, box);
   if (!lines.length) {
-    return;
+    return '';
   }
   const room = headingRoom(Number.parseFloat(getComputedStyle(element).fontSize));
   const { left, right, edge } = room;
@@ -96,7 +89,30 @@ function draw(mark: Marked) {
     const bottom = below ? Math.min(line.bottom + edge, (line.bottom + below.top) / 2 - 0.5) : line.bottom + edge;
     return strokePath(line.right - line.left + left + right, bottom - top, i ? `${key} line ${i}` : key, room, line.left, top + edge);
   });
-  paint(mark, box.width + left + right, box.height + 2 * edge, paths.join(''));
+  return pictureOf(mark, box.width + left + right, box.height + 2 * edge, paths.join(''));
+}
+
+// Some lookup tools have hundreds of headings, and all their strokes at once took seconds. So those further than a screen away wait here until somebody scrolls near.
+const far = new Set<Marked>();
+
+/** Measures all of them before it changes the first. One after the other, the browser would lay out the whole page again for each. */
+function draw(marks: Marked[]) {
+  const near = marks.filter((mark) => {
+    const { top, bottom } = mark.element.getBoundingClientRect();
+    const isNear = bottom > -window.innerHeight && top < 2 * window.innerHeight;
+    far[isNear ? 'delete' : 'add'](mark);
+    return isNear;
+  });
+  const pictures = near.map(measure);
+  near.forEach((mark, i) => {
+    const svg = pictures[i];
+    if (svg && svg !== mark.drawn) {
+      mark.drawn = svg;
+      mark.element.style.setProperty('--marker-stroke', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+      // The letters are only dark once there is a stroke behind them
+      mark.element.setAttribute('data-marker', '');
+    }
+  });
 }
 
 function find() {
@@ -115,9 +131,15 @@ function find() {
     marked.push(mark);
     if (!before.delete(element)) {
       sizes?.observe(element);
+      // A card that grows or shrinks moves the headings below it
+      const card = element.closest('.kt-card');
+      if (card) {
+        sizes?.observe(card);
+      }
     }
   }
-  marked.forEach(draw);
+  far.clear();
+  draw(marked);
   for (const { element } of before.values()) {
     sizes?.unobserve(element);
     element.style.removeProperty('--marker-stroke');
@@ -139,9 +161,15 @@ function concernsHeadings({ target, addedNodes, removedNodes }: MutationRecord) 
 
 /** Starts drawing, and draws again when the page, the theme, the language or a heading's size changes. */
 export function drawMarkerHeadings() {
-  sizes = new ResizeObserver(seen => marked.filter(mark => seen.some(entry => entry.target === mark.element)).forEach(draw));
+  sizes = new ResizeObserver((seen) => {
+    const changed = new Set(seen.map(({ target }) => target));
+    draw(marked.filter(mark => far.has(mark) || changed.has(mark.element)));
+  });
   new MutationObserver(later).observe(document.documentElement, { attributes: true, attributeFilter: ['data-kt-theme', 'data-kt-accent', 'lang', 'dir'] });
   new MutationObserver(changes => changes.some(concernsHeadings) && later()).observe(document.body, { childList: true, subtree: true, characterData: true });
   document.fonts.addEventListener('loadingdone', later);
+  const catchUp = () => far.size && draw([...far]);
+  document.addEventListener('scroll', catchUp, { capture: true, passive: true });
+  window.addEventListener('resize', catchUp);
   find();
 }

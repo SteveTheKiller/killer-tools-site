@@ -11,7 +11,7 @@ async function open(page: Page, path: string) {
   await page.waitForTimeout(500);
 }
 
-/** Every heading in view on a stroke, and what is wrong with it. */
+/** Every heading on a stroke, and what is wrong with it. */
 function problems(page: Page) {
   return page.evaluate(() => {
     const found: string[] = [];
@@ -28,7 +28,8 @@ function problems(page: Page) {
       const words = range.getBoundingClientRect();
       const size = Number.parseFloat(style.fontSize);
       const stroke = { left: words.left - 7 * size / 13, right: words.right + 8 * size / 13, top: words.top - 3, bottom: words.bottom + 3 };
-      if (!getComputedStyle(heading, '::before').backgroundImage.startsWith('url("data:image/svg')) {
+      // The ones further than a screen away get theirs when somebody scrolls near
+      if (words.bottom > -innerHeight && words.top < 2 * innerHeight && !getComputedStyle(heading, '::before').backgroundImage.startsWith('url("data:image/svg')) {
         found.push(`${name}: no stroke`);
       }
       if (/KtAccent/.test(style.fontFamily)) {
@@ -45,7 +46,7 @@ function problems(page: Page) {
         }
       }
       // It stays clear of the icon, the arrow or the badge beside it
-      for (const other of heading.parentElement!.parentElement!.querySelectorAll('svg, img, .tc-new, [class*="-badge"]')) {
+      for (const other of heading.parentElement!.parentElement!.querySelectorAll('svg, img, .tc-new, .kt-cut-tag, [class*="-badge"]')) {
         const box = other.getBoundingClientRect();
         if (!heading.contains(other) && box.width && box.left < stroke.right - 0.5 && box.right > stroke.left + 0.5 && box.top < stroke.bottom - 3 && box.bottom > stroke.top + 3) {
           found.push(`${name}: over ${other.tagName} ${other.getAttribute('class')} by ${Math.min(stroke.right - box.left, box.right - stroke.left).toFixed(1)}`);
@@ -66,6 +67,12 @@ for (const [lang, width] of [['en', 1280], ['de', 1280], ['ar', 1280], ['th', 12
       const { count, found } = await problems(page);
       expect(found, path).toEqual([]);
       expect(count, path).toBeGreaterThan(0);
+      await page.evaluate(async () => {
+        document.querySelectorAll('.n-layout-scroll-container').forEach(one => (one.scrollTop = one.scrollHeight));
+        window.scrollTo(0, document.body.scrollHeight);
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
+      expect((await problems(page)).found, `${path}, at its end`).toEqual([]);
     }
   });
 }
