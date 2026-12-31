@@ -27,7 +27,10 @@ const link = searchLink(withoutSlash(route.path), { q: String(route.meta.searchE
 }
 html:not(.dark) .search-tip { color: rgba(0, 0, 0, 0.7); }
 
+/* It goes to the next row in one piece. Broken in the middle, its two parts would be in the wrong order in Arabic. */
 .search-tip a {
+  display: inline-block;
+  max-width: 100%;
   color: inherit;
   text-decoration: underline;
   text-underline-offset: 2px;

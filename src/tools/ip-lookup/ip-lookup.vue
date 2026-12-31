@@ -124,33 +124,32 @@ const notes = computed(() => {
 </script>
 
 <template>
-  <div class="ip-wrap">
-    <form class="ip-form" @submit.prevent="lookUp">
-      <input
-        v-model="address"
-        class="ip-input kt-field"
-        type="text"
-        autocapitalize="none"
-        autocomplete="off"
-        spellcheck="false"
+  <div style="flex: 1 1 900px; max-width: 1400px; margin-top: 0;">
+    <form mb-2 flex flex-wrap gap-3 @submit.prevent="lookUp">
+      <c-input-text
+        v-model:value="address"
         placeholder="8.8.8.8"
+        style="flex: 1 1 300px; min-width: 0;"
+        raw-text
+        autofocus
+        test-id="ip-address"
+        role="group"
         :aria-label="label('address')"
-        :aria-invalid="error === 'invalid'"
-        data-test-id="ip-address"
-      >
-      <button type="submit" class="ip-button kt-cut kt-cut-main" :disabled="loading || !address.trim()">
+      />
+      <button type="submit" class="kt-search-btn kt-cut kt-cut-main" :disabled="loading || !address.trim()">
+        <kt-icon v-if="!loading" name="search" />
         {{ label('lookUp') }}
       </button>
-      <button type="button" class="ip-button kt-cut kt-cut-gray" :disabled="loading" data-test-id="ip-own" @click="showOwn">
+      <button type="button" class="kt-search-btn kt-cut kt-cut-gray" :disabled="loading" data-test-id="ip-own" @click="showOwn">
         {{ label('showOwn') }}
       </button>
     </form>
     <SearchTip />
 
-    <div v-if="loading" class="ip-note" role="status">
+    <div v-if="loading" class="ip-busy" role="status">
       {{ label('busy') }}
     </div>
-    <div v-if="error" class="ip-note" role="alert">
+    <div v-if="error" class="kt-alert kt-alert-error" role="alert">
       <ErrorText>{{ label(error) }}</ErrorText>
     </div>
 
@@ -171,44 +170,9 @@ const notes = computed(() => {
 </template>
 
 <style scoped>
-.ip-wrap {
-  flex: 1 1 480px;
-  max-width: 720px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
-.ip-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.ip-input {
-  flex: 1 1 220px;
-  min-width: 0;
-  box-sizing: border-box;
-  height: 34px;
-  padding: 0 10px;
-  font: inherit;
-  font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.ip-input::placeholder {
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.ip-button {
-  height: 34px;
-  min-width: 110px;
-  padding: 0 13px;
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
+/* Not as wide as the page, or most of it would be empty */
 .ip-card {
+  max-width: 720px;
   padding: 8px 0 6px;
 }
 
@@ -230,17 +194,23 @@ const notes = computed(() => {
   margin: 0;
   min-width: 0;
   overflow-wrap: anywhere;
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   color: var(--kt-accent);
 }
 
-.ip-note {
-  padding: 4px 12px;
+.ip-note,
+.ip-busy {
   font-size: 0.82rem;
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.78);
 }
 
+.ip-note {
+  padding: 4px 12px;
+}
+
 html:not(.dark) .ip-rows dt,
+html:not(.dark) .ip-busy,
 html:not(.dark) .ip-note {
   color: rgba(0, 0, 0, 0.65);
 }

@@ -77,8 +77,8 @@ async function copyVendor() {
 .kt-row:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 
 .mac-tool {
-  flex: 1 1 700px;
-  max-width: 1200px;
+  flex: 1 1 900px;
+  max-width: 1400px;
 }
 
 .mac-row {
