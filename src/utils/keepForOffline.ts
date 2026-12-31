@@ -14,7 +14,8 @@ export function keepForOffline() {
     .filter(({ origin, pathname }) => origin === window.location.origin && /^\/(?:assets|brand)\/.+\.(?:js|css|ttf|woff2|png|svg|webp)$/.test(pathname));
 
   for (const url of new Set(files.map(String))) {
-    fetch(url).catch(() => {});
+    // An answer nobody reads stays open in Chrome
+    fetch(url).then(answer => answer.blob()).catch(() => {});
   }
 }
 
