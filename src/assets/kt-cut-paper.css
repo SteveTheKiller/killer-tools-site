@@ -394,11 +394,13 @@ html[data-kt-theme] .kt-cut.kt-cut.kt-cut:focus-visible::after {
    Five shapes that go around by position. The corners are written for a piece of
    28 by 27, and all of them lie inside it. A list shows them with a number of columns
    that isn't a multiple of five, so a piece never has its neighbor's shape. */
-.kt-quad-1 { --quad: polygon(0 0, 100% 5.6%, 96.4% 100%, 3.6% 96.3%); }
-.kt-quad-2 { --quad: polygon(3.6% 7.4%, 96.4% 0, 100% 96.3%, 0 100%); }
-.kt-quad-3 { --quad: polygon(7.1% 0, 100% 3.7%, 94.6% 100%, 0 94.4%); }
-.kt-quad-4 { --quad: polygon(0 3.7%, 94.6% 0, 100% 100%, 5.4% 95.4%); }
-.kt-quad-5 { --quad: polygon(3.6% 3.7%, 100% 0, 95.4% 94.4%, 0 100%); }
+.kt-quad-1 { --q1x: 0%; --q1y: 0%; --q2x: 100%; --q2y: 5.6%; --q3x: 96.4%; --q3y: 100%; --q4x: 3.6%; --q4y: 96.3%; }
+.kt-quad-2 { --q1x: 3.6%; --q1y: 7.4%; --q2x: 96.4%; --q2y: 0%; --q3x: 100%; --q3y: 96.3%; --q4x: 0%; --q4y: 100%; }
+.kt-quad-3 { --q1x: 7.1%; --q1y: 0%; --q2x: 100%; --q2y: 3.7%; --q3x: 94.6%; --q3y: 100%; --q4x: 0%; --q4y: 94.4%; }
+.kt-quad-4 { --q1x: 0%; --q1y: 3.7%; --q2x: 94.6%; --q2y: 0%; --q3x: 100%; --q3y: 100%; --q4x: 5.4%; --q4y: 95.4%; }
+.kt-quad-5 { --q1x: 3.6%; --q1y: 3.7%; --q2x: 100%; --q2y: 0%; --q3x: 95.4%; --q3y: 94.4%; --q4x: 0%; --q4y: 100%; }
+.kt-quad,
+.kt-cut-quad { --quad: polygon(var(--q1x) var(--q1y), var(--q2x) var(--q2y), var(--q3x) var(--q3y), var(--q4x) var(--q4y)); }
 
 .kt-quad-button {
   flex: none;
@@ -412,6 +414,9 @@ html[data-kt-theme] .kt-cut.kt-cut.kt-cut:focus-visible::after {
   cursor: pointer;
 }
 .kt-quad-button:focus-visible { outline: 2PX solid var(--kt-accent); }
+/* In a list it is clear of the frame that a picked piece has, its own or its neighbor's */
+.kt-quad-button[aria-pressed='true']:focus-visible { outline-offset: 1PX; }
+.kt-quad-button[aria-pressed='false']:focus-visible { outline-offset: -1PX; }
 
 /* The size of the top bar's pieces */
 :root { --quad-w: 28PX; --quad-h: 27PX; }
@@ -419,58 +424,59 @@ html[data-kt-theme] .kt-cut.kt-cut.kt-cut:focus-visible::after {
   :root { --quad-w: 31PX; --quad-h: 29PX; }
 }
 
-/* The piece is its edge, and what it shows lies inside with the same shape */
+/* What the piece shows fills it, and its two edges lie on top: the same light and dark as a button's */
 .kt-quad {
-  --quad-line: 1.5PX;
   display: block;
   flex: none;
   position: relative;
   width: var(--quad-w);
   height: var(--quad-h);
-  background: color-mix(in srgb, #fff 45%, var(--kt-chrome));
-  clip-path: var(--quad);
   translate: 0 0;
   transition: translate 130ms ease-out;
 }
-html:not(.dark) .kt-quad { background: color-mix(in srgb, #000 45%, var(--kt-chrome)); }
-.kt-quad::before,
 .kt-quad-art {
   position: absolute;
-  inset: var(--quad-line);
+  inset: 0;
+  overflow: hidden;
+  line-height: 0;
+  background: var(--quad-fill, none);
   clip-path: var(--quad);
 }
-.kt-quad::before {
-  content: '';
-  background: var(--quad-fill, none);
-}
-.kt-quad-art { overflow: hidden; line-height: 0; }
 .kt-quad-art svg { display: block; width: 100%; height: 100%; }
 /* A theme's accent, in the middle of its pane color */
-.kt-quad-theme::after {
+.kt-quad-theme > .kt-quad-art::after {
   content: '';
   position: absolute;
   inset: 27%;
   clip-path: var(--quad);
   background: var(--sw-accent);
 }
-html[data-kt-theme] :is([aria-pressed='true'] > .kt-quad, .kt-quad[data-picked]) {
-  --quad-line: 2PX;
-  background: var(--kt-accent);
-}
-/* The picked accent has its edge's color, so there is a gap between the two */
-[aria-pressed='true'] > .kt-quad-accent::before { background: var(--kt-modal); }
-[aria-pressed='true'] > .kt-quad-accent::after {
+/* A ring is the piece's four corners, then the same four further in */
+.kt-quad::after,
+html[data-kt-theme] :is([aria-pressed='true'] > .kt-quad, .kt-quad[data-picked])::before {
+  --ring: 1PX;
   content: '';
   position: absolute;
-  inset: 4PX;
-  clip-path: var(--quad);
-  background: var(--quad-fill);
+  inset: 0;
+  clip-path: polygon(evenodd,
+    var(--q1x) var(--q1y), var(--q2x) var(--q2y), var(--q3x) var(--q3y), var(--q4x) var(--q4y), var(--q1x) var(--q1y),
+    calc(var(--q1x) + var(--ring)) calc(var(--q1y) + var(--ring)), calc(var(--q2x) - var(--ring)) calc(var(--q2y) + var(--ring)),
+    calc(var(--q3x) - var(--ring)) calc(var(--q3y) - var(--ring)), calc(var(--q4x) + var(--ring)) calc(var(--q4y) - var(--ring)),
+    calc(var(--q1x) + var(--ring)) calc(var(--q1y) + var(--ring)));
+  /* From corner to corner. A button's strips would show as hooks on a piece this small. */
+  background: linear-gradient(to bottom right, var(--kt-edge-light) 50%, var(--kt-edge-dark) 50%);
+}
+/* The picked one has a frame around it in the accent. The gap tells the two apart when they have the same color. */
+html[data-kt-theme] :is([aria-pressed='true'] > .kt-quad, .kt-quad[data-picked])::before {
+  --ring: 2PX;
+  inset: -3.5PX;
+  background: var(--kt-accent);
 }
 @media (hover: hover) {
-  .kt-quad-button:hover > .kt-quad { translate: 0 -1PX; background: color-mix(in srgb, #fff 80%, var(--kt-chrome)); }
-  html:not(.dark) .kt-quad-button:hover > .kt-quad { background: color-mix(in srgb, #000 75%, var(--kt-chrome)); }
+  :is(.kt-quad-button, .n-dropdown-option):hover .kt-quad { translate: 0 -1PX; }
 }
-.kt-quad-button:active > .kt-quad { translate: 0 0; }
+:is(.kt-quad-button, .n-dropdown-option):active .kt-quad { translate: 0 0; }
+:is(.kt-quad-button, .n-dropdown-option):active .kt-quad::after { content: none; }
 
 /* A gray button with an icon in the same shapes. It stands beside pieces with an edge, so its face is a step clearer. */
 .kt-cut-quad {

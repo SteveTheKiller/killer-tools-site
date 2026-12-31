@@ -184,7 +184,7 @@ function startDrag(e: PointerEvent) {
       :aria-expanded="popupOpen"
       @click="togglePopup"
     >
-      <span class="kt-quad kt-quad-1" :style="{ '--quad-fill': accentColor(effectiveAccent) }" />
+      <span class="kt-quad kt-quad-1" :style="{ '--quad-fill': accentColor(effectiveAccent) }"><span class="kt-quad-art" /></span>
     </button>
 
     <button
@@ -195,7 +195,7 @@ function startDrag(e: PointerEvent) {
       :aria-expanded="swatchesOpen"
       @click="toggleSwatches"
     >
-      <span class="kt-quad kt-quad-theme kt-quad-2" :style="currentTheme ? swatchStyle(currentTheme) : undefined" />
+      <span class="kt-quad kt-quad-theme kt-quad-2" :style="currentTheme ? swatchStyle(currentTheme) : undefined"><span class="kt-quad-art" /></span>
     </button>
 
     <div class="tgrp" :class="{ 'tgrp-open': swatchesOpen }" role="group" :aria-label="t('components.themeDots.theme')">
@@ -209,7 +209,7 @@ function startDrag(e: PointerEvent) {
         :aria-pressed="styleStore.ktTheme === theme.key"
         @click="selectTheme(theme.key)"
       >
-        <span class="kt-quad kt-quad-theme" :class="`kt-quad-${i % 5 + 1}`" :style="swatchStyle(theme)" />
+        <span class="kt-quad kt-quad-theme" :class="`kt-quad-${i % 5 + 1}`" :style="swatchStyle(theme)"><span class="kt-quad-art" /></span>
       </button>
       <!-- Film Grain: its own row under the swatches, behind a faded rule (apps' theme menu) -->
       <div class="tgrp-sep" aria-hidden="true" />
@@ -252,7 +252,7 @@ function startDrag(e: PointerEvent) {
             :aria-pressed="effectiveAccent === name"
             @click="styleStore.setAccent(name)"
           >
-            <span class="kt-quad kt-quad-accent" :class="`kt-quad-${i % 5 + 1}`" :style="{ '--quad-fill': accentColor(name) }" />
+            <span class="kt-quad" :class="`kt-quad-${i % 5 + 1}`" :style="{ '--quad-fill': accentColor(name) }"><span class="kt-quad-art" /></span>
           </button>
           <button class="acc-popup-close kt-cut kt-cut-bare kt-cut-icon kt-cut-close" :aria-label="t('components.themeDots.closeAccentPicker')" @click="popupOpen = false">
             <CloseMark />

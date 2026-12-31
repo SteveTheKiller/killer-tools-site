@@ -63,12 +63,37 @@ for (const [width, lang] of [[1280, 'en'], [1280, 'ar'], [600, 'de'], [375, 'en'
   });
 }
 
-test('a piece keeps its shape under the pointer and when it is picked, and the picked one has the accent as its edge', async ({ page }) => {
+test('a piece has a button\'s light and dark edge and no frame until it is picked, rises under the pointer and is flat while pressed', async ({ page }) => {
+  await page.goto('/speed-test');
+  await page.locator('.tool-title-compact').waitFor();
+  const look = (selector: string) => page.locator(selector).first().evaluate((one) => {
+    const edges = getComputedStyle(one, '::after');
+    return { frame: getComputedStyle(one).backgroundColor, edges: edges.content === 'none' ? '' : edges.backgroundImage, up: getComputedStyle(one).translate };
+  });
+  const [light, dark] = ['rgba(255, 255, 255, 0.38)', 'rgba(0, 0, 0, 0.55)'];
+
+  for (const trigger of ['.acc-trigger', '.sm-theme-trigger', '.locale-selector']) {
+    const rest = await look(`${trigger} .kt-quad`);
+    expect(rest.frame, trigger).toBe('rgba(0, 0, 0, 0)');
+    expect(rest.edges, trigger).toContain(light);
+    expect(rest.edges, trigger).toContain(dark);
+    await page.locator(trigger).hover();
+    await expect.poll(async () => (await look(`${trigger} .kt-quad`)).up).toBe('0px -1px');
+    await page.mouse.down();
+    await expect.poll(async () => (await look(`${trigger} .kt-quad`)).up).not.toBe('0px -1px');
+    expect((await look(`${trigger} .kt-quad`)).edges, trigger).toBe('');
+    // Let go somewhere else, so nothing opens
+    await page.mouse.move(5, 600);
+    await page.mouse.up();
+  }
+});
+
+test('a piece keeps its shape under the pointer and when it is picked, and the picked one has a frame in the accent', async ({ page }) => {
   await page.goto('/speed-test');
   await page.locator('.tool-title-compact').waitFor();
   const edge = (selector: string) => page.locator(selector).first().evaluate((one) => {
     const accent = Object.assign(document.body.appendChild(document.createElement('i')), { style: 'color: var(--kt-accent)' });
-    const same = getComputedStyle(one).backgroundColor === getComputedStyle(accent).color;
+    const same = getComputedStyle(one, '::before').backgroundColor === getComputedStyle(accent).color;
     accent.remove();
     return same;
   });
