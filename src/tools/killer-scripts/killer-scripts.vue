@@ -76,17 +76,44 @@ function downloadScript(script: { name: string, download_url: string }) {
   window.open(script.download_url, '_blank', 'noopener');
 }
 
-// The copy button steps down per card so the header never overflows: "⧉ Copy Command",
-// then "⧉ Copy", then the bare icon. Each card measures its own header, so a long acronym
+// The strokes behind the names are in each script's main console color, as on thekiller.net (its assets/js/software.js
+// and data/software.yaml). A script that isn't here has the theme's color.
+const INKS: Record<string, string> = {
+  AMORT: '#2ec9c9',
+  BEAM: '#2a8a8a',
+  BERET: '#e8485a',
+  DEBLOAT: '#a83240',
+  DEFEND: '#2ec9c9',
+  DEPOT: '#a83240',
+  FACTS: '#3fbf6f',
+  MACE: '#e8485a',
+  ODD: '#c56ce0',
+  ORCA: '#2ec9c9',
+  PEEK: '#4f7fe8',
+  PRINT: '#1f8a4c',
+  PRUNE: '#1f8a4c',
+  SHADE: '#2ec9c9',
+  STARE: '#c56ce0',
+  TICK: '#1f8a4c',
+  URT: '#3fbf6f',
+  VITALS: '#3fbf6f',
+  WURSA: '#e8485a',
+};
+
+// The copy button steps down per card so the header never overflows: icon and "Copy Command",
+// then icon and "Copy", then the bare icon. Each card measures its own header, so a long acronym
 // (DEBLOAT) drops a step before a short one (OPP) does.
 const gridEl = ref<HTMLElement | null>(null);
 const PHASES = ['full', 'short', 'icon'];
+/** What the stroke of a name needs beside it, and the gap to the buttons. */
+const STROKE_ENDS = 26;
 
 function fitBars() {
   gridEl.value?.querySelectorAll<HTMLElement>('.ks-bar').forEach((bar) => {
+    const [name, actions] = bar.children as unknown as HTMLElement[];
     for (const phase of PHASES) {
       bar.dataset.phase = phase;
-      if (bar.scrollWidth <= bar.clientWidth) {
+      if (name.offsetWidth + STROKE_ENDS + actions.offsetWidth <= bar.clientWidth) {
         break;
       }
     }
@@ -124,7 +151,7 @@ onBeforeUnmount(() => fitObserver?.disconnect());
       <Teleport to="#tool-header-extra">
         <div class="ks-info kt-card px-3 py-2 text-xs">
           <span class="ks-info-cmd font-semibold">{{ t('tools.killer-scripts.ui.copyCommand') }}</span> {{ t('tools.killer-scripts.ui.infoCopySuffix') }}
-          {{ t('tools.killer-scripts.ui.infoDownloadPrefix') }} <span class="ks-info-dl font-semibold">↓</span> {{ t('tools.killer-scripts.ui.infoDownloadMiddle') }} <code>.ps1</code> {{ t('tools.killer-scripts.ui.infoDownloadSuffix') }}
+          {{ t('tools.killer-scripts.ui.infoDownloadPrefix') }} <kt-icon name="download" class="ks-info-dl" /> {{ t('tools.killer-scripts.ui.infoDownloadMiddle') }} <code>.ps1</code> {{ t('tools.killer-scripts.ui.infoDownloadSuffix') }}
           {{ t('tools.killer-scripts.ui.license') }}
         </div>
       </Teleport>
@@ -139,7 +166,9 @@ onBeforeUnmount(() => fitObserver?.disconnect());
           class="kt-terminal ks-card"
         >
           <div class="kt-terminal-bar ks-bar">
-            <span class="ks-acronym">{{ acronym(script.name) }}</span>
+            <h2 class="ks-acronym kt-heading" :style="{ '--marker-ink': INKS[acronym(script.name)] }">
+              {{ acronym(script.name) }}
+            </h2>
             <div class="ks-actions">
               <button
                 class="ks-btn-copy kt-cut kt-cut-gray"
@@ -148,16 +177,18 @@ onBeforeUnmount(() => fitObserver?.disconnect());
                 :aria-label="copied === script.name ? t('tools.killer-scripts.ui.copied') : t('tools.killer-scripts.ui.copyCommand')"
                 @click.stop="copyCommand(script)"
               >
-                <span class="ks-lbl ks-lbl-idle"><span class="ks-ico">⧉</span><span class="ks-t-full"> {{ t('tools.killer-scripts.ui.copyCommand') }}</span><span class="ks-t-short"> {{ t('tools.killer-scripts.ui.copy') }}</span></span>
-                <span class="ks-lbl ks-lbl-done">✓<span class="ks-t-full"> {{ t('tools.killer-scripts.ui.copied') }}</span></span>
+                <span class="ks-lbl ks-lbl-idle"><kt-icon name="copy" /><span class="ks-t-full">{{ t('tools.killer-scripts.ui.copyCommand') }}</span><span class="ks-t-short">{{ t('tools.killer-scripts.ui.copy') }}</span></span>
+                <span class="ks-lbl ks-lbl-done"><kt-icon name="check" /><span class="ks-t-full">{{ t('tools.killer-scripts.ui.copied') }}</span></span>
               </button>
-              <button
-                class="ks-btn-dl kt-cut kt-cut-bare kt-cut-icon"
-                :aria-label="t('tools.camera-recorder.ui.download')"
-                @click.stop="downloadScript(script)"
-              >
-                ↓
-              </button>
+              <c-tooltip :tooltip="t('tools.camera-recorder.ui.download')">
+                <button
+                  class="ks-btn-dl kt-cut kt-cut-gray"
+                  :aria-label="t('tools.camera-recorder.ui.download')"
+                  @click.stop="downloadScript(script)"
+                >
+                  <kt-icon name="download" />
+                </button>
+              </c-tooltip>
             </div>
           </div>
 
@@ -184,14 +215,12 @@ onBeforeUnmount(() => fitObserver?.disconnect());
 }
 
 .ks-info-cmd { color: var(--kt-accent); }
-.ks-info-dl  { color: rgba(255, 255, 255, 0.5); }
+/* As high as the line of small text it stands in */
+.ks-info-dl { margin-block: calc((1lh - 20PX) / 2); vertical-align: top; }
 
 html:not(.dark) .ks-info {
   color: rgba(0, 0, 0, 0.7);
 }
-
-html:not(.dark) .ks-info-cmd { color: var(--kt-accent); }
-html:not(.dark) .ks-info-dl  { color: rgba(0, 0, 0, 0.55); }
 
 .ks-card {
   display: flex;
@@ -202,24 +231,19 @@ html:not(.dark) .ks-info-dl  { color: rgba(0, 0, 0, 0.55); }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 16px 16px 0 !important;
+  /* A margin, so that fitBars() measures the room itself */
+  margin: 16px 16px 0;
+  padding: 0 !important;
 }
 
-/* Card title: heading font in the theme heading color, matching the tool cards */
+/* The name, with room for its stroke at both sides */
 .ks-acronym {
-  line-height: 0.8;
-  position: relative;
-  top: 1.5px;
-  font-size: 1.7rem;
+  margin: 0 14px 0 4px;
+  line-height: 1.1;
+  font-size: 1.5rem;
   font-weight: normal;
-  color: var(--kt-heading, var(--kt-accent));
   letter-spacing: 0.5px;
   font-family: var(--kt-font-card-title);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-html:not(.dark) .ks-acronym {
-  text-shadow: none;
 }
 
 .ks-body {
@@ -231,8 +255,7 @@ html:not(.dark) .ks-acronym {
 }
 
 .ks-name {
-  font-size: 0.88rem;
-  font-weight: 600;
+  font-size: 0.95rem;
   /* Card long names follow --kt-heading where the theme defines one
      (Malaise: peach #ffb199, agreed 2026-08-21); page titles stay on the accent */
   color: var(--kt-heading, var(--kt-accent));
@@ -241,8 +264,8 @@ html:not(.dark) .ks-acronym {
 }
 
 .ks-desc {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.75);
   line-height: 1.5;
 }
 
@@ -253,38 +276,36 @@ html:not(.dark) .ks-acronym {
   flex-shrink: 0;
 }
 
-.ks-btn-copy {
+.ks-btn-copy,
+.ks-btn-dl {
   display: inline-grid;
-  justify-items: center;
-  /* Killer Sans caps ride high in the line box: 2px more on top than below
-     centers the label on the button without changing its height */
-  padding: 7px 9px 5px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  place-items: center;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 0.95rem;
   font-family: var(--kt-font-menu);
+}
+
+.ks-btn-dl { width: 40px; padding: 0; }
+
+/* Large enough for a finger */
+@media (max-width: 765px) {
+  .ks-btn-copy, .ks-btn-dl { height: 42px; }
+  .ks-btn-dl { width: 44px; }
 }
 
 /* Both labels share one grid cell, so the button is always as wide as the
    widest label and never resizes when it swaps to "Copied!" */
-.ks-btn-copy .ks-lbl { grid-area: 1 / 1; }
-/* The copy glyph comes from a fallback font that sits higher than the text */
-.ks-btn-copy .ks-ico { position: relative; top: 2px; }
+.ks-btn-copy .ks-lbl { grid-area: 1 / 1; display: flex; align-items: center; gap: 7px; }
 .ks-btn-copy .ks-lbl-done { visibility: hidden; }
 
 /* Label phases, picked per card by fitBars() */
-.ks-t-full, .ks-t-short { margin-left: 4px; }
 .ks-t-short { display: none; }
 .ks-bar[data-phase='short'] .ks-t-full,
 .ks-bar[data-phase='icon'] .ks-t-full { display: none; }
 .ks-bar[data-phase='short'] .ks-t-short { display: inline; }
 /* Icon only: same box as the download button beside it */
-.ks-bar[data-phase='icon'] .ks-btn-copy { padding: 6px 11px; }
+.ks-bar[data-phase='icon'] .ks-btn-copy { width: 40px; padding: 0; }
 .ks-btn-copy.is-copied .ks-lbl-idle { visibility: hidden; }
 .ks-btn-copy.is-copied .ks-lbl-done { visibility: visible; }
-
-.ks-btn-dl {
-  padding: 6px 11px;
-  font-size: 0.75rem;
-  font-family: var(--kt-font-menu);
-}
 </style>

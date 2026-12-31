@@ -39,7 +39,9 @@ function openRepo(mod: KillerModule) {
       >
         <div class="kt-terminal-bar km-bar">
           <div class="km-heading">
-            <span class="km-title">{{ mod.name }}</span>
+            <h2 class="km-title kt-heading">
+              {{ mod.name }}
+            </h2>
             <span v-if="mod.expansion" class="km-expansion">{{ mod.expansion }}</span>
           </div>
           <div class="km-actions">
@@ -48,8 +50,8 @@ function openRepo(mod: KillerModule) {
               :class="{ 'is-copied': copied === mod.name }"
               @click.stop="copyInstall(mod)"
             >
-              <span class="km-lbl km-lbl-idle"><span class="km-ico">⧉</span> {{ t('tools.killer-modules.ui.copyInstall') }}</span>
-              <span class="km-lbl km-lbl-done">✓ {{ t('tools.killer-modules.ui.copied') }}</span>
+              <span class="km-lbl km-lbl-idle"><kt-icon name="copy" />{{ t('tools.killer-modules.ui.copyInstall') }}</span>
+              <span class="km-lbl km-lbl-done"><kt-icon name="check" />{{ t('tools.killer-modules.ui.copied') }}</span>
             </button>
             <button
               class="km-btn-repo kt-cut kt-cut-gray"
@@ -66,7 +68,7 @@ function openRepo(mod: KillerModule) {
           </div>
 
           <div class="km-fns">
-            <span class="km-label">{{ t('tools.killer-modules.ui.commands') }}</span>
+            <span class="km-over">{{ t('tools.killer-modules.ui.commands') }}</span>
             <div class="km-fns-list">
               <code v-for="fn in mod.functions" :key="fn.cmd" class="km-fn kt-cut-tag">
                 {{ fn.cmd }}<template v-if="fn.alias"><span class="km-fn-alias">({{ fn.alias }})</span></template>
@@ -75,7 +77,7 @@ function openRepo(mod: KillerModule) {
           </div>
 
           <div class="km-req">
-            <span class="km-label">{{ t('tools.killer-modules.ui.requires') }}</span>
+            <span class="km-over">{{ t('tools.killer-modules.ui.requires') }}</span>
             <span class="km-req-text">{{ modText(mod, 'requirements') }}</span>
           </div>
         </div>
@@ -96,47 +98,37 @@ function openRepo(mod: KillerModule) {
 
 .km-bar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
   padding: 16px 16px 0 !important;
 }
 
-/* Card title: heading font in the theme heading color (matches Killer Scripts) */
+/* The name, with room for its stroke at both sides */
 .km-title {
-  line-height: 0.8;
-  position: relative;
-  top: 1.5px;
-  font-size: 1.7rem;
+  width: fit-content;
+  margin: 0 14px 0 4px;
+  line-height: 1.1;
+  font-size: 1.5rem;
   font-weight: normal;
-  color: var(--kt-heading, var(--kt-accent));
   letter-spacing: 0.5px;
   font-family: var(--kt-font-card-title);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-html:not(.dark) .km-title {
-  text-shadow: none;
 }
 
 .km-heading {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 8px;
   min-width: 0;
 }
 
-/* PIVOT etc. - the acronym expansion under the module name */
+/* What the module's name stands for */
 .km-expansion {
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-weight: 600;
-  color: rgba(var(--kt-accent-rgb), 0.8);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--kt-accent);
   font-family: var(--kt-font-killer);
 }
-
-html:not(.dark) .km-expansion { color: rgba(var(--kt-accent-rgb), 0.95); }
 
 .km-body {
   padding: 16px;
@@ -147,20 +139,20 @@ html:not(.dark) .km-expansion { color: rgba(var(--kt-accent-rgb), 0.95); }
 }
 
 .km-desc {
-  font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
   line-height: 1.55;
 }
 
 html:not(.dark) .km-desc { color: rgba(0, 0, 0, 0.68); }
 
-.km-label {
+.km-over {
   display: block;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.06em;
   font-weight: 700;
-  color: rgba(var(--kt-accent-rgb), 0.85);
+  color: var(--kt-accent);
   margin-bottom: 6px;
 }
 
@@ -172,8 +164,8 @@ html:not(.dark) .km-desc { color: rgba(0, 0, 0, 0.68); }
 
 .km-fn {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.72rem;
-  padding: 3px 7px;
+  font-size: 0.8rem;
+  padding: 3px 8px;
   background: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.82);
   white-space: nowrap;
@@ -191,12 +183,12 @@ html:not(.dark) .km-fn {
 }
 
 .km-req-text {
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.75);
   line-height: 1.5;
 }
 
-html:not(.dark) .km-req-text { color: rgba(0, 0, 0, 0.55); }
+html:not(.dark) .km-req-text { color: rgba(0, 0, 0, 0.68); }
 
 .km-install {
   display: flex;
@@ -211,7 +203,7 @@ html:not(.dark) .km-req-text { color: rgba(0, 0, 0, 0.55); }
   white-space: pre-wrap;
   word-break: break-word;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   line-height: 1.5;
   padding: 8px 10px;
   color: rgba(255, 255, 255, 0.85);
@@ -228,27 +220,26 @@ html:not(.dark) .km-cmd {
   flex-shrink: 0;
 }
 
-.km-btn-copy {
-  padding: 6px 11px !important;
+.km-btn-copy,
+.km-btn-repo {
   display: inline-grid;
-  justify-items: center;
-  font-size: 0.75rem;
-  font-weight: 600;
+  place-items: center;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 0.95rem;
   font-family: var(--kt-font-menu);
+}
+
+/* Large enough for a finger, and in a row of their own where the name needs the room */
+@media (max-width: 765px) {
+  .km-bar { flex-wrap: wrap; row-gap: 14px; }
+  .km-btn-copy, .km-btn-repo { height: 42px; }
 }
 
 /* Both labels share one grid cell, so the button is always as wide as the
    widest label and never resizes when it swaps to "Copied!" */
-.km-btn-copy .km-lbl { grid-area: 1 / 1; }
-.km-btn-copy .km-ico { position: relative; top: 2px; }
+.km-btn-copy .km-lbl { grid-area: 1 / 1; display: flex; align-items: center; gap: 7px; }
 .km-btn-copy .km-lbl-done { visibility: hidden; }
 .km-btn-copy.is-copied .km-lbl-idle { visibility: hidden; }
 .km-btn-copy.is-copied .km-lbl-done { visibility: visible; }
-
-.km-btn-repo {
-  flex-shrink: 0;
-  padding: 6px 11px;
-  font-size: 0.75rem;
-  font-family: var(--kt-font-menu);
-}
 </style>
