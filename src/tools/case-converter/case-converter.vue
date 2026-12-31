@@ -37,19 +37,21 @@ async function copyValue(label: string, value: string) {
         {{ t('tools.case-converter.ui.output') }}
       </div>
 
-      <div
-        v-for="{ label, value } in formats"
-        :key="label"
-        class="case-row"
-        @click="copyValue(label, value)"
-      >
-        <span class="case-prompt">&gt;_</span>
-        <span class="case-label">{{ label }}</span>
-        <code class="case-value">{{ value }}</code>
-        <span class="case-copy">
-          <kt-icon v-if="copiedLabel === label" name="check" />
-          <kt-icon v-else name="copy" />
-        </span>
+      <div class="kt-rows">
+        <div
+          v-for="{ label, value } in formats"
+          :key="label"
+          class="case-row"
+          @click="copyValue(label, value)"
+        >
+          <span class="case-prompt">&gt;_</span>
+          <span class="case-label">{{ label }}</span>
+          <code class="case-value">{{ value }}</code>
+          <span class="case-copy">
+            <kt-icon v-if="copiedLabel === label" name="check" />
+            <kt-icon v-else name="copy" />
+          </span>
+        </div>
       </div>
     </div>
   </div>
@@ -58,7 +60,8 @@ async function copyValue(label: string, value: string) {
 <style scoped>
 .case-tool {
   flex: 1 1 700px;
-  max-width: 1200px;
+  /* The field above the list is as wide as a field can be */
+  max-width: 860PX;
   container-type: inline-size;
 }
 
@@ -68,13 +71,11 @@ async function copyValue(label: string, value: string) {
   align-items: center;
   gap: 10px;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
   background: transparent !important;
 }
 
-.case-row:last-child { border-bottom: none; }
 .case-row:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 
 .case-prompt {

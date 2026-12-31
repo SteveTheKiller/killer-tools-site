@@ -154,19 +154,21 @@ const formatOptions = computed(() => formats.map((fmt, i) => ({ label: formatLab
         </span>
       </div>
       <!-- Output rows -->
-      <div
-        v-for="{ name, fromDate } in formats"
-        :key="name"
-        class="dt-row"
-        @click="copyValue(name, formatDateUsingFormatter(fromDate, normalizedDate))"
-      >
-        <span class="dt-prompt">&gt;_</span>
-        <span class="dt-label">{{ formatLabel(name) }}</span>
-        <code class="dt-value">{{ formatDateUsingFormatter(fromDate, normalizedDate) }}</code>
-        <span class="dt-copy">
-          <kt-icon v-if="copiedLabel === name" name="check" />
-          <kt-icon v-else-if="formatDateUsingFormatter(fromDate, normalizedDate)" name="copy" />
-        </span>
+      <div class="kt-rows">
+        <div
+          v-for="{ name, fromDate } in formats"
+          :key="name"
+          class="dt-row"
+          @click="copyValue(name, formatDateUsingFormatter(fromDate, normalizedDate))"
+        >
+          <span class="dt-prompt">&gt;_</span>
+          <span class="dt-label">{{ formatLabel(name) }}</span>
+          <code class="dt-value">{{ formatDateUsingFormatter(fromDate, normalizedDate) }}</code>
+          <span class="dt-copy">
+            <kt-icon v-if="copiedLabel === name" name="check" />
+            <kt-icon v-else-if="formatDateUsingFormatter(fromDate, normalizedDate)" name="copy" />
+          </span>
+        </div>
       </div>
     </div>
   </div>
@@ -175,7 +177,8 @@ const formatOptions = computed(() => formats.map((fmt, i) => ({ label: formatLab
 <style scoped>
 .dt-tool {
   flex: 1 1 700px;
-  max-width: 1200px;
+  /* The field above the list is as wide as a field can be */
+  max-width: 860PX;
   container-type: inline-size;
 }
 
@@ -255,13 +258,11 @@ const formatOptions = computed(() => formats.map((fmt, i) => ({ label: formatLab
   align-items: start;
   gap: 12px;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
   background: transparent !important;
 }
 
-.dt-row:last-child { border-bottom: none; }
 .dt-row:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 
 .dt-prompt {

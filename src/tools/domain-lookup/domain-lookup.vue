@@ -567,7 +567,7 @@ async function runLookup() {
             <span class="whois-terminal-title whois-domain-name">{{ whoisResult.ldhName ?? domain }}</span>
             <span v-if="expiryDays !== null" class="kt-tag" :class="`kt-tag-${expiryTagType}`">{{ expiryLabel }}</span>
           </div>
-          <div class="whois-terminal-body">
+          <div class="whois-terminal-body kt-rows">
             <div v-for="row in registrationRows" :key="row.label" class="whois-row">
               <span class="whois-label">{{ row.label }}</span>
               <span class="whois-value">{{ row.value }}</span>
@@ -602,7 +602,7 @@ async function runLookup() {
               <span v-for="(s, i) in whoisResult.status" :key="i" class="kt-tag" :class="`kt-tag-${statusType(s)}`">{{ s }}</span>
             </div>
           </div>
-          <div v-if="whoisResult.status.some((s: string) => statusDescriptions[s.toLowerCase()])" class="whois-terminal-body">
+          <div v-if="whoisResult.status.some((s: string) => statusDescriptions[s.toLowerCase()])" class="whois-terminal-body kt-rows">
             <div
               v-for="(s, i) in whoisResult.status.filter((s: string) => statusDescriptions[s.toLowerCase()])"
               :key="i"
@@ -625,25 +625,27 @@ async function runLookup() {
               <div class="whois-contact-role">
                 {{ t(`tools.domain-lookup.ui.role.${contact.role}`) }}
               </div>
-              <div
-                v-for="field in [
-                  { id: 'name', label: t('tools.domain-lookup.ui.name'), value: contact.name },
-                  { id: 'org', label: t('tools.domain-lookup.ui.organization'), value: contact.org },
-                  { id: 'email', label: t('tools.domain-lookup.ui.email'), value: contact.email },
-                  { id: 'phone', label: t('tools.domain-lookup.ui.phone'), value: contact.phone },
-                ].filter(f => f.value && f.value !== 'REDACTED FOR PRIVACY' && !f.value.toLowerCase().includes('redacted'))"
-                :key="field.id"
-                class="whois-row"
-              >
-                <span class="whois-label">{{ field.label }}</span>
-                <span class="whois-value">
-                  <a v-if="field.id === 'email'" :href="`mailto:${field.value}`" style="color: inherit; text-decoration: none;">{{ field.value }}</a>
-                  <a v-else-if="field.id === 'phone'" :href="`tel:${field.value}`" style="color: inherit; text-decoration: none;">{{ field.value }}</a>
-                  <template v-else>{{ field.value }}</template>
-                </span>
-                <c-button circle variant="text" size="small" style="flex-shrink: 0;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(field.value)">
-                  <kt-icon :name="copiedValue === field.value ? 'check' : 'copy'" />
-                </c-button>
+              <div class="kt-rows">
+                <div
+                  v-for="field in [
+                    { id: 'name', label: t('tools.domain-lookup.ui.name'), value: contact.name },
+                    { id: 'org', label: t('tools.domain-lookup.ui.organization'), value: contact.org },
+                    { id: 'email', label: t('tools.domain-lookup.ui.email'), value: contact.email },
+                    { id: 'phone', label: t('tools.domain-lookup.ui.phone'), value: contact.phone },
+                  ].filter(f => f.value && f.value !== 'REDACTED FOR PRIVACY' && !f.value.toLowerCase().includes('redacted'))"
+                  :key="field.id"
+                  class="whois-row"
+                >
+                  <span class="whois-label">{{ field.label }}</span>
+                  <span class="whois-value">
+                    <a v-if="field.id === 'email'" :href="`mailto:${field.value}`" style="color: inherit; text-decoration: none;">{{ field.value }}</a>
+                    <a v-else-if="field.id === 'phone'" :href="`tel:${field.value}`" style="color: inherit; text-decoration: none;">{{ field.value }}</a>
+                    <template v-else>{{ field.value }}</template>
+                  </span>
+                  <c-button circle variant="text" size="small" style="flex-shrink: 0;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(field.value)">
+                    <kt-icon :name="copiedValue === field.value ? 'check' : 'copy'" />
+                  </c-button>
+                </div>
               </div>
             </div>
           </div>
@@ -674,7 +676,7 @@ async function runLookup() {
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.nameservers') }}</span>
           </div>
-          <div class="whois-terminal-body">
+          <div class="whois-terminal-body kt-rows">
             <div v-for="(ns, i) in whoisResult.nameservers" :key="i" class="whois-record-row">
               <span class="whois-value" style="flex: 1;">{{ ns.ldhName }}</span>
               <c-button circle variant="text" size="small" style="flex-shrink: 0;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(ns.ldhName)">
@@ -691,14 +693,14 @@ async function runLookup() {
             <span class="kt-tag" :class="`kt-tag-${emailStatusColor[emailResults.mx.status]}`">{{ emailStatusLabel[emailResults.mx.status] }}</span>
           </div>
           <div class="whois-terminal-body">
-            <template v-if="emailResults.mx.value.length > 0">
+            <div v-if="emailResults.mx.value.length > 0" class="kt-rows">
               <div v-for="(record, i) in emailResults.mx.value" :key="i" class="whois-record-row">
                 <span class="whois-value" style="flex: 1;">{{ record }}</span>
                 <c-button circle variant="text" size="small" style="flex-shrink: 0;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(record)">
                   <kt-icon :name="copiedValue === record ? 'check' : 'copy'" />
                 </c-button>
               </div>
-            </template>
+            </div>
             <div v-else-if="emailResults.mx.raw" class="whois-body-text">
               <ErrorText v-if="emailResults.mx.raw === t('tools.domain-lookup.ui.dnsFailed')">
                 {{ emailResults.mx.raw }}
@@ -747,11 +749,11 @@ async function runLookup() {
             <span class="kt-tag" :class="`kt-tag-${emailStatusColor[emailResults.dkim.status]}`">{{ emailStatusLabel[emailResults.dkim.status] }}</span>
           </div>
           <div class="whois-terminal-body">
-            <template v-if="emailResults.dkim.value.length > 0">
-              <div v-for="(record, i) in emailResults.dkim.value" :key="i" class="whois-record-block" style="border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);">
+            <div v-if="emailResults.dkim.value.length > 0" class="kt-rows">
+              <div v-for="(record, i) in emailResults.dkim.value" :key="i" class="whois-record-block">
                 <span>{{ record }}</span>
               </div>
-            </template>
+            </div>
             <div v-else-if="emailResults.dkim.raw" class="whois-body-text">
               <ErrorText v-if="emailResults.dkim.raw === t('tools.domain-lookup.ui.dnsFailed')">
                 {{ emailResults.dkim.raw }}
@@ -883,13 +885,8 @@ async function runLookup() {
   align-items: center;
   gap: 10px;
   padding: 6px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   transition: background 0.1s;
   background: transparent !important;
-}
-
-.whois-row:last-child {
-  border-bottom: none;
 }
 
 .whois-row:hover {
@@ -928,11 +925,9 @@ async function runLookup() {
   align-items: center;
   gap: 10px;
   padding: 6px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   transition: background 0.1s;
   background: transparent !important;
 }
-.whois-record-row:last-child { border-bottom: none; }
 .whois-record-row:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 
 /* Record row values (MX, NS) should read as data, not labels */
@@ -956,9 +951,7 @@ async function runLookup() {
 /* Status entries */
 .whois-status-entry {
   padding: 8px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
 }
-.whois-status-entry:last-child { border-bottom: none; }
 
 .whois-status-desc {
   margin-top: 4px;

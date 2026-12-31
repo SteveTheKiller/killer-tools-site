@@ -124,17 +124,19 @@ const cronValidationRules = computed(() => [
               {{ t('tools.crontab-generator.ui.symbols') }}
             </div>
             <table class="ref-table">
-              <tr v-for="row in symbols" :key="row.symbol">
-                <td class="ref-symbol">
-                  <code>{{ row.symbol }}</code>
-                </td>
-                <td class="ref-meaning">
-                  {{ row.meaning }}
-                </td>
-                <td class="ref-example">
-                  <code>{{ row.example }}</code>
-                </td>
-              </tr>
+              <tbody class="kt-rows kt-rows-flush">
+                <tr v-for="row in symbols" :key="row.symbol">
+                  <td class="ref-symbol">
+                    <code>{{ row.symbol }}</code>
+                  </td>
+                  <td class="ref-meaning">
+                    {{ row.meaning }}
+                  </td>
+                  <td class="ref-example">
+                    <code>{{ row.example }}</code>
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
 
@@ -143,14 +145,16 @@ const cronValidationRules = computed(() => [
               @ {{ t('tools.crontab-generator.ui.aliases') }}
             </div>
             <table class="ref-table">
-              <tr v-for="row in aliases" :key="row.alias">
-                <td class="ref-alias">
-                  <code>{{ row.alias }}</code>
-                </td>
-                <td class="ref-equivalent">
-                  <code>{{ row.equivalent }}</code>
-                </td>
-              </tr>
+              <tbody class="kt-rows kt-rows-flush">
+                <tr v-for="row in aliases" :key="row.alias">
+                  <td class="ref-alias">
+                    <code>{{ row.alias }}</code>
+                  </td>
+                  <td class="ref-equivalent">
+                    <code>{{ row.equivalent }}</code>
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </div>
@@ -259,10 +263,6 @@ const cronValidationRules = computed(() => [
   border-collapse: collapse;
 }
 
-.ref-table tr {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
 .ref-table td {
   padding: 4px 8px 4px 0;
   font-size: 0.76rem;
@@ -326,8 +326,6 @@ const cronValidationRules = computed(() => [
 html:not(.dark) .field-diagram { color: rgba(0, 0, 0, 0.75); }
 
 html:not(.dark) .section-label { color: rgba(0, 0, 0, 0.50); }
-
-html:not(.dark) .ref-table tr { border-bottom-color: rgba(0, 0, 0, 0.08); }
 
 html:not(.dark) .ref-meaning { color: rgba(0, 0, 0, 0.75); }
 

@@ -56,24 +56,26 @@ async function copyValue(label: string, value: string) {
       <div class="kt-terminal-bar">
         <span class="kt-terminal-bar-title">{{ t('tools.ipv6-ula-generator.ui.output') }}</span>
       </div>
-      <div
-        v-for="{ label, value } in calculatedSections"
-        :key="label"
-        class="kt-row ula-row"
-      >
-        <span class="kt-prompt">&gt;_</span>
-        <span class="kt-label">{{ label }}</span>
-        <code class="kt-value">{{ value }}</code>
-        <button
-          type="button"
-          class="kt-copy kt-cut kt-cut-bare kt-cut-icon"
-          :title="copiedLabel === label ? t('tools.ipv6-ula-generator.ui.copied') : t('tools.ipv6-ula-generator.ui.copy')"
-          :aria-label="copiedLabel === label ? t('tools.ipv6-ula-generator.ui.copied') : t('tools.ipv6-ula-generator.ui.copy')"
-          @click="copyValue(label, value)"
+      <div class="kt-rows">
+        <div
+          v-for="{ label, value } in calculatedSections"
+          :key="label"
+          class="kt-row ula-row"
         >
-          <kt-icon v-if="copiedLabel === label" name="check" />
-          <kt-icon v-else name="copy" />
-        </button>
+          <span class="kt-prompt">&gt;_</span>
+          <span class="kt-label">{{ label }}</span>
+          <code class="kt-value">{{ value }}</code>
+          <button
+            type="button"
+            class="kt-copy kt-cut kt-cut-bare kt-cut-icon"
+            :title="copiedLabel === label ? t('tools.ipv6-ula-generator.ui.copied') : t('tools.ipv6-ula-generator.ui.copy')"
+            :aria-label="copiedLabel === label ? t('tools.ipv6-ula-generator.ui.copied') : t('tools.ipv6-ula-generator.ui.copy')"
+            @click="copyValue(label, value)"
+          >
+            <kt-icon v-if="copiedLabel === label" name="check" />
+            <kt-icon v-else name="copy" />
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -87,7 +89,8 @@ async function copyValue(label: string, value: string) {
 
 .ula-tool {
   flex: 1 1 700px;
-  max-width: 1200px;
+  /* The field above the list is as wide as a field can be */
+  max-width: 860PX;
   container-type: inline-size;
 }
 

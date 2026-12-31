@@ -322,29 +322,31 @@ const rangeBar = computed(() => {
             <div class="k-section-row">
               {{ t('tools.ipv4-subnet-calculator.ui.subnetInfo') }}
             </div>
-            <div
-              v-for="{ getValue, label, undefinedFallback } in sections"
-              :key="label"
-              class="k-row"
-            >
-              <span class="k-prompt">&gt;_</span>
-              <span class="k-label">{{ label }}</span>
-              <code class="k-value">
-                <template v-if="getValue(networkInfo)">{{ getValue(networkInfo) }}</template>
-                <span v-else class="k-fallback">{{ undefinedFallback }}</span>
-              </code>
-              <button
-                v-if="getValue(networkInfo)"
-                type="button"
-                class="k-copy kt-cut kt-cut-bare kt-cut-icon"
-                :title="t('tools.ipv4-subnet-calculator.ui.copy')"
-                :aria-label="t('tools.ipv4-subnet-calculator.ui.copy')"
-                @click="copyValue(label, getValue(networkInfo) ?? '')"
+            <div class="kt-rows">
+              <div
+                v-for="{ getValue, label, undefinedFallback } in sections"
+                :key="label"
+                class="k-row"
               >
-                <kt-icon v-if="copiedLabel === label" name="check" />
-                <kt-icon v-else name="copy" />
-              </button>
-              <span v-else class="k-copy-placeholder" />
+                <span class="k-prompt">&gt;_</span>
+                <span class="k-label">{{ label }}</span>
+                <code class="k-value">
+                  <template v-if="getValue(networkInfo)">{{ getValue(networkInfo) }}</template>
+                  <span v-else class="k-fallback">{{ undefinedFallback }}</span>
+                </code>
+                <button
+                  v-if="getValue(networkInfo)"
+                  type="button"
+                  class="k-copy kt-cut kt-cut-bare kt-cut-icon"
+                  :title="t('tools.ipv4-subnet-calculator.ui.copy')"
+                  :aria-label="t('tools.ipv4-subnet-calculator.ui.copy')"
+                  @click="copyValue(label, getValue(networkInfo) ?? '')"
+                >
+                  <kt-icon v-if="copiedLabel === label" name="check" />
+                  <kt-icon v-else name="copy" />
+                </button>
+                <span v-else class="k-copy-placeholder" />
+              </div>
             </div>
           </div>
 
@@ -356,7 +358,7 @@ const rangeBar = computed(() => {
             <div class="k-section-row">
               {{ t('tools.ipv4-subnet-calculator.ui.addressRepresentations') }}
             </div>
-            <template v-if="bareIpValid">
+            <div v-if="bareIpValid" class="kt-rows">
               <div
                 v-for="{ label, value } in addressRepresentations"
                 :key="label"
@@ -376,7 +378,7 @@ const rangeBar = computed(() => {
                   <kt-icon v-else name="copy" />
                 </button>
               </div>
-            </template>
+            </div>
             <div v-else class="k-fallback" style="padding: 10px 12px; font-size: 0.75rem;">
               {{ t('tools.ipv4-subnet-calculator.ui.enterValidIpv4') }}
             </div>
@@ -573,12 +575,7 @@ html[dir='rtl'] .kt-nav-btn .kt-icon { scale: -1 1; }
   align-items: start;
   gap: 10px;
   padding: 5px 10px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   transition: background 0.1s;
-}
-
-.k-row:last-child {
-  border-bottom: none;
 }
 
 .k-row:hover {

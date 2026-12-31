@@ -125,6 +125,51 @@ test('the matches of a regular expression are a table like the others', async ({
   await expect(page.locator('.rt-matches .kt-rows > tr')).toHaveCount(4);
 });
 
+// The rows in each list or section, where that doesn't depend on the day or the device
+const LISTS: [path: string, sections: number[] | null, typed?: string][] = [
+  ['/base-converter', [6]],
+  ['/case-converter', null, 'killer tools'],
+  ['/color-converter', null],
+  ['/crontab-generator', null],
+  ['/date-converter', null],
+  ['/device-information', null],
+  ['/hash-text', [8]],
+  ['/ipv4-range-expander', [4]],
+  ['/ipv4-subnet-calculator', null],
+  ['/ipv6-ula-generator', [3], '20:37:06:12:34:56'],
+  ['/jwt-parser', [2, 3]],
+  ['/keycode-info', null],
+  ['/otp-generator', [2, 4]],
+  ['/password-strength-analyser', null, 'killer'],
+  ['/phone-parser-and-formatter', null, '+1 415 555 0132'],
+  ['/temperature-converter', null],
+  ['/text-to-nato-alphabet', [6], 'killer'],
+  ['/url-parser', null],
+  ['/user-agent-parser', null],
+];
+for (const theme of ['dark', 'light']) {
+  test(`a list without headings has stripes and no lines, in each section for itself, ${theme}`, async ({ page }) => {
+    test.setTimeout(180_000);
+    for (const [path, sections, typed] of LISTS) {
+      await open(page, path, { theme });
+      if (typed) {
+        await page.locator('.tool-content :is(input, textarea)').first().fill(typed);
+      }
+      await expect(page.locator('.tool-content .kt-rows').first(), path).toBeVisible();
+      const lists = await page.locator('.tool-content .kt-rows').evaluateAll(lists => lists.map(list => [...list.children].map((row) => {
+        const { borderTopWidth, borderBottomWidth } = getComputedStyle(row);
+        const face = getComputedStyle(row.matches('tr') ? row.firstElementChild! : row, '::before');
+        return `${borderTopWidth} ${borderBottomWidth} ${face.content === 'none' ? '' : face.backgroundColor}`;
+      })));
+      const stripe = theme === 'light' ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.06)';
+      expect(lists, path).toEqual(lists.map(rows => rows.map((_, i) => `0px 0px ${rows.length > 2 && i % 2 ? stripe : ''}`)));
+      if (sections) {
+        expect(lists.map(rows => rows.length), path).toEqual(sections);
+      }
+    }
+  });
+}
+
 test('an empty check box has the fill and the line of a text field', async ({ page }) => {
   for (const theme of ['dark', 'light']) {
     await open(page, '/chmod-calculator', { theme });

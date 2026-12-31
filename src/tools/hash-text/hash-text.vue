@@ -82,19 +82,21 @@ const encodingOptions = computed<{ label: string, value: Encoding }[]>(() => [
       <div class="hash-section-header kt-terminal-bar">
         {{ t('tools.hash-text.ui.output') }}
       </div>
-      <div
-        v-for="algo in algoNames"
-        :key="algo"
-        class="hash-row"
-        @click="copyHash(algo)"
-      >
-        <span class="hash-prompt">&gt;_</span>
-        <span class="hash-label">{{ algo }}</span>
-        <code class="hash-value">{{ hashText(algo, clearText) }}</code>
-        <span class="hash-copy">
-          <kt-icon v-if="copiedAlgo === algo" name="check" />
-          <kt-icon v-else name="copy" />
-        </span>
+      <div class="kt-rows">
+        <div
+          v-for="algo in algoNames"
+          :key="algo"
+          class="hash-row"
+          @click="copyHash(algo)"
+        >
+          <span class="hash-prompt">&gt;_</span>
+          <span class="hash-label">{{ algo }}</span>
+          <code class="hash-value">{{ hashText(algo, clearText) }}</code>
+          <span class="hash-copy">
+            <kt-icon v-if="copiedAlgo === algo" name="check" />
+            <kt-icon v-else name="copy" />
+          </span>
+        </div>
       </div>
     </div>
   </div>
@@ -152,14 +154,9 @@ const encodingOptions = computed<{ label: string, value: Encoding }[]>(() => [
   align-items: start;
   gap: 12px;
   padding: 8px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
   background: transparent !important;
-}
-
-.hash-row:last-child {
-  border-bottom: none;
 }
 
 .hash-row:hover {

@@ -79,7 +79,7 @@ const details = computed(() => [
       </div>
 
       <!-- Details terminal rows -->
-      <div class="ps-terminal kt-out">
+      <div class="ps-terminal kt-out kt-rows">
         <div v-for="{ label, value } in details" :key="label" class="ps-row">
           <span class="ps-prompt">&gt;_</span>
           <span class="ps-detail-label">{{ label }}</span>
@@ -221,16 +221,11 @@ html:not(.dark) .ps-score-val { opacity: 1; }
   align-items: center;
   gap: 10px;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   background: transparent !important;
 }
 
 .ps-row:hover {
   background: rgba(var(--kt-accent-rgb), 0.05) !important;
-}
-
-.ps-row:last-child {
-  border-bottom: none;
 }
 
 .ps-prompt {

@@ -128,23 +128,25 @@ const details = computed(() => [
             {{ t('tools.otpCodeGeneratorAndValidator.ui.adjacentTokensLabel') }}
           </div>
 
-          <div class="otp-row" @click="copyPrevious(tokens.previous)">
-            <span class="otp-prompt">>_</span>
-            <span class="otp-label">{{ t('tools.otpCodeGeneratorAndValidator.ui.prevLabel') }}</span>
-            <span class="otp-value">{{ tokens.previous }}</span>
-            <span class="otp-copy">
-              <kt-icon v-if="previousCopied" name="check" />
-              <kt-icon v-else name="copy" />
-            </span>
-          </div>
-          <div class="otp-row" @click="copyNext(tokens.next)">
-            <span class="otp-prompt">>_</span>
-            <span class="otp-label">{{ t('tools.otpCodeGeneratorAndValidator.ui.nextLabel') }}</span>
-            <span class="otp-value">{{ tokens.next }}</span>
-            <span class="otp-copy">
-              <kt-icon v-if="nextCopied" name="check" />
-              <kt-icon v-else name="copy" />
-            </span>
+          <div class="kt-rows">
+            <div class="otp-row" @click="copyPrevious(tokens.previous)">
+              <span class="otp-prompt">>_</span>
+              <span class="otp-label">{{ t('tools.otpCodeGeneratorAndValidator.ui.prevLabel') }}</span>
+              <span class="otp-value">{{ tokens.previous }}</span>
+              <span class="otp-copy">
+                <kt-icon v-if="previousCopied" name="check" />
+                <kt-icon v-else name="copy" />
+              </span>
+            </div>
+            <div class="otp-row" @click="copyNext(tokens.next)">
+              <span class="otp-prompt">>_</span>
+              <span class="otp-label">{{ t('tools.otpCodeGeneratorAndValidator.ui.nextLabel') }}</span>
+              <span class="otp-value">{{ tokens.next }}</span>
+              <span class="otp-copy">
+                <kt-icon v-if="nextCopied" name="check" />
+                <kt-icon v-else name="copy" />
+              </span>
+            </div>
           </div>
 
           <!-- DETAILS -->
@@ -152,10 +154,12 @@ const details = computed(() => [
             {{ t('tools.otpCodeGeneratorAndValidator.ui.detailsLabel') }}
           </div>
 
-          <div v-for="detail in details" :key="detail.label" class="otp-row otp-row-detail">
-            <span class="otp-prompt">>_</span>
-            <span class="otp-label">{{ detail.label }}</span>
-            <span class="otp-value otp-value-sm">{{ detail.value }}</span>
+          <div class="kt-rows">
+            <div v-for="detail in details" :key="detail.label" class="otp-row otp-row-detail">
+              <span class="otp-prompt">>_</span>
+              <span class="otp-label">{{ detail.label }}</span>
+              <span class="otp-value otp-value-sm">{{ detail.value }}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -322,10 +326,8 @@ const details = computed(() => [
   align-items: center;
   gap: 10px;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
-  &:last-child { border-bottom: none; }
   &:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 }
 

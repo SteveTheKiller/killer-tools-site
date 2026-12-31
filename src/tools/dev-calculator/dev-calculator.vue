@@ -518,7 +518,7 @@ onUnmounted(() => {
           </div>
 
           <!-- Breakdown -->
-          <div class="dc-breakdown">
+          <div class="dc-breakdown kt-rows kt-rows-flush">
             <div class="dc-breakdown-row">
               <span class="dc-breakdown-label">{{ t('tools.dev-calculator.ui.baseTimeTemp', { temp: filmBaseTemp }) }}</span>
               <span class="dc-breakdown-val">{{ baseSeconds !== null ? formatTime(baseSeconds) : 'N/A' }}</span>
@@ -963,11 +963,6 @@ html:not(.dark) .dc-result-empty {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
   padding: 3px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-html:not(.dark) .dc-breakdown-row {
-  border-bottom-color: rgba(0, 0, 0, 0.06);
 }
 
 .dc-breakdown-label {

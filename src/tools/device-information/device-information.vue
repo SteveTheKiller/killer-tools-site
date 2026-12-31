@@ -145,15 +145,17 @@ const sections = [
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t(name).toUpperCase() }}</span>
         </div>
-        <template v-for="{ label, value: { value } } in information" :key="label">
-          <div v-if="value !== undefined" class="di-row">
-            <div class="di-label-group">
-              <span class="kt-prompt">&gt;_</span>
-              <span class="di-label">{{ t(label) }}</span>
+        <div class="kt-rows">
+          <template v-for="{ label, value: { value } } in information" :key="label">
+            <div v-if="value !== undefined" class="di-row">
+              <div class="di-label-group">
+                <span class="kt-prompt">&gt;_</span>
+                <span class="di-label">{{ t(label) }}</span>
+              </div>
+              <span class="di-value">{{ value }}</span>
             </div>
-            <span class="di-value">{{ value }}</span>
-          </div>
-        </template>
+          </template>
+        </div>
       </div>
     </div>
     <!-- Right column: Hardware, Browser -->
@@ -166,15 +168,17 @@ const sections = [
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t(name).toUpperCase() }}</span>
         </div>
-        <template v-for="{ label, value: { value } } in information" :key="label">
-          <div v-if="value !== undefined" class="di-row">
-            <div class="di-label-group">
-              <span class="kt-prompt">&gt;_</span>
-              <span class="di-label">{{ t(label) }}</span>
+        <div class="kt-rows">
+          <template v-for="{ label, value: { value } } in information" :key="label">
+            <div v-if="value !== undefined" class="di-row">
+              <div class="di-label-group">
+                <span class="kt-prompt">&gt;_</span>
+                <span class="di-label">{{ t(label) }}</span>
+              </div>
+              <span class="di-value">{{ value }}</span>
             </div>
-            <span class="di-value">{{ value }}</span>
-          </div>
-        </template>
+          </template>
+        </div>
       </div>
     </div>
   </div>
@@ -208,12 +212,7 @@ const sections = [
   justify-content: space-between;
   align-items: center;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   gap: 12px;
-}
-
-.di-row:last-child {
-  border-bottom: none;
 }
 
 .di-row:hover {

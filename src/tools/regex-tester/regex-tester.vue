@@ -336,18 +336,16 @@ const cheatsheet = [
               {{ section.title }}
             </div>
             <table style="width: 100%; border-collapse: collapse;">
-              <tr
-                v-for="row in section.rows"
-                :key="row.expr"
-                style="border-bottom: 1px solid rgba(255,255,255,0.05);"
-              >
-                <td style="padding: 3px 8px 3px 0; white-space: nowrap; width: 1%;">
-                  <code class="rt-cs-expr">{{ row.expr }}</code>
-                </td>
-                <td style="padding: 3px 0; font-size: 0.72rem;">
-                  {{ row.desc }}
-                </td>
-              </tr>
+              <tbody class="kt-rows kt-rows-flush">
+                <tr v-for="row in section.rows" :key="row.expr">
+                  <td style="padding: 3px 8px 3px 0; white-space: nowrap; width: 1%;">
+                    <code class="rt-cs-expr">{{ row.expr }}</code>
+                  </td>
+                  <td style="padding: 3px 0; font-size: 0.72rem;">
+                    {{ row.desc }}
+                  </td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </div>

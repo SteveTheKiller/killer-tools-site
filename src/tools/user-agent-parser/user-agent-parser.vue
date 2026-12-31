@@ -89,27 +89,29 @@ const sections = computed(() => {
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ name.toUpperCase() }}</span>
         </div>
-        <template v-for="row in sectionRows" :key="`${name}-${row.label}`">
-          <div
-            v-if="row.value"
-            class="ua-row"
-            @click="copyValue(`${name}-${row.label}`, row.value)"
-          >
-            <span class="ua-prompt">&gt;_</span>
-            <span class="ua-label">{{ row.label }}</span>
-            <span class="ua-value">{{ row.value }}</span>
-            <span class="ua-copy">
-              <kt-icon v-if="copiedKey === `${name}-${row.label}`" name="check" />
-              <kt-icon v-else name="copy" />
-            </span>
-          </div>
-          <div v-else class="ua-row ua-row-empty">
-            <span class="ua-prompt">&gt;_</span>
-            <span class="ua-label">{{ row.label }}</span>
-            <span class="ua-fallback">{{ t('tools.user-agent-parser.ui.unknown') }}</span>
-            <span class="ua-copy-placeholder" />
-          </div>
-        </template>
+        <div class="kt-rows">
+          <template v-for="row in sectionRows" :key="`${name}-${row.label}`">
+            <div
+              v-if="row.value"
+              class="ua-row"
+              @click="copyValue(`${name}-${row.label}`, row.value)"
+            >
+              <span class="ua-prompt">&gt;_</span>
+              <span class="ua-label">{{ row.label }}</span>
+              <span class="ua-value">{{ row.value }}</span>
+              <span class="ua-copy">
+                <kt-icon v-if="copiedKey === `${name}-${row.label}`" name="check" />
+                <kt-icon v-else name="copy" />
+              </span>
+            </div>
+            <div v-else class="ua-row ua-row-empty">
+              <span class="ua-prompt">&gt;_</span>
+              <span class="ua-label">{{ row.label }}</span>
+              <span class="ua-fallback">{{ t('tools.user-agent-parser.ui.unknown') }}</span>
+              <span class="ua-copy-placeholder" />
+            </div>
+          </template>
+        </div>
       </div>
     </div>
 
@@ -178,13 +180,8 @@ const sections = computed(() => {
   align-items: center;
   gap: 8px;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   transition: background 0.1s;
   cursor: pointer;
-}
-
-.ua-row:last-child {
-  border-bottom: none;
 }
 
 .ua-row:hover {

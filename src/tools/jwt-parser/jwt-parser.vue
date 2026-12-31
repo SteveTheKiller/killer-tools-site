@@ -68,25 +68,27 @@ async function copyValue(key: string, value: string) {
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ section.title.toUpperCase() }}</span>
         </div>
-        <div
-          v-for="{ claim, claimDescription, friendlyValue, value } in decodedJWT[section.key]"
-          :key="claim + value"
-          class="jwt-row"
-          @click="copyValue(`${section.key}-${claim}`, String(value))"
-        >
-          <span class="jwt-prompt">&gt;_</span>
-          <span class="jwt-claim">
-            <span class="jwt-claim-key">{{ claim }}</span>
-            <span v-if="claimDescription" class="jwt-claim-desc">({{ tr(claimDescription) }})</span>
-          </span>
-          <span class="jwt-value-cell">
-            <span class="jwt-value">{{ value }}</span>
-            <span v-if="friendlyValue" class="jwt-friendly">({{ tr(friendlyValue) }})</span>
-          </span>
-          <span class="jwt-copy-icon">
-            <kt-icon v-if="copiedKey === `${section.key}-${claim}`" name="check" />
-            <kt-icon v-else name="copy" />
-          </span>
+        <div class="kt-rows">
+          <div
+            v-for="{ claim, claimDescription, friendlyValue, value } in decodedJWT[section.key]"
+            :key="claim + value"
+            class="jwt-row"
+            @click="copyValue(`${section.key}-${claim}`, String(value))"
+          >
+            <span class="jwt-prompt">&gt;_</span>
+            <span class="jwt-claim">
+              <span class="jwt-claim-key">{{ claim }}</span>
+              <span v-if="claimDescription" class="jwt-claim-desc">({{ tr(claimDescription) }})</span>
+            </span>
+            <span class="jwt-value-cell">
+              <span class="jwt-value">{{ value }}</span>
+              <span v-if="friendlyValue" class="jwt-friendly">({{ tr(friendlyValue) }})</span>
+            </span>
+            <span class="jwt-copy-icon">
+              <kt-icon v-if="copiedKey === `${section.key}-${claim}`" name="check" />
+              <kt-icon v-else name="copy" />
+            </span>
+          </div>
         </div>
       </template>
     </div>
@@ -141,14 +143,9 @@ async function copyValue(key: string, value: string) {
   align-items: baseline;
   gap: 10px;
   padding: 8px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
   background: transparent !important;
-}
-
-.jwt-row:last-child {
-  border-bottom: none;
 }
 
 .jwt-row:hover {

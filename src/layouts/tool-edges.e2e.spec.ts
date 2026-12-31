@@ -13,6 +13,21 @@ const TOOLS = readdirSync('src/tools', { withFileTypes: true })
 const CAP = 860;
 const WIDEST = 1600;
 
+for (const width of [1280, 1720, 2560]) {
+  test(`a field above its own list ends where the list does, at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['/base-converter', '/case-converter', '/date-converter', '/ipv4-range-expander', '/ipv6-ula-generator']) {
+      await page.goto(path);
+      if (path === '/ipv6-ula-generator') {
+        await page.locator('.tool-content input').first().fill('20:37:06:12:34:56');
+      }
+      await page.locator('.tool-content .kt-terminal').waitFor();
+      const [fields, list] = await page.locator('.tool-content').evaluate(content => ['.kt-field, .kt-cut:not(.kt-cut-bare)', '.kt-terminal'].map(parts => Math.round(Math.max(...[...content.querySelectorAll(parts)].map(part => part.getBoundingClientRect().right)))));
+      expect(fields, path).toBe(list);
+    }
+  });
+}
+
 for (const { lang, width } of [{ lang: 'en', width: 1720 }, { lang: 'ar', width: 1720 }, { lang: 'de', width: 2200 }, { lang: 'en', width: 390 }]) {
   test(`every tool starts at the same edge and no search is wider than its cap, ${lang} at ${width}px`, async ({ page }) => {
     // Firefox needs three minutes for all the pages

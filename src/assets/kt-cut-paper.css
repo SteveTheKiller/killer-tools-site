@@ -967,45 +967,62 @@ html[data-kt-theme='light'] :is(.kt-card, .kt-terminal, .n-card) .kt-head.kt-hea
    For a table with headings where the eye follows a line across. Every second row has a
    faint stripe from the first heading's edge to the last one's, with slanted ends, and no
    lines between the rows. The class goes on the tbody, and kt-row-on marks a row that
-   stands out, with the gradient of everything else that is selected. */
-.kt-rows > tr {
+   stands out, with the gradient of everything else that is selected.
+   A list without headings, with a name and a value in each row, has the class on the
+   element around its rows. It has stripes from three rows up, and each section of a list
+   is an element of its own, so the stripes start over there. */
+.kt-rows > * {
   /* How far the top corner of each end stands in, and how much farther the bottom one does */
   --left: 6PX; --left-lean: -4PX; --right: 7PX; --right-lean: 4PX;
   --row-cut: polygon(var(--left) 0, calc(100% - var(--right)) 0, calc(100% - var(--right) - var(--right-lean)) 100%, calc(var(--left) + var(--left-lean)) 100%);
   position: relative;
   isolation: isolate;
 }
+/* The words of a list are closer to the card's edge than those of a table, so its stripes end in the few
+   pixels between the card's cut and the words. Below the last row there is some of the card's own paper. */
+.kt-rows > :not(tr) {
+  --row-side: 0PX;
+  --row-cut: polygon(
+    calc(var(--left) / 2 + 4.5PX - var(--left-lean) / 2) 0,
+    calc(100% - var(--right) / 2 - 4.5PX + var(--right-lean) / 2) 0,
+    calc(100% - var(--right) / 2 - 4.5PX - var(--right-lean) / 2) 100%,
+    calc(var(--left) / 2 + 4.5PX + var(--left-lean) / 2) 100%);
+}
+.kt-rows.kt-rows-flush > * { --row-side: -14PX; }
+.kt-rows:is(:last-child, .kt-terminal, .kt-out):not(tbody) { padding-bottom: 8PX; }
 /* These come around after 5, 3, 7 and 11 stripes, so all four together only after 1155. An end is never upright. */
-.kt-rows > tr:nth-child(10n + 2) { --left: 5PX; }
-.kt-rows > tr:nth-child(10n + 4) { --left: 9PX; }
-.kt-rows > tr:nth-child(10n + 6) { --left: 6PX; }
-.kt-rows > tr:nth-child(10n + 8) { --left: 8PX; }
-.kt-rows > tr:nth-child(10n) { --left: 7PX; }
-.kt-rows > tr:nth-child(6n + 2) { --left-lean: -5PX; }
-.kt-rows > tr:nth-child(6n + 4) { --left-lean: 4PX; }
-.kt-rows > tr:nth-child(6n) { --left-lean: -4PX; }
-.kt-rows > tr:nth-child(14n + 2) { --right: 8PX; }
-.kt-rows > tr:nth-child(14n + 4) { --right: 5PX; }
-.kt-rows > tr:nth-child(14n + 6) { --right: 7PX; }
-.kt-rows > tr:nth-child(14n + 8) { --right: 9PX; }
-.kt-rows > tr:nth-child(14n + 10) { --right: 6PX; }
-.kt-rows > tr:nth-child(14n + 12) { --right: 5PX; }
-.kt-rows > tr:nth-child(14n) { --right: 8PX; }
-.kt-rows > tr:is(:nth-child(22n + 2), :nth-child(22n + 12), :nth-child(22n + 18)) { --right-lean: 4PX; }
-.kt-rows > tr:is(:nth-child(22n + 4), :nth-child(22n + 10), :nth-child(22n + 16)) { --right-lean: -4PX; }
-.kt-rows > tr:is(:nth-child(22n + 6), :nth-child(22n + 14), :nth-child(22n + 20)) { --right-lean: -5PX; }
-.kt-rows > tr:is(:nth-child(22n + 8), :nth-child(22n)) { --right-lean: 5PX; }
-/* It belongs to the first cell, because a table makes a cell of whatever a row itself has before its cells */
+.kt-rows > :nth-child(10n + 2) { --left: 5PX; }
+.kt-rows > :nth-child(10n + 4) { --left: 9PX; }
+.kt-rows > :nth-child(10n + 6) { --left: 6PX; }
+.kt-rows > :nth-child(10n + 8) { --left: 8PX; }
+.kt-rows > :nth-child(10n) { --left: 7PX; }
+.kt-rows > :nth-child(6n + 2) { --left-lean: -5PX; }
+.kt-rows > :nth-child(6n + 4) { --left-lean: 4PX; }
+.kt-rows > :nth-child(6n) { --left-lean: -4PX; }
+.kt-rows > :nth-child(14n + 2) { --right: 8PX; }
+.kt-rows > :nth-child(14n + 4) { --right: 5PX; }
+.kt-rows > :nth-child(14n + 6) { --right: 7PX; }
+.kt-rows > :nth-child(14n + 8) { --right: 9PX; }
+.kt-rows > :nth-child(14n + 10) { --right: 6PX; }
+.kt-rows > :nth-child(14n + 12) { --right: 5PX; }
+.kt-rows > :nth-child(14n) { --right: 8PX; }
+.kt-rows > :is(:nth-child(22n + 2), :nth-child(22n + 12), :nth-child(22n + 18)) { --right-lean: 4PX; }
+.kt-rows > :is(:nth-child(22n + 4), :nth-child(22n + 10), :nth-child(22n + 16)) { --right-lean: -4PX; }
+.kt-rows > :is(:nth-child(22n + 6), :nth-child(22n + 14), :nth-child(22n + 20)) { --right-lean: -5PX; }
+.kt-rows > :is(:nth-child(22n + 8), :nth-child(22n)) { --right-lean: 5PX; }
+/* In a table it belongs to the first cell, because a table makes a cell of whatever a row itself has before its cells */
+.kt-rows:has(> :nth-child(3)) > :not(tr):nth-child(2n)::before,
 .kt-rows > tr:is(:nth-child(2n), .kt-row-on) > :first-child::before {
   content: '';
   position: absolute;
   z-index: -1;
-  /* The room beside a heading's piece in its cell */
-  inset: 0 2PX;
+  /* The room beside a heading's piece in its cell. Rows whose words start at their edge have it outside. */
+  inset: 0 var(--row-side, 2PX);
   clip-path: var(--row-cut);
   background: rgba(255, 255, 255, 0.06);
   pointer-events: none;
 }
+html[data-kt-theme='light'] .kt-rows > :not(tr):nth-child(2n)::before,
 html[data-kt-theme='light'] .kt-rows > tr:nth-child(2n) > :first-child::before { background: rgba(0, 0, 0, 0.1); }
 html[data-kt-theme] .kt-rows.kt-rows > tr.kt-row-on > :first-child::before { background: var(--kt-selection); }
 html[data-kt-theme] .kt-rows.kt-rows > tr.kt-row-on > * { color: var(--kt-selection-text) !important; text-shadow: var(--kt-selection-shadow); }

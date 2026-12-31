@@ -113,25 +113,27 @@ async function copyValue(label: string, value: string | undefined) {
       <div class="kt-terminal-bar">
         <span class="kt-terminal-bar-title">{{ t('tools.ipv4-range-expander.ui.result') }}</span>
       </div>
-      <div
-        v-for="{ label, getOldValue, getNewValue } in calculatedValues"
-        :key="label"
-        class="kt-row range-row"
-      >
-        <span class="kt-prompt">&gt;_</span>
-        <span class="kt-label">{{ label }}</span>
-        <code class="kt-value-faded">{{ getOldValue(result) }}</code>
-        <code class="kt-value">{{ getNewValue(result) }}</code>
-        <button
-          type="button"
-          class="kt-copy kt-cut kt-cut-bare kt-cut-icon"
-          :title="copiedLabel === label ? t('tools.ipv4-range-expander.ui.copied') : t('tools.ipv4-range-expander.ui.copyResult')"
-          :aria-label="copiedLabel === label ? t('tools.ipv4-range-expander.ui.copied') : t('tools.ipv4-range-expander.ui.copyResult')"
-          @click="copyValue(label, getNewValue(result))"
+      <div class="kt-rows">
+        <div
+          v-for="{ label, getOldValue, getNewValue } in calculatedValues"
+          :key="label"
+          class="kt-row range-row"
         >
-          <kt-icon v-if="copiedLabel === label" name="check" />
-          <kt-icon v-else name="copy" />
-        </button>
+          <span class="kt-prompt">&gt;_</span>
+          <span class="kt-label">{{ label }}</span>
+          <code class="kt-value-faded">{{ getOldValue(result) }}</code>
+          <code class="kt-value">{{ getNewValue(result) }}</code>
+          <button
+            type="button"
+            class="kt-copy kt-cut kt-cut-bare kt-cut-icon"
+            :title="copiedLabel === label ? t('tools.ipv4-range-expander.ui.copied') : t('tools.ipv4-range-expander.ui.copyResult')"
+            :aria-label="copiedLabel === label ? t('tools.ipv4-range-expander.ui.copied') : t('tools.ipv4-range-expander.ui.copyResult')"
+            @click="copyValue(label, getNewValue(result))"
+          >
+            <kt-icon v-if="copiedLabel === label" name="check" />
+            <kt-icon v-else name="copy" />
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -145,7 +147,8 @@ async function copyValue(label: string, value: string | undefined) {
 
 .range-tool {
   flex: 1 1 700px;
-  max-width: 1200px;
+  /* The field above the list is as wide as a field can be */
+  max-width: 860PX;
   container-type: inline-size;
 }
 

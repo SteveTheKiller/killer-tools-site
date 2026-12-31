@@ -65,20 +65,22 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
           </template>
         </button>
       </div>
-      <div
-        v-for="(row, i) in rows"
-        :key="i"
-        class="nato-row"
-        :class="{ 'nato-row-space': row.char === ' ' }"
-      >
-        <span class="nato-prompt">&gt;_</span>
-        <span class="nato-char" :class="{ 'nato-char-symbol': !row.isAlpha && row.char !== ' ' }">
-          {{ row.display }}
-        </span>
-        <span v-if="row.nato" class="nato-arrow">→</span>
-        <span class="nato-word" :class="{ 'nato-word-dim': !row.isAlpha }">
-          {{ row.nato || '&nbsp;' }}
-        </span>
+      <div class="kt-rows">
+        <div
+          v-for="(row, i) in rows"
+          :key="i"
+          class="nato-row"
+          :class="{ 'nato-row-space': row.char === ' ' }"
+        >
+          <span class="nato-prompt">&gt;_</span>
+          <span class="nato-char" :class="{ 'nato-char-symbol': !row.isAlpha && row.char !== ' ' }">
+            {{ row.display }}
+          </span>
+          <span v-if="row.nato" class="nato-arrow">→</span>
+          <span class="nato-word" :class="{ 'nato-word-dim': !row.isAlpha }">
+            {{ row.nato || '&nbsp;' }}
+          </span>
+        </div>
       </div>
     </div>
   </div>
@@ -151,12 +153,7 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
   align-items: center;
   gap: 10px;
   padding: 6px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   background: transparent !important;
-}
-
-.nato-row:last-child {
-  border-bottom: none;
 }
 
 .nato-row-space {

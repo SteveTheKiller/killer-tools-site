@@ -57,7 +57,6 @@ html:not(.dark) .kt-label              { color: rgba(0, 0, 0, 0.65); }
 html:not(.dark) .kt-value              { color: var(--kt-accent); }
 html:not(.dark) .kt-value-faded        { color: rgba(0, 0, 0, 0.50); }
 html:not(.dark) .kt-fallback           { color: rgba(0, 0, 0, 0.40); }
-html:not(.dark) .kt-row                { border-bottom-color: rgba(0, 0, 0, 0.10); }
 
 /* ── IPv4 Subnet Calculator uses .k-terminal (no 't'): mirror the words' light mode overrides ── */
 html:not(.dark) .k-terminal *       { color: rgba(0, 0, 0, 0.80); }
@@ -68,7 +67,6 @@ html:not(.dark) .k-status-label      { color: var(--kt-accent); }
 html:not(.dark) .viz-legend          { color: rgba(0, 0, 0, 0.55); }
 html:not(.dark) .bit-dot             { color: rgba(0, 0, 0, 0.30); }
 html:not(.dark) .slider-label        { color: rgba(0, 0, 0, 0.50); }
-html:not(.dark) .k-row               { border-bottom-color: rgba(0, 0, 0, 0.10); }
 
 /* ── Killer App landing page terminals (.terminal, .t-*) ── */
 .hero-terminal                       { border-radius: var(--kt-corner); overflow: hidden; }
@@ -289,13 +287,8 @@ html [class*="-category-header"][class] {
   align-items: center;
   gap: 10px;
   padding: 6px 10px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb),0.07);
   transition: background 0.1s;
   background: transparent;
-}
-
-.kt-row:last-child {
-  border-bottom: none;
 }
 
 .kt-row:hover {

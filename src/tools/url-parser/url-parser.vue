@@ -92,21 +92,23 @@ async function copyValue(key: string, value: string) {
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ section.name.toUpperCase() }}</span>
         </div>
-        <div
-          v-for="row in section.rows"
-          :key="row.label"
-          class="url-row"
-          :class="{ 'url-row-empty': !row.value }"
-          @click="copyValue(row.label, row.value)"
-        >
-          <span class="url-prompt">&gt;_</span>
-          <span class="url-label">{{ row.label }}</span>
-          <span v-if="row.value" class="url-value">{{ row.value }}</span>
-          <span v-else class="url-fallback">N/A</span>
-          <span class="url-copy-icon">
-            <kt-icon v-if="copiedKey === row.label" name="check" />
-            <kt-icon v-else-if="row.value" name="copy" />
-          </span>
+        <div class="kt-rows">
+          <div
+            v-for="row in section.rows"
+            :key="row.label"
+            class="url-row"
+            :class="{ 'url-row-empty': !row.value }"
+            @click="copyValue(row.label, row.value)"
+          >
+            <span class="url-prompt">&gt;_</span>
+            <span class="url-label">{{ row.label }}</span>
+            <span v-if="row.value" class="url-value">{{ row.value }}</span>
+            <span v-else class="url-fallback">N/A</span>
+            <span class="url-copy-icon">
+              <kt-icon v-if="copiedKey === row.label" name="check" />
+              <kt-icon v-else-if="row.value" name="copy" />
+            </span>
+          </div>
         </div>
       </div>
 
@@ -115,19 +117,21 @@ async function copyValue(key: string, value: string) {
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.url-parser.ui.params') }}</span>
         </div>
-        <div
-          v-for="[k, v] in searchParams"
-          :key="k"
-          class="url-row"
-          @click="copyValue(`param:${k}`, v)"
-        >
-          <span class="url-prompt url-prompt-dim">→</span>
-          <span class="url-param-key">{{ k }}</span>
-          <span class="url-value">{{ v }}</span>
-          <span class="url-copy-icon">
-            <kt-icon v-if="copiedKey === `param:${k}`" name="check" />
-            <kt-icon v-else name="copy" />
-          </span>
+        <div class="kt-rows">
+          <div
+            v-for="[k, v] in searchParams"
+            :key="k"
+            class="url-row"
+            @click="copyValue(`param:${k}`, v)"
+          >
+            <span class="url-prompt url-prompt-dim">→</span>
+            <span class="url-param-key">{{ k }}</span>
+            <span class="url-value">{{ v }}</span>
+            <span class="url-copy-icon">
+              <kt-icon v-if="copiedKey === `param:${k}`" name="check" />
+              <kt-icon v-else name="copy" />
+            </span>
+          </div>
         </div>
       </div>
     </div>
@@ -209,12 +213,10 @@ async function copyValue(key: string, value: string) {
   align-items: center;
   gap: 8px;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
 }
 
-.url-row:last-child { border-bottom: none; }
 .url-row:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 .url-row-empty { cursor: default; }
 .url-row-empty:hover { background: transparent !important; }

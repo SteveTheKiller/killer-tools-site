@@ -78,45 +78,47 @@ async function copyValue(label: string, value: string) {
         {{ t('tools.integer-base-converter.ui.output') }}
       </div>
 
-      <div
-        v-for="{ label, base } in fixedBases"
-        :key="base"
-        class="base-row"
-        :class="{ 'base-row-empty': !errorlessConvert({ value: input, fromBase: inputBase, toBase: base }) }"
-        @click="copyValue(label, errorlessConvert({ value: input, fromBase: inputBase, toBase: base }))"
-      >
-        <span class="base-prompt">&gt;_</span>
-        <span class="base-label">{{ label }} ({{ base }})</span>
-        <span class="base-value">{{ errorlessConvert({ value: input, fromBase: inputBase, toBase: base }) }}</span>
-        <span class="base-copy">
-          <kt-icon v-if="copiedLabel === label" name="check" />
-          <kt-icon v-else-if="errorlessConvert({ value: input, fromBase: inputBase, toBase: base })" name="copy" />
-        </span>
-      </div>
-
-      <!-- Custom base row -->
-      <div
-        class="base-row"
-        @click="copyValue('custom', errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase }))"
-      >
-        <span class="base-prompt">&gt;_</span>
-        <div class="base-custom-label" @click.stop>
-          <span class="base-label">{{ t('tools.integer-base-converter.ui.custom') }}</span>
-          <div class="base-mini-stepper">
-            <button class="base-mini-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="outputBase <= 2" @click="outputBase = Math.max(2, outputBase - 1)">
-              −
-            </button>
-            <span class="base-mini-val">{{ outputBase }}</span>
-            <button class="base-mini-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="outputBase >= 64" @click="outputBase = Math.min(64, outputBase + 1)">
-              +
-            </button>
-          </div>
+      <div class="kt-rows">
+        <div
+          v-for="{ label, base } in fixedBases"
+          :key="base"
+          class="base-row"
+          :class="{ 'base-row-empty': !errorlessConvert({ value: input, fromBase: inputBase, toBase: base }) }"
+          @click="copyValue(label, errorlessConvert({ value: input, fromBase: inputBase, toBase: base }))"
+        >
+          <span class="base-prompt">&gt;_</span>
+          <span class="base-label">{{ label }} ({{ base }})</span>
+          <span class="base-value">{{ errorlessConvert({ value: input, fromBase: inputBase, toBase: base }) }}</span>
+          <span class="base-copy">
+            <kt-icon v-if="copiedLabel === label" name="check" />
+            <kt-icon v-else-if="errorlessConvert({ value: input, fromBase: inputBase, toBase: base })" name="copy" />
+          </span>
         </div>
-        <span class="base-value">{{ errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase }) }}</span>
-        <span class="base-copy">
-          <kt-icon v-if="copiedLabel === 'custom'" name="check" />
-          <kt-icon v-else-if="errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase })" name="copy" />
-        </span>
+
+        <!-- Custom base row -->
+        <div
+          class="base-row"
+          @click="copyValue('custom', errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase }))"
+        >
+          <span class="base-prompt">&gt;_</span>
+          <div class="base-custom-label" @click.stop>
+            <span class="base-label">{{ t('tools.integer-base-converter.ui.custom') }}</span>
+            <div class="base-mini-stepper">
+              <button class="base-mini-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="outputBase <= 2" @click="outputBase = Math.max(2, outputBase - 1)">
+                −
+              </button>
+              <span class="base-mini-val">{{ outputBase }}</span>
+              <button class="base-mini-btn kt-cut kt-cut-bare kt-cut-icon" :disabled="outputBase >= 64" @click="outputBase = Math.min(64, outputBase + 1)">
+                +
+              </button>
+            </div>
+          </div>
+          <span class="base-value">{{ errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase }) }}</span>
+          <span class="base-copy">
+            <kt-icon v-if="copiedLabel === 'custom'" name="check" />
+            <kt-icon v-else-if="errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase })" name="copy" />
+          </span>
+        </div>
       </div>
     </div>
   </div>
@@ -125,7 +127,8 @@ async function copyValue(label: string, value: string) {
 <style scoped>
 .base-tool {
   flex: 1 1 600px;
-  max-width: 1000px;
+  /* The field above the list is as wide as a field can be */
+  max-width: 860PX;
   container-type: inline-size;
 }
 
@@ -208,13 +211,11 @@ async function copyValue(label: string, value: string) {
   align-items: center;
   gap: 10px;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
   background: transparent !important;
 }
 
-.base-row:last-child { border-bottom: none; }
 .base-row:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 .base-row-empty { cursor: default; }
 

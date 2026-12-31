@@ -57,7 +57,7 @@ update('kelvin');
 
 <template>
   <div class="tc-wrap">
-    <div class="tc-terminal kt-terminal">
+    <div class="tc-terminal kt-terminal kt-rows">
       <div
         v-for="[key, { title, unit }] in Object.entries(units)"
         :key="key"
@@ -91,12 +91,7 @@ update('kelvin');
   display: grid;
   grid-template-columns: auto 120px 1fr 52px;
   align-items: center;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   transition: background 0.1s;
-}
-
-.tc-row:last-child {
-  border-bottom: none;
 }
 
 .tc-row:focus-within {

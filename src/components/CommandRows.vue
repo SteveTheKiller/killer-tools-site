@@ -19,7 +19,7 @@ function copyCommand(command: string, label: string) {
 
 <template>
   <div class="command-table kt-out">
-    <ul>
+    <ul class="kt-rows">
       <li v-for="row in rows" :key="row.command">
         <code dir="ltr"><span v-for="line in linesOf(row.command)" :key="line.join('')"><template v-for="(part, at) in line" :key="at"><b>{{ part }}</b><wbr></template></span></code>
         <span class="command-text">{{ row.text }}</span>
@@ -37,7 +37,6 @@ function copyCommand(command: string, label: string) {
 .command-table { width: fit-content; max-width: 100%; margin: 0 0 12px; font-size: 13px; line-height: 1.5; }
 ul { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, max-content) auto; margin: 0; padding: 0; list-style: none; }
 li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 30px; }
-li + li { border-top: 1px solid var(--kt-chrome-border, #1f1f1f); }
 /* The font joins two dashes or slashes into one sign. Here each is shown as it has to be typed. */
 code { justify-self: start; padding: 4px 12px; color: var(--kt-accent); font: inherit; font-variant-ligatures: no-contextual; }
 /* What wraps is set in, so the start of the next command can be seen. */

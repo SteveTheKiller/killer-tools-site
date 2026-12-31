@@ -54,7 +54,7 @@ async function copyVendor() {
         <span class="kt-terminal-bar-title">{{ copied ? t('tools.mac-address-lookup.ui.copiedTitle') : t('tools.mac-address-lookup.ui.vendorInfoTitle') }}</span>
       </div>
 
-      <template v-if="lines.length">
+      <div v-if="lines.length" class="kt-rows">
         <div
           v-for="(line, i) in lines"
           :key="i"
@@ -62,7 +62,7 @@ async function copyVendor() {
         >
           <code class="kt-value">{{ line }}</code>
         </div>
-      </template>
+      </div>
       <div v-else class="kt-row mac-row">
         <code class="kt-fallback">{{ t(isPrivateMacAddress(macAddress) ? 'tools.mac-address-lookup.ui.privateAddress' : 'tools.mac-address-lookup.ui.unknownVendor') }}</code>
       </div>

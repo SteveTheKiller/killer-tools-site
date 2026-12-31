@@ -113,21 +113,23 @@ async function copyValue(key: string, value: string) {
           <div class="ph-section-header">
             {{ section.name.toUpperCase() }}
           </div>
-          <div
-            v-for="row in section.rows"
-            :key="row.label"
-            class="ph-row"
-            :class="{ 'ph-row-empty': !row.value }"
-            @click="copyValue(row.label, row.value)"
-          >
-            <span class="ph-prompt">&gt;_</span>
-            <span class="ph-label">{{ row.label }}</span>
-            <span v-if="row.value" class="ph-value">{{ row.value }}</span>
-            <span v-else class="ph-fallback">N/A</span>
-            <span class="ph-copy-icon">
-              <kt-icon v-if="copiedKey === row.label" name="check" />
-              <kt-icon v-else-if="row.value" name="copy" />
-            </span>
+          <div class="kt-rows">
+            <div
+              v-for="row in section.rows"
+              :key="row.label"
+              class="ph-row"
+              :class="{ 'ph-row-empty': !row.value }"
+              @click="copyValue(row.label, row.value)"
+            >
+              <span class="ph-prompt">&gt;_</span>
+              <span class="ph-label">{{ row.label }}</span>
+              <span v-if="row.value" class="ph-value">{{ row.value }}</span>
+              <span v-else class="ph-fallback">N/A</span>
+              <span class="ph-copy-icon">
+                <kt-icon v-if="copiedKey === row.label" name="check" />
+                <kt-icon v-else-if="row.value" name="copy" />
+              </span>
+            </div>
           </div>
         </template>
       </template>
@@ -207,14 +209,9 @@ async function copyValue(key: string, value: string) {
   align-items: center;
   gap: 10px;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
   background: transparent !important;
-}
-
-.ph-row:last-child {
-  border-bottom: none;
 }
 
 .ph-row:hover {

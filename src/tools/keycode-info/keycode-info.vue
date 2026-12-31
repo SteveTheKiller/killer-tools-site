@@ -58,7 +58,7 @@ async function copyValue(label: string, value: string) {
     </div>
 
     <!-- Fields terminal (always rendered) -->
-    <div class="kc-terminal kt-terminal">
+    <div class="kc-terminal kt-terminal kt-rows">
       <div
         v-for="{ label, value } in fields"
         :key="label"
@@ -152,14 +152,9 @@ async function copyValue(label: string, value: string) {
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
   background: transparent !important;
-}
-
-.kc-row:last-child {
-  border-bottom: none;
 }
 
 .kc-row:hover {

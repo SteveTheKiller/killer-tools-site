@@ -129,7 +129,7 @@ const groupedAuth = computed(() => {
             <div v-if="result.returnPathMismatch" class="kt-alert kt-alert-warning" style="margin: 8px 12px; font-size: 0.75rem;">
               {{ t('tools.email-header-parser.ui.otherDomain', { header: 'Return-Path' }) }}
             </div>
-            <div class="ehp-terminal-body">
+            <div class="ehp-terminal-body kt-rows">
               <div v-for="field in result.fields" :key="field.label" class="ehp-row">
                 <span class="ehp-label">{{ field.label }}</span>
                 <span class="ehp-value">{{ field.value }}</span>
@@ -146,7 +146,7 @@ const groupedAuth = computed(() => {
               <span class="ehp-terminal-title">{{ t('tools.email-header-parser.ui.deliveryHops') }}</span>
               <span class="ehp-terminal-sub">{{ t('tools.email-header-parser.ui.oldestFirst') }}</span>
             </div>
-            <div class="ehp-terminal-body">
+            <div class="ehp-terminal-body kt-rows">
               <div v-for="(hop, i) in [...result.hops].reverse()" :key="i" class="ehp-hop">
                 <div class="ehp-hop-num">
                   {{ String(i + 1).padStart(2, '0') }}
@@ -207,7 +207,7 @@ const groupedAuth = computed(() => {
             <div class="ehp-terminal-bar">
               <span class="ehp-terminal-title">{{ t('tools.email-header-parser.ui.spamAnalysis') }}</span>
             </div>
-            <div class="ehp-terminal-body">
+            <div class="ehp-terminal-body kt-rows">
               <div v-if="result.scl" class="ehp-row">
                 <span class="ehp-label">SCL</span>
                 <span class="ehp-value">{{ result.scl }}: {{ result.sclLabel }}</span>
@@ -257,11 +257,9 @@ const groupedAuth = computed(() => {
   align-items: start;
   gap: 10px;
   padding: 6px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   transition: background 0.1s;
   background: transparent !important;
 }
-.ehp-row:last-child { border-bottom: none; }
 .ehp-row:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 
 .ehp-label {
@@ -284,11 +282,9 @@ const groupedAuth = computed(() => {
   grid-template-columns: 28px 1fr;
   gap: 8px;
   padding: 8px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   font-size: 0.72rem;
   line-height: 1.5;
 }
-.ehp-hop:last-child { border-bottom: none; }
 
 .ehp-hop-num {
   font-size: 0.68rem;

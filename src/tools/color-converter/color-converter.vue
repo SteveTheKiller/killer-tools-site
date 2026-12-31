@@ -82,35 +82,37 @@ async function copyValue(key: string, value: string) {
         {{ t('tools.color-converter.ui.formats') }}
       </div>
 
-      <div
-        v-for="key in outputKeys"
-        :key="key"
-        class="color-row"
-      >
-        <span class="color-prompt">&gt;_</span>
-        <span class="color-label">
-          {{ formats[key].label }}
-          <ErrorText v-if="formats[key].validation.attrs.validationStatus === 'error'" :name="formats[key].validation.attrs.feedback" />
-        </span>
-        <input
-          v-model="formats[key].value.value"
-          class="color-value-input kt-field"
-          :aria-invalid="formats[key].validation.attrs.validationStatus === 'error'"
-          :placeholder="formats[key].placeholder"
-          spellcheck="false"
-          autocomplete="off"
-          @input="(e: Event) => updateColorValue(formats[key].parse((e.target as HTMLInputElement).value), key)"
+      <div class="kt-rows">
+        <div
+          v-for="key in outputKeys"
+          :key="key"
+          class="color-row"
         >
-        <button
-          type="button"
-          class="color-copy kt-cut kt-cut-bare kt-cut-icon"
-          :disabled="!formats[key].value.value"
-          :aria-label="`${t('components.textareaCopyable.copy')}: ${key}`"
-          @click="copyValue(key, formats[key].value.value)"
-        >
-          <kt-icon v-if="copiedLabel === key" name="check" />
-          <kt-icon v-else name="copy" />
-        </button>
+          <span class="color-prompt">&gt;_</span>
+          <span class="color-label">
+            {{ formats[key].label }}
+            <ErrorText v-if="formats[key].validation.attrs.validationStatus === 'error'" :name="formats[key].validation.attrs.feedback" />
+          </span>
+          <input
+            v-model="formats[key].value.value"
+            class="color-value-input kt-field"
+            :aria-invalid="formats[key].validation.attrs.validationStatus === 'error'"
+            :placeholder="formats[key].placeholder"
+            spellcheck="false"
+            autocomplete="off"
+            @input="(e: Event) => updateColorValue(formats[key].parse((e.target as HTMLInputElement).value), key)"
+          >
+          <button
+            type="button"
+            class="color-copy kt-cut kt-cut-bare kt-cut-icon"
+            :disabled="!formats[key].value.value"
+            :aria-label="`${t('components.textareaCopyable.copy')}: ${key}`"
+            @click="copyValue(key, formats[key].value.value)"
+          >
+            <kt-icon v-if="copiedLabel === key" name="check" />
+            <kt-icon v-else name="copy" />
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -159,13 +161,11 @@ async function copyValue(key: string, value: string) {
   align-items: center;
   gap: 12px;
   padding: 7px 12px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
   cursor: pointer;
   transition: background 0.1s;
   background: transparent !important;
 }
 
-.color-row:last-child { border-bottom: none; }
 .color-row:hover { background: rgba(var(--kt-accent-rgb), 0.05) !important; }
 
 .color-prompt {
