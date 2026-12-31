@@ -1,23 +1,21 @@
 <script setup lang="ts">
 import { useDataI18n } from '@/composable/dataI18n';
+import { useShareLink } from '@/composable/shareLink';
 import { codeRank, codesFirst } from '@/utils/codesFirst';
 import { portCategories } from './port-protocol-reference.constants';
 
 const { t } = useI18n();
 const tr = useDataI18n(import.meta.glob('./locales/*.json'));
 
+const PROTOCOLS = ['TCP', 'UDP', 'TCP/UDP'];
 const search = ref('');
-const copiedValue = ref<string | null>(null);
 const filterDangerous = ref(false);
 const filterProtocol = ref('');
-
-function copyValue(value: string) {
-  navigator.clipboard.writeText(value);
-  copiedValue.value = value;
-  setTimeout(() => {
-    copiedValue.value = null;
-  }, 1500);
-}
+useShareLink({
+  q: search,
+  protocol: filterProtocol,
+  dangerous: computed({ get: () => (filterDangerous.value ? 'yes' : ''), set: value => (filterDangerous.value = value === 'yes') }),
+}, { fits: { protocol: PROTOCOLS, dangerous: ['yes'] } });
 
 const filtered = computed(() => {
   const q = search.value.toLowerCase().trim();
@@ -69,7 +67,7 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
       />
       <KtSwitch
         v-model:value="filterProtocol"
-        :options="['', 'TCP', 'UDP', 'TCP/UDP'].map(value => ({ value, label: value || t('tools.portProtocolReference.ui.allProtocols') }))"
+        :options="['', ...PROTOCOLS].map(value => ({ value, label: value || t('tools.portProtocolReference.ui.allProtocols') }))"
       />
       <button
         type="button"
@@ -81,165 +79,43 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
       </button>
     </div>
 
-    <div class="mb-4 text-xs op-65">
+    <div class="mb-4 text-sm op-80">
       {{ t('tools.portProtocolReference.ui.showingPorts', { count: totalVisible }) }}
     </div>
 
-    <div class="ppr-grid">
+    <div class="lookup-grid">
       <template v-for="{ ports, category } of filtered" :key="category">
-        <div
-          v-for="p of ports"
-          :key="`${category}-${p.port}-${p.protocol}-${p.service}`"
-          class="kt-terminal ppr-card"
-        >
-          <div
-            class="kt-terminal-bar ppr-bar"
-            :class="{ 'ppr-bar-copied': copiedValue === String(p.port) }"
-            :title="copiedValue === String(p.port) ? t('tools.portProtocolReference.ui.copied') : t('tools.portProtocolReference.ui.clickToCopy')"
-            @click="copyValue(String(p.port))"
-          >
-            <code class="ppr-port">{{ copiedValue === String(p.port) ? t('tools.portProtocolReference.ui.copiedCheck') : p.port }}</code>
-            <div class="ppr-pills">
-              <span class="ppr-proto kt-cut-tag" :class="`ppr-proto-${p.protocol === 'TCP' ? 'tcp' : p.protocol === 'UDP' ? 'udp' : 'both'}`">{{ p.protocol }}</span>
-              <span v-if="p.dangerous" class="ppr-dangerous-pill kt-cut-tag">{{ t('tools.portProtocolReference.ui.dangerousPill') }}</span>
-            </div>
-          </div>
-
-          <div class="ppr-body">
-            <div class="ppr-category">
+        <LookupCard v-for="p of ports" :key="`${category}-${p.port}-${p.protocol}-${p.service}`" :code="p.port" :tip="t('tools.portProtocolReference.ui.clickToCopy')">
+          <template #tags>
+            <span class="kt-piece kt-cut-tag" :class="{ 'kt-piece-info': p.protocol === 'TCP', 'kt-piece-good': p.protocol === 'UDP' }">{{ p.protocol }}</span>
+            <span v-if="p.dangerous" class="kt-piece kt-piece-medium kt-cut-tag">{{ t('tools.portProtocolReference.ui.dangerousPill') }}</span>
+          </template>
+          <div>
+            <div class="lookup-small">
               {{ tr(category) }}
             </div>
-            <div class="ppr-service">
+            <div class="lookup-what">
               {{ p.service }}
             </div>
-            <div class="ppr-desc">
-              {{ tr(p.description) }}
-            </div>
-            <div v-if="p.notes" class="ppr-notes kt-cut-tag">
-              <CveText :text="tr(p.notes)" />
-            </div>
           </div>
-        </div>
+          <div class="lookup-line">
+            {{ tr(p.description) }}
+          </div>
+          <div v-if="p.notes" class="ppr-notes kt-cut-tag">
+            <CveText :text="tr(p.notes)" />
+          </div>
+        </LookupCard>
       </template>
     </div>
   </div>
 </template>
 
 <style scoped>
-.kt-terminal-bar { background: var(--kt-term-bar-bg) !important; }
-
-.ppr-grid {
-  columns: 240px auto;
-  column-gap: 8px;
-}
-.ppr-grid > * {
-  break-inside: avoid;
-  margin-bottom: 8px;
-}
-
-.ppr-bar {
-  padding: 16px 16px 0 !important;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: background 0.1s;
-}
-
-.ppr-bar-copied {
-  background: rgba(var(--kt-accent-rgb), 0.22) !important;
-}
-
-.ppr-port {
-  line-height: 0.8;
-  position: relative;
-  top: 1.2px;
-  flex: 1;
-  font-size: 1.35rem;
-  font-weight: normal;
-  color: rgba(255, 255, 255, 0.94);
-  letter-spacing: 0.05em;
-  font-family: var(--kt-font-code);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-html:not(.dark) .ppr-port {
-  color: rgba(0, 0, 0, 0.85);
-  text-shadow: none;
-}
-
-.ppr-pills {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-
-.ppr-proto {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
-.ppr-proto-tcp  { background: rgba(59,130,246,0.15); color: #60a5fa; }
-.ppr-proto-udp  { background: rgba(var(--kt-accent-rgb), 0.12);  color: var(--kt-accent); }
-.ppr-proto-both { background: rgba(255,255,255,0.16); color: rgba(255,255,255,0.5); }
-
-.ppr-dangerous-pill {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  background: rgba(234,179,8,0.12);
-  color: #ca8a04;
-}
-
-.ppr-body {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.ppr-category {
-  font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.35);
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.ppr-service {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--kt-heading, var(--kt-accent));
-  line-height: 1.3;
-}
-
-.ppr-desc {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.55);
-  line-height: 1.5;
-  padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
+/* What is dangerous about a port, in the color of its piece */
 .ppr-notes {
-  padding: 6px 9px;
-  font-size: 0.72rem;
-  line-height: 1.5;
-  background: rgba(234, 179, 8, 0.14);
-  color: #ca8a04;
+  padding: 7px 10px;
+  background: color-mix(in srgb, #fb923c 18%, var(--cut-under));
+  color: #ffc48f;
 }
-
-/* A little less than 85% gives, so that no line of a card breaks earlier for it */
-@media (min-width: 766px) {
-  .ppr-body { padding-inline: 13PX; }
-  .ppr-notes { font-size: 9.5PX; }
-}
+html:not(.dark) .ppr-notes { color: #7a3300; }
 </style>

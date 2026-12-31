@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 // Buttons that are something else: fields that open a list, rows of a list, tabs, the words of a switch, cells of a table,
-// steps on a dial and swatches
-const NO_BUTTONS = /-trigger\b|\bkt-switch-word\b|\bkt-quad-button\b|-option\b|-item\b|-tab\b|"acc"|\b(?:kt-field|kt-list-row|bit-sq|ch-checkbox|swatch)\b/;
+// steps on a dial and swatches. Also codes that a click copies: they're a heading on its stroke, or a line on dark paper.
+const NO_BUTTONS = /"kt-copy-heading"|"(?:lookup-copy|cve-vector) kt-cut-tag"|-trigger\b|\bkt-switch-word\b|\bkt-quad-button\b|-option\b|-item\b|-tab\b|"acc"|\b(?:kt-field|kt-list-row|bit-sq|ch-checkbox|swatch)\b/;
 // The menu's two buttons have the bar's own quiet piece, which is plain kt-cut
 const ROLES = /\bkt-cut-(?:main|gray|bare|choice)\b|"sider-collapse kt-cut /;
 

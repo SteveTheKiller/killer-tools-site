@@ -3,8 +3,8 @@ import type { EmojiInfo } from './emoji.types';
 import emojiKeywords from 'emojilib';
 import _ from 'lodash';
 import emojiUnicodeData from 'unicode-emoji-json';
-import useDebouncedRef from '@/composable/debouncedref';
 import { useFuzzySearch } from '@/composable/fuzzySearch';
+import { useShareLink } from '@/composable/shareLink';
 
 const escapeUnicode = ({ emoji }: { emoji: string }) => emoji.split('').map(unit => `\\u${unit.charCodeAt(0).toString(16).padStart(4, '0')}`).join('');
 const getEmojiCodePoints = ({ emoji }: { emoji: string }) => emoji.codePointAt(0) ? `0x${emoji.codePointAt(0)?.toString(16)}` : undefined;
@@ -26,7 +26,9 @@ const emojisGroups: { emojiInfos: EmojiInfo[], group: string }[] = _
 
 const { t } = useI18n();
 
-const searchQuery = useDebouncedRef('', 500);
+const typed = ref('');
+useShareLink({ q: typed });
+const searchQuery = refDebounced(typed, 500);
 
 const { searchResult } = useFuzzySearch({
   search: searchQuery,
@@ -44,7 +46,7 @@ const { searchResult } = useFuzzySearch({
   <div mx-auto max-w-2400px important:flex-1>
     <div flex items-center gap-3>
       <c-input-text
-        v-model:value="searchQuery"
+        v-model:value="typed"
         :placeholder="t('tools.emoji-picker.ui.searchPlaceholder')"
         mx-auto max-w-600px
       >

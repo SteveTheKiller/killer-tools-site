@@ -1,20 +1,16 @@
 <script setup lang="ts">
 import { useDataI18n } from '@/composable/dataI18n';
 import { useFuzzySearch } from '@/composable/fuzzySearch';
+import { useShareLink } from '@/composable/shareLink';
 import { errorsByCategory } from './windows-error-codes.constants';
 
 const { t } = useI18n();
 const tr = useDataI18n(import.meta.glob('./locales/*.json'));
 
 const search = ref('');
-const copiedValue = ref<string | null>(null);
+useShareLink({ q: search });
 
-const severityColor = {
-  Info: 'default',
-  Warning: 'warning',
-  Error: 'error',
-  Critical: 'error',
-} as const;
+const severityPiece = { Info: '', Warning: 'kt-piece-medium', Error: 'kt-piece-high', Critical: 'kt-piece-high' } as const;
 
 const allErrors = errorsByCategory.flatMap(({ errors, category }) =>
   errors.map(e => ({ ...e, category })),
@@ -40,14 +36,6 @@ const filtered = computed(() => {
   }
   return [{ category: t('tools.windows-error-codes.ui.searchResults'), errors: searchResult.value }];
 });
-
-function copyValue(value: string) {
-  navigator.clipboard.writeText(value);
-  copiedValue.value = value;
-  setTimeout(() => {
-    copiedValue.value = null;
-  }, 1500);
-}
 </script>
 
 <template>
@@ -60,148 +48,27 @@ function copyValue(value: string) {
       mb-4
     />
 
-    <div v-for="{ errors, category } of filtered" :key="category" class="wec-section">
-      <div class="wec-category-header">
+    <div v-for="{ errors, category } of filtered" :key="category" class="lookup-section">
+      <div class="lookup-category-header">
         <span class="kt-heading">{{ tr(category) }}</span>
       </div>
 
-      <div class="wec-grid">
-        <div
-          v-for="{ hex, decimal, name, description, severity } of errors"
-          :key="hex"
-          class="kt-terminal wec-card"
-        >
-          <div
-            class="kt-terminal-bar wec-bar"
-            :class="{ 'wec-bar-copied': copiedValue === hex }"
-            :title="copiedValue === hex ? t('tools.windows-error-codes.ui.copied') : t('tools.windows-error-codes.ui.clickToCopy')"
-            @click="copyValue(hex)"
-          >
-            <code class="wec-hex">{{ copiedValue === hex ? `✓ ${t('tools.windows-error-codes.ui.copiedShort')}` : hex }}</code>
-            <span class="wec-severity kt-cut-tag" :class="`wec-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
+      <div class="lookup-grid">
+        <LookupCard v-for="{ hex, decimal, name, description, severity } of errors" :key="hex" :code="hex" :tip="t('tools.windows-error-codes.ui.clickToCopy')">
+          <template #tags>
+            <span class="kt-piece kt-cut-tag" :class="severityPiece[severity]">{{ tr(severity) }}</span>
+          </template>
+          <div class="lookup-what">
+            {{ name }}
           </div>
-
-          <div class="wec-body">
-            <div class="wec-name">
-              {{ name }}
-            </div>
-            <div class="wec-decimal">
-              {{ t('tools.windows-error-codes.ui.decimal', { decimal }) }}
-            </div>
-            <div class="wec-desc">
-              {{ tr(description) }}
-            </div>
+          <div class="lookup-small">
+            {{ t('tools.windows-error-codes.ui.decimal', { decimal }) }}
           </div>
-        </div>
+          <div class="lookup-line">
+            {{ tr(description) }}
+          </div>
+        </LookupCard>
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.kt-terminal-bar { background: var(--kt-term-bar-bg) !important; }
-
-.wec-section {
-  margin-bottom: 32px;
-}
-
-.wec-category-header {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--kt-accent);
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  padding: 0 2px 8px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.15);
-  margin-bottom: 12px;
-}
-
-.wec-grid {
-  columns: 240px auto;
-  column-gap: 8px;
-}
-.wec-grid > * {
-  break-inside: avoid;
-  margin-bottom: 8px;
-}
-
-.wec-bar {
-  padding: 16px 16px 0 !important;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: background 0.1s;
-}
-
-.wec-bar-copied {
-  background: rgba(var(--kt-accent-rgb), 0.22) !important;
-}
-
-.wec-hex {
-  line-height: 0.8;
-  position: relative;
-  top: 1.2px;
-  flex: 1;
-  font-size: 1.35rem;
-  font-weight: normal;
-  color: rgba(255, 255, 255, 0.92);
-  letter-spacing: 0.05em;
-  font-family: var(--kt-font-code);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-html:not(.dark) .wec-hex {
-  text-shadow: none;
-}
-
-.wec-severity {
-  flex-shrink: 0;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  white-space: nowrap;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
-.wec-sev-default { background: rgba(255,255,255,0.16); color: rgba(255,255,255,0.5); }
-.wec-sev-warning  { background: rgba(234,179,8,0.12);  color: #ca8a04; }
-.wec-sev-error    { background: rgba(239,68,68,0.12);  color: #f87171; }
-
-.wec-body {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-/* A pixel less at the sides than 85% gives, so that no line of a card breaks earlier for it */
-@media (min-width: 766px) {
-  .wec-body { padding-inline: 13PX; }
-}
-
-.wec-name {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--kt-heading, var(--kt-accent));
-  line-height: 1.3;
-  word-break: break-word;
-}
-
-.wec-decimal {
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.78);
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  letter-spacing: 0.03em;
-}
-
-.wec-desc {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.78);
-  line-height: 1.5;
-  padding-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-</style>

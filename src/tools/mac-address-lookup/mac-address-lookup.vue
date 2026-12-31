@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import db from 'oui-data';
+import { useShareLink } from '@/composable/shareLink';
 import { macAddressValidationRules } from '@/utils/macAddress';
 import { isPrivateMacAddress } from '@/utils/privateMac';
 
@@ -8,6 +9,7 @@ const { t } = useI18n();
 const getVendorValue = (address: string) => address.trim().replace(/[.:-]/g, '').toUpperCase().substring(0, 6);
 
 const macAddress = ref('20:37:06:12:34:56');
+useShareLink({ q: macAddress });
 const details = computed<string | undefined>(() => (db as Record<string, string>)[getVendorValue(macAddress.value)]);
 const lines = computed(() => details.value?.split('\n').filter(l => l.trim()) ?? []);
 

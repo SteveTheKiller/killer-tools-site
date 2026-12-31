@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils';
 import { describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
+import { createMemoryHistory, createRouter } from 'vue-router';
 import NdrLookup from '@/tools/exchange-ndr-lookup/exchange-ndr-lookup.vue';
 import SkuDecoder from '@/tools/m365-sku-decoder/m365-sku-decoder.vue';
 import PortReference from '@/tools/port-protocol-reference/port-protocol-reference.vue';
@@ -28,7 +29,7 @@ describe('codes first', () => {
     ['license GUID', SkuDecoder, 'guid'],
     ['port', PortReference, 'port'],
   ])('%s: the exact match stands first', (_, tool, field) => {
-    const page = mount(tool, { shallow: true, global: { plugins: [createI18n({ legacy: false, locale: 'en', missingWarn: false, fallbackWarn: false })] } });
+    const page = mount(tool, { shallow: true, global: { plugins: [createI18n({ legacy: false, locale: 'en', missingWarn: false, fallbackWarn: false }), createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component: {} }] })] } });
     const state = page.vm as unknown as { search: string, filtered: Record<string, Entry[]>[] };
     const entries = () => state.filtered.flatMap(group => Object.values(group).find(Array.isArray)!);
     const codes = [...new Set(entries().map(entry => String(entry[field])))];

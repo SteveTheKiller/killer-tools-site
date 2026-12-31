@@ -483,7 +483,7 @@ html .home-newest {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   padding: 2px 9px;
   white-space: nowrap;
@@ -496,27 +496,15 @@ html .home-newest {
   color: rgba(255, 255, 255, 0.75);
 }
 
-.kt-tag-success {
-  /* Semantic indicator green (Pass / healthy), deliberately NOT theme-accent -
-     matches the fixed amber warning and red error tags */
-  background: rgba(30, 165, 76, 0.22);
-  color: #5fdc8a;
-}
-
-.kt-tag-warning {
-  background: rgba(200, 140, 0, 0.22);
-  color: rgb(255, 200, 75);
-}
-
-.kt-tag-error {
-  background: rgba(200, 50, 50, 0.26);
-  color: rgb(255, 135, 135);
-}
-
-.kt-tag-info {
-  background: rgba(60, 140, 210, 0.24);
-  color: rgb(130, 195, 255);
-}
+/* How something is: one solid piece with dark letters, in the same colors as kt-piece (kt-terminal.css), whatever the theme's color is */
+.kt-tag-success,
+.kt-tag-warning,
+.kt-tag-error,
+.kt-tag-info { color: #111; }
+.kt-tag-success { background: #4ade80; }
+.kt-tag-warning { background: #fb923c; }
+.kt-tag-error { background: #f87171; }
+.kt-tag-info { background: #60a5fa; }
 
 .kt-tag-primary {
   background: rgba(var(--kt-accent-rgb),0.2);
@@ -619,14 +607,6 @@ html:not(.dark) .feature-desc {
   color: #2e3440 !important;
 }
 
-/* Group Policy Reference: cyan registry keys invisible on light */
-.gpr-registry-key {
-  color: cyan;
-}
-html:not(.dark) .gpr-registry-key {
-  color: #007a8a !important;
-}
-
 /* ── Terminal output blocks: always dark regardless of theme ── */
 /* Outer containers */
 .command-block,
@@ -722,11 +702,7 @@ html:not(.dark) .kt-tag-default {
   background: rgba(0, 0, 0, 0.13);
   color: rgba(0, 0, 0, 0.78);
 }
-html:not(.dark) .kt-tag-success { color: var(--kt-accent); }
 html:not(.dark) .kt-tag-primary { background: var(--kt-accent-sel); }
-html:not(.dark) .kt-tag-warning { color: #6e4600; }
-html:not(.dark) .kt-tag-error   { color: #96131a; }
-html:not(.dark) .kt-tag-info    { color: #164a84; }
 
 html:not(.dark) .kt-section-label { color: rgba(0, 0, 0, 0.45); }
 
@@ -744,67 +720,14 @@ html:not(.dark) .kt-alert-info {
 /* ── Domain Lookup ── */
 html:not(.dark) .whois-terminal-title { color: var(--kt-accent) !important; }
 html:not(.dark) .whois-prompt       { color: rgba(var(--kt-accent-rgb),0.55) !important; }
-html:not(.dark) .whois-label        { color: rgba(0, 0, 0, 0.50) !important; }
-html:not(.dark) .whois-body-text    { color: rgba(0, 0, 0, 0.55) !important; }
+html:not(.dark) .whois-label        { color: rgba(0, 0, 0, 0.68) !important; }
+html:not(.dark) .whois-body-text    { color: rgba(0, 0, 0, 0.78) !important; }
 html:not(.dark) .whois-record-block { color: rgba(0, 0, 0, 0.75) !important; }
 html:not(.dark) .whois-record-row .whois-value { color: rgba(0, 0, 0, 0.75) !important; }
-html:not(.dark) .whois-status-desc  { color: rgba(0, 0, 0, 0.40) !important; }
-html:not(.dark) .whois-contact-role { color: rgba(0, 0, 0, 0.35) !important; background: rgba(0,0,0,0.03) !important; }
-html:not(.dark) .whois-remark-title { color: rgba(0, 0, 0, 0.50) !important; }
-html:not(.dark) .whois-remark-line  { color: rgba(0, 0, 0, 0.40) !important; }
-
-/* ── Exchange NDR Lookup ── */
-html:not(.dark) .ndr-name           { color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .ndr-description    { color: rgba(0, 0, 0, 0.60) !important; }
-html:not(.dark) .ndr-kv-label       { color: rgba(0, 0, 0, 0.45) !important; }
-html:not(.dark) .ndr-kv-value       { color: rgba(0, 0, 0, 0.75) !important; }
-html:not(.dark) .ndr-kv-fix         { color: var(--kt-accent) !important; }
-html:not(.dark) .ndr-kv-block       { border-color: rgba(0, 0, 0, 0.10) !important; }
-html:not(.dark) .ndr-sev-default    { background: rgba(0,0,0,0.05) !important; color: rgba(0,0,0,0.50) !important; border-color: rgba(0,0,0,0.12) !important; }
-html:not(.dark) .ndr-sev-error      { color: #b91c1c !important; }
-
-/* ── Category headers (between card groups): all tools ── */
-html:not(.dark) .ndr-category-header,
-html:not(.dark) .hsc-category-header,
-html:not(.dark) .wec-category-header,
-html:not(.dark) .wel-category-header,
-html:not(.dark) .sku-category-header { color: var(--kt-accent) !important; border-bottom-color: rgba(var(--kt-accent-rgb), 0.25) !important; }
-
-/* ── Group Policy Reference ── */
-html:not(.dark) .gpr-name           { color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .gpr-path           { color: rgba(0, 0, 0, 0.60) !important; }
-html:not(.dark) .gpr-kv-label       { color: rgba(0, 0, 0, 0.45) !important; }
-html:not(.dark) .gpr-kv-value       { color: rgba(0, 0, 0, 0.80) !important; }
-html:not(.dark) .gpr-kv-block       { border-color: rgba(0, 0, 0, 0.10) !important; }
-html:not(.dark) .gpr-registry       { color: #007a8a !important; background: rgba(0,122,138,0.06) !important; border-color: rgba(0,122,138,0.25) !important; }
-html:not(.dark) .gpr-sev-default    { background: rgba(0,0,0,0.05) !important; color: rgba(0,0,0,0.50) !important; border-color: rgba(0,0,0,0.12) !important; }
-html:not(.dark) .gpr-sev-error      { color: #b91c1c !important; }
-
-/* ── Windows Event Lookup ── */
-html:not(.dark) .wel-name           { color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .wel-desc           { color: rgba(0, 0, 0, 0.58) !important; border-top-color: rgba(0,0,0,0.08) !important; }
-
-/* ── Windows Error Codes ── */
-html:not(.dark) .wec-name           { color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .wec-decimal        { color: rgba(0, 0, 0, 0.40) !important; }
-html:not(.dark) .wec-desc           { color: rgba(0, 0, 0, 0.58) !important; border-top-color: rgba(0,0,0,0.08) !important; }
-html:not(.dark) .wec-sev-default    { background: rgba(0,0,0,0.05) !important; color: rgba(0,0,0,0.50) !important; border-color: rgba(0,0,0,0.12) !important; }
-html:not(.dark) .wec-sev-error      { color: #b91c1c !important; }
-
-/* ── HTTP Status Codes ── */
-html:not(.dark) .hsc-name           { color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .hsc-desc           { color: rgba(0, 0, 0, 0.58) !important; border-top-color: rgba(0,0,0,0.08) !important; }
-
-/* ── Port Protocol Reference ── */
-html:not(.dark) .ppr-category       { color: rgba(0, 0, 0, 0.65) !important; }
-html:not(.dark) .ppr-service        { color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .ppr-desc           { color: rgba(0, 0, 0, 0.58) !important; border-top-color: rgba(0,0,0,0.08) !important; }
-html:not(.dark) .ppr-proto-both     { background: rgba(0,0,0,0.05) !important; color: rgba(0,0,0,0.50) !important; border-color: rgba(0,0,0,0.12) !important; }
-
-/* ── M365 SKU Decoder ── */
-html:not(.dark) .sku-name           { color: rgba(0, 0, 0, 0.88) !important; }
-html:not(.dark) .sku-desc           { color: rgba(0, 0, 0, 0.55) !important; }
-html:not(.dark) .sku-tier-default   { background: rgba(0,0,0,0.05) !important; color: rgba(0,0,0,0.50) !important; border-color: rgba(0,0,0,0.12) !important; }
+html:not(.dark) .whois-status-desc  { color: rgba(0, 0, 0, 0.75) !important; }
+html:not(.dark) .whois-contact-role { color: rgba(0, 0, 0, 0.68) !important; background: rgba(0,0,0,0.03) !important; }
+html:not(.dark) .whois-remark-title { color: rgba(0, 0, 0, 0.82) !important; }
+html:not(.dark) .whois-remark-line  { color: rgba(0, 0, 0, 0.7) !important; }
 
 /* ── Killer Scripts ── */
 html:not(.dark) .ks-info            { background: rgba(180, 145, 0, 0.10) !important; border-color: rgba(100, 78, 0, 0.75) !important; color: rgba(0, 0, 0, 0.72) !important; }
@@ -819,19 +742,6 @@ html:not(.dark) .command-block       { background: var(--kt-chrome) !important; 
 html:not(.dark) .notes-strip         { color: rgba(0, 0, 0, 0.72) !important; }
 html:not(.dark) .badge.module        { color: rgba(0, 0, 0, 0.55) !important; opacity: 1 !important; }
 html:not(.dark) .badge.ps-no         { opacity: 0.5 !important; }
-
-/* ══════════════════════════════════════════════════════════════
-   MOBILE: Card grids: minmax(420px) overflows narrow viewports.
-   !important beats non-!important scoped grid-template-columns.
-   ══════════════════════════════════════════════════════════════ */
-@media (max-width: 520px) {
-  .ndr-grid,
-  .gpr-grid,
-  .wec-grid,
-  .hsc-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
 
 /* ── Killer App landing pages (KillerPDF, KillerFind, KillerScan) ── */
 html:not(.dark) .kapp-subtitle  { color: rgba(0, 0, 0, 0.55) !important; }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { AddressOwner, GetJson } from './ip-lookup.service';
+import { useShareLink } from '@/composable/shareLink';
 import { lookupAddress, NoRecordError, parseAddress } from './ip-lookup.service';
 
 const { t, locale } = useI18n();
@@ -39,14 +40,26 @@ async function run(ask: () => Promise<void>, failure: (problem: unknown) => type
   }
 }
 
+function clear() {
+  latest++;
+  owner.value = own.value = error.value = null;
+  loading.value = false;
+}
+
+// Somebody's own address is for the button only. The browser's history and the address bar never get it.
+const { push } = useShareLink({ q: address }, {
+  live: [],
+  onArrive: empty => (empty ? clear() : lookUp()),
+  onlyByButton: () => own.value ? { q: own.value.address } : undefined,
+});
+
 function lookUp() {
   if (!parseAddress(address.value)) {
-    latest++;
-    owner.value = own.value = null;
-    loading.value = false;
+    clear();
     error.value = 'invalid';
     return;
   }
+  push();
   const current = latest + 1;
   return run(async () => {
     const answer = await lookupAddress(address.value, getJson);
@@ -57,6 +70,9 @@ function lookUp() {
 }
 
 function showOwn() {
+  // The address and the field would still say what was looked up before
+  address.value = '';
+  push();
   const current = latest + 1;
   return run(async () => {
     const { data } = await getJson(ownAddressUrl);
@@ -201,12 +217,12 @@ const notes = computed(() => {
   gap: 6px 14px;
   margin: 0;
   padding: 0 12px 4px;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   line-height: 1.5;
 }
 
 .ip-rows dt {
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .ip-rows dd {
@@ -218,9 +234,9 @@ const notes = computed(() => {
 
 .ip-note {
   padding: 4px 12px;
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 html:not(.dark) .ip-rows dt,

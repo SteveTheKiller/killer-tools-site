@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useShareLink } from '@/composable/shareLink';
+
 const PROXY = 'https://gif-proxy.cst-498.workers.dev';
 
 interface GifResult {
@@ -17,21 +19,36 @@ const hoveredId = ref<string | null>(null);
 const searched = ref(false);
 const { t } = useI18n();
 
+/** Counts the searches, so that a slow answer to an earlier one doesn't replace a later one. */
+let latest = 0;
+
+const { push } = useShareLink({ q: query }, { live: [], onArrive: empty => (empty ? clear() : search()) });
+
+function clear() {
+  latest++;
+  loading.value = searched.value = false;
+  error.value = '';
+  results.value = [];
+}
+
 async function search() {
   const q = query.value.trim();
   if (!q) {
     return;
   }
+  push();
+  clear();
+  const current = latest;
   loading.value = true;
-  error.value = '';
-  results.value = [];
-  searched.value = false;
   try {
     const res = await fetch(`${PROXY}?q=${encodeURIComponent(q)}&limit=36`);
     if (!res.ok) {
       throw new Error(t('tools.gif-search.ui.errorStatus', { status: res.status }));
     }
     const data = await res.json();
+    if (current !== latest) {
+      return;
+    }
     results.value = (data.data ?? []).map((r: any) => ({
       id: r.id,
       title: r.title || 'GIF',
@@ -41,9 +58,11 @@ async function search() {
     searched.value = true;
   }
   catch (e: any) {
-    error.value = e.message ?? t('tools.gif-search.ui.fetchFailed');
+    if (current === latest) {
+      error.value = e.message ?? t('tools.gif-search.ui.fetchFailed');
+    }
   }
-  finally {
+  if (current === latest) {
     loading.value = false;
   }
 }

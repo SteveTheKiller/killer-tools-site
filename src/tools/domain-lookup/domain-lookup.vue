@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useShareLink } from '@/composable/shareLink';
 import DnsComparison from './dns-comparison.vue';
 
 const { t } = useI18n();
@@ -279,11 +280,12 @@ async function dnsQuery(name: string, type: string): Promise<string[]> {
   return data.Answer.map((a: { data: string }) => a.data.replace(/"/g, '').trim());
 }
 
-async function checkMx(d: string) {
+// Each check keeps the results of its own search, so that a slow answer to an earlier one shows up nowhere.
+async function checkMx(d: string, results = emailResults.value) {
   try {
     const records = await dnsQuery(d, 'MX');
     if (records.length === 0) {
-      emailResults.value.mx = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.noMx') };
+      results.mx = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.noMx') };
     }
     else {
       const sorted = records.sort((a, b) => {
@@ -291,20 +293,20 @@ async function checkMx(d: string) {
         const pb = Number.parseInt(b.split(' ')[0]);
         return pa - pb;
       });
-      emailResults.value.mx = { status: 'pass', value: sorted };
+      results.mx = { status: 'pass', value: sorted };
     }
   }
   catch {
-    emailResults.value.mx = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.dnsFailed') };
+    results.mx = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.dnsFailed') };
   }
 }
 
-async function checkSpf(d: string) {
+async function checkSpf(d: string, results = emailResults.value) {
   try {
     const records = await dnsQuery(d, 'TXT');
     const spf = records.find(r => r.startsWith('v=spf1'));
     if (!spf) {
-      emailResults.value.spf = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.noSpf') };
+      results.spf = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.noSpf') };
       return;
     }
     const issues: string[] = [];
@@ -314,14 +316,14 @@ async function checkSpf(d: string) {
     if (spf.includes('?all')) {
       issues.push(t('tools.domain-lookup.ui.spfNeutralAll'));
     }
-    emailResults.value.spf = { status: issues.length > 0 ? 'warn' : 'pass', value: issues, raw: spf };
+    results.spf = { status: issues.length > 0 ? 'warn' : 'pass', value: issues, raw: spf };
   }
   catch {
-    emailResults.value.spf = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.dnsFailed') };
+    results.spf = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.dnsFailed') };
   }
 }
 
-async function checkDkim(d: string) {
+async function checkDkim(d: string, results = emailResults.value) {
   const selectors = ['selector1', 'selector2', 'google', 'default', 'k1', 'mail', 'dkim', 'smtp', 'email'];
   try {
     const found: string[] = [];
@@ -333,27 +335,27 @@ async function checkDkim(d: string) {
       }
     }));
     if (found.length === 0) {
-      emailResults.value.dkim = {
+      results.dkim = {
         status: 'warn',
         value: [],
         raw: t('tools.domain-lookup.ui.noDkim'),
       };
     }
     else {
-      emailResults.value.dkim = { status: 'pass', value: found };
+      results.dkim = { status: 'pass', value: found };
     }
   }
   catch {
-    emailResults.value.dkim = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.dnsFailed') };
+    results.dkim = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.dnsFailed') };
   }
 }
 
-async function checkDmarc(d: string) {
+async function checkDmarc(d: string, results = emailResults.value) {
   try {
     const records = await dnsQuery(`_dmarc.${d}`, 'TXT');
     const dmarc = records.find(r => r.startsWith('v=DMARC1'));
     if (!dmarc) {
-      emailResults.value.dmarc = {
+      results.dmarc = {
         status: 'fail',
         value: [],
         raw: t('tools.domain-lookup.ui.noDmarc'),
@@ -373,10 +375,10 @@ async function checkDmarc(d: string) {
     if (!dmarc.includes('rua=')) {
       issues.push(t('tools.domain-lookup.ui.dmarcNoRua'));
     }
-    emailResults.value.dmarc = { status: issues.length > 0 ? 'warn' : 'pass', value: issues, raw: dmarc };
+    results.dmarc = { status: issues.length > 0 ? 'warn' : 'pass', value: issues, raw: dmarc };
   }
   catch {
-    emailResults.value.dmarc = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.dnsFailed') };
+    results.dmarc = { status: 'fail', value: [], raw: t('tools.domain-lookup.ui.dnsFailed') };
   }
 }
 
@@ -417,36 +419,54 @@ const overallEmailMessage = computed<Record<string, string>>(() => ({
 // Combined lookup
 // =====================================================================
 async function runWhois(d: string) {
+  const search = searched.value;
+  let result: any = null;
+  let problem = '';
   try {
     const res = await fetch(`https://rdap.org/domain/${encodeURIComponent(d)}`, { signal: AbortSignal.timeout(20000) });
     if (!res.ok) {
       throw new Error(t('tools.domain-lookup.ui.rdapHttpError', { status: res.status }));
     }
-    whoisResult.value = await res.json();
+    result = await res.json();
   }
   catch (e: any) {
-    whoisError.value = e.message ?? t('tools.domain-lookup.ui.lookupFailed');
+    problem = e.message ?? t('tools.domain-lookup.ui.lookupFailed');
   }
-  finally {
+  if (search === searched.value) {
+    whoisResult.value = result;
+    whoisError.value = problem;
     whoisLoading.value = false;
   }
 }
 
 async function runEmailChecks(d: string) {
+  const search = searched.value;
   try {
     await Promise.all([checkMx(d), checkSpf(d), checkDkim(d), checkDmarc(d)]);
   }
   catch {
     // individual checks handle their own errors
   }
-  emailChecked.value = true;
+  if (search === searched.value) {
+    emailChecked.value = true;
+  }
+}
+
+const { push } = useShareLink({ q: domain }, { live: [], onArrive: empty => (empty ? clear() : runLookup()) });
+
+function clear() {
+  searched.value = whoisResult.value = null;
+  whoisError.value = '';
+  emailChecked.value = whoisLoading.value = loading.value = false;
 }
 
 async function runLookup() {
   const d = cleanDomain(domain.value);
   if (!d) {
+    clear();
     return;
   }
+  push();
 
   loading.value = true;
   whoisLoading.value = true;
@@ -461,8 +481,11 @@ async function runLookup() {
   };
 
   searched.value = { typed: domain.value, domain: d };
+  const search = searched.value;
   await Promise.allSettled([runWhois(d), runEmailChecks(d)]);
-  loading.value = false;
+  if (search === searched.value) {
+    loading.value = false;
+  }
 }
 </script>
 
@@ -571,7 +594,7 @@ async function runLookup() {
 
         <!-- Status -->
         <div v-if="whoisResult.status?.length" class="whois-terminal kt-terminal">
-          <div class="whois-terminal-bar" style="flex-wrap: wrap; gap: 6px;">
+          <div class="whois-terminal-bar" style="flex-wrap: wrap; gap: 6px 16px;">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.status') }}</span>
             <div style="display: flex; gap: 4px; flex-wrap: wrap;">
               <span v-for="(s, i) in whoisResult.status" :key="i" class="kt-tag" :class="`kt-tag-${statusType(s)}`">{{ s }}</span>
@@ -879,21 +902,21 @@ async function runLookup() {
 }
 
 .whois-label {
-  color: rgba(255, 255, 255, 0.4);
-  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
   white-space: nowrap;
 }
 
 .whois-value {
   color: var(--kt-accent);
-  font-size: 0.75rem;
+  font-size: 0.82rem;
   word-break: break-all;
 }
 
 .whois-body-text {
   padding: 10px 12px;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.55;
 }
 
@@ -922,7 +945,7 @@ async function runLookup() {
   gap: 8px;
   padding: 8px 12px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   color: var(--kt-accent);
   word-break: break-all;
   line-height: 1.55;
@@ -937,8 +960,8 @@ async function runLookup() {
 
 .whois-status-desc {
   margin-top: 4px;
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.38);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
   line-height: 1.5;
 }
 
@@ -950,11 +973,11 @@ async function runLookup() {
 
 .whois-contact-role {
   padding: 5px 12px 3px;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.75);
   background: rgba(255, 255, 255, 0.02);
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
@@ -967,15 +990,15 @@ async function runLookup() {
 .whois-remark-entry:last-child { border-bottom: none; }
 
 .whois-remark-title {
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.88);
   margin-bottom: 4px;
 }
 
 .whois-remark-line {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.38);
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
   line-height: 1.5;
   word-break: break-word;
 }
@@ -983,11 +1006,13 @@ async function runLookup() {
 /* Warning lines (SPF/DMARC issues) */
 .whois-warn-line {
   padding: 5px 12px;
-  font-size: 0.7rem;
-  color: rgba(240, 160, 32, 0.85);
+  font-size: 0.8rem;
+  color: #ffc48f;
   line-height: 1.5;
   border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.07);
 }
+
+html:not(.dark) .whois-warn-line { color: #7a3300; }
 
 .whois-warn-line:last-child {
   border-bottom: none;

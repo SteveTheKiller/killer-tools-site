@@ -1,18 +1,15 @@
 <script setup lang="ts">
 import { useDataI18n } from '@/composable/dataI18n';
+import { useShareLink } from '@/composable/shareLink';
 import { policyCategories } from './group-policy-reference.constants';
 
 const { t } = useI18n();
 const tr = useDataI18n(import.meta.glob('./locales/*.json'));
 
 const search = ref('');
-const copiedValue = ref<string | null>(null);
+useShareLink({ q: search });
 
-const severityColor = {
-  Info: 'default',
-  Warning: 'warning',
-  Critical: 'error',
-} as const;
+const severityPiece = { Info: '', Warning: 'kt-piece-medium', Critical: 'kt-piece-high' } as const;
 
 const naValues = [
   'N/A (SAM database)',
@@ -52,14 +49,6 @@ const filtered = computed(() => {
     }))
     .filter(({ policies }) => policies.length > 0);
 });
-
-function copyValue(value: string) {
-  navigator.clipboard.writeText(value);
-  copiedValue.value = value;
-  setTimeout(() => {
-    copiedValue.value = null;
-  }, 1500);
-}
 </script>
 
 <template>
@@ -72,198 +61,34 @@ function copyValue(value: string) {
       mb-6
     />
 
-    <div class="gpr-grid">
+    <div class="lookup-grid" style="--lookup-column: 320px; --lookup-first: 110px">
       <template v-for="{ policies, category } of filtered" :key="category">
-        <div
-          v-for="{ name, path, registry, defaultValue, recommendedValue, description, severity } of policies"
-          :key="name"
-          class="kt-terminal gpr-card"
-        >
-          <!-- Titlebar: category + severity pill -->
-          <div class="kt-terminal-bar gpr-bar">
-            <span class="gpr-category">{{ tr(category) }}</span>
-            <span class="gpr-severity kt-cut-tag" :class="`gpr-sev-${severityColor[severity]}`">{{ tr(severity) }}</span>
+        <LookupCard v-for="{ name, path, registry, defaultValue, recommendedValue, description, severity } of policies" :key="name" :name="tr(name)">
+          <template #tags>
+            <span class="kt-piece kt-cut-tag" :class="severityPiece[severity]">{{ tr(severity) }}</span>
+          </template>
+          <div class="lookup-small">
+            {{ tr(category) }}
           </div>
-
-          <!-- Body -->
-          <div class="gpr-body">
-            <div class="gpr-name">
-              {{ tr(name) }}
-            </div>
-            <div class="gpr-path">
-              {{ path }}
-            </div>
-
-            <div
-              v-if="hasRegistry(registry)"
-              class="gpr-registry kt-out kt-out-button"
-              :title="copiedValue === registry ? t('tools.group-policy-reference.ui.copied') : t('tools.group-policy-reference.ui.clickToCopyRegistry')"
-              :class="{ 'gpr-registry-copied': copiedValue === registry }"
-              @click="copyValue(registry)"
-            >
-              {{ copiedValue === registry ? `✓ ${t('tools.group-policy-reference.ui.copiedShort')}` : breakRegistry(registry) }}
-            </div>
-
-            <div class="gpr-kv-block">
-              <div class="gpr-kv-row">
-                <span class="gpr-kv-label">{{ t('tools.group-policy-reference.ui.default') }}</span>
-                <span class="gpr-kv-value">{{ tr(defaultValue) }}</span>
-              </div>
-              <div class="gpr-kv-row">
-                <span class="gpr-kv-label">{{ t('tools.group-policy-reference.ui.recommended') }}</span>
-                <span class="gpr-kv-value gpr-kv-recommended">{{ tr(recommendedValue) }}</span>
-              </div>
-            </div>
-
-            <div class="gpr-desc">
-              <CveText :text="tr(description)" />
-            </div>
+          <div class="lookup-small">
+            {{ path }}
           </div>
-        </div>
+          <LookupCopy v-if="hasRegistry(registry)" :value="registry" :tip="t('tools.group-policy-reference.ui.clickToCopyRegistry')">
+            {{ breakRegistry(registry) }}
+          </LookupCopy>
+          <div class="lookup-pair">
+            <span>{{ t('tools.group-policy-reference.ui.default') }}</span>
+            <span>{{ tr(defaultValue) }}</span>
+          </div>
+          <div class="lookup-pair">
+            <span>{{ t('tools.group-policy-reference.ui.recommended') }}</span>
+            <span class="lookup-good">{{ tr(recommendedValue) }}</span>
+          </div>
+          <div class="lookup-line">
+            <CveText :text="tr(description)" />
+          </div>
+        </LookupCard>
       </template>
     </div>
   </div>
 </template>
-
-<style scoped>
-.kt-terminal-bar { background: var(--kt-term-bar-bg) !important; }
-
-/* Masonry flow: each card keeps its own height, columns pack independently */
-.gpr-grid {
-  columns: 300px auto;
-  column-gap: 8px;
-}
-.gpr-grid > * {
-  break-inside: avoid;
-  margin-bottom: 8px;
-}
-
-.gpr-category {
-  line-height: 1.1;
-  position: relative;
-  top: 1px;
-  flex: 1;
-  font-size: 0.92rem;
-  font-weight: normal;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.94);
-  font-family: var(--kt-font-card-title);
-  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.5);
-  /* Long categories wrap to a second line instead of truncating */
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-
-html:not(.dark) .gpr-category {
-  color: #1a1a1a;
-  text-shadow: none;
-}
-
-.gpr-bar {
-  /* 7px vertical: same 41px bar as the NDR lookup (its title line is taller) */
-  padding: 16px 16px 0 !important;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  justify-content: space-between;
-}
-
-.gpr-name {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--kt-heading, var(--kt-accent));
-}
-
-.gpr-severity {
-  flex-shrink: 0;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 3px 8px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
-.gpr-sev-default { background: rgba(255,255,255,0.16); color: rgba(255,255,255,0.5); }
-.gpr-sev-warning  { background: rgba(234,179,8,0.12);  color: #ca8a04; }
-.gpr-sev-error    { background: rgba(239,68,68,0.12);  color: #f87171; }
-
-.gpr-body {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-/* A pixel less at the sides than 85% gives, so that no line of a card breaks earlier for it */
-@media (min-width: 766px) {
-  .gpr-body { padding-inline: 13PX; }
-  .gpr-bar { padding-inline: 13PX !important; }
-}
-
-.gpr-path {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.6);
-  line-height: 1.4;
-}
-
-.gpr-registry {
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.75rem;
-  color: #22d3ee;
-  overflow-wrap: break-word;
-  word-break: normal;
-  cursor: pointer;
-  padding: 5px 8px;
-}
-
-.gpr-registry-copied {
-  color: var(--kt-accent) !important;
-}
-
-.gpr-kv-block {
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-}
-
-.gpr-kv-row {
-  display: grid;
-  grid-template-columns: 100px 1fr;
-  font-size: 0.78rem;
-  padding: 5px 10px;
-}
-
-.gpr-kv-row + .gpr-kv-row {
-  border-top: 1px solid rgba(var(--kt-accent-rgb), 0.08);
-}
-
-.gpr-kv-label {
-  color: rgba(255, 255, 255, 0.4);
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-}
-
-.gpr-kv-value {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-/* Phones: a long address or path wraps inside its box. */
-@media (max-width: 640px) {
-  .gpr-kv-row { grid-template-columns: 100px minmax(0, 1fr); }
-  .gpr-kv-value { overflow-wrap: anywhere; }
-}
-
-.gpr-kv-recommended {
-  /* Semantic green (recommended = good), deliberately NOT the theme accent */
-  color: #1ea54c;
-}
-
-.gpr-desc {
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.78);
-  line-height: 1.5;
-  padding-top: 6px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-</style>

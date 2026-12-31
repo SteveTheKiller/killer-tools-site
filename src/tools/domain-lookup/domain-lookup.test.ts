@@ -2,6 +2,7 @@ import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia } from 'pinia';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createI18n } from 'vue-i18n';
+import { createMemoryHistory, createRouter } from 'vue-router';
 import DomainLookup from './domain-lookup.vue';
 
 const registration = { ldhName: 'EXAMPLE.COM', status: [], events: [], entities: [{ roles: ['abuse'], vcardArray: ['vcard', [['tel', {}, 'uri', 'tel:+1.5550100']]] }] };
@@ -27,7 +28,7 @@ function openPage(answer: (question: { google: boolean, name: string, type: stri
     }
     return new Response(JSON.stringify(own ?? reply(type, records[type])));
   });
-  const page = mount(DomainLookup, { global: { plugins: [createPinia(), createI18n({ legacy: false, locale: 'en', missingWarn: false, fallbackWarn: false })] } });
+  const page = mount(DomainLookup, { global: { plugins: [createPinia(), createI18n({ legacy: false, locale: 'en', missingWarn: false, fallbackWarn: false }), createRouter({ history: createMemoryHistory(), routes: [{ path: '/', component: {} }] })] } });
   const search = async (domain: string) => {
     await page.find('input').setValue(domain);
     await page.find('input').trigger('keyup', { key: 'Enter' });

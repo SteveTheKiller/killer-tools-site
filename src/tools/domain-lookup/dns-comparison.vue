@@ -139,7 +139,7 @@ const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(resu
 .dc-terminal {
   align-self: start;
   padding-bottom: 6px;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   line-height: 1.4;
 }
 
@@ -153,8 +153,8 @@ const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(resu
 
 .dc-name,
 .dc-dim {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
   overflow-wrap: anywhere;
 }
 
