@@ -86,7 +86,7 @@ async function copyValue(key: string, value: string) {
 
 <template>
   <div class="ph-wrap">
-    <div class="ph-terminal">
+    <div class="ph-terminal kt-terminal">
       <!-- Country selector + input -->
       <div class="ph-input-area">
         <div class="ph-country-row">
@@ -145,15 +145,6 @@ async function copyValue(key: string, value: string) {
 .ph-wrap {
   flex: 1 1 500px;
   max-width: 800px;
-}
-
-.ph-terminal {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
-  overflow: visible;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
 .ph-input-area {

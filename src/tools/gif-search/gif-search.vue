@@ -105,7 +105,7 @@ async function copyGif(gif: GifResult) {
       <div
         v-for="gif in results"
         :key="gif.id"
-        class="gif-card"
+        class="gif-card kt-card kt-card-button"
         :title="gif.title"
         @mouseenter="hoveredId = gif.id"
         @mouseleave="hoveredId = null"
@@ -142,18 +142,7 @@ async function copyGif(gif: GifResult) {
 }
 
 .gif-card {
-  position: relative;
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-  cursor: pointer;
-  background: rgba(255, 255, 255, 0.05);
   aspect-ratio: 1 / 1;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
-}
-
-.gif-card:hover {
-  transform: scale(1.04);
-  box-shadow: 0 0 0 2px var(--primary-color, #18a058);
 }
 
 .gif-img {

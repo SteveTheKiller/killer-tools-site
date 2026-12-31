@@ -8,8 +8,6 @@ useHead({ title: computed(() => `Killer Tools | ${t('404.notFound')}`) });
 
 <template>
   <div class="not-found">
-    <!-- Family card: kt-terminal supplies the grain, chrome border, accent
-         top stripe, and hover pop from the global stylesheet -->
     <div class="terminal-block kt-terminal">
       <p class="prompt">
         <span class="green">>_</span><span class="prompt-name">killer-tools</span>
@@ -42,15 +40,12 @@ useHead({ title: computed(() => `Killer Tools | ${t('404.notFound')}`) });
   gap: 32px;
 }
 
-/* Layout only. Surface chrome (grain, border, stripe, hover) comes from
-   the global .kt-terminal recipe */
 .terminal-block {
   font-family: 'Cascadia Code', 'Cascadia Mono', 'Consolas', 'Courier New', monospace;
   padding: 28px 36px;
   min-width: 380px;
   max-width: 560px;
   width: 100%;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
 }
 
 .terminal-block p {
@@ -104,7 +99,6 @@ html:not(.dark) .white { color: rgba(0, 0, 0, 0.85); }
 html:not(.dark) .dim { color: rgba(0, 0, 0, 0.45); }
 html:not(.dark) .error { color: rgba(170, 40, 40, 0.9); }
 html:not(.dark) .prompt-name { color: #1a1a1a; text-shadow: none; }
-html:not(.dark) .terminal-block { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2); }
 
 @media (max-width: 480px) {
   .terminal-block {

@@ -122,7 +122,7 @@ onBeforeUnmount(() => fitObserver?.disconnect());
 
     <template v-else>
       <Teleport to="#tool-header-extra">
-        <div class="ks-info px-3 py-1 text-xs">
+        <div class="ks-info kt-card px-3 py-2 text-xs">
           <span class="ks-info-cmd font-semibold">{{ t('tools.killer-scripts.ui.copyCommand') }}</span> {{ t('tools.killer-scripts.ui.infoCopySuffix') }}
           {{ t('tools.killer-scripts.ui.infoDownloadPrefix') }} <span class="ks-info-dl font-semibold">↓</span> {{ t('tools.killer-scripts.ui.infoDownloadMiddle') }} <code>.ps1</code> {{ t('tools.killer-scripts.ui.infoDownloadSuffix') }}
           {{ t('tools.killer-scripts.ui.license') }}
@@ -180,19 +180,14 @@ onBeforeUnmount(() => fitObserver?.disconnect());
    top edge) - no local background override */
 
 .ks-info {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.4);
-  border-radius: var(--kt-corner);
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .ks-info-cmd { color: var(--kt-accent); }
 .ks-info-dl  { color: rgba(255, 255, 255, 0.5); }
 
 html:not(.dark) .ks-info {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-  color: rgba(0, 0, 0, 0.65);
+  color: rgba(0, 0, 0, 0.7);
 }
 
 html:not(.dark) .ks-info-cmd { color: var(--kt-accent); }
@@ -201,7 +196,6 @@ html:not(.dark) .ks-info-dl  { color: rgba(0, 0, 0, 0.55); }
 .ks-card {
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s;
 }
 .ks-bar {
   display: flex;

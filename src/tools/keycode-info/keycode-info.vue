@@ -45,7 +45,7 @@ async function copyValue(label: string, value: string) {
 <template>
   <div class="kc-wrap">
     <!-- Key display -->
-    <div class="kc-display">
+    <div class="kc-display kt-card">
       <div class="kc-key-area">
         <span v-if="event && event.key.length === 1" class="kc-key-char">{{ event.key }}</span>
         <span v-else-if="event" class="kc-key-name">{{ event.key }}</span>
@@ -58,7 +58,7 @@ async function copyValue(label: string, value: string) {
     </div>
 
     <!-- Fields terminal (always rendered) -->
-    <div class="kc-terminal">
+    <div class="kc-terminal kt-terminal">
       <div
         v-for="{ label, value } in fields"
         :key="label"
@@ -89,9 +89,6 @@ async function copyValue(label: string, value: string) {
 
 /* ── Key display ── */
 .kc-display {
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: var(--kt-corner);
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -149,15 +146,6 @@ async function copyValue(label: string, value: string) {
 }
 
 /* ── Terminal rows ── */
-.kc-terminal {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
 .kc-row {
   display: grid;
   grid-template-columns: auto 120px 1fr auto;
@@ -222,20 +210,10 @@ async function copyValue(label: string, value: string) {
 }
 
 /* ── Light mode ── */
-html:not(.dark) .kc-display {
-  background: var(--kt-term-bg, #cccccc);
-  border-color: rgba(var(--kt-accent-rgb), 0.25);
-}
-
 html:not(.dark) .kc-key-placeholder { color: rgba(0, 0, 0, 0.18); }
 html:not(.dark) .kc-key-char  { color: var(--kt-accent); }
 html:not(.dark) .kc-key-name  { color: var(--kt-accent); }
 html:not(.dark) .kc-hint      { color: rgba(0, 0, 0, 0.40); }
-
-html:not(.dark) .kc-terminal {
-  background: var(--kt-term-bg, #cccccc) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.25);
-}
 
 html:not(.dark) .kc-label     { color: rgba(0, 0, 0, 0.50); }
 html:not(.dark) .kc-value     { color: var(--kt-accent); }

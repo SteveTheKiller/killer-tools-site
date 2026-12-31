@@ -145,7 +145,7 @@ const formatOptions = computed(() => formats.map((fmt, i) => ({ label: formatLab
       </ErrorText>
     </div>
 
-    <div class="dt-terminal">
+    <div class="dt-terminal kt-terminal">
       <!-- Output header -->
       <div class="dt-section-header">
         <span>{{ t('tools.date-time-converter.ui.output') }}</span>
@@ -177,14 +177,6 @@ const formatOptions = computed(() => formats.map((fmt, i) => ({ label: formatLab
   flex: 1 1 700px;
   max-width: 1200px;
   container-type: inline-size;
-}
-
-.dt-terminal {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
 /* ── Input area (outside terminal) ── */

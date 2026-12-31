@@ -117,7 +117,7 @@ const groupedAuth = computed(() => {
         <!-- Left: Message Details + Delivery Hops -->
         <div class="grid grid-cols-1 gap-16px" style="align-content: start;">
           <!-- Message Details -->
-          <div class="ehp-terminal">
+          <div class="ehp-terminal kt-terminal">
             <div class="ehp-terminal-bar">
               <span class="ehp-terminal-title">{{ t('tools.email-header-parser.ui.messageDetails') }}</span>
             </div>
@@ -142,7 +142,7 @@ const groupedAuth = computed(() => {
           </div>
 
           <!-- Delivery Hops -->
-          <div v-if="result.hops.length" class="ehp-terminal">
+          <div v-if="result.hops.length" class="ehp-terminal kt-terminal">
             <div class="ehp-terminal-bar">
               <span class="ehp-terminal-title">{{ t('tools.email-header-parser.ui.deliveryHops') }}</span>
               <span class="ehp-terminal-sub">{{ t('tools.email-header-parser.ui.oldestFirst') }}</span>
@@ -175,7 +175,7 @@ const groupedAuth = computed(() => {
         <!-- Right: Auth Results + Spam -->
         <div class="grid grid-cols-1 gap-16px" style="align-content: start;">
           <!-- Authentication Results -->
-          <div v-if="result.auth.length" class="ehp-terminal">
+          <div v-if="result.auth.length" class="ehp-terminal kt-terminal">
             <div class="ehp-terminal-bar">
               <span class="ehp-terminal-title">{{ t('tools.email-header-parser.ui.authResults') }}</span>
             </div>
@@ -204,7 +204,7 @@ const groupedAuth = computed(() => {
           </div>
 
           <!-- Spam Analysis -->
-          <div v-if="result.spamScore || result.spamStatus || result.scl" class="ehp-terminal">
+          <div v-if="result.spamScore || result.spamStatus || result.scl" class="ehp-terminal kt-terminal">
             <div class="ehp-terminal-bar">
               <span class="ehp-terminal-title">{{ t('tools.email-header-parser.ui.spamAnalysis') }}</span>
             </div>
@@ -230,16 +230,6 @@ const groupedAuth = computed(() => {
 </template>
 
 <style scoped>
-/* ── Card chrome (family recipe: grained surface, no bar divider) ── */
-.ehp-terminal {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
 .ehp-terminal-bar {
   display: flex;
   align-items: center;

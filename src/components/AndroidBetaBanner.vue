@@ -17,16 +17,18 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
 
 <template>
   <div v-if="visible" class="beta-banner" role="complementary" :aria-label="t('components.androidBetaBanner.announcement')">
-    <RouterLink class="beta-body" to="/android" @click="dismissed = true">
-      <img class="beta-icon" v-bind="picture('/android-chrome-192x192.png', 38)" alt="">
-      <span class="beta-text">
-        <strong class="beta-title killer-font">{{ t('components.androidBetaBanner.title') }}</strong>
-        <span class="beta-sub">{{ t('components.androidBetaBanner.subtitle') }}</span>
-      </span>
-    </RouterLink>
-    <button class="beta-close kt-cut kt-cut-bare kt-cut-inside" type="button" :aria-label="t('components.androidBetaBanner.dismiss')" @click="dismissed = true">
-      &#215;
-    </button>
+    <div class="beta-card kt-card">
+      <RouterLink class="beta-body" to="/android" @click="dismissed = true">
+        <img class="beta-icon" v-bind="picture('/android-chrome-192x192.png', 38)" alt="">
+        <span class="beta-text">
+          <strong class="beta-title killer-font">{{ t('components.androidBetaBanner.title') }}</strong>
+          <span class="beta-sub">{{ t('components.androidBetaBanner.subtitle') }}</span>
+        </span>
+      </RouterLink>
+      <button class="beta-close kt-cut kt-cut-bare kt-cut-inside" type="button" :aria-label="t('components.androidBetaBanner.dismiss')" @click="dismissed = true">
+        &#215;
+      </button>
+    </div>
   </div>
 </template>
 
@@ -43,14 +45,13 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
   right: 18px;
   bottom: 18px;
   z-index: 900;
+  /* The card is clipped, so its shadow is on the box around it */
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+}
+
+.beta-card {
   display: flex;
   align-items: stretch;
-  overflow: hidden;
-  background: var(--kt-modal, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat;
-  background-size: 256px 256px;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
 }
 
 .beta-body {

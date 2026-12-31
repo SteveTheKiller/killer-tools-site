@@ -41,7 +41,7 @@ useHead({
       <div class="about-left">
 
         <!-- Grunge card (family standard): dark grained surface, replaces the old terminal chrome -->
-        <div class="g-card">
+        <div class="g-card kt-card">
           <div class="terminal-body">
             <div class="prompt-line">
               <img class="site-icon" v-bind="picture('/app-icon-512.png', 44)" alt="">
@@ -81,7 +81,7 @@ useHead({
 
         <!-- Under the About card, not under Also try: the right column is the taller of the two,
            so hanging this off the left one evens the heights. -->
-        <div class="about-footer g-card">
+        <div class="about-footer g-card kt-card">
           <h2 class="also-heading killer-font">{{ t('pages.about.missingToolHeading') }}</h2>
           <p>
             {{ t('pages.about.issuesPrefix') }}
@@ -95,10 +95,10 @@ useHead({
       <div class="killer-apps">
         <!-- Same cross-promo card as the app landing pages: "Also try..." in the
              family card-title face, cards on a grained Grunge surface -->
-        <div class="g-card">
+        <div class="g-card kt-card">
           <h2 class="also-heading killer-font">{{ t('pages.about.alsoTryHeading') }}</h2>
           <div class="app-cards">
-            <a class="app-card" href="https://killerpdf.net" target="_blank" rel="noopener">
+            <a class="app-card kt-cut kt-cut-bare kt-cut-inside" href="https://killerpdf.net" target="_blank" rel="noopener">
               <img class="app-icon" v-bind="picture('/brand/kp-icon.png', 66)" alt="KillerPDF">
               <span class="app-body">
                 <img class="app-wm wm-dark" v-bind="picture('/brand/killerpdf-wordmark-dark.png', 50, 'h')" alt="KillerPDF">
@@ -106,7 +106,7 @@ useHead({
                 <span class="app-tag">{{ t('pages.about.tagKillerPdf') }}</span>
               </span>
             </a>
-            <a class="app-card" href="https://killernotes.net" target="_blank" rel="noopener">
+            <a class="app-card kt-cut kt-cut-bare kt-cut-inside" href="https://killernotes.net" target="_blank" rel="noopener">
               <img class="app-icon" v-bind="picture('/brand/kn-icon.png', 66)" alt="KillerNotes">
               <span class="app-body">
                 <img class="app-wm wm-dark" v-bind="picture('/brand/killernotes-wordmark-dark.png', 50, 'h')" alt="KillerNotes">
@@ -114,7 +114,7 @@ useHead({
                 <span class="app-tag">{{ t('pages.about.tagKillerNotes') }}</span>
               </span>
             </a>
-            <a class="app-card" href="https://killerscan.net" target="_blank" rel="noopener">
+            <a class="app-card kt-cut kt-cut-bare kt-cut-inside" href="https://killerscan.net" target="_blank" rel="noopener">
               <img class="app-icon" v-bind="picture('/brand/ks-icon.png', 66)" alt="KillerScan">
               <span class="app-body">
                 <img class="app-wm wm-dark" v-bind="picture('/brand/killerscan-wordmark-dark.png', 50, 'h')" alt="KillerScan">
@@ -122,7 +122,7 @@ useHead({
                 <span class="app-tag">{{ t('pages.about.tagKillerScan') }}</span>
               </span>
             </a>
-            <a class="app-card" href="https://killershell.net" target="_blank" rel="noopener">
+            <a class="app-card kt-cut kt-cut-bare kt-cut-inside" href="https://killershell.net" target="_blank" rel="noopener">
               <img class="app-icon" v-bind="picture('/brand/ksh-icon.png', 66)" alt="KillerShell">
               <span class="app-body">
                 <img class="app-wm wm-dark" v-bind="picture('/brand/killershell-wordmark-dark.png', 50, 'h')" alt="KillerShell">
@@ -130,7 +130,7 @@ useHead({
                 <span class="app-tag">{{ t('pages.about.tagKillerShell') }}</span>
               </span>
             </a>
-            <a class="app-card" href="https://killendar.net" target="_blank" rel="noopener">
+            <a class="app-card kt-cut kt-cut-bare kt-cut-inside" href="https://killendar.net" target="_blank" rel="noopener">
               <img class="app-icon" v-bind="picture('/brand/kd-icon.png', 66)" alt="The Killendar">
               <span class="app-body">
                 <img class="app-wm wm-dark" v-bind="picture('/brand/killendar-wordmark-dark.png', 50, 'h')" alt="The Killendar">
@@ -138,7 +138,7 @@ useHead({
                 <span class="app-tag">{{ t('pages.about.tagKillendar') }}</span>
               </span>
             </a>
-            <a class="app-card" href="https://killerbench.net" target="_blank" rel="noopener">
+            <a class="app-card kt-cut kt-cut-bare kt-cut-inside" href="https://killerbench.net" target="_blank" rel="noopener">
               <img class="app-icon" v-bind="picture('/brand/kb-icon.png', 66)" alt="KillerBench">
               <span class="app-body">
                 <img class="app-wm wm-dark" v-bind="picture('/brand/killerbench-wordmark-dark.png', 50, 'h')" alt="KillerBench">
@@ -146,7 +146,7 @@ useHead({
                 <span class="app-tag">{{ t('pages.about.tagKillerBench') }}</span>
               </span>
             </a>
-            <a class="app-card" href="https://killershot.net" target="_blank" rel="noopener">
+            <a class="app-card kt-cut kt-cut-bare kt-cut-inside" href="https://killershot.net" target="_blank" rel="noopener">
               <img class="app-icon" v-bind="picture('/brand/kst-icon.png', 66)" alt="KillerShot">
               <span class="app-body">
                 <img class="app-wm wm-dark" v-bind="picture('/brand/killershot-wordmark-dark.png', 50, 'h')" alt="KillerShot">
@@ -162,7 +162,7 @@ useHead({
     </div>
 
     <!-- Row 2: full-width links card -->
-    <div class="links-bar g-card">
+    <div class="links-bar g-card kt-card">
       <h2 class="also-heading killer-font">{{ t('pages.about.linksHeading') }}</h2>
       <div class="links-row">
         <div class="link-group">
@@ -235,25 +235,7 @@ useHead({
   font-family: var(--kt-font-page-title);
 }
 
-/* Family card recipe (kt-terminal language): near-black grained surface on
-   --kt-modal, chrome border; on hover a full accent border and the lift */
-.g-card {
-  position: relative;
-  overflow: hidden;
-  background: var(--kt-modal, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat;
-  background-size: 256px 256px;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  padding: 18px 24px 22px;
-  transition: border-color 0.15s, box-shadow 0.12s, transform 0.12s;
-}
-
-.g-card:hover {
-  /* Family pop: same lift as the kt-terminal cards */
-  transform: translateY(-3px);
-  border-color: var(--kt-accent);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
-}
+.g-card { padding: 18px 24px 22px; }
 
 .also-heading {
   font-size: 20px;
@@ -321,10 +303,8 @@ a:hover { color: var(--kt-accent-2); text-decoration: underline; }
   align-items: center;
   gap: 8px;
   padding: 10px 12px;
-  border-radius: var(--kt-corner);
-  transition: background 0.15s;
 }
-.app-card:hover { background: color-mix(in srgb, var(--kt-accent) 10%, transparent); text-decoration: none; }
+.app-card:hover { text-decoration: none; }
 /* Family icon rule: the icon is a little taller than the wordmark and tagline block it
    sits beside, centered on it, with a gap of about a sixth of its height. */
 .app-icon { width: 66px; height: 66px; flex-shrink: 0; }
@@ -405,11 +385,6 @@ html:not(.dark) .app-wm.wm-light { display: block; }
 
 /* ── Light mode overrides ────────────────────────────────────────────────── */
 
-/* Light mode: the card surface adapts through the theme vars (--kt-modal,
-   --kt-grain-img, --kt-chrome-border), matching kt-terminal behavior */
-html:not(.dark) .g-card:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-}
 html:not(.dark) .also-heading { color: #1a1a1a; text-shadow: none; }
 html:not(.dark) .terminal-body  { color: rgba(0, 0, 0, 0.75); }
 html:not(.dark) .terminal-body a { color: var(--kt-accent); }
@@ -419,7 +394,6 @@ html:not(.dark) .site-title { color: var(--kt-accent); text-shadow: none; }
 /* Killer apps column */
 html:not(.dark) .section-heading { color: rgba(0, 0, 0, 0.45); }
 html:not(.dark) .app-tag  { color: rgba(0, 0, 0, 0.55); }
-html:not(.dark) .app-card:hover { background: color-mix(in srgb, var(--kt-accent) 10%, transparent); }
 
 /* Links card */
 html:not(.dark) .link-divider  { background: color-mix(in srgb, var(--kt-accent) 18%, transparent); }

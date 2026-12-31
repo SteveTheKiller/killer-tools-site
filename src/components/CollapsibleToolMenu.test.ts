@@ -29,7 +29,7 @@ describe('the Killer apps in the sidebar', () => {
   });
 
   it('have the same order in the other lists', () => {
-    const about = [...readFileSync('src/pages/About.vue', 'utf8').matchAll(/class="app-card" href="https:\/\/(\w+)\.net"/g)];
+    const about = [...readFileSync('src/pages/About.vue', 'utf8').matchAll(/class="app-card[^"]*" href="https:\/\/(\w+)\.net"/g)];
     expect(about.map(([, name]) => name)).toEqual(order);
     for (const page of ['Setup', 'Mcp']) {
       const list = [...readFileSync(`src/pages/${page}.vue`, 'utf8').matchAll(/\{ name: '(?:The )?\w+'.*url: 'https:\/\/(\w+)\.net/g)];

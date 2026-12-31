@@ -17,6 +17,40 @@ const PATHS = readdirSync('src/tools', { withFileTypes: true })
   });
 const GROUPS = 6;
 
+test('only a button that can not be clicked has grain', async ({ page }) => {
+  await page.goto('/base64-file-converter');
+  // The button itself, because it is not disabled any more in the second picture
+  const button = (await page.waitForSelector('.n-layout.content button.kt-cut-main:disabled'))!;
+  await page.waitForLoadState('networkidle');
+  // How far the tones of the bare paper at the button's left end are from each other
+  const spread = async () => {
+    const { x, y, height } = (await button.boundingBox())!;
+    const picture = (await page.screenshot({ clip: { x: x + 3, y: y + 5, width: 6, height: height - 10 } })).toString('base64');
+    return page.evaluate(async (picture) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${picture}`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext('2d')!;
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, image.width, image.height);
+      let steps = 0;
+      // From one pixel to the next, so a gradient counts for nothing
+      for (let i = 4; i < data.length; i += 4) {
+        steps += Math.abs(data[i] - data[i - 4]);
+      }
+      return steps / (data.length / 4);
+    }, picture);
+  };
+  const off = await spread();
+  await button.evaluate(element => element.removeAttribute('disabled'));
+  const on = await spread();
+  expect(off).toBeGreaterThan(on + 1);
+  expect(on).toBeLessThan(1);
+});
+
 for (const theme of ['dark', 'light']) {
   for (let group = 0; group < GROUPS; group++) {
     test(`every button and field is one clean piece of paper in ${theme}, part ${group + 1} of ${GROUPS}`, async ({ page }) => {

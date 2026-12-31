@@ -324,7 +324,7 @@ const cheatsheet = [
 
     <!-- Right: Cheatsheet -->
     <div class="cheatsheet-panel">
-      <div class="rt-cs-panel">
+      <div class="rt-cs-panel kt-card">
         <div class="rt-cs-panel-bar kt-terminal-bar">
           <span class="rt-cs-panel-title">{{ t('tools.regex-tester.ui.quickReference') }}</span>
         </div>
@@ -545,17 +545,6 @@ const cheatsheet = [
 }
 
 /* Cheatsheet panel - matches PS Builder style */
-.rt-cs-panel {
-  /* Shared card skin: grained panel, chrome border until hover */
-  background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat;
-  background-size: 256px 256px;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  transition: border-color 0.15s;
-  overflow: hidden;
-}
-.rt-cs-panel:hover { border-color: var(--kt-accent); }
-
 .rt-cs-panel-bar {
   display: flex;
   align-items: center;

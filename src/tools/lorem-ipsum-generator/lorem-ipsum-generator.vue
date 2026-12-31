@@ -63,7 +63,7 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
 <template>
   <div class="li-wrap">
     <!-- Controls -->
-    <div class="li-controls">
+    <div class="li-controls kt-card">
       <!-- Paragraphs -->
       <div class="li-row">
         <span class="li-label">{{ t('tools.lorem-ipsum-generator.ui.paragraphs') }}</span>
@@ -155,9 +155,6 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
 
 /* ── Controls ── */
 .li-controls {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: var(--kt-corner);
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
@@ -366,10 +363,6 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
 }
 
 /* ── Light mode ── */
-html:not(.dark) .li-controls {
-  background: var(--kt-modal);
-  border-color: rgba(0, 0, 0, 0.25);
-}
 html:not(.dark) .li-label    { color: rgba(0, 0, 0, 0.70); }
 html:not(.dark) .li-val      { color: var(--kt-accent); }
 

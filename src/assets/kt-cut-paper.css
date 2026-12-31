@@ -110,7 +110,7 @@ html[data-kt-theme] .n-menu .n-menu-item-content.n-menu-item-content--selected:a
 
 /* What a button lies on: the page, or a panel on it. Only the faces that are mixed from it need to know. */
 html { --cut-under: var(--kt-bg); }
-:is(.kt-terminal, .k-terminal, .c-card, .n-card, [class*='-panel']) { --cut-under: var(--kt-modal); }
+:is(.kt-card, .kt-terminal, .n-card) { --cut-under: var(--kt-term-bg); }
 
 /* The page's main button has the selection's gradient (themes.ts), the ones beside it are gray. The apps have the same two. */
 .kt-cut-main {
@@ -171,22 +171,23 @@ html.dark .kt-titlebar-shell .kt-cut-bare { --cut-ink: rgba(255, 255, 255, 0.9);
 .kt-cut:nth-child(5n) { --cut-1x: 2; --cut-1y: 0; --cut-2x: 2; --cut-2y: 3; --cut-3x: 0; --cut-3y: 3; --cut-4x: 0; --cut-4y: 0; }
 
 /* Choices, where one of a few is picked or something is switched on and off. On the page they are the cards' paper,
-   and on a panel, which is that paper itself, they are lighter. */
+   and on a card, which is that paper itself, they are lighter. Light's cards are nearly white, so there they are darker. */
 .kt-cut-choice {
-  --cut-face: var(--kt-modal);
+  --cut-face: var(--kt-term-bg);
   --cut-hover: color-mix(in srgb, #fff 16%, var(--kt-bg));
-  --cut-pressed: color-mix(in srgb, #000 40%, var(--kt-modal));
+  --cut-pressed: color-mix(in srgb, #000 40%, var(--kt-term-bg));
 }
-:is(.kt-terminal, .k-terminal, .c-card, .n-card, [class*='-panel']) .kt-cut-choice {
-  --cut-face: color-mix(in srgb, #fff 16%, var(--kt-modal));
-  --cut-hover: color-mix(in srgb, #fff 32%, var(--kt-modal));
-  --cut-pressed: color-mix(in srgb, #fff 24%, var(--kt-modal));
+:is(.kt-card, .kt-terminal, .n-card) .kt-cut-choice {
+  --cut-face: color-mix(in srgb, #fff 16%, var(--kt-term-bg));
+  --cut-hover: color-mix(in srgb, #fff 32%, var(--kt-term-bg));
+  --cut-pressed: color-mix(in srgb, #fff 24%, var(--kt-term-bg));
 }
 html:not(.dark) .kt-cut-choice.kt-cut-choice {
   --cut-face: color-mix(in srgb, #fff 72%, var(--kt-bg));
   --cut-hover: color-mix(in srgb, #000 12%, var(--kt-bg));
   --cut-pressed: color-mix(in srgb, #000 24%, var(--kt-bg));
 }
+html:not(.dark) :is(.kt-card, .kt-terminal, .n-card) .kt-cut-choice.kt-cut-choice { --cut-face: color-mix(in srgb, #000 5%, var(--kt-bg)); }
 
 /* Decay's selection is close to that hover tone, so its pieces go lighter */
 html[data-kt-theme='decay'] .kt-cut-choice:not([aria-pressed='true']) {
@@ -282,6 +283,10 @@ html[data-kt-theme='trashpolka'] .kt-cut-gray:not(:disabled, .disabled):active {
 .kt-cut::before {
   z-index: -1;
   background: var(--cut-face);
+}
+/* Only a button that can't be clicked has the paper's grain. Twice, because the button is faded. */
+.kt-cut:not(.kt-cut-bare):is(:disabled, .disabled)::before {
+  background: var(--kt-grain-img, none) 0 0 / 256PX 256PX, var(--kt-grain-img, none) 97PX 61PX / 256PX 256PX, var(--cut-face);
 }
 
 /* The paper's edge. It stays where the button was, so the pointer never loses the button by lifting it. */
@@ -490,6 +495,7 @@ html[data-kt-theme] .kt-field :is(input, textarea) {
   box-shadow: none !important;
   outline: none;
 }
+html[data-kt-theme] :is(.n-color-picker, .n-color-picker__fill) { border-radius: 0; }
 /* The color picker's own field, with the color inside it */
 html[data-kt-theme] .n-color-picker .n-color-picker-trigger.n-color-picker-trigger {
   --field-line: var(--field-line-2);
@@ -571,11 +577,48 @@ html[data-kt-theme] .kt-switch .kt-switch-word[aria-pressed='true']:focus-visibl
   html[data-kt-theme] .kt-switch-piece .kt-switch-word { color: HighlightText !important; }
 }
 
-/* A box that only shows a result: the field's paper in a square pane, which stays the same under the pointer */
+/* A box that only shows a result, without an outline. On the page it is the cards' paper, and inside a card a step
+   away from it. It stays the same under the pointer. */
 html[data-kt-theme] .kt-out.kt-out {
-  background: var(--kt-input) !important;
-  border: 1PX solid var(--kt-menu-border, #404040) !important;
-  border-radius: var(--kt-corner) !important;
+  --out: polygon(0 2PX, calc(100% - 1PX) 0, 100% calc(100% - 1PX), 2PX 100%);
+  background: var(--out-face, var(--kt-term-bg)) var(--kt-grain-img, none) 0 0 / 256PX 256PX !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  clip-path: var(--out);
+}
+html[data-kt-theme] .kt-out.kt-out:nth-child(2n) { --out: polygon(2PX 0, 100% 2PX, calc(100% - 2PX) 100%, 0 calc(100% - 1PX)); }
+:is(.kt-card, .kt-terminal, .n-card) .kt-out { --out-face: color-mix(in srgb, #fff 8%, var(--kt-term-bg)); }
+html:not(.dark) :is(.kt-card, .kt-terminal, .n-card) .kt-out { --out-face: color-mix(in srgb, #fff 15%, var(--kt-bg)); }
+/* One that can be clicked, and the one that is picked */
+html[data-kt-theme] .kt-out.kt-out-button { cursor: pointer; background-image: none !important; }
+@media (hover: hover) {
+  html[data-kt-theme] .kt-out.kt-out-button:hover { --out-face: color-mix(in srgb, #fff 18%, var(--kt-term-bg)); }
+  html[data-kt-theme='light'] .kt-out.kt-out-button:hover { --out-face: color-mix(in srgb, #000 12%, var(--kt-bg)); }
+}
+html[data-kt-theme] .kt-out.kt-out.kt-out-picked { background: var(--kt-selection) !important; }
+html[data-kt-theme] .kt-out.kt-out.kt-out-picked * { color: var(--kt-selection-text) !important; }
+
+/* A place to drop a file on, or to click for one */
+.kt-drop {
+  --drop-face: var(--kt-term-bg);
+  background: var(--drop-face);
+  clip-path: polygon(0 4PX, calc(100% - 3PX) 0, 100% calc(100% - 3PX), 4PX 100%);
+  cursor: pointer;
+}
+:is(.kt-card, .kt-terminal) .kt-drop { --drop-face: color-mix(in srgb, #fff 10%, var(--kt-term-bg)); }
+html:not(.dark) :is(.kt-card, .kt-terminal) .kt-drop { --drop-face: color-mix(in srgb, #fff 15%, var(--kt-bg)); }
+@media (hover: hover) {
+  html[data-kt-theme] .kt-drop:hover { --drop-face: color-mix(in srgb, #fff 18%, var(--kt-term-bg)); }
+  html[data-kt-theme='light'] .kt-drop:hover { --drop-face: color-mix(in srgb, #000 12%, var(--kt-bg)); }
+}
+html[data-kt-theme] .kt-drop.kt-drop-over { --drop-face: color-mix(in srgb, var(--kt-accent) 30%, var(--kt-term-bg)); }
+
+/* A picture on paper of its own color: a QR code, a signature, a preview */
+.kt-cut-frame { clip-path: polygon(0 4PX, calc(100% - 3PX) 0, 100% calc(100% - 3PX), 4PX 100%); }
+
+@media (forced-colors: active) {
+  html[data-kt-theme] :is(.kt-out.kt-out, .kt-drop, .kt-cut-frame) { clip-path: none; border: 1PX solid CanvasText !important; }
 }
 
 /* ── The list of a dropdown ──────────────────────────────────────────────────
@@ -630,7 +673,7 @@ html[data-kt-theme] .n-dropdown-menu .n-dropdown-option:nth-child(3n) .n-dropdow
 /* ── Tabs cut from paper ─────────────────────────────────────────────────────
    The apps' tabs (Controls/CutTab.cs): the open one is a piece of the page below it,
    with its name on a marker stroke, and the others are only words. The row stands right
-   above its page, a .kt-terminal, and covers its top line under the open tab. */
+   above its page, a .kt-terminal, and reaches a pixel into it so that no gap shows. */
 .kt-tabs {
   position: relative;
   z-index: 1;
@@ -661,7 +704,6 @@ html[data-kt-theme='light'] .kt-tab.kt-tab { color: rgba(0, 0, 0, 0.72); }
 html[data-kt-theme] .kt-tab.kt-tab[aria-selected='true'] { cursor: default; }
 .kt-tab-name { display: inline-block; }
 .kt-tab[aria-selected='true'] .kt-tab-name { --marker: 1; }
-.kt-tab[aria-selected='true']::before,
 .kt-tab[aria-selected='true']::after {
   content: '';
   position: absolute;
@@ -670,13 +712,6 @@ html[data-kt-theme] .kt-tab.kt-tab[aria-selected='true'] { cursor: default; }
   clip-path: polygon(var(--tab));
   background: var(--kt-term-bg) var(--kt-grain-img, none) 0 0 / 256PX 256PX;
 }
-/* The page's line, which goes on around the tab */
-.kt-tab[aria-selected='true']::before {
-  z-index: -2;
-  inset: -1PX -1PX 0;
-  background: var(--kt-chrome-border, #1f1f1f);
-}
-html[data-kt-theme='light'] .kt-tab[aria-selected='true']::before { background: #a8a8a8; }
 @media (hover: hover) {
   html[data-kt-theme] .kt-tab.kt-tab:not([aria-selected='true']):hover { color: #fff; }
   html[data-kt-theme='light'] .kt-tab.kt-tab:not([aria-selected='true']):hover { color: #000; }
@@ -690,15 +725,11 @@ html[data-kt-theme='light'] .kt-tab[aria-selected='true']::before { background: 
   }
   html[data-kt-theme='light'] .kt-tab:not([aria-selected='true']):hover::after { background: color-mix(in srgb, #000 15%, var(--kt-bg)); }
 }
-/* Light's panels have no grain */
-html[data-kt-theme='light'] .kt-tab[aria-selected='true']::after { background: var(--kt-term-bg); }
-/* The open tab and its page are one piece of paper, so the page stays where it is under the pointer */
-html[data-kt-theme] .kt-tab-page.kt-tab-page:hover {
-  transform: none;
-  border-color: var(--kt-chrome-border, #1f1f1f) !important;
-  box-shadow: none;
+/* The open tab and its page are one piece of paper, so the page's top is level */
+.kt-terminal.kt-tab-page.kt-tab-page {
+  --cut-card: polygon(0 0, 100% 0, calc(100% - 3PX) calc(100% - 4PX), 4PX 100%);
+  --cut-corners: 0 0 100% 4PX / 0 0 4PX 100%;
 }
-html[data-kt-theme='light'] .kt-tab-page.kt-tab-page { border-color: #a8a8a8 !important; }
 html[data-kt-theme] .kt-tab.kt-tab:focus-visible { outline: 2PX solid var(--kt-accent); outline-offset: -4PX; }
 
 /* ── Tags cut from paper ─────────────────────────────────────────────────────
@@ -713,14 +744,54 @@ html .kt-tag.kt-tag.kt-tag:nth-child(2n),
 html .kt-cut-tag.kt-cut-tag.kt-cut-tag:nth-child(2n) { clip-path: polygon(2PX 0, 100% 1.5PX, calc(100% - 1PX) 100%, 0 calc(100% - 1PX)); }
 
 /* ── Cards cut from paper ────────────────────────────────────────────────────
-   A card is a link (kt-cut-card) with its face (kt-cut-face) inside. The face is
-   clipped inside its own box, so cards keep their places and gaps, and the cut is
-   smaller than the padding, so it never reaches the words. Two sides of a shape go
-   around in sevens and the other two in fives, so a card has another shape than the
-   ones beside and below it in up to 34 columns.
+   One solid card for the whole site: kt-card, or kt-terminal where its words are a
+   terminal's. It has no outline, no shadow and no state of its own. With
+   kt-card-button it can be clicked: it has no grain, and rises under the pointer.
+   A card that is a link (kt-cut-card) has its face (kt-cut-face) inside.
+   The paper is clipped inside its own box, so cards keep their places and gaps, and
+   the cut is smaller than the padding, so it never reaches the words. Two sides of a
+   shape go around in sevens and the other two in fives, so a card has another shape
+   than the ones beside and below it in up to 34 columns. The large ones get turns
+   from a script (utils/cut-cards.ts).
    Each shape is written twice. A browser with corner-shape draws it as part of the
    background, which costs nothing. In a long list, ninety clip paths double the work
    of scrolling, so only the other browsers use them. */
+
+:is(.kt-card, .kt-terminal):not(.kt-cut-face) {
+  position: relative;
+  background: var(--kt-term-bg) var(--kt-grain-img, none) 0 0 / 256PX 256PX !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  clip-path: var(--cut-card);
+}
+@supports (corner-shape: bevel) {
+  :is(.kt-card, .kt-terminal):not(.kt-cut-face) {
+    corner-shape: bevel;
+    border-radius: var(--cut-corners) !important;
+    clip-path: none;
+  }
+}
+[data-turns]:is(.kt-card, .kt-terminal):not(.kt-cut-face) {
+  border-radius: 0 !important;
+  clip-path: var(--card-shape);
+}
+.kt-card-button.kt-card-button:not(.kt-cut-face) {
+  top: 0;
+  background-image: none !important;
+  cursor: pointer;
+  transition: top 130ms ease-out;
+}
+.kt-card-button.kt-card-button:focus-visible { outline: 2PX solid var(--kt-accent); outline-offset: -4PX; }
+@media (hover: hover) {
+  .kt-card-button.kt-card-button:hover { --kt-term-bg: color-mix(in srgb, #fff 16%, var(--kt-bg)); top: -1PX; transition-duration: 90ms; }
+  html:not(.dark) .kt-card-button.kt-card-button:hover { --kt-term-bg: color-mix(in srgb, #000 12%, var(--kt-bg)); }
+}
+.kt-card-button.kt-card-button:active { top: 0; }
+@media (forced-colors: active) {
+  :is(.kt-card, .kt-terminal):not(.kt-cut-face) { clip-path: none; border: 1PX solid CanvasText !important; border-radius: 0 !important; }
+}
 
 .kt-cut-card {
   display: block;
@@ -729,23 +800,23 @@ html .kt-cut-tag.kt-cut-tag.kt-cut-tag:nth-child(2n) { clip-path: polygon(2PX 0,
   outline: none;
 }
 .kt-cut-card,
-.kt-card:not(.kt-cut-face) {
+:is(.kt-card, .kt-terminal):not(.kt-cut-face) {
   /* The slants of the two sides, and in the shapes below those of the top and the foot */
   --cut-a: 3PX;
   --cut-b: 4PX;
   --cut-card: polygon(0 5PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 3PX), var(--cut-b) 100%);
   --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 5PX 100% 3PX 100%;
 }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(5n + 2) { --cut-a: 5PX; --cut-b: 2PX; }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(5n + 3) { --cut-a: 1PX; --cut-b: 5PX; }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(5n + 4) { --cut-a: 4PX; --cut-b: 1PX; }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(5n) { --cut-a: 2PX; --cut-b: 3PX; }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 2) { --cut-card: polygon(var(--cut-b) 0, 100% 4PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 2PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 4PX 100% 2PX; }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 3) { --cut-card: polygon(0 2PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 5PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 2PX 100% 5PX 100%; }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 4) { --cut-card: polygon(var(--cut-b) 0, 100% 5PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 4PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 5PX 100% 4PX; }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 5) { --cut-card: polygon(0 4PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 2PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 4PX 100% 2PX 100%; }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 6) { --cut-card: polygon(var(--cut-b) 0, 100% 2PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 5PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 2PX 100% 5PX; }
-:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n) { --cut-card: polygon(0 1PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 4PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 1PX 100% 4PX 100%; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(5n + 2) { --cut-a: 5PX; --cut-b: 2PX; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(5n + 3) { --cut-a: 1PX; --cut-b: 5PX; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(5n + 4) { --cut-a: 4PX; --cut-b: 1PX; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(5n) { --cut-a: 2PX; --cut-b: 3PX; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(7n + 2) { --cut-card: polygon(var(--cut-b) 0, 100% 4PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 2PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 4PX 100% 2PX; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(7n + 3) { --cut-card: polygon(0 2PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 5PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 2PX 100% 5PX 100%; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(7n + 4) { --cut-card: polygon(var(--cut-b) 0, 100% 5PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 4PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 5PX 100% 4PX; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(7n + 5) { --cut-card: polygon(0 4PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 2PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 4PX 100% 2PX 100%; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(7n + 6) { --cut-card: polygon(var(--cut-b) 0, 100% 2PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 5PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 2PX 100% 5PX; }
+:is(.kt-cut-card, .kt-card, .kt-terminal):not(.kt-cut-face):nth-child(7n) { --cut-card: polygon(0 1PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 4PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 1PX 100% 4PX 100%; }
 
 /* The edge below the face needs a layer of its own, which a card has only while the edge is there */
 .kt-cut-card:is(:hover, :focus-visible) { z-index: 0; }
@@ -763,12 +834,7 @@ html[data-kt-theme] .kt-cut-card.kt-cut-card .kt-cut-face.kt-cut-face {
   transition: top 130ms ease-out;
 }
 
-/* Without an outline, Light's card tone is lost on its page. So the paper there is lighter than the page, with the page's grain. */
-html:not(.dark) .kt-cut-card { --kt-term-bg: color-mix(in srgb, #fff 72%, var(--kt-bg)); }
-html:not(.dark) .kt-cut-card .kt-cut-face.kt-cut-face {
-  background-image: var(--kt-grain-img, none) !important;
-  background-size: 256px 256px !important;
-}
+.kt-cut-card .kt-cut-face.kt-cut-face { background: var(--kt-term-bg) var(--kt-grain-img, none) 0 0 / 256PX 256PX !important; }
 
 /* The paper's edge below a raised card, and the keyboard's frame */
 .kt-cut-card:is(:hover, :focus-visible)::before {
@@ -793,6 +859,8 @@ html:not(.dark) .kt-cut-card:hover::before { background: color-mix(in srgb, #000
 @media (hover: hover) {
   /* A step past the page's own tone, or a raised card would melt into the page */
   .kt-cut-card:hover { --kt-term-bg: color-mix(in srgb, #fff 16%, var(--kt-bg)); }
+  /* Black's cards are lighter than its page to begin with */
+  html[data-kt-theme='black'] :is(.kt-cut-card, .kt-card-button.kt-card-button):hover { --kt-term-bg: color-mix(in srgb, #fff 23%, var(--kt-bg)); }
   html:not(.dark) .kt-cut-card:hover { --kt-term-bg: color-mix(in srgb, #000 12%, var(--kt-bg)); }
   html[data-kt-theme] .kt-cut-card.kt-cut-card:hover .kt-cut-face.kt-cut-face {
     top: -1PX;

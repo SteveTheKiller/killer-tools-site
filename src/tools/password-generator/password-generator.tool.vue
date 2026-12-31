@@ -379,7 +379,7 @@ function selectBulkCount(n: number) {
       <!-- MIDDLE: QR code only -->
       <div class="pg-col pg-middle">
         <div class="qr-wrap">
-          <div class="qr-frame">
+          <div class="qr-frame kt-cut-frame">
             <n-image :src="qrcode" class="qr-image" :render-toolbar="renderToolbar" />
           </div>
           <div class="qr-caption">
@@ -660,28 +660,13 @@ function selectBulkCount(n: number) {
 
 .qr-frame {
   background: #0a0a0a;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.45);
-  border-radius: var(--kt-corner);
   padding: 12px;
-  box-shadow:
-    0 0 0 1px rgba(var(--kt-accent-rgb), 0.08),
-    0 0 24px rgba(var(--kt-accent-rgb), 0.18),
-    inset 0 0 32px rgba(var(--kt-accent-rgb), 0.05);
   width: 100%;
   max-width: 300px;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.qr-frame:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.7);
-  box-shadow:
-    0 0 0 1px rgba(var(--kt-accent-rgb), 0.15),
-    0 0 32px rgba(var(--kt-accent-rgb), 0.28),
-    inset 0 0 32px rgba(var(--kt-accent-rgb), 0.08);
 }
 
 ::v-deep(.qr-image) {
@@ -867,11 +852,5 @@ html:not(.dark) .pg-slider { background: rgba(var(--kt-accent-rgb), 0.20); }
 
 html:not(.dark) .qr-frame {
   background: #f5f5f5;
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-  box-shadow: 0 0 0 1px rgba(var(--kt-accent-rgb), 0.06), 0 0 16px rgba(var(--kt-accent-rgb), 0.10), inset 0 0 20px rgba(var(--kt-accent-rgb), 0.03);
-}
-html:not(.dark) .qr-frame:hover {
-  border-color: rgba(var(--kt-accent-rgb), 0.60);
-  box-shadow: 0 0 0 1px rgba(var(--kt-accent-rgb), 0.10), 0 0 24px rgba(var(--kt-accent-rgb), 0.18), inset 0 0 20px rgba(var(--kt-accent-rgb), 0.05);
 }
 </style>

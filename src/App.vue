@@ -541,36 +541,31 @@ html[data-kt-theme='light'] .home-newest {
 }
 
 /* ── Global alerts ──────────────────────────────────────────────────── */
+/* A solid cut piece in the color of what it says */
 .kt-alert {
-  border-radius: var(--kt-corner);
+  background: color-mix(in srgb, var(--alert, var(--kt-accent)) 20%, var(--cut-under));
+  clip-path: polygon(0 3PX, calc(100% - 3PX) 0, 100% calc(100% - 3PX), 4PX 100%);
   padding: 10px 14px;
   font-size: 0.82rem;
   line-height: 1.5;
 }
 
-.kt-alert-info {
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb),0.4);
-  color: rgba(255, 255, 255, 0.65);
-}
+.kt-alert-info { color: rgba(255, 255, 255, 0.8); }
 
 .kt-alert-warning {
-  background: rgba(200, 140, 0, 0.1);
-  border: 1px solid rgba(200, 140, 0, 0.45);
-  color: rgba(255, 200, 60, 0.9);
+  --alert: rgb(200, 140, 0);
+  color: rgb(255, 200, 60);
 }
 
 .kt-alert-error {
-  background: rgba(200, 50, 50, 0.1);
-  border: 1px solid rgba(200, 50, 50, 0.45);
-  color: rgba(255, 110, 110, 0.9);
+  --alert: rgb(200, 50, 50);
+  color: rgb(255, 130, 130);
 }
 
 .kt-alert-success {
   /* Semantic indicator green, deliberately NOT theme-accent (see kt-tag-success) */
-  background: rgba(30, 165, 76, 0.1);
-  border: 1px solid rgba(30, 165, 76, 0.5);
-  color: #4dd07a;
+  --alert: rgb(30, 165, 76);
+  color: #5fdc8a;
 }
 
 .kt-alert-title {
@@ -692,24 +687,6 @@ html:not(.dark) .subnet-row {
 
 /* ── Powershell-builder light mode ── */
 
-/* Sidebar toggle */
-html:not(.dark) .cs-toggle {
-  background: rgba(0,0,0,0.05) !important;
-  border-color: rgba(0,0,0,0.15) !important;
-  color: rgba(0,0,0,0.55) !important;
-}
-html:not(.dark) .cs-toggle:not(.cs-toggle-open) {
-  background: rgba(var(--kt-accent-rgb),0.10) !important;
-  border-color: rgba(var(--kt-accent-rgb),0.40) !important;
-  color: #083d1a !important;
-}
-
-/* Snippet / example rows */
-html:not(.dark) .snippet-row {
-  background: rgba(0,0,0,0.06) !important;
-  border-color: rgba(0,0,0,0.12) !important;
-}
-
 /* Module badge and strikethrough badge */
 html:not(.dark) .badge.module {
   background: rgba(0,0,0,0.1) !important;
@@ -721,11 +698,7 @@ html:not(.dark) .badge.ps-no {
   opacity: 0.6 !important;
 }
 
-/* Cmdlet row hover + module badge */
-html:not(.dark) .cmdlet-row:hover {
-  background: rgba(0,0,0,0.07) !important;
-  border-color: rgba(0,0,0,0.14) !important;
-}
+/* Module badge */
 html:not(.dark) .cmdlet-row-badge {
   background: rgba(0,0,0,0.1) !important;
   color: rgba(0,0,0,0.6) !important;
@@ -1141,12 +1114,8 @@ html.dark .n-input__input-el::placeholder { color: rgba(255, 255, 255, 0.35) !im
 html.dark .n-input .n-input__prefix,
 html.dark .n-input .n-base-icon { color: rgba(255, 255, 255, 0.45) !important; }
 
-/* --- card title: green on hover --- */
-.c-card .truncat { transition: color 0.18s ease; }
-html.dark .c-card:hover .truncat { color: var(--kt-accent) !important; }
-
-/* --- cards take the theme's panel tone --- */
-html[data-kt-theme] :is(.n-card, .c-card) { background-color: var(--kt-modal, #141414) !important; }
+/* --- dialogs take the theme's panel tone --- */
+html[data-kt-theme] .n-card { background-color: var(--kt-modal, #141414) !important; }
 
 html.dark .n-layout-sider {
   background: var(--kt-grain-img, url('/grain-a12.png')) repeat, var(--kt-chrome-bg, var(--kt-chrome, #000000)) !important;

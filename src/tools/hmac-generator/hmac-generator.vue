@@ -58,7 +58,7 @@ const { copy } = useCopy({ source: hmac, text: t('tools.hmac-generator.ui.copied
 
 <template>
   <div class="hm-wrap">
-    <div class="hm-panel">
+    <div class="hm-panel kt-card">
       <!-- Plain text -->
       <div class="hm-field-col">
         <span class="hm-sublabel">{{ t('tools.hmac-generator.ui.plainText') }}</span>
@@ -131,9 +131,6 @@ const { copy } = useCopy({ source: hmac, text: t('tools.hmac-generator.ui.copied
 
 /* ── Panel ── */
 .hm-panel {
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: var(--kt-corner);
   padding: 16px;
   display: flex;
   flex-direction: column;

@@ -39,9 +39,9 @@ describe('trash polka ink', () => {
     expect(screens).toBeLessThan(5);
   });
 
-  it('gives every surface its ink', async () => {
+  it('gives the page, the bars and the popups their ink', async () => {
     await applyTrashPolka('#D7263D', 1);
-    for (const surface of ['page', 'chrome', 'card', 'popup']) {
+    for (const surface of ['page', 'chrome', 'popup']) {
       expect(document.documentElement.style.getPropertyValue(`--kt-tp-${surface}`)).toContain('blob:ink');
     }
   });

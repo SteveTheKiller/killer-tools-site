@@ -68,7 +68,7 @@ function openRepo(mod: KillerModule) {
           <div class="km-fns">
             <span class="km-label">{{ t('tools.killer-modules.ui.commands') }}</span>
             <div class="km-fns-list">
-              <code v-for="fn in mod.functions" :key="fn.cmd" class="km-fn">
+              <code v-for="fn in mod.functions" :key="fn.cmd" class="km-fn kt-cut-tag">
                 {{ fn.cmd }}<template v-if="fn.alias"><span class="km-fn-alias">({{ fn.alias }})</span></template>
               </code>
             </div>
@@ -81,7 +81,7 @@ function openRepo(mod: KillerModule) {
         </div>
 
         <div class="km-install">
-          <code class="km-cmd">{{ mod.install }}</code>
+          <code class="km-cmd kt-out">{{ mod.install }}</code>
         </div>
       </div>
     </div>
@@ -89,13 +89,9 @@ function openRepo(mod: KillerModule) {
 </template>
 
 <style scoped>
-/* Card surface comes from the global kt-terminal skin (panel + grain + accent
-   top edge) - no local background override, matching Killer Scripts */
-
 .km-card {
   display: flex;
   flex-direction: column;
-  transition: border-color 0.15s;
 }
 
 .km-bar {
@@ -178,9 +174,7 @@ html:not(.dark) .km-desc { color: rgba(0, 0, 0, 0.68); }
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.72rem;
   padding: 3px 7px;
-  border-radius: var(--kt-corner);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.82);
   white-space: nowrap;
 }
@@ -192,8 +186,7 @@ html:not(.dark) .km-desc { color: rgba(0, 0, 0, 0.68); }
 }
 
 html:not(.dark) .km-fn {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.09);
   color: rgba(0, 0, 0, 0.75);
 }
 
@@ -221,15 +214,10 @@ html:not(.dark) .km-req-text { color: rgba(0, 0, 0, 0.55); }
   font-size: 0.74rem;
   line-height: 1.5;
   padding: 8px 10px;
-  border-radius: var(--kt-corner);
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.85);
 }
 
 html:not(.dark) .km-cmd {
-  background: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.14);
   color: rgba(0, 0, 0, 0.8);
 }
 

@@ -96,7 +96,7 @@ function copyValue(value: string) {
 
             <div
               v-if="hasRegistry(registry)"
-              class="gpr-registry"
+              class="gpr-registry kt-out kt-out-button"
               :title="copiedValue === registry ? t('tools.group-policy-reference.ui.copied') : t('tools.group-policy-reference.ui.clickToCopyRegistry')"
               :class="{ 'gpr-registry-copied': copiedValue === registry }"
               @click="copyValue(registry)"
@@ -214,22 +214,11 @@ html:not(.dark) .gpr-category {
   overflow-wrap: break-word;
   word-break: normal;
   cursor: pointer;
-  padding: 3px 6px;
-  border-radius: var(--kt-corner);
-  border: 1px solid rgba(34, 211, 238, 0.2);
-  background: rgba(34, 211, 238, 0.05);
-  transition: background 0.1s;
-}
-
-.gpr-registry:hover {
-  background: rgba(34, 211, 238, 0.12);
-  border-color: rgba(34, 211, 238, 0.4);
+  padding: 5px 8px;
 }
 
 .gpr-registry-copied {
   color: var(--kt-accent) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.4) !important;
-  background: rgba(var(--kt-accent-rgb), 0.1) !important;
 }
 
 .gpr-kv-block {

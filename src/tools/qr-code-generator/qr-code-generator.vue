@@ -283,10 +283,10 @@ const caption = computed(() => {
 
       <!-- RIGHT: QR preview -->
       <div class="qrg-col qrg-right">
-        <div v-if="qrcode" class="qr-frame" :style="{ background }">
+        <div v-if="qrcode" class="qr-frame kt-cut-frame" :style="{ background }">
           <n-image :src="qrcode" class="qr-image" :render-toolbar="renderToolbar" />
         </div>
-        <div v-else class="qr-frame qr-frame-empty">
+        <div v-else class="qr-frame kt-card">
           <span class="qr-empty-hint">
             {{ mode === 'wifi' ? t('tools.qr-code-generator.ui.emptyHintWifi') : t('tools.qr-code-generator.ui.emptyHintText') }}
           </span>
@@ -405,32 +405,13 @@ html:not(.dark) .qrg-section-label { color: #24231C !important; opacity: 0.72; }
   /* Frame padding matches the QR's own background (inline-bound) so there is
      no darker ring around the code; #0a0a0a is only the empty-state fallback */
   background: #0a0a0a;
-  /* Family card frame: chrome-gray at rest, muted accent stripe on top only */
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  position: relative;
-  overflow: hidden;
   padding: 18px;
-  /* Normal drop shadow: not the accent glow */
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   width: 100%;
   max-width: 500px;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
-}
-
-.qr-frame:hover {
-  border-color: var(--kt-accent);
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
-  /* family hover pop */
-  transform: translateY(-3px);
-}
-
-.qr-frame-empty {
-  border-style: dashed;
 }
 
 .qr-empty-hint {

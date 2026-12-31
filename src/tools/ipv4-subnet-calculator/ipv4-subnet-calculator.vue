@@ -238,7 +238,7 @@ const rangeBar = computed(() => {
       />
 
       <!-- Bitmap + range bar: shared terminal card -->
-      <div v-if="bareIpValid || rangeBar" class="k-terminal sc-viz-terminal" mb-3>
+      <div v-if="bareIpValid || rangeBar" class="k-terminal kt-card sc-viz-terminal" mb-3>
         <div class="k-terminal-bar sc-viz-bar">
           <span class="k-terminal-bar-title">{{ t('tools.ipv4-subnet-calculator.ui.bitMap') }}</span>
           <span class="viz-legend">
@@ -308,7 +308,7 @@ const rangeBar = computed(() => {
       </div>
 
       <!-- Unified terminal output -->
-      <div v-if="networkInfo" class="k-terminal">
+      <div v-if="networkInfo" class="k-terminal kt-card">
         <!-- Terminal header bar -->
         <div class="k-terminal-bar">
           <span class="k-status-dot" :class="isPrivate ? 'k-status-private' : 'k-status-public'" />
@@ -402,14 +402,15 @@ const rangeBar = computed(() => {
     <div class="cs-wrap" :class="{ 'cs-open': showCheatSheet }">
       <button
         type="button"
-        class="cs-toggle"
+        class="cs-toggle kt-cut kt-cut-choice"
         :class="{ 'cs-toggle-open': showCheatSheet }"
+        :aria-expanded="showCheatSheet"
         :title="showCheatSheet ? t('tools.ipv4-subnet-calculator.ui.collapseCheatSheet') : t('tools.ipv4-subnet-calculator.ui.subnetCheatSheet')"
         @click="showCheatSheet = !showCheatSheet"
       >
         <span class="cs-chev">{{ showCheatSheet ? '›' : '‹' }}</span>
       </button>
-      <div v-show="showCheatSheet" class="cs-panel">
+      <div v-show="showCheatSheet" class="cs-panel kt-card">
         <div mb-3 class="k-section-label" style="font-size:0.8rem;">
           {{ t('tools.ipv4-subnet-calculator.ui.subnetCheatSheet') }}
         </div>
@@ -468,11 +469,6 @@ const rangeBar = computed(() => {
 
 /* ── Unified terminal output ── */
 .k-terminal {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   container-type: inline-size;
 }
@@ -648,34 +644,19 @@ const rangeBar = computed(() => {
   flex-shrink: 0;
   width: 24px;
   min-height: 120px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--kt-corner);
-  cursor: pointer;
-  color: rgba(255,255,255,0.55);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 6px 0;
   gap: 8px;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, width 0.15s;
   align-self: stretch;
 }
 
 .cs-toggle:not(.cs-toggle-open) {
   width: 44px;
   min-height: 180px;
-  background: rgba(0,0,0,0.35);
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-  color: var(--kt-accent);
   padding: 6px 0 18px;
-}
-
-.cs-toggle:hover {
-  background: rgba(0,0,0,0.50);
-  color: var(--kt-accent);
-  border-color: rgba(var(--kt-accent-rgb), 0.6);
 }
 
 .cs-chev {
@@ -695,15 +676,11 @@ const rangeBar = computed(() => {
   line-height: 1;
 }
 
-.cs-panel {
+.cs-wrap .cs-panel {
   width: 360px;
   overflow-y: auto;
   max-height: calc(100vh - 80px);
-  border-radius: var(--kt-corner);
   padding: 14px;
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(255,255,255,0.08);
 }
 
 .cs-panel::-webkit-scrollbar { width: 4px; }
@@ -1018,7 +995,7 @@ const rangeBar = computed(() => {
     display: none !important;
   }
 
-  .cs-panel {
+  .cs-wrap .cs-panel {
     display: block !important;
     width: 100%;
     max-height: none !important;

@@ -101,7 +101,7 @@ const [decryptOutput, decryptError] = computedCatch(
             </div>
           </div>
         </div>
-        <ErrorText v-if="decryptError" class="en-error">
+        <ErrorText v-if="decryptError" class="en-error kt-cut-tag">
           {{ decryptError }}
         </ErrorText>
         <div v-else class="en-field">
@@ -213,9 +213,7 @@ const [decryptOutput, decryptError] = computedCatch(
 /* Error */
 .en-error {
   padding: 10px 12px;
-  background: rgba(200, 50, 50, 0.1);
-  border: 1px solid rgba(200, 50, 50, 0.3);
-  border-radius: var(--kt-corner);
+  background: rgba(200, 50, 50, 0.18);
   font-size: 0.8rem;
 }
 </style>

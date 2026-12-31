@@ -539,7 +539,7 @@ async function runLookup() {
       <!-- LEFT: WHOIS -->
       <div v-if="whoisResult" class="grid grid-cols-1 gap-12px" style="align-content: start;">
         <!-- Registration -->
-        <div class="whois-terminal">
+        <div class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title whois-domain-name">{{ whoisResult.ldhName ?? domain }}</span>
             <span v-if="expiryDays !== null" class="kt-tag" :class="`kt-tag-${expiryTagType}`">{{ expiryLabel }}</span>
@@ -556,7 +556,7 @@ async function runLookup() {
         </div>
 
         <!-- DNSSEC -->
-        <div v-if="dnssec" class="whois-terminal">
+        <div v-if="dnssec" class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title">DNSSEC</span>
             <span class="kt-tag" :class="dnssec.signed ? 'kt-tag-success' : 'kt-tag-warning'">{{ dnssec.signed ? t('tools.domain-lookup.ui.signed') : t('tools.domain-lookup.ui.unsigned') }}</span>
@@ -572,7 +572,7 @@ async function runLookup() {
         </div>
 
         <!-- Status -->
-        <div v-if="whoisResult.status?.length" class="whois-terminal">
+        <div v-if="whoisResult.status?.length" class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar" style="flex-wrap: wrap; gap: 6px;">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.status') }}</span>
             <div style="display: flex; gap: 4px; flex-wrap: wrap;">
@@ -593,7 +593,7 @@ async function runLookup() {
         </div>
 
         <!-- Contacts -->
-        <div v-if="contacts.length" class="whois-terminal">
+        <div v-if="contacts.length" class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.contacts') }}</span>
           </div>
@@ -627,7 +627,7 @@ async function runLookup() {
         </div>
 
         <!-- Remarks -->
-        <div v-if="remarks.length" class="whois-terminal">
+        <div v-if="remarks.length" class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.remarks') }}</span>
           </div>
@@ -647,7 +647,7 @@ async function runLookup() {
       <!-- RIGHT: Email DNS -->
       <div v-if="emailChecked" class="dl-email grid grid-cols-1 gap-12px" style="align-content: start;">
         <!-- Nameservers -->
-        <div v-if="whoisResult?.nameservers?.length" class="whois-terminal">
+        <div v-if="whoisResult?.nameservers?.length" class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.nameservers') }}</span>
           </div>
@@ -662,7 +662,7 @@ async function runLookup() {
         </div>
 
         <!-- MX -->
-        <div class="whois-terminal">
+        <div class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.mxRecords') }}</span>
             <span class="kt-tag" :class="`kt-tag-${emailStatusColor[emailResults.mx.status]}`">{{ emailStatusLabel[emailResults.mx.status] }}</span>
@@ -688,7 +688,7 @@ async function runLookup() {
         </div>
 
         <!-- SPF -->
-        <div class="whois-terminal">
+        <div class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.spfRecord') }}</span>
             <span class="kt-tag" :class="`kt-tag-${emailStatusColor[emailResults.spf.status]}`">{{ emailStatusLabel[emailResults.spf.status] }}</span>
@@ -718,7 +718,7 @@ async function runLookup() {
         </div>
 
         <!-- DKIM -->
-        <div class="whois-terminal">
+        <div class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.dkimRecords') }}</span>
             <span class="kt-tag" :class="`kt-tag-${emailStatusColor[emailResults.dkim.status]}`">{{ emailStatusLabel[emailResults.dkim.status] }}</span>
@@ -741,7 +741,7 @@ async function runLookup() {
         </div>
 
         <!-- DMARC -->
-        <div class="whois-terminal">
+        <div class="whois-terminal kt-terminal">
           <div class="whois-terminal-bar">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.dmarcRecord') }}</span>
             <span class="kt-tag" :class="`kt-tag-${emailStatusColor[emailResults.dmarc.status]}`">{{ emailStatusLabel[emailResults.dmarc.status] }}</span>
@@ -824,22 +824,6 @@ async function runLookup() {
 }
 
 /* ── WHOIS terminal card ── */
-/* Shared card skin (kt-terminal): grained panel, chrome border at rest,
-   accent border only on hover */
-.whois-terminal {
-  background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  transition: border-color 0.15s;
-}
-
-.whois-terminal:hover {
-  border-color: var(--kt-accent) !important;
-}
-
 .whois-terminal-bar {
   display: flex;
   align-items: center;

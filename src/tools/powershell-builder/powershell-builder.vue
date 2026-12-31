@@ -292,8 +292,8 @@ const cheatsheet = computed(() => [
               <div
                 v-for="c in filteredCmdlets"
                 :key="c.cmdlet"
-                class="cmdlet-row"
-                :class="{ 'cmdlet-row-selected': selectedCmdlet?.cmdlet === c.cmdlet }"
+                class="cmdlet-row kt-out kt-out-button"
+                :class="{ 'cmdlet-row-selected kt-out-picked': selectedCmdlet?.cmdlet === c.cmdlet }"
                 @click="selectCmdlet(c); selectedCmdletName = c.cmdlet"
               >
                 <div class="cmdlet-row-top">
@@ -344,7 +344,7 @@ const cheatsheet = computed(() => [
                 <div
                   v-for="snippet in selectedCmdlet.snippets"
                   :key="snippet.command"
-                  class="snippet-row"
+                  class="snippet-row kt-out kt-out-button"
                   @click="copySnippet(enrichSnippet(snippet.command), snippet.command)"
                 >
                   <div class="ps-muted" style="font-size: 0.74rem; opacity: 0.6; margin-bottom: 3px;">
@@ -440,8 +440,9 @@ const cheatsheet = computed(() => [
     <div class="cs-wrap" :class="{ 'cs-open': showCheatsheet }">
       <button
         type="button"
-        class="cs-toggle"
+        class="cs-toggle kt-cut kt-cut-choice"
         :class="{ 'cs-toggle-open': showCheatsheet }"
+        :aria-expanded="showCheatsheet"
         :title="showCheatsheet ? t('tools.powershellBuilder.ui.collapseQuickReference') : t('tools.powershellBuilder.ui.openQuickReference')"
         @click="showCheatsheet = !showCheatsheet"
       >
@@ -552,35 +553,20 @@ const cheatsheet = computed(() => [
   flex-shrink: 0;
   width: 24px;
   min-height: 120px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--kt-corner);
-  cursor: pointer;
-  color: rgba(255,255,255,0.55);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 6px 0;
   gap: 8px;
-  transition: background 0.15s, color 0.15s, border-color 0.15s, width 0.15s;
   align-self: stretch;
 }
 
-/* Closed state: bigger, themed, more obvious */
+/* Closed state: bigger and more obvious */
 .cs-toggle:not(.cs-toggle-open) {
   width: 44px;
   min-height: 180px;
-  background: rgba(0,0,0,0.35);
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-  color: var(--kt-accent);
   padding: 6px 0 18px;
-}
-
-.cs-toggle:hover {
-  background: rgba(0,0,0,0.50);
-  color: var(--kt-accent);
-  border-color: rgba(var(--kt-accent-rgb), 0.6);
 }
 
 .cs-toggle-chev {
@@ -605,10 +591,6 @@ const cheatsheet = computed(() => [
   width: 500px;
   overflow-y: auto;
   max-height: calc(100vh - 80px);
-  /* Headroom so the hover lift isn't clipped by this scroll container */
-  padding-top: 4px;
-  border-radius: var(--kt-corner);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
 }
 
 /* Cheatsheet scrollbars */
@@ -618,17 +600,6 @@ const cheatsheet = computed(() => [
 .cheatsheet-panel::-webkit-scrollbar-thumb:hover { background: var(--kt-accent); }
 
 /* ── Terminal-style panels ── */
-.ps-panel {
-  /* Shared card skin: grained panel, chrome border until hover */
-  background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat;
-  background-size: 256px 256px;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  transition: border-color 0.15s;
-  overflow: hidden;
-}
-.ps-panel:hover { border-color: var(--kt-accent); }
-
 .ps-panel-bar {
   display: flex;
   align-items: center;
@@ -682,11 +653,8 @@ const cheatsheet = computed(() => [
 
 /* ── Snippet rows ── */
 .snippet-row {
-  padding: 8px 10px; border-radius: var(--kt-corner); cursor: pointer; margin-bottom: 6px;
-  background: #121212; border: 1px solid rgba(var(--kt-accent-rgb), 0.12);
-  transition: background 0.1s;
+  padding: 8px 10px; margin-bottom: 6px;
 }
-.snippet-row:hover { background: rgba(var(--kt-accent-rgb), 0.08); border-color: rgba(var(--kt-accent-rgb), 0.35); }
 
 /* ── Category filter pills ── */
 .cat-pills {
@@ -723,23 +691,9 @@ const cheatsheet = computed(() => [
 
 .cmdlet-row {
   padding: 7px 9px;
-  border-radius: var(--kt-corner);
-  cursor: pointer;
-  margin-bottom: 3px;
-  border: 1px solid transparent;
-  transition: background 0.1s, border-color 0.1s;
+  margin-bottom: 4px;
   min-width: 0;
   overflow: hidden;
-}
-
-.cmdlet-row:hover {
-  background: rgba(255,255,255,0.07);
-  border-color: rgba(255,255,255,0.12);
-}
-
-.cmdlet-row-selected {
-  background: rgba(var(--kt-accent-rgb), 0.1) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.35) !important;
 }
 
 .cmdlet-row-top {
@@ -856,8 +810,6 @@ const cheatsheet = computed(() => [
     position: static;
     width: 100%;
     max-height: none;
-    box-shadow: none;
-    border-radius: 0;
     overflow-x: auto;
   }
 

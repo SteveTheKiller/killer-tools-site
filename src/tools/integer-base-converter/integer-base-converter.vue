@@ -72,7 +72,7 @@ async function copyValue(label: string, value: string) {
       </ErrorText>
     </div>
 
-    <div class="base-terminal">
+    <div class="base-terminal kt-terminal">
       <!-- Output rows -->
       <div class="base-section-header">
         {{ t('tools.integer-base-converter.ui.output') }}
@@ -127,15 +127,6 @@ async function copyValue(label: string, value: string) {
   flex: 1 1 600px;
   max-width: 1000px;
   container-type: inline-size;
-}
-
-.base-terminal {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
 /* ── Input area (outside terminal) ── */

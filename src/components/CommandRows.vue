@@ -18,7 +18,7 @@ function copyCommand(command: string, label: string) {
 </script>
 
 <template>
-  <div class="command-table">
+  <div class="command-table kt-out">
     <ul>
       <li v-for="row in rows" :key="row.command">
         <code dir="ltr"><span v-for="line in linesOf(row.command)" :key="line.join('')"><template v-for="(part, at) in line" :key="at"><b>{{ part }}</b><wbr></template></span></code>
@@ -34,7 +34,7 @@ function copyCommand(command: string, label: string) {
 </template>
 
 <style scoped>
-.command-table { width: fit-content; max-width: 100%; margin: 0 0 12px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: var(--kt-corner); background: var(--kt-bg, transparent); font-size: 13px; line-height: 1.5; }
+.command-table { width: fit-content; max-width: 100%; margin: 0 0 12px; font-size: 13px; line-height: 1.5; }
 ul { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, max-content) auto; margin: 0; padding: 0; list-style: none; }
 li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; min-height: 30px; }
 li + li { border-top: 1px solid var(--kt-chrome-border, #1f1f1f); }
@@ -47,7 +47,6 @@ code b { font-weight: inherit; white-space: nowrap; }
 html:not(.dark) .command-text { color: rgba(0, 0, 0, .82); }
 .command-text:empty { padding: 0; }
 .command-copy { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; font-size: 15px; }
-:global(html[data-kt-theme='black'] .command-table) { background: #000; }
 /* On a phone, what a command is for stands under it. */
 @media (max-width: 720px) {
   .command-table { width: 100%; }

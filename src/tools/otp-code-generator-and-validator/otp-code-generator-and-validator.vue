@@ -162,7 +162,7 @@ const details = computed(() => [
 
       <!-- RIGHT: QR panel -->
       <div class="otp-right">
-        <div v-if="qrcode" class="qr-frame">
+        <div v-if="qrcode" class="qr-frame kt-cut-frame">
           <n-image :src="qrcode" class="qr-image" preview-disabled />
         </div>
         <div class="qr-caption">
@@ -215,15 +215,6 @@ const details = computed(() => [
 }
 
 /* ── Terminal panel ── */
-.otp-terminal {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
 /* ── Secret input area ── */
 .otp-input-area {
   display: flex;
@@ -392,27 +383,13 @@ const details = computed(() => [
 /* ── QR panel ── */
 .qr-frame {
   background: #0a0a0a;
-  /* Family card frame: chrome-gray at rest, full accent border on hover */
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  position: relative;
-  overflow: hidden;
   padding: 18px;
-  /* Normal drop shadow, not the accent glow */
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
   width: 100%;
   max-width: 420px;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
-  &:hover {
-    border-color: var(--kt-accent);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
-    /* family hover pop */
-    transform: translateY(-3px);
-  }
 }
 
 ::v-deep(.qr-image) { width: 100%; aspect-ratio: 1 / 1; }

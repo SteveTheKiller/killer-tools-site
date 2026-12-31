@@ -598,7 +598,7 @@ onUnmounted(() => {
           <div
             v-for="(stage, i) in processStages"
             :key="i"
-            class="dc-stage-chip"
+            class="dc-stage-chip kt-out"
             :class="{
               'dc-stage-chip-done': i < currentStageIdx,
               'dc-stage-chip-active': i === currentStageIdx,
@@ -1108,30 +1108,15 @@ html:not(.dark) .dc-stage-strip {
   align-items: center;
   gap: 2px;
   padding: 6px 10px;
-  border-radius: var(--kt-corner);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.12);
   min-width: 72px;
   flex-shrink: 0;
-  transition: border-color 0.15s, background 0.15s;
 }
 
-html:not(.dark) .dc-stage-chip {
-  border-color: rgba(var(--kt-accent-rgb), 0.12);
-}
-
-.dc-stage-chip-active {
-  border-color: rgba(var(--kt-accent-rgb), 0.6) !important;
-  background: rgba(var(--kt-accent-rgb), 0.08);
-}
-
-html:not(.dark) .dc-stage-chip-active {
-  border-color: rgba(var(--kt-accent-rgb), 0.55) !important;
-  background: rgba(var(--kt-accent-rgb), 0.07);
+.dc-stage-chip.dc-stage-chip-active {
+  --out-face: color-mix(in srgb, var(--kt-accent) 26%, var(--kt-term-bg));
 }
 
 .dc-stage-chip-done {
-  border-color: rgba(var(--kt-accent-rgb), 0.22);
-  background: rgba(var(--kt-accent-rgb), 0.04);
   opacity: 0.6;
 }
 

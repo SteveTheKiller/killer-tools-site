@@ -201,7 +201,7 @@ useHead({
       </template>
     </PageTop>
 
-    <div class="mcp-two kt-terminal kt-no-lift">
+    <div class="mcp-two kt-terminal">
       <section id="windows" aria-labelledby="mcp-windows-title">
         <h2 id="mcp-windows-title" class="kt-terminal-bar-title">
           {{ t('pages.setup.winHeading') }}
@@ -243,7 +243,7 @@ useHead({
       </section>
     </div>
 
-    <div class="mcp-two kt-terminal kt-no-lift">
+    <div class="mcp-two kt-terminal">
       <section id="hosted" aria-labelledby="mcp-hosted-title">
         <h2 id="mcp-hosted-title" class="kt-terminal-bar-title">
           {{ t('pages.mcp.hostedTitle') }}
@@ -281,7 +281,7 @@ useHead({
       </section>
     </div>
 
-    <div id="tools" class="mcp-two kt-terminal kt-no-lift">
+    <div id="tools" class="mcp-two kt-terminal">
       <section aria-labelledby="mcp-examples-title">
         <h2 id="mcp-examples-title" class="kt-terminal-bar-title">
           {{ t('pages.mcp.examples.title') }}
@@ -290,7 +290,7 @@ useHead({
           <TextLines :text="t('pages.mcp.examples.intro', { killer: 'killer' })" code="killer" />
         </p>
         <div class="mcp-prompts">
-          <code v-for="n in [1, 2, 3, 4, 6, 7]" :key="n">killer {{ t(`pages.mcp.examples.e${n}`) }}</code>
+          <code v-for="n in [1, 2, 3, 4, 6, 7]" :key="n" class="kt-out">killer {{ t(`pages.mcp.examples.e${n}`) }}</code>
         </div>
       </section>
       <section>
@@ -305,7 +305,7 @@ useHead({
       </section>
     </div>
 
-    <section id="apps" class="mcp-one kt-terminal kt-no-lift" aria-labelledby="mcp-apps-title">
+    <section id="apps" class="mcp-one kt-terminal" aria-labelledby="mcp-apps-title">
       <h2 id="mcp-apps-title" class="kt-terminal-bar-title">
         {{ t('pages.mcp.apps.title') }}
       </h2>
@@ -315,7 +315,7 @@ useHead({
           <h3>
             <a :href="app.url" target="_blank" rel="noopener">{{ app.name }}</a>
           </h3>
-          <code v-for="key in app.keys" :key="key">{{ t(`pages.mcp.apps.${key}`) }}</code>
+          <code v-for="key in app.keys" :key="key" class="kt-out">{{ t(`pages.mcp.apps.${key}`) }}</code>
           <p v-if="app.note">
             {{ t(`pages.mcp.apps.${app.note}`) }}
           </p>
@@ -323,7 +323,7 @@ useHead({
       </div>
     </section>
 
-    <div id="privacy" class="mcp-two kt-terminal kt-no-lift">
+    <div id="privacy" class="mcp-two kt-terminal">
       <section id="data">
         <h2 class="kt-terminal-bar-title">
           {{ t('pages.mcp.data.title') }}
@@ -346,7 +346,7 @@ useHead({
       </section>
     </div>
 
-    <div id="architecture" class="mcp-two kt-terminal kt-no-lift">
+    <div id="architecture" class="mcp-two kt-terminal">
       <section id="discovery">
         <h2 class="kt-terminal-bar-title">
           {{ t('pages.mcp.find.title') }}
@@ -410,8 +410,7 @@ h3 { margin: 14px 0 6px; font-size: inherit; font-weight: 700; }
 
 .mcp-prompts { display: grid; align-content: start; justify-items: start; gap: 6px; }
 .mcp-prompts :is(h3, p) { margin: 0; }
-.mcp-prompts code { display: block; padding: 5px 10px; border: 1px solid var(--kt-chrome-border, #1f1f1f); border-radius: var(--kt-corner); background: var(--kt-bg, transparent); color: inherit; font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
-:global(html[data-kt-theme='black'] .mcp-prompts code) { background: #000; }
+.mcp-prompts code { display: block; padding: 5px 10px; color: inherit; font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
 :global(html[dir='rtl'] .mcp-prompts code) { direction: rtl; }
 .mcp-app-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 32px; }
 

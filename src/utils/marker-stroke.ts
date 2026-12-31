@@ -9,7 +9,7 @@ export function headingRoom(fontSize: number) {
   return { left: 7 * fontSize / 13, right: 8 * fontSize / 13, edge: 3 };
 }
 
-function hash(text: string) {
+export function hash(text: string) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) {
     h = Math.imul(h ^ text.charCodeAt(i), 16777619);
@@ -17,7 +17,8 @@ function hash(text: string) {
   return h >>> 0;
 }
 
-function random(start: number) {
+/** Numbers from 0 to 1 that are the same for the same start. */
+export function random(start: number) {
   let q = start | 0;
   return () => {
     q = q + 0x6D2B79F5 | 0;

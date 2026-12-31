@@ -10,7 +10,7 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <div class="ec-card" @click="copy(emojiInfo.emoji, { notificationMessage: t('tools.emoji-picker.ui.emojiCopied', { emoji: emojiInfo.emoji }) })">
+  <div class="ec-card kt-card kt-card-button" @click="copy(emojiInfo.emoji, { notificationMessage: t('tools.emoji-picker.ui.emojiCopied', { emoji: emojiInfo.emoji }) })">
     <div class="ec-emoji">
       {{ emojiInfo.emoji }}
     </div>
@@ -37,17 +37,7 @@ const { t } = useI18n();
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border-radius: var(--kt-corner);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.1);
-  background: rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  transition: background 0.1s, border-color 0.12s;
   min-width: 0;
-}
-
-.ec-card:hover {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  border-color: rgba(var(--kt-accent-rgb), 0.4);
 }
 
 .ec-emoji {
@@ -100,16 +90,6 @@ const { t } = useI18n();
 }
 
 /* Light mode */
-html:not(.dark) .ec-card {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-html:not(.dark) .ec-card:hover {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-}
-
 html:not(.dark) .ec-title {
   color: rgba(0, 0, 0, 0.82);
 }

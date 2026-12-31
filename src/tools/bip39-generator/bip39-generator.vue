@@ -101,7 +101,7 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
 
 <template>
   <div class="bip-wrap">
-    <div class="bip-panel">
+    <div class="bip-panel kt-card">
       <div class="bip-body">
         <!-- Language -->
         <div class="bip-lang-row">
@@ -177,13 +177,6 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
 }
 
 /* ── Panel ── */
-.bip-panel {
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-}
-
 .bip-panel-header {
   padding: 5px 14px 3px;
   background: rgba(255, 255, 255, 0.02);

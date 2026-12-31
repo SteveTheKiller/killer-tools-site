@@ -150,7 +150,7 @@ const { canSaveFiles } = useSaveFile();
     <!-- Preview: separate root element so the framework layout gives it full remaining space -->
     <div class="sp-preview-panel">
       <span class="sp-label">{{ t('tools.svg-placeholder-generator.ui.previewLabel') }}</span>
-      <div class="sp-preview-frame">
+      <div class="sp-preview-frame kt-card">
         <img :src="base64" :alt="t('tools.svg-placeholder-generator.ui.svgPreviewAlt')" class="sp-preview-img">
       </div>
     </div>
@@ -175,9 +175,6 @@ const { canSaveFiles } = useSaveFile();
 }
 
 .sp-preview-frame {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: var(--kt-corner);
   padding: 16px;
   display: flex;
   align-items: center;
@@ -359,9 +356,4 @@ html:not(.dark) .sp-color-hex { color: rgba(0, 0, 0, 0.75); }
 
 html:not(.dark) .sp-text-input { color: rgba(0, 0, 0, 0.80); }
 html:not(.dark) .sp-text-input::placeholder { color: rgba(0, 0, 0, 0.28); }
-
-html:not(.dark) .sp-preview-frame {
-  background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(var(--kt-accent-rgb), 0.20);
-}
 </style>

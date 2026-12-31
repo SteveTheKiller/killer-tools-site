@@ -50,7 +50,7 @@ function digitColor(n: number) {
 
 <template>
   <div class="ch-wrap">
-    <div class="ch-panel">
+    <div class="ch-panel kt-card">
       <!-- Permission grid -->
       <div class="ch-grid">
         <!-- Header row -->
@@ -115,13 +115,6 @@ function digitColor(n: number) {
 .ch-wrap {
   flex: 1 1 480px;
   max-width: 640px;
-}
-
-.ch-panel {
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
 }
 
 /* ── Permission grid ── */
@@ -288,11 +281,6 @@ function digitColor(n: number) {
 }
 
 /* ── Light mode ── */
-html:not(.dark) .ch-panel {
-  background: var(--kt-term-bg, #e0e0e0);
-  border-color: rgba(var(--kt-accent-rgb), 0.25);
-}
-
 html:not(.dark) .ch-grid {
   border-bottom-color: rgba(var(--kt-accent-rgb), 0.15);
 }

@@ -139,11 +139,11 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   display: flex;
   flex-direction: column;
   gap: 2px;
-  flex: 0 0 auto;
+  /* A long description wraps instead of running off the screen's edge */
+  flex: 0 1 auto;
   min-width: 0;
 
-  /* Once the center slot is gone, let the left column shrink so the
-     description wraps instead of running off the screen edge */
+  /* Once the center slot is gone, the left column has all the room */
   @media (max-width: 1020px) {
     flex: 1 1 auto;
   }

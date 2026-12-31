@@ -299,8 +299,8 @@ onUnmounted(() => {
                   {{ t('tools.signature-creator.ui.uploadImageLabel') }}
                 </div>
                 <div
-                  class="sig-dropzone"
-                  :class="{ 'sig-dropzone-over': isDragOver }"
+                  class="sig-dropzone kt-drop"
+                  :class="{ 'kt-drop-over': isDragOver }"
                   @dragover="onDragOver"
                   @dragleave="isDragOver = false"
                   @drop="onDrop"
@@ -370,13 +370,13 @@ onUnmounted(() => {
       <!-- RIGHT: preview -->
       <div class="sig-col sig-right">
         <!-- Draw canvas -->
-        <div v-show="mode === 'draw'" class="sig-canvas-frame">
+        <div v-show="mode === 'draw'" class="sig-canvas-frame kt-cut-frame">
           <canvas ref="canvasRef" class="sig-canvas" />
         </div>
 
         <!-- Remove BG preview -->
         <template v-if="mode === 'removebg'">
-          <div v-if="!uploadedImage" class="sig-canvas-frame sig-canvas-frame-empty">
+          <div v-if="!uploadedImage" class="sig-canvas-frame kt-cut-frame">
             <span class="sig-canvas-hint">{{ t('tools.signature-creator.ui.uploadPrompt') }}</span>
           </div>
           <template v-else>
@@ -390,7 +390,7 @@ onUnmounted(() => {
               <div class="sig-preview-label">
                 {{ t('tools.signature-creator.ui.resultLabel') }}
               </div>
-              <div class="sig-result-frame">
+              <div class="sig-result-frame kt-cut-frame">
                 <img :src="resultImage" class="sig-preview-img" :alt="t('tools.signature-creator.ui.resultAlt')">
               </div>
             </div>
@@ -506,23 +506,12 @@ html:not(.dark) .sig-section-label { color: #24231C !important; opacity: 0.72; }
 
 /* ── Drop zone ── */
 .sig-dropzone {
-  border: 1px dashed rgba(var(--kt-accent-rgb), 0.4);
-  border-radius: var(--kt-corner);
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s;
-  background: rgba(var(--kt-accent-rgb), 0.04);
   position: relative;
-}
-
-.sig-dropzone:hover,
-.sig-dropzone-over {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  border-color: rgba(var(--kt-accent-rgb), 0.7);
 }
 
 .sig-dropzone-icon {
@@ -581,13 +570,6 @@ html:not(.dark) .sig-section-label { color: #24231C !important; opacity: 0.72; }
       rgba(100, 160, 230, 0.55) 29px
     ),
     #f9f9f8;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.45);
-  border-radius: var(--kt-corner);
-  box-shadow:
-    0 0 0 1px rgba(var(--kt-accent-rgb), 0.08),
-    0 2px 12px rgba(0, 0, 0, 0.18),
-    0 0 32px rgba(var(--kt-accent-rgb), 0.18),
-    inset 0 0 48px rgba(var(--kt-accent-rgb), 0.05);
   width: 100%;
   min-height: 340px;
   display: flex;
@@ -595,10 +577,6 @@ html:not(.dark) .sig-section-label { color: #24231C !important; opacity: 0.72; }
   justify-content: center;
   position: relative;
   flex: 1 1 auto;
-}
-
-.sig-canvas-frame-empty {
-  border-style: dashed;
 }
 
 .sig-canvas {
@@ -631,8 +609,6 @@ html:not(.dark) .sig-section-label { color: #24231C !important; opacity: 0.72; }
   height: auto;
   max-height: 560px;
   object-fit: contain;
-  border-radius: var(--kt-corner);
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Checkerboard background to show transparency */

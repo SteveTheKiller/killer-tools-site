@@ -126,16 +126,16 @@ function formatDate(d: Date) {
 <template>
   <div class="cr-wrap">
     <!-- Not supported -->
-    <div v-if="isNativeApp || !isSupported" class="cr-panel cr-message">
+    <div v-if="isNativeApp || !isSupported" class="cr-panel kt-card cr-message">
       <icon-mdi-camera-off class="cr-message-icon" />
       <span>{{ isNativeApp ? t('tools.camera-recorder.ui.notInApp') : t('tools.camera-recorder.ui.notSupported') }}</span>
     </div>
 
     <!-- Permission needed -->
-    <div v-else-if="!permissionGranted" class="cr-panel cr-message">
+    <div v-else-if="!permissionGranted" class="cr-panel kt-card cr-message">
       <icon-mdi-lock class="cr-message-icon" />
       <p>{{ t('tools.camera-recorder.ui.accessRequired') }}</p>
-      <ErrorText v-if="permissionCannotBePrompted" class="cr-alert">
+      <ErrorText v-if="permissionCannotBePrompted" class="cr-alert kt-cut-tag">
         {{ t('tools.camera-recorder.ui.permissionBlocked') }}
       </ErrorText>
       <button v-else class="cr-btn kt-cut kt-cut-main" @click="requestPermissions()">
@@ -145,7 +145,7 @@ function formatDate(d: Date) {
     </div>
 
     <!-- Main UI -->
-    <div v-else class="cr-panel">
+    <div v-else class="cr-panel kt-card">
       <!-- Device selects -->
       <div class="cr-device-row">
         <!-- Camera dropdown -->
@@ -196,7 +196,7 @@ function formatDate(d: Date) {
           <span class="cr-rec-time">{{ recordingTime }}</span>
         </div>
 
-        <video ref="video" autoplay playsinline class="cr-video" />
+        <video ref="video" autoplay playsinline class="cr-video kt-cut-frame" />
 
         <!-- Controls bar -->
         <div class="cr-controls-bar">
@@ -241,7 +241,7 @@ function formatDate(d: Date) {
         </button>
       </div>
       <div class="cr-gallery-grid">
-        <div v-for="(media, index) in medias" :key="index" class="cr-media-card">
+        <div v-for="(media, index) in medias" :key="index" class="cr-media-card kt-card">
           <div class="cr-media-badge kt-cut-tag">
             {{ media.type === 'image' ? 'PNG' : 'WEBM' }}
           </div>
@@ -275,10 +275,6 @@ function formatDate(d: Date) {
 
 /* ── Panel ── */
 .cr-panel {
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -301,9 +297,7 @@ function formatDate(d: Date) {
 
 .cr-alert {
   font-size: 0.75rem;
-  background: rgba(224,85,85,0.1);
-  border: 1px solid rgba(224,85,85,0.25);
-  border-radius: var(--kt-corner);
+  background: rgba(224, 85, 85, 0.16);
   padding: 8px 12px;
   max-width: 400px;
 }
@@ -354,8 +348,6 @@ function formatDate(d: Date) {
 
 .cr-video {
   width: 100%;
-  border-radius: var(--kt-corner);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.15);
   background: #000;
   display: block;
 }
@@ -460,14 +452,6 @@ function formatDate(d: Date) {
   gap: 10px;
 }
 
-.cr-media-card {
-  background: rgba(0,0,0,0.45);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-  position: relative;
-}
-
 .cr-media-badge {
   position: absolute;
   top: 8px;
@@ -518,22 +502,12 @@ function formatDate(d: Date) {
 }
 
 /* ── Light mode ── */
-html:not(.dark) .cr-panel {
-  background: var(--kt-term-bg) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.25) !important;
-}
-
 html:not(.dark) .cr-message {
   color: rgba(0, 0, 0, 0.55) !important;
 }
 
 html:not(.dark) .cr-message-icon {
   color: rgba(var(--kt-accent-rgb), 0.5) !important;
-}
-
-html:not(.dark) .cr-media-card {
-  background: rgba(0, 0, 0, 0.06) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.20) !important;
 }
 
 html:not(.dark) .cr-media-time {

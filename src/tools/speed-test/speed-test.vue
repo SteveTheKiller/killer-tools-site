@@ -78,9 +78,9 @@ async function start() {
 
 <template>
   <div class="st-wrap">
-    <div class="st-card">
+    <div class="st-card kt-terminal">
       <div class="st-cells">
-        <div v-for="cell in cells" :key="cell.id" class="st-cell" :class="{ 'st-cell-on': phase === cell.id }" :data-test-id="cell.id">
+        <div v-for="cell in cells" :key="cell.id" class="st-cell kt-out" :class="{ 'st-cell-on': phase === cell.id }" :data-test-id="cell.id">
           <span class="st-label">{{ cell.label }}</span>
           <span class="st-value"><bdi>{{ cell.value }}</bdi> <span class="st-unit">{{ cell.unit }}</span></span>
         </div>
@@ -125,16 +125,6 @@ async function start() {
 
 .st-card {
   padding: 12px;
-  background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat;
-  background-size: 256px 256px;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  transition: border-color 0.15s;
-}
-
-.st-card:hover {
-  border-color: var(--kt-accent);
 }
 
 .st-cells {
@@ -149,13 +139,11 @@ async function start() {
   gap: 2px;
   min-width: 0;
   padding: 10px 12px;
-  background: rgba(0, 0, 0, 0.25);
-  border: 1px solid transparent;
-  border-radius: var(--kt-corner);
 }
 
-.st-cell-on {
-  border-color: rgba(var(--kt-accent-rgb), 0.45);
+/* The one that is being measured */
+.st-cell.st-cell-on {
+  --out-face: color-mix(in srgb, var(--kt-accent) 26%, var(--kt-term-bg));
 }
 
 .st-label {

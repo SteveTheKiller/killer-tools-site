@@ -9,6 +9,7 @@ import App from './App.vue';
 import { i18nPlugin } from './plugins/i18n.plugin';
 import { naive } from './plugins/naive.plugin';
 import router from './router';
+import { cutLargeCards } from './utils/cut-cards';
 import { keepForOffline, refreshOpenedPages, rememberOpenedPages } from './utils/keepForOffline';
 import { drawMarkerHeadings } from './utils/marker-headings';
 import { followNewBuild } from './utils/newBuild';
@@ -85,3 +86,4 @@ app.use(shadow);
 
 app.mount('#app');
 drawMarkerHeadings();
+cutLargeCards();

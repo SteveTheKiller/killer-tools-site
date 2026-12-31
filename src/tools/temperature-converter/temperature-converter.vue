@@ -57,7 +57,7 @@ update('kelvin');
 
 <template>
   <div class="tc-wrap">
-    <div class="tc-terminal">
+    <div class="tc-terminal kt-terminal">
       <div
         v-for="[key, { title, unit }] in Object.entries(units)"
         :key="key"
@@ -85,15 +85,6 @@ update('kelvin');
 .tc-wrap {
   flex: 1 1 420px;
   max-width: 720px;
-}
-
-.tc-terminal {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
 }
 
 .tc-row {

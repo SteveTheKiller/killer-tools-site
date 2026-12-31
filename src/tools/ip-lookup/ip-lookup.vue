@@ -137,7 +137,7 @@ const notes = computed(() => {
       <ErrorText>{{ label(error) }}</ErrorText>
     </div>
 
-    <div v-if="rows.length > 0" class="ip-card">
+    <div v-if="rows.length > 0" class="ip-card kt-card">
       <dl class="ip-rows">
         <template v-for="row in rows" :key="row.key">
           <dt>{{ row.label }}</dt>
@@ -193,15 +193,6 @@ const notes = computed(() => {
 
 .ip-card {
   padding: 8px 0 6px;
-  background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat;
-  background-size: 256px 256px;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  transition: border-color 0.15s;
-}
-
-.ip-card:hover {
-  border-color: var(--kt-accent);
 }
 
 .ip-rows {

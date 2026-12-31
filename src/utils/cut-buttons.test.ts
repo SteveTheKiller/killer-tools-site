@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 // Buttons that are something else: fields that open a list, rows of a list, tabs, the words of a switch, cells of a table,
 // steps on a dial and swatches
-const NO_BUTTONS = /-trigger\b|\bkt-switch-word\b|\bkt-quad-button\b|-option\b|-item\b|-tab\b|"acc"|\b(?:kt-field|kt-list-row|bit-sq|ch-checkbox|cs-toggle|swatch)\b/;
+const NO_BUTTONS = /-trigger\b|\bkt-switch-word\b|\bkt-quad-button\b|-option\b|-item\b|-tab\b|"acc"|\b(?:kt-field|kt-list-row|bit-sq|ch-checkbox|swatch)\b/;
 // The menu's two buttons have the bar's own quiet piece, which is plain kt-cut
 const ROLES = /\bkt-cut-(?:main|gray|bare|choice)\b|"sider-collapse kt-cut /;
 
@@ -23,8 +23,8 @@ describe('every button of the site', () => {
     expect(plain).toEqual([]);
   });
 
-  it('tells a screen reader whether a choice is on', () => {
-    const silent = files.flatMap(file => buttonsOf(file).filter(tag => tag.includes('kt-cut-choice') && !tag.includes('aria-pressed')).map(tag => `${file}: ${tag.slice(0, 120)}`));
+  it('tells a screen reader whether a choice is on, or what it opens is open', () => {
+    const silent = files.flatMap(file => buttonsOf(file).filter(tag => tag.includes('kt-cut-choice') && !/aria-(?:pressed|expanded)/.test(tag)).map(tag => `${file}: ${tag.slice(0, 120)}`));
     expect(silent).toEqual([]);
   });
 

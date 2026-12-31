@@ -76,7 +76,7 @@ const cronValidationRules = computed(() => [
         />
       </div>
 
-      <div class="cron-terminal">
+      <div class="cron-terminal kt-out">
         <span class="cron-prompt">&gt;_</span>
         <span class="cron-output">{{ cronString || '...' }}</span>
       </div>
@@ -172,10 +172,6 @@ const cronValidationRules = computed(() => [
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.35);
-  border-radius: var(--kt-corner);
   padding: 14px 18px;
   margin: 5px 0 15px;
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
@@ -328,11 +324,6 @@ const cronValidationRules = computed(() => [
 }
 
 /* ── Light mode ── */
-html:not(.dark) .cron-terminal {
-  background: var(--kt-term-bg, #e8e8e8) !important;
-  border-color: rgba(var(--kt-accent-rgb), 0.30);
-}
-
 html:not(.dark) .field-diagram { color: rgba(0, 0, 0, 0.75); }
 
 html:not(.dark) .section-label { color: rgba(0, 0, 0, 0.50); }

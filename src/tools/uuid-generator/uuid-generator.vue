@@ -52,7 +52,7 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 
 <template>
   <div class="uu-wrap">
-    <div class="uu-panel">
+    <div class="uu-panel kt-card">
       <!-- Version selector -->
       <div class="uu-field">
         <span class="uu-sublabel">{{ t('tools.uuid-generator.ui.version') }}</span>
@@ -135,9 +135,6 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 }
 
 .uu-panel {
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: var(--kt-corner);
   padding: 16px;
   display: flex;
   flex-direction: column;

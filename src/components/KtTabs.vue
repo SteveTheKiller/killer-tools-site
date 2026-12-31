@@ -42,7 +42,7 @@ function onKey(e: KeyboardEvent) {
         <slot name="tab" :value="tab.value" />
       </button>
     </div>
-    <div :id="id" class="kt-terminal kt-tab-page kt-no-lift" role="tabpanel" :aria-labelledby="`${id}-${value}`">
+    <div :id="id" class="kt-terminal kt-tab-page" role="tabpanel" :aria-labelledby="`${id}-${value}`">
       <slot />
     </div>
   </div>

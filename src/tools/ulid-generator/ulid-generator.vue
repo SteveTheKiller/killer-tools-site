@@ -21,7 +21,7 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 
 <template>
   <div class="ul-wrap">
-    <div class="ul-panel">
+    <div class="ul-panel kt-card">
       <!-- Controls -->
       <div class="ul-controls">
         <div class="ul-field">
@@ -77,9 +77,6 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 }
 
 .ul-panel {
-  background: rgba(0, 0, 0, 0.45);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.25);
-  border-radius: var(--kt-corner);
   padding: 16px;
   display: flex;
   flex-direction: column;

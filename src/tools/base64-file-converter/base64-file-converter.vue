@@ -151,8 +151,8 @@ function onDrop(e: DragEvent) {
       <div class="bf-body">
         <!-- Drop zone -->
         <div
-          class="bf-dropzone"
-          :class="{ 'bf-dropzone-active': isDragging }"
+          class="bf-dropzone kt-drop"
+          :class="{ 'bf-dropzone-active kt-drop-over': isDragging }"
           @dragover.prevent="isDragging = true"
           @dragleave.prevent="isDragging = false"
           @drop.prevent="onDrop($event)"
@@ -278,21 +278,13 @@ function onDrop(e: DragEvent) {
 
 /* ── Drop zone ── */
 .bf-dropzone {
-  border: 2px dashed rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
   padding: 28px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s;
-  background: rgba(0, 0, 0, 0.2);
   position: relative;
 }
-
-.bf-dropzone:hover { border-color: rgba(var(--kt-accent-rgb), 0.6); background: rgba(var(--kt-accent-rgb), 0.04); }
-.bf-dropzone-active { border-color: var(--kt-accent); background: rgba(var(--kt-accent-rgb), 0.08); }
 
 .bf-file-input { display: none; }
 
@@ -350,16 +342,6 @@ html:not(.dark) .bf-textarea { color: rgba(0, 0, 0, 0.85); }
 
 html:not(.dark) .bf-textarea::placeholder { color: rgba(0, 0, 0, 0.32); }
 html:not(.dark) .bf-textarea-output { color: var(--kt-accent); }
-
-html:not(.dark) .bf-dropzone {
-  background: rgba(0, 0, 0, 0.06);
-  border-color: rgba(var(--kt-accent-rgb), 0.35);
-}
-
-html:not(.dark) .bf-dropzone:hover {
-  background: rgba(var(--kt-accent-rgb), 0.08);
-  border-color: rgba(var(--kt-accent-rgb), 0.55);
-}
 
 html:not(.dark) .bf-drop-icon { color: rgba(var(--kt-accent-rgb), 0.55); }
 html:not(.dark) .bf-drop-hint { color: rgba(0, 0, 0, 0.50); }

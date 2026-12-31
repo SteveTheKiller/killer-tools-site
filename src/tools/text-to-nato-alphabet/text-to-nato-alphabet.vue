@@ -51,7 +51,7 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
     </div>
 
     <!-- Output terminal -->
-    <div v-if="rows.length" class="nato-terminal">
+    <div v-if="rows.length" class="nato-terminal kt-terminal">
       <div class="nato-terminal-header">
         <span class="nato-sublabel">{{ t('tools.text-to-nato-alphabet.ui.natoPhonetic') }}</span>
         <button class="nato-copy-btn kt-cut kt-cut-gray" @click="copy()">
@@ -133,15 +133,6 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
 }
 
 /* ── Terminal ── */
-.nato-terminal {
-  background: var(--kt-term-bg, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.3);
-  border-radius: var(--kt-corner);
-  overflow: hidden;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
 .nato-terminal-header {
   display: flex;
   align-items: center;
@@ -210,9 +201,6 @@ html:not(.dark) .nato-sublabel { color: rgba(0, 0, 0, 0.65); }
 
 html:not(.dark) .nato-input { color: rgba(0, 0, 0, 0.85); }
 html:not(.dark) .nato-input::placeholder { color: rgba(0, 0, 0, 0.45); }
-
-/* .nato-input-panel matched by systemic [class*="-panel"] → gets #cccccc bg, visible on page */
-html:not(.dark) .nato-input-panel { background: transparent !important; border: none !important; }
 
 html:not(.dark) .nato-terminal-header {
   background: rgba(0, 0, 0, 0.05);

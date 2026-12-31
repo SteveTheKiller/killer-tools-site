@@ -38,7 +38,7 @@ useHead({
     <div class="android-main">
 
       <!-- Left: what the app is (family grunge card, same recipe as About) -->
-      <div class="g-card">
+      <div class="g-card kt-card">
         <div class="card-body">
           <div class="prompt-line">
             <img class="site-icon" v-bind="picture('/android-chrome-192x192.png', 44)" alt="">
@@ -57,7 +57,7 @@ useHead({
       </div>
 
       <!-- Right: how to join the beta -->
-      <div class="g-card">
+      <div class="g-card kt-card">
         <h2 class="also-heading killer-font">{{ t('pages.androidApp.joinBetaHeading') }}</h2>
         <p class="steps-intro">
           {{ t('pages.androidApp.joinBetaIntroPrefix') }} <strong>{{ t('pages.androidApp.joinBetaIntroStrong') }}</strong> {{ t('pages.androidApp.joinBetaIntroSuffix') }}
@@ -147,23 +147,7 @@ html:not(.dark) .robot-attrib { color: rgba(0, 0, 0, 0.4); }
   font-family: var(--kt-font-page-title);
 }
 
-/* Family card recipe (kt-terminal language), same as About.vue */
-.g-card {
-  position: relative;
-  overflow: hidden;
-  background: var(--kt-modal, #0a0a0a) var(--kt-grain-img, url('/grain-a12.png')) repeat;
-  background-size: 256px 256px;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  padding: 18px 24px 22px;
-  transition: border-color 0.15s, box-shadow 0.12s, transform 0.12s;
-}
-
-.g-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--kt-accent);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
-}
+.g-card { padding: 18px 24px 22px; }
 
 .also-heading {
   font-size: 20px;
@@ -222,9 +206,6 @@ a:hover { color: var(--kt-accent-2); text-decoration: underline; }
 .steps-note { color: rgba(255, 255, 255, 0.72); }
 
 /* ── Light mode overrides (same pattern as About.vue) ── */
-html:not(.dark) .g-card:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-}
 html:not(.dark) .also-heading { color: #1a1a1a; text-shadow: none; }
 html:not(.dark) .card-body { color: rgba(0, 0, 0, 0.75); }
 html:not(.dark) p { color: rgba(0, 0, 0, 0.75); }

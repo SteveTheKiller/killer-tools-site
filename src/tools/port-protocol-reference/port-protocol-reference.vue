@@ -91,7 +91,6 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
           v-for="p of ports"
           :key="`${category}-${p.port}-${p.protocol}-${p.service}`"
           class="kt-terminal ppr-card"
-          :class="{ 'ppr-card-dangerous': p.dangerous }"
         >
           <div
             class="kt-terminal-bar ppr-bar"
@@ -116,7 +115,7 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
             <div class="ppr-desc">
               {{ tr(p.description) }}
             </div>
-            <div v-if="p.notes" class="ppr-notes">
+            <div v-if="p.notes" class="ppr-notes kt-cut-tag">
               <CveText :text="tr(p.notes)" />
             </div>
           </div>
@@ -136,17 +135,6 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
 .ppr-grid > * {
   break-inside: avoid;
   margin-bottom: 8px;
-}
-
-/* Dangerous cards: amber outline on the sides + bottom only, so the accent
-   tab stripe stays visible along the top edge */
-.ppr-card-dangerous {
-  border-color: rgba(234, 179, 8, 0.4) !important;
-}
-
-/* Hover goes full amber on all four edges instead of the accent */
-.ppr-card-dangerous:hover {
-  border-color: rgb(234, 179, 8) !important;
 }
 
 .ppr-bar {
@@ -242,13 +230,11 @@ html:not(.dark) .ppr-port {
 }
 
 .ppr-notes {
-  padding: 5px 8px;
-  border-radius: var(--kt-corner);
+  padding: 6px 9px;
   font-size: 0.72rem;
   line-height: 1.5;
-  background: rgba(234, 179, 8, 0.08);
+  background: rgba(234, 179, 8, 0.14);
   color: #ca8a04;
-  border: 1px solid rgba(234, 179, 8, 0.2);
 }
 
 /* A little less than 85% gives, so that no line of a card breaks earlier for it */

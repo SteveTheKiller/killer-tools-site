@@ -92,7 +92,7 @@ const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(resu
 </script>
 
 <template>
-  <div v-if="name" class="dc-terminal" :aria-busy="!results">
+  <div v-if="name" class="dc-terminal kt-terminal" :aria-busy="!results">
     <div class="dc-terminal-bar">
       <span class="dc-terminal-title">{{ t('tools.domain-lookup.ui.dns.title') }}</span>
       <bdi v-if="name !== search.domain" class="dc-name">{{ name }}</bdi>
@@ -139,18 +139,8 @@ const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(resu
 .dc-terminal {
   align-self: start;
   padding-bottom: 6px;
-  background: var(--kt-term-bg) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid var(--kt-chrome-border, #1f1f1f);
-  border-radius: var(--kt-corner);
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.75rem;
   line-height: 1.4;
-  transition: border-color 0.15s;
-}
-
-.dc-terminal:hover {
-  border-color: var(--kt-accent);
 }
 
 .dc-terminal-bar {

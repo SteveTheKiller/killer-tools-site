@@ -220,7 +220,7 @@ useHead({
       </template>
     </PageTop>
 
-    <div class="setup-two kt-terminal kt-no-lift">
+    <div class="setup-two kt-terminal">
       <section id="linux" aria-labelledby="setup-linux-title">
         <h2 id="setup-linux-title" class="kt-terminal-bar-title">
           {{ text('pages.setup.linuxHeading') }}

@@ -58,11 +58,8 @@ function handleUpload(files: FileList | null | undefined) {
 
 <template>
   <div
-    class="flex flex-col cursor-pointer items-center justify-center border-2px border-gray-300 border-opacity-50 border-dashed p-8 transition-colors"
-    style="border-radius: var(--kt-corner)"
-    :class="{
-      'border-primary border-opacity-100': isOverDropZone,
-    }"
+    class="kt-drop flex flex-col items-center justify-center p-8"
+    :class="{ 'kt-drop-over': isOverDropZone }"
     @click="triggerFileInput"
     @drop.prevent="handleDrop"
     @dragover.prevent

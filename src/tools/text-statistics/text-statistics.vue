@@ -23,7 +23,7 @@ const byteSize = computed(() => formatBytes(stats.value.byteSize));
       spellcheck="false"
     />
 
-    <div class="ts-stats">
+    <div class="ts-stats kt-card">
       <div class="ts-stat">
         <span class="ts-stat-label">{{ t('tools.text-statistics.ui.characterCount') }}</span>
         <span class="ts-stat-value">{{ charCount }}</span>
@@ -73,9 +73,6 @@ const byteSize = computed(() => formatBytes(stats.value.byteSize));
 .ts-stats {
   display: flex;
   align-items: center;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  border-radius: var(--kt-corner);
   padding: 16px 0;
 }
 
@@ -119,10 +116,6 @@ html:not(.dark) .ts-input {
 }
 html:not(.dark) .ts-input::placeholder { color: rgba(0, 0, 0, 0.30); }
 
-html:not(.dark) .ts-stats {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.12);
-}
 html:not(.dark) .ts-stat-label { color: rgba(0, 0, 0, 0.45); }
 html:not(.dark) .ts-stat-value { color: var(--kt-accent); }
 html:not(.dark) .ts-divider    { background: rgba(0, 0, 0, 0.10); }
