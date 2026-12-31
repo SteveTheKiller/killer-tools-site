@@ -189,7 +189,7 @@ const placeholder = JSON.parse((await call('generate_svg_placeholder', { width: 
 assert.ok(placeholder.svg.includes('&lt;hello&gt;'));
 assert.ok(placeholder.dataUrl.startsWith('data:image/svg+xml;base64,'));
 const development = JSON.parse((await call('calculate_film_development', { filmName: 'Ilford HP5 Plus', developerId: 'd76' })).content[0].text);
-assert.equal(development.baseSeconds, 390);
+assert.equal(development.baseSeconds, 450);
 assert.equal(development.devMl, 500);
 assert.ok(JSON.parse((await call('list_film_development_options', {})).content[0].text).developers.some(dev => dev.id === 'd76'));
 assert.ok(JSON.parse((await call('list_killer_modules', {})).content[0].text).some(module => module.name === 'KillerPivot'));

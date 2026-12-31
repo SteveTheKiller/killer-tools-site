@@ -17,12 +17,14 @@ describe('small text in the accent color', () => {
     expect(contrast(accentTriple('black', 'red')!.text!, ground)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('is a lighter red on Black only, and the accent stays what it was', () => {
+  it('is lighter for red on Black and blue on Trash Polka only, and the accent stays what it was', () => {
     expect(accentTriple('black', 'red')).toMatchObject({ base: '#FF2929', text: '#FF3535' });
+    expect(accentTriple('trashpolka', 'blue')).toMatchObject({ base: '#3A6FD0', text: '#5E8EE8' });
+    const lighter: Record<string, string> = { 'black red': '#FF3535', 'trashpolka blue': '#5E8EE8' };
     for (const [theme, accents] of Object.entries(ktAccents)) {
       for (const accent of Object.keys(accents)) {
         const { text } = accentTriple(theme as 'black', accent as 'red')!;
-        expect(text, `${theme} ${accent}`).toBe(theme === 'black' && accent === 'red' ? '#FF3535' : undefined);
+        expect(text, `${theme} ${accent}`).toBe(lighter[`${theme} ${accent}`]);
       }
     }
   });
