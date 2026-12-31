@@ -125,8 +125,12 @@ const sortedTools = computed(() => {
               <kt-icon name="move" />
             </c-tooltip>
           </div>
+          <!-- A finger holds a card to drag it, so the page can still be scrolled there -->
           <Draggable
             :list="favoriteTools"
+            :delay="300"
+            :delay-on-touch-only="true"
+            :touch-start-threshold="5"
             class="home-cards grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2"
             ghost-class="ghost-favorites-draggable"
             item-key="name"
@@ -273,24 +277,14 @@ html:not(.dark) .home-setup-wm.on-light {
   margin-bottom: 0;
 }
 
+/* Where the card will land */
 .ghost-favorites-draggable {
   opacity: 0.4;
-  background-color: #ccc;
-  border: 2px dashed #666;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-  transform: scale(1.1);
-  animation: ghost-favorites-draggable-animation 0.2s ease-out;
 }
 
-@keyframes ghost-favorites-draggable-animation {
-  0% {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-  100% {
-    opacity: 0.4;
-    transform: scale(1.0);
-  }
+/* Beside the open sidebar three would be too narrow for a name, its tag and the heart */
+@media (min-width: 766px) and (max-width: 1087px) {
+  .home-cards { grid-template-columns: repeat(auto-fill, minmax(235PX, 1fr)); }
 }
 
 /* From four cards in a row on, there are as many as have room. 307px keeps a description at three short lines, and with

@@ -782,7 +782,7 @@ html:not(.dark) .ehp-auth-detail    { color: rgba(0, 0, 0, 0.70) !important; }
    Migrated from public/killer-tools-overrides.css
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* --- hide social links, buy me coffee, the favorite heart --- */
+/* --- hide social links, buy me coffee, the favorite heart on a tool's own page (the cards have theirs) --- */
 .support-button,
 a[href*="twitter.com"],
 .c-button.round.support-button,
@@ -790,7 +790,7 @@ a[href*="twitter.com"],
 .i-mdi-twitter,
 .i-mdi-information-outline,
 .i-mdi-information,
-.c-button.favorite-button {
+:is(.tool-header, .tool-header-compact) .c-button.favorite-button {
   display: none !important;
 }
 

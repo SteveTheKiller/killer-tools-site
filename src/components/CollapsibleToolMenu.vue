@@ -64,9 +64,9 @@ const collapsedCategories = useStorage<Record<string, boolean>>(
   },
 );
 
-// First visit: every category collapsed except these two. A visitor's own
+// First visit: every category collapsed except these. A visitor's own
 // opens/closes are stored per category and win from then on.
-const DEFAULT_OPEN = ['Windows', 'Network'];
+const DEFAULT_OPEN = ['Favorites', 'Windows', 'Network'];
 
 // Collapse state and defaults use the untranslated category key, so they
 // survive a language switch.
@@ -79,6 +79,8 @@ const menuOptions = computed(() =>
   toolsByCategory.value.map(({ name, key = name, components }) => ({
     name,
     key,
+    // A single tool needs no heading, but a single favorite does
+    hasHeading: components.length > 1 || key === 'Favorites',
     isCollapsed: collapsedCategories.value[key] === undefined ? !DEFAULT_OPEN.includes(key) : collapsedCategories.value[key],
     tools: [...components, ...(key === 'Killer Apps' ? [KILLER_MCP] : [])].map(tool => ({
       label: makeLabel(tool),
@@ -99,8 +101,8 @@ function onMenuSelect() {
 </script>
 
 <template>
-  <div v-for="{ name, key, tools, isCollapsed } of menuOptions" :key="`${key}:${locale}`" class="cat-block">
-    <div v-if="tools.length > 1" class="cat-header" ml-6px mt-12px flex cursor-pointer items-center @click="toggleCategoryCollapse({ key })">
+  <div v-for="{ name, key, tools, hasHeading, isCollapsed } of menuOptions" :key="`${key}:${locale}`" class="cat-block">
+    <div v-if="hasHeading" class="cat-header" ml-6px mt-12px flex cursor-pointer items-center @click="toggleCategoryCollapse({ key })">
       <span class="cat-arrow" :class="{ 'rotate-0': isCollapsed, 'rotate-90': !isCollapsed }" text-16px lh-1 op-30 transition-transform>
         <icon-mdi-chevron-right />
       </span>
@@ -108,9 +110,9 @@ function onMenuSelect() {
         {{ name }}
       </span>
     </div>
-    <n-collapse-transition :show="tools.length === 1 || !isCollapsed">
+    <n-collapse-transition :show="!hasHeading || !isCollapsed">
       <div class="menu-wrapper">
-        <div v-if="tools.length > 1" class="toggle-bar" @click="toggleCategoryCollapse({ key })" />
+        <div v-if="hasHeading" class="toggle-bar" @click="toggleCategoryCollapse({ key })" />
         <n-menu
           class="menu"
           :value="withoutSlash(route.path)"
@@ -167,6 +169,14 @@ function onMenuSelect() {
   text-transform: uppercase;
   letter-spacing: 0.8px;
   color: var(--kt-accent);
+}
+/* Beside the first line, for the names that need two */
+.cat-arrow {
+  display: flex;
+  flex: none;
+  align-self: flex-start;
+  align-items: center;
+  height: 30PX;
 }
 /* A closed category's arrow points at its name, which is on the left in right-to-left languages. */
 :global(html[dir='rtl'] .cat-arrow.rotate-0) {
@@ -263,7 +273,7 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
 @media (min-width: 766px) {
   /* Centered by hand, so that the arrow doesn't lie between two pixels */
   .cat-name { line-height: 28PX; }
-  .cat-arrow { display: flex; }
+  .cat-arrow { height: 28PX; }
   .cat-arrow :deep(svg) { width: 18PX; height: 18PX; }
   /* Two gaps that Naive UI has in its styles and not in its theme */
   .menu :deep(.n-menu-item-content) { padding-inline-end: 16PX !important; }

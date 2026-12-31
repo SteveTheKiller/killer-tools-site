@@ -251,15 +251,16 @@ html[data-kt-theme='decay'] .kt-cut-choice:not([aria-pressed='true']) {
   --cut-ink: #fff;
 }
 
-/* The picked one has the selection's fill, as in the sidebar, and stays raised */
-html[data-kt-theme] :is(.kt-cut-choice, .kt-cut-bare).kt-cut.kt-cut[aria-pressed='true'] {
+/* The picked one has the selection's fill, as in the sidebar, and stays raised. kt-cut-picked is for a button whose
+   name says what a click will do, which can't be a switch that is on or off as well. */
+html[data-kt-theme] :is(.kt-cut-choice, .kt-cut-bare).kt-cut.kt-cut:is([aria-pressed='true'], .kt-cut-picked) {
   --cut-face: var(--kt-selection);
   --cut-hover: linear-gradient(var(--kt-selection-hover), var(--kt-selection-hover)), var(--kt-selection);
   --cut-pressed: linear-gradient(#00000038, #00000038), var(--kt-selection);
   --cut-ink: var(--kt-selection-text);
   translate: 0 -1PX;
 }
-html[data-kt-theme='light'] :is(.kt-cut-choice, .kt-cut-bare).kt-cut.kt-cut[aria-pressed='true'] {
+html[data-kt-theme='light'] :is(.kt-cut-choice, .kt-cut-bare).kt-cut.kt-cut:is([aria-pressed='true'], .kt-cut-picked) {
   --cut-pressed: linear-gradient(#ffffff70, #ffffff70), var(--kt-selection);
 }
 
@@ -280,8 +281,8 @@ html[data-kt-theme] .kt-cut.kt-cut:is(:disabled, .disabled) {
 }
 
 .kt-cut:not(.kt-cut-bare)::before,
-.kt-cut-bare:not(:disabled, .disabled):is(:hover, :active, :focus-visible, [aria-pressed='true'])::before,
-.kt-cut:not(:disabled, .disabled):is(:hover, :active, :focus-visible, [aria-pressed='true'], .kt-cut-main)::after {
+.kt-cut-bare:not(:disabled, .disabled):is(:hover, :active, :focus-visible, [aria-pressed='true'], .kt-cut-picked)::before,
+.kt-cut:not(:disabled, .disabled):is(:hover, :active, :focus-visible, [aria-pressed='true'], .kt-cut-picked, .kt-cut-main)::after {
   content: '';
   position: absolute;
   inset: calc(-2PX + var(--cut-in, 0PX));
@@ -994,7 +995,7 @@ html[data-kt-theme] .kt-cut-card.kt-cut-card .kt-cut-face.kt-cut-face {
 }
 /* A card is large and its slants are steep, so each edge is a whole piece, a pixel up and left or down and right */
 .kt-cut-card:hover::before { inset: -2PX 1PX 2PX -1PX; }
-.kt-cut-card:hover:not(:active, :focus-visible)::after {
+.kt-cut-card:hover:not(:active:not(:has(.favorite-button:active)), :focus-visible)::after {
   content: '';
   position: absolute;
   inset: 0 -1PX 0 1PX;
@@ -1002,7 +1003,8 @@ html[data-kt-theme] .kt-cut-card.kt-cut-card .kt-cut-face.kt-cut-face {
   clip-path: var(--cut-card);
   background: linear-gradient(var(--kt-edge-dark), var(--kt-edge-dark)), var(--kt-modal);
 }
-.kt-cut-card:active::before { background: none; }
+/* Pressing the heart on a card doesn't press the card */
+.kt-cut-card:active:not(:has(.favorite-button:active))::before { background: none; }
 
 @supports (corner-shape: bevel) {
   html[data-kt-theme] .kt-cut-card.kt-cut-card .kt-cut-face.kt-cut-face,
@@ -1025,7 +1027,7 @@ html[data-kt-theme] .kt-cut-card.kt-cut-card .kt-cut-face.kt-cut-face {
     transition-duration: 90ms;
   }
 }
-html[data-kt-theme] .kt-cut-card.kt-cut-card:active .kt-cut-face.kt-cut-face { top: 0; }
+html[data-kt-theme] .kt-cut-card.kt-cut-card:active:not(:has(.favorite-button:active)) .kt-cut-face.kt-cut-face { top: 0; }
 
 html[data-kt-theme] .kt-cut-card.kt-cut-card:focus-visible::before {
   inset: -3PX;

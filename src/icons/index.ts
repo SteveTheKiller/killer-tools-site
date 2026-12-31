@@ -17,6 +17,12 @@ export function iconImage(name: IconName) {
   return image;
 }
 
+/** The heart as a dark outline. On Light's paper the drawing's own white line can't be seen, and only its black middle would be left. */
+export function heartOutline() {
+  const [, line] = icons.heart.match(/ d="([^"]+)"/)!;
+  return `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${FIELD}" width="32" height="32"><path fill="none" stroke="#24231C" stroke-width="1.7" stroke-linejoin="round" d="${line}"/></svg>`)}`;
+}
+
 /** CVE Lookup's bug has legs that can run. That only works with the drawing itself in the page. */
 export const canRun = (name: IconName) => name === 'bug-search';
 

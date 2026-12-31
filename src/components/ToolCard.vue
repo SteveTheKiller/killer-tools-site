@@ -19,13 +19,16 @@ const APP_BRAND: Record<string, { icon: string, wm: string }> = {
 };
 
 const brand = computed(() => APP_BRAND[tool.value.path]);
+
+// The link is called what the card says, without the heart's own name in the middle of it
+const id = useId();
 </script>
 
 <template>
-  <router-link :to="tool.path" class="tc-link kt-cut-card">
+  <router-link :to="tool.path" class="tc-link kt-cut-card" :aria-labelledby="`${id}-name ${id}-new ${id}-text`">
     <div class="kt-terminal tc-card kt-cut-face">
       <div class="kt-terminal-bar tc-bar">
-        <div class="tc-bar-left">
+        <div :id="`${id}-name`" class="tc-bar-left">
           <template v-if="brand">
             <img class="tc-icon-img" v-bind="picture(brand.icon, 34)" alt="">
             <img class="tc-wm tc-wm-dark" v-bind="picture(`/brand/${brand.wm}-wordmark-dark.png`, 24.5, 'h')" :alt="tool.name">
@@ -37,7 +40,7 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
           </template>
         </div>
         <div class="tc-bar-right">
-          <div v-if="tool.isNew || tool.isUpdated" class="tc-new kt-cut-tag">
+          <div v-if="tool.isNew || tool.isUpdated" :id="`${id}-new`" class="tc-new kt-cut-tag">
             {{ tool.isNew ? $t('toolCard.new') : $t('toolCard.updated') }}
           </div>
           <FavoriteButton :tool="tool" />
@@ -45,7 +48,7 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
       </div>
 
       <div class="tc-body">
-        <div class="tc-desc">
+        <div :id="`${id}-text`" class="tc-desc">
           {{ tool.description }}
         </div>
       </div>
@@ -73,18 +76,26 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
   padding: 12px 14px 0 !important;
 }
 
+/* A name in two lines gives way first, down to its longest word. When that isn't enough, the tag goes below the heart,
+   and only a word that is longer than the card has room for breaks. */
 .tc-bar-left {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-width: 0;
+  flex-shrink: 10000;
+  max-width: calc(100% - 42PX);
+}
+
+.tc-bar-left:has(+ .tc-bar-right .tc-new) {
+  max-width: calc(100% - 76PX);
 }
 
 .tc-bar-right {
   display: flex;
+  flex-wrap: wrap-reverse;
   align-items: center;
+  justify-content: flex-end;
   gap: 6px;
-  flex-shrink: 0;
 }
 
 /* Killer app cards: brand icon + wordmark sized to sit like the title */
@@ -126,9 +137,12 @@ html:not(.dark) .tc-wm-light {
   color: #fff;
   letter-spacing: 0.5px;
   line-height: 1.25;
-  /* A long word such as "encoder/decoder" breaks in a narrow card instead of running out of it */
+  /* A long word such as "Belichtungsäquivalenz" breaks in a narrow card instead of running out of it, with a hyphen
+     where the browser knows the language */
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  hyphenate-limit-chars: 13 5 5;
   font-family: var(--kt-font-card-title);
 }
 
