@@ -35,7 +35,6 @@ const onLinux = ['linux', 'ubuntu', 'debian', 'fedora', 'opensuse'].includes(sys
 // These start the download of the newest file (public/setup/download), in a tab of their own. The Android app opens them
 // itself and gives the file to the browser.
 const downloadUrl = 'https://killertools.net/setup/download';
-const arrow = 'M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z';
 
 // The ids are in people's links: /setup/deb opens this page at #deb.
 const linuxFiles = [
@@ -208,7 +207,7 @@ useHead({
       <template #others>
         <a v-if="onLinux" class="kt-search-btn kt-cut kt-cut-gray page-other" :href="`${downloadUrl}#windows`" target="_blank" rel="noopener">{{ text('pages.setup.winHeading') }}</a>
         <RouterLink v-else class="kt-search-btn kt-cut kt-cut-gray page-other" :to="{ query: route.query, hash: '#linux' }">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
+          <kt-icon name="download" />
           {{ setupForLinux[locale] ?? setupForLinux.en }}
         </RouterLink>
       </template>
@@ -236,7 +235,7 @@ useHead({
             <span v-if="isLikely(linuxFile.systems)" class="setup-likely">{{ text('pages.setup.likely') }}</span>
           </p>
           <a class="setup-download kt-search-btn kt-cut kt-cut-main" :href="`${downloadUrl}#${linuxFile.id}`" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
+            <kt-icon name="download" />
             <span>{{ t('pages.mcp.setup.get') }}</span>
           </a>
           <p>
@@ -300,7 +299,6 @@ html:not(.dark) h1 .on-light { display: inline; }
 @media (min-width: 893px) {
   .setup-top { --words-flex: 0 1 430px; --columns-gap: 72px; --columns-align: center; --button-width: none; }
 }
-.kt-search-btn svg { flex: none; width: 1.3em; height: 1.3em; fill: currentColor; }
 /* The site's button is made for one short word. Here it is as wide as its text. */
 .setup-two .kt-search-btn { width: fit-content; max-width: 100%; margin-bottom: 8px; }
 

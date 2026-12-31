@@ -103,7 +103,7 @@ function digitColor(n: number) {
           <span class="ch-prompt">&gt;_</span>
           <span class="ch-cmd-text">{{ command }}</span>
           <button class="ch-copy-btn kt-cut kt-cut-bare kt-cut-icon" :title="t('tools.chmod-calculator.ui.copyCommand')" :aria-label="t('tools.chmod-calculator.ui.copyCommand')" @click="copy(undefined, { notificationMessage: t('tools.chmod-calculator.ui.commandCopied') })">
-            <icon-mdi-content-copy />
+            <kt-icon name="copy" />
           </button>
         </div>
       </div>
@@ -277,7 +277,6 @@ function digitColor(n: number) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.8rem;
 }
 
 /* ── Light mode ── */

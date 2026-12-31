@@ -61,8 +61,8 @@ const details = computed(() => [
           spellcheck="false"
         >
         <button class="ps-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="showPassword ? t('tools.passwordStrengthAnalyser.ui.hideLabel') : t('tools.passwordStrengthAnalyser.ui.showLabel')" :aria-label="showPassword ? t('tools.passwordStrengthAnalyser.ui.hideLabel') : t('tools.passwordStrengthAnalyser.ui.showLabel')" @click="showPassword = !showPassword">
-          <icon-mdi-eye-off v-if="showPassword" />
-          <icon-mdi-eye v-else />
+          <kt-icon v-if="showPassword" name="eye-off" />
+          <kt-icon v-else name="eye" />
         </button>
         <button v-if="password" class="ps-icon-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside kt-cut-close" :title="t('tools.passwordStrengthAnalyser.ui.clearLabel')" :aria-label="t('tools.passwordStrengthAnalyser.ui.clearLabel')" @click="password = ''">
           <CloseMark />

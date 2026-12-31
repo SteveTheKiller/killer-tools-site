@@ -1,4 +1,3 @@
-import { DeviceDesktop } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -21,5 +20,5 @@ export const tool = defineTool({
   ],
   component: () => import('./device-information.vue'),
   fullscreen: true,
-  icon: DeviceDesktop,
+  icon: 'computer',
 });

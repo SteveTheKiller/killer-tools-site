@@ -188,11 +188,11 @@ function selectBulkCount(n: number) {
             </div>
             <div class="terminal-actions">
               <button type="button" class="pg-btn kt-cut kt-cut-main" @click="copy()">
-                <icon-mdi-content-copy />
+                <kt-icon name="copy" />
                 {{ t('tools.password-generator.ui.actions.copy') }}
               </button>
               <button type="button" class="pg-btn kt-cut kt-cut-gray" @click="regenerate">
-                <icon-mdi-refresh />
+                <kt-icon name="refresh" />
                 {{ t('tools.password-generator.ui.actions.refresh') }}
               </button>
             </div>
@@ -394,7 +394,7 @@ function selectBulkCount(n: number) {
           <div class="kt-terminal-bar">
             <span class="kt-terminal-bar-title">PHONETIC</span>
             <button type="button" class="pg-copy-btn kt-cut kt-cut-gray" @click="copyPhonetic()">
-              <icon-mdi-content-copy />
+              <kt-icon name="copy" />
               Copy
             </button>
           </div>
@@ -434,7 +434,7 @@ function selectBulkCount(n: number) {
           <div class="kt-terminal-bar">
             <span class="kt-terminal-bar-title">{{ bulkPasswords.length }} PASSWORDS</span>
             <button type="button" class="pg-copy-btn kt-cut kt-cut-gray" @click="copyBulk()">
-              <icon-mdi-content-copy />
+              <kt-icon name="copy" />
               Copy all
             </button>
           </div>

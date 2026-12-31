@@ -13,7 +13,7 @@ const { t } = useI18n();
   <c-tooltip :tooltip="isJustCopied ? t('ui.textCopyable.copied') : t('ui.textCopyable.copyToClipboard')" cursor-pointer @click="copy">
     <span flex items-center gap-2>
       {{ displayedValue ?? value }}
-      <icon-mdi-content-copy v-if="showIcon" op-40 />
+      <kt-icon v-if="showIcon" name="copy" />
     </span>
   </c-tooltip>
 </template>

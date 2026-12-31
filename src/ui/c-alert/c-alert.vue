@@ -10,9 +10,9 @@ const variantTheme = computed(() => theme.value[type.value]);
 
 <template>
   <div class="c-alert" flex items-center b-rd-4px pa-5>
-    <div class="c-alert--icon" mr-4 text-40px op-60>
+    <div class="c-alert--icon" mr-4>
       <slot name="icon">
-        <component :is="variantTheme.icon" />
+        <kt-icon :name="type" large />
       </slot>
     </div>
 

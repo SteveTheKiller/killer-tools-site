@@ -1,4 +1,3 @@
-import { LetterX } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,5 +8,5 @@ export const tool = defineTool({
   keywords: ['roman', 'arabic', 'converter', 'X', 'I', 'V', 'L', 'C', 'D', 'M'],
   component: () => import('./roman-numeral-converter.vue'),
   fullscreen: true,
-  icon: LetterX,
+  icon: 'roman-numeral',
 });

@@ -115,7 +115,7 @@ const { copy } = useCopy({ source: hmac, text: t('tools.hmac-generator.ui.copied
       <!-- Actions -->
       <div class="hm-actions">
         <button type="button" class="hm-btn kt-cut kt-cut-main" @click="copy()">
-          <icon-mdi-content-copy />
+          <kt-icon name="copy" />
           {{ t('tools.hmac-generator.ui.copyHmac') }}
         </button>
       </div>

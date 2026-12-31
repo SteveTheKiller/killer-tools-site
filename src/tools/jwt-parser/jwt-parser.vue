@@ -83,9 +83,9 @@ async function copyValue(key: string, value: string) {
             <span class="jwt-value">{{ value }}</span>
             <span v-if="friendlyValue" class="jwt-friendly">({{ tr(friendlyValue) }})</span>
           </span>
-          <span class="jwt-copy-icon" :class="{ 'jwt-copy-done': copiedKey === `${section.key}-${claim}` }">
-            <span v-if="copiedKey === `${section.key}-${claim}`">✓</span>
-            <icon-mdi-content-copy v-else />
+          <span class="jwt-copy-icon">
+            <kt-icon v-if="copiedKey === `${section.key}-${claim}`" name="check" />
+            <kt-icon v-else name="copy" />
           </span>
         </div>
       </template>
@@ -208,19 +208,8 @@ async function copyValue(key: string, value: string) {
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-  transition: color 0.12s;
   flex-shrink: 0;
   align-self: center;
-}
-
-.jwt-row:hover .jwt-copy-icon {
-  color: rgba(var(--kt-accent-rgb), 0.8);
-}
-
-.jwt-copy-done {
-  color: var(--kt-accent) !important;
 }
 
 /* ── Light mode ── */
@@ -229,8 +218,5 @@ html:not(.dark) .jwt-claim-key { color: rgba(0, 0, 0, 0.80); }
 html:not(.dark) .jwt-claim-desc { color: rgba(0, 0, 0, 0.35); }
 html:not(.dark) .jwt-value { color: var(--kt-accent); }
 html:not(.dark) .jwt-friendly { color: rgba(0, 0, 0, 0.35); }
-html:not(.dark) .jwt-copy-icon { color: rgba(var(--kt-accent-rgb), 0.35); }
 html:not(.dark) .jwt-row:hover { background: rgba(var(--kt-accent-rgb), 0.08) !important; }
-html:not(.dark) .jwt-row:hover .jwt-copy-icon { color: rgba(var(--kt-accent-rgb), 0.75); }
-html:not(.dark) .jwt-copy-done { color: var(--kt-accent) !important; }
 </style>

@@ -1,4 +1,3 @@
-import { Qrcode } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -31,6 +30,6 @@ export const tool = defineTool({
   redirectFrom: ['/wifi-qrcode-generator'],
   component: () => import('./qr-code-generator.vue'),
   fullscreen: true,
-  icon: Qrcode,
+  icon: 'qr-code',
   createdAt: new Date('2026-03-01'),
 });

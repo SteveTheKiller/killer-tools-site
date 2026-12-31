@@ -1,4 +1,3 @@
-import { UnfoldMoreOutlined } from '@vicons/material';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['ipv4', 'range', 'expander', 'subnet', 'creator', 'cidr'],
   component: () => import('./ipv4-range-expander.vue'),
   fullscreen: true,
-  icon: UnfoldMoreOutlined,
+  icon: 'space-more-across',
   createdAt: new Date('2023-04-19'),
 });

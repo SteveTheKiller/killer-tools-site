@@ -1,4 +1,3 @@
-import { Adjustments } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -22,6 +21,6 @@ export const tool = defineTool({
   ],
   component: () => import('./exposure-equivalence.vue'),
   fullscreen: true,
-  icon: Adjustments,
+  icon: 'sliders',
   createdAt: new Date('2026-05-21'),
 });

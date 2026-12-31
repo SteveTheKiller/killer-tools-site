@@ -1,4 +1,3 @@
-import { Calendar } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,5 +8,5 @@ export const tool = defineTool({
   keywords: ['date', 'time', 'converter', 'iso', 'utc', 'timezone', 'year', 'month', 'day', 'minute', 'seconde'],
   component: () => import('./date-time-converter.vue'),
   fullscreen: true,
-  icon: Calendar,
+  icon: 'calendar-clock',
 });

@@ -1,4 +1,3 @@
-import { MailOpened } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['email', 'header', 'parser', 'received', 'spf', 'dkim', 'dmarc', 'phishing', 'spam', 'trace', 'ip', 'authentication', 'forensics'],
   component: () => import('./email-header-parser.vue'),
   fullscreen: true,
-  icon: MailOpened,
+  icon: 'mail-open',
   createdAt: new Date('2026-04-01'),
 });

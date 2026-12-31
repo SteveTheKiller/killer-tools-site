@@ -1,4 +1,3 @@
-import { Lock } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['cypher', 'encipher', 'text', 'AES', 'TripleDES', 'Rabbit', 'RC4'],
   component: () => import('./encryption.vue'),
   fullscreen: true,
-  icon: Lock,
+  icon: 'lock',
   redirectFrom: ['/cypher'],
 });

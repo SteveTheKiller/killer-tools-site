@@ -49,7 +49,7 @@ const { searchResult } = useFuzzySearch({
         mx-auto max-w-600px
       >
         <template #prefix>
-          <icon-mdi-search mr-6px color-black op-70 dark:color-white />
+          <kt-icon name="search" mr-6px />
         </template>
       </c-input-text>
     </div>

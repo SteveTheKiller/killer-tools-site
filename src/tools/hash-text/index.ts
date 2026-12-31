@@ -1,4 +1,3 @@
-import { EyeOff } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -23,6 +22,6 @@ export const tool = defineTool({
   ],
   component: () => import('./hash-text.vue'),
   fullscreen: true,
-  icon: EyeOff,
+  icon: 'hash',
   redirectFrom: ['/hash'],
 });

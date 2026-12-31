@@ -1,4 +1,3 @@
-import { Speakerphone } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,5 +8,5 @@ export const tool = defineTool({
   keywords: ['string', 'nato', 'alphabet', 'phonetic', 'oral', 'transmission'],
   component: () => import('./text-to-nato-alphabet.vue'),
   fullscreen: true,
-  icon: Speakerphone,
+  icon: 'megaphone',
 });

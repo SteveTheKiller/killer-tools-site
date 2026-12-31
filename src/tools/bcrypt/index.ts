@@ -1,4 +1,3 @@
-import { LockSquare } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,5 +8,5 @@ export const tool = defineTool({
   keywords: ['bcrypt', 'hash', 'compare', 'password', 'salt', 'round', 'storage', 'crypto'],
   component: () => import('./bcrypt.vue'),
   fullscreen: true,
-  icon: LockSquare,
+  icon: 'lock-box',
 });

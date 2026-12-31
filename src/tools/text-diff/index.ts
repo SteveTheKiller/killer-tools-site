@@ -1,4 +1,3 @@
-import { FileDiff } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['text', 'diff', 'compare', 'string', 'text diff', 'code'],
   component: () => import('./text-diff.vue'),
   fullscreen: true,
-  icon: FileDiff,
+  icon: 'document-compare',
   createdAt: new Date('2023-08-16'),
 });

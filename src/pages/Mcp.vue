@@ -23,7 +23,6 @@ const windowsRows = [
 const linuxBase = 'https://github.com/SteveTheKiller/KillerMCP/releases/latest/download';
 // Starts the newest file and says so (public/setup/download). #killermcp is the Windows file with KillerMCP ticked.
 const setupDownload = 'https://killertools.net/setup/download';
-const arrow = 'M11 4h2v7h3l-4 5-4-5h3V4zM5 18h14v2H5z';
 const linuxPackages = [
   { id: 'deb', name: '.deb', file: 'KillerSetup-linux-amd64.deb' },
   { id: 'rpm', name: '.rpm', file: 'KillerSetup-linux-x86_64.rpm' },
@@ -186,7 +185,7 @@ useHead({
       <template #others>
         <a v-if="linux" class="kt-search-btn kt-cut kt-cut-gray" :href="windowsDownload" target="_blank" rel="noopener">{{ t('pages.setup.winHeading') }}</a>
         <RouterLink v-else class="kt-search-btn kt-cut kt-cut-gray" :to="{ query: route.query, hash: '#linux' }">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="arrow" /></svg>
+          <kt-icon name="download" />
           {{ setupForLinux[locale] ?? setupForLinux.en }}
         </RouterLink>
         <RouterLink class="kt-search-btn kt-cut kt-cut-gray" :to="{ query: route.query, hash: '#hosted' }">
@@ -231,7 +230,7 @@ useHead({
         </p>
         <div class="mcp-row">
           <a v-for="item in linuxPackages" :key="item.name" class="kt-search-btn kt-cut kt-cut-gray" :href="`${setupDownload}#${item.id}`" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9l3.5-3.5 1.4 1.4L12 15.8 6.1 9.9l1.4-1.4L11 12V3zM4 18h16v2H4v-2z" /></svg>
+            <kt-icon name="download" />
             <bdi dir="ltr">KillerSetup {{ item.name }}</bdi>
           </a>
         </div>

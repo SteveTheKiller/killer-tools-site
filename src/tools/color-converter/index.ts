@@ -1,4 +1,3 @@
-import { Palette } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['color', 'converter'],
   component: () => import('./color-converter.vue'),
   fullscreen: true,
-  icon: Palette,
+  icon: 'palette',
   redirectFrom: ['/color-picker-converter'],
 });

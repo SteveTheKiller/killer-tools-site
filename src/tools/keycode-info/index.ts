@@ -1,4 +1,3 @@
-import { Keyboard } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -24,5 +23,5 @@ export const tool = defineTool({
   ],
   component: () => import('./keycode-info.vue'),
   fullscreen: true,
-  icon: Keyboard,
+  icon: 'keyboard',
 });

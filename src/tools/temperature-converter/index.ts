@@ -1,4 +1,3 @@
-import { Temperature } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -21,5 +20,5 @@ export const tool = defineTool({
   ],
   component: () => import('./temperature-converter.vue'),
   fullscreen: true,
-  icon: Temperature,
+  icon: 'warmth',
 });

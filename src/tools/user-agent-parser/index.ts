@@ -1,4 +1,3 @@
-import { Browser } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['user', 'agent', 'parser', 'browser', 'engine', 'os', 'cpu', 'device', 'user-agent', 'client'],
   component: () => import('./user-agent-parser.vue'),
   fullscreen: true,
-  icon: Browser,
+  icon: 'window',
   createdAt: new Date('2023-04-06'),
 });

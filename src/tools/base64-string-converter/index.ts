@@ -1,4 +1,3 @@
-import { FileDigit } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['base64', 'converter', 'conversion', 'web', 'data', 'format', 'atob', 'btoa'],
   component: () => import('./base64-string-converter.vue'),
   fullscreen: true,
-  icon: FileDigit,
+  icon: 'number-64',
   redirectFrom: ['/file-to-base64', '/base64-converter'],
 });

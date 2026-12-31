@@ -1,4 +1,3 @@
-import { Router } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['port', 'protocol', 'tcp', 'udp', 'network', 'firewall', 'service', 'smtp', 'rdp', 'ssh', 'dns', 'http', 'ftp', 'snmp'],
   component: () => import('./port-protocol-reference.vue'),
   fullscreen: true,
-  icon: Router,
+  icon: 'network-socket',
   createdAt: new Date('2026-03-31'),
 });

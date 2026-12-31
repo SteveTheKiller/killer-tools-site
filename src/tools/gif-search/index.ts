@@ -1,4 +1,3 @@
-import { Photo } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['gif', 'giphy', 'reaction', 'meme', 'image', 'search', 'animate'],
   component: () => import('./gif-search.vue'),
   fullscreen: true,
-  icon: Photo,
+  icon: 'picture-search',
   createdAt: new Date('2026-05-02'),
 });

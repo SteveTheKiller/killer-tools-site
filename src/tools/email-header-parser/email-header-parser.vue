@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ParsedHeaders } from './email-header-parser.service';
-import { Check, Copy } from '@vicons/tabler';
 import { parseRawHeaders } from './email-header-parser.service';
 
 const { t } = useI18n();
@@ -134,8 +133,8 @@ const groupedAuth = computed(() => {
               <div v-for="field in result.fields" :key="field.label" class="ehp-row">
                 <span class="ehp-label">{{ field.label }}</span>
                 <span class="ehp-value">{{ field.value }}</span>
-                <c-button circle variant="text" style="width:20px;height:20px;flex-shrink:0;" @click="copyValue(field.value)">
-                  <n-icon size="12" :component="copiedValue === field.value ? Check : Copy" />
+                <c-button circle variant="text" size="small" style="flex-shrink: 0; margin-block: -4PX;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(field.value)">
+                  <kt-icon :name="copiedValue === field.value ? 'check' : 'copy'" />
                 </c-button>
               </div>
             </div>

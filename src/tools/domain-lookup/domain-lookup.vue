@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { AlertTriangle, Check, Copy, Loader, X } from '@vicons/tabler';
 import DnsComparison from './dns-comparison.vue';
 
 const { t } = useI18n();
@@ -381,7 +380,6 @@ async function checkDmarc(d: string) {
   }
 }
 
-const _emailStatusIcon = { pass: Check, fail: X, warn: AlertTriangle, loading: Loader };
 const emailStatusColor: Record<string, 'default' | 'success' | 'error' | 'warning'> = {
   pass: 'success',
   fail: 'error',
@@ -548,8 +546,8 @@ async function runLookup() {
             <div v-for="row in registrationRows" :key="row.label" class="whois-row">
               <span class="whois-label">{{ row.label }}</span>
               <span class="whois-value">{{ row.value }}</span>
-              <c-button circle variant="text" style="width:20px;height:20px;flex-shrink:0;" @click="copyValue(row.value)">
-                <n-icon size="12" :component="copiedValue === row.value ? Check : Copy" />
+              <c-button circle variant="text" size="small" style="flex-shrink: 0;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(row.value)">
+                <kt-icon :name="copiedValue === row.value ? 'check' : 'copy'" />
               </c-button>
             </div>
           </div>
@@ -618,8 +616,8 @@ async function runLookup() {
                   <a v-else-if="field.id === 'phone'" :href="`tel:${field.value}`" style="color: inherit; text-decoration: none;">{{ field.value }}</a>
                   <template v-else>{{ field.value }}</template>
                 </span>
-                <c-button circle variant="text" style="width:20px;height:20px;flex-shrink:0;" @click="copyValue(field.value)">
-                  <n-icon size="12" :component="copiedValue === field.value ? Check : Copy" />
+                <c-button circle variant="text" size="small" style="flex-shrink: 0;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(field.value)">
+                  <kt-icon :name="copiedValue === field.value ? 'check' : 'copy'" />
                 </c-button>
               </div>
             </div>
@@ -654,8 +652,8 @@ async function runLookup() {
           <div class="whois-terminal-body">
             <div v-for="(ns, i) in whoisResult.nameservers" :key="i" class="whois-record-row">
               <span class="whois-value" style="flex: 1;">{{ ns.ldhName }}</span>
-              <c-button circle variant="text" style="width:20px;height:20px;" @click="copyValue(ns.ldhName)">
-                <n-icon size="12" :component="copiedValue === ns.ldhName ? Check : Copy" />
+              <c-button circle variant="text" size="small" style="flex-shrink: 0;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(ns.ldhName)">
+                <kt-icon :name="copiedValue === ns.ldhName ? 'check' : 'copy'" />
               </c-button>
             </div>
           </div>
@@ -671,8 +669,8 @@ async function runLookup() {
             <template v-if="emailResults.mx.value.length > 0">
               <div v-for="(record, i) in emailResults.mx.value" :key="i" class="whois-record-row">
                 <span class="whois-value" style="flex: 1;">{{ record }}</span>
-                <c-button circle variant="text" style="width:20px;height:20px;" @click="copyValue(record)">
-                  <n-icon size="12" :component="copiedValue === record ? Check : Copy" />
+                <c-button circle variant="text" size="small" style="flex-shrink: 0;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(record)">
+                  <kt-icon :name="copiedValue === record ? 'check' : 'copy'" />
                 </c-button>
               </div>
             </template>
@@ -699,8 +697,8 @@ async function runLookup() {
               class="whois-record-block"
             >
               <span style="flex: 1;">{{ emailResults.spf.raw }}</span>
-              <c-button circle variant="text" style="width:20px;height:20px;flex-shrink:0;" @click="copyValue(emailResults.spf.raw ?? '')">
-                <n-icon size="12" :component="copiedValue === emailResults.spf.raw ? Check : Copy" />
+              <c-button circle variant="text" size="small" style="flex-shrink: 0; margin-block: -5PX;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(emailResults.spf.raw ?? '')">
+                <kt-icon :name="copiedValue === emailResults.spf.raw ? 'check' : 'copy'" />
               </c-button>
             </div>
             <div v-else-if="emailResults.spf.raw" class="whois-body-text">
@@ -752,8 +750,8 @@ async function runLookup() {
               class="whois-record-block"
             >
               <span style="flex: 1;">{{ emailResults.dmarc.raw }}</span>
-              <c-button circle variant="text" style="width:20px;height:20px;flex-shrink:0;" @click="copyValue(emailResults.dmarc.raw ?? '')">
-                <n-icon size="12" :component="copiedValue === emailResults.dmarc.raw ? Check : Copy" />
+              <c-button circle variant="text" size="small" style="flex-shrink: 0; margin-block: -5PX;" :aria-label="t('components.textareaCopyable.copy')" @click="copyValue(emailResults.dmarc.raw ?? '')">
+                <kt-icon :name="copiedValue === emailResults.dmarc.raw ? 'check' : 'copy'" />
               </c-button>
             </div>
             <div v-else-if="emailResults.dmarc.raw" class="whois-body-text">

@@ -1,4 +1,3 @@
-import { Braces } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -9,6 +8,6 @@ export const tool = defineTool({
   redirectFrom: ['/json-to-yaml-converter', '/json-to-toml'],
   component: () => import('./json-converter.vue'),
   fullscreen: true,
-  icon: Braces,
+  icon: 'braces',
   createdAt: new Date('2026-04-01'),
 });

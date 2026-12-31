@@ -50,7 +50,8 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
     </template>
 
     <template v-else>
-      <component :is="option.icon" v-if="option.icon" mr-3 h-30px w-30px shrink-0 op-50 />
+      <KtIcon v-if="option.icon" :name="option.icon" large alive :run="selected" mr-3 />
+      <component :is="option.logo" v-else-if="option.logo" mr-3 h-32px w-32px shrink-0 />
 
       <div flex-1 overflow-hidden>
         <div truncate font-bold lh-tight op-90>

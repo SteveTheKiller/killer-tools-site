@@ -880,7 +880,7 @@ html:not(.dark) .ehp-auth-detail    { color: rgba(0, 0, 0, 0.70) !important; }
    Migrated from public/killer-tools-overrides.css
    ───────────────────────────────────────────────────────────────────────────── */
 
-/* --- hide social links, buy me coffee, info button, toolbar circle buttons --- */
+/* --- hide social links, buy me coffee, the favorite heart --- */
 .support-button,
 a[href*="twitter.com"],
 .c-button.round.support-button,
@@ -888,8 +888,7 @@ a[href*="twitter.com"],
 .i-mdi-twitter,
 .i-mdi-information-outline,
 .i-mdi-information,
-a.c-button.circle:not([aria-label="Toggle menu"]):not([aria-label="Toggle dark/light mode"]):not([aria-label="killer-tools GitHub repository"]):not([aria-label="About"]):not([aria-label="Killer Tools for Android - join the beta"]):not([aria-label="KillerTools MCP"]):not(.locale-selector):not(.keep-circle),
-.c-button.circle:not([aria-label="Toggle menu"]):not([aria-label="Toggle dark/light mode"]):not([aria-label="killer-tools GitHub repository"]):not([aria-label="About"]):not([aria-label="Killer Tools for Android - join the beta"]):not([aria-label="KillerTools MCP"]):not(.locale-selector):not(.keep-circle) {
+.c-button.favorite-button {
   display: none !important;
 }
 
@@ -993,11 +992,6 @@ html:not(.dark) .n-layout.content-col {
 .n-code code {
   white-space: pre-wrap !important;
   word-break: break-all;
-}
-
-/* --- restore wysiwyg editor toolbar buttons --- */
-.editor-header .c-button.circle {
-  display: inline-flex !important;
 }
 
 /* --- mobile fixes --- */

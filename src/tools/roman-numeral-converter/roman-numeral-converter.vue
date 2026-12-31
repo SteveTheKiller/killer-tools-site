@@ -77,9 +77,12 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
             {{ t('tools.roman-numeral-converter.ui.arabicRangeError', { min: MIN_ARABIC_TO_ROMAN, max: MAX_ARABIC_TO_ROMAN.toLocaleString() }) }}
           </ErrorText>
           <button class="rn-copy-btn kt-cut kt-cut-gray" :disabled="!arabicValid" @click="copyArabic()">
-            <span v-if="copiedArabic">✓ {{ t('tools.roman-numeral-converter.ui.copied') }}</span>
+            <template v-if="copiedArabic">
+              <kt-icon name="check" />
+              {{ t('tools.roman-numeral-converter.ui.copied') }}
+            </template>
             <template v-else>
-              <icon-mdi-content-copy />
+              <kt-icon name="copy" />
               {{ t('tools.roman-numeral-converter.ui.copy') }}
             </template>
           </button>
@@ -105,9 +108,12 @@ const { copy: copyArabic, isJustCopied: copiedArabic } = useCopy({ source: arabi
             {{ t('tools.roman-numeral-converter.ui.invalidRoman') }}
           </ErrorText>
           <button class="rn-copy-btn kt-cut kt-cut-gray" :disabled="!romanValid" @click="copyRoman()">
-            <span v-if="copiedRoman">✓ {{ t('tools.roman-numeral-converter.ui.copied') }}</span>
+            <template v-if="copiedRoman">
+              <kt-icon name="check" />
+              {{ t('tools.roman-numeral-converter.ui.copied') }}
+            </template>
             <template v-else>
-              <icon-mdi-content-copy />
+              <kt-icon name="copy" />
               {{ t('tools.roman-numeral-converter.ui.copy') }}
             </template>
           </button>

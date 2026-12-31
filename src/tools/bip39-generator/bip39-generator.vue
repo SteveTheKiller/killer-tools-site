@@ -122,10 +122,10 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
               spellcheck="false"
             >
             <button class="bip-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.bip39-generator.ui.regenerate')" :aria-label="t('tools.bip39-generator.ui.regenerate')" @click="refreshEntropy()">
-              <icon-mdi-refresh />
+              <kt-icon name="refresh" />
             </button>
             <button class="bip-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.bip39-generator.ui.copyEntropy')" :aria-label="t('tools.bip39-generator.ui.copyEntropy')" @click="copyEntropy()">
-              <icon-mdi-content-copy />
+              <kt-icon name="copy" />
             </button>
           </div>
           <ErrorText v-if="entropyValidation.message">
@@ -146,7 +146,7 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
               @input="passphrase = ($event.target as HTMLTextAreaElement).value"
             />
             <button class="bip-icon-btn bip-icon-btn-ta kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.bip39-generator.ui.copyPassphrase')" :aria-label="t('tools.bip39-generator.ui.copyPassphrase')" @click="copyPassphrase()">
-              <icon-mdi-content-copy />
+              <kt-icon name="copy" />
             </button>
           </div>
           <ErrorText v-if="mnemonicValidation.message">
@@ -286,7 +286,6 @@ const { copy: copyPassphrase } = useCopy({ source: passphrase, text: t('tools.bi
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
 }
 
 /* ── Word chips ── */

@@ -1,12 +1,7 @@
 import type { PaletteOption } from './command-palette.types';
 import _ from 'lodash';
 import { defineStore } from 'pinia';
-import BugIcon from '~icons/mdi/bug-outline';
-import DiceIcon from '~icons/mdi/dice-5';
 import GithubIcon from '~icons/mdi/github';
-import InfoIcon from '~icons/mdi/information-outline';
-import PackageIcon from '~icons/mdi/package-variant';
-import SunIcon from '~icons/mdi/white-balance-sunny';
 import { useFuzzySearch } from '@/composable/fuzzySearch';
 import { useStyleStore } from '@/stores/style.store';
 import { useToolStore } from '@/tools/tools.store';
@@ -34,7 +29,7 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
         const { path } = _.sample(toolStore.tools)!;
         router.push(path);
       },
-      icon: DiceIcon,
+      icon: 'dice',
       category: 'Tools',
       keywords: ['random', 'tool', 'pick', 'choose', 'select'],
       closeOnSelect: true,
@@ -43,7 +38,7 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
       name: 'Toggle dark mode',
       description: 'Toggle dark mode on or off.',
       action: () => styleStore.toggleDark(),
-      icon: SunIcon,
+      icon: 'sun',
       category: 'Actions',
       keywords: ['dark', 'theme', 'toggle', 'mode', 'light', 'system'],
     },
@@ -53,7 +48,7 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
       category: 'External',
       description: 'View the source code of killer-tools on GitHub.',
       keywords: ['github', 'repo', 'repository', 'source', 'code'],
-      icon: GithubIcon,
+      logo: GithubIcon,
     },
     {
       name: 'Report a bug or an issue',
@@ -61,7 +56,7 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
       href: 'https://github.com/SteveTheKiller/killer-tools-site/issues/new/choose',
       category: 'Actions',
       keywords: ['report', 'issue', 'bug', 'problem', 'error'],
-      icon: BugIcon,
+      icon: 'bug',
     },
     {
       name: 'About',
@@ -69,7 +64,7 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
       to: '/about',
       category: 'Pages',
       keywords: ['about', 'learn', 'more', 'info', 'information'],
-      icon: InfoIcon,
+      icon: 'about',
     },
     {
       // It installs the apps and isn't one of them, so this is its only entry. The apps' lists leave it out.
@@ -78,7 +73,6 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
       to: '/setup',
       category: 'Pages',
       keywords: ['setup', 'install', 'installer', 'update', 'download', t('pages.mcp.install'), ...t('tools.setup.search').split(', ')],
-      icon: PackageIcon,
     },
   ]);
 

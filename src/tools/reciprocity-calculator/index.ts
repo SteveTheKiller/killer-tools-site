@@ -1,4 +1,3 @@
-import { Clock } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -25,6 +24,6 @@ export const tool = defineTool({
   ],
   component: () => import('./reciprocity-calculator.vue'),
   fullscreen: true,
-  icon: Clock,
+  icon: 'stopwatch',
   createdAt: new Date('2026-05-21'),
 });

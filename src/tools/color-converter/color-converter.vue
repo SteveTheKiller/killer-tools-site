@@ -108,8 +108,8 @@ async function copyValue(key: string, value: string) {
           :aria-label="`${t('components.textareaCopyable.copy')}: ${key}`"
           @click="copyValue(key, formats[key].value.value)"
         >
-          <span v-if="copiedLabel === key">✓</span>
-          <icon-mdi-content-copy v-else />
+          <kt-icon v-if="copiedLabel === key" name="check" />
+          <kt-icon v-else name="copy" />
         </button>
       </div>
     </div>
@@ -203,7 +203,6 @@ async function copyValue(key: string, value: string) {
   justify-content: center;
   width: 24px;
   height: 24px;
-  font-size: 0.75rem;
   flex-shrink: 0;
   padding: 0;
 }

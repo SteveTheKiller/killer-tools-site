@@ -103,9 +103,9 @@ async function copyValue(key: string, value: string) {
           <span class="url-label">{{ row.label }}</span>
           <span v-if="row.value" class="url-value">{{ row.value }}</span>
           <span v-else class="url-fallback">N/A</span>
-          <span class="url-copy-icon" :class="{ 'url-copy-done': copiedKey === row.label }">
-            <span v-if="copiedKey === row.label">✓</span>
-            <icon-mdi-content-copy v-else-if="row.value" />
+          <span class="url-copy-icon">
+            <kt-icon v-if="copiedKey === row.label" name="check" />
+            <kt-icon v-else-if="row.value" name="copy" />
           </span>
         </div>
       </div>
@@ -124,9 +124,9 @@ async function copyValue(key: string, value: string) {
           <span class="url-prompt url-prompt-dim">→</span>
           <span class="url-param-key">{{ k }}</span>
           <span class="url-value">{{ v }}</span>
-          <span class="url-copy-icon" :class="{ 'url-copy-done': copiedKey === `param:${k}` }">
-            <span v-if="copiedKey === `param:${k}`">✓</span>
-            <icon-mdi-content-copy v-else />
+          <span class="url-copy-icon">
+            <kt-icon v-if="copiedKey === `param:${k}`" name="check" />
+            <kt-icon v-else name="copy" />
           </span>
         </div>
       </div>
@@ -262,14 +262,8 @@ async function copyValue(key: string, value: string) {
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-  transition: color 0.12s;
   flex-shrink: 0;
 }
-
-.url-row:hover .url-copy-icon { color: rgba(var(--kt-accent-rgb), 0.8); }
-.url-copy-done { color: var(--kt-accent) !important; }
 
 .url-empty-hint {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;

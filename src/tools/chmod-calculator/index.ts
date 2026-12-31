@@ -1,4 +1,3 @@
-import { FileInvoice } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -20,5 +19,5 @@ export const tool = defineTool({
   ],
   component: () => import('./chmod-calculator.vue'),
   fullscreen: true,
-  icon: FileInvoice,
+  icon: 'checklist',
 });

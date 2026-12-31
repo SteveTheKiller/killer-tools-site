@@ -1,4 +1,3 @@
-import { BuildingSkyscraper } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['microsoft', 'm365', 'office', 'license', 'sku', 'guid', 'intune', 'azure', 'exchange', 'teams', 'defender', 'o365'],
   component: () => import('./m365-sku-decoder.vue'),
   fullscreen: true,
-  icon: BuildingSkyscraper,
+  icon: 'license',
   createdAt: new Date('2026-03-31'),
 });

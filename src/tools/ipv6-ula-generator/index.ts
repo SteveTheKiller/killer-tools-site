@@ -1,4 +1,3 @@
-import { BuildingFactory } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['ipv6', 'ula', 'generator', 'rfc4193', 'network', 'private'],
   component: () => import('./ipv6-ula-generator.vue'),
   fullscreen: true,
-  icon: BuildingFactory,
+  icon: 'home-network',
   createdAt: new Date('2023-04-09'),
 });

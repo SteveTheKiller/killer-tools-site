@@ -1,4 +1,3 @@
-import { List } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['json', 'to', 'csv', 'convert'],
   component: () => import('./json-to-csv.vue'),
   fullscreen: true,
-  icon: List,
+  icon: 'grid-small',
   createdAt: new Date('2023-06-18'),
 });

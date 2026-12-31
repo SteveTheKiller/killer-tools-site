@@ -78,8 +78,8 @@ const isError = computed(() => validationAttrs.validationStatus === 'error');
             :disabled="isError"
             @click="copyValue(label, value)"
           >
-            <span v-if="copiedLabel === label" class="ip-copy-check">✓</span>
-            <icon-mdi-content-copy v-else />
+            <kt-icon v-if="copiedLabel === label" name="check" />
+            <kt-icon v-else name="copy" />
           </button>
         </div>
       </div>
@@ -145,17 +145,13 @@ const isError = computed(() => validationAttrs.validationStatus === 'error');
 }
 
 .ip-copy {
+  margin-block: -5PX;
   padding: 5px 9px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
   line-height: 1;
   align-self: start;
-}
-
-.ip-copy-check {
-  font-weight: 700;
 }
 
 @container (max-width: 560px) {

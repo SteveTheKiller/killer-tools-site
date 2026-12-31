@@ -1,4 +1,5 @@
 import type { Component } from 'vue';
+import type { IconName } from '@/icons';
 
 export interface Tool {
   name: string
@@ -6,7 +7,9 @@ export interface Tool {
   description: string
   keywords: string[]
   component: () => Promise<Component>
-  icon: Component
+  // The only place that says which icon a tool has: the sidebar, the cards, the search and its own page all take it from here.
+  // The Killer apps have none, because they show their own.
+  icon?: IconName
   redirectFrom?: string[]
   isNew: boolean
   isUpdated: boolean

@@ -1,4 +1,3 @@
-import { Percentage } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['percentage', 'calculator', 'calculate', 'value', 'number', '%'],
   component: () => import('./percentage-calculator.vue'),
   fullscreen: true,
-  icon: Percentage,
+  icon: 'percent',
   createdAt: new Date('2023-06-18'),
 });

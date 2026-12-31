@@ -1,4 +1,3 @@
-import { Mail } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['spf', 'dmarc', 'dns', 'email', 'txt', 'record', 'generator', 'mail', 'authentication', 'spoofing', 'deliverability'],
   component: () => import('./email-record-generator.vue'),
   fullscreen: true,
-  icon: Mail,
+  icon: 'mail-check',
   createdAt: new Date('2026-04-06'),
 });

@@ -69,9 +69,9 @@ async function copyValue(label: string, value: string) {
         <span class="kc-prompt">&gt;_</span>
         <span class="kc-label">{{ label }}</span>
         <span class="kc-value">{{ value || 'N/A' }}</span>
-        <span class="kc-copy-icon" :class="{ 'kc-copy-done': copiedLabel === label }">
-          <span v-if="copiedLabel === label">✓</span>
-          <icon-mdi-content-copy v-else-if="value" />
+        <span class="kc-copy-icon">
+          <kt-icon v-if="copiedLabel === label" name="check" />
+          <kt-icon v-else-if="value" name="copy" />
         </span>
       </div>
     </div>
@@ -195,18 +195,7 @@ async function copyValue(label: string, value: string) {
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-  transition: color 0.12s;
   flex-shrink: 0;
-}
-
-.kc-row:hover .kc-copy-icon {
-  color: rgba(var(--kt-accent-rgb), 0.8);
-}
-
-.kc-copy-done {
-  color: var(--kt-accent) !important;
 }
 
 /* ── Light mode ── */
@@ -217,7 +206,4 @@ html:not(.dark) .kc-hint      { color: rgba(0, 0, 0, 0.40); }
 
 html:not(.dark) .kc-label     { color: rgba(0, 0, 0, 0.50); }
 html:not(.dark) .kc-value     { color: var(--kt-accent); }
-html:not(.dark) .kc-copy-icon { color: rgba(var(--kt-accent-rgb), 0.35); }
-html:not(.dark) .kc-row:hover .kc-copy-icon { color: rgba(var(--kt-accent-rgb), 0.75); }
-html:not(.dark) .kc-copy-done { color: var(--kt-accent) !important; }
 </style>

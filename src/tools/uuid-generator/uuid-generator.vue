@@ -116,11 +116,11 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
       <!-- Actions -->
       <div class="uu-actions">
         <button type="button" class="uu-btn kt-cut kt-cut-main" @click="copy()">
-          <icon-mdi-content-copy />
+          <kt-icon name="copy" />
           {{ t('tools.uuid-generator.ui.copy') }}
         </button>
         <button type="button" class="uu-btn kt-cut kt-cut-gray" @click="refreshUUIDs()">
-          <icon-mdi-refresh />
+          <kt-icon name="refresh" />
           {{ t('tools.uuid-generator.ui.refresh') }}
         </button>
       </div>

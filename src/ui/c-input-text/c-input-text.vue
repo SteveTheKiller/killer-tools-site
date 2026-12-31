@@ -202,8 +202,7 @@ defineExpose({
         </button>
 
         <c-button v-if="type === 'password'" variant="text" circle size="small" @click="showPassword = !showPassword">
-          <icon-mdi-eye v-if="!showPassword" />
-          <icon-mdi-eye-off v-if="showPassword" />
+          <kt-icon :name="showPassword ? 'eye-off' : 'eye'" />
         </c-button>
         <slot name="suffix" />
       </div>

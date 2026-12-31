@@ -1,4 +1,3 @@
-import { Aperture } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -20,6 +19,6 @@ export const tool = defineTool({
   ],
   component: () => import('./nd-filter-calculator.vue'),
   fullscreen: true,
-  icon: Aperture,
+  icon: 'contrast',
   createdAt: new Date('2026-05-21'),
 });

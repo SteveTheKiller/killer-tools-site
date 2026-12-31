@@ -1,4 +1,3 @@
-import { ClipboardList } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['windows', 'event', 'log', 'event id', 'security', 'system', 'application', 'evtx', 'audit', 'msp'],
   component: () => import('./windows-event-lookup.vue'),
   fullscreen: true,
-  icon: ClipboardList,
+  icon: 'log-clock',
   createdAt: new Date('2026-03-31'),
 });

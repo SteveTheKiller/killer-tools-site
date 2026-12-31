@@ -47,7 +47,6 @@ createToolFile(
 createToolFile(
   'index.ts',
   `
-import { ArrowsShuffle } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -56,7 +55,7 @@ export const tool = defineTool({
   description: '',
   keywords: ['${toolName.split('-').join('\', \'')}'],
   component: () => import('./${toolName}.vue'),
-  icon: ArrowsShuffle,
+  icon: '', // A name of its own from scripts/killer-icons.mjs
   createdAt: new Date('${new Date().toISOString().split('T')[0]}'),
 });
 `,

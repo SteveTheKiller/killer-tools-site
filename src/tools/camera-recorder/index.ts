@@ -1,4 +1,3 @@
-import { Camera } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['camera', 'recoder'],
   component: () => import('./camera-recorder.vue'),
   fullscreen: true,
-  icon: Camera,
+  icon: 'webcam',
   createdAt: new Date('2023-05-15'),
 });

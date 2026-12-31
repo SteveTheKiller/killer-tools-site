@@ -1,4 +1,3 @@
-import { Language } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['regex', 'tester', 'sample', 'expression'],
   component: () => import('./regex-tester.vue'),
   fullscreen: true,
-  icon: Language,
+  icon: 'regex',
   createdAt: new Date('2024-09-20'),
 });

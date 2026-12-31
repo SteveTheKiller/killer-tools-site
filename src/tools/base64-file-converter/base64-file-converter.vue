@@ -126,7 +126,7 @@ function onDrop(e: DragEvent) {
             :disabled="base64Input === '' || !b64IsValid"
             @click="previewImage()"
           >
-            <icon-mdi-image-outline />
+            <kt-icon name="picture" />
             {{ t('tools.base64-file-converter.ui.previewImage') }}
           </button>
           <button
@@ -135,7 +135,7 @@ function onDrop(e: DragEvent) {
             :disabled="base64Input === '' || !b64IsValid"
             @click="downloadFile()"
           >
-            <icon-mdi-download />
+            <kt-icon name="download" />
             {{ t('tools.base64-file-converter.ui.downloadFile') }}
           </button>
         </div>
@@ -164,7 +164,7 @@ function onDrop(e: DragEvent) {
             class="bf-file-input"
             @change="onFileInputChange($event)"
           >
-          <icon-mdi-upload class="bf-drop-icon" />
+          <kt-icon name="upload" large />
           <span v-if="uploadedFileName" class="bf-drop-filename">{{ uploadedFileName }}</span>
           <span v-else class="bf-drop-hint">{{ t('tools.base64-file-converter.ui.dropHint') }}</span>
         </div>
@@ -183,8 +183,8 @@ function onDrop(e: DragEvent) {
 
         <div class="bf-actions">
           <button class="bf-btn kt-cut kt-cut-main" @click="copyFileBase64()">
-            <icon-mdi-check v-if="copiedFile" />
-            <icon-mdi-content-copy v-else />
+            <kt-icon v-if="copiedFile" name="check" />
+            <kt-icon v-else name="copy" />
             {{ copiedFile ? t('tools.base64-file-converter.ui.copied') : t('tools.base64-file-converter.ui.copyBase64') }}
           </button>
         </div>
@@ -288,13 +288,6 @@ function onDrop(e: DragEvent) {
 
 .bf-file-input { display: none; }
 
-.bf-drop-icon {
-  font-size: 1.8rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-}
-
-.bf-dropzone-active .bf-drop-icon { color: var(--kt-accent); }
-
 .bf-drop-hint {
   font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
   font-size: 0.78rem;
@@ -343,7 +336,6 @@ html:not(.dark) .bf-textarea { color: rgba(0, 0, 0, 0.85); }
 html:not(.dark) .bf-textarea::placeholder { color: rgba(0, 0, 0, 0.32); }
 html:not(.dark) .bf-textarea-output { color: var(--kt-accent); }
 
-html:not(.dark) .bf-drop-icon { color: rgba(var(--kt-accent-rgb), 0.55); }
 html:not(.dark) .bf-drop-hint { color: rgba(0, 0, 0, 0.50); }
 html:not(.dark) .bf-drop-filename { color: var(--kt-accent); }
 </style>

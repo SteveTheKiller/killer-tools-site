@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Tool } from '@/tools/tools.types';
 import { picture } from '@/utils/px';
+import KtIcon from './KtIcon.vue';
 
 // `src` is the Killer app entries' own brand icon. They render an <img> instead of the
-// tool's vicon, but they still have to go through this component rather than around it -
+// tool's icon, but they still have to go through this component rather than around it -
 // the isNew dot lives here, and an entry that skipped it lost its dot (KillerShell and
 // KillerNotes were both new and both undotted).
 const props = defineProps<{ tool: Pick<Tool, 'isNew' | 'isUpdated'> & Partial<Pick<Tool, 'icon'>>, src?: string }>();
@@ -13,7 +14,7 @@ const { tool } = toRefs(props);
 <template>
   <div class="menu-icon-item">
     <img v-if="src" class="menu-app-icon" v-bind="picture(src, 21)" alt="">
-    <n-icon v-else :component="tool.icon" />
+    <KtIcon v-else-if="tool.icon" :name="tool.icon" />
     <div v-if="tool.isNew || tool.isUpdated" class="badge" />
   </div>
 </template>

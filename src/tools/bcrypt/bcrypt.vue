@@ -73,7 +73,7 @@ const compareMatch = computed(() => {
 
         <div class="bc-actions">
           <button class="bc-btn kt-cut kt-cut-main" @click="copy()">
-            <icon-mdi-content-copy />
+            <kt-icon name="copy" />
             {{ t('tools.bcrypt.ui.copyHash') }}
           </button>
         </div>

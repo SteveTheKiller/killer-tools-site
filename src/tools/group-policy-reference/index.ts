@@ -1,4 +1,3 @@
-import { Shield } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['group policy', 'gpo', 'registry', 'security', 'hardening', 'windows', 'active directory', 'bitlocker', 'defender', 'firewall', 'powershell', 'rdp', 'smb', 'telemetry', 'audit'],
   component: () => import('./group-policy-reference.vue'),
   fullscreen: true,
-  icon: Shield,
+  icon: 'shield-list',
   createdAt: new Date('2026-03-31'),
 });

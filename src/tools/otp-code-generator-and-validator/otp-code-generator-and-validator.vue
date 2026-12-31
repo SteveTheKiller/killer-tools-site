@@ -95,7 +95,7 @@ const details = computed(() => [
                 :placeholder="t('tools.otpCodeGeneratorAndValidator.ui.secretPlaceholder')"
               >
               <button class="otp-refresh-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside" :title="t('tools.otpCodeGeneratorAndValidator.ui.generateNewSecret')" :aria-label="t('tools.otpCodeGeneratorAndValidator.ui.generateNewSecret')" @click="refreshSecret">
-                <icon-mdi-refresh />
+                <kt-icon name="refresh" />
               </button>
             </div>
           </div>
@@ -132,18 +132,18 @@ const details = computed(() => [
             <span class="otp-prompt">>_</span>
             <span class="otp-label">{{ t('tools.otpCodeGeneratorAndValidator.ui.prevLabel') }}</span>
             <span class="otp-value">{{ tokens.previous }}</span>
-            <span class="otp-copy" :class="{ 'otp-copy-done': previousCopied }">
-              <span v-if="previousCopied">✓</span>
-              <icon-mdi-content-copy v-else />
+            <span class="otp-copy">
+              <kt-icon v-if="previousCopied" name="check" />
+              <kt-icon v-else name="copy" />
             </span>
           </div>
           <div class="otp-row" @click="copyNext(tokens.next)">
             <span class="otp-prompt">>_</span>
             <span class="otp-label">{{ t('tools.otpCodeGeneratorAndValidator.ui.nextLabel') }}</span>
             <span class="otp-value">{{ tokens.next }}</span>
-            <span class="otp-copy" :class="{ 'otp-copy-done': nextCopied }">
-              <span v-if="nextCopied">✓</span>
-              <icon-mdi-content-copy v-else />
+            <span class="otp-copy">
+              <kt-icon v-if="nextCopied" name="check" />
+              <kt-icon v-else name="copy" />
             </span>
           </div>
 
@@ -249,7 +249,6 @@ const details = computed(() => [
 
 .otp-refresh-btn {
   padding: 2px 4px;
-  font-size: 1rem;
   line-height: 1;
   display: flex;
   align-items: center;
@@ -370,15 +369,8 @@ const details = computed(() => [
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-  transition: color 0.12s;
   flex-shrink: 0;
 }
-
-.otp-row:hover .otp-copy { color: rgba(var(--kt-accent-rgb), 0.8); }
-
-.otp-copy-done { color: var(--kt-accent) !important; }
 
 /* ── QR panel ── */
 .qr-frame {

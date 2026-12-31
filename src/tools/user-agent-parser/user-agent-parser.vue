@@ -98,9 +98,9 @@ const sections = computed(() => {
             <span class="ua-prompt">&gt;_</span>
             <span class="ua-label">{{ row.label }}</span>
             <span class="ua-value">{{ row.value }}</span>
-            <span class="ua-copy" :class="{ 'ua-copy-done': copiedKey === `${name}-${row.label}` }">
-              <span v-if="copiedKey === `${name}-${row.label}`">✓</span>
-              <icon-mdi-content-copy v-else />
+            <span class="ua-copy">
+              <kt-icon v-if="copiedKey === `${name}-${row.label}`" name="check" />
+              <kt-icon v-else name="copy" />
             </span>
           </div>
           <div v-else class="ua-row ua-row-empty">
@@ -237,18 +237,7 @@ const sections = computed(() => {
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-  transition: color 0.12s;
   flex-shrink: 0;
-}
-
-.ua-row:hover .ua-copy {
-  color: rgba(var(--kt-accent-rgb), 0.8);
-}
-
-.ua-copy-done {
-  color: var(--kt-accent) !important;
 }
 
 .ua-copy-placeholder {

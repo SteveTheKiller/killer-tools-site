@@ -1,4 +1,3 @@
-import { Edit } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -21,6 +20,6 @@ export const tool = defineTool({
   ],
   component: () => import('./signature-creator.vue'),
   fullscreen: true,
-  icon: Edit,
+  icon: 'signature',
   createdAt: new Date('2026-05-25'),
 });

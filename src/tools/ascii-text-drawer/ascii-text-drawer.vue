@@ -125,8 +125,8 @@ const fontOptions = [...new Set(fonts)].map(name => ({ label: name, value: name 
         <div class="kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.ascii-text-drawer.ui.output') }}</span>
           <button class="aa-copy-btn kt-cut kt-cut-gray" @click="copy()">
-            <icon-mdi-check v-if="copied" />
-            <icon-mdi-content-copy v-else />
+            <kt-icon v-if="copied" name="check" />
+            <kt-icon v-else name="copy" />
             {{ copied ? t('tools.ascii-text-drawer.ui.copied') : t('tools.ascii-text-drawer.ui.copy') }}
           </button>
         </div>

@@ -1,4 +1,3 @@
-import { Qrcode } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['qr', 'qrcode', 'reader', 'scan', 'image', 'local', 'wifi'],
   component: () => import('./qr-code-reader.vue'),
   fullscreen: true,
-  icon: Qrcode,
+  icon: 'qr-scan',
   createdAt: new Date('2026-10-18'),
 });

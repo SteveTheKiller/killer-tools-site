@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { Check, Copy, Photo, Search } from '@vicons/tabler';
-
 const PROXY = 'https://gif-proxy.cst-498.workers.dev';
 
 interface GifResult {
@@ -71,7 +69,7 @@ async function copyGif(gif: GifResult) {
         @keyup.enter="search"
       >
         <template #prefix>
-          <n-icon :component="Photo" mr-6px op-60 />
+          <kt-icon name="picture-search" mr-6px />
         </template>
       </c-input-text>
 
@@ -81,7 +79,7 @@ async function copyGif(gif: GifResult) {
         :disabled="loading || !query.trim()"
         @click="search"
       >
-        <n-icon v-if="!loading" :component="Search" />
+        <kt-icon v-if="!loading" name="search" />
         {{ loading ? t('tools.gif-search.ui.searching') : t('tools.gif-search.ui.search') }}
       </button>
     </div>
@@ -118,11 +116,11 @@ async function copyGif(gif: GifResult) {
           loading="lazy"
         >
         <div v-if="copiedId === gif.id" class="gif-overlay-copied kt-card-fill">
-          <n-icon :component="Check" size="26" />
+          <kt-icon name="check" />
           <span>{{ t('tools.gif-search.ui.copied') }}</span>
         </div>
         <div v-else-if="hoveredId === gif.id" class="gif-overlay-hover kt-card-fill">
-          <n-icon :component="Copy" size="18" />
+          <kt-icon name="copy" />
           <span>{{ t('tools.gif-search.ui.copyUrl') }}</span>
         </div>
       </div>

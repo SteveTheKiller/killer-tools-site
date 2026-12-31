@@ -31,7 +31,7 @@ const pressed = ref(true);
       </c-button>
 
       <c-button :variant="buttonVariant" :size="buttonSize" circle>
-        <icon-mdi-content-copy />
+        <kt-icon name="copy" />
       </c-button>
     </div>
   </div>

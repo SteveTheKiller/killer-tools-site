@@ -45,7 +45,7 @@ const files = ['src/tools', 'src/ui', 'src/components'].flatMap(folder => (readd
 describe('error texts', () => {
   it('shows an icon before the text', () => {
     const wrapper = mount(ErrorText, { slots: { default: 'Invalid JSON' } });
-    expect(wrapper.element.firstElementChild?.tagName).toBe('svg');
+    expect(wrapper.element.firstElementChild?.className).toBe('kt-icon');
     expect(wrapper.text()).toBe('Invalid JSON');
   });
 

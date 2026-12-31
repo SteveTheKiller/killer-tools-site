@@ -55,9 +55,12 @@ const { copy, isJustCopied: copied } = useCopy({ source: natoText, text: t('tool
       <div class="nato-terminal-header">
         <span class="nato-sublabel">{{ t('tools.text-to-nato-alphabet.ui.natoPhonetic') }}</span>
         <button class="nato-copy-btn kt-cut kt-cut-gray" @click="copy()">
-          <span v-if="copied">✓ {{ t('tools.text-to-nato-alphabet.ui.copied') }}</span>
+          <template v-if="copied">
+            <kt-icon name="check" />
+            {{ t('tools.text-to-nato-alphabet.ui.copied') }}
+          </template>
           <template v-else>
-            <icon-mdi-content-copy />
+            <kt-icon name="copy" />
             {{ t('tools.text-to-nato-alphabet.ui.copyAll') }}
           </template>
         </button>

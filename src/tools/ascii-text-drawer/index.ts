@@ -1,4 +1,3 @@
-import { Artboard } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -9,6 +8,6 @@ export const tool = defineTool({
   redirectFrom: ['/ascii-text-drawer'],
   component: () => import('./ascii-text-drawer.vue'),
   fullscreen: true,
-  icon: Artboard,
+  icon: 'text-art',
   createdAt: new Date('2024-03-03'),
 });

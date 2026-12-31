@@ -17,7 +17,7 @@ const tooltipText = computed(() => isJustCopied.value ? t('components.inputCopya
     <template #suffix>
       <c-tooltip :tooltip="tooltipText">
         <c-button circle variant="text" size="small" @click="copy()">
-          <icon-mdi-content-copy />
+          <kt-icon name="copy" />
         </c-button>
       </c-tooltip>
     </template>

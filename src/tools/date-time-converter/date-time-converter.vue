@@ -163,9 +163,9 @@ const formatOptions = computed(() => formats.map((fmt, i) => ({ label: formatLab
         <span class="dt-prompt">&gt;_</span>
         <span class="dt-label">{{ formatLabel(name) }}</span>
         <code class="dt-value">{{ formatDateUsingFormatter(fromDate, normalizedDate) }}</code>
-        <span class="dt-copy" :class="{ 'dt-copy-done': copiedLabel === name }">
-          <span v-if="copiedLabel === name">✓</span>
-          <icon-mdi-content-copy v-else-if="formatDateUsingFormatter(fromDate, normalizedDate)" />
+        <span class="dt-copy">
+          <kt-icon v-if="copiedLabel === name" name="check" />
+          <kt-icon v-else-if="formatDateUsingFormatter(fromDate, normalizedDate)" name="copy" />
         </span>
       </div>
     </div>
@@ -294,15 +294,9 @@ const formatOptions = computed(() => formats.map((fmt, i) => ({ label: formatLab
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.65);
-  transition: color 0.12s;
   flex-shrink: 0;
-  padding-top: 2px;
+  margin-block: -3PX;
 }
-
-.dt-row:hover .dt-copy { color: var(--kt-accent); }
-.dt-copy-done { color: var(--kt-accent) !important; }
 
 @container (max-width: 580px) {
   .dt-input-row { flex-direction: column; align-items: stretch; gap: 8px; }

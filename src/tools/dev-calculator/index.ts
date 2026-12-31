@@ -1,4 +1,3 @@
-import { Flask } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -34,6 +33,6 @@ export const tool = defineTool({
   ],
   component: () => import('./dev-calculator.vue'),
   fullscreen: true,
-  icon: Flask,
+  icon: 'flask',
   createdAt: new Date('2026-05-21'),
 });

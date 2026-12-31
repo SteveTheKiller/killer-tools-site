@@ -1,4 +1,3 @@
-import { LetterCaseToggle } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -23,5 +22,5 @@ export const tool = defineTool({
   ],
   component: () => import('./case-converter.vue'),
   fullscreen: true,
-  icon: LetterCaseToggle,
+  icon: 'text',
 });

@@ -128,14 +128,14 @@ function activateOption(option: PaletteOption) {
       @click="isModalOpen = true"
     >
       <span class="palette-word" flex items-center gap-3>
-        <icon-mdi-search />
+        <kt-icon name="search" />
         {{ $t('search.label') }}
       </span>
       <span class="palette-key">{{ isMac ? 'Cmd' : 'Ctrl' }}&nbsp;+&nbsp;K</span>
     </button>
 
     <c-button v-else class="search-icon-trigger keep-circle kt-cut-quad kt-quad-2" circle variant="faced" :aria-label="t('commandPalette.searchAriaLabel')" @click="isModalOpen = true">
-      <icon-mdi-search />
+      <kt-icon name="search" />
     </c-button>
 
     <c-modal v-model:open="isModalOpen" class="palette-modal" important:max-w-650px important:pa-0 @keydown="handleKeydown">
@@ -172,10 +172,6 @@ function activateOption(option: PaletteOption) {
 .palette-root {
   display: flex;
   align-items: center;
-}
-
-.search-icon-trigger {
-  font-size: 20px;
 }
 
 /* One solid card like the tools', with the results scrolling inside it */
@@ -259,8 +255,9 @@ function activateOption(option: PaletteOption) {
 html:not(.dark) .palette-btn {
   color: rgba(0, 0, 0, 0.82);
 }
+/* The word is paler, its icon isn't */
 .palette-word {
-  opacity: 0.65;
+  color: color-mix(in srgb, currentcolor 65%, transparent);
 }
 
 /* A key is a small piece of paper. It can't be clicked. */

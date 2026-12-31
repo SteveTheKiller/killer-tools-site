@@ -88,9 +88,9 @@ async function copyValue(label: string, value: string) {
         <span class="base-prompt">&gt;_</span>
         <span class="base-label">{{ label }} ({{ base }})</span>
         <span class="base-value">{{ errorlessConvert({ value: input, fromBase: inputBase, toBase: base }) }}</span>
-        <span class="base-copy" :class="{ 'base-copy-done': copiedLabel === label }">
-          <span v-if="copiedLabel === label">✓</span>
-          <icon-mdi-content-copy v-else-if="errorlessConvert({ value: input, fromBase: inputBase, toBase: base })" />
+        <span class="base-copy">
+          <kt-icon v-if="copiedLabel === label" name="check" />
+          <kt-icon v-else-if="errorlessConvert({ value: input, fromBase: inputBase, toBase: base })" name="copy" />
         </span>
       </div>
 
@@ -113,9 +113,9 @@ async function copyValue(label: string, value: string) {
           </div>
         </div>
         <span class="base-value">{{ errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase }) }}</span>
-        <span class="base-copy" :class="{ 'base-copy-done': copiedLabel === 'custom' }">
-          <span v-if="copiedLabel === 'custom'">✓</span>
-          <icon-mdi-content-copy v-else-if="errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase })" />
+        <span class="base-copy">
+          <kt-icon v-if="copiedLabel === 'custom'" name="check" />
+          <kt-icon v-else-if="errorlessConvert({ value: input, fromBase: inputBase, toBase: outputBase })" name="copy" />
         </span>
       </div>
     </div>
@@ -272,14 +272,8 @@ async function copyValue(label: string, value: string) {
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-  transition: color 0.12s;
   flex-shrink: 0;
 }
-
-.base-row:hover .base-copy { color: rgba(var(--kt-accent-rgb), 0.8); }
-.base-copy-done { color: var(--kt-accent) !important; }
 
 /* ── Light mode ── */
 html:not(.dark) .base-input {
@@ -305,10 +299,6 @@ html:not(.dark) .base-label { color: rgba(0, 0, 0, 0.55); }
 html:not(.dark) .base-value { color: var(--kt-accent); }
 
 html:not(.dark) .base-mini-val { color: #083d1a; }
-
-html:not(.dark) .base-copy { color: rgba(var(--kt-accent-rgb), 0.35); }
-html:not(.dark) .base-row:hover .base-copy { color: rgba(var(--kt-accent-rgb), 0.70); }
-html:not(.dark) .base-copy-done { color: var(--kt-accent) !important; }
 
 /* Systemic [class*="-stepper"] rule applies #f0f0f0 to these; override to transparent */
 html:not(.dark) .base-stepper     { background: transparent !important; }

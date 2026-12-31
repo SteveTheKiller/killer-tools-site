@@ -1,4 +1,3 @@
-import { Key } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -25,5 +24,5 @@ export const tool = defineTool({
   ],
   component: () => import('./jwt-parser.vue'),
   fullscreen: true,
-  icon: Key,
+  icon: 'ticket',
 });

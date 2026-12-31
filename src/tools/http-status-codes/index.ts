@@ -1,4 +1,3 @@
-import { HttpRound } from '@vicons/material';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 import { codesByCategories } from './http-status-codes.constants';
@@ -15,6 +14,6 @@ export const tool = defineTool({
   ],
   component: () => import('./http-status-codes.vue'),
   fullscreen: true,
-  icon: HttpRound,
+  icon: 'window-code',
   createdAt: new Date('2023-04-13'),
 });

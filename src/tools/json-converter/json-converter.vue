@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Check, Copy } from '@vicons/tabler';
 import JSON5 from 'json5';
 import { isNotThrowing } from '@/utils/boolean';
 import { withDefaultOnError } from '@/utils/defaults';
@@ -73,11 +72,11 @@ function copyOutput() {
             v-if="output"
             circle
             variant="text"
-            style="width: 24px; height: 24px;"
+            size="small"
             :aria-label="t('components.textareaCopyable.copy')"
             @click="copyOutput"
           >
-            <n-icon size="14" :component="copied ? Check : Copy" />
+            <kt-icon :name="copied ? 'check' : 'copy'" />
           </c-button>
         </div>
         <div

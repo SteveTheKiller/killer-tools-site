@@ -1,4 +1,3 @@
-import { Binary } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['text', 'to', 'binary', 'converter', 'encode', 'decode', 'ascii'],
   component: () => import('./text-to-binary.vue'),
   fullscreen: true,
-  icon: Binary,
+  icon: 'binary',
   createdAt: new Date('2023-10-15'),
 });

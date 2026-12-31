@@ -1,4 +1,3 @@
-import { Camera } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -23,6 +22,6 @@ export const tool = defineTool({
   ],
   component: () => import('./depth-of-field-calculator.vue'),
   fullscreen: true,
-  icon: Camera,
+  icon: 'aperture',
   createdAt: new Date('2026-05-21'),
 });

@@ -1,4 +1,3 @@
-import FileCertIcon from '~icons/mdi/file-certificate-outline';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['pdf', 'signature', 'checker', 'verify', 'validate', 'sign'],
   component: () => import('./pdf-signature-checker.vue'),
   fullscreen: true,
-  icon: FileCertIcon,
+  icon: 'document-certificate',
   createdAt: new Date('2023-12-09'),
 });

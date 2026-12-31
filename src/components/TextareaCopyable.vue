@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Copy } from '@vicons/tabler';
 import { useElementSize } from '@vueuse/core';
 import hljs from 'highlight.js/lib/core';
 import iniHljs from 'highlight.js/lib/languages/ini';
@@ -59,7 +58,7 @@ const tooltipText = computed(() => isJustCopied.value ? t('components.textareaCo
       <div absolute right-10px top-10px>
         <c-tooltip v-if="value" :tooltip="tooltipText" position="left">
           <c-button circle important:h-10 important:w-10 @click="copy()">
-            <n-icon size="22" :component="Copy" />
+            <kt-icon name="copy" />
           </c-button>
         </c-tooltip>
       </div>

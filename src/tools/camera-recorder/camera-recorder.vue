@@ -127,19 +127,19 @@ function formatDate(d: Date) {
   <div class="cr-wrap">
     <!-- Not supported -->
     <div v-if="isNativeApp || !isSupported" class="cr-panel kt-card cr-message">
-      <icon-mdi-camera-off class="cr-message-icon" />
+      <kt-icon name="camera-off" large />
       <span>{{ isNativeApp ? t('tools.camera-recorder.ui.notInApp') : t('tools.camera-recorder.ui.notSupported') }}</span>
     </div>
 
     <!-- Permission needed -->
     <div v-else-if="!permissionGranted" class="cr-panel kt-card cr-message">
-      <icon-mdi-lock class="cr-message-icon" />
+      <kt-icon name="lock" large />
       <p>{{ t('tools.camera-recorder.ui.accessRequired') }}</p>
       <ErrorText v-if="permissionCannotBePrompted" class="cr-alert kt-cut-tag">
         {{ t('tools.camera-recorder.ui.permissionBlocked') }}
       </ErrorText>
       <button v-else class="cr-btn kt-cut kt-cut-main" @click="requestPermissions()">
-        <icon-mdi-lock-open />
+        <kt-icon name="unlock" />
         {{ t('tools.camera-recorder.ui.grantPermission') }}
       </button>
     </div>
@@ -158,7 +158,7 @@ function formatDate(d: Date) {
             :placeholder="t('tools.camera-recorder.ui.selectCamera')"
           >
             <template #prefix>
-              <icon-mdi-camera class="cr-device-icon" />
+              <kt-icon name="camera" class="cr-device-icon" />
             </template>
           </KtSelect>
         </div>
@@ -173,7 +173,7 @@ function formatDate(d: Date) {
             :placeholder="t('tools.camera-recorder.ui.selectMicrophone')"
           >
             <template #prefix>
-              <icon-mdi-microphone class="cr-device-icon" />
+              <kt-icon name="microphone" class="cr-device-icon" />
             </template>
           </KtSelect>
         </div>
@@ -182,7 +182,7 @@ function formatDate(d: Date) {
       <!-- Start webcam button -->
       <div v-if="!isMediaStreamAvailable" class="cr-start-wrap">
         <button class="cr-btn cr-btn-lg kt-cut kt-cut-main" @click="start()">
-          <icon-mdi-camera />
+          <kt-icon name="camera" />
           {{ t('tools.camera-recorder.ui.startWebcam') }}
         </button>
       </div>
@@ -201,26 +201,26 @@ function formatDate(d: Date) {
         <!-- Controls bar -->
         <div class="cr-controls-bar">
           <button class="cr-btn kt-cut kt-cut-gray" @click="takeScreenshot()">
-            <icon-mdi-camera />
+            <kt-icon name="camera" />
             {{ t('tools.camera-recorder.ui.screenshot') }}
           </button>
 
           <div class="cr-rec-controls">
             <template v-if="isRecordingSupported">
               <button v-if="recordingState === 'stopped'" class="cr-btn kt-cut kt-cut-gray" @click="startRecording()">
-                <icon-mdi-record />
+                <kt-icon name="record" />
                 {{ t('tools.camera-recorder.ui.record') }}
               </button>
               <button v-if="recordingState === 'recording'" class="cr-btn kt-cut kt-cut-gray" @click="pauseRecording()">
-                <icon-mdi-pause />
+                <kt-icon name="pause" />
                 {{ t('tools.camera-recorder.ui.pause') }}
               </button>
               <button v-if="recordingState === 'paused'" class="cr-btn kt-cut kt-cut-main" @click="resumeRecording()">
-                <icon-mdi-play />
+                <kt-icon name="play" />
                 {{ t('tools.camera-recorder.ui.resume') }}
               </button>
               <button v-if="recordingState !== 'stopped'" class="cr-btn kt-cut kt-cut-gray" @click="stopRecording()">
-                <icon-mdi-stop />
+                <kt-icon name="stop" />
                 {{ t('tools.camera-recorder.ui.stop') }}
               </button>
             </template>
@@ -251,10 +251,10 @@ function formatDate(d: Date) {
             <span class="cr-media-time">{{ formatDate(media.createdAt) }}</span>
             <div class="cr-media-actions">
               <button class="cr-icon-btn kt-cut kt-cut-bare kt-cut-icon" :title="t('tools.camera-recorder.ui.download')" :aria-label="t('tools.camera-recorder.ui.download')" @click="downloadMedia(media)">
-                <icon-mdi-download />
+                <kt-icon name="download" />
               </button>
               <button class="cr-icon-btn kt-cut kt-cut-bare kt-cut-icon" :title="t('tools.camera-recorder.ui.delete')" :aria-label="t('tools.camera-recorder.ui.delete')" @click="medias = medias.filter((_, i) => i !== index)">
-                <icon-mdi-delete-outline />
+                <kt-icon name="trash" />
               </button>
             </div>
           </div>
@@ -290,11 +290,6 @@ function formatDate(d: Date) {
   color: rgba(255,255,255,0.5);
 }
 
-.cr-message-icon {
-  font-size: 2rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-}
-
 .cr-alert {
   font-size: 0.75rem;
   background: rgba(224, 85, 85, 0.16);
@@ -327,9 +322,7 @@ function formatDate(d: Date) {
 }
 
 .cr-device-icon {
-  color: rgba(var(--kt-accent-rgb), 0.5);
   flex-shrink: 0;
-  font-size: 0.9rem;
 }
 
 /* ── Video ── */
@@ -498,16 +491,11 @@ function formatDate(d: Date) {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.85rem;
 }
 
 /* ── Light mode ── */
 html:not(.dark) .cr-message {
   color: rgba(0, 0, 0, 0.55) !important;
-}
-
-html:not(.dark) .cr-message-icon {
-  color: rgba(var(--kt-accent-rgb), 0.5) !important;
 }
 
 html:not(.dark) .cr-media-time {

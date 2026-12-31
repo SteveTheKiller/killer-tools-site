@@ -1,4 +1,3 @@
-import { Markdown } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['markdown', 'html', 'converter', 'pdf'],
   component: () => import('./markdown-to-html.vue'),
   fullscreen: true,
-  icon: Markdown,
+  icon: 'markdown',
   createdAt: new Date('2024-08-25'),
 });

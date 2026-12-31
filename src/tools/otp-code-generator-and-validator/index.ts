@@ -1,4 +1,3 @@
-import { DeviceMobile } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -25,5 +24,5 @@ export const tool = defineTool({
   ],
   component: () => import('./otp-code-generator-and-validator.vue'),
   fullscreen: true,
-  icon: DeviceMobile,
+  icon: 'phone-code',
 });

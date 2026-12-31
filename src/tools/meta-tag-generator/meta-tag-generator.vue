@@ -108,9 +108,12 @@ const highlightedOutput = computed(() => highlightHtml(metaTags.value));
       <div class="kt-terminal-bar mg-output-bar">
         <span class="kt-terminal-bar-title">{{ t('tools.meta-tag-generator.ui.outputTitle') }}</span>
         <button type="button" class="mg-copy-btn kt-cut kt-cut-gray" @click="copy()">
-          <span v-if="copied">{{ t('tools.meta-tag-generator.ui.copiedLabel') }}</span>
+          <template v-if="copied">
+            <kt-icon name="check" />
+            {{ t('tools.meta-tag-generator.ui.copiedLabel').replace(/^✓\s*/, '') }}
+          </template>
           <template v-else>
-            <icon-mdi-content-copy />
+            <kt-icon name="copy" />
             {{ t('tools.meta-tag-generator.ui.copyButton') }}
           </template>
         </button>

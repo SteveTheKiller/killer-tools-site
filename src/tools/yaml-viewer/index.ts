@@ -1,4 +1,3 @@
-import { AlignJustified } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['yaml', 'viewer', 'prettify', 'format'],
   component: () => import('./yaml-viewer.vue'),
   fullscreen: true,
-  icon: AlignJustified,
+  icon: 'indent',
   createdAt: new Date('2024-01-31'),
 });

@@ -25,7 +25,7 @@ function copyCommand(command: string, label: string) {
         <span class="command-text">{{ row.text }}</span>
         <c-tooltip v-if="row.name" class="command-tip" :tooltip="copyLabel ?? t('pages.mcp.actions.copyCommand')">
           <button type="button" class="command-copy kt-cut kt-cut-bare kt-cut-inside" :aria-label="`${copyLabel ?? t('pages.mcp.actions.copyCommand')}: ${row.command}`" @click="copyCommand(row.copy ?? row.command, row.name)">
-            <icon-mdi-content-copy aria-hidden="true" />
+            <kt-icon name="copy" />
           </button>
         </c-tooltip>
       </li>
@@ -46,7 +46,7 @@ code b { font-weight: inherit; white-space: nowrap; }
 .command-text { padding: 4px 12px; color: rgba(255, 255, 255, .85); font-variant-ligatures: no-contextual; }
 html:not(.dark) .command-text { color: rgba(0, 0, 0, .82); }
 .command-text:empty { padding: 0; }
-.command-copy { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; font-size: 15px; }
+.command-copy { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; }
 /* On a phone, what a command is for stands under it. */
 @media (max-width: 720px) {
   .command-table { width: 100%; }

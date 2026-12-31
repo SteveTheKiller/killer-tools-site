@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ArrowLeft, ArrowRight } from '@vicons/tabler';
 import { useStorage } from '@vueuse/core';
 import { Netmask } from 'netmask';
 import { isNotThrowing } from '@/utils/boolean';
@@ -342,8 +341,8 @@ const rangeBar = computed(() => {
                 :aria-label="t('tools.ipv4-subnet-calculator.ui.copy')"
                 @click="copyValue(label, getValue(networkInfo) ?? '')"
               >
-                <span v-if="copiedLabel === label">✓</span>
-                <icon-mdi-content-copy v-else />
+                <kt-icon v-if="copiedLabel === label" name="check" />
+                <kt-icon v-else name="copy" />
               </button>
               <span v-else class="k-copy-placeholder" />
             </div>
@@ -373,8 +372,8 @@ const rangeBar = computed(() => {
                   :aria-label="t('tools.ipv4-subnet-calculator.ui.copy')"
                   @click="copyValue(label, value)"
                 >
-                  <span v-if="copiedLabel === label">✓</span>
-                  <icon-mdi-content-copy v-else />
+                  <kt-icon v-if="copiedLabel === label" name="check" />
+                  <kt-icon v-else name="copy" />
                 </button>
               </div>
             </template>
@@ -388,12 +387,12 @@ const rangeBar = computed(() => {
       <!-- Prev / Next block nav -->
       <div v-if="networkInfo" class="k-nav-row">
         <button type="button" class="kt-nav-btn kt-cut kt-cut-gray" @click="switchToBlock({ count: -1 })">
-          <n-icon :component="ArrowLeft" />
+          <kt-icon name="arrow-left" />
           {{ t('tools.ipv4-subnet-calculator.ui.previousBlock') }}
         </button>
         <button type="button" class="kt-nav-btn kt-cut kt-cut-gray" @click="switchToBlock({ count: 1 })">
           {{ t('tools.ipv4-subnet-calculator.ui.nextBlock') }}
-          <n-icon :component="ArrowRight" />
+          <kt-icon name="arrow-right" />
         </button>
       </div>
     </div>
@@ -554,6 +553,9 @@ const rangeBar = computed(() => {
 }
 }
 
+/* The arrows point the way the blocks run, which is the other way round in right to left */
+html[dir='rtl'] .kt-nav-btn .kt-icon { scale: -1 1; }
+
 .k-section-row {
   font-size: 0.65rem;
   font-weight: 700;
@@ -612,18 +614,17 @@ const rangeBar = computed(() => {
 }
 
 .k-copy {
-  padding: 3px 6px;
+  margin-block: -3PX;
+  padding: 1PX 6px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
   line-height: 1;
-  font-weight: 700;
   flex-shrink: 0;
 }
 
 .k-copy-placeholder {
-  width: 26px;
+  width: calc(20PX + 12px);
   display: inline-block;
   flex-shrink: 0;
 }

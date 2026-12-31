@@ -46,9 +46,9 @@ async function copyValue(label: string, value: string) {
         <span class="case-prompt">&gt;_</span>
         <span class="case-label">{{ label }}</span>
         <code class="case-value">{{ value }}</code>
-        <span class="case-copy" :class="{ 'case-copy-done': copiedLabel === label }">
-          <span v-if="copiedLabel === label">✓</span>
-          <icon-mdi-content-copy v-else />
+        <span class="case-copy">
+          <kt-icon v-if="copiedLabel === label" name="check" />
+          <kt-icon v-else name="copy" />
         </span>
       </div>
     </div>
@@ -102,14 +102,8 @@ async function copyValue(label: string, value: string) {
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-  transition: color 0.12s;
   flex-shrink: 0;
 }
-
-.case-row:hover .case-copy { color: rgba(var(--kt-accent-rgb), 0.8); }
-.case-copy-done { color: var(--kt-accent) !important; }
 
 @container (max-width: 480px) {
   .case-row { grid-template-columns: 120px 1fr auto; }

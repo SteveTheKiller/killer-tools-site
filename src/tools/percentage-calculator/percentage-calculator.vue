@@ -55,8 +55,8 @@ async function copyResult(key: string, val: string) {
           <span v-if="pctResult" class="pc-result-val">{{ pctResult }}</span>
           <span v-else class="pc-result-empty">{{ t('tools.percentage-calculator.ui.resultPlaceholder') }}</span>
           <span v-if="pctResult" class="pc-result-copy">
-            <span v-if="copiedKey === 'pct'">✓</span>
-            <icon-mdi-content-copy v-else />
+            <kt-icon v-if="copiedKey === 'pct'" name="check" />
+            <kt-icon v-else name="copy" />
           </span>
         </div>
       </div>
@@ -81,8 +81,8 @@ async function copyResult(key: string, val: string) {
           <span v-if="numResult" class="pc-result-val">{{ numResult }}</span>
           <span v-else class="pc-result-empty">{{ t('tools.percentage-calculator.ui.resultPlaceholder') }}</span>
           <span v-if="numResult" class="pc-result-copy">
-            <span v-if="copiedKey === 'num'">✓</span>
-            <icon-mdi-content-copy v-else />
+            <kt-icon v-if="copiedKey === 'num'" name="check" />
+            <kt-icon v-else name="copy" />
           </span>
         </div>
       </div>
@@ -108,8 +108,8 @@ async function copyResult(key: string, val: string) {
           <span v-if="changeResult" class="pc-result-val">{{ changeResult }}</span>
           <span v-else class="pc-result-empty">{{ t('tools.percentage-calculator.ui.resultPlaceholder') }}</span>
           <span v-if="changeResult" class="pc-result-copy">
-            <span v-if="copiedKey === 'chg'">✓</span>
-            <icon-mdi-content-copy v-else />
+            <kt-icon v-if="copiedKey === 'chg'" name="check" />
+            <kt-icon v-else name="copy" />
           </span>
         </div>
       </div>
@@ -214,13 +214,7 @@ async function copyResult(key: string, val: string) {
 }
 
 .pc-result-copy {
-  font-size: 0.72rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
   flex-shrink: 0;
-}
-
-.pc-result-active:hover .pc-result-copy {
-  color: rgba(var(--kt-accent-rgb), 0.8);
 }
 
 /* ── Light mode ── */
@@ -234,7 +228,4 @@ html:not(.dark) .pc-result-val { color: var(--kt-accent); }
 html:not(.dark) .pc-result-negative .pc-result-val { color: #b02020; }
 
 html:not(.dark) .pc-result-empty { color: rgba(0, 0, 0, 0.25); }
-
-html:not(.dark) .pc-result-copy { color: rgba(var(--kt-accent-rgb), 0.40); }
-html:not(.dark) .pc-result-active:hover .pc-result-copy { color: rgba(var(--kt-accent-rgb), 0.75); }
 </style>

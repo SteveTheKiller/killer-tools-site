@@ -1,4 +1,3 @@
-import { PasswordRound } from '@vicons/material';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -19,5 +18,5 @@ export const tool = defineTool({
   ],
   component: () => import('./basic-auth-generator.vue'),
   fullscreen: true,
-  icon: PasswordRound,
+  icon: 'unlock',
 });

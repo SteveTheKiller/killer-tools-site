@@ -1,4 +1,3 @@
-import { FileText } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -9,6 +8,6 @@ export const tool = defineTool({
   redirectFrom: ['/toml-to-json', '/toml-to-yaml'],
   component: () => import('./toml-converter.vue'),
   fullscreen: true,
-  icon: FileText,
+  icon: 'document-gear',
   createdAt: new Date('2026-04-01'),
 });

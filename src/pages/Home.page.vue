@@ -1,6 +1,4 @@
 <script setup lang="ts">
-// @ts-expect-error tabler icons type export mismatch
-import { IconDragDrop, IconHeart } from '@tabler/icons-vue';
 import { useHead } from '@unhead/vue';
 import { computed, ref } from 'vue';
 import Draggable from 'vuedraggable';
@@ -105,7 +103,7 @@ const sortedTools = computed(() => {
         </div>
       </RouterLink>
       <div class="home-cards grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2">
-        <ColoredCard v-if="config.showBanner" :title="$t('home.follow.title')" :icon="IconHeart">
+        <ColoredCard v-if="config.showBanner" :title="$t('home.follow.title')" icon="heart">
           {{ $t('home.follow.p1') }}
           <a
             href="https://github.com/SteveTheKiller"
@@ -114,7 +112,6 @@ const sortedTools = computed(() => {
             :aria-label="$t('home.follow.githubRepository')"
           >GitHub</a>.
           {{ $t('home.follow.thankYou') }}
-          <n-icon :component="IconHeart" />
         </ColoredCard>
       </div>
 
@@ -123,7 +120,7 @@ const sortedTools = computed(() => {
           <h3 class="mb-5px mt-25px text-neutral-400 font-500">
             {{ $t('home.categories.favoriteTools') }}
             <c-tooltip :tooltip="$t('home.categories.favoritesDndToolTip')">
-              <n-icon :component="IconDragDrop" size="18" />
+              <kt-icon name="move" />
             </c-tooltip>
           </h3>
           <Draggable

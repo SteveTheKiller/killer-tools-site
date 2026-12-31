@@ -1,4 +1,3 @@
-import { Binary } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['ipv4', 'address', 'converter', 'decimal', 'hexadecimal', 'binary', 'ipv6'],
   component: () => import('./ipv4-address-converter.vue'),
   fullscreen: true,
-  icon: Binary,
+  icon: 'network-screen',
   createdAt: new Date('2023-04-08'),
 });

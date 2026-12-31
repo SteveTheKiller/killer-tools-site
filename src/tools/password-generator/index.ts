@@ -1,4 +1,3 @@
-import { Key } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -29,6 +28,6 @@ export const tool = defineTool({
   redirectFrom: ['/token-generator'],
   component: () => import('./password-generator.tool.vue'),
   fullscreen: true,
-  icon: Key,
+  icon: 'key',
   createdAt: new Date('2026-03-01'),
 });

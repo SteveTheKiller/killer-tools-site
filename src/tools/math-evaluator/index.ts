@@ -1,4 +1,3 @@
-import { Math } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -41,5 +40,5 @@ export const tool = defineTool({
   ],
   component: () => import('./math-evaluator.vue'),
   fullscreen: true,
-  icon: Math,
+  icon: 'math',
 });

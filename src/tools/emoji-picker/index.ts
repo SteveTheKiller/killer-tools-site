@@ -1,4 +1,3 @@
-import { MoodSmile } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['emoji', 'picker', 'unicode', 'copy', 'paste'],
   component: () => import('./emoji-picker.vue'),
   fullscreen: true,
-  icon: MoodSmile,
+  icon: 'smile',
   createdAt: new Date('2023-08-07'),
 });

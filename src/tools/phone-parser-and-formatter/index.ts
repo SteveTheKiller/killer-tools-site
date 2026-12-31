@@ -1,4 +1,3 @@
-import { Phone } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -21,6 +20,6 @@ export const tool = defineTool({
   ],
   component: () => import('./phone-parser-and-formatter.vue'),
   fullscreen: true,
-  icon: Phone,
+  icon: 'call',
   createdAt: new Date('2023-05-01'),
 });

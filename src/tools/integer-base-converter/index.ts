@@ -1,4 +1,3 @@
-import { ArrowsLeftRight } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,5 +8,5 @@ export const tool = defineTool({
   keywords: ['integer', 'number', 'base', 'conversion', 'decimal', 'hexadecimal', 'binary', 'octal', 'base64'],
   component: () => import('./integer-base-converter.vue'),
   fullscreen: true,
-  icon: ArrowsLeftRight,
+  icon: 'digits',
 });

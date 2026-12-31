@@ -1,4 +1,3 @@
-import { Puzzle } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -8,6 +7,6 @@ export const tool = defineTool({
   keywords: ['powershell', 'modules', 'module', 'windows', 'msp', 'sysadmin', 'gallery', 'install-module'],
   component: () => import('./killer-modules.vue'),
   fullscreen: true,
-  icon: Puzzle,
+  icon: 'puzzle',
   createdAt: new Date('2026-07-25'),
 });

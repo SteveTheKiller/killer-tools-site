@@ -1,4 +1,3 @@
-import { ShortTextRound } from '@vicons/material';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,5 +8,5 @@ export const tool = defineTool({
   keywords: ['hmac', 'generator', 'MD5', 'SHA1', 'SHA256', 'SHA224', 'SHA512', 'SHA384', 'SHA3', 'RIPEMD160'],
   component: () => import('./hmac-generator.vue'),
   fullscreen: true,
-  icon: ShortTextRound,
+  icon: 'stamp',
 });

@@ -133,11 +133,11 @@ function dualRangeStyle(lo: number, hi: number, min: number, max: number) {
     </div>
     <div class="li-actions">
       <button type="button" class="li-btn kt-cut kt-cut-main" @click="copy()">
-        <icon-mdi-content-copy />
+        <kt-icon name="copy" />
         {{ t('tools.lorem-ipsum-generator.ui.copy') }}
       </button>
       <button type="button" class="li-btn kt-cut kt-cut-gray" @click="refreshLoremIpsum()">
-        <icon-mdi-refresh />
+        <kt-icon name="refresh" />
         {{ t('tools.lorem-ipsum-generator.ui.refresh') }}
       </button>
     </div>

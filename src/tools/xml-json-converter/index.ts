@@ -1,4 +1,3 @@
-import { ArrowsRightLeft } from '@vicons/tabler';
 import { defineTool } from '../tool';
 
 export const tool = defineTool({
@@ -9,6 +8,6 @@ export const tool = defineTool({
   redirectFrom: ['/json-to-xml', '/xml-to-json'],
   component: () => import('./xml-json-converter.vue'),
   fullscreen: true,
-  icon: ArrowsRightLeft,
+  icon: 'swap',
   createdAt: new Date('2026-04-01'),
 });

@@ -2,6 +2,7 @@
 import type { Tool } from '@/tools/tools.types';
 import { picture } from '@/utils/px';
 import FavoriteButton from './FavoriteButton.vue';
+import KtIcon from './KtIcon.vue';
 
 const props = defineProps<{ tool: Tool & { category: string } }>();
 const { tool } = toRefs(props);
@@ -31,7 +32,7 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
             <img class="tc-wm tc-wm-light" v-bind="picture(`/brand/${brand.wm}-wordmark-light.png`, 24.5, 'h')" :alt="tool.name">
           </template>
           <template v-else>
-            <n-icon class="tc-icon" size="34" :component="tool.icon" />
+            <KtIcon v-if="tool.icon" :name="tool.icon" large alive />
             <span class="tc-title">{{ tool.name }}</span>
           </template>
         </div>
@@ -83,11 +84,6 @@ const brand = computed(() => APP_BRAND[tool.value.path]);
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-shrink: 0;
-}
-
-.tc-icon {
-  color: rgba(255, 255, 255, 0.45);
   flex-shrink: 0;
 }
 
@@ -172,10 +168,6 @@ html:not(.dark) .tc-bar .tc-bar-left .tc-title {
 @media (hover: hover) {
   html.dark .tc-link:hover .tc-desc {
     color: rgba(255, 255, 255, 0.88);
-  }
-
-  html.dark .tc-link:hover .tc-icon {
-    color: #fff;
   }
 }
 </style>

@@ -1,4 +1,3 @@
-import { FileText } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['text', 'statistics', 'length', 'characters', 'count', 'size', 'bytes'],
   component: () => import('./text-statistics.vue'),
   fullscreen: true,
-  icon: FileText,
+  icon: 'chart-bars',
   redirectFrom: ['/text-stats'],
 });

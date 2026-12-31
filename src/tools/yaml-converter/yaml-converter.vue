@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { Check, Copy } from '@vicons/tabler';
 import { stringify as stringifyToml } from 'iarna-toml-esm';
 import { parse as parseYaml } from 'yaml';
 import { isNotThrowing } from '@/utils/boolean';
@@ -83,10 +82,11 @@ function copyOutput() {
             v-if="output"
             circle
             variant="text"
-            style="width: 24px; height: 24px;"
+            size="small"
+            :aria-label="t('components.textareaCopyable.copy')"
             @click="copyOutput"
           >
-            <n-icon size="14" :component="copied ? Check : Copy" />
+            <kt-icon :name="copied ? 'check' : 'copy'" />
           </c-button>
         </div>
         <div

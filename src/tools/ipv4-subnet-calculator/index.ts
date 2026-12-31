@@ -1,4 +1,3 @@
-import { RouterOutlined } from '@vicons/material';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -10,5 +9,5 @@ export const tool = defineTool({
   redirectFrom: ['/ipv4-address-converter'],
   component: () => import('./ipv4-subnet-calculator.vue'),
   fullscreen: true,
-  icon: RouterOutlined,
+  icon: 'network-split',
 });

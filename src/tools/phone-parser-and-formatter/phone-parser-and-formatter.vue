@@ -124,9 +124,9 @@ async function copyValue(key: string, value: string) {
             <span class="ph-label">{{ row.label }}</span>
             <span v-if="row.value" class="ph-value">{{ row.value }}</span>
             <span v-else class="ph-fallback">N/A</span>
-            <span class="ph-copy-icon" :class="{ 'ph-copy-done': copiedKey === row.label }">
-              <span v-if="copiedKey === row.label">✓</span>
-              <icon-mdi-content-copy v-else-if="row.value" />
+            <span class="ph-copy-icon">
+              <kt-icon v-if="copiedKey === row.label" name="check" />
+              <kt-icon v-else-if="row.value" name="copy" />
             </span>
           </div>
         </template>
@@ -260,17 +260,6 @@ async function copyValue(key: string, value: string) {
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-  transition: color 0.12s;
   flex-shrink: 0;
-}
-
-.ph-row:hover .ph-copy-icon {
-  color: rgba(var(--kt-accent-rgb), 0.8);
-}
-
-.ph-copy-done {
-  color: var(--kt-accent) !important;
 }
 </style>

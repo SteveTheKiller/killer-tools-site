@@ -1,4 +1,3 @@
-import { Database } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -24,5 +23,5 @@ export const tool = defineTool({
   ],
   component: () => import('./sql-prettify.vue'),
   fullscreen: true,
-  icon: Database,
+  icon: 'database',
 });

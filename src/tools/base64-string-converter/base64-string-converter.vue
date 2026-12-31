@@ -64,8 +64,8 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
 
         <div class="b6-actions">
           <button class="b6-btn kt-cut kt-cut-main" @click="copyTextBase64()">
-            <icon-mdi-check v-if="copiedEncode" />
-            <icon-mdi-content-copy v-else />
+            <kt-icon v-if="copiedEncode" name="check" />
+            <kt-icon v-else name="copy" />
             {{ copiedEncode ? t('tools.base64-string-converter.ui.copied') : t('tools.base64-string-converter.ui.copyBase64') }}
           </button>
         </div>
@@ -116,8 +116,8 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
 
         <div class="b6-actions">
           <button class="b6-btn kt-cut kt-cut-main" @click="copyText()">
-            <icon-mdi-check v-if="copiedDecode" />
-            <icon-mdi-content-copy v-else />
+            <kt-icon v-if="copiedDecode" name="check" />
+            <kt-icon v-else name="copy" />
             {{ copiedDecode ? t('tools.base64-string-converter.ui.copied') : t('tools.base64-string-converter.ui.copyDecodedString') }}
           </button>
         </div>

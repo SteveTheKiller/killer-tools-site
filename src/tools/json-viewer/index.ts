@@ -1,4 +1,3 @@
-import { Braces } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['json', 'viewer', 'prettify', 'format'],
   component: () => import('./json-viewer.vue'),
   fullscreen: true,
-  icon: Braces,
+  icon: 'document-braces',
   redirectFrom: ['/json-viewer'],
 });

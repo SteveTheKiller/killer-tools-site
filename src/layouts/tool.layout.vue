@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import type { IconName } from '@/icons';
 import type { Tool } from '@/tools/tools.types';
 import { useHead } from '@unhead/vue';
 
@@ -79,6 +80,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   <BaseLayout>
     <div :class="isFullscreen ? 'tool-wrapper-fullscreen' : 'tool-wrapper'">
       <div v-if="isFullscreen && !noHeader" class="tool-header-compact">
+        <KtIcon v-if="route.meta.icon" class="tool-header-icon" :name="route.meta.icon as IconName" large />
         <div class="tool-header-compact-left">
           <span class="tool-title-compact" role="heading" aria-level="1">{{ toolTitle }}</span>
           <span class="tool-desc-compact">{{ toolDescription }}</span>
@@ -105,7 +107,8 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
       <div v-else-if="!isFullscreen" class="tool-layout">
         <div class="tool-header">
           <div flex flex-nowrap items-center justify-between>
-            <n-h1>
+            <KtIcon v-if="route.meta.icon" class="tool-header-icon" :name="route.meta.icon as IconName" large />
+            <n-h1 flex-1>
               {{ toolTitle }}
             </n-h1>
             <div>
@@ -133,6 +136,15 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   padding: 8px 16px 6px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: 8px;
+}
+
+/* Clear of the marker stroke, which reaches past the name by up to 8/13 of its size */
+.tool-header-icon {
+  margin-inline-end: 20PX;
+
+  .tool-header & {
+    margin-inline-end: 25PX;
+  }
 }
 
 .tool-header-compact-left {

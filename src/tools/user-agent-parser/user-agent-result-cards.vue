@@ -13,12 +13,9 @@ const { userAgentInfo, sections } = toRefs(props);
 <template>
   <div>
     <n-grid :x-gap="px(12, 'gap')" :y-gap="px(8, 'gap')" cols="1 s:2" responsive="screen">
-      <n-gi v-for="{ heading, icon, content } in sections" :key="heading">
+      <n-gi v-for="{ heading, content } in sections" :key="heading">
         <c-card h-full>
-          <div flex items-center gap-3>
-            <n-icon size="30" :component="icon" :depth="3" />
-            <span text-lg>{{ heading }}</span>
-          </div>
+          <span text-lg>{{ heading }}</span>
 
           <div mt-5 flex gap-2>
             <span v-for="{ label, getValue } in content" :key="label">

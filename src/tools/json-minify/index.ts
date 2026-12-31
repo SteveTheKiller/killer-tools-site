@@ -1,4 +1,3 @@
-import { Braces } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,5 +8,5 @@ export const tool = defineTool({
   keywords: ['json', 'minify', 'format'],
   component: () => import('./json-minify.vue'),
   fullscreen: true,
-  icon: Braces,
+  icon: 'shrink',
 });

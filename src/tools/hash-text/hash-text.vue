@@ -91,9 +91,9 @@ const encodingOptions = computed<{ label: string, value: Encoding }[]>(() => [
         <span class="hash-prompt">&gt;_</span>
         <span class="hash-label">{{ algo }}</span>
         <code class="hash-value">{{ hashText(algo, clearText) }}</code>
-        <span class="hash-copy" :class="{ 'hash-copy-done': copiedAlgo === algo }">
-          <span v-if="copiedAlgo === algo">✓</span>
-          <icon-mdi-content-copy v-else />
+        <span class="hash-copy">
+          <kt-icon v-if="copiedAlgo === algo" name="check" />
+          <kt-icon v-else name="copy" />
         </span>
       </div>
     </div>
@@ -198,20 +198,9 @@ const encodingOptions = computed<{ label: string, value: Encoding }[]>(() => [
   align-items: center;
   justify-content: center;
   width: 24px;
-  font-size: 0.75rem;
-  color: rgba(var(--kt-accent-rgb), 0.4);
-  transition: color 0.12s;
   flex-shrink: 0;
   align-self: start;
-  padding-top: 3px;
-}
-
-.hash-row:hover .hash-copy {
-  color: rgba(var(--kt-accent-rgb), 0.8);
-}
-
-.hash-copy-done {
-  color: var(--kt-accent) !important;
+  margin-block: -3PX;
 }
 
 /* ── Mobile ── */

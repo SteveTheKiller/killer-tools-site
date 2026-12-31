@@ -21,10 +21,7 @@ const { t } = useI18n();
 
     <c-tooltip :tooltip="$t('home.nav.about')" position="bottom">
       <c-button class="keep-circle kt-cut-quad kt-quad-5" circle variant="faced" to="/about" :aria-label="$t('home.nav.aboutLabel')">
-        <svg class="nb-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <path d="M8.1 2.7 L12 2.3 L12.2 5.7 L8 6 Z" />
-          <path d="M6.4 7.9 L12 7.6 L12.1 14.2 L14.2 14.1 L14.3 17.2 L6 17.5 L5.9 14.5 L8.2 14.4 L8.1 10.7 L6.5 10.8 Z" />
-        </svg>
+        <kt-icon name="about" />
       </c-button>
     </c-tooltip>
   </div>

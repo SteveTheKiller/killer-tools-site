@@ -1,4 +1,3 @@
-import { SortDescendingNumbers } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['ulid', 'generator', 'random', 'id', 'alphanumeric', 'identity', 'token', 'string', 'identifier', 'unique'],
   component: () => import('./ulid-generator.vue'),
   fullscreen: true,
-  icon: SortDescendingNumbers,
+  icon: 'sort',
   createdAt: new Date('2023-09-11'),
 });

@@ -58,11 +58,11 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
       <!-- Actions -->
       <div class="ul-actions">
         <button type="button" class="ul-btn kt-cut kt-cut-main" @click="copy()">
-          <icon-mdi-content-copy />
+          <kt-icon name="copy" />
           {{ t('tools.ulid-generator.ui.copy') }}
         </button>
         <button type="button" class="ul-btn kt-cut kt-cut-gray" data-test-id="refresh" @click="refreshUlids()">
-          <icon-mdi-refresh />
+          <kt-icon name="refresh" />
           {{ t('tools.ulid-generator.ui.refresh') }}
         </button>
       </div>

@@ -1,4 +1,3 @@
-import { TextWrap } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['text', 'to', 'unicode'],
   component: () => import('./text-to-unicode.vue'),
   fullscreen: true,
-  icon: TextWrap,
+  icon: 'letters-unicode',
   createdAt: new Date('2024-01-31'),
 });

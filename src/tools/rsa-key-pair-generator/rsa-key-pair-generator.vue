@@ -62,7 +62,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
       </div>
 
       <button class="rsa-btn kt-cut kt-cut-main" @click="refreshCerts()">
-        <icon-mdi-refresh />
+        <kt-icon name="refresh" />
         {{ t('tools.rsa-key-pair-generator.ui.refreshButton') }}
       </button>
     </div>
@@ -74,7 +74,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
         <div class="rsa-panel-header kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.rsa-key-pair-generator.ui.publicKeyTitle') }}</span>
           <button class="rsa-copy-btn kt-cut kt-cut-gray" :title="t('tools.rsa-key-pair-generator.ui.copyPublicKeyTitle')" @click="copyPublic()">
-            <icon-mdi-content-copy />
+            <kt-icon name="copy" />
             {{ t('tools.rsa-key-pair-generator.ui.copy') }}
           </button>
         </div>
@@ -89,7 +89,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
         <div class="rsa-panel-header kt-terminal-bar">
           <span class="kt-terminal-bar-title">{{ t('tools.rsa-key-pair-generator.ui.privateKeyTitle') }}</span>
           <button class="rsa-copy-btn kt-cut kt-cut-gray" :title="t('tools.rsa-key-pair-generator.ui.copyPrivateKeyTitle')" @click="copyPrivate()">
-            <icon-mdi-content-copy />
+            <kt-icon name="copy" />
             {{ t('tools.rsa-key-pair-generator.ui.copy') }}
           </button>
         </div>

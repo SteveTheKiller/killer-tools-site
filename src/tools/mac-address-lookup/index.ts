@@ -1,4 +1,3 @@
-import { Devices } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['mac', 'address', 'lookup', 'vendor', 'parser', 'manufacturer'],
   component: () => import('./mac-address-lookup.vue'),
   fullscreen: true,
-  icon: Devices,
+  icon: 'network-card',
   createdAt: new Date('2023-04-06'),
 });

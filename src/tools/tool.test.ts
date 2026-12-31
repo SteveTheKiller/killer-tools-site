@@ -2,7 +2,7 @@ import { subDays } from 'date-fns';
 import { describe, expect, it } from 'vitest';
 import { defineTool, markedTools } from './tool';
 
-const base = { name: 'A', path: '/a', description: '', keywords: [], component: async () => ({}), icon: {} };
+const base = { name: 'A', path: '/a', description: '', keywords: [], component: async () => ({}), icon: 'bug' as const };
 const daysAgo = (days: number) => subDays(new Date(), days);
 
 describe('defineTool', () => {

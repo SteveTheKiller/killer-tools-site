@@ -129,8 +129,8 @@ async function copyValue(label: string, value: string | undefined) {
           :aria-label="copiedLabel === label ? t('tools.ipv4-range-expander.ui.copied') : t('tools.ipv4-range-expander.ui.copyResult')"
           @click="copyValue(label, getNewValue(result))"
         >
-          <span v-if="copiedLabel === label" class="kt-copy-check">✓</span>
-          <icon-mdi-content-copy v-else />
+          <kt-icon v-if="copiedLabel === label" name="check" />
+          <kt-icon v-else name="copy" />
         </button>
       </div>
     </div>

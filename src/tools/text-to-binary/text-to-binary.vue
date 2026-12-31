@@ -54,9 +54,12 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
           <div class="tb-side-header">
             <span class="tb-sublabel">{{ t('tools.text-to-binary.ui.textLabel') }}</span>
             <button class="tb-copy-btn kt-cut kt-cut-gray" :disabled="!text" @click="copyText()">
-              <span v-if="copiedText">✓ {{ t('tools.text-to-binary.ui.copied') }}</span>
+              <template v-if="copiedText">
+                <kt-icon name="check" />
+                {{ t('tools.text-to-binary.ui.copied') }}
+              </template>
               <template v-else>
-                <icon-mdi-content-copy />
+                <kt-icon name="copy" />
                 {{ t('tools.text-to-binary.ui.copy') }}
               </template>
             </button>
@@ -83,9 +86,12 @@ const { copy: copyBinary, isJustCopied: copiedBinary } = useCopy({ source: binar
           <div class="tb-side-header">
             <span class="tb-sublabel">{{ t('tools.text-to-binary.ui.binaryLabel') }}</span>
             <button class="tb-copy-btn kt-cut kt-cut-gray" :disabled="!binary || !binaryValid" @click="copyBinary()">
-              <span v-if="copiedBinary">✓ {{ t('tools.text-to-binary.ui.copied') }}</span>
+              <template v-if="copiedBinary">
+                <kt-icon name="check" />
+                {{ t('tools.text-to-binary.ui.copied') }}
+              </template>
               <template v-else>
-                <icon-mdi-content-copy />
+                <kt-icon name="copy" />
                 {{ t('tools.text-to-binary.ui.copy') }}
               </template>
             </button>

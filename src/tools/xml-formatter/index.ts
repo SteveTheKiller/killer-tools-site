@@ -1,4 +1,3 @@
-import { Code } from '@vicons/tabler';
 import { translate } from '@/plugins/i18n.plugin';
 import { defineTool } from '../tool';
 
@@ -9,6 +8,6 @@ export const tool = defineTool({
   keywords: ['xml', 'prettify', 'format'],
   component: () => import('./xml-formatter.vue'),
   fullscreen: true,
-  icon: Code,
+  icon: 'code',
   createdAt: new Date('2023-06-17'),
 });

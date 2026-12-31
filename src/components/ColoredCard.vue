@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import type { Component } from 'vue';
+import type { IconName } from '@/icons';
 
-const props = defineProps<{ icon: Component, title: string }>();
+const props = defineProps<{ icon: IconName, title: string }>();
 const { icon, title } = toRefs(props);
 </script>
 
 <template>
   <c-card class="colored-card">
-    <n-icon class="icon" size="40" :component="icon" />
+    <kt-icon :name="icon" large />
     <n-h3 class="title">
       <n-ellipsis>{{ title }}</n-ellipsis>
     </n-h3>
@@ -26,10 +26,6 @@ const { icon, title } = toRefs(props);
   background: linear-gradient(48deg, rgba(37, 99, 108, 1) 0%, rgba(59, 149, 111, 1) 60%, rgba(20, 160, 88, 1) 100%);
   color: #fff;
   border: none;
-
-  .icon {
-    opacity: 0.7;
-  }
 
   .title {
     color: #fff;
