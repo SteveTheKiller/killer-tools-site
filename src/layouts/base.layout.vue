@@ -16,7 +16,9 @@ const themeVars = useThemeVars();
 const styleStore = useStyleStore();
 
 // The site's name is one logo in every theme and accent. Only its "Killer" is dark on Light.
+// It has one line in the low bar, and two beside the large icon in the menu.
 const wmSrc = computed(() => `/brand/killertools-wordmark-${styleStore.isDarkTheme ? 'dark' : 'light'}.png`);
+const stackedSrc = computed(() => wmSrc.value.replace('wordmark-', 'wordmark-stacked-'));
 
 const { t } = useI18n();
 
@@ -45,9 +47,9 @@ const tools = computed<ToolCategory[]>(() => [
           <NIcon size="25" :component="ChevronLeft" />
         </button>
         <RouterLink to="/" class="sider-logo" :aria-label="t('layouts.base.homeLabel')">
-          <!-- The icon, and the name beside it. They come out 40 and 163 pixels wide on desktop screens. -->
-          <img class="wm-bg" v-bind="picture('/app-icon-512.png', 47)" alt="" aria-hidden="true">
-          <img class="wm" v-bind="picture(wmSrc, 192)" alt="KillerTOOLS">
+          <!-- The icon in front of the name's first stroke. They come out 78 and 150 pixels wide on every screen. -->
+          <img class="wm-bg" v-bind="picture('/app-icon-512.png', 92)" width="78" height="78" alt="" aria-hidden="true">
+          <img class="wm" v-bind="picture(stackedSrc, 176)" width="150" height="57" alt="KillerTOOLS">
         </RouterLink>
 
         <CollapsibleToolMenu :tools-by-category="tools" />
@@ -72,7 +74,7 @@ const tools = computed<ToolCategory[]>(() => [
         <!-- Mobile home link while the sidebar logo is hidden. -->
         <RouterLink to="/" class="tb-brand" :aria-label="t('layouts.base.homeLabel')">
           <img class="tb-brand-icon" src="/app-icon-512.png" alt="">
-          <img class="tb-brand-wm" :src="wmSrc" alt="KillerTOOLS">
+          <img class="tb-brand-wm" v-bind="picture(wmSrc, 36, 'h')" alt="KillerTOOLS">
         </RouterLink>
 
         <!-- The first thing to give up width. It is never narrower than its word and shortcut. -->
@@ -363,32 +365,41 @@ html[dir='rtl'] .menu-chevron.collapsed {
   transform: none;
 }
 
-/* The icon beside the name. On phones the start side leaves room for the menu's back arrow. */
+/* The icon beside the name, the same size on every screen. What can be seen of the icon is 73px high, and the name is
+   centered on that, because the picture has clear room at its edges: 2px above, 3px below, 3px left and 4px right.
+   The name starts 14px behind the icon. On phones the start side leaves room for the menu's back arrow. */
 .sider-logo {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: 2px;
-  padding: 10px 5px 8px;
-  padding-inline-start: 46px;
+  /* Icon and then name on right-to-left pages too, like every logo */
+  direction: ltr;
+  height: 87PX;
+  padding: 6PX 5PX 0;
   text-decoration: none;
-  position: relative;
-  overflow: hidden;
 
   .wm-bg {
+    position: relative;
+    z-index: 1;
     flex: none;
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
+    width: 78PX;
+    height: 78PX;
+    margin-inline: -3PX -18PX;
     pointer-events: none;
   }
 
   .wm {
     flex: none;
     display: block;
-    width: 163px;
+    width: 150PX;
     height: auto;
+    margin-top: 10PX;
   }
+}
+
+@media (max-width: 765px) {
+  .sider-logo { padding-left: 46PX; }
+  html[dir='rtl'] .sider-logo { padding-inline: 5PX 46PX; }
 }
 
 .sider-content {
@@ -449,11 +460,8 @@ html[dir='rtl'] .menu-chevron.collapsed {
   }
 }
 
-/* Centered by hand, so that no picture lies between two pixels. The sidebar's logo is as large as on phones. */
+/* Centered by hand, so that no picture lies between two pixels */
 @media (min-width: 766px) {
   .tb-app { height: 30PX; }
-  .sider-logo { padding: 10PX 8PX 8PX; }
-  .sider-logo .wm-bg { width: 40PX; height: 40PX; }
-  .sider-logo .wm { width: 163PX; }
 }
 </style>

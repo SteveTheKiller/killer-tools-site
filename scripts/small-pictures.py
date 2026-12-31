@@ -13,7 +13,7 @@ from PIL import Image
 PUBLIC = Path(__file__).resolve().parent.parent / 'public'
 
 WIDE = {
-    'app-icon-512': (44, 47),
+    'app-icon-512': (44, 92),
     'android-chrome-192x192': (38, 44),
     'brand/killersetup': (28, 38, 44),
     'brand/killersetup-icon': (30, 162),
@@ -23,8 +23,8 @@ WIDE = {
     'brand/killermcp-wordmark-light': (370,),
     'brand/mcp': (21, 44, 162),
     **{f'brand/{app}-icon': (21, 30, 34, 44, 66) for app in ('kp', 'kn', 'ks', 'ksh', 'kd', 'kb', 'kst')},
-    # The site's own name
-    **{f'brand/killertools-wordmark-{look}': (192,) for look in ('dark', 'light')},
+    # The site's own name, in two lines in the menu
+    **{f'brand/killertools-wordmark-stacked-{look}': (176,) for look in ('dark', 'light')},
 }
 HIGH = {
     f'brand/{app}-wordmark-{look}': (24.5, 26, 30, 50)
@@ -38,9 +38,13 @@ HIGH = {
     # In the search
     f'brand/killersetup-wordmark-{look}': (30,)
     for look in ('dark', 'light')
+} | {
+    # In the top bar while the menu is closed
+    f'brand/killertools-wordmark-{look}': (36,)
+    for look in ('dark', 'light')
 }
 # Drawn by hand at these sizes, so they're never made here. A new icon brings its own.
-BY_HAND = {'app-icon-512-37w', 'app-icon-512-40w', 'android-chrome-192x192-32w', 'android-chrome-192x192-37w'}
+BY_HAND = {'app-icon-512-37w','android-chrome-192x192-32w', 'android-chrome-192x192-37w'}
 
 
 def real(size):

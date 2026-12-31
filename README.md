@@ -1,8 +1,8 @@
 <p align="center">
   <a href="https://killertools.net">
     <picture>
-      <source media="(prefers-color-scheme: light)" srcset="./public/brand/killertools-wordmark-light.png">
-      <img src="./public/brand/killertools-wordmark-dark.png" alt="KillerTools" width="640">
+      <source media="(prefers-color-scheme: light)" srcset="./public/brand/killertools-banner-light.png">
+      <img src="./public/brand/killertools-banner.png" alt="KillerTools: Free Browser Tools for IT Techs" height="180">
     </picture>
   </a>
 </p>
