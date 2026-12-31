@@ -46,7 +46,8 @@ test('the menu does not move when the name has loaded', async ({ page }) => {
   // Once without the pictures, and once with them
   const pictures = /\/(?:brand\/killertools-wordmark-stacked|app-icon-512)[^/]*\.png/;
   const first = page.locator('#kt-sider .cat-name').first();
-  await page.route(pictures, route => route.abort());
+  // The development server also has a script for one of them, without which there is no page
+  await page.route(pictures, route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
   await page.goto('/about');
   await first.waitFor();
   const before = (await first.boundingBox())!.y;
