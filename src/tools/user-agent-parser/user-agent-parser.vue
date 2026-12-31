@@ -161,21 +161,10 @@ const sections = computed(() => {
 /* ── Section card grid ── */
 .ua-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* Room for a whole version number in a row */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   gap: 12px;
   align-items: start;
-}
-
-@media (max-width: 935px) {
-  .ua-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 765px) {
-  .ua-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .ua-card {
@@ -185,7 +174,7 @@ const sections = computed(() => {
 /* ── Rows ── */
 .ua-row {
   display: grid;
-  grid-template-columns: auto 1fr 1fr auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   padding: 7px 12px;
@@ -222,7 +211,8 @@ const sections = computed(() => {
 .ua-value {
   color: var(--kt-accent);
   font-size: 0.82rem;
-  word-break: break-all;
+  /* Only a word that is longer than the row breaks */
+  overflow-wrap: anywhere;
   min-width: 0;
 }
 
