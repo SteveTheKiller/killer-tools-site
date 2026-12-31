@@ -442,14 +442,7 @@ onUnmounted(() => {
         <!-- Temperature -->
         <div class="dc-field-label dc-field-label-row">
           <span>{{ t('tools.dev-calculator.ui.temperature') }} <strong class="dc-val">{{ showTemp(tempC) }}</strong></span>
-          <div class="dc-unit-toggle">
-            <button class="dc-unit-btn kt-cut kt-cut-choice" :aria-pressed="tempUnit === 'C'" @click="tempUnit = 'C'">
-              °C
-            </button>
-            <button class="dc-unit-btn kt-cut kt-cut-choice" :aria-pressed="tempUnit === 'F'" @click="tempUnit = 'F'">
-              °F
-            </button>
-          </div>
+          <KtSwitch v-model:value="tempUnit" :options="[{ value: 'C', label: '°C' }, { value: 'F', label: '°F' }]" :aria-label="t('tools.dev-calculator.ui.temperature')" />
         </div>
         <input
           v-model.number="tempDisplay"
@@ -724,17 +717,6 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-}
-
-.dc-unit-toggle {
-  display: flex;
-  gap: 5px;
-}
-
-.dc-unit-btn {
-  padding: 2px 8px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.65rem;
 }
 
 .dc-field-label {

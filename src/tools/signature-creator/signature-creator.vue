@@ -266,16 +266,7 @@ onUnmounted(() => {
                 {{ t('tools.signature-creator.ui.strokeWeightLabel') }}
               </div>
               <div class="sig-pill-row">
-                <button
-                  v-for="w in [1, 2, 3, 5, 8]"
-                  :key="w"
-                  type="button"
-                  class="sig-pill kt-cut kt-cut-choice"
-                  :aria-pressed="strokeWidth === w"
-                  @click="strokeWidth = w"
-                >
-                  {{ w }}px
-                </button>
+                <KtSwitch v-model:value="strokeWidth" :options="[1, 2, 3, 5, 8].map(value => ({ value, label: `${value}px` }))" :aria-label="t('tools.signature-creator.ui.strokeWeightLabel')" />
               </div>
 
               <div class="sig-section-label">

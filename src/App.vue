@@ -1104,7 +1104,7 @@ html:not(.dark) .n-layout.content-col {
 /* No arrow buttons on any scrollbar (family standard) */
 ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--kt-accent) !important; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--kt-accent) !important; }
 @supports not selector(::-webkit-scrollbar) {
   * { scrollbar-width: thin; scrollbar-color: var(--kt-accent) transparent; }
 }
@@ -1115,7 +1115,7 @@ html:not(.dark) .n-layout.content-col {
 .n-scrollbar-rail::-webkit-scrollbar { width: 4px; }
 
 .n-input .n-input__textarea-el::-webkit-scrollbar-thumb,
-.n-scrollbar-rail::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.33); border-radius: 4px; }
+.n-scrollbar-rail::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.33); }
 
 .custom-sidebar-scroll {
   display: block;
@@ -1124,7 +1124,7 @@ html:not(.dark) .n-layout.content-col {
 
 .custom-sidebar-scroll::-webkit-scrollbar { width: 4px; }
 .custom-sidebar-scroll::-webkit-scrollbar-track { background: transparent; }
-.custom-sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.33); border-radius: 4px; }
+.custom-sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(var(--kt-accent-rgb), 0.33); }
 .custom-sidebar-scroll::-webkit-scrollbar-thumb:hover { background: var(--kt-accent); }
 
 /* --- dark mode: increase text contrast --- */

@@ -4,7 +4,7 @@ import { headingRoom, look, pickStroke, strokePath } from './marker-stroke';
 // (kt-cut-paper.css). The stroke is a picture on a layer behind the words, so the words stay where they are without it. It is
 // no mask, because the front page has about ninety of them, and masks would slow its scrolling down.
 
-const CANDIDATES = 'h1, h2, h3, h4, .kt-heading, .kt-tab-name, .tc-title, .cat-name, .tool-title-compact, [class*="-bar-title"], [class*="-terminal-title"]';
+const CANDIDATES = 'h1, h2, h3, h4, .kt-heading, .kt-tab-name, .cat-name, .tool-title-compact, [class*="-bar-title"], [class*="-terminal-title"]';
 
 interface Marked { element: HTMLElement, key: string, drawn: string }
 

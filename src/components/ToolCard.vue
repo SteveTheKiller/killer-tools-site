@@ -123,20 +123,21 @@ html:not(.dark) .tc-wm-light {
   display: block;
 }
 
-/* Card title: heading font in the theme heading color (the accent unless the
-   theme defines --kt-heading), matching ks-acronym and km-title */
+/* Card title: plain, in the strongest text color. A marker stroke on every card would be too much. */
 .tc-title {
   font-size: 1.15rem;
   font-weight: normal;
-  color: var(--kt-heading, var(--kt-accent));
+  color: #fff;
   letter-spacing: 0.5px;
   line-height: 1.25;
   /* A long word such as "encoder/decoder" breaks in a narrow card instead of running out of it */
   min-width: 0;
   overflow-wrap: anywhere;
   font-family: var(--kt-font-card-title);
-  /* The marker stroke reaches this far past the words, and stays clear of the icon and the badge */
-  margin: 0 calc(8em / 13) 0 calc(7em / 13);
+}
+
+html:not(.dark) .tc-title {
+  color: #24231C;
 }
 
 .tc-new {

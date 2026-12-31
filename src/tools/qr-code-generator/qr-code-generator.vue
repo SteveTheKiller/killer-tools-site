@@ -142,16 +142,7 @@ const caption = computed(() => {
                 {{ t('tools.qr-code-generator.ui.sectionEncryption') }}
               </div>
               <div class="qrg-pill-row">
-                <button
-                  v-for="enc in encryptionOptions"
-                  :key="enc.value"
-                  type="button"
-                  class="qrg-pill kt-cut kt-cut-choice"
-                  :aria-pressed="encryption === enc.value"
-                  @click="encryption = enc.value"
-                >
-                  {{ enc.label }}
-                </button>
+                <KtSwitch v-model:value="encryption" :options="encryptionOptions" :aria-label="t('tools.qr-code-generator.ui.sectionEncryption')" />
               </div>
 
               <div class="qrg-section-label">
@@ -284,16 +275,7 @@ const caption = computed(() => {
               {{ t('tools.qr-code-generator.ui.sectionErrorCorrection') }}
             </div>
             <div class="qrg-pill-row">
-              <button
-                v-for="level in errorLevels"
-                :key="level.value"
-                type="button"
-                class="qrg-pill kt-cut kt-cut-choice"
-                :aria-pressed="errorCorrectionLevel === level.value"
-                @click="errorCorrectionLevel = level.value"
-              >
-                {{ level.label }}
-              </button>
+              <KtSwitch v-model:value="errorCorrectionLevel" :options="errorLevels" :aria-label="t('tools.qr-code-generator.ui.sectionErrorCorrection')" />
             </div>
           </div>
         </KtTabs>

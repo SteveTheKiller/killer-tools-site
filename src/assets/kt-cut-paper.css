@@ -2,7 +2,7 @@
    Killer Sans in black on a stroke in the heading color (utils/marker-headings.ts
    draws it). The room around the words is the apps' own: 7px left, 8px right and
    3px above and below at 13px. The sides grow with the letters. */
-:is(.kt-heading, .site-title, .tc-title, .cat-name, .tool-title-compact, .kt-terminal-bar-title, [class*="-terminal-bar-title"], [class*="-terminal-title"]:not([class*="-sub"])),
+:is(.kt-heading, .site-title, .cat-name, .tool-title-compact, .kt-terminal-bar-title, [class*="-terminal-bar-title"], [class*="-terminal-title"]:not([class*="-sub"])),
 html[data-kt-theme='light'] :is(.n-layout h2, .home-all-tools, .home-newest) {
   --marker: 1;
 }
@@ -335,8 +335,10 @@ html[dir='rtl'] .kt-cut::after {
 }
 
 /* ── Corners ─────────────────────────────────────────────────────────────────
-   Panes, panels, dialogs, menus and flyouts are square with the smallest corner. */
-:root { --kt-corner: 2PX; }
+   Panes, panels, dialogs, menus and flyouts are square. */
+:root { --kt-corner: 0PX; }
+/* The color picker has corners of its own and no theme setting for them. Its handles stay round. */
+html[data-kt-theme] :is(.n-color-picker-panel, .n-color-picker-pallete, .n-color-picker-pallete__layer, .n-color-picker-slider, .n-color-picker-slider__image, .n-color-picker-checkboard, .n-color-picker-preview__fill) { border-radius: 0; }
 
 /* The way a slider fills up */
 :root { --kt-forward: to right; }
@@ -407,6 +409,70 @@ html[data-kt-theme] .n-color-picker .n-color-picker-trigger :is(.n-color-picker-
 @media (forced-colors: active) {
   html[data-kt-theme] .kt-field.kt-field.kt-field { border-color: FieldText !important; clip-path: none; }
   html[data-kt-theme] .kt-field.kt-field.kt-field:is(:focus, :focus-within) { border-color: Highlight !important; }
+}
+
+/* ── One of a few words (KtSwitch.vue) ───────────────────────────────────────
+   One long piece with a field's fill and line, and a second piece in the selection's
+   gradient that slides inside it. */
+.kt-switch-room { display: flex; min-width: 0; max-width: 100%; }
+.kt-switch {
+  position: relative;
+  max-width: 100%;
+  background: var(--field-line-1) 0 0 / 100% 100% no-repeat, var(--kt-input);
+  clip-path: var(--field-cut-1);
+}
+.kt-switch-words { display: flex; }
+html[data-kt-theme] .kt-switch .kt-switch-word {
+  /* Where the row is too narrow, long words take a second line, and it stays one row */
+  flex: 0 1 auto;
+  min-width: 44px;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 16px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  font-family: var(--kt-font-ui);
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+}
+html[data-kt-theme='light'] .kt-switch .kt-switch-word { color: rgba(0, 0, 0, 0.7); }
+@media (max-width: 765px) {
+  html[data-kt-theme] .kt-switch .kt-switch-word { min-height: 42px; padding-inline: 8px; }
+}
+@media (hover: hover) {
+  html[data-kt-theme] .kt-switch .kt-switch-word:hover { color: #fff; }
+  html[data-kt-theme='light'] .kt-switch .kt-switch-word:hover { color: #000; }
+}
+.kt-switch-piece {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* The edge of the paper is a line along the piece's foot */
+  background: linear-gradient(to top, transparent 3PX, var(--piece-edge) 3PX, var(--piece-edge) 4PX, transparent 4PX), var(--kt-selection);
+  --piece-edge: color-mix(in srgb, #fff 45%, var(--kt-accent));
+}
+html[data-kt-theme='light'] .kt-switch-piece { --piece-edge: color-mix(in srgb, #000 47%, var(--kt-accent-sel)); }
+html[data-kt-theme] .kt-switch-piece .kt-switch-word { color: var(--kt-selection-text) !important; }
+.kt-switch-moves { transition: clip-path 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .kt-switch-moves { transition: none; }
+}
+/* The keyboard's ring lies inside the word's place and over the piece */
+html[data-kt-theme] .kt-switch .kt-switch-word:focus-visible { position: relative; z-index: 1; outline: 2PX solid var(--kt-accent); outline-offset: -6PX; }
+html[data-kt-theme] .kt-switch .kt-switch-word[aria-pressed='true']:focus-visible { color: var(--kt-selection-text); outline-color: currentcolor; }
+@media (forced-colors: active) {
+  .kt-switch { clip-path: none; border: 1PX solid ButtonText; }
+  .kt-switch-piece { background: Highlight; forced-color-adjust: none; }
+  html[data-kt-theme] .kt-switch-piece .kt-switch-word { color: HighlightText !important; }
 }
 
 /* A box that only shows a result: the field's paper in a square pane, which stays the same under the pointer */
@@ -553,26 +619,37 @@ html .kt-cut-tag.kt-cut-tag.kt-cut-tag:nth-child(2n) { clip-path: polygon(2PX 0,
 /* ── Cards cut from paper ────────────────────────────────────────────────────
    A card is a link (kt-cut-card) with its face (kt-cut-face) inside. The face is
    clipped inside its own box, so cards keep their places and gaps, and the cut is
-   smaller than the padding, so it never reaches the words. Seven shapes go around,
-   which gives neighbors different ones in lists of one to four columns.
+   smaller than the padding, so it never reaches the words. Two sides of a shape go
+   around in sevens and the other two in fives, so a card has another shape than the
+   ones beside and below it in up to 34 columns.
    Each shape is written twice. A browser with corner-shape draws it as part of the
    background, which costs nothing. In a long list, ninety clip paths double the work
    of scrolling, so only the other browsers use them. */
 
 .kt-cut-card {
-  --cut-card: polygon(0 5PX, calc(100% - 3PX) 0, 100% calc(100% - 3PX), 4PX 100%);
-  --cut-corners: 100% 3PX 100% 4PX / 5PX 100% 3PX 100%;
   display: block;
   position: relative;
   text-decoration: none;
   outline: none;
 }
-.kt-cut-card:nth-child(7n + 2) { --cut-card: polygon(4PX 0, 100% 4PX, calc(100% - 5PX) 100%, 0 calc(100% - 2PX)); --cut-corners: 4PX 100% 5PX 100% / 100% 4PX 100% 2PX; }
-.kt-cut-card:nth-child(7n + 3) { --cut-card: polygon(0 2PX, calc(100% - 5PX) 0, 100% calc(100% - 5PX), 2PX 100%); --cut-corners: 100% 5PX 100% 2PX / 2PX 100% 5PX 100%; }
-.kt-cut-card:nth-child(7n + 4) { --cut-card: polygon(2PX 0, 100% 5PX, calc(100% - 3PX) 100%, 0 calc(100% - 4PX)); --cut-corners: 2PX 100% 3PX 100% / 100% 5PX 100% 4PX; }
-.kt-cut-card:nth-child(7n + 5) { --cut-card: polygon(0 4PX, calc(100% - 1PX) 0, 100% calc(100% - 2PX), 6PX 100%); --cut-corners: 100% 1PX 100% 6PX / 4PX 100% 2PX 100%; }
-.kt-cut-card:nth-child(7n + 6) { --cut-card: polygon(5PX 0, 100% 2PX, calc(100% - 1PX) 100%, 0 calc(100% - 5PX)); --cut-corners: 5PX 100% 1PX 100% / 100% 2PX 100% 5PX; }
-.kt-cut-card:nth-child(7n) { --cut-card: polygon(0 1PX, calc(100% - 4PX) 0, 100% calc(100% - 4PX), 3PX 100%); --cut-corners: 100% 4PX 100% 3PX / 1PX 100% 4PX 100%; }
+.kt-cut-card,
+.kt-card:not(.kt-cut-face) {
+  /* The slants of the two sides, and in the shapes below those of the top and the foot */
+  --cut-a: 3PX;
+  --cut-b: 4PX;
+  --cut-card: polygon(0 5PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 3PX), var(--cut-b) 100%);
+  --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 5PX 100% 3PX 100%;
+}
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(5n + 2) { --cut-a: 5PX; --cut-b: 2PX; }
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(5n + 3) { --cut-a: 1PX; --cut-b: 5PX; }
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(5n + 4) { --cut-a: 4PX; --cut-b: 1PX; }
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(5n) { --cut-a: 2PX; --cut-b: 3PX; }
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 2) { --cut-card: polygon(var(--cut-b) 0, 100% 4PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 2PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 4PX 100% 2PX; }
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 3) { --cut-card: polygon(0 2PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 5PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 2PX 100% 5PX 100%; }
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 4) { --cut-card: polygon(var(--cut-b) 0, 100% 5PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 4PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 5PX 100% 4PX; }
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 5) { --cut-card: polygon(0 4PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 2PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 4PX 100% 2PX 100%; }
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n + 6) { --cut-card: polygon(var(--cut-b) 0, 100% 2PX, calc(100% - var(--cut-a)) 100%, 0 calc(100% - 5PX)); --cut-corners: var(--cut-b) 100% var(--cut-a) 100% / 100% 2PX 100% 5PX; }
+:is(.kt-cut-card, .kt-card:not(.kt-cut-face)):nth-child(7n) { --cut-card: polygon(0 1PX, calc(100% - var(--cut-a)) 0, 100% calc(100% - 4PX), var(--cut-b) 100%); --cut-corners: 100% var(--cut-a) 100% var(--cut-b) / 1PX 100% 4PX 100%; }
 
 /* The edge below the face needs a layer of its own, which a card has only while the edge is there */
 .kt-cut-card:is(:hover, :focus-visible) { z-index: 0; }

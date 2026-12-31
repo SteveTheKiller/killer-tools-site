@@ -31,13 +31,14 @@ function elementsOf(file: string) {
 
 // The sizes that a dot, a ring or the handle of a slider needs to be round, and the one corner of the site
 const CORNERS = /^(?:0(?:px)?|50%|inherit|(?:0 )*var\(--kt-corner\)(?: 0| var\(--kt-corner\))*)(?: !important)?$/;
-// The site's scrollbar and the drops that run down the page stay round, and the cards on the front page set their own cut
-const ROUND = /scrollbar|\.kt-drip|\.kt-cut-card/;
+// The drops that run down the page stay round, and the cards on the front page set their own cut
+const ROUND = /\.kt-drip|\.kt-cut-card/;
 // The browser draws these itself, and a hidden one opens the file picker
 const NO_FIELDS = /range|checkbox|radio|color|file|hidden/;
 
 describe('the cut paper look in every file', () => {
-  it('has square panes with the one smallest corner', () => {
+  it('has square corners, which are the one variable at zero', () => {
+    expect(sourceOf('src/assets/kt-cut-paper.css')).toContain('--kt-corner: 0PX;');
     const round = files.flatMap((file) => {
       const source = sourceOf(file);
       const ruleOf = (at: number) => source.slice(0, source.lastIndexOf('{', at)).split(/[;{}]/).pop()!;

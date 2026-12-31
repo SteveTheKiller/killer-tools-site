@@ -239,16 +239,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
         {{ t('tools.email-record-generator.ui.dkimAlignment') }}
       </div>
       <div class="erg-pill-row">
-        <button
-          v-for="opt in dmarcAlignmentOptions"
-          :key="opt.value"
-          type="button"
-          class="erg-pill kt-cut kt-cut-choice"
-          :aria-pressed="dmarcAdkim === opt.value"
-          @click="dmarcAdkim = opt.value"
-        >
-          {{ opt.label }}
-        </button>
+        <KtSwitch v-model:value="dmarcAdkim" :options="dmarcAlignmentOptions" :aria-label="t('tools.email-record-generator.ui.dkimAlignment')" />
       </div>
 
       <!-- SPF alignment -->
@@ -256,16 +247,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
         {{ t('tools.email-record-generator.ui.spfAlignment') }}
       </div>
       <div class="erg-pill-row erg-pill-row-last">
-        <button
-          v-for="opt in dmarcAlignmentOptions"
-          :key="opt.value"
-          type="button"
-          class="erg-pill kt-cut kt-cut-choice"
-          :aria-pressed="dmarcAspf === opt.value"
-          @click="dmarcAspf = opt.value"
-        >
-          {{ opt.label }}
-        </button>
+        <KtSwitch v-model:value="dmarcAspf" :options="dmarcAlignmentOptions" :aria-label="t('tools.email-record-generator.ui.spfAlignment')" />
       </div>
     </div>
   </KtTabs>

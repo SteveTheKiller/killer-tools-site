@@ -56,18 +56,7 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
       <!-- Version selector -->
       <div class="uu-field">
         <span class="uu-sublabel">{{ t('tools.uuid-generator.ui.version') }}</span>
-        <div class="uu-toggle-group">
-          <button
-            v-for="v in versions"
-            :key="v"
-            type="button"
-            class="uu-toggle kt-cut kt-cut-choice"
-            :aria-pressed="version === v"
-            @click="version = v"
-          >
-            {{ v }}
-          </button>
-        </div>
+        <KtSwitch v-model:value="version" :options="versions.map(value => ({ value, label: value }))" :aria-label="t('tools.uuid-generator.ui.version')" />
       </div>
 
       <!-- Quantity -->
@@ -88,18 +77,7 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
       <template v-if="isV35">
         <div class="uu-field">
           <span class="uu-sublabel">{{ t('tools.uuid-generator.ui.namespacePreset') }}</span>
-          <div class="uu-toggle-group">
-            <button
-              v-for="p in namespacePresets"
-              :key="p.label"
-              type="button"
-              class="uu-toggle kt-cut kt-cut-choice"
-              :aria-pressed="v35Namespace === p.value"
-              @click="v35Namespace = p.value"
-            >
-              {{ p.label }}
-            </button>
-          </div>
+          <KtSwitch v-model:value="v35Namespace" :options="namespacePresets" :aria-label="t('tools.uuid-generator.ui.namespacePreset')" />
         </div>
 
         <div class="uu-field">
@@ -181,18 +159,6 @@ const { copy } = useCopy({ source: uuids, text: t('tools.uuid-generator.ui.copie
 }
 
 /* ── Toggle pills ── */
-.uu-toggle-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.uu-toggle {
-  padding: 5px 15px;
-  font-size: 0.72rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
 /* ── Stepper ── */
 .uu-stepper {
   display: inline-flex;

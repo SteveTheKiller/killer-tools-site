@@ -114,9 +114,19 @@ export function accentVars(t: AccentTriple | null): Record<string, string | unde
 }
 
 // What a selected row looks like, KillerUI's SelectionBg and SelectionFg: the color at the top, the one at the
-// bottom, and the words on it. A flat fill has the same color twice.
+// bottom, and the words on it.
 type SelectionLook = [top: string, bottom: string, text: string];
-const ACCENT_SELECTION: Record<Exclude<KtAccentFamily, 'light'>, Record<KtAccentKey, SelectionLook>> = {
+const ACCENT_SELECTION: Record<KtAccentFamily, Record<KtAccentKey, SelectionLook>> = {
+  light: {
+    red: ['#ff6f61', '#e06255', LIGHT_THIN],
+    orange: ['#ff9f33', '#db892c', LIGHT_THIN],
+    yellow: ['#ffe81a', '#ffd000', LIGHT_THIN],
+    green: ['#6be45c', '#5cc44f', LIGHT_THIN],
+    teal: ['#38dccb', '#30bdaf', LIGHT_THIN],
+    blue: ['#5cc4ff', '#4fa9db', LIGHT_THIN],
+    purple: ['#bb80ff', '#a571e0', LIGHT_THIN],
+    magenta: ['#ff7ad0', '#db69b3', LIGHT_THIN],
+  },
   dark: {
     red: ['#753838', '#4e1010', '#ffffff'],
     orange: ['#fead44', '#d8861b', '#1e1f22'],
@@ -138,14 +148,14 @@ const ACCENT_SELECTION: Record<Exclude<KtAccentFamily, 'light'>, Record<KtAccent
     magenta: ['#ff48ce', '#f31fb1', '#17171b'],
   },
   trashpolka: {
-    red: ['#d7263d', '#d7263d', '#ffffff'],
-    orange: ['#ee7b22', '#ee7b22', '#111111'],
-    yellow: ['#eed500', '#eed500', '#111111'],
-    green: ['#7a9a3a', '#7a9a3a', '#111111'],
-    teal: ['#1e9a96', '#1e9a96', '#111111'],
-    blue: ['#3a6fd0', '#3a6fd0', '#ffffff'],
-    purple: ['#8a4cc2', '#8a4cc2', '#ffffff'],
-    magenta: ['#e4588e', '#e4588e', '#111111'],
+    red: ['#d7263d', '#b92134', '#ffffff'],
+    orange: ['#ee7b22', '#cd6a1d', '#111111'],
+    yellow: ['#eed500', '#f5c800', '#111111'],
+    green: ['#7a9a3a', '#6a8632', '#111111'],
+    teal: ['#1e9a96', '#1b8b87', '#111111'],
+    blue: ['#3a6fd0', '#325fb3', '#ffffff'],
+    purple: ['#8a4cc2', '#7741a7', '#ffffff'],
+    magenta: ['#e4588e', '#cd4f80', '#111111'],
   },
 };
 const THEME_SELECTION: Record<Exclude<KtThemeKey, KtAccentFamily>, SelectionLook> = {
@@ -157,7 +167,7 @@ const THEME_SELECTION: Record<Exclude<KtThemeKey, KtAccentFamily>, SelectionLook
   malaise: ['#ffb199', '#d6957f', '#17171b'],
   sepulchre: ['#487074', '#204a4d', '#ffffff'],
   delirium: ['#ea991e', '#c67300', '#1e1f22'],
-  mourning: ['#ffb199', '#ffb199', '#1e1f22'],
+  mourning: ['#ffb199', '#db9884', '#1e1f22'],
 };
 
 function selectionLook(theme: KtThemeKey, accent?: KtAccentKey | ''): SelectionLook {
@@ -165,9 +175,7 @@ function selectionLook(theme: KtThemeKey, accent?: KtAccentKey | ''): SelectionL
   if (!family) {
     return THEME_SELECTION[theme as keyof typeof THEME_SELECTION];
   }
-  const name = accent || THEME_DEFAULT_ACCENT[theme]!;
-  // Light's rows are flat ink
-  return family === 'light' ? [ktAccents.light[name], ktAccents.light[name], LIGHT_THIN] : ACCENT_SELECTION[family][name];
+  return ACCENT_SELECTION[family][accent || THEME_DEFAULT_ACCENT[theme]!];
 }
 
 function luminance(hex: string) {
@@ -189,7 +197,7 @@ export function selectionVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Rec
   const [top, bottom, text] = look;
   const darkWords = hexToRgb(text)[0] < 128;
   return {
-    '--kt-selection': top === bottom ? top : `linear-gradient(${top}, ${bottom})`,
+    '--kt-selection': `linear-gradient(${top}, ${bottom})`,
     '--kt-selection-hover': selectionTint(theme, look, darkWords),
     '--kt-selection-text': text,
     '--kt-selection-shadow': darkWords ? 'none' : '0 1px 2px rgba(0, 0, 0, 0.5)',
@@ -258,7 +266,7 @@ interface DarkPalette {
 }
 
 // The site's one corner (--kt-corner in kt-cut-paper.css), for what Naive UI draws
-const CORNERS = { borderRadius: '2px', borderRadiusSmall: '2px' };
+const CORNERS = { borderRadius: '0', borderRadiusSmall: '0' };
 
 // The selected row of the side menu. Its fill can be a gradient, which Naive UI can't draw, so App.vue does.
 const SELECTED_ITEM = {
@@ -564,22 +572,18 @@ export const ktThemes: KtThemeDef[] = [
 
 export const ktThemeByKey = Object.fromEntries(ktThemes.map(t => [t.key, t])) as Record<KtThemeKey, KtThemeDef>;
 
-// The page's main buttons: the accent, a little deeper at the bottom like the apps' buttons (Light's inks are flat), and
-// what lies over it under the pointer and when it is pressed. Trash Polka's are see-through and take only the selection.
+// The page's main buttons have the selection's gradient, as in the apps, and this is what lies over it under the pointer
+// and when it is pressed. Trash Polka's are see-through and get the gradient under the pointer.
 export function mainButtonVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Record<string, string> {
-  const triple = accentTriple(theme, accent);
-  const top = triple ? (theme === 'light' ? triple.sel : triple.base) : ktThemeByKey[theme].swatchAccent;
-  const reads = (words: string, ...fills: string[]) => fills.every(fill => contrast(words, fill) >= 4.6);
-  const words = theme === 'light' ? LIGHT_THIN : ['#111111', '#ffffff', '#000000'].find(words => reads(words, top)) ?? '#000000';
-  const depth = theme === 'light' ? 0 : [0.16, 0.12, 0.08, 0.04].find(depth => reads(words, shade(top, -depth))) ?? 0;
-  const fills = [top, shade(top, -depth)];
-  // An ink never gets darker. Yellow is so light already that only its color can go paler.
+  const [top, bottom, words] = selectionLook(theme, accent);
+  const fills = [top, bottom];
+  // Yellow is so light already that only its color can go paler
   const inks = theme === 'light';
   return {
-    '--kt-main': depth ? `linear-gradient(${fills.join(', ')})` : top,
+    '--kt-main': `linear-gradient(${top}, ${bottom})`,
     '--kt-main-text': words,
-    '--kt-main-hover': inks ? '#ffffff94' : veil(fills, words, 14, words === '#ffffff' ? ['#000000'] : ['#ffffff', '#000000']),
-    '--kt-main-pressed': inks ? '#ffffff38' : veil(fills, words, 6, ['#000000', ...(words === '#ffffff' ? [] : ['#ffffff' as const])]),
+    '--kt-main-hover': inks ? '#ffffff94' : veil(fills, words, 14, ['#ffffff', '#000000']),
+    '--kt-main-pressed': inks ? '#ffffff38' : veil(fills, words, 6, ['#000000', '#ffffff']),
   };
 }
 

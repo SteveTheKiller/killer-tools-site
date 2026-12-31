@@ -32,14 +32,11 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
       <div class="b6-body">
         <div class="b6-pill-row">
           <span class="b6-label">{{ t('tools.base64-string-converter.ui.encodingLabel') }}</span>
-          <div class="b6-pills">
-            <button type="button" class="b6-pill kt-cut kt-cut-choice" :aria-pressed="!encodeUrlSafe" @click="encodeUrlSafe = false">
-              {{ t('tools.base64-string-converter.ui.standard') }}
-            </button>
-            <button type="button" class="b6-pill kt-cut kt-cut-choice" :aria-pressed="!!encodeUrlSafe" @click="encodeUrlSafe = true">
-              {{ t('tools.base64-string-converter.ui.urlSafe') }}
-            </button>
-          </div>
+          <KtSwitch
+            v-model:value="encodeUrlSafe"
+            :options="[{ value: false, label: t('tools.base64-string-converter.ui.standard') }, { value: true, label: t('tools.base64-string-converter.ui.urlSafe') }]"
+            :aria-label="t('tools.base64-string-converter.ui.encodingLabel')"
+          />
         </div>
 
         <div class="b6-field">
@@ -83,14 +80,11 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
       <div class="b6-body">
         <div class="b6-pill-row">
           <span class="b6-label">{{ t('tools.base64-string-converter.ui.encodingLabel') }}</span>
-          <div class="b6-pills">
-            <button type="button" class="b6-pill kt-cut kt-cut-choice" :aria-pressed="!decodeUrlSafe" @click="decodeUrlSafe = false">
-              {{ t('tools.base64-string-converter.ui.standard') }}
-            </button>
-            <button type="button" class="b6-pill kt-cut kt-cut-choice" :aria-pressed="!!decodeUrlSafe" @click="decodeUrlSafe = true">
-              {{ t('tools.base64-string-converter.ui.urlSafe') }}
-            </button>
-          </div>
+          <KtSwitch
+            v-model:value="decodeUrlSafe"
+            :options="[{ value: false, label: t('tools.base64-string-converter.ui.standard') }, { value: true, label: t('tools.base64-string-converter.ui.urlSafe') }]"
+            :aria-label="t('tools.base64-string-converter.ui.encodingLabel')"
+          />
         </div>
 
         <div class="b6-field">
@@ -183,17 +177,6 @@ const { copy: copyText, isJustCopied: copiedDecode } = useCopy({ source: textOut
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.b6-pills {
-  display: flex;
-  gap: 6px;
-}
-
-.b6-pill {
-  padding: 5px 14px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.75rem;
 }
 
 .b6-textarea {

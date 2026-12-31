@@ -44,14 +44,7 @@ function copyOutput() {
   <div style="flex: 1 1 900px; max-width: 1400px; margin-top: 0;">
     <div mb-4 flex items-center gap-3>
       <span class="text-sm op-60">{{ t('tools.json-converter.ui.convertTo') }}</span>
-      <div class="kt-pill-row">
-        <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="outputFormat === 'yaml'" @click="outputFormat = 'yaml'">
-          YAML
-        </button>
-        <button type="button" class="kt-pill kt-cut kt-cut-choice" :aria-pressed="outputFormat === 'toml'" @click="outputFormat = 'toml'">
-          TOML
-        </button>
-      </div>
+      <KtSwitch v-model:value="outputFormat" :options="[{ value: 'yaml', label: 'YAML' }, { value: 'toml', label: 'TOML' }]" :aria-label="t('tools.json-converter.ui.convertTo')" />
     </div>
 
     <div class="grid grid-cols-1 gap-12px xl:grid-cols-2">

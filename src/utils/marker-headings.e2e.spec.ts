@@ -74,7 +74,7 @@ for (const theme of ['black', 'dark', 'light', 'blood', 'greed', 'cyanotic', 'ec
   test(`the words on the strokes can be read, ${theme}`, async ({ page }) => {
     await page.addInitScript(theme => localStorage.setItem('kt-theme', theme), theme);
     await open(page, '/');
-    const [words, ink] = await page.locator('.tc-title').first().evaluate((title) => {
+    const [words, ink] = await page.locator('.cat-name').first().evaluate((title) => {
       const probe = document.body.appendChild(document.createElement('i'));
       probe.style.color = getComputedStyle(title).getPropertyValue('--marker-ink');
       const light = (color: string) => {
@@ -91,7 +91,7 @@ test('a stroke follows the theme and goes where the theme has none', async ({ pa
   await page.addInitScript(() => localStorage.setItem('kt-theme', 'light'));
   await open(page, '/');
   const newest = page.locator('.home-newest');
-  const title = page.locator('.tc-title').first();
+  const title = page.locator('.cat-name').first();
   const stroke = () => title.evaluate(element => element.style.getPropertyValue('--marker-stroke'));
   await expect(newest).toHaveAttribute('data-marker', '');
   const light = await stroke();

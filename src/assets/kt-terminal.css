@@ -327,7 +327,6 @@ html:not(.dark) [class*="-terminal-title"][class]:not([class*="-sub"]) {
 /* Light family: card and terminal titles keep the accent. The bar rule above
    paints everything in a terminal bar near-black with !important, so these
    need the extra class to win. */
-html:not(.dark) [class*="-terminal-bar"] .tc-title,
 html:not(.dark) [class*="-terminal-bar"] .ks-acronym,
 html:not(.dark) [class*="-terminal-bar"] .km-title,
 html:not(.dark) .kt-terminal-bar-title[class],

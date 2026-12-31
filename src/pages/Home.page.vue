@@ -59,10 +59,10 @@ function onUpdateFavoriteTools() {
 // ── Sort ──────────────────────────────────────────────────────────────────
 type SortMode = 'popular' | 'az' | 'za';
 const sortMode = ref<SortMode>('popular');
-const sortOrders = computed<{ mode: SortMode, name: string }[]>(() => [
-  { mode: 'popular', name: t('pages.home.sortPopular') },
-  { mode: 'az', name: t('pages.home.sortAZ') },
-  { mode: 'za', name: t('pages.home.sortZA') },
+const sortOrders = computed<{ value: SortMode, label: string }[]>(() => [
+  { value: 'popular', label: t('pages.home.sortPopular') },
+  { value: 'az', label: t('pages.home.sortAZ') },
+  { value: 'za', label: t('pages.home.sortZA') },
 ]);
 
 const popularityMap = popularity as Record<string, number>;
@@ -104,7 +104,7 @@ const sortedTools = computed(() => {
           <span>{{ t('tools.setup.description') }}</span>
         </div>
       </RouterLink>
-      <div class="grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="home-cards grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2">
         <ColoredCard v-if="config.showBanner" :title="$t('home.follow.title')" :icon="IconHeart">
           {{ $t('home.follow.p1') }}
           <a
@@ -128,7 +128,7 @@ const sortedTools = computed(() => {
           </h3>
           <Draggable
             :list="favoriteTools"
-            class="grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4"
+            class="home-cards grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2"
             ghost-class="ghost-favorites-draggable"
             item-key="name"
             @end="onUpdateFavoriteTools"
@@ -144,7 +144,7 @@ const sortedTools = computed(() => {
         <h3 class="home-newest">
           {{ t('home.categories.newestTools') }}
         </h3>
-        <div class="grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="home-cards grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2">
           <ToolCard v-for="tool in toolStore.newTools" :key="tool.name" :tool="tool" />
         </div>
       </div>
@@ -158,20 +158,9 @@ const sortedTools = computed(() => {
         <h3 id="home-all-tools" class="home-all-tools" style="margin: 0;">
           {{ $t('home.categories.allTools') }}
         </h3>
-        <div class="home-sort" role="group" aria-labelledby="home-all-tools">
-          <button
-            v-for="order in sortOrders"
-            :key="order.mode"
-            class="kt-cut kt-cut-choice"
-            type="button"
-            :aria-pressed="sortMode === order.mode"
-            @click="sortMode = order.mode"
-          >
-            {{ order.name }}
-          </button>
-        </div>
+        <KtSwitch v-model:value="sortMode" class="home-sort" :options="sortOrders" aria-labelledby="home-all-tools" />
       </div>
-      <div class="grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="home-cards grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2">
         <ToolCard v-for="tool in sortedTools" :key="tool.name" :tool="tool" />
       </div>
     </div>
@@ -304,31 +293,18 @@ html:not(.dark) .home-all-tools {
   }
 }
 
-/* Three separate pieces of paper (kt-cut-paper.css). They wrap where a long language has no room for them. */
-.home-sort {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-
-  button {
-    min-width: 58px;
-    min-height: 34px;
-    padding: 4px 16px;
-    font-family: var(--kt-font-ui);
-    font-size: 15px;
-    white-space: nowrap;
-    cursor: pointer;
+/* From four cards in a row on, there are as many as have room. 290px keeps a description at three short lines, and with
+   less than that for each of five it stays at four. The empty places of a short list keep their width. */
+@media (min-width: 1088px) {
+  .home-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(290PX, 24%), 1fr));
   }
 }
 
-/* On phones the pieces are as large as a finger needs, and KillerSetup's text has several lines */
+/* On phones KillerSetup's text has several lines */
 @media (max-width: 765px) {
   .home-setup {
     padding-block: 9px;
-  }
-
-  .home-sort button {
-    min-height: 42px;
   }
 }
 </style>

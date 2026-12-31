@@ -52,13 +52,6 @@ describe('a main button', () => {
       expect(apart(hover[i], pressed[i]), `${hover[i]} to ${pressed[i]}`).toBeGreaterThanOrEqual(5.5);
     });
   });
-
-  it('never makes one of Light\'s inks darker', () => {
-    for (const accent of Object.keys(ktAccents.light) as 'red'[]) {
-      const button = mainButtonVars('light', accent);
-      expect([button['--kt-main-hover'], button['--kt-main-pressed']].every(tint => tint.startsWith('#ffffff'))).toBe(true);
-    }
-  });
 });
 
 describe('a selected row', () => {
@@ -88,9 +81,18 @@ describe('a selected row', () => {
     expect(seen).toContain(true);
   });
 
-  it('gets lighter at the top in Dark, and is one flat color in Trash Polka', () => {
+  it.each(looks)('is a gradient in %s %s, and the main button has the same one', (theme, accent) => {
+    const row = selectionVars(theme, accent);
+    const button = mainButtonVars(theme as 'dark', accent);
+    expect(new Set(row['--kt-selection'].match(/#[0-9a-f]{6}/gi)).size).toBe(2);
+    expect([button['--kt-main'], button['--kt-main-text']]).toEqual([row['--kt-selection'], row['--kt-selection-text']]);
+  });
+
+  it('has the values of the apps', () => {
     expect(selectionVars('dark', 'blue')['--kt-selection']).toBe('linear-gradient(#385575, #102d4e)');
-    expect(selectionVars('trashpolka', 'red')['--kt-selection']).toBe('#d7263d');
+    expect(selectionVars('trashpolka', 'red')['--kt-selection']).toBe('linear-gradient(#d7263d, #b92134)');
+    expect(selectionVars('light', 'red')['--kt-selection']).toBe('linear-gradient(#ff6f61, #e06255)');
+    expect(selectionVars('mourning')['--kt-selection']).toBe('linear-gradient(#ffb199, #db9884)');
   });
 
   it('has the theme\'s own accent when none is picked', () => {

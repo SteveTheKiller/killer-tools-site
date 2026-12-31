@@ -68,7 +68,7 @@ for (const theme of ['dark', 'light']) {
           }
           for (const box of document.querySelectorAll<HTMLElement>('.n-layout.content :not(svg *)')) {
             const corner = getComputedStyle(box).borderTopLeftRadius;
-            if (box.offsetWidth && !corner.includes('%') && Number.parseFloat(corner) > 2 && !box.matches('[class*="n-color-picker"], [class*="n-scrollbar"]')) {
+            if (box.offsetWidth && !corner.includes('%') && Number.parseFloat(corner) > 0 && !box.matches('[class*="n-color-picker-handle"]')) {
               found.push(`${path} .${box.className.toString().split(' ')[0]}: corner of ${corner}`);
             }
           }

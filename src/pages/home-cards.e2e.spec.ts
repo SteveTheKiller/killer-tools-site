@@ -1,6 +1,33 @@
 import { expect, test } from '@playwright/test';
 
+test('there are as many cards in a row as have room, and never fewer than four on a desktop', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.home-cards .tc-card').first().waitFor();
+  const rows = () => page.evaluate(() => [...document.querySelectorAll('.home-cards')].filter(list => list.children.length).map((list) => {
+    const cards = [...list.children].map(card => card.getBoundingClientRect());
+    // The places of a row, which a short list doesn't fill
+    return { places: getComputedStyle(list).gridTemplateColumns.split(' ').length, width: cards[0].width, tallest: Math.max(...cards.map(card => card.height)) };
+  }));
+  for (const [width, least, most] of [[1088, 4, 4], [1280, 4, 4], [1440, 4, 4], [1920, 5, 6], [2560, 7, 8], [3440, 9, 11], [3840, 11, 13]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(150);
+    const lists = await rows();
+    expect(lists.length, `${width}`).toBeGreaterThanOrEqual(1);
+    expect(new Set(lists.map(list => list.places)).size, `${width}: every list has the same places`).toBe(1);
+    expect(lists[0].places, `${width}`).toBeGreaterThanOrEqual(least);
+    expect(lists[0].places, `${width}`).toBeLessThanOrEqual(most);
+    if (lists[0].places > 4) {
+      expect(lists[0].width, `${width}`).toBeGreaterThanOrEqual(290);
+    }
+    expect(Math.max(...lists.map(list => list.tallest)), `${width}`).toBeLessThanOrEqual(150);
+  }
+});
+
 for (const { width, lang } of [
+  { width: 3840, lang: 'en' },
+  { width: 3440, lang: 'de' },
+  { width: 2560, lang: 'ar' },
+  { width: 1920, lang: 'en' },
   { width: 1280, lang: 'en' },
   { width: 1280, lang: 'de' },
   { width: 1280, lang: 'ar' },
@@ -77,8 +104,7 @@ for (const theme of ['black', 'dark', 'light', 'blood', 'greed', 'cyanotic', 'ec
       };
       const lightness = (y: number) => y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y;
       const paper = getComputedStyle(element).backgroundColor;
-      // The title is on its marker stroke, which has its own test (marker-headings.e2e.spec.ts)
-      const contrast = Math.min(...[...element.querySelectorAll('.tc-desc')].map((words) => {
+      const contrast = Math.min(...[...element.querySelectorAll('.tc-title, .tc-desc')].map((words) => {
         const [a, b] = [luminance(paper), luminance(paper, getComputedStyle(words).color)].sort((x, y) => y - x);
         return (a + 0.05) / (b + 0.05);
       }));

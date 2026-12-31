@@ -228,16 +228,7 @@ function selectBulkCount(n: number) {
               {{ t('tools.password-generator.ui.section.mode') }}
             </div>
             <div class="pg-pill-row">
-              <button
-                v-for="m in modeOptions"
-                :key="m.value"
-                type="button"
-                class="pg-pill kt-cut kt-cut-choice"
-                :aria-pressed="opts.mode === m.value"
-                @click="opts.mode = m.value"
-              >
-                {{ m.label }}
-              </button>
+              <KtSwitch v-model:value="opts.mode" :options="modeOptions" :aria-label="t('tools.password-generator.ui.section.mode')" />
             </div>
 
             <!-- Format (only in format mode) -->
@@ -246,16 +237,7 @@ function selectBulkCount(n: number) {
                 {{ t('tools.password-generator.ui.section.format') }}
               </div>
               <div class="pg-pill-row">
-                <button
-                  v-for="f in formatOptions"
-                  :key="f.value"
-                  type="button"
-                  class="pg-pill kt-cut kt-cut-choice"
-                  :aria-pressed="opts.format === f.value"
-                  @click="opts.format = f.value"
-                >
-                  {{ f.label }}
-                </button>
+                <KtSwitch v-model:value="opts.format" :options="formatOptions" :aria-label="t('tools.password-generator.ui.section.format')" />
               </div>
             </template>
 

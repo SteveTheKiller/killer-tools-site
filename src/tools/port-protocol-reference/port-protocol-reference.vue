@@ -67,18 +67,10 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
         raw-text
         style="flex: 1; min-width: 200px;"
       />
-      <div class="ppr-proto-filter">
-        <button
-          v-for="proto in ['', 'TCP', 'UDP', 'TCP/UDP']"
-          :key="proto"
-          type="button"
-          class="ppr-seg-btn kt-cut kt-cut-choice"
-          :aria-pressed="filterProtocol === proto"
-          @click="filterProtocol = proto"
-        >
-          {{ proto || t('tools.portProtocolReference.ui.allProtocols') }}
-        </button>
-      </div>
+      <KtSwitch
+        v-model:value="filterProtocol"
+        :options="['', 'TCP', 'UDP', 'TCP/UDP'].map(value => ({ value, label: value || t('tools.portProtocolReference.ui.allProtocols') }))"
+      />
       <button
         type="button"
         class="kt-pill kt-cut kt-cut-choice"
@@ -136,22 +128,6 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
 
 <style scoped>
 .kt-terminal-bar { background: var(--kt-term-bar-bg) !important; }
-
-.ppr-proto-filter {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 6px;
-}
-
-.ppr-seg-btn {
-  padding: 0 12px;
-  height: 34px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
 
 .ppr-grid {
   columns: 240px auto;

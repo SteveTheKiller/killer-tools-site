@@ -39,24 +39,11 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 
         <div class="ul-field">
           <span class="ul-sublabel">{{ t('tools.ulid-generator.ui.format') }}</span>
-          <div class="ul-toggle-group">
-            <button
-              type="button"
-              class="ul-toggle kt-cut kt-cut-choice"
-              :aria-pressed="format === 'raw'"
-              @click="format = 'raw'"
-            >
-              {{ t('tools.ulid-generator.ui.formatRaw') }}
-            </button>
-            <button
-              type="button"
-              class="ul-toggle kt-cut kt-cut-choice"
-              :aria-pressed="format === 'json'"
-              @click="format = 'json'"
-            >
-              {{ t('tools.ulid-generator.ui.formatJson') }}
-            </button>
-          </div>
+          <KtSwitch
+            v-model:value="format"
+            :options="[{ value: 'raw', label: t('tools.ulid-generator.ui.formatRaw') }, { value: 'json', label: t('tools.ulid-generator.ui.formatJson') }]"
+            :aria-label="t('tools.ulid-generator.ui.format')"
+          />
         </div>
       </div>
 
@@ -146,17 +133,6 @@ const { copy } = useCopy({ source: ulids, text: t('tools.ulid-generator.ui.copie
 }
 
 /* ── Toggle pills ── */
-.ul-toggle-group {
-  display: flex;
-  gap: 6px;
-}
-
-.ul-toggle {
-  padding: 5px 15px;
-  font-size: 0.72rem;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-}
-
 /* ── Output ── */
 .ul-output-wrap {
   display: flex;
