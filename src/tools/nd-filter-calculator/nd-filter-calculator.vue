@@ -487,10 +487,6 @@ async function copy(val: string) {
   grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
   gap: 6px;
 }
-/* 68px, which is 85%, would just let another one into each row */
-@media (min-width: 766px) {
-  .nd-filter-grid { grid-template-columns: repeat(auto-fill, minmax(69PX, 1fr)); }
-}
 
 .nd-filter-btn {
   padding: 9px 7px;

@@ -230,6 +230,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
 
 .tool-desc-compact {
   font-size: 0.75rem;
+  line-height: 1.75;
   opacity: 1;
   color: rgba(255, 255, 255, 0.82);
 }

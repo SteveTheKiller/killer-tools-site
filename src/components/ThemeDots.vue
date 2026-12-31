@@ -275,7 +275,7 @@ function startDrag(e: PointerEvent) {
 
 /* Seven in a row, so no piece has the shape of the one above it */
 .tgrp {
-  --place: 30PX;
+  --place: 32PX;
   display: none;
 }
 
@@ -302,8 +302,8 @@ function startDrag(e: PointerEvent) {
   height: var(--place);
 
   .kt-quad {
-    width: 24PX;
-    height: 23PX;
+    width: 25PX;
+    height: 24PX;
   }
 }
 
@@ -344,6 +344,11 @@ html:not(.dark) .tgrp-sep {
     --place: 40PX;
   }
 
+  .swatch .kt-quad {
+    width: 24PX;
+    height: 23PX;
+  }
+
   html[dir='rtl'] .tgrp.tgrp-open {
     right: auto;
     left: 0;
@@ -354,19 +359,24 @@ html:not(.dark) .tgrp-sep {
 <style lang="less">
 /* The accents: as wide as they are apart, so that the pointer always has one */
 .acc-popup .acc {
-  width: 27PX;
-  height: 30PX;
+  width: 29PX;
+  height: 32PX;
 }
 
 .acc-popup .acc .kt-quad {
-  width: 22PX;
-  height: 21PX;
+  width: 23PX;
+  height: 22PX;
 }
 
 @media (max-width: 765px) {
   .acc-popup .acc {
     width: 30PX;
     height: 40PX;
+  }
+
+  .acc-popup .acc .kt-quad {
+    width: 22PX;
+    height: 21PX;
   }
 }
 

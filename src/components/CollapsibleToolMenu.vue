@@ -156,14 +156,14 @@ function onMenuSelect() {
    (".sider-content > div..." rules, !important) - adjust them THERE. A rule
    here loses to them silently. */
 /* Category headers: family section-header voice (small caps, spaced) on a marker
-   stroke, a step larger than the 16px menu items. The margin keeps the stroke clear
+   stroke, clearly larger than the 16px menu items. The margin keeps the stroke clear
    of the arrow. */
 .cat-name {
-  margin-inline-start: 11px;
+  margin-inline-start: 12px;
   font-family: var(--kt-font-section);
-  font-size: 18px;
+  font-size: 19px;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.8px;
   color: var(--kt-accent);
 }
 /* A closed category's arrow points at its name, which is on the left in right-to-left languages. */
@@ -260,11 +260,11 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
 
 @media (min-width: 766px) {
   /* Centered by hand, so that the arrow doesn't lie between two pixels */
-  .cat-name { line-height: 25PX; }
+  .cat-name { line-height: 28PX; }
   .cat-arrow { display: flex; }
-  .cat-arrow :deep(svg) { width: 17PX; height: 17PX; }
+  .cat-arrow :deep(svg) { width: 18PX; height: 18PX; }
   /* Two gaps that Naive UI has in its styles and not in its theme */
-  .menu :deep(.n-menu-item-content) { padding-inline-end: 15PX !important; }
+  .menu :deep(.n-menu-item-content) { padding-inline-end: 16PX !important; }
   .menu :deep(.n-menu-item-content__icon) { margin-inline-end: 7PX !important; }
 }
 </style>

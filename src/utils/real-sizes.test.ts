@@ -18,9 +18,9 @@ const flat = (css: string) => css.replace(/\s+/g, ' ').replace(/ ?([{}]) ?/g, '$
 
 describe('desktop sizes', () => {
   it('are whole pixels, and text may use half ones', () => {
-    expect([1, 2, 5, 16, 25, 34].map(realGap)).toEqual([1, 2, 4, 14, 21, 29]);
-    expect([44, 260, 1124].map(realSide)).toEqual([37, 221, 956]);
-    expect([11, 12, 13, 14, 16, 32].map(realFont)).toEqual([9.5, 10, 11, 12, 13.5, 27]);
+    expect([1, 2, 5, 16, 25, 34].map(realGap)).toEqual([1, 2, 5, 14, 23, 31]);
+    expect([44, 260, 1124].map(realSide)).toEqual([40, 234, 1012]);
+    expect([11, 12, 13, 14, 16, 32].map(realFont)).toEqual([10, 11, 11.5, 12.5, 14.5, 29]);
   });
 
   it('stand behind each rule and leave the phone sizes alone', async () => {
@@ -32,14 +32,14 @@ describe('desktop sizes', () => {
 
   it('count a container from its desktop width', async () => {
     expect(flat(await built('@container (max-width: 600px) { .a { gap: 10px; } }')))
-      .toBe('@media not all and (min-width:766px){@container (max-width: 600px){.a{gap: 10px;}}}@media (min-width:766px){@container (max-width: 510px){.a{gap: 9px;}}}');
+      .toBe('@media not all and (min-width:766px){@container (max-width: 600px){.a{gap: 10px;}}}@media (min-width:766px){@container (max-width: 540px){.a{gap: 9px;}}}');
   });
 
   it('reach the sizes in a template', () => {
     const vue = moveSizes('<template>\n  <n-icon size="25" /><p class="b" style="color: red; width: 130px">x</p>\n</template>\n');
     expect(vue).toMatch(/<n-icon class="kt-s-\w+" size="25" \/><p class="b kt-s-\w+" style="color: red">/);
     expect(vue).toMatch(/\{ width: 130px !important; \}/);
-    expect(vue).toMatch(/@media \(min-width: 766px\) \{ \.kt-s-\w+ \{ font-size: 21PX !important; \} \}/);
+    expect(vue).toMatch(/@media \(min-width: 766px\) \{ \.kt-s-\w+ \{ font-size: 23PX !important; \} \}/);
   });
 });
 
@@ -138,12 +138,12 @@ describe('every page', () => {
     const css = flat(await built(styles[0].content.replace(/v-bind\([^)]*\)/g, 'var(--bound)'), 'layouts/base.layout.less'));
     const shown = (part: string) => Number([...css.matchAll(new RegExp(`\\.sider-logo \\.${part}\\{[^}]*?(?<![-\\w])width: (\\d+)px`, 'g'))].pop()![1]);
     const asked = (part: string) => realSide(Number(template!.content.match(new RegExp(`class="${part}" v-bind="picture\\([^,]+, (\\d+)\\)`))![1]));
-    expect([shown('wm-bg'), shown('wm')]).toEqual([78, 150]);
-    expect([asked('wm-bg'), asked('wm')]).toEqual([78, 150]);
+    expect([shown('wm-bg'), shown('wm')]).toEqual([83, 158]);
+    expect([asked('wm-bg'), asked('wm')]).toEqual([83, 158]);
 
     // A PNG has its width in the four bytes from the 16th on.
     const wide = (file: string) => existsSync(resolve(root, 'public', file)) && readFileSync(resolve(root, 'public', file)).readUInt32BE(16);
-    expect([1, 2].flatMap(n => [`app-icon-512-${78 * n}w`, `brand/killertools-wordmark-stacked-dark-${150 * n}w`, `brand/killertools-wordmark-stacked-light-${150 * n}w`].map(f => wide(`${f}.png`))))
-      .toEqual([78, 150, 150, 156, 300, 300]);
+    expect([1, 2].flatMap(n => [`app-icon-512-${83 * n}w`, `brand/killertools-wordmark-stacked-dark-${158 * n}w`, `brand/killertools-wordmark-stacked-light-${158 * n}w`].map(f => wide(`${f}.png`))))
+      .toEqual([83, 158, 158, 166, 316, 316]);
   });
 });

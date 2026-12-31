@@ -1,13 +1,13 @@
 // The one place for the size of the desktop pages.
 //
-// Sizes in this repository are written as phones show them. From 766px up everything is 85% of that, and the
+// Sizes in this repository are written as phones show them. From 766px up everything is 90% of that, and the
 // finished page gets those sizes as real whole pixels, so letters, lines and icons sit on the screen's own pixels:
 // real-sizes.postcss.ts writes them into the CSS, real-sizes.template.ts brings it the sizes in templates, and px()
 // and realTheme() give them to scripts and Naive UI.
 // Never use zoom or a transform to size the page. The browser then draws every line and letter between pixels.
 
 export const DESKTOP = 766;
-export const SCALE = 0.85;
+export const SCALE = 0.9;
 
 /** Gaps, margins, corners: a whole pixel. Lines of 1px and less stay as they are. */
 export function realGap(size: number): number {

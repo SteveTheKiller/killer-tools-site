@@ -22,6 +22,15 @@ const { tool } = toRefs(props);
 <style lang="less" scoped>
 .menu-icon-item {
   position: relative;
+  /* As high as the icon, or the middle of the row is between two pixels */
+  display: flex;
+
+  @media (min-width: 766px) {
+    > .kt-icon {
+      position: relative;
+      top: 0.5PX;
+    }
+  }
 
   .badge {
     position: absolute;

@@ -47,7 +47,7 @@ const tools = computed<ToolCategory[]>(() => [
           <NIcon size="25" :component="ChevronLeft" />
         </button>
         <RouterLink to="/" class="sider-logo" :aria-label="t('layouts.base.homeLabel')">
-          <!-- The icon in front of the name's first stroke. They come out 78 and 150 pixels wide on every screen. -->
+          <!-- The icon in front of the name's first stroke. They come out 83 and 158 pixels wide, on phones 78 and 150. -->
           <img class="wm-bg" v-bind="picture('/app-icon-512.png', 92)" width="78" height="78" alt="" aria-hidden="true">
           <img class="wm" v-bind="picture(stackedSrc, 176)" width="150" height="62" alt="KillerTOOLS">
         </RouterLink>
@@ -111,7 +111,7 @@ const tools = computed<ToolCategory[]>(() => [
 
 @media (min-width: 766px) {
   .palette-wrap {
-    flex: 0 1 240PX;
+    flex: 0 1 254PX;
     min-width: max-content;
   }
 }
@@ -365,7 +365,7 @@ html[dir='rtl'] .menu-chevron.collapsed {
   transform: none;
 }
 
-/* The icon beside the name, the same size on every screen. What can be seen of the icon is 73px high, and the name is
+/* The icon beside the name, on phones. What can be seen of the icon is 73px high, and the name is
    centered on that, because the picture has clear room at its edges: 2px above, 3px below, 3px left and 4px right.
    The name starts 18px behind the icon, and a drip of its paint hangs 5px below it. On phones the start side leaves room for the menu's back arrow. */
 .sider-logo {
@@ -394,6 +394,24 @@ html[dir='rtl'] .menu-chevron.collapsed {
     width: 150PX;
     height: auto;
     margin-top: 10PX;
+  }
+}
+
+/* The same picture, a little larger */
+@media (min-width: 766px) {
+  .sider-logo {
+    height: 92PX;
+
+    .wm-bg {
+      width: 83PX;
+      height: 83PX;
+      margin-inline: -3PX -22PX;
+    }
+
+    .wm {
+      width: 158PX;
+      margin-top: 11PX;
+    }
   }
 }
 
@@ -462,6 +480,7 @@ html[dir='rtl'] .menu-chevron.collapsed {
 
 /* Centered by hand, so that no picture lies between two pixels */
 @media (min-width: 766px) {
-  .tb-app { height: 30PX; }
+  .tb-app { height: 31PX; }
+  .tb-setup-wm { margin-top: 6PX; }
 }
 </style>

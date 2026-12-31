@@ -1,6 +1,6 @@
 // Writes the desktop sizes of real-sizes.ts into the CSS. Each rule with a size gets a copy right behind it that
 // counts from 766px up, with whole pixels. The rule itself stays, for phones. Rules for phones only are left alone.
-// 30PX, in capitals, is the size itself, for the few spots that need another pixel than 85% gives.
+// 30PX, in capitals, is the size itself, for the few spots that need another pixel than SCALE gives.
 import { DESKTOP, realFont, realGap, realLine, realSide, SCALE } from './real-sizes';
 
 const SIDES = /^(?:(?:min-|max-)?(?:width|height|inline-size|block-size)|flex-basis|flex|grid-template(?:-columns|-rows)?|grid-auto-(?:rows|columns)|background-size|mask-size)$/;
@@ -111,7 +111,7 @@ export function realSizesPlugin() {
       };
       const behind = (rule: any, copy: any) => rule.after(media(`(min-width:${DESKTOP}px)`, copy, rule.source));
 
-      // A container is 85% as wide on desktop pages, so its rules count from 85% of their width there.
+      // What is in a container is smaller on desktop pages, so its rules count from a width as much smaller there.
       for (const rule of all(root, 'walkAtRules', 'container')) {
         if (screensOf(rule) !== 'phones') {
           const copy = rule.clone({ params: rule.params.replace(/(\d+(?:\.\d+)?)px/g, (_: string, n: string) => `${Math.round(Number(n) * SCALE)}px`) });

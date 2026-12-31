@@ -1,8 +1,8 @@
 """Makes the small pictures for desktop screens: files of exactly the size they're shown at, and of twice that.
 
 A browser that shrinks a large picture blurs it. The sizes are the ones in the page, as phones show them, and the
-files come out at 85% of that, like everything on a desktop page (src/utils/real-sizes.ts). picture() in
-src/utils/px.ts asks for them by name: kp-icon.png at 44px wide is kp-icon-37w.png and kp-icon-74w.png.
+files come out at 90% of that, like everything on a desktop page (SCALE in src/utils/real-sizes.ts). picture() in
+src/utils/px.ts asks for them by name: kp-icon.png at 44px wide is kp-icon-40w.png and kp-icon-80w.png.
 
 Run it after a picture or a size changes:  python scripts/small-pictures.py   (needs Pillow)
 """
@@ -43,13 +43,12 @@ HIGH = {
     f'brand/killertools-wordmark-{look}': (36,)
     for look in ('dark', 'light')
 }
-# Drawn by hand at these sizes, so they're never made here. A new icon brings its own.
-BY_HAND = {'app-icon-512-37w','android-chrome-192x192-32w', 'android-chrome-192x192-37w'}
+SCALE = .9
 
 
 def real(size):
     """realSide() in src/utils/real-sizes.ts"""
-    return int(size * .85 + .5 + 1e-9) if size < 300 else round(size * .85 / 2) * 2
+    return int(size * SCALE + .5 + 1e-9) if size < 300 else int(size * SCALE / 2 + .5 + 1e-9) * 2
 
 
 def make(name, sizes, by):
@@ -59,9 +58,7 @@ def make(name, sizes, by):
         side = real(size)
         w, h = (side, round(whole.height * side / whole.width)) if by == 'w' else (round(whole.width * side / whole.height), side)
         for times in (1, 2):
-            if f'{name}-{side * times}{by}' in BY_HAND:
-                continue
-            small =whole.resize((w * times, h * times), Image.Resampling.LANCZOS).convert('RGBA')
+            small = whole.resize((w * times, h * times), Image.Resampling.LANCZOS).convert('RGBA')
             small.save(PUBLIC / f'{name}-{side * times}{by}.png', optimize=True)
 
 

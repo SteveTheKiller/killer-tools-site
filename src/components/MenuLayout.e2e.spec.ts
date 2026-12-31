@@ -17,7 +17,7 @@ for (const theme of ['black', 'light', 'delirium', 'trashpolka']) {
     expect(sidebar.backgroundImage).not.toBe('none');
     if (browserName === 'firefox') {
       // A gradient pinned to the window counts as see-through. Trash Polka's art stays pinned and counts as solid.
-      expect(menu).toEqual({ ...sidebar, backgroundAttachment: theme === 'trashpolka' ? 'scroll, fixed' : 'scroll, scroll' });
+      expect(menu).toEqual({ ...sidebar, backgroundAttachment: theme === 'trashpolka' ? 'scroll, fixed, fixed' : 'scroll, scroll' });
     }
     else {
       expect(menu).toMatchObject({ backgroundColor: 'rgba(0, 0, 0, 0)', backgroundImage: 'none' });

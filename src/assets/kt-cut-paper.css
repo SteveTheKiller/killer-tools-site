@@ -413,14 +413,20 @@ html[data-kt-theme] .kt-cut.kt-cut.kt-cut:focus-visible::after {
 }
 .kt-quad-button:focus-visible { outline: 2PX solid var(--kt-accent); }
 
+/* The size of the top bar's pieces */
+:root { --quad-w: 28PX; --quad-h: 27PX; }
+@media (min-width: 766px) {
+  :root { --quad-w: 31PX; --quad-h: 29PX; }
+}
+
 /* The piece is its edge, and what it shows lies inside with the same shape */
 .kt-quad {
   --quad-line: 1.5PX;
   display: block;
   flex: none;
   position: relative;
-  width: 28PX;
-  height: 27PX;
+  width: var(--quad-w);
+  height: var(--quad-h);
   background: color-mix(in srgb, #fff 45%, var(--kt-chrome));
   clip-path: var(--quad);
   translate: 0 0;
@@ -477,13 +483,13 @@ html:not(.dark) .kt-cut-quad {
 }
 .kt-cut.kt-cut-quad::before,
 .kt-cut.kt-cut-quad:not(:disabled, .disabled):is(:hover, :active, :focus-visible)::after {
-  inset: calc(50% - 13.5PX) calc(50% - 14PX);
+  inset: calc(50% - var(--quad-h) / 2) calc(50% - var(--quad-w) / 2);
   clip-path: var(--quad);
   scale: none !important;
 }
 .kt-cut.kt-cut-quad { --kt-edges-turned: var(--kt-edges); }
-.kt-cut.kt-cut-quad.kt-cut-quad:not(:disabled, .disabled)::after { inset: calc(50% - 14.5PX) calc(50% - 15PX); }
-html[data-kt-theme] .kt-cut.kt-cut-quad.kt-cut-quad.kt-cut-quad:focus-visible::after { inset: calc(50% - 16PX); }
+.kt-cut.kt-cut-quad.kt-cut-quad:not(:disabled, .disabled)::after { inset: calc(50% - var(--quad-h) / 2 - 1PX) calc(50% - var(--quad-w) / 2 - 1PX); }
+html[data-kt-theme] .kt-cut.kt-cut-quad.kt-cut-quad.kt-cut-quad:focus-visible::after { inset: calc(50% - var(--quad-w) / 2 - 2PX); }
 @media (forced-colors: active) {
   .kt-quad, .kt-quad::before, .kt-quad::after { forced-color-adjust: none; }
 }
@@ -573,7 +579,8 @@ html[data-kt-theme] .n-color-picker .n-color-picker-trigger :is(.n-color-picker-
 .kt-switch {
   position: relative;
   max-width: 100%;
-  background: var(--field-line-1) 0 0 / 100% 100% no-repeat, var(--kt-input);
+  /* The cards' paper */
+  background: var(--field-line-1) 0 0 / 100% 100% no-repeat, var(--kt-grain-img, none) 0 0 / 256PX 256PX, var(--kt-term-bg);
   clip-path: var(--field-cut-1);
 }
 .kt-switch-words { display: flex; }
@@ -596,7 +603,7 @@ html[data-kt-theme] .kt-switch .kt-switch-word {
   text-align: center;
   hyphens: auto;
   overflow-wrap: anywhere;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.76);
   cursor: pointer;
 }
 html[data-kt-theme='light'] .kt-switch .kt-switch-word { color: rgba(0, 0, 0, 0.7); }

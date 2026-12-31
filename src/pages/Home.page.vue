@@ -116,13 +116,15 @@ const sortedTools = computed(() => {
       </div>
 
       <transition name="height">
-        <div v-if="toolStore.favoriteTools.length > 0">
-          <h3 class="mb-5px mt-25px text-neutral-400 font-500">
-            {{ $t('home.categories.favoriteTools') }}
+        <div v-if="toolStore.favoriteTools.length > 0" class="home-favorites">
+          <div class="home-favorites-row">
+            <h3 class="home-newest">
+              {{ $t('home.categories.favoriteTools') }}
+            </h3>
             <c-tooltip :tooltip="$t('home.categories.favoritesDndToolTip')">
               <kt-icon name="move" />
             </c-tooltip>
-          </h3>
+          </div>
           <Draggable
             :list="favoriteTools"
             class="home-cards grid grid-cols-1 gap-8px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2"
@@ -216,10 +218,20 @@ html:not(.dark) .home-setup-wm.on-light {
 .home-newest {
   margin: 0 0 10px;
   font-family: var(--kt-font-card-title);
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: normal;
   letter-spacing: 0.5px;
 }
+
+/* The favorites come before the newest tools */
+.home-favorites { margin-bottom: 25px; }
+.home-favorites-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+.home-favorites-row .home-newest { margin-bottom: 0; }
 
 /* "All the tools": with air above the row (it follows the Newest strip) and a touch below */
 .home-all-tools-row {
@@ -239,7 +251,7 @@ html:not(.dark) .home-setup-wm.on-light {
 
 .home-all-tools {
   font-family: var(--kt-font-card-title);
-  font-size: 1.3rem;
+  font-size: 1.4rem;
   font-weight: normal;
   letter-spacing: 0.5px;
   /* Never breaks mid-title; the sort buttons wrap to the next row instead */
@@ -281,12 +293,18 @@ html:not(.dark) .home-setup-wm.on-light {
   }
 }
 
-/* From four cards in a row on, there are as many as have room. 290px keeps a description at three short lines, and with
+/* From four cards in a row on, there are as many as have room. 307px keeps a description at three short lines, and with
    less than that for each of five it stays at four. The empty places of a short list keep their width. */
 @media (min-width: 1088px) {
   .home-cards {
-    grid-template-columns: repeat(auto-fill, minmax(min(290PX, 24%), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(307PX, 24%), 1fr));
   }
+}
+
+/* Its pictures are 25px high, so this is the height with whole pixels around them */
+@media (min-width: 766px) {
+  .home-setup { min-height: 39PX; }
+  .home-setup-wm { margin-top: 6PX; }
 }
 
 /* On phones KillerSetup's text has several lines */

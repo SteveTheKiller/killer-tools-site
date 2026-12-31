@@ -23,10 +23,11 @@ for (const [name, width, locale] of [['desktop', 1280, 'en'], ['desktop, right t
       left: picture.x + picture.width * CLEAR.left,
       right: picture.x + picture.width * (1 - CLEAR.right),
     };
-    expect(icon.bottom - icon.top).toBeCloseTo(73, 0);
-    expect(words.width).toBeCloseTo(150, 0);
-    expect(words.height).toBeCloseTo(62.2, 0);
-    expect(logo.height).toBeCloseTo(87, 0);
+    const [iconHigh, wide, high, logoHigh] = width < 766 ? [73, 150, 62.2, 87] : [77.7, 158, 66, 92];
+    expect(icon.bottom - icon.top).toBeCloseTo(iconHigh, 0);
+    expect(words.width).toBeCloseTo(wide, 0);
+    expect(words.height).toBeCloseTo(high, 0);
+    expect(logo.height).toBeCloseTo(logoHigh, 0);
     // Centered on each other without the drip below the name, the icon on the left and over the start of the name
     const drip = words.height * 31 / 398;
     expect(Math.abs((icon.top + icon.bottom) / 2 - (words.y + (words.height - drip) / 2))).toBeLessThanOrEqual(0.5);
