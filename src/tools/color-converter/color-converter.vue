@@ -119,7 +119,7 @@ async function copyValue(key: string, value: string) {
 <style scoped>
 .color-tool {
   flex: 1 1 700px;
-  max-width: 1200px;
+  max-width: 860PX;
   container-type: inline-size;
 }
 

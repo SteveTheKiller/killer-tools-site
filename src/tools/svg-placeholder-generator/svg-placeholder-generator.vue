@@ -160,6 +160,7 @@ const { canSaveFiles } = useSaveFile();
 <style scoped>
 /* Controls column */
 .sp-controls {
+  --beside: 0px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -332,7 +333,6 @@ const { canSaveFiles } = useSaveFile();
 .sp-actions {
   display: flex;
   gap: 10px;
-  justify-content: center;
   margin-top: 4px;
 }
 

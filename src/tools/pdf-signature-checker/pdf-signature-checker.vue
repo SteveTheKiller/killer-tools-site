@@ -33,7 +33,7 @@ async function onVerifyClicked(uploadedFile: File) {
   <!-- single element root: multi-root pages break the route <transition> -->
   <div style="display: contents">
     <div style="flex: 0 0 100%">
-      <div mx-auto max-w-600px>
+      <div max-w-600px>
         <c-file-upload :title="t('tools.pdf-signature-checker.ui.uploadPrompt')" accept=".pdf" @file-upload="onVerifyClicked" />
 
         <c-card v-if="file" mt-4 flex gap-2>

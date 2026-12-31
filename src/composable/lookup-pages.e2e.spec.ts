@@ -18,6 +18,8 @@ const PAGES = [
 
 for (const width of [390, 1280, 1700, 2200]) {
   test(`all lookup tools have the same left and right edge at ${width}px`, async ({ page }) => {
+    // Firefox needs most of a minute for the thirteen pages
+    test.setTimeout(120_000);
     await page.setViewportSize({ width, height: 700 });
     // Only the layout is looked at, so nothing is fetched from elsewhere
     await page.route(url => url.hostname !== 'localhost', route => route.abort());

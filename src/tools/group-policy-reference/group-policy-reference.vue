@@ -52,7 +52,7 @@ const filtered = computed(() => {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: 1600px; margin-top: 0;">
+  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <c-input-text
       v-model:value="search"
       :placeholder="t('tools.group-policy-reference.ui.searchPlaceholder')"

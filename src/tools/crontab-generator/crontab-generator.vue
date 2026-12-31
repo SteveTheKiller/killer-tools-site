@@ -65,7 +65,7 @@ const cronValidationRules = computed(() => [
   <!-- single element root: multi-root pages break the route <transition> -->
   <div style="display: contents">
     <c-card>
-      <div mx-auto max-w-sm>
+      <div max-w-sm>
         <c-input-text
           v-model:value="cron"
           size="large"
@@ -198,7 +198,6 @@ const cronValidationRules = computed(() => [
 .toggle-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 8px;
 }
 

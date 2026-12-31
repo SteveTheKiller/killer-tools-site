@@ -206,7 +206,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.qr-reader { width: 100%; max-width: 900px; margin: 0 auto; }
+.qr-reader { width: 100%; max-width: 900px; }
 .qr-image { display: block; max-width: 100%; max-height: 560px; width: auto; height: auto; margin: 20px auto; }
 .qr-result { margin-top: 16px; }
 .qr-result pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }

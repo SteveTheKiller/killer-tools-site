@@ -56,7 +56,8 @@ const output = computed(() => transformer.value(input.value));
       monospace
     />
 
-    <div overflow-auto>
+    <!-- As wide as the field above, or the copy button would lie on a short text -->
+    <div overflow-auto style="flex: 1 1 100%">
       <div mb-5px>
         {{ outputLabel }}
       </div>

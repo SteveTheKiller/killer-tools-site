@@ -56,7 +56,7 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: 1600px; margin-top: 0;">
+  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <div mb-2 flex flex-wrap gap-3>
       <c-input-text
         v-model:value="search"

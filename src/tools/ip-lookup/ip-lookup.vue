@@ -124,7 +124,7 @@ const notes = computed(() => {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: 1600px; margin-top: 0;">
+  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <form mb-2 flex flex-wrap gap-3 @submit.prevent="lookUp">
       <c-input-text
         v-model:value="address"

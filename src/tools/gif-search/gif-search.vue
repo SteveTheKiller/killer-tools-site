@@ -77,7 +77,7 @@ async function copyGif(gif: GifResult) {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: 1600px; margin-top: 0;">
+  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <div mb-2 flex flex-wrap items-center gap-3>
       <c-input-text
         v-model:value="query"

@@ -43,7 +43,7 @@ const { searchResult } = useFuzzySearch({
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: 1600px; margin-top: 0;">
+  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <c-input-text v-model:value="typed" :placeholder="t('tools.emoji-picker.ui.searchPlaceholder')">
       <template #prefix>
         <kt-icon name="search" mr-6px />

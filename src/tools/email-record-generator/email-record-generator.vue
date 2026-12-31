@@ -257,7 +257,7 @@ const dmarcRecord = computed(() => buildDmarcRecord({
 /* ── Outer wrap ── */
 .erg-wrap {
   flex: 1 1 900px;
-  max-width: 1400px;
+  max-width: 860PX;
   container-type: inline-size;
 }
 

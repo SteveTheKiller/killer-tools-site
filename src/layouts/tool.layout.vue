@@ -275,10 +275,12 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   color: rgba(0, 0, 0, 0.72);
 }
 
+/* Every tool starts at the same edge. A tool only says how wide its own content may be, and none gets wider than this. */
 .tool-content {
+  max-inline-size: 1600PX;
   display: flex;
   flex-direction: row;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 8px;
@@ -298,10 +300,34 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   }
 }
 
+/* The part where you type and choose, a field alone or in a row with its buttons, is never wider than 860 pixels. A
+   field for a whole text is content. */
+.tool-content {
+  ::v-deep(& > * > .c-input-text:not(.multiline)),
+  ::v-deep(& > * > :has(> .c-input-text:not(.multiline))) {
+    max-inline-size: 860PX;
+  }
+
+  /* Long words make the field smaller. They don't push a button onto the next row. */
+  @media (min-width: 1100px) {
+    ::v-deep(& > * > :has(> .c-input-text:not(.multiline))) {
+      flex-wrap: nowrap;
+    }
+  }
+
+  /* A tool's own field and its settings. What is left of the row stays empty, so nothing moves up beside them, unless
+     the tool wants that and sets --beside to 0. */
+  ::v-deep(& > * > :is([class$="-controls"], [class$="-input-area"])) {
+    max-inline-size: 860PX;
+    margin-inline-end: ~'var(--beside, max(0px, 100% - 860PX))';
+    justify-content: flex-start;
+  }
+}
+
 .tool-content-fullscreen {
   display: flex;
   flex-direction: row;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
   flex-wrap: wrap;
   /* KillerUI card spacing: the pane supplies the 8px edge, cards sit 8px apart */

@@ -78,7 +78,7 @@ async function copyVendor() {
 
 .mac-tool {
   flex: 1 1 900px;
-  max-width: 1600px;
+  max-width: none;
 }
 
 .mac-row {

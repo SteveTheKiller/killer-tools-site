@@ -408,7 +408,6 @@ onUnmounted(() => {
   flex: 1 1 900px;
   max-width: 1600px;
   width: 100%;
-  margin: 0 auto;
   container-type: inline-size;
 }
 
