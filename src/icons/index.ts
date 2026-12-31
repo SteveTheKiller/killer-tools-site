@@ -26,9 +26,13 @@ export function heartOutline() {
 /** CVE Lookup's bug has legs that can run. That only works with the drawing itself in the page. */
 export const canRun = (name: IconName) => name === 'bug-search';
 
-/** What goes inside the running bug's <svg>, with color names of its own for each one on the page. */
+/**
+ * What goes inside the running bug's <svg>, with color names of its own for each one on the page. It also runs where
+ * animations are turned off in the system, as in the apps: it is small, and it stops when the pointer leaves.
+ */
 export function runnerMarkup(id: string) {
   return icons['bug-search-legs']
+    .replace('(prefers-reduced-motion: no-preference)', 'all')
     .replace(/ id="([\w-]+)"/g, ` id="${id}-$1"`)
     .replace(/url\(#([\w-]+)\)/g, `url(#${id}-$1)`);
 }

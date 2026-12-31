@@ -10,17 +10,14 @@ const runner = computed(() => props.alive && canRun(props.name));
 const legs = runnerMarkup(useId());
 
 const icon = ref<Element>();
-const around = shallowRef<HTMLElement | null>();
 const pointed = ref(false);
 const focused = ref(false);
-onMounted(() => {
-  if (runner.value) {
-    around.value = icon.value?.closest<HTMLElement>('a, button, [role="option"]');
-  }
-});
+// The one beside a page's title has nothing around it. It also stays when the page changes and gets the next page's icon.
+const around = computed(() => icon.value?.closest<HTMLElement>('a, button, [role="option"], .n-menu-item-content') ?? icon.value);
+watch(around, () => (pointed.value = focused.value = false));
 useEventListener(around, 'pointerenter', () => (pointed.value = true));
 useEventListener(around, 'pointerleave', () => (pointed.value = false));
-useEventListener(around, 'focusin', () => (focused.value = !!around.value?.matches(':focus-visible')));
+useEventListener(around, 'focusin', ({ target }) => (focused.value = (target as Element).matches(':focus-visible')));
 useEventListener(around, 'focusout', () => (focused.value = false));
 </script>
 

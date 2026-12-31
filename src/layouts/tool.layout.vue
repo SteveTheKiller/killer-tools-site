@@ -83,7 +83,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   <BaseLayout>
     <div :class="isFullscreen ? 'tool-wrapper-fullscreen' : 'tool-wrapper'">
       <div v-if="isFullscreen && !noHeader" class="tool-header-compact">
-        <KtIcon v-if="route.meta.icon" class="tool-header-icon" :name="route.meta.icon as IconName" large />
+        <KtIcon v-if="route.meta.icon" class="tool-header-icon" :name="route.meta.icon as IconName" large alive />
         <div class="tool-header-compact-left">
           <span class="tool-title-compact" role="heading" aria-level="1">{{ toolTitle }}</span>
           <span class="tool-desc-compact">{{ toolDescription }}</span>
@@ -111,7 +111,7 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
       <div v-else-if="!isFullscreen" class="tool-layout">
         <div class="tool-header">
           <div flex flex-nowrap items-center justify-between>
-            <KtIcon v-if="route.meta.icon" class="tool-header-icon" :name="route.meta.icon as IconName" large />
+            <KtIcon v-if="route.meta.icon" class="tool-header-icon" :name="route.meta.icon as IconName" large alive />
             <n-h1 flex-1>
               {{ toolTitle }}
             </n-h1>

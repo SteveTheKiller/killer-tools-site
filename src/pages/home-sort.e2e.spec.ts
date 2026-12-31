@@ -80,11 +80,27 @@ test('sorting works from the keyboard and says which order is picked, and the pi
   expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
 });
 
-test('the piece jumps where motion is turned off', async ({ page }) => {
+test('the piece slides with animations turned off in the system too', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await page.locator('.home-sort .kt-switch-moves').waitFor();
-  expect(await page.locator('.home-sort .kt-switch-piece').evaluate(element => getComputedStyle(element).transitionDuration)).toBe('0s');
+  const [before, during, after] = await page.evaluate(async () => {
+    const piece = document.querySelector('.home-sort .kt-switch-piece')!;
+    const place = () => getComputedStyle(piece).clipPath;
+    const before = place();
+    document.querySelector<HTMLElement>('.home-sort button[aria-pressed="false"]')!.click();
+    await new Promise(requestAnimationFrame);
+    // Stopped halfway, so that a busy computer can't skip it
+    const slide = piece.getAnimations()[0];
+    slide?.pause();
+    if (slide) {
+      slide.currentTime = 40;
+    }
+    const during = place();
+    slide?.finish();
+    return [before, during, place()];
+  });
+  expect(new Set([before, during, after]).size).toBe(3);
 });
 
 for (const theme of ['black', 'dark', 'light', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka']) {

@@ -650,11 +650,6 @@ html[data-kt-theme] .kt-switch-piece .kt-switch-word { color: var(--kt-selection
 .kt-switch-moves,
 .kt-switch-moves::before,
 .kt-switch-moves::after { transition: clip-path 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-@media (prefers-reduced-motion: reduce) {
-  .kt-switch-moves,
-  .kt-switch-moves::before,
-  .kt-switch-moves::after { transition: none; }
-}
 /* The keyboard's ring lies inside the word's place and over the piece */
 html[data-kt-theme] .kt-switch .kt-switch-word:focus-visible { position: relative; z-index: 1; outline: 2PX solid var(--kt-accent); outline-offset: -6PX; }
 html[data-kt-theme] .kt-switch .kt-switch-word[aria-pressed='true']:focus-visible { color: var(--kt-selection-text); outline-color: currentcolor; }

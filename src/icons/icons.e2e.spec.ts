@@ -95,11 +95,71 @@ test('the bug runs in the search on the row that is picked or pointed at', async
   await expect.poll(() => moving(bug)).toBe(true);
 });
 
-test('the bug stays still where the system asks for less motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  const card = page.locator('.tc-link[href="/cve-lookup"]').first();
-  await card.hover();
-  await page.waitForTimeout(300);
-  expect(await moving(card.locator('.kt-icon').first())).toBe(false);
+/** Whether two pictures of the icon, a moment apart, differ. */
+async function runs(page: Page, icon: Locator) {
+  await page.waitForTimeout(400);
+  const first = await icon.screenshot();
+  await page.waitForTimeout(130);
+  return !first.equals(await icon.screenshot());
+}
+
+// "Animation effects" is off on many Windows computers, and the browser then asks every page for less motion. The bug is
+// small and only runs under the pointer, so it runs there too, as in the apps.
+test.describe('with animations turned off in the system', () => {
+  test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'reduce' }));
+
+  test('the bug runs on the card', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('.tc-link[href="/cve-lookup"]').first();
+    const bug = card.locator('.kt-icon').first();
+    await card.scrollIntoViewIfNeeded();
+    expect(await runs(page, bug)).toBe(false);
+    await card.locator('.tc-desc').hover();
+    expect(await runs(page, bug)).toBe(true);
+    await page.mouse.move(2, 2);
+    expect(await runs(page, bug)).toBe(false);
+  });
+
+  test('the bug runs in the search', async ({ page }) => {
+    await page.goto('/about');
+    const found = await search(page, 'CVE Lookup');
+    await found.hover();
+    expect(await runs(page, found.locator('.kt-icon'))).toBe(true);
+  });
+
+  for (const path of ['/about', '/cve-lookup']) {
+    test(`the bug runs in the sidebar under the pointer and with the keyboard, on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const row = page.locator('.n-menu-item-content', { hasText: 'CVE Lookup' }).first();
+      const bug = row.locator('.kt-icon');
+      await page.mouse.move(700, 5);
+      expect(await runs(page, bug)).toBe(false);
+      // At the far end of the row, away from the icon and the words
+      const { width, height } = (await row.boundingBox())!;
+      await row.hover({ position: { x: width - 12, y: height / 2 } });
+      expect(await runs(page, bug)).toBe(true);
+      await page.mouse.move(700, 5);
+      expect(await runs(page, bug)).toBe(false);
+
+      await page.keyboard.press('Shift');
+      await row.locator('a').focus();
+      expect(await runs(page, bug)).toBe(true);
+      await row.locator('a').blur();
+      expect(await runs(page, bug)).toBe(false);
+    });
+  }
+
+  test('the bug beside the title runs under the pointer, also when the page came from another tool', async ({ page }) => {
+    await page.goto('/domain-lookup');
+    await page.locator('.tool-header-icon').waitFor();
+    await page.locator('.n-menu-item-content a', { hasText: 'CVE Lookup' }).first().click();
+    await expect(page.locator('.tool-title-compact')).toHaveText('CVE Lookup');
+    const bug = page.locator('.tool-header-icon');
+    await page.mouse.move(700, 5);
+    expect(await runs(page, bug)).toBe(false);
+    await bug.hover();
+    expect(await runs(page, bug)).toBe(true);
+    await page.mouse.move(700, 5);
+    expect(await runs(page, bug)).toBe(false);
+  });
 });

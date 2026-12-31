@@ -14,7 +14,7 @@ const { tool } = toRefs(props);
 <template>
   <div class="menu-icon-item">
     <img v-if="src" class="menu-app-icon" v-bind="picture(src, 21)" alt="">
-    <KtIcon v-else-if="tool.icon" :name="tool.icon" />
+    <KtIcon v-else-if="tool.icon" :name="tool.icon" alive />
     <div v-if="tool.isNew || tool.isUpdated" class="badge" />
   </div>
 </template>
