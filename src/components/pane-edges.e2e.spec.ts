@@ -14,11 +14,43 @@ async function open(page: Page, path: string, { theme = 'dark', lang = 'en', wid
   await page.locator('.n-layout.content').waitFor();
 }
 
-/** The colors of the pane's four sides. */
-function pane(page: Page) {
-  return page.locator('.n-layout.content').evaluate((element) => {
+/** The colors of the four sides of the pane, or of what lies over it. */
+function pane(page: Page, selector = '.n-layout.content') {
+  return page.locator(selector).evaluate((element) => {
     const style = getComputedStyle(element);
     return [style.borderTopColor, style.borderRightColor, style.borderBottomColor, style.borderLeftColor];
+  });
+}
+
+for (const { theme, lang } of [{ theme: 'dark', lang: 'en' }, { theme: 'light', lang: 'en' }, { theme: 'trashpolka', lang: 'ar' }]) {
+  test(`menus, lists, tooltips and the search window have the pane's edges, ${theme}, ${lang}`, async ({ page }) => {
+    await open(page, '/hash-text', { theme, lang });
+    const edges = await pane(page);
+    expect(new Set(edges).size).toBe(2);
+    const sides = async (selector: string) => {
+      await page.locator(selector).waitFor();
+      expect(await pane(page, selector), selector).toEqual(edges);
+      expect(await page.locator(selector).evaluate(element => getComputedStyle(element).borderWidth), selector).toBe('1px');
+    };
+
+    await page.locator('.kt-select-field').first().click();
+    await sides('.kt-select-list');
+    await page.keyboard.press('Escape');
+
+    await page.locator('.acc-trigger').hover();
+    await sides('.kt-tip');
+
+    for (const [button, menu] of [['.acc-trigger', '.acc-popup'], ['.sm-theme-trigger', '.tgrp-open'], ['.locale-selector', '.locale-menu']]) {
+      await page.locator(button).click();
+      await sides(menu);
+      await page.keyboard.press('Escape');
+    }
+
+    await page.keyboard.press('Control+k');
+    await page.locator('.palette-card').waitFor();
+    // It is cut from paper, so its edges are drawn along its shape
+    const [light, dark] = [edges[0], edges[1]];
+    expect(await page.locator('.palette-modal').evaluate(element => getComputedStyle(element).filter)).toContain(`drop-shadow(${light} -1px -1px 0px) drop-shadow(${dark} 1px 1px 0px)`);
   });
 }
 

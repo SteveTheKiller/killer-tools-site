@@ -386,12 +386,13 @@ html:not(.dark) .tool-header-link:hover    { color: rgba(0, 0, 0, 0.88) !importa
 .n-menu { background-color: transparent !important; }
 
 /* ── NaiveUI select dropdown menus: family menu chrome (grained modal
-   surface, menu border, rounded, drop shadow: the palette/dd-menu rule) ── */
+   surface, the pane's two edges, drop shadow) ── */
 .n-base-select-menu,
 .n-dropdown-menu {
   background: var(--kt-modal, #111111) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
   background-size: 256px 256px !important;
-  border: 1px solid var(--kt-menu-border, #404040);
+  border: 1PX solid;
+  border-color: var(--kt-pane-line);
   border-radius: var(--kt-corner) !important;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
 }

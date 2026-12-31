@@ -278,9 +278,9 @@ html:not(.dark) .palette-key {
   color: #24231c;
 }
 
-/* The card inside is clipped, so its shadow is on this box */
+/* The card inside is clipped, so its shadow is on this box, and so are the pane's two edges, which follow the cut */
 .palette-modal.c-modal--container {
   background: none;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(-1PX -1PX 0 var(--kt-pane-edge-light)) drop-shadow(1PX 1PX 0 var(--kt-edge-dark)) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
 }
 </style>

@@ -290,7 +290,8 @@ function startDrag(e: PointerEvent) {
   flex-wrap: wrap;
   justify-content: center;
   padding: 10px;
-  border: 1px solid var(--kt-menu-border, #404040);
+  border: 1PX solid;
+  border-color: var(--kt-pane-line);
   border-radius: var(--kt-corner);
   background: var(--kt-modal) var(--kt-grain-img) repeat;
   background-size: 256px 256px;
@@ -399,7 +400,8 @@ html:not(.dark) .tgrp-sep {
   border-radius: 0 0 var(--kt-corner) var(--kt-corner);
   background: var(--kt-modal, #111111) var(--kt-grain-img, url('/grain-a12.png')) repeat;
   background-size: 256px 256px;
-  border: 1px solid var(--kt-menu-border, #404040);
+  border: 1PX solid;
+  border-color: var(--kt-pane-line);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
 }
 

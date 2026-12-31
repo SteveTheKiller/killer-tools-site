@@ -230,9 +230,9 @@ onBeforeUnmount(() => {
   margin: 8px 0 0;
   margin-inline: 2px 8px;
   transition: margin-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  /* The two edges of raised paper (kt-cut-paper.css). The light is on the left in every language. */
+  /* The two edges of raised paper (kt-cut-paper.css) */
   border: 1PX solid;
-  border-color: var(--kt-pane-edge-light) var(--kt-edge-dark) var(--kt-edge-dark) var(--kt-pane-edge-light);
+  border-color: var(--kt-pane-line);
   border-radius: var(--kt-corner);
   overflow: hidden;
   /* Raised pane: the shadow falls OUTWARD onto the sidebar, top bar, and
