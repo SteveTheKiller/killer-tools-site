@@ -49,7 +49,7 @@ const tools = computed<ToolCategory[]>(() => [
         <RouterLink to="/" class="sider-logo" :aria-label="t('layouts.base.homeLabel')">
           <!-- The icon in front of the name's first stroke. They come out 78 and 150 pixels wide on every screen. -->
           <img class="wm-bg" v-bind="picture('/app-icon-512.png', 92)" width="78" height="78" alt="" aria-hidden="true">
-          <img class="wm" v-bind="picture(stackedSrc, 176)" width="150" height="57" alt="KillerTOOLS">
+          <img class="wm" v-bind="picture(stackedSrc, 176)" width="150" height="62" alt="KillerTOOLS">
         </RouterLink>
 
         <CollapsibleToolMenu :tools-by-category="tools" />
@@ -367,7 +367,7 @@ html[dir='rtl'] .menu-chevron.collapsed {
 
 /* The icon beside the name, the same size on every screen. What can be seen of the icon is 73px high, and the name is
    centered on that, because the picture has clear room at its edges: 2px above, 3px below, 3px left and 4px right.
-   The name starts 14px behind the icon. On phones the start side leaves room for the menu's back arrow. */
+   The name starts 18px behind the icon, and a drip of its paint hangs 5px below it. On phones the start side leaves room for the menu's back arrow. */
 .sider-logo {
   display: flex;
   align-items: flex-start;
@@ -384,7 +384,7 @@ html[dir='rtl'] .menu-chevron.collapsed {
     flex: none;
     width: 78PX;
     height: 78PX;
-    margin-inline: -3PX -18PX;
+    margin-inline: -3PX -22PX;
     pointer-events: none;
   }
 

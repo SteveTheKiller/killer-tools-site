@@ -25,11 +25,12 @@ for (const [name, width, locale] of [['desktop', 1280, 'en'], ['desktop, right t
     };
     expect(icon.bottom - icon.top).toBeCloseTo(73, 0);
     expect(words.width).toBeCloseTo(150, 0);
-    expect(words.height).toBeCloseTo(57.3, 0);
+    expect(words.height).toBeCloseTo(62.2, 0);
     expect(logo.height).toBeCloseTo(87, 0);
-    // Centered on each other, the icon on the left and over the start of the name
-    expect(Math.abs((icon.top + icon.bottom) / 2 - (words.y + words.height / 2))).toBeLessThanOrEqual(0.5);
-    expect(icon.right - words.x).toBeCloseTo(14, 0);
+    // Centered on each other without the drip below the name, the icon on the left and over the start of the name
+    const drip = words.height * 31 / 398;
+    expect(Math.abs((icon.top + icon.bottom) / 2 - (words.y + (words.height - drip) / 2))).toBeLessThanOrEqual(0.5);
+    expect(icon.right - words.x).toBeCloseTo(18, 0);
     expect(Math.abs(icon.top - logo.y - 8)).toBeLessThanOrEqual(0.5);
     // Whole in the sidebar, and clear of the arrow
     expect(icon.left).toBeGreaterThanOrEqual(sidebar.x + 3);
