@@ -88,8 +88,8 @@ html:not(.dark) :is(input, textarea)::placeholder {
   color: rgba(0, 0, 0, 0.45) !important;
 }
 
-/* ── What is picked in a table or a row of steps ── */
-html.light[data-kt-theme]:not(.dark) :is([class*="-chip-active"], [class*="-row-active"], [class*="-checkbox-on"]) {
+/* ── What is picked in a grid or a row of steps. A table's row is in kt-cut-paper.css (kt-row-on) ── */
+html.light[data-kt-theme]:not(.dark) :is([class*="-chip-active"], [class*="-checkbox-on"]) {
   color: var(--kt-accent) !important;
   background: var(--kt-accent-sel) !important;
   border-color: var(--kt-accent) !important;

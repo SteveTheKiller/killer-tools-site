@@ -42,21 +42,16 @@ const headers = computed(() => {
 
 <template>
   <div class="relative overflow-x-auto" style="border-radius: var(--kt-corner)">
-    <table class="w-full border-collapse text-left text-sm text-gray-500 dark:text-gray-400" role="table" :aria-label="description">
+    <table class="w-full border-collapse text-start text-sm" role="table" :aria-label="description">
       <thead v-if="!hideHeaders">
         <tr>
-          <th v-for="header in headers" :key="header.key" scope="col" class="kt-head px-6">
+          <th v-for="header in headers" :key="header.key" scope="col" class="kt-head px-6 text-start">
             <span>{{ header.label }}</span>
           </th>
         </tr>
       </thead>
-      <tbody>
-        <tr
-          v-for="(row, i) in data" :key="i" border-b="1px #efeff5 solid dark:#282828" class="bg-white dark:bg-#232323"
-          :class="{
-            'important:border-b-none': i === data.length - 1,
-          }"
-        >
+      <tbody class="kt-rows">
+        <tr v-for="(row, i) in data" :key="i">
           <td v-for="header in headers" :key="header.key" class="px-6 py-4">
             <slot :name="header.key" :row="row" :headers="headers" :value="row[header.key]">
               {{ row[header.key] }}

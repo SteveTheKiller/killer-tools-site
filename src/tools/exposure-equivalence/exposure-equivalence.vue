@@ -351,11 +351,11 @@ function formatShutter(seconds: number): string {
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody class="kt-rows">
             <tr
               v-for="row in equivalents"
               :key="row.aperture"
-              :class="{ 'ee-row-active': selectedAperture === row.aperture }"
+              :class="{ 'kt-row-on ee-row-active': selectedAperture === row.aperture }"
             >
               <td class="ee-td-ap">
                 {{ row.label }}
@@ -583,7 +583,6 @@ function formatShutter(seconds: number): string {
 
 .ee-table td {
   padding: 9px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
 }
 
 .ee-td-ap { color: rgba(255, 255, 255, 0.55); width: 120px; }
@@ -594,7 +593,6 @@ function formatShutter(seconds: number): string {
   font-weight: 400 !important;
 }
 
-.ee-row-active { background: rgba(var(--kt-accent-rgb), 0.07); }
 .ee-row-active .ee-td-ap { color: var(--kt-accent); }
 .ee-row-active .ee-td-ss { color: var(--kt-accent); font-weight: 700; }
 
@@ -643,11 +641,9 @@ html:not(.dark) .ee-dial-item.dial-active .ee-dial-label { color: var(--kt-accen
 html:not(.dark) .ee-dial-item:not(.dial-active):hover .ee-dial-label { color: rgba(0,0,0,0.6); }
 html:not(.dark) .ee-dial-item:not(.dial-active):hover .ee-dial-tick { background: rgba(0,0,0,0.35); }
 html:not(.dark) .ee-num { color: rgba(0,0,0,0.8); }
-html:not(.dark) .ee-table td { border-bottom-color: rgba(0,0,0,0.05); }
 html:not(.dark) .ee-td-ap { color: rgba(0,0,0,0.45); }
 html:not(.dark) .ee-td-ss { color: rgba(0,0,0,0.8); }
 html:not(.dark) .ee-td-empty { color: rgba(0,0,0,0.2) !important; }
-html:not(.dark) .ee-row-active { background: rgba(var(--kt-accent-rgb),0.06); }
 html:not(.dark) .ee-row-active .ee-td-ap { color: var(--kt-accent); }
 html:not(.dark) .ee-row-active .ee-td-ss { color: var(--kt-accent); }
 html:not(.dark) .ee-footnote,

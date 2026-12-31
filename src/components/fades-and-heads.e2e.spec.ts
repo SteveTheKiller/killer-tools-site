@@ -57,6 +57,39 @@ for (const lang of ['en', 'ar']) {
   });
 }
 
+for (const theme of ['greed', 'light']) {
+  test(`every second row has a stripe between the outer edges of the headings, ${theme}`, async ({ page }) => {
+    await open(page, '/exposure-equivalence', { theme });
+    const { rows, outer, lefts } = await page.locator('.ee-table').evaluate((table) => {
+      const paint = (cell: Element) => {
+        const style = getComputedStyle(cell, '::before');
+        return style.content === 'none' ? '' : style.backgroundColor;
+      };
+      const body = [...table.querySelectorAll('tbody tr')];
+      const first = getComputedStyle(body[1].firstElementChild!, '::before');
+      const row = body[1].getBoundingClientRect();
+      const left = row.left + Number.parseFloat(first.left);
+      const edges = [...table.querySelectorAll('.kt-head')].map((head) => {
+        const { left, right } = head.getBoundingClientRect();
+        const face = getComputedStyle(head, '::before');
+        return [left + Number.parseFloat(face.left), right - Number.parseFloat(face.right)];
+      });
+      return {
+        rows: body.map(row => ({ on: row.classList.contains('kt-row-on'), tone: paint(row.firstElementChild!), behind: getComputedStyle(row).backgroundColor })),
+        outer: [[left, left + Number.parseFloat(first.width)], [edges[0][0], edges[edges.length - 1][1]]].map(pair => pair.map(Math.round)),
+        lefts: [...table.querySelectorAll('tr')].map(row => [...row.children].map(cell => Math.round(cell.getBoundingClientRect().left)).join()),
+      };
+    });
+    expect(outer[0]).toEqual(outer[1]);
+    expect(new Set(lefts).size).toBe(1);
+    const stripe = theme === 'light' ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.06)';
+    const picked = rows.find(row => row.on)!.tone;
+    expect(['', stripe]).not.toContain(picked);
+    expect(rows.map(row => row.tone)).toEqual(rows.map((row, i) => row.on ? picked : i % 2 ? stripe : ''));
+    expect(new Set(rows.map(row => row.behind))).toEqual(new Set(['rgba(0, 0, 0, 0)']));
+  });
+}
+
 for (const [path, count] of [['/exposure-equivalence', 2], ['/chmod-calculator', 3]] as const) {
   test(`every column of ${path} has its own piece of paper as a heading`, async ({ page }) => {
     await open(page, path);

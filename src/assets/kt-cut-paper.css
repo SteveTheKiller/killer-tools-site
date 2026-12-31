@@ -961,6 +961,33 @@ html[data-kt-theme='light'] .kt-head.kt-head {
   html[data-kt-theme] .kt-head.kt-head { border-bottom: 1PX solid CanvasText; }
 }
 
+/* ── The rows of a table ─────────────────────────────────────────────────────
+   For a table with headings where the eye follows a line across. Every second row has a
+   faint stripe from the first heading's edge to the last one's, with slanted ends, and no
+   lines between the rows. The class goes on the tbody, and kt-row-on marks a row that
+   stands out. A row keeps its shape. */
+.kt-rows > tr {
+  --row-cut: polygon(5PX 0, 100% 0, calc(100% - 3PX) 100%, 0 100%);
+  position: relative;
+  isolation: isolate;
+}
+.kt-rows > tr:nth-child(3n + 2) { --row-cut: polygon(0 0, calc(100% - 6PX) 0, 100% 100%, 3PX 100%); }
+.kt-rows > tr:nth-child(3n) { --row-cut: polygon(2PX 0, 100% 0, calc(100% - 5PX) 100%, 0 100%); }
+/* It belongs to the first cell, because a table makes a cell of whatever a row itself has before its cells */
+.kt-rows > tr:is(:nth-child(2n), .kt-row-on) > :first-child::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  /* The room beside a heading's piece in its cell */
+  inset: 0 2PX;
+  clip-path: var(--row-cut);
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+html[data-kt-theme='light'] .kt-rows > tr:nth-child(2n) > :first-child::before { background: rgba(0, 0, 0, 0.05); }
+html[data-kt-theme] .kt-rows > tr.kt-row-on > :first-child::before { background: rgba(var(--kt-accent-rgb), 0.18); }
+html[data-kt-theme='light'] .kt-rows > tr.kt-row-on > :first-child::before { background: var(--kt-accent-sel); }
+
 /* ── Cards cut from paper ────────────────────────────────────────────────────
    One solid card for the whole site: kt-card, or kt-terminal where its words are a
    terminal's. It has no outline, no shadow and no state of its own. With
