@@ -93,12 +93,12 @@ export const useStyleStore = defineStore('style', {
 
       // Family film grain (KillerUI GrainTexture port): one tile for every
       // grained surface, leaning toward the accent's complement, at the
-      // theme's GrainOpacity (Black 0.18 highlights only, Light 0.30, others 0.24).
+      // theme's GrainOpacity (Black 0.18 highlights only, Light 0.20, others 0.24).
       const accent = parseColor(css.getPropertyValue('--kt-accent'));
       const bg = parseColor(css.getPropertyValue('--kt-bg'));
       if (accent && bg) {
         const black = ktTheme.value === 'black';
-        const opacity = black ? 0.18 : ktTheme.value === 'light' ? 0.30 : 0.24;
+        const opacity = black ? 0.18 : ktTheme.value === 'light' ? 0.20 : 0.24;
         const url = grainTileUrl(accent, bg, opacity, black);
         if (url) {
           d.style.setProperty('--kt-grain-img', `url('${url}')`);
