@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
         </li>
       </ul>
       <div class="qr-actions">
-        <c-button @click="copy(code.text)">
+        <c-button type="primary" @click="copy(code.text)">
           {{ t('tools.qrcode-reader.copy') }}
         </c-button>
         <c-button v-if="code.wifiPassword" @click="copy(code.wifiPassword)">

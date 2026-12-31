@@ -171,7 +171,7 @@ onBeforeUnmount(() => fitObserver?.disconnect());
             </h2>
             <div class="ks-actions">
               <button
-                class="ks-btn-copy kt-cut kt-cut-gray"
+                class="ks-btn-copy kt-cut kt-cut-main"
                 :class="{ 'is-copied': copied === script.name }"
                 :title="copied === script.name ? t('tools.killer-scripts.ui.copied') : t('tools.killer-scripts.ui.copyCommand')"
                 :aria-label="copied === script.name ? t('tools.killer-scripts.ui.copied') : t('tools.killer-scripts.ui.copyCommand')"

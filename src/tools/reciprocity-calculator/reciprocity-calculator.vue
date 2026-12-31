@@ -173,7 +173,7 @@ async function copy(val: string) {
                 {{ result.adjusted.toFixed(1) }}s &nbsp;|&nbsp; +{{ result.stops.toFixed(2) }} stops
               </div>
               <button
-                class="rc-copy-btn kt-cut kt-cut-gray"
+                class="rc-copy-btn kt-cut kt-cut-main"
                 @click="copy(result.adjusted.toFixed(1))"
               >
                 <span v-if="copied">{{ t('tools.reciprocity-calculator.ui.copyDone') }}</span>

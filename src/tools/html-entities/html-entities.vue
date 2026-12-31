@@ -62,7 +62,7 @@ async function copyUnescape() {
       </div>
 
       <div class="he-actions">
-        <button class="he-copy-btn kt-cut kt-cut-gray" @click="copyEscape">
+        <button class="he-copy-btn kt-cut kt-cut-main" @click="copyEscape">
           <kt-icon v-if="!copiedEscape" name="copy" />
           <kt-icon v-else name="check" />
           {{ copiedEscape ? t('tools.html-entities.ui.copied') : t('tools.html-entities.ui.copy') }}
@@ -100,7 +100,7 @@ async function copyUnescape() {
       </div>
 
       <div class="he-actions">
-        <button class="he-copy-btn kt-cut kt-cut-gray" @click="copyUnescape">
+        <button class="he-copy-btn kt-cut kt-cut-main" @click="copyUnescape">
           <kt-icon v-if="!copiedUnescape" name="copy" />
           <kt-icon v-else name="check" />
           {{ copiedUnescape ? t('tools.html-entities.ui.copied') : t('tools.html-entities.ui.copy') }}

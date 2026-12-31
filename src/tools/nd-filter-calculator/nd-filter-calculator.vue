@@ -303,7 +303,7 @@ async function copy(val: string) {
           </div>
           <button
             v-if="corrected !== null"
-            class="nd-copy-btn kt-cut kt-cut-gray"
+            class="nd-copy-btn kt-cut kt-cut-main"
             @click="copy(corrected.toFixed(2))"
           >
             <span v-if="copied">{{ t('tools.nd-filter-calculator.ui.copied') }}</span>

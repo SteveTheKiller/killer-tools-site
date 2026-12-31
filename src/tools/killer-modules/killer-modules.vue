@@ -46,7 +46,7 @@ function openRepo(mod: KillerModule) {
           </div>
           <div class="km-actions">
             <button
-              class="km-btn-copy kt-cut kt-cut-gray"
+              class="km-btn-copy kt-cut kt-cut-main"
               :class="{ 'is-copied': copied === mod.name }"
               @click.stop="copyInstall(mod)"
             >
