@@ -33,7 +33,7 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
     :aria-selected="selected"
     class="cp-option"
     :class="{ 'cp-option-selected': selected }"
-    w-full flex cursor-pointer items-center overflow-hidden pa-3
+    w-full flex cursor-pointer items-center overflow-hidden
     @click="() => emit('activated', option)"
   >
     <template v-if="brand">
@@ -66,8 +66,9 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
 </template>
 
 <style scoped>
-/* Each row is a piece of cut paper. The one in reach uses the theme's KillerUI MenuHoverBrush, not an accent tint */
+/* Each row is a piece of cut paper: gray under the pointer, and in the selection's gradient for the one the keyboard is on */
 .cp-option {
+  padding: 9px 12px;
   clip-path: polygon(0 1PX, calc(100% - 3PX) 0, 100% calc(100% - 1PX), 2PX 100%);
 }
 
@@ -75,10 +76,30 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
   clip-path: polygon(3PX 0, 100% 2PX, calc(100% - 1PX) 100%, 0 calc(100% - 1PX));
 }
 
-.cp-option:hover,
-.cp-option-selected {
-  background: var(--kt-menu-hover, rgba(255, 255, 255, 0.08));
-  color: var(--kt-menu-hover-text, inherit);
+@media (hover: hover) {
+  .cp-option:hover {
+    background: color-mix(in srgb, #fff 18%, var(--kt-term-bg));
+  }
+
+  html:not(.dark) .cp-option:hover {
+    background: color-mix(in srgb, #000 14%, var(--kt-bg));
+  }
+}
+
+.cp-option.cp-option-selected.cp-option-selected {
+  background: var(--kt-selection);
+  color: var(--kt-selection-text);
+}
+
+.cp-option-selected :deep(*) {
+  opacity: 1;
+}
+
+@media (forced-colors: active) {
+  .cp-option-selected {
+    outline: 2PX solid Highlight;
+    outline-offset: -2PX;
+  }
 }
 
 /* Brand wordmarks sized to sit like the option title, dark/light swap */

@@ -8,6 +8,7 @@ import { useCommandPaletteStore } from './command-palette.store';
 const styleStore = useStyleStore();
 const isModalOpen = ref(false);
 const inputRef = ref();
+const resultsRef = ref<HTMLElement>();
 const router = useRouter();
 const isMac = computed(() => window.navigator.userAgent.toLowerCase().includes('mac'));
 
@@ -57,6 +58,7 @@ function handleKeydown(event: KeyboardEvent) {
     const maxIndex = Math.max(_.chain(filteredSearchResult.value).values().flatten().size().value() - 1, 0);
 
     selectedOptionIndex.value = Math.min(Math.max(selectedOptionIndex.value + increment, 0), maxIndex);
+    nextTick(() => resultsRef.value?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' }));
 
     return;
   }
@@ -125,27 +127,39 @@ function activateOption(option: PaletteOption) {
       :aria-label="t('commandPalette.searchAriaLabel')"
       @click="isModalOpen = true"
     >
-      <span flex items-center gap-3 op-40>
+      <span class="palette-word" flex items-center gap-3>
         <icon-mdi-search />
         {{ $t('search.label') }}
-        <span flex-1 border border-current border-op-40 border-solid px-5px py-3px hidden sm:inline>
-          {{ isMac ? 'Cmd' : 'Ctrl' }}&nbsp;+&nbsp;K
-        </span>
       </span>
+      <span class="palette-key">{{ isMac ? 'Cmd' : 'Ctrl' }}&nbsp;+&nbsp;K</span>
     </button>
 
-    <button v-else type="button" class="search-icon-trigger" :aria-label="t('commandPalette.searchAriaLabel')" @click="isModalOpen = true">
+    <c-button v-else class="search-icon-trigger keep-circle kt-cut-quad kt-quad-2" circle variant="faced" :aria-label="t('commandPalette.searchAriaLabel')" @click="isModalOpen = true">
       <icon-mdi-search />
-    </button>
+    </c-button>
 
-    <c-modal v-model:open="isModalOpen" class="palette-modal" shadow-xl important:max-w-650px important:pa-12px @keydown="handleKeydown">
-      <c-input-text ref="inputRef" v-model:value="searchPrompt" raw-text :placeholder="t('commandPalette.searchPlaceholder')" autofocus clearable />
+    <c-modal v-model:open="isModalOpen" class="palette-modal" important:max-w-650px important:pa-0 @keydown="handleKeydown">
+      <div class="palette-card kt-card">
+        <c-input-text ref="inputRef" v-model:value="searchPrompt" raw-text :placeholder="t('commandPalette.searchPlaceholder')" autofocus clearable />
 
-      <div v-for="(options, category) in filteredSearchResult" :key="category">
-        <div ml-3 mt-3 text-sm text-primary font-bold op-60>
-          {{ category }}
+        <div ref="resultsRef" class="palette-results">
+          <section v-for="(options, category) in filteredSearchResult" :key="category">
+            <div class="palette-category">
+              <span class="kt-heading">{{ category }}</span>
+            </div>
+            <command-palette-option v-for="option in options" :key="option.name" :option="option" :selected="selectedOptionIndex === getOptionIndex(option)" @activated="activateOption" />
+          </section>
+          <p v-if="searchPrompt.trim() && _.isEmpty(filteredSearchResult)" class="palette-none" role="status">
+            {{ t('ui.select.noResults') }}
+          </p>
         </div>
-        <command-palette-option v-for="option in options" :key="option.name" :option="option" :selected="selectedOptionIndex === getOptionIndex(option)" @activated="activateOption" />
+
+        <div class="palette-keys" aria-hidden="true">
+          <span class="palette-key">↑</span>
+          <span class="palette-key">↓</span>
+          <span class="palette-key">Enter</span>
+          <span class="palette-key palette-key-last">Esc</span>
+        </div>
       </div>
     </c-modal>
   </div>
@@ -161,40 +175,62 @@ function activateOption(option: PaletteOption) {
 }
 
 .search-icon-trigger {
-  background: transparent;
-  border: none;
-  padding: 2px 4px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.92);
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65)) drop-shadow(0 1px 1px rgba(0, 0, 0, 0.5));
-  transition: color 0.12s;
-
-  &:hover {
-    color: var(--kt-accent);
-  }
+  font-size: 20px;
 }
 
-html:not(.dark) .search-icon-trigger {
-  color: #1a1a1a;
-  filter: none;
-
-  &:hover {
-    color: var(--kt-accent);
-  }
+/* One solid card like the tools', with the results scrolling inside it */
+.palette-card {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 104px);
+  max-height: calc(100dvh - 104px);
+  padding: 18px 16px 14px;
 }
 
-.c-input-text {
+.palette-card .c-input-text {
+  flex: none;
   font-size: 18px;
 
   ::v-deep(.input-wrapper) {
-      padding: 4px;
-      padding-left: 18px;
+      padding: 4px 8px 4px 18px;
+      padding-inline: 18px 8px;
   }
+}
+
+.palette-results {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.palette-category {
+  padding: 16px 12px 8px;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.palette-none {
+  margin: 0;
+  padding: 26px 12px 16px;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.palette-keys {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  padding: 12px 2px 0;
+}
+
+.palette-key-last {
+  margin-inline-start: auto;
+}
+
+/* A phone has no such keys */
+@media (hover: none), (max-width: 640px) {
+  .palette-keys { display: none; }
 }
 
 .c-modal--overlay {
@@ -204,13 +240,16 @@ html:not(.dark) .search-icon-trigger {
 </style>
 
 <style lang="less">
-/* The search field in the top bar. In Black its text gets brighter. */
+/* The search field in the top bar */
 .palette-btn {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 14px;
   width: 100%;
   height: 34px;
-  padding: 0 13px;
+  padding: 0 8px 0 13px;
+  padding-inline: 13px 8px;
   color: rgba(255, 255, 255, 0.82);
   font-family: inherit;
   font-size: 14px;
@@ -220,16 +259,31 @@ html:not(.dark) .search-icon-trigger {
 html:not(.dark) .palette-btn {
   color: rgba(0, 0, 0, 0.82);
 }
-html[data-kt-theme='black'] .palette-btn > span {
-  opacity: 0.8;
+.palette-word {
+  opacity: 0.65;
 }
 
-/* Family menu chrome for the palette box: grained modal surface, menu border, drop shadow */
+/* A key is a small piece of paper. It can't be clicked. */
+.palette-key {
+  flex: none;
+  padding: 4px 7px;
+  background: color-mix(in srgb, #fff 18%, var(--kt-bg));
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  line-height: 1.15;
+  clip-path: polygon(0 2PX, calc(100% - 1PX) 0, 100% calc(100% - 1PX), 2PX 100%);
+}
+.palette-key:nth-child(2n) {
+  clip-path: polygon(2PX 0, 100% 1PX, calc(100% - 2PX) 100%, 0 calc(100% - 1PX));
+}
+html:not(.dark) .palette-key {
+  background: color-mix(in srgb, #000 14%, var(--kt-bg));
+  color: #24231c;
+}
+
+/* The card inside is clipped, so its shadow is on this box */
 .palette-modal.c-modal--container {
-  background: var(--kt-modal, #111111) var(--kt-grain-img, url('/grain-a12.png')) repeat !important;
-  background-size: 256px 256px !important;
-  border: 1px solid var(--kt-menu-border, #404040);
-  border-radius: var(--kt-corner);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  background: none;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
 }
 </style>

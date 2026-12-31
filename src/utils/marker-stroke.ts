@@ -54,8 +54,8 @@ export function pickStroke(words: string, near: Look[]) {
   return key;
 }
 
-/** The outline as an SVG path. Width and height include the room around the words. */
-export function strokePath(w: number, h: number, key: string, room = { left: 7, right: 8 }, dx = 0, dy = 0) {
+/** The outline as an SVG path. Width and height include the room around the words. `move` can put each point somewhere else. */
+export function strokePath(w: number, h: number, key: string, room = { left: 7, right: 8 }, dx = 0, dy = 0, strands = 9, move = (x: number, y: number) => [x, y]) {
   const v = look(key);
   const r = random(hash(`ends ${key}`));
   const between = (a: number, b: number) => a + (b - a) * r();
@@ -66,7 +66,8 @@ export function strokePath(w: number, h: number, key: string, room = { left: 7, 
   const add = (...p: number[]) => {
     for (let i = 0; i < p.length; i += 2) {
       const y = Math.min(h, Math.max(0, p[i + 1] + tilt * (0.5 - p[i] / w)));
-      path += `${i ? 'L' : 'M'}${(p[i] + dx).toFixed(1)} ${(y + dy).toFixed(1)}`;
+      const [atX, atY] = move(p[i], y);
+      path += `${i ? 'L' : 'M'}${(atX + dx).toFixed(1)} ${(atY + dy).toFixed(1)}`;
     }
     path += 'Z';
   };
@@ -85,7 +86,7 @@ export function strokePath(w: number, h: number, key: string, room = { left: 7, 
   add(...body);
 
   // The frayed ends
-  const most = Math.min(9, Math.max(5, Math.round((h - 2 * top) / 2.1)));
+  const most = Math.min(strands, Math.max(5, Math.round((h - 2 * top) / 2.1)));
   for (const end of [0, 1]) {
     const m = Math.max(4, Math.round(most * v[2 + end]));
     const shape = v[4 + end];

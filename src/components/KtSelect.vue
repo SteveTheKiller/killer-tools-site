@@ -245,11 +245,11 @@ onBeforeUnmount(() => {
     <button
       v-if="clearable && picked"
       type="button"
-      class="kt-select-clear kt-cut kt-cut-bare kt-cut-icon kt-cut-inside"
+      class="kt-select-clear kt-cut kt-cut-bare kt-cut-icon kt-cut-inside kt-cut-close"
       :aria-label="t('tools.hmac-generator.ui.clear')"
       @click="emit('clear'); close(true)"
     >
-      <icon-mdi-close aria-hidden="true" />
+      <CloseMark />
     </button>
     <Teleport to="body">
       <div v-if="open" ref="list" class="kt-select-list kt-list" :style="place" @mousedown="onPress">

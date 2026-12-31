@@ -35,15 +35,57 @@ function linesOf(element: HTMLElement, box: DOMRect) {
   return lines;
 }
 
+/** What the stroke of an open tab leaves free all round. */
+const FREE = 3;
+
+/** The corners of a tab's paper, clockwise from the top left, from the shape that the stylesheet cuts it with. */
+function cornersOf(shape: string, width: number, height: number) {
+  const place = (text: string, size: number) => [...text.matchAll(/(- ?)?([\d.]+)(px|%)/g)].reduce((sum, [, less, n, unit]) => sum + (less ? -1 : 1) * Number(n) * (unit === '%' ? size / 100 : 1), 0);
+  return [...shape.matchAll(/(calc\([^)]*\)|[\d.]+(?:px|%)) (calc\([^)]*\)|[\d.]+(?:px|%))/g)].map(([, x, y]) => [place(x, width), place(y, height)]);
+}
+
+/** The stroke of an open tab fills it, between the tab's own slanted edges. */
+function fill(mark: Marked, tab: HTMLElement) {
+  const { width, height } = tab.getBoundingClientRect();
+  const corners = cornersOf(getComputedStyle(tab, '::after').clipPath, width, height);
+  if (corners.length !== 4 || width < 28) {
+    return;
+  }
+  const [a, b, c, d] = corners.map(([x, y], i) => [x + (i % 3 ? -FREE : FREE), y + (i < 2 ? FREE : -FREE)]);
+  const [wide, high] = [width - 2 * FREE, height - 2 * FREE];
+  paint(mark, width, height, strokePath(wide, high, mark.key, undefined, 0, 0, 16, (x, y) => [0, 1].map((n) => {
+    const top = a[n] + (b[n] - a[n]) * x / wide;
+    const foot = d[n] + (c[n] - d[n]) * x / wide;
+    return top + (foot - top) * y / high;
+  })));
+}
+
+/** Shows the stroke as the picture of the heading's layer, which has this size. */
+function paint(mark: Marked, width: number, height: number, path: string) {
+  const { element } = mark;
+  const ink = getComputedStyle(element).getPropertyValue('--marker-ink').trim();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none"><path fill="${ink}" d="${path}"/></svg>`;
+  if (svg !== mark.drawn) {
+    mark.drawn = svg;
+    element.style.setProperty('--marker-stroke', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+    // The letters are only dark once there is a stroke behind them
+    element.setAttribute('data-marker', '');
+  }
+}
+
 function draw(mark: Marked) {
   const { element, key } = mark;
+  const tab = element.closest<HTMLElement>('.kt-tab');
+  if (tab) {
+    fill(mark, tab);
+    return;
+  }
   const box = element.getBoundingClientRect();
   const lines = linesOf(element, box);
   if (!lines.length) {
     return;
   }
-  const style = getComputedStyle(element);
-  const room = headingRoom(Number.parseFloat(style.fontSize));
+  const room = headingRoom(Number.parseFloat(getComputedStyle(element).fontSize));
   const { left, right, edge } = room;
   // The picture is as large as the heading and the room around it, the same as its layer in the stylesheet.
   // Lines closer than their strokes are high share the space between them, so that each still has its own.
@@ -54,13 +96,7 @@ function draw(mark: Marked) {
     const bottom = below ? Math.min(line.bottom + edge, (line.bottom + below.top) / 2 - 0.5) : line.bottom + edge;
     return strokePath(line.right - line.left + left + right, bottom - top, i ? `${key} line ${i}` : key, room, line.left, top + edge);
   });
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${box.width + left + right} ${box.height + 2 * edge}" preserveAspectRatio="none"><path fill="${style.getPropertyValue('--marker-ink').trim()}" d="${paths.join('')}"/></svg>`;
-  if (svg !== mark.drawn) {
-    mark.drawn = svg;
-    element.style.setProperty('--marker-stroke', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
-    // The letters are only dark once there is a stroke behind them
-    element.setAttribute('data-marker', '');
-  }
+  paint(mark, box.width + left + right, box.height + 2 * edge, paths.join(''));
 }
 
 function find() {

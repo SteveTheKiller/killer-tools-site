@@ -160,6 +160,20 @@ html:not(.dark) .kt-cut-bare:focus-visible { --cut-face: color-mix(in srgb, #000
   html.dark .kt-cut-bare:not(:disabled, .disabled):hover { --cut-ink: #fff; }
 }
 
+/* A button that closes or clears something: a thin red X (CloseMark.vue), and white on a red piece under the pointer */
+html[data-kt-theme] .kt-cut-close.kt-cut-close.kt-cut-close {
+  --cut-hover: #C42B1C;
+  --cut-pressed: #8D1F14;
+  --cut-edge: color-mix(in srgb, #fff 55%, #C42B1C);
+  --cut-ink: #ff6666;
+}
+html:is([data-kt-theme='decay'], [data-kt-theme='malaise'], [data-kt-theme='sepulchre'], [data-kt-theme='mourning']) .kt-cut-close.kt-cut-close.kt-cut-close { --cut-ink: #ff8a8a; }
+html[data-kt-theme='light'] .kt-cut-close.kt-cut-close.kt-cut-close { --cut-edge: #5e150e; --cut-ink: #a81c1c; }
+html[data-kt-theme] .kt-cut-close.kt-cut-close.kt-cut-close:is(:active, :focus-visible) { --cut-face: #C42B1C; --cut-ink: #fff; }
+@media (hover: hover) {
+  html[data-kt-theme] .kt-cut-close.kt-cut-close.kt-cut-close:hover { --cut-ink: #fff; }
+}
+
 /* On the title bar */
 .kt-titlebar-shell { --cut-under: var(--kt-chrome); }
 html.dark .kt-titlebar-shell .kt-cut-bare { --cut-ink: rgba(255, 255, 255, 0.9); }
@@ -704,10 +718,13 @@ html[data-kt-theme='light'] .kt-tab.kt-tab { color: rgba(0, 0, 0, 0.72); }
 html[data-kt-theme] .kt-tab.kt-tab[aria-selected='true'] { cursor: default; }
 .kt-tab-name { display: inline-block; }
 .kt-tab[aria-selected='true'] .kt-tab-name { --marker: 1; }
+/* The stroke has the tab's size and not the name's, and lies on the tab's paper */
+html .kt-tab .kt-tab-name[data-marker][data-marker][data-marker] { position: static; isolation: auto; }
+.kt-tab .kt-tab-name[data-marker]::before { inset: 0; }
 .kt-tab[aria-selected='true']::after {
   content: '';
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   inset: 0;
   clip-path: polygon(var(--tab));
   background: var(--kt-term-bg) var(--kt-grain-img, none) 0 0 / 256PX 256PX;
@@ -715,15 +732,28 @@ html[data-kt-theme] .kt-tab.kt-tab[aria-selected='true'] { cursor: default; }
 @media (hover: hover) {
   html[data-kt-theme] .kt-tab.kt-tab:not([aria-selected='true']):hover { color: #fff; }
   html[data-kt-theme='light'] .kt-tab.kt-tab:not([aria-selected='true']):hover { color: #000; }
+  /* A closed tab under the pointer is a loose piece that rises by one pixel, with the paper's edge below it, as a button does */
+  .kt-tab:not([aria-selected='true']):hover {
+    --tab-face: color-mix(in srgb, #fff 24%, var(--kt-bg));
+    --tab-edge: color-mix(in srgb, #fff 52%, var(--kt-bg));
+    translate: 0 -1PX;
+  }
+  html[data-kt-theme='light'] .kt-tab:not([aria-selected='true']):hover { --tab-face: color-mix(in srgb, #fff 80%, var(--kt-bg)); --tab-edge: color-mix(in srgb, #000 40%, var(--kt-bg)); }
+  .kt-tab:not([aria-selected='true']):hover::before,
   .kt-tab:not([aria-selected='true']):hover::after {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 4PX 4PX 3PX;
-    clip-path: polygon(0 2PX, 100% 0, calc(100% - 2PX) 100%, 2PX calc(100% - 1PX));
-    background: color-mix(in srgb, #fff 15%, var(--kt-bg));
+    inset: 4PX 4PX 5PX;
+    clip-path: polygon(0 0, 100% 3PX, calc(100% - 3PX) 100%, 3PX calc(100% - 2PX));
+    background: var(--tab-face);
   }
-  html[data-kt-theme='light'] .kt-tab:not([aria-selected='true']):hover::after { background: color-mix(in srgb, #000 15%, var(--kt-bg)); }
+  .kt-tab:nth-child(2n):not([aria-selected='true']):hover::before,
+  .kt-tab:nth-child(2n):not([aria-selected='true']):hover::after { clip-path: polygon(0 2PX, 100% 0, calc(100% - 4PX) calc(100% - 1PX), 2PX 100%); }
+  .kt-tab:not([aria-selected='true']):hover::after { z-index: -2; background: var(--tab-edge); translate: 0 2PX; }
+  .kt-tab:not([aria-selected='true']):hover:active { --tab-face: color-mix(in srgb, #fff 12%, var(--kt-bg)); translate: 0 0; }
+  html[data-kt-theme='light'] .kt-tab:not([aria-selected='true']):hover:active { --tab-face: color-mix(in srgb, #000 14%, var(--kt-bg)); }
+  .kt-tab:not([aria-selected='true']):hover:active::after { translate: 0 0; }
 }
 /* The open tab and its page are one piece of paper, so the page's top is level */
 .kt-terminal.kt-tab-page.kt-tab-page {

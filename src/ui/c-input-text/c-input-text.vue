@@ -197,9 +197,9 @@ defineExpose({
           :spellcheck="spellcheck ?? (rawText ? false : undefined)"
         >
 
-        <c-button v-if="clearable && value" variant="text" circle size="small" @click="value = ''">
-          <icon-mdi-close />
-        </c-button>
+        <button v-if="clearable && value" type="button" class="input-clear kt-cut kt-cut-bare kt-cut-icon kt-cut-inside kt-cut-close" :aria-label="t('tools.hmac-generator.ui.clear')" @click="value = ''; focus()">
+          <CloseMark />
+        </button>
 
         <c-button v-if="type === 'password'" variant="text" circle size="small" @click="showPassword = !showPassword">
           <icon-mdi-eye v-if="!showPassword" />
@@ -289,6 +289,16 @@ defineExpose({
         color: v-bind('appTheme.text.mutedColor');
       }
     }
+  }
+
+  .input-clear {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    font-size: 16px;
   }
 
   &.disabled .input-wrapper {

@@ -64,8 +64,8 @@ const details = computed(() => [
           <icon-mdi-eye-off v-if="showPassword" />
           <icon-mdi-eye v-else />
         </button>
-        <button v-if="password" class="ps-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.passwordStrengthAnalyser.ui.clearLabel')" :aria-label="t('tools.passwordStrengthAnalyser.ui.clearLabel')" @click="password = ''">
-          <icon-mdi-close />
+        <button v-if="password" class="ps-icon-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside kt-cut-close" :title="t('tools.passwordStrengthAnalyser.ui.clearLabel')" :aria-label="t('tools.passwordStrengthAnalyser.ui.clearLabel')" @click="password = ''">
+          <CloseMark />
         </button>
       </div>
 

@@ -83,8 +83,8 @@ const { copy } = useCopy({ source: hmac, text: t('tools.hmac-generator.ui.copied
             type="text"
             spellcheck="false"
           >
-          <button v-if="secret" class="hm-icon-btn kt-cut kt-cut-bare kt-cut-inside" :title="t('tools.hmac-generator.ui.clear')" :aria-label="t('tools.hmac-generator.ui.clear')" @click="secret = ''">
-            <icon-mdi-close />
+          <button v-if="secret" class="hm-icon-btn kt-cut kt-cut-bare kt-cut-icon kt-cut-inside kt-cut-close" :title="t('tools.hmac-generator.ui.clear')" :aria-label="t('tools.hmac-generator.ui.clear')" @click="secret = ''">
+            <CloseMark />
           </button>
         </div>
       </div>

@@ -25,8 +25,8 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
           <span class="beta-sub">{{ t('components.androidBetaBanner.subtitle') }}</span>
         </span>
       </RouterLink>
-      <button class="beta-close kt-cut kt-cut-bare kt-cut-inside" type="button" :aria-label="t('components.androidBetaBanner.dismiss')" @click="dismissed = true">
-        &#215;
+      <button class="beta-close kt-cut kt-cut-bare kt-cut-icon kt-cut-inside kt-cut-close" type="button" :aria-label="t('components.androidBetaBanner.dismiss')" @click="dismissed = true">
+        <CloseMark />
       </button>
     </div>
   </div>
@@ -93,10 +93,14 @@ const visible = computed(() => !isNativeApp && !dismissed.value && route.name !=
 }
 
 .beta-close {
-  align-self: stretch;
-  width: 34px;
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 28px;
+  height: 28px;
+  margin: 7px 8px 0;
+  padding: 0;
   font-size: 17px;
-  line-height: 1;
 }
 
 @media (max-width: 640px) {
