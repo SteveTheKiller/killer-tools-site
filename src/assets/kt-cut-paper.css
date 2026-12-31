@@ -458,7 +458,7 @@ html[data-kt-theme] .kt-cut.kt-cut.kt-cut:focus-visible::after {
 }
 /* A ring is the piece's four corners, then the same four further in */
 .kt-quad::after,
-html[data-kt-theme] :is([aria-pressed='true'] > .kt-quad, .kt-quad[data-picked])::before {
+html[data-kt-theme] [aria-pressed='true'] > .kt-quad::before {
   --ring: 1PX;
   content: '';
   position: absolute;
@@ -472,7 +472,7 @@ html[data-kt-theme] :is([aria-pressed='true'] > .kt-quad, .kt-quad[data-picked])
   background: linear-gradient(to bottom right, var(--kt-edge-light) 50%, var(--kt-edge-dark) 50%);
 }
 /* The picked one has a frame around it in the accent. The gap tells the two apart when they have the same color. */
-html[data-kt-theme] :is([aria-pressed='true'] > .kt-quad, .kt-quad[data-picked])::before {
+html[data-kt-theme] [aria-pressed='true'] > .kt-quad::before {
   --ring: 2PX;
   inset: -3.5PX;
   background: var(--kt-accent);

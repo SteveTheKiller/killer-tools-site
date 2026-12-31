@@ -118,10 +118,12 @@ function localeRank(code: string) {
 const localeOptions = computed(() =>
   [...availableLocales].sort((a, b) => localeRank(a) - localeRank(b)).map((code, i) => ({
     label: () => h('span', { class: 'locale-menu-name' }, [
-      h('span', `${localesLong[displayKey(code)] ?? code}${code === locale.value ? ' ✓' : ''}`),
-      h('span', { class: 'locale-code', style: 'opacity: 0.6;' }, localeCodes[code] ?? code),
+      h('span', localesLong[displayKey(code)] ?? code),
+      h('span', { class: 'locale-code' }, localeCodes[code] ?? code),
     ]),
-    icon: () => h('span', { 'class': `kt-quad kt-quad-${i % 5 + 1} locale-menu-flag`, 'data-picked': code === locale.value || undefined, 'aria-hidden': 'true' }, [
+    props: code === locale.value ? { 'aria-current': 'true' } : undefined,
+    // Neither the next one below nor the one beside it, 10 or 15 further on, has the same shape
+    icon: () => h('span', { 'class': `kt-quad kt-quad-${(i + Math.floor(i / 5)) % 5 + 1} locale-menu-flag`, 'aria-hidden': 'true' }, [
       h('span', {
         class: 'kt-quad-art',
         innerHTML: (flags[displayKey(code)] ?? flags.en).replace('<svg ', '<svg width="100%" height="100%" '),
@@ -155,68 +157,75 @@ function selectLocale(code: string) {
 <style>
 /* The menu is teleported to body, so these rules cannot be scoped. It never runs
    past the bottom of the window: it scrolls on its own without dragging the page.
-   One column of 28 rows is about 970px tall, so any window shorter than 1080px
-   (phones and most desktop windows alike) gets two columns at half the height.
-   Desktop windows show it at 90% of that size, so there the limit is 972px.
-   Sides use logical properties so the divider and insets mirror in right to left
-   languages. */
-.locale-menu-name { display: flex; justify-content: space-between; gap: 12px; min-width: 138px; }
+   The 30 languages stand in three columns of 10, or in two of 15 where three have no
+   room, and each column runs from the top down. Sides use logical properties so the
+   divider and insets mirror in right to left languages. */
+/* The menus' face. Its usual fallback is Courier New, which stretches Arabic and Hebrew letters. */
+.locale-menu-name { display: flex; justify-content: space-between; gap: 12px; font-family: 'KtKiller', 'Segoe UI', system-ui, sans-serif; }
+.locale-code { opacity: 0.6; }
 .kt-quad.locale-menu-flag { width: 21PX; height: 20PX; }
 .locale-menu.n-dropdown-menu {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(10, auto);
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: 8px;
   max-width: calc(100vw - 16px);
   max-height: calc(100dvh - 80px);
+  /* The hover highlight is inset 4px on each side of a row but runs its full
+     height, so the sides get 4px less than the top and bottom. With the 1px
+     frame that puts every highlight 8px from the menu edge on all four sides. */
+  padding: 7px 3px !important;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
-@media (max-height: 972px),(max-height: 1080px) and (max-width: 765px) {
+.locale-menu.n-dropdown-menu .n-dropdown-option-body__prefix {
+  /* Flag 7px inside the highlight, 8px before the name */
+  flex: none;
+  width: 40PX !important;
+  padding-inline-start: 11PX;
+  justify-content: flex-start !important;
+}
+.locale-menu.n-dropdown-menu .n-dropdown-option-body__suffix {
+  min-width: 0 !important;
+  /* Code column ends 8px inside the highlight (4px inset + 8px) */
+  padding: 0 !important;
+  padding-inline-end: 12px !important;
+}
+
+/* The current language is a selected piece, as in the site's own lists (kt-cut-paper.css) */
+html[data-kt-theme] .locale-menu.n-dropdown-menu .n-dropdown-option-body[aria-current].n-dropdown-option-body::before { background: var(--kt-selection) !important; }
+html[data-kt-theme] .locale-menu.n-dropdown-menu .n-dropdown-option-body[aria-current].n-dropdown-option-body--pending::before { background: linear-gradient(var(--kt-selection-hover), var(--kt-selection-hover)), var(--kt-selection) !important; }
+.locale-menu [aria-current] .locale-menu-name { color: var(--kt-selection-text); }
+.locale-menu [aria-current] .locale-code { opacity: 0.85; }
+
+@media (max-width: 765px) {
   .locale-menu.n-dropdown-menu {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    /* The hover highlight is inset 4px on each side of a row but runs its full
-       height, so the sides get 4px less than the top and bottom. With the 1px
-       frame that puts every highlight 8px from the menu edge on all four sides. */
-    padding: 7px 3px !important;
+    grid-template-rows: repeat(15, auto);
+    column-gap: 0;
   }
   /* Subtle divider between the columns, like the apps' two-column menus: a few px
      of air on each side (8px to the highlight), fading out at the first and last rows. */
-  .locale-menu.n-dropdown-menu > .n-dropdown-option:nth-child(odd) {
+  .locale-menu.n-dropdown-menu > .n-dropdown-option:nth-child(-n + 15) {
     --kt-locale-divider: var(--kt-menu-border, rgba(255, 255, 255, 0.12));
     padding-inline-end: 4px;
     border-inline-end: 1px solid var(--kt-locale-divider);
   }
-  .locale-menu.n-dropdown-menu > .n-dropdown-option:nth-child(even) {
+  .locale-menu.n-dropdown-menu > .n-dropdown-option:nth-child(n + 16) {
     margin-inline-start: 4px;
   }
   .locale-menu.n-dropdown-menu > .n-dropdown-option:first-child {
     border-image: linear-gradient(to bottom, transparent, var(--kt-locale-divider)) 1;
   }
-  .locale-menu.n-dropdown-menu > .n-dropdown-option:nth-last-child(-n + 2):nth-child(odd) {
+  .locale-menu.n-dropdown-menu > .n-dropdown-option:nth-child(15) {
     border-image: linear-gradient(to bottom, var(--kt-locale-divider), transparent) 1;
-  }
-  .locale-menu.n-dropdown-menu .n-dropdown-option-body__label > span {
-    min-width: 0 !important;
-    /* 12px like the one-column menu, so Bahasa Indonesia never touches id-ID */
-    gap: 12px !important;
-  }
-  .locale-menu.n-dropdown-menu .n-dropdown-option-body__prefix {
-    /* Flag 7px inside the highlight, 8px before the name */
-    flex: none;
-    width: 40PX !important;
-    padding-inline-start: 11PX;
-    justify-content: flex-start !important;
-  }
-  .locale-menu.n-dropdown-menu .n-dropdown-option-body__suffix {
-    min-width: 0 !important;
-    /* Code column ends 8px inside the highlight (4px inset + 8px) */
-    padding: 0 !important;
-    padding-inline-end: 12px !important;
   }
 }
 /* On a phone the flag button sits about 48px in from the window's end edge, so
    the end-anchored menu would run off the far side. Slide it into that spare room.
    Its rows are as tight as Bahasa Indonesia needs at 375px. */
-@media (max-height: 1080px) and (max-width: 420px) {
+@media (max-width: 420px) {
   .locale-menu.n-dropdown-menu {
     margin-inline-end: -40px;
   }
@@ -235,7 +244,7 @@ function selectLocale(code: string) {
   }
 }
 /* The smallest phones have room for the languages' names and not for their codes */
-@media (max-height: 1080px) and (max-width: 359px) {
+@media (max-width: 359px) {
   .locale-menu .locale-code { display: none; }
 }
 </style>
