@@ -83,10 +83,12 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   <BaseLayout>
     <div :class="isFullscreen ? 'tool-wrapper-fullscreen' : 'tool-wrapper'">
       <div v-if="isFullscreen && !noHeader" class="tool-header-compact">
-        <KtIcon v-if="route.meta.icon" class="tool-header-icon" :name="route.meta.icon as IconName" large alive />
-        <div class="tool-header-compact-left">
-          <span class="tool-title-compact" role="heading" aria-level="1">{{ toolTitle }}</span>
-          <span class="tool-desc-compact">{{ toolDescription }}</span>
+        <div class="tool-header-compact-name">
+          <KtIcon v-if="route.meta.icon" class="tool-header-icon" :name="route.meta.icon as IconName" large alive />
+          <div class="tool-header-compact-left">
+            <span class="tool-title-compact" role="heading" aria-level="1">{{ toolTitle }}</span>
+            <span class="tool-desc-compact">{{ toolDescription }}</span>
+          </div>
         </div>
         <div id="tool-header-extra" class="tool-header-extra" />
         <div class="tool-header-compact-right">
@@ -140,6 +142,11 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   padding: 8px 16px 6px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   margin-bottom: 8px;
+
+  /* The icon has an empty rim of 4 pixels, and the titles need the room */
+  @media (max-width: 765px) {
+    padding-inline: 12px;
+  }
 }
 
 /* Clear of the marker stroke, which reaches past the name by up to 8/13 of its size */
@@ -149,12 +156,34 @@ const headerLink = computed<{ label: string, href: string } | undefined>(
   .tool-header & {
     margin-inline-end: 25PX;
   }
+
+  /* Nearly as tall as the title and one row of the byline, which are 54 pixels, and in their middle. With more rows it stays up there. */
+  .tool-header-compact &.kt-icon {
+    width: 48PX !important;
+    height: 48PX !important;
+    margin-block-start: 3PX;
+    margin-inline-end: 18PX;
+
+    @media (max-width: 765px) {
+      width: 40PX !important;
+      height: 40PX !important;
+      margin-block-start: 0;
+      margin-inline-end: 20PX;
+    }
+  }
 }
 
 .tool-header-compact-left {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tool-header-compact-name {
+  display: flex;
+  align-items: flex-start;
   /* A long description wraps instead of running off the screen's edge */
   flex: 0 1 auto;
   min-width: 0;

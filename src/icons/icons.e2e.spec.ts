@@ -24,7 +24,7 @@ test('a tool has the same icon in the sidebar, on its card, in the search and on
   const header = page.locator('.tool-header-icon');
   const own = await drawing(header);
   expect(own.length).toBeGreaterThan(100);
-  expect((await header.boundingBox())!.width).toBe(32);
+  expect((await header.boundingBox())!.width).toBe(48);
   expect(await drawing(page.locator('.n-menu-item-content--selected .kt-icon'))).toBe(own);
 
   const found = (await search(page, 'Domain Lookup')).locator('.kt-icon');
