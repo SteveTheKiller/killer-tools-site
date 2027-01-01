@@ -5,6 +5,7 @@ import { defineStore } from 'pinia';
 import { computed, nextTick, watch, watchEffect } from 'vue';
 import { EXPOSURE_ACCENT, EXPOSURE_IS_OUT } from '@/exposure';
 import { FIRST_LOOK } from '@/first-look';
+import { silverIcons } from '@/icons';
 import { accentCache, accentTriple, accentVars, mainButtonVars, selectionVars, themeInputColor } from '@/themes';
 import { fieldVars } from '@/utils/cut-fields';
 import { applyExposure, clearExposure } from '@/utils/exposure-film';
@@ -71,6 +72,7 @@ export const useStyleStore = defineStore('style', {
       d.setAttribute('data-kt-accent', activeAccent.value);
       d.setAttribute('data-kt-grain', ktGrain.value ? 'on' : 'off');
       whiteNames.value = ktTheme.value === 'exposure';
+      silverIcons.value = ktTheme.value !== 'light';
 
       const t = accentTriple(ktTheme.value, activeAccent.value);
       // A colored theme has none of these and falls back to the static per-theme CSS table

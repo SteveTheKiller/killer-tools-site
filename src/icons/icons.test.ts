@@ -2,8 +2,9 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
+import { nextTick } from 'vue';
 import KtIcon from '@/components/KtIcon.vue';
-import { runnerMarkup } from '.';
+import { runnerMarkup, silverIcons } from '.';
 import icons from './killer-icons.json';
 
 // The apps have their own icon, which goes with their name (APP_BRAND)
@@ -47,6 +48,26 @@ describe('the Killer icons', () => {
     const svg = new DOMParser().parseFromString(decodeURIComponent(drawing), 'image/svg+xml').documentElement;
     expect([svg.tagName, svg.getAttribute('viewBox')]).toEqual(['svg', '-2 -2 20 20']);
     expect(decodeURIComponent(drawing)).toContain(icons.copy);
+  });
+
+  it('has silver edges in the dark themes, from top to bottom, and its own white ones in Light', async () => {
+    const copy = mount(KtIcon, { props: { name: 'copy' } });
+    const bug = mount(KtIcon, { props: { name: 'bug-search', alive: true } });
+    const drawings = () => [decodeURIComponent((copy.element as HTMLImageElement).src), bug.html()];
+    const colors = (drawing: string) => [...new Set(drawing.match(/#[\da-f]{6}/g))].sort();
+
+    silverIcons.value = true;
+    await nextTick();
+    for (const drawing of drawings()) {
+      expect(colors(drawing)).toEqual(['#070707', '#808080', '#b8b8b8', '#c0c0c0']);
+      expect(drawing).toMatch(/x1="0" y1="0" x2="0" y2="16"/);
+    }
+
+    silverIcons.value = false;
+    await nextTick();
+    for (const drawing of drawings()) {
+      expect(colors(drawing)).toEqual(['#070707', '#b4b4b4', '#f1f1f1', '#ffffff']);
+    }
   });
 
   it('draws two running bugs with color names of their own', () => {

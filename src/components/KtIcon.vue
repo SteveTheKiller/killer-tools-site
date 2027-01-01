@@ -7,7 +7,8 @@ import { canRun, FIELD, iconImage, runnerMarkup } from '@/icons';
 const props = defineProps<{ name: IconName, large?: boolean, alive?: boolean, run?: boolean }>();
 
 const runner = computed(() => props.alive && canRun(props.name));
-const legs = runnerMarkup(useId());
+const id = useId();
+const legs = computed(() => runnerMarkup(id));
 
 const icon = ref<Element>();
 const pointed = ref(false);
