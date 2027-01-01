@@ -91,8 +91,8 @@ const tools = computed<ToolCategory[]>(() => [
         <c-tooltip v-if="showSetup" class="tb-tip" :tooltip="t('tools.setup.description')" position="bottom">
           <RouterLink to="/setup" class="tb-app tb-setup" aria-label="KillerSetup">
             <img class="tb-app-mark" v-bind="picture('/brand/killersetup.png?v=16aaf0a3', 28)" alt="">
-            <img class="tb-setup-wm on-dark" v-bind="picture('/brand/killersetup-whole-dark.png', 39, 'h')" alt="">
-            <img class="tb-setup-wm on-light" v-bind="picture('/brand/killersetup-whole-light.png', 39, 'h')" alt="">
+            <img class="tb-setup-wm on-dark" v-bind="picture('/brand/killersetup-whole-dark.png', 58, 'h')" alt="">
+            <img class="tb-setup-wm on-light" v-bind="picture('/brand/killersetup-whole-light.png', 58, 'h')" alt="">
           </RouterLink>
         </c-tooltip>
         <div class="tb-spacer" flex-1 />
@@ -181,13 +181,14 @@ const tools = computed<ToolCategory[]>(() => [
   height: 28px;
 }
 
-/* Box and name in one picture, with free room above and below the art, so the bar stays as high as it is.
-   There is more of it below, and the margins bring the art itself to the middle. */
+/* Box and name in one picture, as high as the app's logo in the landing pages' bar: the art is 38px of the bar's 45.
+   The picture has free room above and more of it below. The margins bring the art to the middle, and the bar stays
+   as high as it is. */
 .tb-setup-wm {
   flex: none;
   width: auto;
-  height: 39px;
-  margin-block: -1px -8px;
+  height: 58px;
+  margin-block: -6PX -15PX;
 }
 
 .tb-setup-wm.on-light,
@@ -225,7 +226,7 @@ html:not(.dark) .tb-setup-wm.on-light {
 }
 
 /* Step 1: KillerSetup keeps only its mark, or the search field has no room */
-@media (max-width: 900px) {
+.setup-as-mark() {
   .tb-app {
     justify-content: center;
     width: 38px;
@@ -239,6 +240,13 @@ html:not(.dark) .tb-setup-wm.on-light {
   .tb-app .tb-app-mark {
     display: block;
   }
+}
+
+@media (max-width: 1019px) {
+  .tb-row:not(.sider-collapsed) { .setup-as-mark(); }
+}
+@media (max-width: 949px) {
+  .tb-row { .setup-as-mark(); }
 }
 
 /* Step 2: the right-hand buttons sit closer together */
@@ -478,6 +486,5 @@ html[dir='rtl'] .menu-chevron.collapsed {
 /* Centered by hand, so that no picture lies between two pixels */
 @media (min-width: 766px) {
   .tb-app { height: 31PX; }
-  .tb-setup-wm { margin-top: 6PX; }
 }
 </style>

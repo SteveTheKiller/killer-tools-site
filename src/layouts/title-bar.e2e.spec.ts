@@ -48,6 +48,34 @@ for (const { width, lang, closed } of LAYOUTS) {
   });
 }
 
+// The narrowest bars with KillerSetup's whole logo, and one pixel less, where only its box is left
+for (const [width, lang, closed, whole] of [[1440, 'en', false, true], [1020, 'en', false, true], [1020, 'ar', false, true], [1019, 'en', false, false], [950, 'de', true, true], [949, 'de', true, false]] as const) {
+  test(`KillerSetup's logo ${whole ? 'fills the height of' : 'is only its box in'} the title bar, ${width} px, ${lang}, menu ${closed ? 'closed' : 'open'}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.addInitScript(([lang, closed]) => {
+      localStorage.setItem('locale', lang);
+      localStorage.setItem('isMenuCollapsed', closed);
+    }, [lang, String(closed)]);
+    await page.goto('/speed-test');
+    await page.locator('.tool-title-compact').waitFor();
+    const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+    const [bar, search, buttons] = [await box('.tb-row'), await box('.palette-wrap'), await box('.chrome-pickers')];
+    // The search has its full width at every one of them
+    expect(search.width).toBe(254);
+    await expect(page.locator('.tb-app-mark')).toBeVisible({ visible: !whole });
+    if (!whole) {
+      return;
+    }
+    const logo = await box('.tb-setup-wm.on-dark');
+    expect(logo.width).toBeCloseTo(206, 0);
+    // What can be seen of the picture, with its border, is between 15 and 266 of its 340 pixels
+    const [top, bottom] = [15, 266].map(edge => logo.y + logo.height * edge / 340);
+    expect(bottom - top).toBeCloseTo(38.4, 1);
+    expect(Math.abs((top + bottom) / 2 - (bar.y + bar.height / 2))).toBeLessThanOrEqual(0.5);
+    expect(Math.max(buttons.x - logo.x - logo.width, logo.x - buttons.x - buttons.width)).toBeGreaterThanOrEqual(12);
+  });
+}
+
 // The shape's four corners lie on the button's box or up to 1.2 px past it, never inside, and no side is level
 test('the menu button is cut from paper, covers its box, and rises by one pixel under the pointer', async ({ page }) => {
   await page.goto('/speed-test');

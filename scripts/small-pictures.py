@@ -34,8 +34,8 @@ HIGH = {
     f'brand/killermcp-whole-{look}': (33,)
     for look in ('dark', 'light')
 } | {
-    # On the front page, and in the top bar and the search
-    f'brand/killersetup-whole-{look}': (36, 39)
+    # On the front page, in the search, and in the top bar
+    f'brand/killersetup-whole-{look}': (36, 39, 58)
     for look in ('dark', 'light')
 } | {
     # In the top bar while the menu is closed
