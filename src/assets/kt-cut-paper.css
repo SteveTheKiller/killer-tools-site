@@ -216,7 +216,7 @@ html[data-kt-theme] .kt-cut-close.kt-cut-close.kt-cut-close {
   --cut-pressed: #8D1F14;
   --cut-ink: #ff6666;
 }
-html:is([data-kt-theme='decay'], [data-kt-theme='malaise'], [data-kt-theme='sepulchre']) .kt-cut-close.kt-cut-close.kt-cut-close { --cut-ink: #ff8a8a; }
+html:is([data-kt-theme='decay'], [data-kt-theme='delirium'][data-kt-accent='teal'], [data-kt-theme='sepulchre']) .kt-cut-close.kt-cut-close.kt-cut-close { --cut-ink: #ff8a8a; }
 html[data-kt-theme='light'] .kt-cut-close.kt-cut-close.kt-cut-close { --cut-ink: #a81c1c; }
 html[data-kt-theme] .kt-cut-close.kt-cut-close.kt-cut-close:is(:active, :focus-visible) { --cut-face: #C42B1C; --cut-ink: #fff; }
 @media (hover: hover) {

@@ -6,11 +6,11 @@ import { lineVars } from './utils/cut-fields';
 
 // ── KillerTools Grunge theme engine: six family themes + per-theme accents,
 // ported from the apps/landing pages. What a first visit gets is in first-look.ts.
-// Neutral themes (Dark, Light, Black) support eight accent colors; Bruised, Mourning and Sepulchre
-// have eight colors of their own (eight-colors.ts), and the other grunge themes have fixed palettes.
+// Neutral themes (Dark, Light, Black) support eight accent colors; Bruised, Mourning, Delirium
+// and Sepulchre have eight colors of their own (eight-colors.ts), and Decay has a fixed palette.
 
 export type KtThemeKey = 'dark' | 'light' | 'black' | EightTheme
-  | 'ectoplasm' | 'decay' | 'malaise' | 'delirium' | 'trashpolka' | 'exposure';
+  | 'decay' | 'trashpolka' | 'exposure';
 export type KtAccentKey = 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'magenta';
 export type KtAccentFamily = 'dark' | 'light' | 'black' | 'trashpolka' | 'exposure' | EightTheme;
 type KtInkFamily = Exclude<KtAccentFamily, EightTheme>;
@@ -201,10 +201,7 @@ const ACCENT_SELECTION: Record<KtAccentFamily, Record<KtAccentKey, SelectionLook
   ...forEachEight(theme => byColor(theme, ({ top, bottom, onSelection }): SelectionLook => [top, bottom, onSelection])),
 };
 const THEME_SELECTION: Record<Exclude<KtThemeKey, KtAccentFamily>, SelectionLook> = {
-  ectoplasm: ['#fff58a', '#ceb600', '#1e1f22'],
   decay: ['#6c6f60', '#5a5e4b', '#f2f4f3'],
-  malaise: ['#ffb199', '#d6957f', '#17171b'],
-  delirium: ['#ea991e', '#c67300', '#1e1f22'],
 };
 
 function selectionLook(theme: KtThemeKey, accent?: KtAccentKey | ''): SelectionLook {
@@ -302,8 +299,8 @@ interface DarkPalette {
   tableTd: string
   tableTh: string
   notif: string
-  /* App InputHoverBrush: full-strength hover border on inputs/selects
-     (Malaise sand #c2b280). Falls back to accent at 45% alpha. */
+  /* App InputHoverBrush: full-strength hover border on inputs/selects.
+     Falls back to accent at 45% alpha. */
   inputHover?: string
   accent: [number, number, number]
   accentHex: string
@@ -566,13 +563,8 @@ type Surfaces = Omit<DarkPalette, 'accent' | 'accentHex' | 'accentHover' | 'acce
 const SURFACES: Record<Exclude<KtThemeKey, 'light' | 'exposure' | EightTheme>, Surfaces> = {
   black: { bg: '#161616', chrome: '#000000', chromeBorder: '#1f1f1f', panel: '#000000', panelBorder: '#2a2a2a', input: '#000000', popup: '#202020', tableTd: '#161616', tableTh: '#161616', notif: '#202020' },
   dark: { bg: '#333333', chrome: '#1c1c1c', chromeBorder: '#3f3f3f', panel: '#3a3a3a', panelBorder: '#3f3f3f', input: '#2b2b2b', popup: '#141414', tableTd: '#2f2f2f', tableTh: '#262626', notif: '#141414' },
-  // The grunge themes, ported from the landing pages (kp.css/kd.css). Unlike
-  // Bruised these carry a REAL accent of their own, so textAccent is
-  // that accent rather than a warm cream.
-  ectoplasm: { bg: '#293c3f', chrome: '#314548', chromeBorder: '#096366', panel: '#293c3f', panelBorder: '#096366', input: '#223335', popup: '#1c292b', tableTd: '#293c3f', tableTh: '#096366', notif: '#1c292b', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#ead900' },
+  // Ported from the landing pages (kp.css/kd.css). Its textAccent is its own accent.
   decay: { bg: '#403f3b', chrome: '#514e48', chromeBorder: '#5c554c', panel: '#403f3b', panelBorder: '#5c554c', input: '#35342f', popup: '#2b2d32', tableTd: '#403f3b', tableTh: '#5c554c', notif: '#2b2d32', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#d1c8aa' },
-  malaise: { bg: '#303638', chrome: '#3f4947', chromeBorder: '#394742', panel: '#303638', panelBorder: '#394742', input: '#232a2b', popup: '#171c1d', tableTd: '#303638', tableTh: '#394742', notif: '#171c1d', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#ffb199' },
-  delirium: { bg: '#343344', chrome: '#3e3c50', chromeBorder: '#5c527d', panel: '#343344', panelBorder: '#5c527d', input: '#2b2a38', popup: '#24212b', tableTd: '#343344', tableTh: '#5c527d', notif: '#24212b', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#f29200' },
   // KillerUI Themes/TrashPolka.xaml: Surface #333 pane, black chrome, Pane #3a3a3a cards
   trashpolka: { bg: '#333333', chrome: '#000000', chromeBorder: '#3f3f3f', panel: '#3a3a3a', panelBorder: '#4a4a4a', input: '#000000', popup: '#121212', tableTd: '#3a3a3a', tableTh: '#2e2e2e', notif: '#121212', text: '#f2f2f2', text2: '#bdbdbd' },
 };
@@ -591,13 +583,9 @@ function surfacesOf(theme: Exclude<KtThemeKey, 'light'>, accent?: KtAccentKey | 
 
 // Fixed button/control colors for the themes whose accents are in the CSS var table
 const FIXED_ACCENTS: Partial<Record<KtThemeKey, AccentTriple>> = {
-  // Grunge themes: base = the theme's own accent; sel = the landing tab-edge.
+  // base = the theme's own accent; sel = the landing tab-edge.
   // Primary/hover/pressed trios match KillerUI Themes/*.xaml (audited 2026-11-23).
-  // Malaise: peach primary, mint tab edge in App.vue.
-  ectoplasm: { base: '#ead900', hover: '#eddf29', pressed: '#beb109', sel: 'rgba(234, 217, 0, 0.42)', rgb: [234, 217, 0] },
   decay: { base: '#d1c8aa', hover: '#c2b280', pressed: '#9a8f68', sel: '#8a8a78', rgb: [209, 200, 170] },
-  malaise: { base: '#ffb199', hover: '#ff8f6e', pressed: '#e85e80', sel: '#365b58', rgb: [255, 177, 153] },
-  delirium: { base: '#f29200', hover: '#e29929', pressed: '#b47009', sel: '#cf1020', rgb: [242, 146, 0] },
 };
 
 function eightControls(theme: EightTheme, accent?: KtAccentKey | ''): AccentTriple {
@@ -639,11 +627,9 @@ export const ktThemes: KtThemeDef[] = [
   ...(EXPOSURE_IS_OUT ? [{ key: 'exposure', label: 'Exposure', isDark: true, swatchBg: exposure.orange.page, swatchAccent: exposure.orange.fill } as const] : []),
   eightPiece('bruised', 'Bruised'),
   eightPiece('mourning', 'Mourning'),
+  eightPiece('delirium', 'Delirium'),
   eightPiece('sepulchre', 'Sepulchre'),
-  { key: 'ectoplasm', label: 'Ectoplasm', isDark: true, swatchBg: '#5e1764', swatchAccent: '#ead900' },
   { key: 'decay', label: 'Decay', isDark: true, swatchBg: '#403f3b', swatchAccent: '#d1c8aa' },
-  { key: 'malaise', label: 'Malaise', isDark: true, swatchBg: '#563343', swatchAccent: '#ffb199' },
-  { key: 'delirium', label: 'Delirium', isDark: true, swatchBg: '#641d25', swatchAccent: '#f29200' },
 ];
 
 export const ktThemeByKey = Object.fromEntries(ktThemes.map(t => [t.key, t])) as Record<KtThemeKey, KtThemeDef>;

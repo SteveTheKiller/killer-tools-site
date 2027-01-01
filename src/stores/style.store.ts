@@ -14,7 +14,7 @@ import { grainTileUrl, parseColor } from '@/utils/grain-tile';
 import { whiteNames } from '@/utils/px';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
 
-const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', ...EIGHT_THEMES, 'ectoplasm', 'decay', 'malaise', 'delirium', 'trashpolka', ...(EXPOSURE_IS_OUT ? ['exposure' as const] : [])];
+const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', ...EIGHT_THEMES, 'decay', 'trashpolka', ...(EXPOSURE_IS_OUT ? ['exposure' as const] : [])];
 const VALID_ACCENTS: (KtAccentKey | '')[] = ['', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'];
 
 export const useStyleStore = defineStore('style', {
@@ -40,24 +40,26 @@ export const useStyleStore = defineStore('style', {
       return color;
     });
 
-    // Blood, Greed and Cyanotic are three colors of Bruised now, and their saved word is read as that, here and not only
-    // at the start, because a tab with an older copy of the site can still save one. It stays until something else is
-    // picked, so the older copy doesn't lose it, and then the color goes to Bruised's own one.
-    const savedBruised = savedColors.bruised;
+    // Some themes are colors of Bruised and Delirium now, and their saved word is read as that, here and not only at the
+    // start, because a tab with an older copy of the site can still save one. It stays until something else is picked, so
+    // the older copy doesn't lose it, and then the color goes to the theme's own one.
+    const old = computed(() => WAS_A_THEME[savedTheme.value]);
     const ktTheme = computed<KtThemeKey>({
-      get: () => (WAS_A_THEME[savedTheme.value] ? 'bruised' : savedTheme.value as KtThemeKey),
+      get: () => old.value?.[0] ?? savedTheme.value as KtThemeKey,
       set: (theme) => {
-        savedBruised.value = WAS_A_THEME[savedTheme.value] ?? savedBruised.value;
+        if (old.value) {
+          savedColors[old.value[0]].value = old.value[1];
+        }
         savedTheme.value = theme;
       },
     });
-    const ktBrAccent = computed<KtAccentKey | ''>({
-      get: () => WAS_A_THEME[savedTheme.value] ?? savedBruised.value,
+    const eightAccents = forEachEight((_, key) => computed<KtAccentKey | ''>({
+      get: () => old.value?.[0] === key ? old.value[1] : savedColors[key].value,
       set: (accent) => {
-        ktTheme.value = 'bruised';
-        savedBruised.value = accent;
+        ktTheme.value = key;
+        savedColors[key].value = accent;
       },
-    });
+    }));
 
     // Accent override for the neutral themes (Dark/Light/Black).
     // Empty string = the theme's own default accent.
@@ -76,7 +78,7 @@ export const useStyleStore = defineStore('style', {
     if (!VALID_ACCENTS.includes(ktExAccent.value)) {
       ktExAccent.value = EXPOSURE_ACCENT;
     }
-    const ownAccents: Partial<Record<KtThemeKey, Ref<KtAccentKey | ''>>> = { trashpolka: ktTpAccent, exposure: ktExAccent, ...savedColors, bruised: ktBrAccent };
+    const ownAccents: Partial<Record<KtThemeKey, Ref<KtAccentKey | ''>>> = { trashpolka: ktTpAccent, exposure: ktExAccent, ...eightAccents };
     const accentFor = (theme: KtThemeKey) => ownAccents[theme] ?? ktAccent;
     const activeAccent = computed(() => accentFor(ktTheme.value).value);
 

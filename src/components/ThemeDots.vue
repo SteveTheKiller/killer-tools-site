@@ -216,7 +216,7 @@ function startDrag(e: PointerEvent) {
         :aria-pressed="styleStore.ktTheme === theme.key"
         @click="selectTheme(theme.key)"
       >
-        <span class="kt-quad kt-quad-theme" :class="`kt-quad-${(i + Math.floor(i / 7)) % 5 + 1}`" :style="swatchStyle(theme)"><span class="kt-quad-art" /></span>
+        <span class="kt-quad kt-quad-theme" :class="`kt-quad-${(i + 3 * Math.floor(i / 7)) % 5 + 1}`" :style="swatchStyle(theme)"><span class="kt-quad-art" /></span>
       </button>
       <!-- Film Grain: its own row under the swatches, behind a faded rule (apps' theme menu) -->
       <div class="tgrp-sep" aria-hidden="true" />

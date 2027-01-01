@@ -138,12 +138,23 @@ describe('setup download page', () => {
     expect(root.dataset).toMatchObject({ ktTheme: 'mourning', ktAccent: shown });
   });
 
+  it.each([
+    ['delirium', undefined, 'red'],
+    ['delirium', 'blue', 'blue'],
+    ['malaise', undefined, 'teal'],
+    ['malaise', 'blue', 'teal'],
+    ['ectoplasm', undefined, 'purple'],
+  ])('shows %s with the color %s saved as Delirium in %s', (theme, color, shown) => {
+    open('#deb', { saved: { 'kt-theme': theme, 'kt-br-accent': 'green', ...(color && { 'kt-de-accent': color }) } });
+    expect(root.dataset).toMatchObject({ ktTheme: 'delirium', ktAccent: shown });
+  });
+
   it('has the colors of the site', () => {
     const site = `${readFileSync('src/App.vue', 'utf8')}\n${eightRules()}`;
     const value = (css: string, name: string) => css.match(new RegExp(`${name}: ([^;]+);`))?.[1];
     const themes = [...site.matchAll(/^html\[data-kt-theme='(\w+(?:'\]\[data-kt-accent='\w+)?)'\]\s*(\{ --kt-bg: .*\})$/gm)];
-    // Eight themes, and Bruised, Mourning and Sepulchre in eight colors each
-    expect(themes).toHaveLength(32);
+    // Five themes, and Bruised, Mourning, Delirium and Sepulchre in eight colors each
+    expect(themes).toHaveLength(37);
     for (const [, theme, colors] of themes) {
       const own = style.split('\n').find(line => line.startsWith(`html[data-kt-theme='${theme}'] { --bg: `))!;
       for (const [name, theirs] of [['--bg', '--kt-bg'], ['--accent', '--kt-accent'], ['--accent-rgb', '--kt-accent-rgb'], ['--rail-text', '--kt-rail-text'], ['--grain', '--kt-grain-img']]) {

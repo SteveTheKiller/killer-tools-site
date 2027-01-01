@@ -64,11 +64,11 @@
        white flash and no theme flicker (same trick as the landing pages). */
     (function () {
       var d = document.documentElement;
-      var bg = { dark: '#333333', light: '#e0e0e0', black: '#161616', ectoplasm: '#293c3f', decay: '#403f3b', malaise: '#303638', delirium: '#343344', trashpolka: '#333333', exposure: '#1d120e' };
+      var bg = { dark: '#333333', light: '#e0e0e0', black: '#161616', decay: '#403f3b', trashpolka: '#333333', exposure: '#1d120e' };
       /* The build fills in the look of a first visit from src/first-look.ts */
       var t = '%FIRST_THEME%';
       var first = '%FIRST_ACCENT%';
-      /* The themes with eight colors (src/eight-colors.ts). Three of Bruised's colors were themes of their own. */
+      /* The themes with eight colors (src/eight-colors.ts). Some of their colors were themes of their own. */
       var eight = JSON.parse('%EIGHT_COLORS%');
       var color = '';
       try {
@@ -76,8 +76,8 @@
         if (s) {
           first = '';
           s = s.replace(/^"|"$/g, '');
-          color = { blood: 'red', greed: 'green', cyanotic: 'blue' }[s] || '';
-          if (color) { s = 'bruised'; }
+          var old = { blood: ['bruised', 'red'], greed: ['bruised', 'green'], cyanotic: ['bruised', 'blue'], malaise: ['delirium', 'teal'], ectoplasm: ['delirium', 'purple'] }[s];
+          if (old) { s = old[0]; color = old[1]; }
           if (eight[s]) {
             t = s;
             color = color || localStorage.getItem(eight[s].saved);

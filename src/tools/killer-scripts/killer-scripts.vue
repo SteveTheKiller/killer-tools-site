@@ -256,8 +256,7 @@ html:not(.dark) .ks-info {
 
 .ks-name {
   font-size: 0.95rem;
-  /* Card long names follow --kt-heading where the theme defines one
-     (Malaise: peach #ffb199, agreed 2026-08-21); page titles stay on the accent */
+  /* Card long names follow --kt-heading where the theme defines one; page titles stay on the accent */
   color: var(--kt-heading, var(--kt-accent));
   line-height: 1.3;
   font-family: var(--kt-font-killer);

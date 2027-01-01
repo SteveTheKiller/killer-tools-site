@@ -76,12 +76,12 @@
   }
 
   // The look chosen on the site. forward.css has the colors, and a first visit's look when nothing is saved.
-  // The themes with eight colors (src/eight-colors.ts) have them all there. Three of Bruised's were themes of their own.
-  const old = { blood: 'red', greed: 'green', cyanotic: 'blue' }[saved('kt-theme')];
-  const theme = old ? 'bruised' : saved('kt-theme');
-  const eight = { bruised: ['kt-br-accent', 'red'], mourning: ['kt-mo-accent', 'purple'], sepulchre: ['kt-se-accent', 'teal'] }[theme];
+  // The themes with eight colors (src/eight-colors.ts) have them all there. Some of their colors were themes of their own.
+  const old = { blood: ['bruised', 'red'], greed: ['bruised', 'green'], cyanotic: ['bruised', 'blue'], malaise: ['delirium', 'teal'], ectoplasm: ['delirium', 'purple'] }[saved('kt-theme')];
+  const theme = old ? old[0] : saved('kt-theme');
+  const eight = { bruised: ['kt-br-accent', 'red'], mourning: ['kt-mo-accent', 'purple'], delirium: ['kt-de-accent', 'red'], sepulchre: ['kt-se-accent', 'teal'] }[theme];
   if (eight) {
-    root.setAttribute('data-kt-accent', old || saved(eight[0]) || eight[1]);
+    root.setAttribute('data-kt-accent', old ? old[1] : saved(eight[0]) || eight[1]);
   }
   if (theme) {
     root.setAttribute('data-kt-theme', theme);

@@ -68,13 +68,16 @@ describe('what the site looks like on arrival', () => {
     expect(firstPaint()).toEqual(['dark', '']);
   });
 
-  // Blood, Greed and Cyanotic are three colors of Bruised now. Whoever had one of them keeps it, and the saved word
-  // stays as it is until something else is picked, so an older copy of the site still understands it.
+  // Blood, Greed and Cyanotic are three colors of Bruised now, and Malaise and Ectoplasm two of Delirium. Whoever had one
+  // of them keeps it, and the saved word stays as it is until something else is picked, so an older copy of the site still
+  // understands it.
   describe.each([
-    ['blood', 'red', '#4c2328'],
-    ['greed', 'green', '#00462d'],
-    ['cyanotic', 'blue', '#003a5a'],
-  ] as const)('with %s saved', (old, color, pageColor) => {
+    ['blood', 'bruised', 'red', 'purple', '#4c2328'],
+    ['greed', 'bruised', 'green', 'purple', '#00462d'],
+    ['cyanotic', 'bruised', 'blue', 'purple', '#003a5a'],
+    ['malaise', 'delirium', 'teal', 'orange', '#303638'],
+    ['ectoplasm', 'delirium', 'purple', 'orange', '#293c3f'],
+  ] as const)('with %s saved', (old, theme, color, other, pageColor) => {
     beforeEach(() => {
       localStorage.setItem('kt-theme', old);
       // What Dark left behind before that theme was picked
@@ -82,15 +85,15 @@ describe('what the site looks like on arrival', () => {
       localStorage.setItem('kt-av', '#E8962C|#ba7823|232, 150, 44|#5E3B16');
     });
 
-    it(`is Bruised in ${color} from the first paint on`, async () => {
-      expect(firstPaint()).toEqual(['bruised', '']);
+    it(`is ${theme} in ${color} from the first paint on`, async () => {
+      expect(firstPaint()).toEqual([theme, '']);
       expect(root.dataset.ktAccent).toBe(color);
       const painted = root.style.backgroundColor;
       root.style.backgroundColor = pageColor;
       expect(painted).toBe(root.style.backgroundColor);
-      expect(await app()).toEqual(['bruised', color, '']);
-      expect(root.dataset).toMatchObject({ ktTheme: 'bruised', ktAccent: color });
-      expect(buildOverridesFor('bruised', color).common!.bodyColor).toBe(pageColor);
+      expect(await app()).toEqual([theme, color, '']);
+      expect(root.dataset).toMatchObject({ ktTheme: theme, ktAccent: color });
+      expect(buildOverridesFor(theme, color).common!.bodyColor).toBe(pageColor);
       expect(localStorage.getItem('kt-theme')).toBe(old);
     });
 
@@ -101,21 +104,21 @@ describe('what the site looks like on arrival', () => {
       await nextTick();
       expect([store.ktTheme, store.activeAccent]).toEqual(['dark', 'orange']);
       expect(localStorage.getItem('kt-theme')).toBe('dark');
-      store.setTheme('bruised');
+      store.setTheme(theme);
       await nextTick();
-      expect([store.ktTheme, store.activeAccent]).toEqual(['bruised', color]);
+      expect([store.ktTheme, store.activeAccent]).toEqual([theme, color]);
     });
 
     it('takes another color, which the next visit has too', async () => {
       await app();
-      useStyleStore().setAccent('purple');
+      useStyleStore().setAccent(other);
       await nextTick();
-      expect(root.dataset).toMatchObject({ ktTheme: 'bruised', ktAccent: 'purple' });
-      expect([localStorage.getItem('kt-theme'), localStorage.getItem('kt-accent')]).toEqual(['bruised', 'orange']);
+      expect(root.dataset).toMatchObject({ ktTheme: theme, ktAccent: other });
+      expect([localStorage.getItem('kt-theme'), localStorage.getItem('kt-accent')]).toEqual([theme, 'orange']);
       root.removeAttribute('style');
-      expect(firstPaint()).toEqual(['bruised', '']);
-      expect(root.dataset.ktAccent).toBe('purple');
-      expect(await app()).toEqual(['bruised', 'purple', '']);
+      expect(firstPaint()).toEqual([theme, '']);
+      expect(root.dataset.ktAccent).toBe(other);
+      expect(await app()).toEqual([theme, other, '']);
     });
 
     it('understands the old word when another tab saves it later', async () => {
@@ -124,7 +127,7 @@ describe('what the site looks like on arrival', () => {
       localStorage.setItem('kt-theme', old);
       window.dispatchEvent(new StorageEvent('storage', { key: 'kt-theme', newValue: old, storageArea: localStorage }));
       await nextTick();
-      expect(root.dataset).toMatchObject({ ktTheme: 'bruised', ktAccent: color });
+      expect(root.dataset).toMatchObject({ ktTheme: theme, ktAccent: color });
     });
   });
 
@@ -162,6 +165,15 @@ describe('what the site looks like on arrival', () => {
     expect(firstPaint()).toEqual(['sepulchre', '']);
     expect(root.dataset.ktAccent).toBe('magenta');
     expect(await app()).toEqual(['sepulchre', 'magenta', '']);
+  });
+
+  // Delirium was one color before, and that is its red
+  it('keeps a saved Delirium red, also when Bruised has another color', async () => {
+    localStorage.setItem('kt-theme', 'delirium');
+    localStorage.setItem('kt-br-accent', 'purple');
+    expect(firstPaint()).toEqual(['delirium', '']);
+    expect(root.dataset.ktAccent).toBe('red');
+    expect(await app()).toEqual(['delirium', 'red', '']);
   });
 
   it('gives Sepulchre\'s controls and selected rows its color, and today\'s look in teal', () => {

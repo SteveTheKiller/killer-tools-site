@@ -16,9 +16,7 @@ html[data-kt-theme='bruised'][data-kt-accent='teal'] { --bg: #004143; --accent: 
 html[data-kt-theme='bruised'][data-kt-accent='blue'] { --bg: #003a5a; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #9ba3ac; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='bruised'][data-kt-accent='purple'] { --bg: #452566; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #a7a2ae; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='bruised'][data-kt-accent='magenta'] { --bg: #5e1844; --accent: #f8c99e; --accent-rgb: 248, 201, 158; --rail-text: #b4a6ad; --grain: url('/grain-a17.png'); }
-html[data-kt-theme='ectoplasm'] { --bg: #293c3f; --accent: #ead900; --accent-rgb: 234, 217, 0; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='decay'] { --bg: #403f3b; --accent: #d1c8aa; --accent-rgb: 209, 200, 170; --rail-text: #b5ad9e; --grain: url('/grain-a17.png'); }
-html[data-kt-theme='malaise'] { --bg: #303638; --accent: #ffb199; --accent-rgb: 255, 177, 153; --rail-text: #b6ad9e; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='sepulchre'] { --bg: #3a352f; --accent: #8ccac8; --accent-rgb: 140, 202, 200; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='sepulchre'][data-kt-accent='red'] { --bg: #3a352f; --accent: #fea9a5; --accent-rgb: 254, 169, 165; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='sepulchre'][data-kt-accent='orange'] { --bg: #3a352f; --accent: #ffac76; --accent-rgb: 255, 172, 118; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
@@ -28,6 +26,13 @@ html[data-kt-theme='sepulchre'][data-kt-accent='blue'] { --bg: #3a352f; --accent
 html[data-kt-theme='sepulchre'][data-kt-accent='purple'] { --bg: #3a352f; --accent: #cbb5f5; --accent-rgb: 203, 181, 245; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='sepulchre'][data-kt-accent='magenta'] { --bg: #3a352f; --accent: #f3a9d3; --accent-rgb: 243, 169, 211; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='delirium'] { --bg: #343344; --accent: #f29200; --accent-rgb: 242, 146, 0; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='delirium'][data-kt-accent='orange'] { --bg: #2b3546; --accent: #35d3c6; --accent-rgb: 53, 211, 198; --rail-text: #c0c2bd; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='delirium'][data-kt-accent='yellow'] { --bg: #3b3241; --accent: #8ccdff; --accent-rgb: 140, 205, 255; --rail-text: #cbcdc8; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='delirium'][data-kt-accent='green'] { --bg: #2c3a34; --accent: #ff8269; --accent-rgb: 255, 130, 105; --rail-text: #c7c9c4; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='delirium'][data-kt-accent='teal'] { --bg: #303638; --accent: #ffb199; --accent-rgb: 255, 177, 153; --rail-text: #b6ad9e; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='delirium'][data-kt-accent='blue'] { --bg: #382f45; --accent: #ff93c4; --accent-rgb: 255, 147, 196; --rail-text: #babcb7; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='delirium'][data-kt-accent='purple'] { --bg: #293c3f; --accent: #ead900; --accent-rgb: 234, 217, 0; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='delirium'][data-kt-accent='magenta'] { --bg: #373a2c; --accent: #c6f135; --accent-rgb: 198, 241, 53; --rail-text: #cdcfca; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='mourning'] { --bg: #5f5c66; --accent: #ffb199; --accent-rgb: 255, 177, 153; --rail-text: #ede9f6; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='mourning'][data-kt-accent='red'] { --bg: #5e5455; --accent: #b0f2f2; --accent-rgb: 176, 242, 242; --rail-text: #f7e6e9; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='mourning'][data-kt-accent='orange'] { --bg: #5d544f; --accent: #b2dffe; --accent-rgb: 178, 223, 254; --rail-text: #f5e8e0; --grain: url('/grain-a17.png'); }

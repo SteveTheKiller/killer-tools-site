@@ -317,19 +317,11 @@ html[dir='rtl'] .v-binder-follower-content { left: 0; }
 html[data-kt-theme='black']    { --kt-bg: #161616; --kt-chrome: #000000; --kt-chrome-border: #2a2a2a; --kt-panel: #000000; --kt-modal: #202020; --kt-accent: #0AFFE7; --kt-accent-2: #08CCB9; --kt-accent-sel: #003832; --kt-accent-rgb: 10, 255, 231; --kt-rail-text: #888888; --kt-grain-img: url('/grain-a17-highlights.png'); }
 html[data-kt-theme='dark']     { --kt-bg: #333333; --kt-chrome: #1c1c1c; --kt-chrome-border: #3f3f3f; --kt-panel: #3a3a3a; --kt-modal: #141414; --kt-accent: #50AEE8; --kt-accent-2: #3E93C9; --kt-accent-sel: #1C3B5E; --kt-accent-rgb: 80, 174, 232; --kt-rail-text: #9a9a9a; --kt-grain-img: url('/grain-a17.png'); }
 html[data-kt-theme='light']    { --kt-bg: #e0e0e0; --kt-chrome: #cccccc; --kt-chrome-border: #b0b0b0; --kt-panel: #e6e6e6; --kt-modal: #d6d6d6; --kt-accent: #24231C; --kt-accent-2: #24231C; --kt-accent-sel: #5CC4FF; --kt-accent-rgb: 36, 35, 28; --kt-rail-text: #2b2b2b; --kt-grain-img: url('/grain-a14.png'); }
-/* Bruised and Sepulchre come in eight colors: src/eight-colors.ts, kt-eight-colors.css. In Bruised the
-   accent is the warm family cream, and off-white #fffde8 is the TEXT tone (accent-2), never the accent.
-   Grunge themes (landing-page kp.css palettes): unlike Bruised they
-   carry a real accent of their own, so accent-2 is the pressed shade like the
+/* Bruised, Mourning, Delirium and Sepulchre come in eight colors: src/eight-colors.ts, kt-eight-colors.css. In Bruised
+   the accent is the warm family cream, and off-white #fffde8 is the TEXT tone (accent-2), never the accent.
+   Decay carries a real accent of its own, so accent-2 is the pressed shade like the
    neutral rows, not a cream text tone */
-html[data-kt-theme='ectoplasm'] { --kt-bg: #293c3f; --kt-chrome: #314548; --kt-chrome-bg: linear-gradient(90deg, #5e1764 0%, #25232b 100%); --kt-chrome-border: #096366; --kt-panel: #293c3f; --kt-modal: #1c292b; --kt-accent: #ead900; --kt-accent-2: #beb109; --kt-accent-sel: rgba(234, 217, 0, 0.42); --kt-accent-rgb: 234, 217, 0; --kt-rail-text: #b4b6b1; --kt-grain-img: url('/grain-a17.png'); }
 html[data-kt-theme='decay']     { --kt-bg: #403f3b; --kt-chrome: #514e48; --kt-chrome-bg: linear-gradient(90deg, #3b3f46 0%, #50564b 100%); --kt-chrome-border: #5c554c; --kt-panel: #403f3b; --kt-modal: #2b2d32; --kt-accent: #d1c8aa; --kt-accent-2: #9a8f68; --kt-accent-sel: #8a8a78; --kt-accent-rgb: 209, 200, 170; --kt-rail-text: #b5ad9e; --kt-grain-img: url('/grain-a17.png'); }
-/* Malaise (Themes/Malaise.xaml in KillerUI): peach #ffb199 primary, mint
-   #a0ffe6 header/tab edges, teal #365b58 slider fills. The page is KillerUI's
-   ContentPaneBrush, lighter than its PaneBrush. Field hover stays
-   on the peach (Steve 2026-11-23), not KillerUI's sand InputHoverBrush. */
-html[data-kt-theme='malaise']   { --kt-bg: #303638; --kt-chrome: #3f4947; --kt-chrome-bg: linear-gradient(90deg, #563343 0%, #365b58 100%); --kt-chrome-border: #394742; --kt-panel: #303638; --kt-modal: #171c1d; --kt-accent: #ffb199; --kt-accent-2: #e85e80; --kt-accent-sel: #365b58; --kt-tab-edge: #a0ffe6; --kt-heading: #ffb199; --kt-accent-rgb: 255, 177, 153; --kt-rail-text: #b6ad9e; --kt-grain-img: url('/grain-a17.png'); }
-html[data-kt-theme='delirium']  { --kt-bg: #343344; --kt-chrome: #3e3c50; --kt-chrome-bg: linear-gradient(90deg, #641d25 0%, #2f2853 100%); --kt-chrome-border: #5c527d; --kt-panel: #343344; --kt-modal: #24212b; --kt-accent: #f29200; --kt-accent-2: #b47009; --kt-accent-sel: #cf1020; --kt-accent-rgb: 242, 146, 0; --kt-rail-text: #b4b6b1; --kt-grain-img: url('/grain-a17.png'); }
 /* Trash Polka (KillerUI Themes/TrashPolka.xaml): accent vars come inline from the
    style store (its own accent family, Red by default); the ink lives in kt-trash-polka.css */
 html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-chrome-border: #3f3f3f; --kt-panel: #3a3a3a; --kt-modal: #121212; --kt-accent: #D7263D; --kt-accent-2: #D7263D; --kt-accent-sel: #4A1218; --kt-accent-rgb: 215, 38, 61; --kt-rail-text: #bdbdbd; --kt-grain-img: url('/grain-a17.png'); }
@@ -353,10 +345,7 @@ html[data-kt-theme='trashpolka'] { --kt-bg: #333333; --kt-chrome: #000000; --kt-
 html[data-kt-theme='black']     { --kt-menu-border: #303030; --kt-menu-hover: #333333; }
 html[data-kt-theme='dark']      { --kt-menu-border: #404040; --kt-menu-hover: #404040; }
 html[data-kt-theme='light']     { --kt-menu-border: #a8a8a8; --kt-menu-hover: #b2b2b2; }
-html[data-kt-theme='ectoplasm'] { --kt-menu-border: #526466; --kt-menu-hover: #ead900; --kt-menu-hover-text: #111111; }
 html[data-kt-theme='decay']     { --kt-menu-border: #5c554c; --kt-menu-hover: #596554; }
-html[data-kt-theme='malaise']   { --kt-menu-border: #394742; --kt-menu-hover: #6b705c; }
-html[data-kt-theme='delirium']  { --kt-menu-border: #5c527d; --kt-menu-hover: #9c630e; }
 html[data-kt-theme='trashpolka'] { --kt-menu-border: #404040; --kt-menu-hover: #404040; }
 
 /* Film Grain switch (theme flyout, family app behavior): off empties the grain

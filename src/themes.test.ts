@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { eightRules, hasLightWindow } from './eight-colors';
-import { accentSwatch, ktAccents, ktThemes, mainButtonVars, selectionVars, windowVars } from './themes';
+import { accentSwatch, buildOverridesFor, ktAccents, ktThemes, mainButtonVars, selectionVars, windowVars } from './themes';
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(at => Number.parseInt(hex.slice(at, at + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -29,7 +29,7 @@ const apart = (one: string, two: string) => Math.hypot(...lab(one).map((part, i)
 
 it('lists the themes with accents first', () => {
   // Exposure comes after Trash Polka once it is out
-  expect(ktThemes.map(({ key }) => key).filter(key => key !== 'exposure')).toEqual(['dark', 'light', 'black', 'trashpolka', 'bruised', 'mourning', 'sepulchre', 'ectoplasm', 'decay', 'malaise', 'delirium']);
+  expect(ktThemes.map(({ key }) => key).filter(key => key !== 'exposure')).toEqual(['dark', 'light', 'black', 'trashpolka', 'bruised', 'mourning', 'delirium', 'sepulchre', 'decay']);
 });
 
 it('shows Sepulchre\'s colors in the accent bar as its selection, and Bruised\'s as the color itself', () => {
@@ -86,6 +86,46 @@ describe('mourning', () => {
   it('shows the paper of its table headers in the accent bar', () => {
     expect(accentSwatch('mourning', 'red')).toBe('linear-gradient(#d197a1, #af7e87)');
     expect(accentSwatch('mourning', 'purple')).toBe('linear-gradient(#aea3c3, #9288a3)');
+  });
+});
+
+describe('delirium', () => {
+  const ruleOf = (color: string) => eightRules().split('\n').find(rule => rule.startsWith(`html[data-kt-theme='delirium']${color === 'red' ? '' : `[data-kt-accent='${color}']`} {`))!;
+
+  it.each([
+    // Delirium, Malaise and Ectoplasm as they were
+    ['red', '--kt-bg: #343344; --kt-chrome: #3e3c50; --kt-chrome-bg: linear-gradient(90deg, #641d25 0%, #2f2853 100%); --kt-chrome-border: #5c527d; --kt-panel: #343344; --kt-modal: #24212b; --kt-menu-border: #5c527d; --kt-menu-hover: #9c630e; --kt-accent: #f29200; --kt-accent-2: #b47009; --kt-accent-sel: #cf1020; --kt-accent-rgb: 242, 146, 0; --kt-rail-text: #b4b6b1;'],
+    ['teal', '--kt-bg: #303638; --kt-chrome: #3f4947; --kt-chrome-bg: linear-gradient(90deg, #563343 0%, #365b58 100%); --kt-chrome-border: #394742; --kt-panel: #303638; --kt-modal: #171c1d; --kt-menu-border: #394742; --kt-menu-hover: #6b705c; --kt-accent: #ffb199; --kt-accent-2: #e85e80; --kt-accent-sel: #365b58; --kt-accent-rgb: 255, 177, 153; --kt-rail-text: #b6ad9e;'],
+    ['purple', '--kt-bg: #293c3f; --kt-chrome: #314548; --kt-chrome-bg: linear-gradient(90deg, #5e1764 0%, #25232b 100%); --kt-chrome-border: #096366; --kt-panel: #293c3f; --kt-modal: #1c292b; --kt-menu-border: #526466; --kt-menu-hover: #ead900; --kt-accent: #ead900; --kt-accent-2: #beb109; --kt-accent-sel: rgba(234, 217, 0, 0.42); --kt-accent-rgb: 234, 217, 0; --kt-rail-text: #b4b6b1;'],
+    // One of the new ones
+    ['orange', '--kt-bg: #2b3546; --kt-chrome: #343e50; --kt-chrome-bg: linear-gradient(90deg, #6e3a0c 0%, #182c52 100%); --kt-chrome-border: #4a5b78; --kt-panel: #2b3546; --kt-modal: #1b222e; --kt-menu-border: #4a5b78; --kt-menu-hover: #00625b; --kt-accent: #35d3c6; --kt-accent-2: #00998f; --kt-accent-sel: #aa6632; --kt-accent-rgb: 53, 211, 198; --kt-rail-text: #c0c2bd;'],
+  ])('has its page and its bars in %s', (color, values) => {
+    expect(ruleOf(color)).toContain(`{ ${values}`);
+    // Its buttons and table headers stay gray
+    expect(ruleOf(color)).not.toContain('--kt-gray');
+  });
+
+  it('shows the two colors of its window in the accent bar, from top to bottom', () => {
+    expect(accentSwatch('delirium', 'orange')).toBe('linear-gradient(#6e3a0c, #182c52)');
+    expect(accentSwatch('delirium', 'teal')).toBe('linear-gradient(#563343, #365b58)');
+  });
+
+  it('has the accent of each color in its controls and selected rows', () => {
+    expect(buildOverridesFor('delirium', 'teal').common).toMatchObject({ primaryColor: '#ffb199FF', primaryColorHover: '#ff8f6eFF', primaryColorPressed: '#e85e80FF', bodyColor: '#303638' });
+    expect(buildOverridesFor('delirium', 'purple').common).toMatchObject({ primaryColor: '#ead900FF', primaryColorHover: '#eddf29FF', primaryColorPressed: '#beb109FF', bodyColor: '#293c3f' });
+    expect(buildOverridesFor('delirium', 'magenta').common).toMatchObject({ primaryColor: '#c6f135FF', primaryColorHover: '#b6e010FF', primaryColorPressed: '#94b700FF', bodyColor: '#373a2c' });
+    expect(selectionVars('delirium', 'red')).toMatchObject({ '--kt-selection': 'linear-gradient(#ea991e, #c67300)', '--kt-selection-text': '#1e1f22' });
+    expect(selectionVars('delirium', 'purple')).toMatchObject({ '--kt-selection': 'linear-gradient(#fff58a, #ceb600)', '--kt-selection-text': '#1e1f22' });
+    expect(selectionVars('delirium', 'green')).toMatchObject({ '--kt-selection': 'linear-gradient(#ff8269, #d85f48)', '--kt-selection-text': '#0e1012' });
+  });
+
+  it.each(Object.keys(ktAccents.delirium))('is easy to read in %s', (color) => {
+    const { page, menu, bars, accent, barText } = Object.fromEntries([['page', '--kt-bg'], ['menu', '--kt-modal'], ['bars', '--kt-chrome'], ['accent', '--kt-accent'], ['barText', '--kt-rail-text']]
+      .map(([name, key]) => [name, ruleOf(color).match(new RegExp(`${key}: (#\\w{6})`))![1]]));
+    for (const ground of [page, menu]) {
+      expect(contrast(accent, ground), ground).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrast(barText, bars)).toBeGreaterThanOrEqual(4);
   });
 });
 

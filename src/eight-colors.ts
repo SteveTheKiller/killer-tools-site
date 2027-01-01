@@ -1,7 +1,7 @@
 import type { KtAccentKey } from './themes';
 
 // Themes that come in eight colors, where a color changes far more than the accent. The numbers are KillerUI's
-// (Themes/Bruised.xaml, Themes/Mourning.xaml, Themes/Sepulchre.xaml and their folders in Themes/Accents and Themes/Panes).
+// (Themes/Bruised.xaml, Mourning.xaml, Delirium.xaml and Sepulchre.xaml, and their folders in Themes/Accents and Themes/Panes).
 // This is the only place for them: the build writes them into kt-eight-colors.css and index.html, so they are there with
 // the first paint.
 //
@@ -78,8 +78,14 @@ interface Theme {
   looks: Record<KtAccentKey, Look>
 }
 
-/** A saved theme that is a color of Bruised now. The saved word stays until something else is picked. index.html and forward.js have this too. */
-export const WAS_A_THEME: Partial<Record<string, KtAccentKey>> = { blood: 'red', greed: 'green', cyanotic: 'blue' };
+/** A saved theme that is a color of another one now. The saved word stays until something else is picked. index.html and forward.js have this too. */
+export const WAS_A_THEME: Partial<Record<string, [theme: 'bruised' | 'delirium', color: KtAccentKey]>> = {
+  blood: ['bruised', 'red'],
+  greed: ['bruised', 'green'],
+  cyanotic: ['bruised', 'blue'],
+  malaise: ['delirium', 'teal'],
+  ectoplasm: ['delirium', 'purple'],
+};
 
 const split = (colors: string) => colors.split(' ').map(color => `#${color}`);
 
@@ -168,6 +174,15 @@ function mourning(page: string, buttons: string, heads: string, around: string):
   };
 }
 
+// The bars run from one color to another, and the page is a dark tone of the second. Red is Delirium as it always was, and
+// teal and purple were the themes Malaise and Ectoplasm before. The fields of the others are as much darker than their page
+// as red's.
+function delirium(ends: string, muted: string, colors: string): Look {
+  const [left, right] = split(ends);
+  const [page, chrome, field, menu, menuEdge, menuHover, line, lineHover, accent, controlHover, controlPressed, top, bottom, onSelection, text, quiet, barText] = split(colors);
+  return { swatch: `linear-gradient(${left}, ${right})`, piece: left, page, chrome, bars: `linear-gradient(90deg, ${left} 0%, ${right} 100%)`, edge: line, cards: page, field, menu, menuEdge, menuHover, line, lineHover, accent, accent2: controlPressed, muted, top, bottom, onSelection, text, quiet, barText, control: accent, controlHover, controlPressed };
+}
+
 export const eightColors = {
   bruised: {
     saved: 'kt-br-accent',
@@ -195,6 +210,20 @@ export const eightColors = {
       blue: mourning('50575d 3a4046 54738a 2f5874 5a7990 ffb9cf ffbad0 de9eb2 de9eb2 11212c ecf3f8 e1edf6', '90bede 789eba d1e1ec 96c6e9 80a9c6 6a8ca4', 'abd5f3 91b5cf', '9ec5e1 b0cde3 718fa4 8eb5d1 dfebf5 69869b 802848 802848 e9a2b9 241218 10202b 192c3a a81c1c'),
       purple: mourning('5f5c66 46444c 7e7494 776991 847a9a ffb199 ffddd2 db9884 db9884 211c2b f3f0f8 ede9f6', 'beb2d5 9e94b1 e0dce8 c6bade aa9fbe 8c839d', 'beb2d5 9e94b1', '69607c 574e69 9389aa 776991 46444c 847a9a ffb199 ffddd2 db9884 211c2b ffffff ede9f6 ffa4a3'),
       magenta: mourning('5c545b 443d43 836780 6b4968 886d85 aef5c6 aef5c6 94d6ab 94d6ab 271a26 f6eff5 f3e7f1', 'c493be a0799c f1b6ea ce9bc8 ad82a8 8b6987', 'daacd5 b690b1', 'c89ec3 cbacc8 8e6f8a b88fb3 dfd3dd 856681 004424 004424 95deae 0c1c12 261925 342432 a81c1c'),
+    },
+  },
+  delirium: {
+    saved: 'kt-de-accent',
+    first: 'red',
+    looks: {
+      red: delirium('641d25 2f2853', '#cf1020', '343344 3e3c50 2b2a38 24212b 5c527d 9c630e 5c527d f29200 f29200 e29929 b47009 ea991e c67300 1e1f22 f4f4f0 d7d7cf b4b6b1'),
+      orange: delirium('6e3a0c 182c52', '#aa6632', '2b3546 343e50 242c3a 1b222e 4a5b78 00625b 4a5b78 35d3c6 35d3c6 11c3b6 00998f 35d3c6 00aea2 0e1012 f4f4f0 d7d7cf c0c2bd'),
+      yellow: delirium('73510a 47234f', '#ac8131', '3b3241 443b4a 312936 26202b 715777 336387 715777 8ccdff 8ccdff 7cbdee 5797c6 8ccdff 6aaada 0e1012 f4f4f0 d7d7cf cbcdc8'),
+      green: delirium('0e4b31 522d16', '#377e5c', '2c3a34 35433d 24302b 1b2521 7c5f4e 7e2515 7c5f4e ff8269 ff8269 ed725a c34c36 ff8269 d85f48 0e1012 f4f4f0 d7d7cf c7c9c4'),
+      teal: delirium('563343 365b58', '#365b58', '303638 3f4947 232a2b 171c1d 394742 6b705c 394742 c2b280 ffb199 ff8f6e e85e80 ffb199 d6957f 17171b f2f4f3 d8cfb5 b6ad9e'),
+      blue: delirium('17326f 561430', '#3c61b0', '382f45 41384f 2e2739 241e2d 7f4d5e 83375c 7f4d5e ff93c4 ff93c4 ee83b4 c45e8f ff93c4 d971a1 0e1012 f4f4f0 d7d7cf babcb7'),
+      purple: delirium('5e1764 25232b', 'rgba(234, 217, 0, 0.42)', '293c3f 314548 223335 1c292b 526466 ead900 096366 ead900 ead900 eddf29 beb109 fff58a ceb600 1e1f22 f4f4f0 d7d7cf b4b6b1'),
+      magenta: delirium('6e144c 40430f', '#ae3d7f', '373a2c 404335 2d3024 22241a 6e7250 667f00 6e7250 c6f135 c6f135 b6e010 94b700 c6f135 a5cb00 0e1012 f4f4f0 d7d7cf cdcfca'),
     },
   },
   sepulchre: {

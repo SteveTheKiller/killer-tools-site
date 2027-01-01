@@ -23,7 +23,7 @@ for (const [width, lang] of [[1280, 'en'], [1280, 'ar'], [600, 'de'], [375, 'en'
     expect(bar.length).toBe(width > 520 ? 5 : 4);
     expect(new Set(bar.map(one => one.shape)).size).toBe(bar.length);
 
-    for (const [button, list, count] of [['.acc-trigger', '.acc-popup .acc', 8], ['.sm-theme-trigger', '.tgrp .swatch', 11], ['.locale-selector', '.locale-menu .kt-quad', 30]] as const) {
+    for (const [button, list, count] of [['.acc-trigger', '.acc-popup .acc', 8], ['.sm-theme-trigger', '.tgrp .swatch', 9], ['.locale-selector', '.locale-menu .kt-quad', 30]] as const) {
       await page.locator(button).click();
       await expect(page.locator(list)).toHaveCount(count);
       // The menu has stopped moving

@@ -21,10 +21,7 @@ const FIELDS: Record<Exclude<KtThemeKey, 'exposure' | EightTheme>, [fill: string
   dark: ['#101010', '#2e2e2e', '#707070'],
   light: ['#f2f2f2', '#8a8a8a', '#5e5e5e'],
   trashpolka: ['#000000', '#2e2e2e', '#707070'],
-  ectoplasm: ['', '#096366', '#ead900'],
   decay: ['', '#5c554c', '#c2b280'],
-  malaise: ['', '#394742', '#c2b280'],
-  delirium: ['', '#5c527d', '#f29200'],
 };
 
 function clip([ax, ay, bx, by, cx, cy, dx, dy]: number[]) {
