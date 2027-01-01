@@ -222,7 +222,7 @@ const loading = computed(() => !certs.value?.publicKeyPem && !certs.value?.priva
 }
 
 .rsa-key-text {
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-family: var(--kt-font-mono);
   font-size: 0.72rem;
   color: var(--kt-accent);
   line-height: 1.6;

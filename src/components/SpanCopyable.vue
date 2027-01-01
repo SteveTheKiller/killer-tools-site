@@ -13,6 +13,6 @@ const tooltipText = computed(() => isJustCopied.value ? t('components.spanCopyab
 
 <template>
   <c-tooltip :tooltip="tooltipText">
-    <span cursor-pointer font-mono @click="copy()">{{ value }}</span>
+    <span class="kt-data" cursor-pointer @click="copy()">{{ value }}</span>
   </c-tooltip>
 </template>

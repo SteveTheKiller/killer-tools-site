@@ -124,7 +124,7 @@ const notes = computed(() => {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
+  <div class="has-own-share" style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <form mb-2 flex flex-wrap gap-3 @submit.prevent="lookUp">
       <c-input-text
         v-model:value="address"
@@ -153,15 +153,18 @@ const notes = computed(() => {
       <ErrorText>{{ label(error) }}</ErrorText>
     </div>
 
-    <div v-if="rows.length > 0" class="ip-card kt-card">
-      <dl class="ip-rows">
-        <template v-for="row in rows" :key="row.key">
-          <dt>{{ row.label }}</dt>
-          <dd :data-test-id="`ip-${row.key}`">
-            <bdi>{{ row.value }}</bdi>
-          </dd>
-        </template>
-      </dl>
+    <div v-if="rows.length > 0" class="ip-card kt-card has-card-edges">
+      <div class="ip-top">
+        <dl class="ip-rows">
+          <template v-for="row in rows" :key="row.key">
+            <dt>{{ row.label }}</dt>
+            <dd :data-test-id="`ip-${row.key}`">
+              <bdi>{{ row.value }}</bdi>
+            </dd>
+          </template>
+        </dl>
+        <ShareHere class="ip-share" />
+      </div>
       <div v-for="note in notes" :key="note" class="ip-note">
         {{ note }}
       </div>
@@ -176,7 +179,12 @@ const notes = computed(() => {
   padding: 8px 0 6px;
 }
 
+.ip-top { display: flex; align-items: flex-start; }
+.ip-share { margin-inline-end: 12px; }
+
 .ip-rows {
+  flex: 1;
+  min-width: 0;
   display: grid;
   grid-template-columns: fit-content(40%) 1fr;
   gap: 6px 14px;

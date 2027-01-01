@@ -32,7 +32,7 @@ const codesByCategoryFiltered = computed(() => {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
+  <div class="has-own-share" style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <c-input-text
       v-model:value="search"
       :placeholder="t('tools.http-status-codes.ui.searchPlaceholder')"
@@ -44,6 +44,7 @@ const codesByCategoryFiltered = computed(() => {
     <div v-for="{ codes, category } of codesByCategoryFiltered" :key="category" class="lookup-section">
       <div class="lookup-category-header">
         <span class="kt-heading">{{ category }}</span>
+        <ShareHere v-if="search" />
       </div>
 
       <div class="lookup-grid" style="--lookup-column: 230px">

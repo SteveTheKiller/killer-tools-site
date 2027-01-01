@@ -267,7 +267,7 @@ const fontOptions = [...new Set(fonts)].map(name => ({ label: name, value: name 
   margin: 0;
   padding: 14px 16px;
   background: transparent;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-family: var(--kt-font-mono);
   font-size: 0.8rem;
   color: var(--kt-accent);
   white-space: pre;

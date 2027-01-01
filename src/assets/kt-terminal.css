@@ -360,6 +360,30 @@ html [class*="-category-header"][class] {
   gap: 6px;
 }
 
+/* ── Addresses and the like, in fields too. A phone has the site's own face for them (App.vue). ── */
+.kt-data { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
+@media (max-width: 765px), (hover: none) and (pointer: coarse) {
+  .kt-data,
+  .kt-value { font-family: var(--kt-font-data); }
+  /* A command or a value in a sentence or a list. Whole pieces of code (n-code) keep equally wide letters. */
+  code:not(.n-code *) { font-family: var(--kt-font-data); }
+}
+
+/* ── A lookup tool on a phone: the field from edge to edge, the buttons below it, the link button at the results
+      (ShareHere.vue). A button's slants would reach past the field, and a card's lie inside. ── */
+@media (max-width: 765px) {
+  .has-own-share .input-wrapper { min-height: 42px; }
+  .has-own-share .kt-search-btn {
+    --cut-in: 2PX;
+    flex: 1 1 calc(50% - 6px);
+    min-width: max-content;
+    height: 42px;
+  }
+  .has-own-share .lookup-category-header:has(.share-link) { padding-inline-end: 0; }
+  .has-own-share .has-card-edges,
+  .has-own-share .lookup-grid { margin-inline: -2PX; }
+}
+
 /* ── The tooltip of the whole site (utils/tips.ts) ── */
 [data-tip] {
   position: relative;

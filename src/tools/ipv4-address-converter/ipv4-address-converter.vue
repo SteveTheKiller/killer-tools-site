@@ -52,7 +52,7 @@ const isError = computed(() => validationAttrs.validationStatus === 'error');
         v-model:value="rawIpAddress"
         placeholder="192.168.1.1"
         autofocus
-        font-mono
+        class="kt-data"
       />
 
       <div class="kt-divider" />

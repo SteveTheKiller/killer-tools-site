@@ -33,7 +33,7 @@ const filtered = computed(() => {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: none; margin-top: 0; min-width: 0; width: 100%;">
+  <div class="has-own-share" style="flex: 1 1 900px; max-width: none; margin-top: 0; min-width: 0; width: 100%;">
     <c-input-text
       v-model:value="search"
       :placeholder="t('tools.windows-event-lookup.ui.searchPlaceholder')"
@@ -46,6 +46,7 @@ const filtered = computed(() => {
       <div class="lookup-category-header wel-header">
         <span class="kt-heading">{{ tr(category) }}</span>
         <span v-if="log" class="wel-log kt-cut-tag">{{ log }}</span>
+        <ShareHere v-if="search" />
       </div>
 
       <div class="lookup-grid">

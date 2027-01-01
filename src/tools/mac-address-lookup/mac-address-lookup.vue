@@ -27,7 +27,7 @@ async function copyVendor() {
 </script>
 
 <template>
-  <div class="mac-tool">
+  <div class="mac-tool has-own-share">
     <c-input-text
       v-model:value="macAddress"
       :label="t('tools.mac-address-lookup.ui.macAddressLabel')"
@@ -39,11 +39,11 @@ async function copyVendor() {
       autocapitalize="off"
       spellcheck="false"
       :validation-rules="macAddressValidationRules"
-      font-mono
+      class="kt-data"
     />
     <SearchTip />
 
-    <div class="kt-terminal">
+    <div class="kt-terminal has-card-edges">
       <div
         class="kt-terminal-bar"
         :class="{ 'kt-terminal-bar--copied': copied }"
@@ -52,6 +52,7 @@ async function copyVendor() {
         @click="copyVendor"
       >
         <span class="kt-terminal-bar-title">{{ copied ? t('tools.mac-address-lookup.ui.copiedTitle') : t('tools.mac-address-lookup.ui.vendorInfoTitle') }}</span>
+        <ShareHere @click.stop />
       </div>
 
       <div v-if="lines.length" class="kt-rows">
@@ -85,4 +86,7 @@ async function copyVendor() {
   grid-template-columns: 1fr;
   padding: 6px 12px;
 }
+
+/* As in the other lookup tools */
+.mac-row code { font-family: var(--kt-font-data); font-size: 0.82rem; }
 </style>

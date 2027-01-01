@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { useDataI18n } from '@/composable/dataI18n';
 import { useShareLink } from '@/composable/shareLink';
+import { useStyleStore } from '@/stores/style.store';
 import { policyCategories } from './group-policy-reference.constants';
 
 const { t } = useI18n();
+const styleStore = useStyleStore();
 const tr = useDataI18n(import.meta.glob('./locales/*.json'));
 
 const search = ref('');
@@ -52,7 +54,7 @@ const filtered = computed(() => {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
+  <div class="has-own-share" style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <c-input-text
       v-model:value="search"
       :placeholder="t('tools.group-policy-reference.ui.searchPlaceholder')"
@@ -60,6 +62,11 @@ const filtered = computed(() => {
       raw-text
     />
     <SearchTip />
+
+    <div v-if="search && styleStore.isSmallScreen" class="lookup-category-header">
+      <span class="kt-heading">{{ t('tools.windows-error-codes.ui.searchResults') }}</span>
+      <ShareHere />
+    </div>
 
     <div class="lookup-grid" style="--lookup-column: 320px; --lookup-first: 110px">
       <template v-for="{ policies, category } of filtered" :key="category">

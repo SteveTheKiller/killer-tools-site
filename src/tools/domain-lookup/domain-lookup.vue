@@ -490,13 +490,13 @@ async function runLookup() {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
+  <div class="has-own-share" style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <!-- Shared domain input -->
-    <div mb-2 flex gap-3>
+    <div class="dl-search" mb-2 flex gap-3>
       <c-input-text
         v-model:value="domain"
         :placeholder="t('tools.domain-lookup.ui.domainPlaceholder')"
-        style="flex: 1;"
+        class="dl-field"
         raw-text
         autofocus
         @keyup.enter="runLookup"
@@ -509,6 +509,7 @@ async function runLookup() {
       >
         {{ loading ? t('tools.domain-lookup.ui.searching') : t('tools.domain-lookup.ui.search') }}
       </button>
+      <ShareHere />
     </div>
 
     <SearchTip />
@@ -558,7 +559,7 @@ async function runLookup() {
     <!-- Two-column results: WHOIS left, Email DNS right, then the DNS comparison -->
     <!-- ============================================================= -->
     <!-- Hidden while it loads instead of left out, so the comparison starts together with the rest -->
-    <div v-if="searched" v-show="!loading" class="dl-results grid grid-cols-1 gap-12px lg:grid-cols-2">
+    <div v-if="searched" v-show="!loading" class="dl-results has-card-edges grid grid-cols-1 gap-12px lg:grid-cols-2">
       <!-- LEFT: WHOIS -->
       <div v-if="whoisResult" class="grid grid-cols-1 gap-12px" style="align-content: start;">
         <!-- Registration -->
@@ -596,7 +597,7 @@ async function runLookup() {
 
         <!-- Status -->
         <div v-if="whoisResult.status?.length" class="whois-terminal kt-terminal">
-          <div class="whois-terminal-bar" style="flex-wrap: wrap; gap: 6px 16px;">
+          <div class="whois-terminal-bar dl-status" style="flex-wrap: wrap; gap: 6px 16px;">
             <span class="whois-terminal-title">{{ t('tools.domain-lookup.ui.status') }}</span>
             <div style="display: flex; gap: 4px; flex-wrap: wrap;">
               <span v-for="(s, i) in whoisResult.status" :key="i" class="kt-tag" :class="`kt-tag-${statusType(s)}`">{{ s }}</span>
@@ -836,6 +837,20 @@ async function runLookup() {
   font-weight: 600;
 }
 
+.dl-field { flex: 1; }
+
+/* On a phone the field has its own row, and what is written breaks between words */
+@media (max-width: 765px) {
+  .dl-search { flex-wrap: wrap; }
+  .dl-field { flex: 1 0 100%; }
+  .dl-lookup-btn { --cut-in: 2PX; flex: 1; height: 42px; }
+  .has-own-share .whois-row { grid-template-columns: 112px minmax(0, 1fr) auto; }
+  .has-own-share .whois-label { white-space: normal; overflow-wrap: anywhere; }
+  .has-own-share .whois-value { word-break: normal; overflow-wrap: anywhere; }
+  .dl-status > div { flex: 1 0 100%; }
+  .whois-terminal-bar.dl-status .kt-tag { margin-inline: 0; }
+}
+
 .skeleton-line {
   height: 12px;
   border-radius: var(--kt-corner);
@@ -858,7 +873,7 @@ async function runLookup() {
 }
 
 .whois-terminal-bar .kt-tag {
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .whois-terminal-title {

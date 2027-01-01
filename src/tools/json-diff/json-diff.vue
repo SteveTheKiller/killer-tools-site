@@ -109,7 +109,7 @@ const rightIsValid = computed(() => rawRightJson.value === '' || isNotThrowing((
 .jd-textarea {
   width: 100%;
   padding: 7px 9px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-family: var(--kt-font-mono);
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.85);
   resize: vertical;

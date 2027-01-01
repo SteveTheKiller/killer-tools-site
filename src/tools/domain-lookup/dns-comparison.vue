@@ -201,6 +201,10 @@ const rows = computed(() => (results.value ?? []).filter(result => !isEmpty(resu
   padding-inline: 10px 6px;
   text-align: start;
 }
+/* A resolver without an answer has a whole sentence there, which takes a phone two lines */
+@media (max-width: 765px) {
+  .dc-table th > span { display: block; padding-block: 5px; line-height: 1.3; }
+}
 
 .dc-table td {
   padding-block: 5px;

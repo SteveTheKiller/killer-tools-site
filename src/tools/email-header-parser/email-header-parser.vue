@@ -98,7 +98,7 @@ const groupedAuth = computed(() => {
         autofocus
         mb-4
       />
-      <div flex justify-end gap-3>
+      <div class="ehp-go" flex justify-end gap-3>
         <button type="button" class="kt-search-btn kt-cut kt-cut-main" style="width: 140px;" :disabled="!rawHeaders.trim()" @click="parseHeaders">
           {{ t('tools.email-header-parser.ui.parseButton') }}
         </button>
@@ -106,7 +106,7 @@ const groupedAuth = computed(() => {
     </template>
 
     <template v-if="parsed && result">
-      <div mb-4 flex justify-end>
+      <div class="ehp-go" mb-4 flex justify-end>
         <button type="button" class="kt-search-btn kt-cut kt-cut-main" style="width: 150px;" @click="reset">
           ← {{ t('tools.email-header-parser.ui.parseAnother') }}
         </button>
@@ -320,7 +320,9 @@ const groupedAuth = computed(() => {
   margin-top: 3px;
 }
 
+/* Vue drops a space at the start of a span */
 .ehp-hop-delay {
+  margin-inline-start: 1ch;
   color: rgba(255, 255, 255, 0.4);
 }
 
@@ -367,6 +369,14 @@ const groupedAuth = computed(() => {
   color: rgba(255, 255, 255, 0.72);
   line-height: 1.5;
   min-width: 0;
+}
+
+/* On a phone the button goes from edge to edge, and what is written breaks between words */
+@media (max-width: 765px) {
+  .ehp-go .kt-search-btn { --cut-in: 2PX; flex: 1; height: 42px; }
+  .ehp-row { grid-template-columns: 84px minmax(0, 1fr) auto; }
+  .ehp-label { white-space: normal; overflow-wrap: anywhere; }
+  .ehp-value { word-break: normal; overflow-wrap: anywhere; }
 }
 
 @media (max-width: 600px) {

@@ -89,6 +89,13 @@ const { t } = useI18n();
   min-width: 0;
 }
 
+/* A phone has nothing to hover over, so the few long ones take a second line */
+@media (max-width: 765px) {
+  .ec-title { white-space: normal; }
+  .ec-code { flex: none; }
+  .ec-unicode { flex: 0 1 auto; white-space: normal; overflow-wrap: anywhere; }
+}
+
 /* Light mode */
 html:not(.dark) .ec-title {
   color: rgba(0, 0, 0, 0.82);

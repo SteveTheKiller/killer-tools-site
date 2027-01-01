@@ -43,7 +43,7 @@ const { searchResult } = useFuzzySearch({
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
+  <div class="has-own-share" style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <c-input-text v-model:value="typed" :placeholder="t('tools.emoji-picker.ui.searchPlaceholder')">
       <template #prefix>
         <kt-icon name="search" mr-6px />
@@ -62,11 +62,12 @@ const { searchResult } = useFuzzySearch({
       </div>
 
       <div v-else>
-        <div mt-4 text-20px font-bold>
+        <div class="emoji-found" mt-4 text-20px font-bold>
           {{ t('tools.emoji-picker.ui.searchResult') }}
+          <ShareHere />
         </div>
 
-        <emoji-grid :emoji-infos="searchResult" />
+        <emoji-grid class="has-card-edges" :emoji-infos="searchResult" />
       </div>
     </div>
 
@@ -79,12 +80,16 @@ const { searchResult } = useFuzzySearch({
         {{ group }}
       </div>
 
-      <emoji-grid :emoji-infos="emojiInfos" />
+      <emoji-grid class="has-card-edges" :emoji-infos="emojiInfos" />
     </div>
   </div>
 </template>
 
 <style scoped>
+@media (max-width: 765px) {
+  .emoji-found { display: flex; align-items: center; margin-block: 0 8px; }
+}
+
 /* Category headers: family card-title face with text stroke */
 .emoji-group-title {
   font-family: var(--kt-font-card-title);

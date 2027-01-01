@@ -56,14 +56,14 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
-    <div mb-2 flex flex-wrap gap-3>
+  <div class="has-own-share" style="flex: 1 1 900px; max-width: none; margin-top: 0;">
+    <div class="ppr-search" mb-2 flex flex-wrap gap-3>
       <c-input-text
         v-model:value="search"
         :placeholder="t('tools.portProtocolReference.ui.searchPlaceholder')"
         autofocus
         raw-text
-        style="flex: 1; min-width: 200px;"
+        class="ppr-field"
       />
       <KtSwitch
         v-model:value="filterProtocol"
@@ -81,8 +81,9 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
 
     <SearchTip />
 
-    <div class="mb-4 text-sm op-80">
-      {{ t('tools.portProtocolReference.ui.showingPorts', { count: totalVisible }) }}
+    <div class="mb-4" flex items-center>
+      <span class="text-sm op-80">{{ t('tools.portProtocolReference.ui.showingPorts', { count: totalVisible }) }}</span>
+      <ShareHere />
     </div>
 
     <div class="lookup-grid">
@@ -113,6 +114,14 @@ const totalVisible = computed(() => filtered.value.reduce((sum, c) => sum + c.po
 </template>
 
 <style scoped>
+.ppr-field { flex: 1; min-width: 200px; }
+
+/* On a phone the last button of the row ends where the field does */
+@media (max-width: 765px) {
+  .ppr-field { flex: 1 0 100%; }
+  .ppr-search .kt-pill { --cut-in: 2PX; flex: 1 1 auto; min-height: 42px; }
+}
+
 /* What is dangerous about a port, in the color of its piece */
 .ppr-notes {
   padding: 7px 10px;

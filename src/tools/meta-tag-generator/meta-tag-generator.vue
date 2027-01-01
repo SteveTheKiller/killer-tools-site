@@ -213,7 +213,7 @@ const highlightedOutput = computed(() => highlightHtml(metaTags.value));
 
 .mg-pre {
   margin: 0;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-family: var(--kt-font-mono);
   font-size: 0.78rem;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.7);

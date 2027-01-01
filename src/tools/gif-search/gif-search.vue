@@ -77,7 +77,7 @@ async function copyGif(gif: GifResult) {
 </script>
 
 <template>
-  <div style="flex: 1 1 900px; max-width: none; margin-top: 0;">
+  <div class="has-own-share" style="flex: 1 1 900px; max-width: none; margin-top: 0;">
     <div mb-2 flex flex-wrap items-center gap-3>
       <c-input-text
         v-model:value="query"
@@ -101,6 +101,7 @@ async function copyGif(gif: GifResult) {
         <kt-icon v-if="!loading" name="search" />
         {{ loading ? t('tools.gif-search.ui.searching') : t('tools.gif-search.ui.search') }}
       </button>
+      <ShareHere />
     </div>
 
     <SearchTip />
@@ -116,11 +117,11 @@ async function copyGif(gif: GifResult) {
       {{ t('tools.gif-search.ui.noResults', { query }) }}
     </div>
 
-    <div v-if="loading" class="gif-grid">
+    <div v-if="loading" class="gif-grid has-card-edges">
       <div v-for="n in 12" :key="n" class="gif-shimmer" />
     </div>
 
-    <div v-else-if="results.length > 0" class="gif-grid">
+    <div v-else-if="results.length > 0" class="gif-grid has-card-edges">
       <div
         v-for="gif in results"
         :key="gif.id"
@@ -158,6 +159,11 @@ async function copyGif(gif: GifResult) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 10px;
+}
+
+/* Two beside each other on every phone */
+@media (max-width: 765px) {
+  .gif-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
 
 .gif-card {

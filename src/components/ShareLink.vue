@@ -4,7 +4,8 @@ import { shared } from '@/composable/shareLink';
 import { searchLink } from '@/utils/searchPath';
 import { withoutSlash } from '@/utils/without-slash';
 
-const props = defineProps<{ title: string }>();
+/** Without a title it's the page's own one */
+const props = defineProps<{ title?: string }>();
 
 const route = useRoute();
 const { t } = useI18n();
@@ -19,7 +20,7 @@ async function share() {
   const url = `https://killertools.net${searchLink(withoutSlash(route.path), query.value)}`;
   if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
     try {
-      await navigator.share({ title: props.title, url });
+      await navigator.share({ title: props.title ?? document.title, url });
       return;
     }
     catch (problem) {

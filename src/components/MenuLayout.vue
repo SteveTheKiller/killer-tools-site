@@ -354,7 +354,7 @@ html:not(.dark) .content {
   background-attachment: scroll, fixed;
   position: relative;
   transition: margin-inline-start 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  font-family: Consolas, monospace;
+  font-family: var(--kt-font-phone, Consolas, monospace);
   font-size: 11px;
   color: var(--kt-rail-text, #888);
 
@@ -488,7 +488,7 @@ html:not(.dark) .kt-statusbar .kt-grip {
   border: 1px solid var(--kt-accent, #35a854);
   border-radius: var(--kt-corner);
   padding: 11px 20px;
-  font-family: Consolas, monospace;
+  font-family: var(--kt-font-phone, Consolas, monospace);
   font-size: 13px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
   z-index: 301;

@@ -241,6 +241,9 @@ const sections = [
   word-break: break-all;
   min-width: 0;
 }
+@media (max-width: 765px) {
+  .di-value { word-break: normal; overflow-wrap: anywhere; }
+}
 
 html:not(.dark) .di-label {
   color: rgba(0, 0, 0, 0.55);

@@ -85,7 +85,7 @@ async function copyValue(label: string, value: string | undefined) {
         :validation="startIpValidation"
         clearable
         autofocus
-        font-mono
+        class="kt-data"
       />
       <c-input-text
         v-model:value="rawEndAddress"
@@ -93,7 +93,7 @@ async function copyValue(label: string, value: string | undefined) {
         placeholder="192.168.6.255"
         :validation="endIpValidation"
         clearable
-        font-mono
+        class="kt-data"
       />
     </div>
 

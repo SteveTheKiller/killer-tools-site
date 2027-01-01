@@ -329,7 +329,7 @@ const cheatsheet = computed(() => [
           <div class="ps-panel-body">
             <template v-if="selectedCmdlet">
               <div class="command-block kt-out">
-                <pre class="ps-command-text" style="margin: 0; white-space: pre-wrap; word-break: break-all; font-size: 0.83rem; color: var(--kt-accent); line-height: 1.65; font-family: 'Cascadia Code', 'Fira Code', monospace;">{{ assembledCommand }}</pre>
+                <pre class="ps-command-text ps-breaks" style="margin: 0; white-space: pre-wrap; font-size: 0.83rem; color: var(--kt-accent); line-height: 1.65; font-family: 'Cascadia Code', 'Fira Code', monospace;">{{ assembledCommand }}</pre>
               </div>
               <div style="margin-top: 10px;">
                 <button type="button" class="kt-pill kt-cut kt-cut-main" @click="copyCommand">
@@ -350,7 +350,7 @@ const cheatsheet = computed(() => [
                   <div class="ps-muted" style="font-size: 0.74rem; opacity: 0.6; margin-bottom: 3px;">
                     {{ tr(snippet.description) }}
                   </div>
-                  <code style="font-size: 0.74rem; color: var(--kt-accent); word-break: break-all; font-family: monospace;">{{ enrichSnippet(snippet.command) }}</code>
+                  <code class="ps-breaks" style="font-size: 0.74rem; color: var(--kt-accent); font-family: var(--kt-font-phone, monospace);">{{ enrichSnippet(snippet.command) }}</code>
                   <div
                     v-if="snippetCopied === snippet.command"
                     style="font-size: 0.7rem; color: var(--kt-accent); margin-top: 3px;"
@@ -641,9 +641,15 @@ const cheatsheet = computed(() => [
   border-radius: var(--kt-corner);
 }
 
+/* A narrow column of code breaks anywhere, a phone between words */
+.ps-breaks { word-break: break-all; }
+@media (max-width: 765px) {
+  .ps-breaks { word-break: normal; overflow-wrap: anywhere; }
+}
+
 /* ── Badges ── */
 .badge { font-size: 0.68rem; padding: 2px 8px; font-weight: 500; }
-.badge.module { background: rgba(255,255,255,0.08); opacity: 0.65; font-family: monospace; font-size: 0.65rem; }
+.badge.module { background: rgba(255,255,255,0.08); opacity: 0.65; font-family: var(--kt-font-phone, monospace); font-size: 0.65rem; }
 .badge.ps-yes { background: rgba(var(--kt-accent-rgb), 0.15); color: var(--kt-accent); }
 .badge.ps-no { background: rgba(255,255,255,0.16); opacity: 0.35; text-decoration: line-through; }
 .badge.admin { background: rgba(232,112,64,0.15); color: #e87040; }
@@ -722,7 +728,7 @@ const cheatsheet = computed(() => [
   padding: 1px 6px;
   background: rgba(255,255,255,0.16);
   color: rgba(255,255,255,0.85);
-  font-family: monospace;
+  font-family: var(--kt-font-phone, monospace);
   white-space: nowrap;
   flex-shrink: 0;
 }

@@ -203,12 +203,17 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
     /* Tighter rows: naive spaces items 6px apart */
     ::v-deep(.n-menu-item) {
       margin-top: 2px;
+      height: auto;
     }
-    /* Family voice: menu items in the killer font */
+    /* Family voice: menu items in the killer font. A name that doesn't fit in one line has a second one. */
     ::v-deep(.n-menu-item-content-header) {
+      padding-block: 3px;
       font-family: var(--kt-font-menu);
       font-size: 16px;
+      line-height: 1.25;
       letter-spacing: 0.4px;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     ::v-deep(.n-menu-item-content::before) {
       /* Logical insets so the 7px gap faces the content pane in RTL too */
@@ -220,6 +225,8 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
     /* The pieces of paper behind the rows are in kt-cut-paper.css */
     ::v-deep(.n-menu-item-content) {
       position: relative;
+      height: auto;
+      min-height: var(--n-item-height);
     }
     /* Hover: accent lettering gets a stroke on the gray bar */
     ::v-deep(.n-menu-item-content:hover .n-menu-item-content-header) {

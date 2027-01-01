@@ -38,7 +38,7 @@ const { tool } = toRefs(props);
     border-radius: 50%;
     line-height: 1;
     top: 3px;
-    left: -6px;
+    inset-inline-start: -6px;
     font-size: 10px;
 
     height: 6px;

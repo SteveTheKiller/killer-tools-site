@@ -121,8 +121,11 @@ const scriptByLocale: Record<string, keyof typeof scriptRanges> = { ar: 'arabic'
 const monoFamilies = ['Cascadia Code', 'Cascadia Mono', 'Fira Code'];
 function scriptMonoCss(script: keyof typeof scriptRanges) {
   const local = (names: string[]) => names.map(n => `local('${n}')`).join(', ');
+  const latin = 'font-weight: 100 900; unicode-range: U+0000-058F, U+1E00-206F, U+20A0-2BFF, U+E000-F8FF;';
   return monoFamilies.map(family => [
-    `@font-face { font-family: '${family}'; src: ${local([family, family.replace(' ', '')])}; font-weight: 100 900; unicode-range: U+0000-058F, U+1E00-206F, U+20A0-2BFF, U+E000-F8FF; }`,
+    `@font-face { font-family: '${family}'; src: ${local([family, family.replace(' ', '')])}; ${latin} }`,
+    // A phone has Killer Sans for these letters, as in the other languages (below). The later one of two faces wins.
+    `@media (max-width: 765px), (hover: none) and (pointer: coarse) { @font-face { font-family: '${family}'; src: url('/brand/KillerSans-Regular.ttf') format('truetype'); size-adjust: 110%; ${latin} } }`,
     `@font-face { font-family: '${family}'; src: ${local(scriptFaces[script])}; font-weight: 100 900; unicode-range: ${scriptRanges[script]}; }`,
   ].join('\n')).join('\n');
 }
@@ -241,10 +244,11 @@ html.dark body {
   --kt-font-ui: var(--kt-font-killer);           /* small chrome such as the titlebar KillerMCP button */
   --kt-font-data: 'Cascadia Code', 'Fira Code', Consolas, monospace;   /* values, dropdowns, cards */
   --kt-font-text: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;   /* whole sentences */
+  --kt-font-mono: 'Cascadia Code', 'Fira Code', Consolas, monospace;   /* where every letter has to be equally wide: code, keys, ASCII art */
 }
 
-/* A phone has none of those faces and would show its own ones in between. There everything that isn't code is in Killer
-   Sans, and so is what has Naive UI's face, which is v-sans. */
+/* A phone has none of those faces and would show its own ones in between. There everything is in Killer Sans, also
+   what asks for Cascadia Code or for Naive UI's face, v-sans. Only --kt-font-mono stays as it says. */
 @media (max-width: 765px), (hover: none) and (pointer: coarse) {
   @font-face {
     font-family: 'v-sans';
@@ -252,9 +256,17 @@ html.dark body {
     font-display: swap;
     size-adjust: 110%;
   }
+  @font-face {
+    font-family: 'Cascadia Code';
+    src: url('/brand/KillerSans-Regular.ttf') format('truetype');
+    font-display: swap;
+    size-adjust: 110%;
+  }
   :root {
     --kt-font-data: var(--kt-font-killer);
     --kt-font-text: var(--kt-font-killer);
+    --kt-font-mono: ui-monospace, monospace;
+    --kt-font-phone: var(--kt-font-killer);   /* only here, for what has another face on a computer */
   }
 }
 

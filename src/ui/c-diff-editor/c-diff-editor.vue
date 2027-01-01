@@ -174,7 +174,7 @@ onMounted(() => {
   margin: 6px 12px 12px;
   box-sizing: border-box;
   padding: 9px 11px;
-  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-family: var(--kt-font-mono);
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.80);
   resize: vertical;
