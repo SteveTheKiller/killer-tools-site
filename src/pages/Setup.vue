@@ -101,10 +101,10 @@ watch(() => route.hash, (hash) => {
   }
 }, { immediate: true });
 
-// Three facts about the version for the visitor's system.
-const facts = computed(() => onLinux
+// Three facts about the version for the visitor's system, and one for both.
+const facts = computed(() => [...(onLinux
   ? [sentence('pages.setup.winIntro', 2), sentence('pages.setup.linuxIntro', 1), sentence('pages.setup.linuxNote', 0)]
-  : [sentence('pages.setup.winIntro', 2), sentence('pages.setup.winNotes', 1), sentence('pages.setup.winNotes', 0)]);
+  : [sentence('pages.setup.winIntro', 2), sentence('pages.setup.winNotes', 1), sentence('pages.setup.winNotes', 0)]), text('pages.setup.aiApps')]);
 
 const linuxSteps = computed(() => chosenFile.value === 'appimage'
   ? [

@@ -1955,6 +1955,7 @@ pages:
     appImageFor: Zonder apt, dnf of zypper
     otherSystem: KillerSetup draait alleen op Windows en Linux. Open deze pagina op een computer met een van beide om het te gebruiken.
     likely: Waarschijnlijk voor jouw systeem
+    aiApps: "Verbindt KillerMCP met elk van je AI-apps, of ontkoppelt het, met de knop ‘AI-apps’ op zijn tegel."
     linuxNote: Een app zonder Linux-versie blijft grijs in de lijst staan. KillerMCP heeft geen AppImage en heeft dus apt, dnf of zypper nodig.
     openBody: De .deb en .rpm voegen ook de ondertekende pakketbron van Killer Tools toe.
     linuxPickTitle: Kies je apps en druk op Installeren.

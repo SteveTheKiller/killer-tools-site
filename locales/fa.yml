@@ -1955,6 +1955,7 @@ pages:
     appImageFor: "بدون apt، dnf یا zypper"
     otherSystem: "KillerSetup فقط در Windows و Linux اجرا می‌شود. برای استفاده از آن، این صفحه را در رایانه‌ای با یکی از این دو باز کنید."
     likely: "احتمالاً برای سیستم شما"
+    aiApps: "با دکمه «برنامه‌های AI» روی کاشی KillerMCP، آن را به هر یک از برنامه‌های هوش مصنوعی شما متصل یا از آن قطع می‌کند."
     linuxNote: "برنامه‌ای که نسخه Linux ندارد، خاکستری در فهرست می‌ماند. KillerMCP نسخه AppImage ندارد، پس به apt، dnf یا zypper نیاز دارد."
     openBody: "بسته‌های .deb و .rpm منبع بسته امضاشده Killer Tools را هم اضافه می‌کنند."
     linuxPickTitle: "برنامه‌هایتان را انتخاب کنید و «نصب» را بزنید."

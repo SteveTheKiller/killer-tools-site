@@ -110,6 +110,17 @@ describe('setup page', () => {
     expect(['winIntro', 'winNotes', 'linuxIntro', 'linuxNote'].map(count)).toEqual([3, 3, 2, 2]);
   });
 
+  it.each([WINDOWS, LINUX])('says at the top that it connects KillerMCP to the AI apps: %s', async (agent) => {
+    const facts = (await open('/setup', agent)).findAll('.page-top-name ~ * li, .page-top li').map(fact => fact.text());
+    expect(facts).toContain('pages.setup.aiApps');
+  });
+
+  it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('has the AI apps in one sentence in %s', (file) => {
+    const { aiApps } = parse(readFileSync(`locales/${file}`, 'utf8')).pages.setup;
+    expect(aiApps).toContain('KillerMCP');
+    expect(sentences(aiApps, file.slice(0, -4))).toHaveLength(1);
+  });
+
   it('shows the commands of the chosen file only', async () => {
     const page = await open('/setup#deb');
     expect(commands(page, 'linux').join()).not.toMatch(/dnf|zypper|AppImage/);

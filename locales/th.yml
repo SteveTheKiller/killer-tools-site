@@ -1955,6 +1955,7 @@ pages:
     appImageFor: สำหรับระบบที่ไม่มี apt, dnf หรือ zypper
     otherSystem: KillerSetup รันได้บน Windows และ Linux เท่านั้น หากจะใช้ ให้เปิดหน้านี้บนคอมพิวเตอร์ที่ใช้ระบบใดระบบหนึ่งนี้
     likely: น่าจะตรงกับระบบของคุณ
+    aiApps: "เชื่อมต่อ KillerMCP กับแอป AI แต่ละตัวของคุณ หรือยกเลิกการเชื่อมต่อ ด้วยปุ่ม “แอป AI” บนไทล์ของ KillerMCP."
     linuxNote: แอปที่ไม่มีเวอร์ชัน Linux จะยังอยู่ในรายการเป็นสีเทา. KillerMCP ไม่มี AppImage จึงต้องใช้ apt, dnf หรือ zypper.
     openBody: แพ็กเกจ .deb และ .rpm ยังเพิ่มแหล่งแพ็กเกจของ Killer Tools ที่ลงนามแล้วให้ด้วย
     linuxPickTitle: เลือกแอปของคุณแล้วกด ติดตั้ง

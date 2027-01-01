@@ -1955,6 +1955,7 @@ pages:
     appImageFor: "apt, dnf, zypper가 없을 때"
     otherSystem: "KillerSetup은 Windows와 Linux에서만 실행됩니다. 사용하려면 둘 중 하나를 쓰는 컴퓨터에서 이 페이지를 여세요."
     likely: "내 시스템에 맞는 파일일 수 있음"
+    aiApps: "KillerMCP 타일의 ‘AI 앱’ 버튼으로 KillerMCP를 각 AI 앱에 연결하거나 연결 해제합니다."
     linuxNote: "Linux 버전이 없는 앱은 목록에 회색으로 표시됩니다. KillerMCP는 AppImage가 없어서 apt, dnf 또는 zypper가 필요합니다."
     openBody: ".deb와 .rpm은 서명된 Killer Tools 패키지 소스도 추가합니다."
     linuxPickTitle: "앱을 선택하고 “설치”를 누르세요."

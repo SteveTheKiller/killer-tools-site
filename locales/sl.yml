@@ -1955,6 +1955,7 @@ pages:
     appImageFor: "Brez apt, dnf ali zypper"
     otherSystem: "KillerSetup deluje samo v sistemih Windows in Linux. Če ga želite uporabiti, odprite to stran v računalniku z enim od njiju."
     likely: "Verjetno za vaš sistem"
+    aiApps: "Poveže KillerMCP z vsakim od vaših programov UI ali prekine povezavo, z gumbom »Programi UI« na njegovi ploščici."
     linuxNote: "Program brez različice za Linux ostane na seznamu siv. KillerMCP nima datoteke AppImage, zato potrebuje apt, dnf ali zypper."
     openBody: "Paketa .deb in .rpm dodata tudi podpisani vir paketov Killer Tools."
     linuxPickTitle: "Izberite programe in pritisnite »Namesti«."

@@ -1924,6 +1924,7 @@ pages:
     appImageFor: "apt, dnf és zypper nélkül"
     otherSystem: "A KillerSetup csak Windowson és Linuxon fut. A használatához nyissa meg ezt az oldalt egy olyan számítógépen, amelyen valamelyik fut."
     likely: "Valószínűleg az Ön rendszeréhez"
+    aiApps: "A KillerMCP-t bármelyik MI-alkalmazásához csatlakoztatja, vagy leválasztja róla, a csempéjén lévő „MI-appok” gombbal."
     linuxNote: "Amelyik alkalmazásnak nincs linuxos verziója, az szürkén marad a listában. A KillerMCP-nek nincs AppImage változata, ezért apt, dnf vagy zypper kell hozzá."
     openBody: "A .deb és az .rpm a Killer Tools aláírt csomagforrását is hozzáadja."
     linuxPickTitle: "Válassza ki az alkalmazásokat, és nyomja meg a „Telepítés” gombot."

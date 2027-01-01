@@ -1959,6 +1959,7 @@ pages:
     appImageFor: "Không có apt, dnf hay zypper"
     otherSystem: "KillerSetup chỉ chạy trên Windows và Linux. Để dùng, hãy mở trang này trên máy tính có một trong hai hệ điều hành đó."
     likely: "Có lẽ dành cho hệ thống của bạn"
+    aiApps: "Kết nối KillerMCP với từng ứng dụng AI của bạn, hoặc ngắt kết nối, bằng nút “AI” trên ô của nó."
     linuxNote: "Ứng dụng chưa có bản Linux vẫn nằm trong danh sách với màu xám. KillerMCP không có AppImage nên cần apt, dnf hoặc zypper."
     openBody: "Gói .deb và .rpm cũng thêm nguồn gói Killer Tools đã ký."
     linuxPickTitle: "Chọn ứng dụng rồi nhấn “Cài đặt”."

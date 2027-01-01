@@ -1955,6 +1955,7 @@ pages:
     appImageFor: "没有 apt、dnf 或 zypper"
     otherSystem: "KillerSetup 只能在 Windows 和 Linux 上运行。要使用它，请在装有其中一种系统的电脑上打开此页面。"
     likely: "可能适合你的系统"
+    aiApps: "通过 KillerMCP 磁贴上的“AI 应用”按钮，将它连接到你的每个 AI 应用，或断开连接。"
     linuxNote: "没有 Linux 版的应用会以灰色留在列表中。KillerMCP 没有 AppImage，因此需要 apt、dnf 或 zypper。"
     openBody: ".deb 和 .rpm 还会添加已签名的 Killer Tools 软件源。"
     linuxPickTitle: "选择应用，然后按“安装”。"

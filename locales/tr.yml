@@ -1955,6 +1955,7 @@ pages:
     appImageFor: "apt, dnf veya zypper yoksa"
     otherSystem: "KillerSetup yalnızca Windows ve Linux'ta çalışır. Kullanmak için bu sayfayı ikisinden birinin yüklü olduğu bir bilgisayarda açın."
     likely: "Büyük olasılıkla sisteminiz için"
+    aiApps: "KillerMCP'yi, kutucuğundaki “YZ” düğmesiyle yapay zekâ uygulamalarınızın her birine bağlar veya bağlantısını keser."
     linuxNote: "Linux sürümü olmayan bir uygulama listede gri kalır. KillerMCP'nin AppImage'ı yoktur, bu yüzden apt, dnf veya zypper gerekir."
     openBody: ".deb ve .rpm, imzalı Killer Tools paket kaynağını da ekler."
     linuxPickTitle: "Uygulamalarınızı seçip “Yükle” düğmesine basın."

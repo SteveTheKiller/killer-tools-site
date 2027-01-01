@@ -1924,6 +1924,7 @@ pages:
     appImageFor: "apt, dnf বা zypper ছাড়া"
     otherSystem: "KillerSetup শুধু Windows ও Linux-এ চলে। এটি ব্যবহার করতে এর যেকোনো একটি আছে এমন কম্পিউটারে এই পৃষ্ঠাটি খুলুন।"
     likely: "সম্ভবত আপনার সিস্টেমের জন্য"
+    aiApps: "KillerMCP-এর টাইলে থাকা “AI অ্যাপ” বোতাম দিয়ে সেটিকে আপনার প্রতিটি AI অ্যাপের সঙ্গে সংযুক্ত বা বিচ্ছিন্ন করে।"
     linuxNote: "যে অ্যাপের Linux সংস্করণ নেই, সেটি তালিকায় ধূসর হয়ে থাকে। KillerMCP-এর AppImage নেই, তাই এর জন্য apt, dnf বা zypper লাগে।"
     openBody: ".deb ও .rpm স্বাক্ষরিত Killer Tools প্যাকেজ উৎসও যোগ করে।"
     linuxPickTitle: "আপনার অ্যাপ বেছে নিয়ে “ইনস্টল” চাপুন।"
