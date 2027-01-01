@@ -54,60 +54,6 @@ export function pickStroke(words: string, near: Look[]) {
   return key;
 }
 
-/** How far a ring of pencil stands off the words. It needs more room than a stroke, so that it can be round. */
-export function ringRoom(fontSize: number) {
-  return { left: 7.5 * fontSize / 13, right: 8 * fontSize / 13, edge: Math.round(0.3 * fontSize) };
-}
-
-/** A ring of grease pencil around a heading, for Exposure. The hand starts at the left, goes once around and ends a little past its start. */
-export function pencilRing(w: number, h: number, key: string, dx = 0, dy = 0, move = (x: number, y: number) => [x, y]) {
-  const r = random(hash(`ring ${key}`));
-  const between = (a: number, b: number) => a + (b - a) * r();
-  const within = (value: number, least: number, most: number) => Math.max(least, Math.min(most, value));
-  const thick = within(h * 0.085, 1.7, 3.6);
-  const rx = w / 2 - thick / 2 - 0.4;
-  const ry = h / 2 - thick / 2 - 0.4;
-  // Rounder around a short word and flatter around a long one, so its corners never cross the letters
-  const square = within(2.1 + 0.17 * w / h, 2.2, 5);
-  const from = Math.PI + between(0.05, 0.4);
-  const around = Math.PI * 2 + between(0.35, 0.8);
-  const lean = between(-0.035, 0.035) * Math.min(1, 4 * h / w);
-  const one = between(0, 6);
-  const two = between(0, 6);
-  const miss = between(0.08, 0.15);
-  const n = Math.max(48, Math.floor((w + h) / 5));
-  const line = Array.from({ length: n + 1 }, (_, i) => {
-    const t = i / n;
-    const a = from + around * t;
-    const [c, s] = [Math.cos(a), Math.sin(a)];
-    // It starts further in and drifts out to the edge, so the two ends lie side by side
-    const reach = 1 - miss * (1 - t) ** 3 - 0.035 * (1 + Math.sin(a * 2 + one));
-    const x = w / 2 + rx * (1 - (1 - reach) * Math.min(1, 2.4 * h / w)) * Math.sign(c) * Math.abs(c) ** (2 / square);
-    const y = h / 2 + ry * reach * Math.sign(s) * Math.abs(s) ** (2 / square) + lean * (x - w / 2);
-    const press = Math.min(1, t * 14 + 0.35, (1 - t) * 9 + 0.2);
-    return [x, within(y, thick / 2, h - thick / 2), thick / 2 * press * (0.9 + 0.1 * Math.sin(t * 23 + two))];
-  });
-  // Short pieces that overlap and all turn the same way, so filled together they are one line
-  let path = '';
-  for (let i = 0; i < n; i++) {
-    const [ax, ay, ah] = line[i];
-    const [bx, by, bh] = line[i + 1];
-    const far = Math.hypot(bx - ax, by - ay);
-    if (far < 0.01) {
-      continue;
-    }
-    const [ux, uy] = [(bx - ax) / far, (by - ay) / far];
-    const over = Math.min(0.5, ah / 2);
-    const [sx, sy, ex, ey] = [ax - ux * over, ay - uy * over, bx + ux * over, by + uy * over];
-    [[sx - uy * ah, sy + ux * ah], [sx + uy * ah, sy - ux * ah], [ex + uy * bh, ey - ux * bh], [ex - uy * bh, ey + ux * bh]].forEach(([x, y], k) => {
-      const [atX, atY] = move(x, y);
-      path += `${k ? 'L' : 'M'}${(atX + dx).toFixed(1)} ${(atY + dy).toFixed(1)}`;
-    });
-    path += 'Z';
-  }
-  return path;
-}
-
 /** The outline as an SVG path. Width and height include the room around the words. `move` can put each point somewhere else. */
 export function strokePath(w: number, h: number, key: string, room = { left: 7, right: 8 }, dx = 0, dy = 0, strands = 9, move = (x: number, y: number) => [x, y]) {
   const v = look(key);

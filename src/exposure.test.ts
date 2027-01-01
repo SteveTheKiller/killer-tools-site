@@ -1,8 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { exposure, EXPOSURE_ON_FILL, EXPOSURE_QUIET, EXPOSURE_TEXT, exposureRules } from './exposure';
 import { accentTriple, buildOverridesFor, ktAccents, selectionVars } from './themes';
 import { filmMask } from './utils/exposure-film';
-import { pencilRing } from './utils/marker-stroke';
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(at => Number.parseInt(hex.slice(at, at + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -17,12 +17,12 @@ const accents = Object.keys(ktAccents.dark) as (keyof typeof exposure)[];
 
 describe('exposure', () => {
   it.each(accents)('is easy to read in %s, on every surface and on what is filled', (accent) => {
-    const { page, bars, surface, field, menu, menuHover, fill, top, bottom } = exposure[accent];
+    const { page, bars, surface, field, menu, menuHover, fill, marker, top, bottom } = exposure[accent];
     for (const ground of [page, bars, surface, field, menu, menuHover]) {
       expect(contrast(EXPOSURE_TEXT, ground), ground).toBeGreaterThanOrEqual(4.5);
       expect(contrast(EXPOSURE_QUIET, ground), ground).toBeGreaterThanOrEqual(4.5);
     }
-    for (const ground of [fill, top, bottom]) {
+    for (const ground of [fill, marker, top, bottom]) {
       expect(contrast(EXPOSURE_ON_FILL, ground), ground).toBeGreaterThanOrEqual(4.5);
     }
     const { base, text, pageText } = accentTriple('exposure', accent)!;
@@ -46,14 +46,8 @@ describe('exposure', () => {
     expect(filmMask(400, [[10, 180], [240, 390]])).toBe('linear-gradient(to right, transparent 0, transparent 100%)');
   });
 
-  it('rings a heading in one line that stays inside its room and is the same on every visit', () => {
-    const path = pencilRing(200, 40, 'Newest tools');
-    const points = [...path.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(([, x, y]) => [Number(x), Number(y)]);
-    expect(Math.min(...points.map(([x]) => x))).toBeGreaterThanOrEqual(-0.5);
-    expect(Math.max(...points.map(([x]) => x))).toBeLessThanOrEqual(200.5);
-    expect(Math.min(...points.map(([, y]) => y))).toBeGreaterThanOrEqual(-0.5);
-    expect(Math.max(...points.map(([, y]) => y))).toBeLessThanOrEqual(40.5);
-    expect(pencilRing(200, 40, 'Newest tools')).toBe(path);
-    expect(pencilRing(200, 40, 'All the tools')).not.toBe(path);
+  it('has its headings in light letters on a marker stroke in the accent\'s dark tone', () => {
+    const style = readFileSync('src/assets/kt-exposure.css', 'utf8');
+    expect(style).toMatch(/\[data-marker\] \{\s+--marker-ink: var\(--kt-accent-sel\);\s+color: #f6ead6 !important;/);
   });
 });

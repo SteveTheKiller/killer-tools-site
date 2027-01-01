@@ -4,7 +4,7 @@
    the same as on the landing pages), and utils/exposure-film.ts puts them in
    --kt-ex-page, -chrome, -film and -crack when they are loaded. The light leaks are
    drawn here, so they follow the window's size: the numbers are the landing pages'.
-   The red pencil, the paper of the gray buttons and of the table headers, and
+   The paper of the gray buttons and of the table headers, and
    Delete are the same in every accent. */
 
 /* %EXPOSURE_COLORS% */
@@ -104,14 +104,10 @@ html[data-kt-theme='exposure'] .kt-statusbar .kt-grip { right: 22px; }
   html[data-kt-theme='exposure'] .kt-statusbar .kt-grip { right: 10px; }
 }
 
-/* ── Headings: light letters in a ring of grease pencil, not on a stroke ── */
+/* ── Headings: the accents are dark here, so the letters on the marker stroke are light ── */
 html[data-kt-theme='exposure'] [data-marker][data-marker][data-marker] {
-  --marker-ink: #e5261f;
+  --marker-ink: var(--kt-accent-sel);
   color: #f6ead6 !important;
-}
-/* ringRoom() in utils/marker-stroke.ts */
-html[data-kt-theme='exposure'] [data-marker]:not(.kt-tab-name)::before {
-  inset: calc(-1 * round(0.3em, 1PX)) calc(-8em / 13) calc(-1 * round(0.3em, 1PX)) calc(-7.5em / 13);
 }
 
 /* ── Paper: the gray buttons and the headers of tables ── */

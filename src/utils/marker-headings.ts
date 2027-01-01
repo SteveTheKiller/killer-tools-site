@@ -1,4 +1,4 @@
-import { headingRoom, look, pencilRing, pickStroke, ringRoom, strokePath } from './marker-stroke';
+import { headingRoom, look, pickStroke, strokePath } from './marker-stroke';
 
 // Draws the marker stroke behind the headings. The stylesheet says which ones have one, with --marker: 1, and in which ink
 // (kt-cut-paper.css). The stroke is a picture on a layer behind the words, so the words stay where they are without it. It is
@@ -11,9 +11,6 @@ interface Marked { element: HTMLElement, key: string, drawn: string }
 let marked: Marked[] = [];
 let waiting = 0;
 let sizes: ResizeObserver | undefined;
-
-/** Exposure rings its headings with a grease pencil. */
-const hasPencil = () => document.documentElement.getAttribute('data-kt-theme') === 'exposure';
 
 const asks = (element: Element) => getComputedStyle(element).getPropertyValue('--marker').trim() === '1';
 
@@ -56,12 +53,11 @@ function fill(mark: Marked, tab: HTMLElement) {
   }
   const [a, b, c, d] = corners.map(([x, y], i) => [x + (i % 3 ? -FREE : FREE), y + (i < 2 ? FREE : -FREE)]);
   const [wide, high] = [width - 2 * FREE, height - 2 * FREE];
-  const into = (x: number, y: number) => [0, 1].map((n) => {
+  return pictureOf(mark, width, height, strokePath(wide, high, mark.key, undefined, 0, 0, 16, (x, y) => [0, 1].map((n) => {
     const top = a[n] + (b[n] - a[n]) * x / wide;
     const foot = d[n] + (c[n] - d[n]) * x / wide;
     return top + (foot - top) * y / high;
-  });
-  return pictureOf(mark, width, height, hasPencil() ? pencilRing(wide, high, mark.key, 0, 0, into) : strokePath(wide, high, mark.key, undefined, 0, 0, 16, into));
+  })));
 }
 
 /** The stroke as the picture of the heading's layer, which has this size. */
@@ -82,15 +78,7 @@ function measure(mark: Marked) {
   if (!lines.length) {
     return '';
   }
-  const fontSize = Number.parseFloat(getComputedStyle(element).fontSize);
-  if (hasPencil()) {
-    // One ring goes around all lines of a heading
-    const { left, right, edge } = ringRoom(fontSize);
-    const [from, to] = [Math.min(...lines.map(line => line.left)), Math.max(...lines.map(line => line.right))];
-    const [top, bottom] = [lines[0].top, lines[lines.length - 1].bottom];
-    return pictureOf(mark, box.width + left + right, box.height + 2 * edge, pencilRing(to - from + left + right, bottom - top + 2 * edge, key, from, top));
-  }
-  const room = headingRoom(fontSize);
+  const room = headingRoom(Number.parseFloat(getComputedStyle(element).fontSize));
   const { left, right, edge } = room;
   // The picture is as large as the heading and the room around it, the same as its layer in the stylesheet.
   // Lines closer than their strokes are high share the space between them, so that each still has its own.
