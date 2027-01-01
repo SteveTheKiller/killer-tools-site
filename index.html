@@ -64,12 +64,12 @@
        white flash and no theme flicker (same trick as the landing pages). */
     (function () {
       var d = document.documentElement;
-      var bg = { dark: '#333333', light: '#e0e0e0', black: '#161616', ectoplasm: '#293c3f', decay: '#403f3b', malaise: '#303638', sepulchre: '#3a352f', delirium: '#343344', mourning: '#554c5d', trashpolka: '#333333', exposure: '#1d120e' };
+      var bg = { dark: '#333333', light: '#e0e0e0', black: '#161616', ectoplasm: '#293c3f', decay: '#403f3b', malaise: '#303638', delirium: '#343344', mourning: '#554c5d', trashpolka: '#333333', exposure: '#1d120e' };
       /* The build fills in the look of a first visit from src/first-look.ts */
       var t = '%FIRST_THEME%';
       var first = '%FIRST_ACCENT%';
-      /* Bruised colors the whole page (src/bruised.ts). Three of its colors were themes of their own. */
-      var bruised = JSON.parse('%BRUISED_PAGES%');
+      /* The themes with eight colors (src/eight-colors.ts). Three of Bruised's colors were themes of their own. */
+      var eight = JSON.parse('%EIGHT_COLORS%');
       var color = '';
       try {
         var s = localStorage.getItem('kt-theme');
@@ -77,17 +77,18 @@
           first = '';
           s = s.replace(/^"|"$/g, '');
           color = { blood: 'red', greed: 'green', cyanotic: 'blue' }[s] || '';
-          if (color || s === 'bruised') {
-            t = 'bruised';
-            color = color || localStorage.getItem('kt-br-accent');
+          if (color) { s = 'bruised'; }
+          if (eight[s]) {
+            t = s;
+            color = color || localStorage.getItem(eight[s].saved);
           }
           else if (bg[s]) { t = s; }
         }
       }
       catch (e) {}
-      if (t === 'bruised') {
-        if (!bruised[color]) { color = 'red'; }
-        bg.bruised = bruised[color];
+      if (eight[t]) {
+        if (!eight[t].pages[color]) { color = eight[t].first; }
+        bg[t] = eight[t].pages[color];
         d.setAttribute('data-kt-accent', color);
       }
       d.setAttribute('data-kt-theme', t);

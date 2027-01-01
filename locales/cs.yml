@@ -1869,9 +1869,7 @@ components:
       dark: Tmavý
       light: Světlý
       black: Černý
-      blood: Krvavý
-      greed: Chamtivost
-      cyanotic: Cyanotický
+      bruised: Pohmožděný
       ectoplasm: Ektoplazma
       decay: Rozklad
       malaise: Malátnost

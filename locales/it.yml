@@ -1900,9 +1900,7 @@ components:
       dark: Scuro
       light: Chiaro
       black: Nero
-      blood: Sangue
-      greed: Avidità
-      cyanotic: Cianotico
+      bruised: Livido
       ectoplasm: Ectoplasma
       decay: Decadenza
       malaise: Malessere

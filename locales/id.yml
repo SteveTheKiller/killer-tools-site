@@ -1869,9 +1869,7 @@ components:
       dark: Gelap
       light: Terang
       black: Hitam
-      blood: Darah
-      greed: Keserakahan
-      cyanotic: Sianotik
+      bruised: Memar
       ectoplasm: Ektoplasma
       decay: Pembusukan
       malaise: Malaise

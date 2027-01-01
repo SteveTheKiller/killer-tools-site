@@ -1,4 +1,4 @@
-/* The pages below /setup that lead to a download, in the look of the site. The colors are those of src/App.vue and src/bruised.ts
+/* The pages below /setup that lead to a download, in the look of the site. The colors are those of src/App.vue and src/eight-colors.ts
    (SetupDownload.test.ts compares them), and forward.js puts the saved theme and accent on <html>. */
 @font-face { font-family: 'KtKiller'; src: url('/brand/KillerSans-Regular.ttf') format('truetype'); font-display: swap; size-adjust: 110%; }
 @font-face { font-family: 'KtAccent'; src: url('/brand/Lacquer-Regular.ttf') format('truetype'); font-display: swap; }
@@ -20,6 +20,13 @@ html[data-kt-theme='ectoplasm'] { --bg: #293c3f; --accent: #ead900; --accent-rgb
 html[data-kt-theme='decay'] { --bg: #403f3b; --accent: #d1c8aa; --accent-rgb: 209, 200, 170; --rail-text: #b5ad9e; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='malaise'] { --bg: #303638; --accent: #ffb199; --accent-rgb: 255, 177, 153; --rail-text: #b6ad9e; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='sepulchre'] { --bg: #3a352f; --accent: #8ccac8; --accent-rgb: 140, 202, 200; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='sepulchre'][data-kt-accent='red'] { --bg: #3a352f; --accent: #fea9a5; --accent-rgb: 254, 169, 165; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='sepulchre'][data-kt-accent='orange'] { --bg: #3a352f; --accent: #ffac76; --accent-rgb: 255, 172, 118; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='sepulchre'][data-kt-accent='yellow'] { --bg: #3a352f; --accent: #efd55f; --accent-rgb: 239, 213, 95; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='sepulchre'][data-kt-accent='green'] { --bg: #3a352f; --accent: #97cd9c; --accent-rgb: 151, 205, 156; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='sepulchre'][data-kt-accent='blue'] { --bg: #3a352f; --accent: #9bc2f6; --accent-rgb: 155, 194, 246; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='sepulchre'][data-kt-accent='purple'] { --bg: #3a352f; --accent: #cbb5f5; --accent-rgb: 203, 181, 245; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='sepulchre'][data-kt-accent='magenta'] { --bg: #3a352f; --accent: #f3a9d3; --accent-rgb: 243, 169, 211; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='delirium'] { --bg: #343344; --accent: #f29200; --accent-rgb: 242, 146, 0; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='mourning'] { --bg: #554c5d; --accent: #ffa9bd; --accent-rgb: 255, 169, 189; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='trashpolka'] { --bg: #333333; --accent: #D7263D; --accent-rgb: 215, 38, 61; --rail-text: #bdbdbd; --grain: url('/grain-a17.png'); }

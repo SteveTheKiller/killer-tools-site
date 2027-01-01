@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
 import { withFirstLook } from './first-look';
 import { useStyleStore } from './stores/style.store';
-import { buildOverridesFor } from './themes';
+import { buildOverridesFor, selectionVars } from './themes';
 
 const page = withFirstLook(readFileSync('index.html', 'utf8'));
 const root = document.documentElement;
@@ -133,5 +133,41 @@ describe('what the site looks like on arrival', () => {
     useStyleStore().setTheme('bruised');
     await nextTick();
     expect(root.dataset).toMatchObject({ ktTheme: 'bruised', ktAccent: 'red' });
+  });
+
+  // Sepulchre was one color before, so whoever has it saved stays in teal, whatever the gray themes have
+  it('keeps a saved Sepulchre teal, and its color apart from the other themes\'', async () => {
+    localStorage.setItem('kt-theme', 'sepulchre');
+    localStorage.setItem('kt-accent', 'orange');
+    localStorage.setItem('kt-br-accent', 'purple');
+    localStorage.setItem('kt-av', '#E8962C|#ba7823|232, 150, 44|#5E3B16');
+    expect(firstPaint()).toEqual(['sepulchre', '']);
+    expect(root.dataset.ktAccent).toBe('teal');
+    expect(await app()).toEqual(['sepulchre', 'teal', '']);
+
+    const store = useStyleStore();
+    store.setAccent('magenta');
+    await nextTick();
+    expect(root.dataset).toMatchObject({ ktTheme: 'sepulchre', ktAccent: 'magenta' });
+    store.setTheme('bruised');
+    await nextTick();
+    expect(store.activeAccent).toBe('purple');
+    store.setTheme('dark');
+    await nextTick();
+    expect(store.activeAccent).toBe('orange');
+    store.setTheme('sepulchre');
+    await nextTick();
+    root.removeAttribute('style');
+    root.removeAttribute('data-kt-accent');
+    expect(firstPaint()).toEqual(['sepulchre', '']);
+    expect(root.dataset.ktAccent).toBe('magenta');
+    expect(await app()).toEqual(['sepulchre', 'magenta', '']);
+  });
+
+  it('gives Sepulchre\'s controls and selected rows its color, and today\'s look in teal', () => {
+    expect(buildOverridesFor('sepulchre', 'teal').common).toMatchObject({ primaryColor: '#8ccac8FF', primaryColorHover: '#6bb8b6FF', primaryColorPressed: '#458d8cFF', bodyColor: '#3a352f' });
+    expect(selectionVars('sepulchre', 'teal')['--kt-selection']).toBe('linear-gradient(#487074, #204a4d)');
+    expect(buildOverridesFor('sepulchre', 'yellow').common).toMatchObject({ primaryColor: '#efd55fFF', bodyColor: '#3a352f' });
+    expect(selectionVars('sepulchre', 'yellow')).toMatchObject({ '--kt-selection': 'linear-gradient(#edd14d, #cead26)', '--kt-selection-text': '#242729' });
   });
 });

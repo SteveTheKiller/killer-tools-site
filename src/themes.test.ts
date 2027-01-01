@@ -26,6 +26,11 @@ function lab(hex: string) {
 }
 const apart = (one: string, two: string) => Math.hypot(...lab(one).map((part, i) => part - lab(two)[i]));
 
+it('lists the themes with accents first', () => {
+  // Exposure comes after Trash Polka once it is out
+  expect(ktThemes.map(({ key }) => key).filter(key => key !== 'exposure')).toEqual(['dark', 'light', 'black', 'trashpolka', 'bruised', 'mourning', 'sepulchre', 'ectoplasm', 'decay', 'malaise', 'delirium']);
+});
+
 describe('a main button', () => {
   const fillsOf = (theme: 'dark', accent: 'red') => {
     const button = mainButtonVars(theme, accent);

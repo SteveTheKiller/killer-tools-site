@@ -1900,9 +1900,7 @@ components:
       dark: Тёмная
       light: Светлая
       black: Чёрная
-      blood: Кровь
-      greed: Алчность
-      cyanotic: Цианоз
+      bruised: Синяк
       ectoplasm: Эктоплазма
       decay: Распад
       malaise: Недомогание

@@ -3,7 +3,7 @@ import type { KtAccentKey, KtThemeKey } from '@/themes';
 import { useMediaQuery, useStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { computed, nextTick, watch, watchEffect } from 'vue';
-import { BRUISED_ACCENT, WAS_A_THEME } from '@/bruised';
+import { EIGHT_THEMES, forEachEight, WAS_A_THEME } from '@/eight-colors';
 import { EXPOSURE_ACCENT, EXPOSURE_IS_OUT } from '@/exposure';
 import { FIRST_LOOK } from '@/first-look';
 import { silverIcons } from '@/icons';
@@ -14,7 +14,7 @@ import { grainTileUrl, parseColor } from '@/utils/grain-tile';
 import { whiteNames } from '@/utils/px';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
 
-const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', 'bruised', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka', ...(EXPOSURE_IS_OUT ? ['exposure' as const] : [])];
+const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', ...EIGHT_THEMES, 'ectoplasm', 'decay', 'malaise', 'delirium', 'mourning', 'trashpolka', ...(EXPOSURE_IS_OUT ? ['exposure' as const] : [])];
 const VALID_ACCENTS: (KtAccentKey | '')[] = ['', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'];
 
 export const useStyleStore = defineStore('style', {
@@ -31,13 +31,19 @@ export const useStyleStore = defineStore('style', {
       savedTheme.value = FIRST_LOOK.theme;
     }
 
-    // Bruised keeps its own accent. Blood, Greed and Cyanotic are three of its colors now, and their saved word is read
-    // as that, here and not only at the start, because a tab with an older copy of the site can still save one. It stays
-    // until something else is picked, so the older copy doesn't lose it, and then the color goes to Bruised's accent.
-    const savedBruised = useStorage('kt-br-accent', BRUISED_ACCENT) as Ref<KtAccentKey | ''>;
-    if (!VALID_ACCENTS.includes(savedBruised.value)) {
-      savedBruised.value = BRUISED_ACCENT;
-    }
+    // Each theme with eight colors keeps its own one
+    const savedColors = forEachEight(({ saved, first }) => {
+      const color = useStorage(saved, first) as Ref<KtAccentKey | ''>;
+      if (!VALID_ACCENTS.includes(color.value)) {
+        color.value = first;
+      }
+      return color;
+    });
+
+    // Blood, Greed and Cyanotic are three colors of Bruised now, and their saved word is read as that, here and not only
+    // at the start, because a tab with an older copy of the site can still save one. It stays until something else is
+    // picked, so the older copy doesn't lose it, and then the color goes to Bruised's own one.
+    const savedBruised = savedColors.bruised;
     const ktTheme = computed<KtThemeKey>({
       get: () => (WAS_A_THEME[savedTheme.value] ? 'bruised' : savedTheme.value as KtThemeKey),
       set: (theme) => {
@@ -70,7 +76,8 @@ export const useStyleStore = defineStore('style', {
     if (!VALID_ACCENTS.includes(ktExAccent.value)) {
       ktExAccent.value = EXPOSURE_ACCENT;
     }
-    const accentFor = (theme: KtThemeKey) => (theme === 'trashpolka' ? ktTpAccent : theme === 'exposure' ? ktExAccent : theme === 'bruised' ? ktBrAccent : ktAccent);
+    const ownAccents: Partial<Record<KtThemeKey, Ref<KtAccentKey | ''>>> = { trashpolka: ktTpAccent, exposure: ktExAccent, ...savedColors, bruised: ktBrAccent };
+    const accentFor = (theme: KtThemeKey) => ownAccents[theme] ?? ktAccent;
     const activeAccent = computed(() => accentFor(ktTheme.value).value);
 
     // Film Grain switch from the theme flyout, on by default (family app

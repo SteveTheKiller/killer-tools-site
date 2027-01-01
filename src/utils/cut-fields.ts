@@ -1,5 +1,6 @@
+import type { EightTheme } from '@/eight-colors';
 import type { KtAccentKey, KtThemeKey } from '@/themes';
-import { bruisedLook } from '@/bruised';
+import { eightLook, isEight } from '@/eight-colors';
 import { exposure, EXPOSURE_ACCENT } from '@/exposure';
 
 // Text boxes and dropdown fields cut from paper (Controls/CutFace.cs in KillerUI). A field has no layers of its own to draw
@@ -14,7 +15,7 @@ const CUTS = [
 ];
 
 /** The fill, and the line at rest and under the pointer: the kit's TextFieldBrush, InputBorderBrush and InputHoverBrush. */
-const FIELDS: Record<Exclude<KtThemeKey, 'exposure' | 'bruised'>, [fill: string, line: string, hover: string]> = {
+const FIELDS: Record<Exclude<KtThemeKey, 'exposure' | EightTheme>, [fill: string, line: string, hover: string]> = {
   black: ['#0e0e0e', '#282828', '#aaaaaa'],
   dark: ['#101010', '#2e2e2e', '#707070'],
   light: ['#f2f2f2', '#8a8a8a', '#5e5e5e'],
@@ -22,7 +23,6 @@ const FIELDS: Record<Exclude<KtThemeKey, 'exposure' | 'bruised'>, [fill: string,
   ectoplasm: ['', '#096366', '#ead900'],
   decay: ['', '#5c554c', '#c2b280'],
   malaise: ['', '#394742', '#c2b280'],
-  sepulchre: ['', '#4d3d2b', '#8ccac8'],
   delirium: ['', '#5c527d', '#f29200'],
   mourning: ['', '#756b79', '#f9f871'],
 };
@@ -45,8 +45,8 @@ function picture([ax, ay, bx, by, cx, cy, dx, dy]: number[], color: string, widt
  * An empty check box has the same fill and the same line, from --kt-input and --kt-field-line.
  */
 export function fieldVars(theme: KtThemeKey, focus: string, own?: string | null, accent?: KtAccentKey | ''): Record<string, string> {
-  const whole = theme === 'bruised' ? bruisedLook(accent) : exposure[accent || EXPOSURE_ACCENT];
-  const [fill, line, hover] = theme === 'exposure' || theme === 'bruised' ? ['', whole.line, whole.lineHover] : FIELDS[theme];
+  const whole = isEight(theme) ? eightLook(theme, accent) : exposure[accent || EXPOSURE_ACCENT];
+  const [fill, line, hover] = theme === 'exposure' || isEight(theme) ? ['', whole.line, whole.lineHover] : FIELDS[theme];
   const vars: Record<string, string> = { '--kt-input': fill || own || '#101010', '--kt-field-line': line };
   const width = theme === 'light' ? 3 : 2;
   CUTS.forEach((cut, i) => {

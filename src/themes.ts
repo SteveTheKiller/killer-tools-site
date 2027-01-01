@@ -1,24 +1,24 @@
 import type { GlobalThemeOverrides } from 'naive-ui';
-import { bruised, BRUISED_ACCENT, BRUISED_TEXT, bruisedColumn, bruisedLook, toRgb } from './bruised';
+import type { EightTheme } from './eight-colors';
+import { byColor, EIGHT_THEMES, eightLook, forEachEight, isEight, toRgb } from './eight-colors';
 import { exposure, EXPOSURE_ACCENT, EXPOSURE_IS_OUT, EXPOSURE_ON_FILL, EXPOSURE_QUIET, EXPOSURE_TEXT } from './exposure';
 
 // ── KillerTools Grunge theme engine: six family themes + per-theme accents,
 // ported from the apps/landing pages. What a first visit gets is in first-look.ts.
-// Neutral themes (Dark, Light, Black) support eight accent colors; Bruised has
-// eight colors for the whole page, and the grunge themes have fixed palettes.
+// Neutral themes (Dark, Light, Black) support eight accent colors; Bruised and Sepulchre
+// have eight colors of their own (eight-colors.ts), and the other grunge themes have fixed palettes.
 
-export type KtThemeKey = 'dark' | 'light' | 'black' | 'bruised'
-  | 'ectoplasm' | 'decay' | 'malaise' | 'sepulchre' | 'delirium' | 'mourning' | 'trashpolka' | 'exposure';
+export type KtThemeKey = 'dark' | 'light' | 'black' | EightTheme
+  | 'ectoplasm' | 'decay' | 'malaise' | 'delirium' | 'mourning' | 'trashpolka' | 'exposure';
 export type KtAccentKey = 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'magenta';
-export type KtAccentFamily = 'dark' | 'light' | 'black' | 'trashpolka' | 'exposure' | 'bruised';
-// Bruised has its colors in a table of its own (bruised.ts), like the themes without a choice
-type KtInkFamily = Exclude<KtAccentFamily, 'bruised'>;
+export type KtAccentFamily = 'dark' | 'light' | 'black' | 'trashpolka' | 'exposure' | EightTheme;
+type KtInkFamily = Exclude<KtAccentFamily, EightTheme>;
 
 export const NEUTRAL_THEMES: KtThemeKey[] = ['dark', 'light', 'black'];
 
-// Themes with an accent picker: the neutral three plus Trash Polka, Exposure and Bruised, which keep
-// their own accent choices (KillerUI stores them per family)
-export const ACCENT_THEMES: KtThemeKey[] = [...NEUTRAL_THEMES, 'trashpolka', 'exposure', 'bruised'];
+// Themes with an accent picker: the neutral three plus Trash Polka, Exposure and the ones in eight-colors.ts,
+// which keep their own accent choices (KillerUI stores them per family)
+export const ACCENT_THEMES: KtThemeKey[] = [...NEUTRAL_THEMES, 'trashpolka', 'exposure', ...EIGHT_THEMES];
 
 export function accentFamilyOf(theme: KtThemeKey): KtAccentFamily | null {
   return ACCENT_THEMES.includes(theme) ? theme as KtAccentFamily : null;
@@ -38,7 +38,7 @@ export const ktAccents: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
   light: { red: '#FF6F61', orange: '#FF9F33', yellow: '#FFE81A', green: '#6BE45C', teal: '#38DCCB', blue: '#5CC4FF', purple: '#BB80FF', magenta: '#FF7AD0' },
   black: { red: '#FF2929', orange: '#FF910A', yellow: '#FFEB00', green: '#00FF66', teal: '#0AFFE7', blue: '#298DFF', purple: '#BD37FF', magenta: '#FF2BBD' },
   exposure: fromExposure(look => look.bright),
-  bruised: bruisedColumn('swatch'),
+  ...forEachEight(theme => byColor(theme, look => look.swatch)),
 };
 
 /** The color of an accent in the menu. Exposure shows the dark one that fills things, and keeps the bright one for what is small. */
@@ -53,7 +53,7 @@ export const THEME_DEFAULT_ACCENT: Partial<Record<KtThemeKey, KtAccentKey>> = {
   black: 'teal',
   trashpolka: 'red',
   exposure: EXPOSURE_ACCENT,
-  bruised: BRUISED_ACCENT,
+  ...forEachEight(({ first }) => first),
 };
 
 // The muted accent per family and accent, one flat color each, for tab stripes and
@@ -115,7 +115,7 @@ function readableOn(ground: string, accent: string): string | undefined {
 
 export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): AccentTriple | null {
   const fam = accentFamilyOf(theme);
-  if (!fam || fam === 'bruised') {
+  if (!fam || isEight(fam)) {
     return null; // the stylesheet has the colors
   }
   const name: KtAccentKey = (accent && ktAccents[fam][accent]) ? accent as KtAccentKey : THEME_DEFAULT_ACCENT[theme]!;
@@ -197,13 +197,12 @@ const ACCENT_SELECTION: Record<KtAccentFamily, Record<KtAccentKey, SelectionLook
     magenta: ['#e4588e', '#cd4f80', '#111111'],
   },
   exposure: fromExposure(look => [look.top, look.bottom, EXPOSURE_ON_FILL]),
-  bruised: Object.fromEntries(Object.entries(bruised).map(([accent, { warm, bottom, cards }]) => [accent, [warm, bottom, cards]])) as Record<KtAccentKey, SelectionLook>,
+  ...forEachEight(theme => byColor(theme, ({ top, bottom, onSelection }): SelectionLook => [top, bottom, onSelection])),
 };
 const THEME_SELECTION: Record<Exclude<KtThemeKey, KtAccentFamily>, SelectionLook> = {
   ectoplasm: ['#fff58a', '#ceb600', '#1e1f22'],
   decay: ['#6c6f60', '#5a5e4b', '#f2f4f3'],
   malaise: ['#ffb199', '#d6957f', '#17171b'],
-  sepulchre: ['#487074', '#204a4d', '#ffffff'],
   delirium: ['#ea991e', '#c67300', '#1e1f22'],
   mourning: ['#ffb199', '#db9884', '#1e1f22'],
 };
@@ -545,16 +544,15 @@ function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
 
 // Surface palettes for the dark-family themes (accent fields injected per call)
 type Surfaces = Omit<DarkPalette, 'accent' | 'accentHex' | 'accentHover' | 'accentPressed' | 'accentSmall'>;
-const SURFACES: Record<Exclude<KtThemeKey, 'light' | 'exposure' | 'bruised'>, Surfaces> = {
+const SURFACES: Record<Exclude<KtThemeKey, 'light' | 'exposure' | EightTheme>, Surfaces> = {
   black: { bg: '#161616', chrome: '#000000', chromeBorder: '#1f1f1f', panel: '#000000', panelBorder: '#2a2a2a', input: '#000000', popup: '#202020', tableTd: '#161616', tableTh: '#161616', notif: '#202020' },
   dark: { bg: '#333333', chrome: '#1c1c1c', chromeBorder: '#3f3f3f', panel: '#3a3a3a', panelBorder: '#3f3f3f', input: '#2b2b2b', popup: '#141414', tableTd: '#2f2f2f', tableTh: '#262626', notif: '#141414' },
-  // The six grunge themes, ported from the landing pages (kp.css/kd.css). Unlike
+  // The grunge themes, ported from the landing pages (kp.css/kd.css). Unlike
   // Bruised these carry a REAL accent of their own, so textAccent is
   // that accent rather than a warm cream.
   ectoplasm: { bg: '#293c3f', chrome: '#314548', chromeBorder: '#096366', panel: '#293c3f', panelBorder: '#096366', input: '#223335', popup: '#1c292b', tableTd: '#293c3f', tableTh: '#096366', notif: '#1c292b', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#ead900' },
   decay: { bg: '#403f3b', chrome: '#514e48', chromeBorder: '#5c554c', panel: '#403f3b', panelBorder: '#5c554c', input: '#35342f', popup: '#2b2d32', tableTd: '#403f3b', tableTh: '#5c554c', notif: '#2b2d32', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#d1c8aa' },
   malaise: { bg: '#303638', chrome: '#3f4947', chromeBorder: '#394742', panel: '#303638', panelBorder: '#394742', input: '#232a2b', popup: '#171c1d', tableTd: '#303638', tableTh: '#394742', notif: '#171c1d', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#ffb199' },
-  sepulchre: { bg: '#3a352f', chrome: '#454039', chromeBorder: '#4d3d2b', panel: '#3a352f', panelBorder: '#4d3d2b', input: '#302c26', popup: '#242729', tableTd: '#3a352f', tableTh: '#4d3d2b', notif: '#242729', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#8ccac8' },
   delirium: { bg: '#343344', chrome: '#3e3c50', chromeBorder: '#5c527d', panel: '#343344', panelBorder: '#5c527d', input: '#2b2a38', popup: '#24212b', tableTd: '#343344', tableTh: '#5c527d', notif: '#24212b', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#f29200' },
   mourning: { bg: '#554c5d', chrome: '#3b3642', chromeBorder: '#756b79', panel: '#554c5d', panelBorder: '#756b79', input: '#463f4d', popup: '#2b2730', tableTd: '#554c5d', tableTh: '#756b79', notif: '#2b2730', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#ffa9bd' },
   // KillerUI Themes/TrashPolka.xaml: Surface #333 pane, black chrome, Pane #3a3a3a cards
@@ -562,10 +560,9 @@ const SURFACES: Record<Exclude<KtThemeKey, 'light' | 'exposure' | 'bruised'>, Su
 };
 
 function surfacesOf(theme: Exclude<KtThemeKey, 'light'>, accent?: KtAccentKey | ''): Surfaces {
-  if (theme === 'bruised') {
-    // A text field has the color of the bars, like KillerUI's TextFieldBrush
-    const { page, bars, edge, cards, menu, quiet, warm } = bruisedLook(accent);
-    return { bg: page, chrome: bars, chromeBorder: edge, panel: cards, panelBorder: edge, input: bars, popup: menu, tableTd: cards, tableTh: edge, notif: menu, text: BRUISED_TEXT, text2: quiet, textAccent: warm };
+  if (isEight(theme)) {
+    const look = eightLook(theme, accent);
+    return { bg: look.page, chrome: look.chrome, chromeBorder: look.edge, panel: look.cards, panelBorder: look.edge, input: look.field, popup: look.menu, tableTd: look.cards, tableTh: look.edge, notif: look.menu, text: look.text, text2: look.quiet, textAccent: look.accent };
   }
   if (theme !== 'exposure') {
     return SURFACES[theme];
@@ -582,20 +579,17 @@ const FIXED_ACCENTS: Partial<Record<KtThemeKey, AccentTriple>> = {
   ectoplasm: { base: '#ead900', hover: '#eddf29', pressed: '#beb109', sel: 'rgba(234, 217, 0, 0.42)', rgb: [234, 217, 0] },
   decay: { base: '#d1c8aa', hover: '#c2b280', pressed: '#9a8f68', sel: '#8a8a78', rgb: [209, 200, 170] },
   malaise: { base: '#ffb199', hover: '#ff8f6e', pressed: '#e85e80', sel: '#365b58', rgb: [255, 177, 153] },
-  sepulchre: { base: '#8ccac8', hover: '#6bb8b6', pressed: '#458d8c', sel: 'rgba(140, 202, 200, 0.42)', rgb: [140, 202, 200] },
   delirium: { base: '#f29200', hover: '#e29929', pressed: '#b47009', sel: '#cf1020', rgb: [242, 146, 0] },
   mourning: { base: '#ffa9bd', hover: '#ff86a2', pressed: '#e85e80', sel: 'rgba(255, 169, 189, 0.42)', rgb: [255, 169, 189] },
 };
 
-// Bruised's controls: green in red and blue, gold in green, as they were when those were themes of their own. In the
-// other colors they have the warm color of the letters, like everything in KillerUI.
-function bruisedControls(accent?: KtAccentKey | ''): AccentTriple {
-  const { control, controlHover, controlPressed } = bruisedLook(accent);
-  return { base: control, hover: controlHover, pressed: controlPressed, sel: 'rgba(255, 255, 255, 0.27)', rgb: toRgb(control) };
+function eightControls(theme: EightTheme, accent?: KtAccentKey | ''): AccentTriple {
+  const { control, controlHover, controlPressed, muted } = eightLook(theme, accent);
+  return { base: control, hover: controlHover, pressed: controlPressed, sel: muted, rgb: toRgb(control) };
 }
 
 export function buildOverridesFor(theme: KtThemeKey, accent?: KtAccentKey | ''): GlobalThemeOverrides {
-  const t = accentTriple(theme, accent) ?? (theme === 'bruised' ? bruisedControls(accent) : FIXED_ACCENTS[theme]!);
+  const t = accentTriple(theme, accent) ?? (isEight(theme) ? eightControls(theme, accent) : FIXED_ACCENTS[theme]!);
   if (theme === 'light') {
     return buildLightOverrides(t);
   }
@@ -615,19 +609,22 @@ export interface KtThemeDef {
   swatchAccent: string
 }
 
+const eightPiece = (key: EightTheme, label: string): KtThemeDef => ({ key, label, isDark: true, swatchBg: eightLook(key).piece, swatchAccent: eightLook(key).accent });
+
+// The menu's order, the same as in the apps: the themes with accents first
 export const ktThemes: KtThemeDef[] = [
   { key: 'dark', label: 'Dark', isDark: true, swatchBg: '#2b2b2b', swatchAccent: '#50AEE8' },
   { key: 'light', label: 'Light', isDark: false, swatchBg: '#e8e8e8', swatchAccent: '#5CC4FF' },
   { key: 'black', label: 'Black', isDark: true, swatchBg: '#000000', swatchAccent: '#0AFFE7' },
-  { key: 'bruised', label: 'Bruised', isDark: true, swatchBg: bruised.red.piece, swatchAccent: bruised.red.warm },
+  { key: 'trashpolka', label: 'Trash Polka', isDark: true, swatchBg: '#000000', swatchAccent: '#D7263D' },
+  ...(EXPOSURE_IS_OUT ? [{ key: 'exposure', label: 'Exposure', isDark: true, swatchBg: exposure.orange.page, swatchAccent: exposure.orange.fill } as const] : []),
+  eightPiece('bruised', 'Bruised'),
+  { key: 'mourning', label: 'Mourning', isDark: true, swatchBg: '#554c5d', swatchAccent: '#ffa9bd' },
+  eightPiece('sepulchre', 'Sepulchre'),
   { key: 'ectoplasm', label: 'Ectoplasm', isDark: true, swatchBg: '#5e1764', swatchAccent: '#ead900' },
   { key: 'decay', label: 'Decay', isDark: true, swatchBg: '#403f3b', swatchAccent: '#d1c8aa' },
   { key: 'malaise', label: 'Malaise', isDark: true, swatchBg: '#563343', swatchAccent: '#ffb199' },
-  { key: 'sepulchre', label: 'Sepulchre', isDark: true, swatchBg: '#3a352f', swatchAccent: '#8ccac8' },
   { key: 'delirium', label: 'Delirium', isDark: true, swatchBg: '#641d25', swatchAccent: '#f29200' },
-  { key: 'mourning', label: 'Mourning', isDark: true, swatchBg: '#554c5d', swatchAccent: '#ffa9bd' },
-  { key: 'trashpolka', label: 'Trash Polka', isDark: true, swatchBg: '#000000', swatchAccent: '#D7263D' },
-  ...(EXPOSURE_IS_OUT ? [{ key: 'exposure', label: 'Exposure', isDark: true, swatchBg: exposure.orange.page, swatchAccent: exposure.orange.fill } as const] : []),
 ];
 
 export const ktThemeByKey = Object.fromEntries(ktThemes.map(t => [t.key, t])) as Record<KtThemeKey, KtThemeDef>;

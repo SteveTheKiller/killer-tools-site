@@ -1904,9 +1904,7 @@ components:
       dark: Escuro
       light: Claro
       black: Preto
-      blood: Sangue
-      greed: Ganância
-      cyanotic: Cianótico
+      bruised: Hematoma
       ectoplasm: Ectoplasma
       decay: Decadência
       malaise: Mal-estar

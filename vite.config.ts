@@ -23,7 +23,7 @@ import svgLoader from 'vite-svg-loader';
 import { configDefaults } from 'vitest/config';
 import { accentTextPlugin } from './src/accent-text';
 import { withFirstLook } from './src/first-look';
-import { bruisedPlugin } from './src/utils/bruised.build';
+import { eightColorsPlugin } from './src/utils/eight-colors.build';
 import { exposurePlugin } from './src/utils/exposure.build';
 import { realSizesPlugin } from './src/utils/real-sizes.postcss';
 import { realSizesInTemplates } from './src/utils/real-sizes.template';
@@ -40,7 +40,7 @@ export default defineConfig({
     accentTextPlugin,
     tinyInkPlugin,
     exposurePlugin,
-    bruisedPlugin,
+    eightColorsPlugin,
     realSizesInTemplates,
     VueI18n({
       runtimeOnly: true,

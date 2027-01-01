@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { bruisedRules } from '@/bruised';
+import { eightRules } from '@/eight-colors';
 import { FIRST_LOOK } from '@/first-look';
 import { accentTriple } from '@/themes';
 
@@ -121,12 +121,21 @@ describe('setup download page', () => {
     expect(root.style.getPropertyValue('--accent')).toBe('');
   });
 
+  it.each([
+    [undefined, 'teal'],
+    ['orange', 'orange'],
+  ])('shows Sepulchre with the color %s saved in %s', (color, shown) => {
+    open('#deb', { saved: { 'kt-theme': 'sepulchre', 'kt-br-accent': 'purple', 'kt-av': '#E8962C|#ba7823|232, 150, 44|#5E3B16', ...(color && { 'kt-se-accent': color }) } });
+    expect(root.dataset).toMatchObject({ ktTheme: 'sepulchre', ktAccent: shown });
+    expect(root.style.getPropertyValue('--accent')).toBe('');
+  });
+
   it('has the colors of the site', () => {
-    const site = `${readFileSync('src/App.vue', 'utf8')}\n${bruisedRules()}`;
+    const site = `${readFileSync('src/App.vue', 'utf8')}\n${eightRules()}`;
     const value = (css: string, name: string) => css.match(new RegExp(`${name}: ([^;]+);`))?.[1];
     const themes = [...site.matchAll(/^html\[data-kt-theme='(\w+(?:'\]\[data-kt-accent='\w+)?)'\]\s*(\{ --kt-bg: .*\})$/gm)];
-    // Ten themes, and Bruised in eight colors
-    expect(themes).toHaveLength(18);
+    // Nine themes, and Bruised and Sepulchre in eight colors each
+    expect(themes).toHaveLength(25);
     for (const [, theme, colors] of themes) {
       const own = style.split('\n').find(line => line.startsWith(`html[data-kt-theme='${theme}'] { --bg: `))!;
       for (const [name, theirs] of [['--bg', '--kt-bg'], ['--accent', '--kt-accent'], ['--accent-rgb', '--kt-accent-rgb'], ['--rail-text', '--kt-rail-text'], ['--grain', '--kt-grain-img']]) {

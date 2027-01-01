@@ -317,8 +317,8 @@ html[dir='rtl'] .v-binder-follower-content { left: 0; }
 html[data-kt-theme='black']    { --kt-bg: #161616; --kt-chrome: #000000; --kt-chrome-border: #2a2a2a; --kt-panel: #000000; --kt-modal: #202020; --kt-accent: #0AFFE7; --kt-accent-2: #08CCB9; --kt-accent-sel: #003832; --kt-accent-rgb: 10, 255, 231; --kt-rail-text: #888888; --kt-grain-img: url('/grain-a17-highlights.png'); }
 html[data-kt-theme='dark']     { --kt-bg: #333333; --kt-chrome: #1c1c1c; --kt-chrome-border: #3f3f3f; --kt-panel: #3a3a3a; --kt-modal: #141414; --kt-accent: #50AEE8; --kt-accent-2: #3E93C9; --kt-accent-sel: #1C3B5E; --kt-accent-rgb: 80, 174, 232; --kt-rail-text: #9a9a9a; --kt-grain-img: url('/grain-a17.png'); }
 html[data-kt-theme='light']    { --kt-bg: #e0e0e0; --kt-chrome: #cccccc; --kt-chrome-border: #b0b0b0; --kt-panel: #e6e6e6; --kt-modal: #d6d6d6; --kt-accent: #24231C; --kt-accent-2: #24231C; --kt-accent-sel: #5CC4FF; --kt-accent-rgb: 36, 35, 28; --kt-rail-text: #2b2b2b; --kt-grain-img: url('/grain-a14.png'); }
-/* Bruised (src/bruised.ts, kt-bruised.css): accent = the warm family cream, off-white
-   #fffde8 is the TEXT tone (accent-2), never the accent.
+/* Bruised and Sepulchre come in eight colors: src/eight-colors.ts, kt-eight-colors.css. In Bruised the
+   accent is the warm family cream, and off-white #fffde8 is the TEXT tone (accent-2), never the accent.
    Grunge themes (landing-page kp.css palettes): unlike Bruised they
    carry a real accent of their own, so accent-2 is the pressed shade like the
    neutral rows, not a cream text tone */
@@ -329,7 +329,6 @@ html[data-kt-theme='decay']     { --kt-bg: #403f3b; --kt-chrome: #514e48; --kt-c
    ContentPaneBrush, lighter than its PaneBrush. Field hover stays
    on the peach (Steve 2026-11-23), not KillerUI's sand InputHoverBrush. */
 html[data-kt-theme='malaise']   { --kt-bg: #303638; --kt-chrome: #3f4947; --kt-chrome-bg: linear-gradient(90deg, #563343 0%, #365b58 100%); --kt-chrome-border: #394742; --kt-panel: #303638; --kt-modal: #171c1d; --kt-accent: #ffb199; --kt-accent-2: #e85e80; --kt-accent-sel: #365b58; --kt-tab-edge: #a0ffe6; --kt-heading: #ffb199; --kt-accent-rgb: 255, 177, 153; --kt-rail-text: #b6ad9e; --kt-grain-img: url('/grain-a17.png'); }
-html[data-kt-theme='sepulchre'] { --kt-bg: #3a352f; --kt-chrome: #454039; --kt-chrome-bg: linear-gradient(90deg, #25282b 0%, #2c5458 100%); --kt-chrome-border: #4d3d2b; --kt-panel: #3a352f; --kt-modal: #242729; --kt-accent: #8ccac8; --kt-accent-2: #458d8c; --kt-accent-sel: rgba(140, 202, 200, 0.42); --kt-accent-rgb: 140, 202, 200; --kt-rail-text: #b4b6b1; --kt-grain-img: url('/grain-a17.png'); }
 html[data-kt-theme='delirium']  { --kt-bg: #343344; --kt-chrome: #3e3c50; --kt-chrome-bg: linear-gradient(90deg, #641d25 0%, #2f2853 100%); --kt-chrome-border: #5c527d; --kt-panel: #343344; --kt-modal: #24212b; --kt-accent: #f29200; --kt-accent-2: #b47009; --kt-accent-sel: #cf1020; --kt-accent-rgb: 242, 146, 0; --kt-rail-text: #b4b6b1; --kt-grain-img: url('/grain-a17.png'); }
 html[data-kt-theme='mourning']  { --kt-bg: #554c5d; --kt-chrome: #3b3642; --kt-chrome-border: #756b79; --kt-panel: #554c5d; --kt-modal: #2b2730; --kt-accent: #ffa9bd; --kt-accent-2: #e85e80; --kt-accent-sel: rgba(255, 169, 189, 0.42); --kt-accent-rgb: 255, 169, 189; --kt-outline-btn: #ffb199; --kt-outline-btn-rgb: 255, 177, 153; --kt-rail-text: #b4b6b1; --kt-grain-img: url('/grain-a17.png'); }
 /* Trash Polka (KillerUI Themes/TrashPolka.xaml): accent vars come inline from the
@@ -358,7 +357,6 @@ html[data-kt-theme='light']     { --kt-menu-border: #a8a8a8; --kt-menu-hover: #b
 html[data-kt-theme='ectoplasm'] { --kt-menu-border: #526466; --kt-menu-hover: #ead900; --kt-menu-hover-text: #111111; }
 html[data-kt-theme='decay']     { --kt-menu-border: #5c554c; --kt-menu-hover: #596554; }
 html[data-kt-theme='malaise']   { --kt-menu-border: #394742; --kt-menu-hover: #6b705c; }
-html[data-kt-theme='sepulchre'] { --kt-menu-border: #4d3d2b; --kt-menu-hover: #407b7b; }
 html[data-kt-theme='delirium']  { --kt-menu-border: #5c527d; --kt-menu-hover: #9c630e; }
 html[data-kt-theme='mourning']  { --kt-menu-border: #756b79; --kt-menu-hover: #b2556c; }
 html[data-kt-theme='trashpolka'] { --kt-menu-border: #404040; --kt-menu-hover: #404040; }

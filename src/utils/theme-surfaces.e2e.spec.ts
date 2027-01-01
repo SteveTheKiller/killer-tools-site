@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 // Every theme's page and bars, in the colors of KillerUI's theme files. Run it against the finished build.
-const THEMES: [theme: string, page: string, bars: string][] = [
+const THEMES: [theme: string, page: string, bars: string, color?: string][] = [
   ['black', 'rgb(22, 22, 22)', 'rgb(0, 0, 0)'],
   ['dark', 'rgb(51, 51, 51)', 'rgb(28, 28, 28)'],
   ['light', 'rgb(224, 224, 224)', 'rgb(204, 204, 204)'],
@@ -9,14 +9,21 @@ const THEMES: [theme: string, page: string, bars: string][] = [
   ['decay', 'rgb(64, 63, 59)', 'linear-gradient(90deg, rgb(59, 63, 70) 0%, rgb(80, 86, 75) 100%)'],
   ['malaise', 'rgb(48, 54, 56)', 'linear-gradient(90deg, rgb(86, 51, 67) 0%, rgb(54, 91, 88) 100%)'],
   ['sepulchre', 'rgb(58, 53, 47)', 'linear-gradient(90deg, rgb(37, 40, 43) 0%, rgb(44, 84, 88) 100%)'],
+  ['sepulchre', 'rgb(58, 53, 47)', 'linear-gradient(90deg, rgb(37, 40, 43) 0%, rgb(113, 58, 57) 100%)', 'red'],
+  ['sepulchre', 'rgb(58, 53, 47)', 'linear-gradient(90deg, rgb(37, 40, 43) 0%, rgb(51, 78, 113) 100%)', 'blue'],
   ['delirium', 'rgb(52, 51, 68)', 'linear-gradient(90deg, rgb(100, 29, 37) 0%, rgb(47, 40, 83) 100%)'],
   ['mourning', 'rgb(85, 76, 93)', 'rgb(59, 54, 66)'],
   ['trashpolka', 'rgb(51, 51, 51)', 'rgb(0, 0, 0)'],
 ];
 
-for (const [theme, pane, bars] of THEMES) {
-  test(`${theme} has its own page and bars`, async ({ page }) => {
-    await page.addInitScript(theme => localStorage.setItem('kt-theme', theme), theme);
+for (const [theme, pane, bars, color = ''] of THEMES) {
+  test(`${theme} has its own page and bars${color && ` in ${color}`}`, async ({ page }) => {
+    await page.addInitScript(([theme, color]) => {
+      localStorage.setItem('kt-theme', theme);
+      if (color) {
+        localStorage.setItem('kt-se-accent', color);
+      }
+    }, [theme, color]);
     await page.goto('/speed-test');
     await expect(page.locator('html')).toHaveAttribute('data-kt-theme', theme);
     await expect(page.locator('.n-layout.content')).toHaveCSS('background-color', pane);
