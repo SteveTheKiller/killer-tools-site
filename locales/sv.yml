@@ -2142,7 +2142,7 @@ pages:
     examples:
       title: Prova att fråga
       intro: Börja med {killer} och beskriv resultatet du vill ha. Namnet på appen eller verktyget är valfritt när uppgiften är tydlig.
-      e1: domain search thekiller.net
+      e1: slå upp domänen thekiller.net
       e2: beräkna 192.168.10.0/24
       e3: slå upp Windows-händelse 4625
       e4: undersök CVE-2025-53770
