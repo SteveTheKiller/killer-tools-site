@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
+import { EIGHT_THEMES, eightColors } from '@/eight-colors';
 import { ktThemes } from '@/themes';
 import KillerToolsLogo from './KillerToolsLogo.vue';
 
@@ -9,8 +10,11 @@ const SHAPES = ['stacked', 'whole', 'words'] as const;
 const style = readFileSync('src/assets/kt-logo.css', 'utf8');
 
 describe('the KillerTools logo', () => {
-  it.each(ktThemes.map(theme => theme.key))('has eight paints of its own in %s', (theme) => {
-    const rule = style.match(new RegExp(`html\\[data-kt-theme='${theme}'\\] \\{([^}]*)\\}`))?.[1] ?? '';
+  // The first color of a theme in eight is the theme's own rule
+  const colors = EIGHT_THEMES.flatMap(theme => PAINTS.filter(color => color !== eightColors[theme].first).map(color => `${theme}'][data-kt-accent='${color}`));
+
+  it.each([...ktThemes.map(theme => theme.key), ...colors])('has eight paints of its own in %s', (theme) => {
+    const rule = style.split('\n').find(line => line.startsWith(`html[data-kt-theme='${theme}'] {`)) ?? '';
     const paints = PAINTS.map(paint => rule.match(new RegExp(`--kt-ink-${paint}: (#[\\da-f]{6});`, 'i'))?.[1]);
     expect(paints.filter(Boolean)).toHaveLength(8);
     expect(new Set(paints).size).toBe(8);
