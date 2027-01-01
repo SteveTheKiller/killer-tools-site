@@ -9,9 +9,9 @@ const counts = {
   hostedTools: hosted.length,
   hostedOperations: hosted.flat().length,
   // The released KillerMCP, which is behind this site between its releases. Change these three with a KillerMCP release.
-  installedTools: 81,
-  installedOperations: 94,
-  installedOnly: 17,
+  installedTools: 83,
+  installedOperations: 97,
+  installedOnly: 18,
 };
 
 export const websiteTools = Object.keys(coverage).length;

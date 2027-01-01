@@ -2097,7 +2097,7 @@ pages:
     lead: "Give your agent useful KillerTools commands. Connect to the public Cloudflare server for web safe utilities, or install KillerMCP on Windows or Linux for local tools and supported Killer apps."
     status: Choose the connection that matches the data and apps you want to use.
     install: Install
-    intro: "The Windows installer gives your agent one local connection for all {installedTools} KillerTools utilities and commands advertised by supported Killer apps installed on this computer. App commands depend on the app version and availability. No separate Node or source checkout is needed."
+    intro: "The Windows installer gives your agent one local connection for all {installedTools} KillerTools utilities and commands advertised by supported Killer apps installed on this computer. App commands depend on the app version and availability. No separate Node or source checkout is needed. “Connect AI apps” in the Start menu connects or disconnects each AI app, and KillerMCP asks about new ones."
     download: Download for Windows
     meta:
       version: Version {version}
@@ -2216,6 +2216,9 @@ pages:
       i8: Convert case, dates, times, temperatures, colors, number bases, Roman numerals, binary text, NATO spelling, and phone formats.
       i9: Format SQL, YAML, TOML, Markdown, HTML entities, and structured data, or calculate percentages, cron schedules, and chmod values.
       i10: Search emoji, GIFs, KillerScripts, and Killer modules, or inspect URLs, user agents, HTTP status codes, and text statistics.
+      i11: Show who an IP address belongs to, measure your internet speed, and compare DNS answers from Cloudflare and Google.
+      i12: On Windows, turn an HTML file on your computer into a PDF that keeps its own styles, fonts, and pictures.
+      i13: Connect or disconnect an AI app on this computer.
     cov:
       title: Which connection does what?
       hostedTitle: Cloudflare server
@@ -2227,8 +2230,8 @@ pages:
     data:
       title: Privacy
       local: KillerMCP runs on your computer and goes online only to check for updates or when a tool needs it.
-      client: Your AI client sees what each tool receives and returns, and may send it to its provider. KillerMCP blocks agents from reading SSH keys, browser profiles, stored Windows passwords, and .env files.
-      online: Updates and the KillerScripts list come from GitHub. Domain lookups go to Cloudflare, IANA, and the domain's registry. CVE and GIF searches pass through KillerTools servers. PDF timestamps go to a timestamp server. KillerScan contacts the hosts you scan, and its speed test uses its own server.
+      client: Your AI client sees what each tool receives and returns, and may send it to its provider. KillerMCP blocks agents from reading private keys, saved sign-ins, browser profiles, stored Windows passwords, and .env files.
+      online: Updates and the KillerScripts list come from GitHub. Domain lookups go to Cloudflare, IANA, and the domain's registry. CVE and GIF searches pass through KillerTools servers. PDF timestamps go to a timestamp server. KillerScan contacts the hosts you scan. The internet speed test uses a Cloudflare server. An IP address you look up goes to the registry that manages it, and your own address comes from a KillerTools service on Cloudflare. Comparing DNS records also asks Google, and CVE searches can also ask GitHub.
       log: A log on your computer records each tool's name, outcome, and time, never its inputs or results.
       p2: The optional hosted connection sends tool inputs to the KillerTools Cloudflare Worker. It has no sign-in, limits request bodies to 64 KiB, applies bounded schemas, and rate limits each connecting IP. Do not send passwords, private files, tokens, or client data through the hosted connection.
       policy: Read the full privacy policy

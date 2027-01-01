@@ -2066,7 +2066,7 @@ pages:
     lead: "Dejte svému agentovi užitečné příkazy KillerTools. Připojte se k veřejnému serveru Cloudflare pro webově bezpečné nástroje, nebo nainstalujte KillerMCP ve Windows či Linuxu pro místní nástroje a podporované aplikace Killer."
     status: Vyberte připojení podle dat a aplikací, které chcete používat.
     install: Nainstalovat
-    intro: "Instalátor pro Windows poskytne agentovi jedno místní připojení ke všem {installedTools} nástrojům KillerTools a příkazům, které nabízejí podporované aplikace Killer nainstalované v tomto počítači. Příkazy aplikací závisejí na jejich verzi a dostupnosti. Není třeba samostatně instalovat Node ani stahovat zdrojový kód."
+    intro: "Instalátor pro Windows poskytne agentovi jedno místní připojení ke všem {installedTools} nástrojům KillerTools a příkazům, které nabízejí podporované aplikace Killer nainstalované v tomto počítači. Příkazy aplikací závisejí na jejich verzi a dostupnosti. Není třeba samostatně instalovat Node ani stahovat zdrojový kód. Položka „Připojení aplikací AI“ v nabídce Start připojí nebo odpojí každou aplikaci AI a na nové se KillerMCP zeptá."
     download: Stáhnout pro Windows
     meta:
       version: Verze {version}
@@ -2168,6 +2168,9 @@ pages:
       i8: Převádět velikost písmen, data, časy, teploty, barvy, číselné soustavy, římské číslice, binární text, hláskování NATO a formáty telefonních čísel.
       i9: Formátovat SQL, YAML, TOML, Markdown, HTML entity a strukturovaná data nebo počítat procenta, plány cron a hodnoty chmod.
       i10: Vyhledat emoji, GIFy, KillerScripts a moduly Killer nebo prozkoumat URL, user agenty, stavové kódy HTTP a textové statistiky.
+      i11: Zjistit, komu patří IP adresa, změřit rychlost internetu a porovnat odpovědi DNS od Cloudflare a Google.
+      i12: Ve Windows převést soubor HTML z počítače na PDF, které si zachová vlastní styly, písma a obrázky.
+      i13: Připojit nebo odpojit aplikaci AI v tomto počítači.
     cov:
       title: Co umí jednotlivá připojení?
       hostedTitle: Server Cloudflare
@@ -2179,8 +2182,8 @@ pages:
     data:
       title: Soukromí
       local: KillerMCP běží na vašem počítači a připojuje se k internetu jen kvůli kontrole aktualizací nebo když to potřebuje některý nástroj.
-      client: Váš klient AI vidí, co každý nástroj dostává a vrací, a může to odeslat svému poskytovateli. KillerMCP brání agentům ve čtení klíčů SSH, profilů prohlížečů, hesel uložených ve Windows a souborů .env.
-      online: Aktualizace a seznam KillerScripts pocházejí z GitHubu. Dotazy na domény jdou do Cloudflare, organizaci IANA a registru domény. Vyhledávání CVE a GIF prochází servery KillerTools. Časová razítka PDF vydává server časových razítek. KillerScan kontaktuje hostitele, které skenujete, a jeho test rychlosti používá vlastní server.
+      client: Váš klient AI vidí, co každý nástroj dostává a vrací, a může to odeslat svému poskytovateli. KillerMCP brání agentům ve čtení soukromých klíčů, uložených přihlášení, profilů prohlížečů, hesel uložených ve Windows a souborů .env.
+      online: Aktualizace a seznam KillerScripts pocházejí z GitHubu. Dotazy na domény jdou do Cloudflare, organizaci IANA a registru domény. Vyhledávání CVE a GIF prochází servery KillerTools. Časová razítka PDF vydává server časových razítek. KillerScan kontaktuje hostitele, které skenujete. Test rychlosti internetu používá server Cloudflare. Hledaná IP adresa jde do registru, který ji spravuje, a vaši vlastní adresu sdělí služba KillerTools u Cloudflare. Porovnání DNS záznamů se ptá i Googlu a vyhledávání CVE se může ptát i GitHubu.
       log: Protokol na vašem počítači zaznamenává název, výsledek (úspěch nebo selhání) a čas každého volání nástroje, nikdy jeho vstupy ani vrácený obsah.
       p2: Volitelné hostované připojení odesílá vstupy nástrojů na Cloudflare Worker KillerTools. Nevyžaduje přihlášení, omezuje tělo požadavku na 64 KiB, používá omezená schémata a omezuje počet požadavků pro každou připojující se IP adresu. Neposílejte přes hostované připojení hesla, soukromé soubory, tokeny ani data klientů.
       policy: Přečíst úplné zásady ochrany soukromí

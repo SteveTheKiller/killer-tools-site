@@ -2101,7 +2101,7 @@ pages:
     lead: "Gi agenten din nyttige KillerTools-kommandoer. Koble til den offentlige Cloudflare-serveren for nettsikre verktøy, eller installer KillerMCP på Windows eller Linux for lokale verktøy og støttede Killer-apper."
     status: Velg tilkoblingen som passer dataene og appene du vil bruke.
     install: Installer
-    intro: "Windows-installasjonen gir agenten din én lokal tilkobling til alle de {installedTools} KillerTools-verktøyene og kommandoene som støttede Killer-apper installert på denne datamaskinen tilbyr. Appkommandoene avhenger av appens versjon og tilgjengelighet. Du trenger ikke installere Node separat eller hente kildekoden."
+    intro: "Windows-installasjonen gir agenten din én lokal tilkobling til alle de {installedTools} KillerTools-verktøyene og kommandoene som støttede Killer-apper installert på denne datamaskinen tilbyr. Appkommandoene avhenger av appens versjon og tilgjengelighet. Du trenger ikke installere Node separat eller hente kildekoden. «Koble til KI-apper» på Start-menyen kobler hver KI-app til eller fra, og KillerMCP spør om nye."
     download: Last ned for Windows
     meta:
       version: Versjon {version}
@@ -2220,6 +2220,9 @@ pages:
       i8: Konvertere store/små bokstaver, datoer, tider, temperaturer, farger, tallbaser, romertall, binærtekst, NATO-alfabetet og telefonformater.
       i9: Formatere SQL, YAML, TOML, Markdown, HTML-entiteter og strukturerte data, eller beregne prosenter, cron-tidsplaner og chmod-verdier.
       i10: Søke i emoji, GIF-er, KillerScripts og Killer-moduler, eller undersøke URL-er, brukeragenter, HTTP-statuskoder og tekststatistikk.
+      i11: Vise hvem en IP-adresse tilhører, måle internetthastigheten din og sammenligne DNS-svar fra Cloudflare og Google.
+      i12: På Windows gjøre en HTML-fil på datamaskinen din om til en PDF som beholder sine egne stiler, skrifter og bilder.
+      i13: Koble en KI-app på denne datamaskinen til eller fra.
     cov:
       title: Hva kan hver tilkobling gjøre?
       hostedTitle: Cloudflare-server
@@ -2231,8 +2234,8 @@ pages:
     data:
       title: Personvern
       local: KillerMCP kjører på datamaskinen din og går bare på nettet for å se etter oppdateringer eller når et verktøy trenger det.
-      client: AI-klienten din ser hva hvert verktøy mottar og returnerer, og kan sende det til leverandøren sin. KillerMCP hindrer agenter i å lese SSH-nøkler, nettleserprofiler, passord lagret i Windows og .env-filer.
-      online: Oppdateringer og KillerScripts-listen kommer fra GitHub. Domeneoppslag går til Cloudflare, IANA og domenets register. CVE- og GIF-søk går gjennom KillerTools-servere. PDF-tidsstempler kommer fra en tidsstempelserver. KillerScan kontakter vertene du skanner, og hastighetstesten bruker sin egen server.
+      client: AI-klienten din ser hva hvert verktøy mottar og returnerer, og kan sende det til leverandøren sin. KillerMCP hindrer agenter i å lese private nøkler, lagrede pålogginger, nettleserprofiler, passord lagret i Windows og .env-filer.
+      online: Oppdateringer og KillerScripts-listen kommer fra GitHub. Domeneoppslag går til Cloudflare, IANA og domenets register. CVE- og GIF-søk går gjennom KillerTools-servere. PDF-tidsstempler kommer fra en tidsstempelserver. KillerScan kontakter vertene du skanner. Internetthastighetstesten bruker en server hos Cloudflare. En IP-adresse du slår opp, går til registeret som forvalter den, og din egen adresse kommer fra en KillerTools-tjeneste hos Cloudflare. Sammenligning av DNS-poster spør også Google, og CVE-søk kan også spørre GitHub.
       log: En logg på datamaskinen din noterer navn, utfall (vellykket eller mislykket) og tid for hvert verktøykall, aldri inndata eller resultater.
       p2: Den valgfrie hostede tilkoblingen sender verktøyinndata til KillerTools' Cloudflare Worker. Den krever ingen innlogging, begrenser forespørselskropper til 64 KiB, bruker avgrensede skjemaer og hastighetsbegrenser hver tilkoblende IP. Ikke send passord, private filer, tokener eller klientdata gjennom den hostede tilkoblingen.
       policy: Les hele personvernerklæringen

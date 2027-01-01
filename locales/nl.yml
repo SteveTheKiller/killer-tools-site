@@ -2097,7 +2097,7 @@ pages:
     lead: Geef je agent nuttige KillerTools-opdrachten. Verbind met de openbare Cloudflare-server voor webveilige hulpprogramma's, of installeer KillerMCP op Windows of Linux voor lokale tools en ondersteunde Killer-apps.
     status: Kies de verbinding die past bij de gegevens en apps die je wilt gebruiken.
     install: Installeren
-    intro: Het installatieprogramma voor Windows geeft je agent één lokale verbinding voor alle {installedTools} hulpprogramma's van KillerTools en de opdrachten die ondersteunde, op deze computer geïnstalleerde Killer-apps aanbieden. Welke app-opdrachten er zijn, hangt af van de versie en beschikbaarheid van de app. Je hebt geen aparte Node of broncode-checkout nodig.
+    intro: Het installatieprogramma voor Windows geeft je agent één lokale verbinding voor alle {installedTools} hulpprogramma's van KillerTools en de opdrachten die ondersteunde, op deze computer geïnstalleerde Killer-apps aanbieden. Welke app-opdrachten er zijn, hangt af van de versie en beschikbaarheid van de app. Je hebt geen aparte Node of broncode-checkout nodig. Met ‘AI-apps verbinden’ in het menu Start verbind of ontkoppel je elke AI-app, en bij nieuwe apps vraagt KillerMCP het je.
     download: Downloaden voor Windows
     meta:
       version: Versie {version}
@@ -2216,6 +2216,9 @@ pages:
       i8: Hoofdlettergebruik, datums, tijden, temperaturen, kleuren, talstelsels, Romeinse cijfers, binaire tekst, NAVO-spelling en telefoonnotaties omzetten.
       i9: SQL, YAML, TOML, Markdown, HTML-entiteiten en gestructureerde gegevens opmaken, of percentages, cron-schema's en chmod-waarden berekenen.
       i10: Emoji's, GIF's, KillerScripts en Killer-modules zoeken, of URL's, user-agents, HTTP-statuscodes en tekststatistieken bekijken.
+      i11: Laten zien van wie een IP-adres is, je internetsnelheid meten en DNS-antwoorden van Cloudflare en Google vergelijken.
+      i12: Op Windows een HTML-bestand op je computer omzetten in een PDF die zijn eigen stijlen, lettertypen en afbeeldingen houdt.
+      i13: Een AI-app op deze computer verbinden of ontkoppelen.
     cov:
       title: Welke verbinding doet wat?
       hostedTitle: Cloudflare-server
@@ -2227,8 +2230,8 @@ pages:
     data:
       title: Privacy
       local: KillerMCP draait op je computer en gaat alleen online om op updates te controleren of wanneer een tool dat nodig heeft.
-      client: Je AI-client ziet wat elke tool ontvangt en teruggeeft, en kan dat naar zijn provider sturen. KillerMCP verhindert dat agents SSH-sleutels, browserprofielen, opgeslagen Windows-wachtwoorden en .env-bestanden lezen.
-      online: Updates en de KillerScripts-lijst komen van GitHub. Domeinopvragingen gaan naar Cloudflare, IANA en de registry van het domein. Zoekopdrachten naar CVE's en GIF's lopen via de servers van KillerTools. PDF-tijdstempels gaan naar een tijdstempelserver. KillerScan neemt contact op met de hosts die je scant, en de snelheidstest gebruikt een eigen server.
+      client: Je AI-client ziet wat elke tool ontvangt en teruggeeft, en kan dat naar zijn provider sturen. KillerMCP verhindert dat agents privésleutels, opgeslagen aanmeldgegevens, browserprofielen, opgeslagen Windows-wachtwoorden en .env-bestanden lezen.
+      online: Updates en de KillerScripts-lijst komen van GitHub. Domeinopvragingen gaan naar Cloudflare, IANA en de registry van het domein. Zoekopdrachten naar CVE's en GIF's lopen via de servers van KillerTools. PDF-tijdstempels gaan naar een tijdstempelserver. KillerScan neemt contact op met de hosts die je scant. De internetsnelheidstest gebruikt een server van Cloudflare. Een IP-adres dat je opzoekt gaat naar de registry die het beheert, en je eigen adres komt van een KillerTools-dienst bij Cloudflare. DNS-records vergelijken vraagt het ook aan Google, en zoeken naar CVE's kan ook GitHub raadplegen.
       log: Een logboek op je computer legt van elke tool de naam, het resultaat (gelukt of niet) en het tijdstip vast, nooit de invoer of de uitkomsten.
       p2: De optionele gehoste verbinding stuurt de invoer van tools naar de Cloudflare Worker van KillerTools. Er is geen aanmelding, de inhoud van verzoeken is beperkt tot 64 KiB, er gelden begrensde schema's en elk verbindend IP-adres heeft een limiet op het aantal verzoeken. Stuur geen wachtwoorden, privébestanden, tokens of klantgegevens via de gehoste verbinding.
       policy: Lees het volledige privacybeleid

@@ -2097,7 +2097,7 @@ pages:
     lead: "Daj swojemu agentowi przydatne polecenia KillerTools. Połącz się z publicznym serwerem Cloudflare, by używać narzędzi bezpiecznych dla sieci, albo zainstaluj KillerMCP w systemie Windows lub Linux, by mieć narzędzia lokalne i obsługiwane aplikacje Killer."
     status: Wybierz połączenie odpowiednie do danych i aplikacji, których chcesz używać.
     install: Zainstaluj
-    intro: "Instalator Windows zapewnia agentowi jedno lokalne połączenie ze wszystkimi narzędziami KillerTools ({installedTools}) oraz poleceniami udostępnianymi przez obsługiwane aplikacje Killer zainstalowane na tym komputerze. Polecenia aplikacji zależą od ich wersji i dostępności. Nie trzeba osobno instalować Node ani pobierać kodu źródłowego."
+    intro: "Instalator Windows zapewnia agentowi jedno lokalne połączenie ze wszystkimi narzędziami KillerTools ({installedTools}) oraz poleceniami udostępnianymi przez obsługiwane aplikacje Killer zainstalowane na tym komputerze. Polecenia aplikacji zależą od ich wersji i dostępności. Nie trzeba osobno instalować Node ani pobierać kodu źródłowego. Pozycja „Połącz aplikacje AI” w menu Start łączy lub rozłącza każdą aplikację AI, a o nowe KillerMCP pyta."
     download: Pobierz dla systemu Windows
     meta:
       version: Wersja {version}
@@ -2199,6 +2199,9 @@ pages:
       i8: Konwertować wielkość liter, daty, godziny, temperatury, kolory, systemy liczbowe, liczby rzymskie, tekst binarny, alfabet NATO i formaty numerów telefonów.
       i9: Formatować SQL, YAML, TOML, Markdown, encje HTML i dane strukturalne lub obliczać procenty, harmonogramy cron i wartości chmod.
       i10: Wyszukiwać emoji, GIF-y, KillerScripts i moduły Killer lub sprawdzać adresy URL, user agenty, kody stanu HTTP i statystyki tekstu.
+      i11: Pokazywać, do kogo należy adres IP, mierzyć szybkość internetu i porównywać odpowiedzi DNS z Cloudflare i Google.
+      i12: W systemie Windows zamieniać plik HTML z komputera w PDF, który zachowuje własne style, czcionki i obrazy.
+      i13: Łączyć lub rozłączać aplikację AI na tym komputerze.
     cov:
       title: Co oferuje każde połączenie?
       hostedTitle: Serwer Cloudflare
@@ -2210,8 +2213,8 @@ pages:
     data:
       title: Prywatność
       local: KillerMCP działa na Twoim komputerze i łączy się z internetem tylko po to, by sprawdzić aktualizacje, albo gdy wymaga tego narzędzie.
-      client: Twój klient AI widzi, co każde narzędzie otrzymuje i zwraca, i może wysłać to do swojego dostawcy. KillerMCP nie pozwala agentom odczytywać kluczy SSH, profili przeglądarek, haseł zapisanych w Windows ani plików .env.
-      online: Aktualizacje i lista KillerScripts pochodzą z GitHuba. Zapytania o domeny trafiają do Cloudflare, IANA i rejestru domeny. Wyszukiwania CVE i GIF przechodzą przez serwery KillerTools. Znaczniki czasu PDF pochodzą z serwera znaczników czasu. KillerScan łączy się z hostami, które skanujesz, a jego test szybkości korzysta z własnego serwera.
+      client: Twój klient AI widzi, co każde narzędzie otrzymuje i zwraca, i może wysłać to do swojego dostawcy. KillerMCP nie pozwala agentom odczytywać kluczy prywatnych, zapisanych danych logowania, profili przeglądarek, haseł zapisanych w Windows ani plików .env.
+      online: Aktualizacje i lista KillerScripts pochodzą z GitHuba. Zapytania o domeny trafiają do Cloudflare, IANA i rejestru domeny. Wyszukiwania CVE i GIF przechodzą przez serwery KillerTools. Znaczniki czasu PDF pochodzą z serwera znaczników czasu. KillerScan łączy się z hostami, które skanujesz. Test szybkości internetu korzysta z serwera Cloudflare. Sprawdzany adres IP trafia do rejestru, który nim zarządza, a Twój własny adres podaje usługa KillerTools w Cloudflare. Porównanie rekordów DNS pyta też Google, a wyszukiwanie CVE może też pytać GitHub.
       log: Dziennik na Twoim komputerze zapisuje nazwę, wynik (powodzenie lub błąd) i czas każdego wywołania narzędzia, nigdy danych wejściowych ani zwróconych treści.
       p2: Opcjonalne połączenie hostowane wysyła dane wejściowe narzędzi do Cloudflare Worker KillerTools. Nie wymaga logowania, ogranicza treść żądań do 64 KiB, stosuje ograniczone schematy i limituje szybkość dla każdego łączącego się adresu IP. Nie wysyłaj haseł, prywatnych plików, tokenów ani danych klientów przez połączenie hostowane.
       policy: Przeczytaj pełną politykę prywatności

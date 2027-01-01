@@ -2066,7 +2066,7 @@ pages:
     lead: "Adjon ügynökének hasznos KillerTools parancsokat. Csatlakozzon a nyilvános Cloudflare-kiszolgálóhoz a webbiztos segédprogramokért, vagy telepítse a KillerMCP-t Windowsra vagy Linuxra a helyi eszközökért és a támogatott Killer alkalmazásokért."
     status: A használni kívánt adatok és alkalmazások alapján válasszon csatlakozási módot.
     install: Telepítés
-    intro: "A Windows-telepítő egyetlen helyi kapcsolatot biztosít az ügynöknek mind a {installedTools} KillerTools segédprogramhoz, valamint a számítógépre telepített, támogatott Killer alkalmazások parancsaihoz. Az alkalmazásparancsok az alkalmazás verziójától és elérhetőségétől függenek. Nincs szükség külön Node-telepítésre vagy a forráskód letöltésére."
+    intro: "A Windows-telepítő egyetlen helyi kapcsolatot biztosít az ügynöknek mind a {installedTools} KillerTools segédprogramhoz, valamint a számítógépre telepített, támogatott Killer alkalmazások parancsaihoz. Az alkalmazásparancsok az alkalmazás verziójától és elérhetőségétől függenek. Nincs szükség külön Node-telepítésre vagy a forráskód letöltésére. A Start menü „MI-alkalmazások csatlakoztatása” pontja bármelyik MI-alkalmazást csatlakoztatja vagy leválasztja, az újakról pedig a KillerMCP megkérdezi Önt."
     download: Letöltés Windowsra
     meta:
       version: '{version} verzió'
@@ -2168,6 +2168,9 @@ pages:
       i8: Kis- és nagybetűk, dátumok, időpontok, hőmérsékletek, színek, számrendszerek, római számok, bináris szöveg, NATO betűzés és telefonformátumok átalakítására.
       i9: SQL, YAML, TOML, Markdown, HTML entitások és strukturált adatok formázására, valamint százalékok, cron ütemezések és chmod értékek kiszámítására.
       i10: Emojik, GIF-ek, KillerScriptek és Killer modulok keresésére, valamint URL-ek, user agentek, HTTP állapotkódok és szövegstatisztikák vizsgálatára.
+      i11: Annak megmutatására, kié egy IP-cím, az internetsebesség mérésére, valamint a Cloudflare és a Google DNS-válaszainak összehasonlítására.
+      i12: Windowson egy számítógépen lévő HTML-fájl PDF-fé alakítására, amely megtartja saját stílusait, betűtípusait és képeit.
+      i13: Egy MI-alkalmazás csatlakoztatására vagy leválasztására ezen a számítógépen.
     cov:
       title: Melyik kapcsolat mire képes?
       hostedTitle: Cloudflare-kiszolgáló
@@ -2179,8 +2182,8 @@ pages:
     data:
       title: Adatvédelem
       local: A KillerMCP az Ön számítógépén fut, és csak akkor csatlakozik az internethez, ha frissítést keres, vagy ha egy eszköznek szüksége van rá.
-      client: Az AI-kliense látja, mit kap és mit ad vissza az egyes eszköz, és ezt elküldheti a szolgáltatójának. A KillerMCP nem engedi, hogy az ügynökök SSH-kulcsokat, böngészőprofilokat, a Windowsban tárolt jelszavakat vagy .env fájlokat olvassanak.
-      online: A frissítések és a KillerScripts-lista a GitHubról érkeznek. A tartománylekérdezések a Cloudflare-hez, az IANA-hoz és a tartomány nyilvántartójához kerülnek. A CVE- és GIF-keresések a KillerTools kiszolgálóin haladnak át. A PDF-időbélyegeket egy időbélyeg-kiszolgáló adja. A KillerScan az Ön által vizsgált gépekhez kapcsolódik, a sebességtesztje pedig saját kiszolgálót használ.
+      client: Az AI-kliense látja, mit kap és mit ad vissza az egyes eszköz, és ezt elküldheti a szolgáltatójának. A KillerMCP nem engedi, hogy az ügynökök titkos kulcsokat, mentett bejelentkezéseket, böngészőprofilokat, a Windowsban tárolt jelszavakat vagy .env fájlokat olvassanak.
+      online: A frissítések és a KillerScripts-lista a GitHubról érkeznek. A tartománylekérdezések a Cloudflare-hez, az IANA-hoz és a tartomány nyilvántartójához kerülnek. A CVE- és GIF-keresések a KillerTools kiszolgálóin haladnak át. A PDF-időbélyegeket egy időbélyeg-kiszolgáló adja. A KillerScan az Ön által vizsgált gépekhez kapcsolódik. Az internetsebesség-teszt a Cloudflare egyik kiszolgálóját használja. A keresett IP-cím az azt kezelő nyilvántartóhoz kerül, a saját címét pedig a KillerTools egyik szolgáltatása adja meg a Cloudflare-nél. A DNS-rekordok összehasonlítása a Google-t is megkérdezi, a CVE-keresés pedig a GitHubot is megkérdezheti.
       log: Egy napló a számítógépén rögzíti minden eszközhívás nevét, kimenetelét (sikeres vagy sikertelen) és idejét, a bemenetét vagy az eredményét soha.
       p2: 'Az opcionális üzemeltetett kapcsolat elküldi az eszközbemeneteket a KillerTools Cloudflare Workerének. Nincs bejelentkezés, a kéréstörzseket 64 KiB-ra korlátozza, korlátozott sémákat alkalmaz, és korlátozza az egyes csatlakozó IP-címek kérésszámát. Ne küldjön jelszavakat, privát fájlokat, tokeneket vagy ügyféladatokat az üzemeltetett kapcsolaton keresztül.'
       policy: A teljes adatvédelmi szabályzat elolvasása

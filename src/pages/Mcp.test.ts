@@ -70,9 +70,26 @@ describe('mcp page', () => {
   it('shows the name as its own picture, one for dark themes and one for Light', async () => {
     const pictures = (await open('/mcp')).findAll('h1 img');
     expect(pictures.map(picture => [picture.classes()[0], picture.attributes('alt')])).toEqual([['on-dark', 'KillerMCP'], ['on-light', 'KillerMCP']]);
-    const files = pictures.map(picture => picture.attributes('src')!);
+    const files = pictures.map(picture => picture.attributes('src')!.replace(/\?v=\d+$/, ''));
     expect(files.map(file => file.replace(/-\d+w/, ''))).toEqual(['/brand/killermcp-whole-dark.png', '/brand/killermcp-whole-light.png']);
     expect(files.filter(file => !existsSync(`public${file}`))).toEqual([]);
+  });
+
+  it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('says what KillerMCP 2.1.0 added in %s', (file) => {
+    const { can, data, intro } = parse(readFileSync(`locales/${file}`, 'utf8')).pages.mcp;
+    // IP addresses and internet speed, PDFs from HTML files, and connecting AI apps
+    expect(can.i11).toContain('IP');
+    expect(can.i12).toMatch(/Windows.*HTML.*PDF|HTML.*Windows.*PDF|HTML.*PDF.*Windows/);
+    expect(can.i13).toBeTruthy();
+    expect(sentences(intro, file.slice(0, -4))).toHaveLength(4);
+    // Who gets what: the DNS comparison asks Google, and the speed test runs to Cloudflare
+    expect(data.online).toContain('Googl');
+    expect(data.online.match(/Cloudflare/g)).toHaveLength(3);
+  });
+
+  it('lists everything it has a text for', async () => {
+    const { can } = parse(readFileSync('locales/en.yml', 'utf8')).pages.mcp;
+    expect((await open('/mcp')).findAll('#tools .mcp-list li')).toHaveLength(Object.keys(can).filter(key => /^i\d+$/.test(key)).length);
   });
 
   // The top of the page uses the first sentence of longer texts.

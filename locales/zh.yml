@@ -2097,7 +2097,7 @@ pages:
     lead: "为你的代理提供实用的 KillerTools 命令。连接公共 Cloudflare 服务器可使用对网页安全的实用工具，也可在 Windows 或 Linux 上安装 KillerMCP，使用本地工具和受支持的 Killer 应用。"
     status: 根据要使用的数据和应用选择合适的连接方式。
     install: 安装
-    intro: "Windows 安装程序提供一个本地连接，涵盖全部 {installedTools} 款 KillerTools 工具，以及这台电脑上已安装的受支持 Killer 应用的命令。应用命令取决于版本和可用状态。无需单独安装 Node 或获取源代码。"
+    intro: "Windows 安装程序提供一个本地连接，涵盖全部 {installedTools} 款 KillerTools 工具，以及这台电脑上已安装的受支持 Killer 应用的命令。应用命令取决于版本和可用状态。无需单独安装 Node 或获取源代码。“开始”菜单中的“连接 AI 应用”可连接或断开每个 AI 应用，发现新应用时 KillerMCP 会询问你。"
     download: 下载 Windows 版
     meta:
       version: 版本 {version}
@@ -2216,6 +2216,9 @@ pages:
       i8: 转换大小写、日期时间、温度、颜色、进制、罗马数字、二进制文本、北约字母表拼读和电话号码格式。
       i9: 格式化 SQL、YAML、TOML、Markdown、HTML 实体和结构化数据，或计算百分比、cron 计划和 chmod 权限值。
       i10: 搜索表情符号、GIF、KillerScripts 和 Killer 模块，或检查网址、用户代理、HTTP 状态码和文本统计信息。
+      i11: 显示 IP 地址属于谁、测量你的网速，并比较 Cloudflare 和 Google 的 DNS 应答。
+      i12: 在 Windows 上，将电脑中的 HTML 文件转换为 PDF，并保留其自身的样式、字体和图片。
+      i13: 连接或断开这台电脑上的 AI 应用。
     cov:
       title: 两种连接方式分别能做什么？
       hostedTitle: Cloudflare 服务器
@@ -2227,8 +2230,8 @@ pages:
     data:
       title: 隐私
       local: KillerMCP 在你的电脑上运行，仅在检查更新或某个工具需要时才会联网。
-      client: 你的 AI 客户端能看到每个工具接收和返回的内容，并可能将其发送给它的提供商。KillerMCP 会阻止代理读取 SSH 密钥、浏览器配置文件、Windows 中保存的密码以及 .env 文件。
-      online: 更新和 KillerScripts 列表来自 GitHub。域名查询会发送到 Cloudflare、IANA 和该域名的注册机构。CVE 和 GIF 搜索会经过 KillerTools 服务器。PDF 时间戳来自时间戳服务器。KillerScan 会连接你扫描的主机，其测速功能使用自己的服务器。
+      client: 你的 AI 客户端能看到每个工具接收和返回的内容，并可能将其发送给它的提供商。KillerMCP 会阻止代理读取私钥、已保存的登录信息、浏览器配置文件、Windows 中保存的密码以及 .env 文件。
+      online: 更新和 KillerScripts 列表来自 GitHub。域名查询会发送到 Cloudflare、IANA 和该域名的注册机构。CVE 和 GIF 搜索会经过 KillerTools 服务器。PDF 时间戳来自时间戳服务器。KillerScan 会连接你扫描的主机。网速测试使用 Cloudflare 的服务器。你查询的 IP 地址会发送到管理它的注册机构，你自己的地址则来自 Cloudflare 上的 KillerTools 服务。比较 DNS 记录时还会询问 Google，CVE 搜索也可能询问 GitHub。
       log: 你电脑上的日志会记录每次工具调用的名称、成功与否和时间，绝不会记录输入或返回的内容。
       p2: 可选的托管连接会将工具输入发送到 KillerTools Cloudflare Worker。它无需登录，将请求正文限制在 64 KiB 以内，采用受限的模式校验，并对每个连接的 IP 进行速率限制。请勿通过托管连接发送密码、私人文件、令牌或客户数据。
       policy: 阅读完整的隐私政策

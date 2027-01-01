@@ -2070,7 +2070,7 @@ pages:
     lead: "Dale a tu agente comandos útiles de KillerTools. Conéctate al servidor público de Cloudflare para utilidades aptas para la web, o instala KillerMCP en Windows o Linux para herramientas locales y aplicaciones Killer compatibles."
     status: Elija la conexión según los datos y las aplicaciones que quiera usar.
     install: Instalar
-    intro: "El instalador de Windows proporciona a su agente una conexión local para las {installedTools} utilidades de KillerTools y los comandos que ofrecen las aplicaciones Killer compatibles instaladas en este equipo. Los comandos de cada aplicación dependen de su versión y disponibilidad. No necesita instalar Node por separado ni descargar el código fuente."
+    intro: "El instalador de Windows proporciona a su agente una conexión local para las {installedTools} utilidades de KillerTools y los comandos que ofrecen las aplicaciones Killer compatibles instaladas en este equipo. Los comandos de cada aplicación dependen de su versión y disponibilidad. No necesita instalar Node por separado ni descargar el código fuente. «Conectar aplicaciones de IA», en el menú Inicio, conecta o desconecta cada aplicación de IA, y KillerMCP pregunta por las nuevas."
     download: Descargar para Windows
     meta:
       version: Versión {version}
@@ -2172,6 +2172,9 @@ pages:
       i8: Convertir mayúsculas y minúsculas, fechas, horas, temperaturas, colores, bases numéricas, números romanos, texto binario, deletreo NATO y formatos telefónicos.
       i9: Formatear SQL, YAML, TOML, Markdown, entidades HTML y datos estructurados, o calcular porcentajes, programaciones cron y valores chmod.
       i10: Buscar emojis, GIF, KillerScripts y módulos Killer, o inspeccionar URLs, user agents, códigos de estado HTTP y estadísticas de texto.
+      i11: Mostrar a quién pertenece una dirección IP, medir la velocidad de su conexión a Internet y comparar las respuestas DNS de Cloudflare y Google.
+      i12: En Windows, convertir un archivo HTML de su equipo en un PDF que conserva sus propios estilos, fuentes e imágenes.
+      i13: Conectar o desconectar una aplicación de IA en este equipo.
     cov:
       title: ¿Qué ofrece cada conexión?
       hostedTitle: Servidor de Cloudflare
@@ -2183,8 +2186,8 @@ pages:
     data:
       title: Privacidad
       local: KillerMCP se ejecuta en su equipo y solo se conecta a Internet para buscar actualizaciones o cuando una herramienta lo necesita.
-      client: Su cliente de IA ve lo que cada herramienta recibe y devuelve, y puede enviarlo a su proveedor. KillerMCP impide que los agentes lean claves SSH, perfiles del navegador, contraseñas guardadas en Windows y archivos .env.
-      online: Las actualizaciones y la lista de KillerScripts vienen de GitHub. Las consultas de dominios van a Cloudflare, a la IANA y al registro del dominio. Las búsquedas de CVE y de GIF pasan por servidores de KillerTools. Los sellos de tiempo de PDF se piden a un servidor de sellado. KillerScan contacta con los equipos que usted analiza, y su prueba de velocidad usa su propio servidor.
+      client: Su cliente de IA ve lo que cada herramienta recibe y devuelve, y puede enviarlo a su proveedor. KillerMCP impide que los agentes lean claves privadas, credenciales guardadas, perfiles del navegador, contraseñas guardadas en Windows y archivos .env.
+      online: Las actualizaciones y la lista de KillerScripts vienen de GitHub. Las consultas de dominios van a Cloudflare, a la IANA y al registro del dominio. Las búsquedas de CVE y de GIF pasan por servidores de KillerTools. Los sellos de tiempo de PDF se piden a un servidor de sellado. KillerScan contacta con los equipos que usted analiza. La prueba de velocidad de Internet usa un servidor de Cloudflare. Una dirección IP consultada va al registro que la gestiona, y su propia dirección la da un servicio de KillerTools en Cloudflare. La comparación de registros DNS también consulta a Google, y las búsquedas de CVE también pueden consultar GitHub.
       log: Un registro en su equipo anota el nombre, el desenlace (correcto o fallido) y la hora de cada herramienta, nunca lo que recibe ni lo que devuelve.
       p2: La conexión alojada opcional envía las entradas de las herramientas al Cloudflare Worker de KillerTools. No requiere inicio de sesión, limita el cuerpo de las solicitudes a 64 KiB, aplica esquemas acotados y limita la frecuencia por cada IP conectada. No envíe contraseñas, archivos privados, tokens ni datos de clientes a través de la conexión alojada.
       policy: Leer la política de privacidad completa

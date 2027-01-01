@@ -2067,7 +2067,7 @@ pages:
     lead: "Donnez à votre agent des commandes KillerTools utiles. Connectez-vous au serveur Cloudflare public pour des utilitaires adaptés au web, ou installez KillerMCP sous Windows ou Linux pour des outils locaux et les applications Killer prises en charge."
     status: Choisissez la connexion adaptée aux données et aux applications que vous souhaitez utiliser.
     install: Installer
-    intro: "Le programme d'installation Windows offre à votre agent une connexion locale pour les {installedTools} utilitaires KillerTools et les commandes proposées par les applications Killer compatibles installées sur cet ordinateur. Les commandes des applications dépendent de leur version et de leur disponibilité. Aucune installation distincte de Node ni extraction du code source n'est nécessaire."
+    intro: "Le programme d'installation Windows offre à votre agent une connexion locale pour les {installedTools} utilitaires KillerTools et les commandes proposées par les applications Killer compatibles installées sur cet ordinateur. Les commandes des applications dépendent de leur version et de leur disponibilité. Aucune installation distincte de Node ni extraction du code source n'est nécessaire. « Connecter les applis d'IA » dans le menu Démarrer connecte ou déconnecte chaque application d'IA, et KillerMCP vous demande pour les nouvelles."
     download: Télécharger pour Windows
     meta:
       version: Version {version}
@@ -2169,6 +2169,9 @@ pages:
       i8: Convertir la casse, les dates, les heures, les températures, les couleurs, les bases numériques, les chiffres romains, le texte binaire, l'alphabet OTAN et les formats de téléphone.
       i9: Formater du SQL, du YAML, du TOML, du Markdown, des entités HTML et des données structurées, ou calculer des pourcentages, des plannings cron et des valeurs chmod.
       i10: Rechercher des emoji, des GIF, des KillerScripts et des modules Killer, ou inspecter des URL, des user agents, des codes de statut HTTP et des statistiques de texte.
+      i11: Indiquer à qui appartient une adresse IP, mesurer votre débit Internet et comparer les réponses DNS de Cloudflare et de Google.
+      i12: Sous Windows, convertir un fichier HTML de votre ordinateur en un PDF qui garde ses propres styles, polices et images.
+      i13: Connecter ou déconnecter une application d'IA sur cet ordinateur.
     cov:
       title: Que permet chaque connexion ?
       hostedTitle: Serveur Cloudflare
@@ -2180,8 +2183,8 @@ pages:
     data:
       title: Confidentialité
       local: KillerMCP s'exécute sur votre ordinateur et ne se connecte à Internet que pour chercher des mises à jour ou lorsqu'un outil en a besoin.
-      client: Votre client IA voit ce que chaque outil reçoit et renvoie, et peut l'envoyer à son fournisseur. KillerMCP empêche les agents de lire les clés SSH, les profils de navigateur, les mots de passe enregistrés dans Windows et les fichiers .env.
-      online: Les mises à jour et la liste KillerScripts viennent de GitHub. Les recherches de domaines passent par Cloudflare, l'IANA et le registre du domaine. Les recherches de CVE et de GIF passent par des serveurs KillerTools. Les horodatages PDF passent par un serveur d'horodatage. KillerScan contacte les hôtes que vous analysez, et son test de débit utilise son propre serveur.
+      client: Votre client IA voit ce que chaque outil reçoit et renvoie, et peut l'envoyer à son fournisseur. KillerMCP empêche les agents de lire les clés privées, les identifiants enregistrés, les profils de navigateur, les mots de passe enregistrés dans Windows et les fichiers .env.
+      online: Les mises à jour et la liste KillerScripts viennent de GitHub. Les recherches de domaines passent par Cloudflare, l'IANA et le registre du domaine. Les recherches de CVE et de GIF passent par des serveurs KillerTools. Les horodatages PDF passent par un serveur d'horodatage. KillerScan contacte les hôtes que vous analysez. Le test de débit Internet utilise un serveur de Cloudflare. Une adresse IP recherchée est envoyée au registre qui la gère, et votre propre adresse vient d'un service KillerTools hébergé chez Cloudflare. La comparaison des enregistrements DNS interroge aussi Google, et les recherches de CVE peuvent aussi interroger GitHub.
       log: Un journal sur votre ordinateur note le nom, l'issue (réussite ou échec) et l'heure de chaque appel d'outil, jamais ses entrées ni ses résultats.
       p2: La connexion hébergée facultative envoie les entrées des outils au Cloudflare Worker KillerTools. Elle ne requiert aucune connexion, limite le corps des requêtes à 64 Kio, applique des schémas bornés et limite le débit par IP connectée. N'envoyez pas de mots de passe, de fichiers privés, de jetons ou de données client via la connexion hébergée.
       policy: Lire la politique de confidentialité complète

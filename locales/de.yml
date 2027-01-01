@@ -2071,7 +2071,7 @@ pages:
     lead: "Geben Sie Ihrem Agenten nützliche KillerTools-Befehle. Verbinden Sie ihn mit dem öffentlichen Cloudflare-Server für webtaugliche Dienstprogramme oder installieren Sie KillerMCP unter Windows oder Linux für lokale Tools und unterstützte Killer-Apps."
     status: Wählen Sie die Verbindung passend zu den Daten und Apps, die Sie verwenden möchten.
     install: Installieren
-    intro: "Der Windows-Installer bietet Ihrem Agenten eine lokale Verbindung für alle {installedTools} KillerTools-Dienstprogramme und die Befehle unterstützter Killer-Apps, die auf diesem Computer installiert sind. App-Befehle hängen von Version und Verfügbarkeit der jeweiligen App ab. Eine separate Node-Installation oder ein Quellcode-Checkout ist nicht nötig."
+    intro: "Der Windows-Installer bietet Ihrem Agenten eine lokale Verbindung für alle {installedTools} KillerTools-Dienstprogramme und die Befehle unterstützter Killer-Apps, die auf diesem Computer installiert sind. App-Befehle hängen von Version und Verfügbarkeit der jeweiligen App ab. Eine separate Node-Installation oder ein Quellcode-Checkout ist nicht nötig. Über „KI-Apps verbinden“ im Startmenü verbinden oder trennen Sie jede KI-App, und bei neuen fragt KillerMCP nach."
     download: Für Windows herunterladen
     meta:
       version: Version {version}
@@ -2190,6 +2190,9 @@ pages:
       i8: Groß-/Kleinschreibung, Datum, Uhrzeit, Temperaturen, Farben, Zahlensysteme, römische Zahlen, Binärtext, NATO-Alphabet und Telefonformate umwandeln.
       i9: SQL, YAML, TOML, Markdown, HTML-Entitäten und strukturierte Daten formatieren oder Prozentwerte, Cron-Zeitpläne und chmod-Werte berechnen.
       i10: Emojis, GIFs, KillerScripts und Killer-Module durchsuchen oder URLs, User-Agents, HTTP-Statuscodes und Textstatistiken untersuchen.
+      i11: Zeigen, wem eine IP-Adresse gehört, die Internetgeschwindigkeit messen und DNS-Antworten von Cloudflare und Google vergleichen.
+      i12: Unter Windows eine HTML-Datei auf Ihrem Computer in ein PDF umwandeln, das ihre eigenen Stile, Schriften und Bilder behält.
+      i13: Eine KI-App auf diesem Computer verbinden oder trennen.
     cov:
       title: Was bietet welche Verbindung?
       hostedTitle: Cloudflare-Server
@@ -2201,8 +2204,8 @@ pages:
     data:
       title: Datenschutz
       local: KillerMCP läuft auf Ihrem Computer und geht nur online, um nach Updates zu suchen oder wenn ein Tool es braucht.
-      client: Ihr KI-Client sieht, was jedes Tool erhält und zurückgibt, und kann es an seinen Anbieter senden. KillerMCP hindert Agenten daran, SSH-Schlüssel, Browserprofile, in Windows gespeicherte Passwörter und .env-Dateien zu lesen.
-      online: Updates und die KillerScripts-Liste kommen von GitHub. Domainabfragen gehen an Cloudflare, die IANA und die Registrierungsstelle der Domain. CVE- und GIF-Suchen laufen über KillerTools-Server. PDF-Zeitstempel kommen von einem Zeitstempelserver. KillerScan kontaktiert die Hosts, die Sie scannen, und sein Geschwindigkeitstest nutzt einen eigenen Server.
+      client: Ihr KI-Client sieht, was jedes Tool erhält und zurückgibt, und kann es an seinen Anbieter senden. KillerMCP hindert Agenten daran, private Schlüssel, gespeicherte Anmeldungen, Browserprofile, in Windows gespeicherte Passwörter und .env-Dateien zu lesen.
+      online: Updates und die KillerScripts-Liste kommen von GitHub. Domainabfragen gehen an Cloudflare, die IANA und die Registrierungsstelle der Domain. CVE- und GIF-Suchen laufen über KillerTools-Server. PDF-Zeitstempel kommen von einem Zeitstempelserver. KillerScan kontaktiert die Hosts, die Sie scannen. Der Internet-Geschwindigkeitstest nutzt einen Server von Cloudflare. Eine abgefragte IP-Adresse geht an die Registrierungsstelle, die sie verwaltet, und Ihre eigene Adresse kommt von einem KillerTools-Dienst bei Cloudflare. Der Vergleich von DNS-Einträgen fragt auch Google, und CVE-Suchen können auch GitHub fragen.
       log: Ein Protokoll auf Ihrem Computer hält Name, Ausgang (erfolgreich oder fehlgeschlagen) und Zeit jedes Tool-Aufrufs fest, nie die Eingaben oder Ergebnisse.
       p2: Die optionale gehostete Verbindung sendet Tool-Eingaben an den KillerTools-Cloudflare-Worker. Sie erfordert keine Anmeldung, begrenzt Anfragekörper auf 64 KiB, wendet begrenzte Schemas an und beschränkt die Rate pro verbindender IP. Senden Sie keine Passwörter, privaten Dateien, Tokens oder Kundendaten über die gehostete Verbindung.
       policy: Vollständige Datenschutzerklärung lesen

@@ -2097,7 +2097,7 @@ pages:
     lead: "Beri agen Anda perintah KillerTools yang berguna. Hubungkan ke server Cloudflare publik untuk utilitas yang aman untuk web, atau instal KillerMCP di Windows atau Linux untuk alat lokal dan aplikasi Killer yang didukung."
     status: Pilih koneksi yang sesuai dengan data dan aplikasi yang ingin Anda gunakan.
     install: Instal
-    intro: "Penginstal Windows memberi agen Anda satu koneksi lokal untuk semua {installedTools} utilitas KillerTools dan perintah yang diiklankan oleh aplikasi Killer yang didukung dan terinstal di komputer ini. Perintah aplikasi bergantung pada versi dan ketersediaan aplikasi. Tidak diperlukan Node terpisah atau checkout sumber."
+    intro: "Penginstal Windows memberi agen Anda satu koneksi lokal untuk semua {installedTools} utilitas KillerTools dan perintah yang diiklankan oleh aplikasi Killer yang didukung dan terinstal di komputer ini. Perintah aplikasi bergantung pada versi dan ketersediaan aplikasi. Tidak diperlukan Node terpisah atau checkout sumber. “Hubungkan aplikasi AI” di menu Start menghubungkan atau memutuskan setiap aplikasi AI, dan KillerMCP bertanya tentang aplikasi yang baru."
     download: Unduh untuk Windows
     meta:
       version: Versi {version}
@@ -2216,6 +2216,9 @@ pages:
       i8: Mengonversi huruf besar/kecil, tanggal, waktu, suhu, warna, basis bilangan, angka Romawi, teks biner, ejaan NATO, dan format telepon.
       i9: Memformat SQL, YAML, TOML, Markdown, entitas HTML, dan data terstruktur, atau menghitung persentase, jadwal cron, dan nilai chmod.
       i10: Mencari emoji, GIF, KillerScripts, dan Killer modules, atau memeriksa URL, user agent, kode status HTTP, dan statistik teks.
+      i11: Menunjukkan siapa pemilik alamat IP, mengukur kecepatan internet Anda, dan membandingkan jawaban DNS dari Cloudflare dan Google.
+      i12: Di Windows, mengubah file HTML di komputer Anda menjadi PDF yang mempertahankan gaya, font, dan gambarnya sendiri.
+      i13: Menghubungkan atau memutuskan aplikasi AI di komputer ini.
     cov:
       title: Koneksi mana yang melakukan apa?
       hostedTitle: Server Cloudflare
@@ -2227,8 +2230,8 @@ pages:
     data:
       title: Privasi
       local: KillerMCP berjalan di komputer Anda dan hanya terhubung ke internet untuk memeriksa pembaruan atau saat sebuah alat membutuhkannya.
-      client: Klien AI Anda melihat apa yang diterima dan dikembalikan setiap alat, dan dapat mengirimkannya ke penyedianya. KillerMCP mencegah agen membaca kunci SSH, profil browser, kata sandi yang tersimpan di Windows, dan file .env.
-      online: Pembaruan dan daftar KillerScripts berasal dari GitHub. Pencarian domain dikirim ke Cloudflare, IANA, dan registri domain tersebut. Pencarian CVE dan GIF melewati server KillerTools. Stempel waktu PDF berasal dari server stempel waktu. KillerScan menghubungi host yang Anda pindai, dan uji kecepatannya memakai servernya sendiri.
+      client: Klien AI Anda melihat apa yang diterima dan dikembalikan setiap alat, dan dapat mengirimkannya ke penyedianya. KillerMCP mencegah agen membaca kunci privat, data masuk yang tersimpan, profil browser, kata sandi yang tersimpan di Windows, dan file .env.
+      online: Pembaruan dan daftar KillerScripts berasal dari GitHub. Pencarian domain dikirim ke Cloudflare, IANA, dan registri domain tersebut. Pencarian CVE dan GIF melewati server KillerTools. Stempel waktu PDF berasal dari server stempel waktu. KillerScan menghubungi host yang Anda pindai. Uji kecepatan internet memakai server Cloudflare. Alamat IP yang Anda cari dikirim ke registri yang mengelolanya, dan alamat Anda sendiri berasal dari layanan KillerTools di Cloudflare. Perbandingan catatan DNS juga bertanya ke Google, dan pencarian CVE juga dapat bertanya ke GitHub.
       log: Log di komputer Anda mencatat nama, status (berhasil atau gagal), dan waktu setiap panggilan alat, tetapi tidak pernah mencatat masukan atau hasilnya.
       p2: Koneksi hosting opsional mengirim input alat ke Cloudflare Worker KillerTools. Tidak ada proses masuk, isi permintaan dibatasi 64 KiB, skema terbatas diterapkan, dan laju permintaan dibatasi untuk setiap IP yang terhubung. Jangan mengirim kata sandi, file privat, token, atau data klien melalui koneksi hosting.
       policy: Baca kebijakan privasi lengkap

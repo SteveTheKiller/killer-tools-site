@@ -296,7 +296,7 @@ useHead({
           {{ t('pages.mcp.can.title') }}
         </h2>
         <ul class="mcp-list">
-          <li v-for="n in 10" :key="n">
+          <li v-for="n in 13" :key="n">
             {{ t(`pages.mcp.can.i${n}`) }}
           </li>
         </ul>

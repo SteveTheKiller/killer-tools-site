@@ -2097,7 +2097,7 @@ pages:
     lead: "Aracınıza yararlı KillerTools komutları verin. Web için güvenli yardımcı programlar için genel Cloudflare sunucusuna bağlanın veya yerel araçlar ve desteklenen Killer uygulamaları için KillerMCP'yi Windows ya da Linux'a kurun."
     status: Verilerinize ve uygulamalarınıza uygun bağlantıyı seçin.
     install: Yükle
-    intro: "Windows yükleyicisi, {installedTools} KillerTools aracının tamamı ve bu bilgisayarda yüklü desteklenen Killer uygulamalarının komutları için tek bir yerel bağlantı sağlar. Uygulama komutları sürüme ve kullanılabilirliğe bağlıdır. Ayrı bir Node kurulumu veya kaynak kodu kopyası gerekmez."
+    intro: "Windows yükleyicisi, {installedTools} KillerTools aracının tamamı ve bu bilgisayarda yüklü desteklenen Killer uygulamalarının komutları için tek bir yerel bağlantı sağlar. Uygulama komutları sürüme ve kullanılabilirliğe bağlıdır. Ayrı bir Node kurulumu veya kaynak kodu kopyası gerekmez. Başlat menüsündeki “Yapay zekâ uygulamalarını bağla” her yapay zekâ uygulamasını bağlar veya bağlantısını keser, yenilerini ise KillerMCP size sorar."
     download: Windows için indir
     meta:
       version: Sürüm {version}
@@ -2199,6 +2199,9 @@ pages:
       i8: Büyük/küçük harf, tarih, saat, sıcaklık, renk, sayı tabanı, Roma rakamı, ikili metin, NATO alfabesi ve telefon biçimlerini dönüştürmek.
       i9: SQL, YAML, TOML, Markdown, HTML varlıklarını ve yapılandırılmış verileri biçimlendirmek veya yüzdeleri, cron zamanlamalarını ve chmod değerlerini hesaplamak.
       i10: Emoji, GIF, KillerScripts ve Killer modüllerini aramak veya URL'leri, user agent'ları, HTTP durum kodlarını ve metin istatistiklerini incelemek.
+      i11: Bir IP adresinin kime ait olduğunu göstermek, internet hızınızı ölçmek ve Cloudflare ile Google'ın DNS yanıtlarını karşılaştırmak.
+      i12: Windows'ta bilgisayarınızdaki bir HTML dosyasını kendi stillerini, yazı tiplerini ve resimlerini koruyan bir PDF'ye dönüştürmek.
+      i13: Bu bilgisayardaki bir yapay zekâ uygulamasını bağlamak veya bağlantısını kesmek.
     cov:
       title: Hangi bağlantı neler sunar?
       hostedTitle: Cloudflare sunucusu
@@ -2210,8 +2213,8 @@ pages:
     data:
       title: Gizlilik
       local: KillerMCP bilgisayarınızda çalışır ve yalnızca güncelleme aramak için ya da bir araç gerektirdiğinde internete bağlanır.
-      client: Yapay zekâ istemciniz her aracın ne aldığını ve ne döndürdüğünü görür ve bunu sağlayıcısına gönderebilir. KillerMCP, ajanların SSH anahtarlarını, tarayıcı profillerini, Windows'ta saklanan parolaları ve .env dosyalarını okumasını engeller.
-      online: Güncellemeler ve KillerScripts listesi GitHub'dan gelir. Alan adı sorguları Cloudflare'e, IANA'ya ve alan adının kayıt kuruluşuna gider. CVE ve GIF aramaları KillerTools sunucularından geçer. PDF zaman damgaları bir zaman damgası sunucusundan alınır. KillerScan, taradığınız ana makinelerle bağlantı kurar; hız testi kendi sunucusunu kullanır.
+      client: Yapay zekâ istemciniz her aracın ne aldığını ve ne döndürdüğünü görür ve bunu sağlayıcısına gönderebilir. KillerMCP, ajanların özel anahtarları, kayıtlı oturum bilgilerini, tarayıcı profillerini, Windows'ta saklanan parolaları ve .env dosyalarını okumasını engeller.
+      online: Güncellemeler ve KillerScripts listesi GitHub'dan gelir. Alan adı sorguları Cloudflare'e, IANA'ya ve alan adının kayıt kuruluşuna gider. CVE ve GIF aramaları KillerTools sunucularından geçer. PDF zaman damgaları bir zaman damgası sunucusundan alınır. KillerScan, taradığınız ana makinelerle bağlantı kurar. İnternet hız testi bir Cloudflare sunucusu kullanır. Sorguladığınız IP adresi onu yöneten kayıt kuruluşuna gider, kendi adresiniz ise Cloudflare üzerindeki bir KillerTools hizmetinden gelir. DNS kayıtlarını karşılaştırma Google'a da sorar, CVE aramaları GitHub'a da sorabilir.
       log: Bilgisayarınızdaki bir günlük, her araç çağrısının adını, sonucunu (başarılı veya başarısız) ve zamanını kaydeder; girdilerini veya döndürdüklerini asla kaydetmez.
       p2: İsteğe bağlı barındırılan bağlantı, araç girdilerini KillerTools Cloudflare Worker'a gönderir. Oturum açma gerektirmez, istek gövdelerini 64 KiB ile sınırlar, sınırlı şemalar uygular ve bağlanan her IP için hız sınırı koyar. Barındırılan bağlantı üzerinden parola, özel dosya, jeton veya müşteri verisi göndermeyin.
       policy: Gizlilik politikasının tamamını okuyun

@@ -2097,7 +2097,7 @@ pages:
     lead: "Svojemu agentu dajte uporabne ukaze KillerTools. Povežite se z javnim strežnikom Cloudflare za spletno varna orodja ali namestite KillerMCP v sistem Windows ali Linux za lokalna orodja in podprte aplikacije Killer."
     status: Izberite povezavo, ki ustreza podatkom in aplikacijam, ki jih želite uporabljati.
     install: Namestitev
-    intro: "Namestitveni program za Windows agentu omogoči eno lokalno povezavo za vseh {installedTools} orodij KillerTools in ukaze, ki jih ponujajo podprte aplikacije Killer v tem računalniku. Ukazi aplikacij so odvisni od njihove različice in razpoložljivosti. Ločena namestitev Node ali kopija izvorne kode nista potrebni."
+    intro: "Namestitveni program za Windows agentu omogoči eno lokalno povezavo za vseh {installedTools} orodij KillerTools in ukaze, ki jih ponujajo podprte aplikacije Killer v tem računalniku. Ukazi aplikacij so odvisni od njihove različice in razpoložljivosti. Ločena namestitev Node ali kopija izvorne kode nista potrebni. Možnost »Povezovanje aplikacij UI« v meniju Start poveže ali prekine povezavo z vsako aplikacijo UI, za nove pa KillerMCP vpraša."
     download: Prenesi za Windows
     meta:
       version: Različica {version}
@@ -2216,6 +2216,9 @@ pages:
       i8: Pretvarja velikost črk, datume, čase, temperature, barve, številske osnove, rimska števila, dvojiško besedilo, črkovanje NATO in zapise telefonskih številk.
       i9: Oblikuje SQL, YAML, TOML, Markdown, entitete HTML in strukturirane podatke ali izračuna odstotke, urnike cron in vrednosti chmod.
       i10: Poišče čustvenčke, GIF-e, KillerScripts in module Killer ali pregleda URL-je, uporabniške agente, kode stanja HTTP in statistiko besedila.
+      i11: Pokaže, komu pripada naslov IP, izmeri hitrost interneta in primerja odgovore DNS strežnikov Cloudflare in Google.
+      i12: V sistemu Windows pretvori datoteko HTML iz računalnika v PDF, ki ohrani lastne sloge, pisave in slike.
+      i13: Poveže aplikacijo UI v tem računalniku ali prekine povezavo z njo.
     cov:
       title: Kaj omogoča posamezna povezava?
       hostedTitle: Strežnik Cloudflare
@@ -2227,8 +2230,8 @@ pages:
     data:
       title: Zasebnost
       local: KillerMCP deluje v vašem računalniku in se z internetom poveže le za preverjanje posodobitev ali kadar to potrebuje orodje.
-      client: Vaš odjemalec UI vidi, kaj vsako orodje prejme in vrne, in lahko to pošlje svojemu ponudniku. KillerMCP agentom preprečuje branje ključev SSH, profilov brskalnikov, gesel, shranjenih v sistemu Windows, in datotek .env.
-      online: Posodobitve in seznam KillerScripts prihajajo z GitHuba. Poizvedbe o domenah gredo v Cloudflare, organizacijo IANA in register domene. Iskanja CVE in GIF potekajo prek strežnikov KillerTools. Časovne žige PDF izda strežnik časovnih žigov. KillerScan se poveže z gostitelji, ki jih pregledujete, njegov preizkus hitrosti pa uporablja lasten strežnik.
+      client: Vaš odjemalec UI vidi, kaj vsako orodje prejme in vrne, in lahko to pošlje svojemu ponudniku. KillerMCP agentom preprečuje branje zasebnih ključev, shranjenih prijav, profilov brskalnikov, gesel, shranjenih v sistemu Windows, in datotek .env.
+      online: Posodobitve in seznam KillerScripts prihajajo z GitHuba. Poizvedbe o domenah gredo v Cloudflare, organizacijo IANA in register domene. Iskanja CVE in GIF potekajo prek strežnikov KillerTools. Časovne žige PDF izda strežnik časovnih žigov. KillerScan se poveže z gostitelji, ki jih pregledujete. Preizkus hitrosti interneta uporablja strežnik Cloudflare. Iskani naslov IP gre v register, ki ga upravlja, vaš lastni naslov pa sporoči storitev KillerTools pri Cloudflare. Primerjava zapisov DNS vpraša tudi Google, iskanje CVE pa lahko vpraša tudi GitHub.
       log: Dnevnik v vašem računalniku beleži ime, izid (uspeh ali napaka) in čas vsakega klica orodja, nikoli njegovih vhodov ali vrnjene vsebine.
       p2: Izbirna gostovana povezava pošilja vhodne podatke orodij v KillerTools Cloudflare Worker. Ne zahteva prijave, omejuje telesa zahtev na 64 KiB, uporablja omejene sheme in omejuje število zahtev za vsak povezani naslov IP. Prek gostovane povezave ne pošiljajte gesel, zasebnih datotek, žetonov ali podatkov strank.
       policy: Preberite celoten pravilnik o zasebnosti

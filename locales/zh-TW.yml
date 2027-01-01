@@ -2097,7 +2097,7 @@ pages:
     lead: "為你的代理程式提供實用的 KillerTools 指令。連線公用 Cloudflare 伺服器可使用對網頁安全的公用程式，也可在 Windows 或 Linux 上安裝 KillerMCP，使用本機工具和支援的 Killer 應用程式。"
     status: 依照想使用的資料和應用程式選擇合適的連線方式。
     install: 安裝
-    intro: "Windows 安裝程式提供單一本機連線，涵蓋全部 {installedTools} 款 KillerTools 工具，以及這台電腦上已安裝的支援 Killer 應用程式的命令。應用程式命令取決於其版本和可用狀態。無須另外安裝 Node 或取得原始碼。"
+    intro: "Windows 安裝程式提供單一本機連線，涵蓋全部 {installedTools} 款 KillerTools 工具，以及這台電腦上已安裝的支援 Killer 應用程式的命令。應用程式命令取決於其版本和可用狀態。無須另外安裝 Node 或取得原始碼。「開始」功能表中的「連線 AI 應用程式」可連線或中斷每個 AI 應用程式，發現新的應用程式時 KillerMCP 會詢問你。"
     download: 下載 Windows 版
     meta:
       version: 版本 {version}
@@ -2199,6 +2199,9 @@ pages:
       i8: 轉換大小寫、日期時間、溫度、顏色、進位制、羅馬數字、二進位文字、北約字母拼讀，以及電話號碼格式。
       i9: 格式化 SQL、YAML、TOML、Markdown、HTML 實體與結構化資料，或計算百分比、cron 排程，以及 chmod 權限值。
       i10: 搜尋表情符號、GIF、KillerScripts 與 Killer 模組，或檢查網址、使用者代理、HTTP 狀態碼與文字統計資訊。
+      i11: 顯示 IP 位址屬於誰、測量你的網路速度，並比較 Cloudflare 和 Google 的 DNS 回應。
+      i12: 在 Windows 上，將電腦中的 HTML 檔案轉換為 PDF，並保留其本身的樣式、字型和圖片。
+      i13: 連線或中斷這台電腦上的 AI 應用程式。
     cov:
       title: 兩種連線方式各能做什麼？
       hostedTitle: Cloudflare 伺服器
@@ -2210,8 +2213,8 @@ pages:
     data:
       title: 隱私
       local: KillerMCP 在你的電腦上執行，只有在檢查更新或某個工具需要時才會連線。
-      client: 你的 AI 用戶端能看到每個工具接收和傳回的內容，並可能將其傳送給它的供應商。KillerMCP 會阻止代理讀取 SSH 金鑰、瀏覽器設定檔、Windows 中儲存的密碼以及 .env 檔案。
-      online: 更新和 KillerScripts 清單來自 GitHub。網域查詢會傳送到 Cloudflare、IANA 和該網域的註冊機構。CVE 和 GIF 搜尋會經過 KillerTools 伺服器。PDF 時間戳記來自時間戳記伺服器。KillerScan 會連線到你掃描的主機，其測速功能使用自己的伺服器。
+      client: 你的 AI 用戶端能看到每個工具接收和傳回的內容，並可能將其傳送給它的供應商。KillerMCP 會阻止代理讀取私密金鑰、已儲存的登入資訊、瀏覽器設定檔、Windows 中儲存的密碼以及 .env 檔案。
+      online: 更新和 KillerScripts 清單來自 GitHub。網域查詢會傳送到 Cloudflare、IANA 和該網域的註冊機構。CVE 和 GIF 搜尋會經過 KillerTools 伺服器。PDF 時間戳記來自時間戳記伺服器。KillerScan 會連線到你掃描的主機。網路測速使用 Cloudflare 的伺服器。你查詢的 IP 位址會傳送到管理它的註冊機構，你自己的位址則來自 Cloudflare 上的 KillerTools 服務。比較 DNS 記錄時也會詢問 Google，CVE 搜尋也可能詢問 GitHub。
       log: 你電腦上的記錄檔會記下每次工具呼叫的名稱、成功與否和時間，絕不會記錄輸入或傳回的內容。
       p2: 選用的託管連線會將工具輸入傳送到 KillerTools Cloudflare Worker。它不需要登入，將請求內容限制在 64 KiB 以內，採用受限的結構描述驗證，並針對每個連線的 IP 進行速率限制。請勿透過託管連線傳送密碼、私人檔案、權杖或客戶資料。
       policy: 閱讀完整的隱私權政策

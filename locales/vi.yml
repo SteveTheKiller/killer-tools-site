@@ -2101,7 +2101,7 @@ pages:
     lead: "Hãy cho tác nhân của bạn các lệnh KillerTools hữu ích. Kết nối với máy chủ Cloudflare công khai để dùng các tiện ích an toàn cho web, hoặc cài KillerMCP trên Windows hoặc Linux để có công cụ cục bộ và các ứng dụng Killer được hỗ trợ."
     status: Chọn kết nối phù hợp với dữ liệu và ứng dụng bạn muốn dùng.
     install: Cài đặt
-    intro: "Trình cài đặt Windows cung cấp một kết nối cục bộ tới toàn bộ {installedTools} tiện ích KillerTools và các lệnh từ ứng dụng Killer được hỗ trợ trên máy tính này. Lệnh tùy thuộc vào phiên bản và trạng thái sẵn có của ứng dụng. Không cần cài Node riêng hoặc lấy mã nguồn."
+    intro: "Trình cài đặt Windows cung cấp một kết nối cục bộ tới toàn bộ {installedTools} tiện ích KillerTools và các lệnh từ ứng dụng Killer được hỗ trợ trên máy tính này. Lệnh tùy thuộc vào phiên bản và trạng thái sẵn có của ứng dụng. Không cần cài Node riêng hoặc lấy mã nguồn. Mục “Kết nối ứng dụng AI” trong menu Start kết nối hoặc ngắt kết nối từng ứng dụng AI, và KillerMCP sẽ hỏi về ứng dụng mới."
     download: Tải xuống cho Windows
     meta:
       version: Phiên bản {version}
@@ -2220,6 +2220,9 @@ pages:
       i8: Chuyển đổi kiểu chữ, ngày giờ, nhiệt độ, màu sắc, hệ cơ số, chữ số La Mã, văn bản nhị phân, bảng chữ cái NATO, và định dạng số điện thoại.
       i9: Định dạng SQL, YAML, TOML, Markdown, thực thể HTML và dữ liệu có cấu trúc, hoặc tính toán phần trăm, lịch cron, và giá trị chmod.
       i10: Tìm kiếm emoji, GIF, KillerScripts, và mô-đun Killer, hoặc kiểm tra URL, user agent, mã trạng thái HTTP, và thống kê văn bản.
+      i11: Cho biết địa chỉ IP thuộc về ai, đo tốc độ internet của bạn, và so sánh câu trả lời DNS của Cloudflare và Google.
+      i12: Trên Windows, chuyển tệp HTML trên máy tính của bạn thành PDF giữ nguyên kiểu, phông chữ và hình ảnh của chính nó.
+      i13: Kết nối hoặc ngắt kết nối một ứng dụng AI trên máy tính này.
     cov:
       title: Mỗi cách kết nối làm được gì?
       hostedTitle: Máy chủ Cloudflare
@@ -2231,8 +2234,8 @@ pages:
     data:
       title: Quyền riêng tư
       local: KillerMCP chạy trên máy tính của bạn và chỉ kết nối mạng để kiểm tra bản cập nhật hoặc khi một công cụ cần đến.
-      client: Ứng dụng AI của bạn thấy những gì mỗi công cụ nhận và trả về, và có thể gửi chúng đến nhà cung cấp của nó. KillerMCP chặn agent đọc khóa SSH, hồ sơ trình duyệt, mật khẩu lưu trong Windows và tệp .env.
-      online: Bản cập nhật và danh sách KillerScripts đến từ GitHub. Tra cứu tên miền được gửi đến Cloudflare, IANA và cơ quan đăng ký của tên miền. Tìm kiếm CVE và GIF đi qua máy chủ của KillerTools. Dấu thời gian PDF lấy từ một máy chủ dấu thời gian. KillerScan liên hệ với các máy bạn quét, và bài kiểm tra tốc độ của nó dùng máy chủ riêng.
+      client: Ứng dụng AI của bạn thấy những gì mỗi công cụ nhận và trả về, và có thể gửi chúng đến nhà cung cấp của nó. KillerMCP chặn agent đọc khóa riêng tư, thông tin đăng nhập đã lưu, hồ sơ trình duyệt, mật khẩu lưu trong Windows và tệp .env.
+      online: Bản cập nhật và danh sách KillerScripts đến từ GitHub. Tra cứu tên miền được gửi đến Cloudflare, IANA và cơ quan đăng ký của tên miền. Tìm kiếm CVE và GIF đi qua máy chủ của KillerTools. Dấu thời gian PDF lấy từ một máy chủ dấu thời gian. KillerScan liên hệ với các máy bạn quét. Bài kiểm tra tốc độ internet dùng máy chủ của Cloudflare. Địa chỉ IP bạn tra cứu được gửi đến cơ quan đăng ký quản lý nó, còn địa chỉ của chính bạn đến từ một dịch vụ KillerTools trên Cloudflare. Việc so sánh bản ghi DNS cũng hỏi Google, và tìm kiếm CVE cũng có thể hỏi GitHub.
       log: Một nhật ký trên máy tính của bạn ghi tên, trạng thái (thành công hay thất bại) và thời gian của mỗi lần gọi công cụ, không bao giờ ghi dữ liệu đầu vào hay kết quả trả về.
       p2: Kết nối lưu trữ tùy chọn gửi đầu vào của công cụ đến KillerTools Cloudflare Worker. Nó không yêu cầu đăng nhập, giới hạn nội dung yêu cầu ở mức 64 KiB, áp dụng lược đồ giới hạn, và giới hạn tốc độ theo từng IP kết nối. Không gửi mật khẩu, tệp riêng tư, token, hoặc dữ liệu khách hàng qua kết nối lưu trữ này.
       policy: Đọc toàn bộ chính sách quyền riêng tư
