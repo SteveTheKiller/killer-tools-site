@@ -94,6 +94,20 @@ for (const theme of ['black', 'dark', 'light', 'blood', 'greed', 'cyanotic', 'ec
   });
 }
 
+for (const theme of ['dark', 'light', 'malaise']) {
+  test(`a heading further down has its stroke in the theme's ink too, ${theme}`, async ({ page }) => {
+    await page.addInitScript(theme => localStorage.setItem('kt-theme', theme), theme);
+    await open(page, '/mcp');
+    const heading = page.locator('#data h2');
+    await expect(heading).not.toHaveAttribute('data-marker', '');
+    await heading.scrollIntoViewIfNeeded();
+    await expect(heading).toHaveAttribute('data-marker', '');
+    const fill = (one: typeof heading) => one.evaluate(element => decodeURIComponent(element.style.getPropertyValue('--marker-stroke')).match(/fill=\\?"([^"\\]*)/)?.[1]);
+    expect(await fill(heading)).toMatch(/^#[\da-f]{6}$/i);
+    expect(await fill(heading)).toBe(await fill(page.locator('.cat-name').first()));
+  });
+}
+
 test('a stroke follows the theme, and the front page has its two in every theme', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('kt-theme', 'light'));
   await open(page, '/');

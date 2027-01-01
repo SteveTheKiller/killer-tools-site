@@ -105,10 +105,8 @@ html[data-kt-theme='exposure'] .kt-statusbar .kt-grip { right: 22px; }
 }
 
 /* ── Headings: the accents are dark here, so the letters on the marker stroke are light ── */
-html[data-kt-theme='exposure'] [data-marker][data-marker][data-marker] {
-  --marker-ink: var(--kt-accent-sel);
-  color: #f6ead6 !important;
-}
+html[data-kt-theme='exposure'] { --marker-ink: var(--kt-accent-sel); }
+html[data-kt-theme='exposure'] [data-marker][data-marker][data-marker] { color: #f6ead6 !important; }
 
 /* ── Paper: the gray buttons and the headers of tables ── */
 html[data-kt-theme='exposure'] .kt-cut-gray {

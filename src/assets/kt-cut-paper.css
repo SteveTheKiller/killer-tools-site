@@ -8,8 +8,11 @@
 /* As wide as its words, or the stroke's end hangs over the side of the page */
 :is(.home-newest, .n-layout h2) { width: fit-content; }
 
+/* On the page and not on the marked headings: a stroke is drawn in this ink before its heading gets the mark */
+html { --marker-ink: var(--kt-heading, var(--kt-accent)); }
+html[data-kt-theme='light'] { --marker-ink: var(--kt-accent-sel); }
+
 html [data-marker][data-marker][data-marker] {
-  --marker-ink: var(--kt-heading, var(--kt-accent));
   position: relative;
   /* Keeps the stroke above the card and below the words */
   isolation: isolate;
@@ -20,7 +23,6 @@ html [data-marker][data-marker][data-marker] {
   -webkit-text-stroke: 0;
 }
 html[data-kt-theme='light'] [data-marker][data-marker][data-marker] {
-  --marker-ink: var(--kt-accent-sel);
   color: #24231C !important;
 }
 [data-marker]::before {

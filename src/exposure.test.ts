@@ -48,6 +48,7 @@ describe('exposure', () => {
 
   it('has its headings in light letters on a marker stroke in the accent\'s dark tone', () => {
     const style = readFileSync('src/assets/kt-exposure.css', 'utf8');
-    expect(style).toMatch(/\[data-marker\] \{\s+--marker-ink: var\(--kt-accent-sel\);\s+color: #f6ead6 !important;/);
+    expect(style).toContain(`html[data-kt-theme='exposure'] { --marker-ink: var(--kt-accent-sel); }`);
+    expect(style).toMatch(/\[data-marker\] \{ color: #f6ead6 !important;/);
   });
 });
