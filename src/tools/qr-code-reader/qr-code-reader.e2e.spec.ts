@@ -66,6 +66,30 @@ test('blocked payloads have no Open and Wi-Fi copies the exact password', async 
   await expect.poll(() => copied).toEqual(['p@ss;word']);
 });
 
+test('a blocked link says why, and also shows without a reason', async ({ page }) => {
+  // Older engines give no reason for these links, so the answers come from here and not from the bundled one
+  await page.addInitScript(() => {
+    const code = (text: string, warnings: string[]) => ({ text, version: 1, errorCorrection: 'M', corners: [], wifiPassword: null, link: { disposition: 'Blocked', url: null, warnings } });
+    window.Worker = class {
+      onmessage?: (event: { data: object }) => void;
+      postMessage() {
+        this.onmessage?.({ data: { codes: [code('ftp://example.com/a', ['UnsupportedScheme']), code('http://', ['InvalidAddress']), code('javascript:alert(1)', [])] } });
+      }
+
+      terminate() {}
+    } as unknown as typeof Worker;
+  });
+  await page.goto('/qrcode-reader');
+  await page.locator('input[type="file"]').setInputFiles(fileURLToPath(new URL('./fixtures/blocked.png', import.meta.url)));
+  const results = page.locator('.qr-result');
+  await expect(results).toHaveCount(3);
+  await expect(results.getByText('Opening blocked', { exact: true })).toHaveCount(3);
+  await expect(results.nth(0).locator('.qr-warnings')).toHaveText('Killer Tools opens web links only.');
+  await expect(results.nth(1).locator('.qr-warnings')).toHaveText('This isn\'t a valid web address.');
+  await expect(results.nth(2).locator('.qr-warnings')).toHaveCount(0);
+  await expect(page.getByTestId('qr-open')).toHaveCount(0);
+});
+
 test('renders the reader in Black, Light and a narrow viewport', async ({ page }, testInfo) => {
   for (const state of [{ theme: 'black', accent: 'teal', width: 1280 }, { theme: 'light', accent: 'yellow', width: 1280 }, { theme: 'black', accent: 'teal', width: 390 }]) {
     await page.setViewportSize({ width: state.width, height: 900 });

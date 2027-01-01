@@ -1408,6 +1408,8 @@ tools:
       EmbeddedDestination: "包含另一个网页地址。未跟踪重定向。"
       HiddenCharacters: "隐藏字符可能伪装此地址。"
       DisguisedDownload: "可执行文件扩展名隐藏在另一个扩展名之前。"
+      UnsupportedScheme: "Killer Tools 只打开网页链接。"
+      InvalidAddress: "这不是有效的网址。"
     scanClear: "未发现问题"
     scanReview: "打开前请检查"
     scanBlocked: "已阻止打开"

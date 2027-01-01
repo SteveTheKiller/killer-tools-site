@@ -1745,6 +1745,8 @@ tools:
       EmbeddedDestination: "اس میں ایک اور ویب منزل شامل ہے۔ ری ڈائریکٹس کی پیروی نہیں کی گئی۔"
       HiddenCharacters: "چھپے ہوئے حروف اس ایڈریس کو بھیس بدل سکتے ہیں۔"
       DisguisedDownload: "ایک قابل عمل ایکسٹینشن دوسری ایکسٹینشن سے پہلے چھپائی گئی ہے۔"
+      UnsupportedScheme: "Killer Tools صرف ویب لنکس کھولتا ہے۔"
+      InvalidAddress: "یہ درست ویب پتہ نہیں ہے۔"
     scanClear: "کوئی مسئلہ نہیں ملا"
     scanReview: "کھولنے سے پہلے جائزہ لیں"
     scanBlocked: "کھولنا بلاک کر دیا گیا"

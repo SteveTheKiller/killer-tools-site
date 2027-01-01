@@ -1745,6 +1745,8 @@ tools:
       EmbeddedDestination: "מכיל יעד רשת נוסף. הפניות מחדש לא נבדקו."
       HiddenCharacters: "תווים נסתרים יכולים להסוות את הכתובת הזו."
       DisguisedDownload: "סיומת הרצה מוסתרת לפני סיומת אחרת."
+      UnsupportedScheme: "Killer Tools פותח קישורי אינטרנט בלבד."
+      InvalidAddress: "זו אינה כתובת אינטרנט תקינה."
     scanClear: "לא נמצאו בעיות"
     scanReview: "כדאי לבדוק לפני הפתיחה"
     scanBlocked: "הפתיחה נחסמה"

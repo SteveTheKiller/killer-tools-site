@@ -1703,6 +1703,8 @@ tools:
       EmbeddedDestination: "包含另一個網頁位址。未追蹤重新導向。"
       HiddenCharacters: "隱藏字元可能偽裝此位址。"
       DisguisedDownload: "可執行檔副檔名隱藏在另一個副檔名之前。"
+      UnsupportedScheme: "Killer Tools 只開啟網頁連結。"
+      InvalidAddress: "這不是有效的網址。"
     scanClear: "未發現問題"
     scanReview: "開啟前請檢查"
     scanBlocked: "已封鎖開啟"

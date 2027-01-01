@@ -1714,6 +1714,8 @@ tools:
       EmbeddedDestination: "Enthält ein weiteres Webziel. Weiterleitungen wurden nicht verfolgt."
       HiddenCharacters: "Unsichtbare Zeichen können diese Adresse verschleiern."
       DisguisedDownload: "Eine ausführbare Erweiterung ist vor einer anderen Erweiterung verborgen."
+      UnsupportedScheme: "Killer Tools öffnet nur Weblinks."
+      InvalidAddress: "Das ist keine gültige Webadresse."
     scanClear: "Keine Probleme gefunden"
     scanReview: "Vor dem Öffnen prüfen"
     scanBlocked: "Öffnen blockiert"

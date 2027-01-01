@@ -1758,6 +1758,8 @@ tools:
       EmbeddedDestination: "Obsahuje další webový cíl. Přesměrování nebyla sledována."
       HiddenCharacters: "Skryté znaky mohou tuto adresu maskovat."
       DisguisedDownload: "Přípona spustitelného souboru je skrytá před jinou příponou."
+      UnsupportedScheme: "Killer Tools otevírá jen webové odkazy."
+      InvalidAddress: "Toto není platná webová adresa."
     scanClear: "Nebyly nalezeny žádné problémy"
     scanReview: "Před otevřením zkontrolujte"
     scanBlocked: "Otevření zablokováno"

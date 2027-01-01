@@ -1245,6 +1245,8 @@ tools:
       EmbeddedDestination: "Inneholder et annet nettmål. Omdirigeringer ble ikke fulgt."
       HiddenCharacters: "Skjulte tegn kan skjule denne adressen."
       DisguisedDownload: "En kjørbar filtype er skjult foran en annen filtype."
+      UnsupportedScheme: "Killer Tools åpner bare nettlenker."
+      InvalidAddress: "Dette er ikke en gyldig nettadresse."
     scanClear: "Ingen problemer funnet"
     scanReview: "Kontroller før åpning"
     scanBlocked: "Åpning blokkert"

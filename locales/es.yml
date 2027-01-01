@@ -1593,6 +1593,8 @@ tools:
       EmbeddedDestination: "Contiene otro destino web. No se siguieron redirecciones."
       HiddenCharacters: "Los caracteres ocultos pueden disfrazar esta dirección."
       DisguisedDownload: "Una extensión ejecutable está oculta antes de otra extensión."
+      UnsupportedScheme: "Killer Tools solo abre enlaces web."
+      InvalidAddress: "Esta no es una dirección web válida."
     scanClear: "No se encontraron problemas"
     scanReview: "Revisar antes de abrir"
     scanBlocked: "Apertura bloqueada"

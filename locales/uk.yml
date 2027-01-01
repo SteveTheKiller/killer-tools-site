@@ -1130,6 +1130,8 @@ tools:
       EmbeddedDestination: "Містить іншу вебадресу. Перенаправлення не відстежувалися."
       HiddenCharacters: "Приховані символи можуть маскувати цю адресу."
       DisguisedDownload: "Виконуване розширення приховано перед іншим розширенням."
+      UnsupportedScheme: "Killer Tools відкриває лише вебпосилання."
+      InvalidAddress: "Це не дійсна вебадреса."
     scanClear: "Проблем не знайдено"
     scanReview: "Перевірте перед відкриттям"
     scanBlocked: "Відкриття заблоковано"

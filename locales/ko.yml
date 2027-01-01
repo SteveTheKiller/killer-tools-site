@@ -1745,6 +1745,8 @@ tools:
       EmbeddedDestination: "다른 웹 대상을 포함하고 있습니다. 리디렉션은 따라가지 않았습니다."
       HiddenCharacters: "숨겨진 문자가 이 주소를 위장할 수 있습니다."
       DisguisedDownload: "실행 파일 확장자가 다른 확장자 앞에 숨겨져 있습니다."
+      UnsupportedScheme: "Killer Tools는 웹 링크만 엽니다."
+      InvalidAddress: "올바른 웹 주소가 아닙니다."
     scanClear: "문제가 발견되지 않음"
     scanReview: "열기 전에 검토하세요"
     scanBlocked: "열기가 차단됨"
