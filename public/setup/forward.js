@@ -76,7 +76,12 @@
   }
 
   // The look chosen on the site. forward.css has the colors, and a first visit's look when nothing is saved.
-  const theme = saved('kt-theme');
+  // Three of Bruised's colors were themes of their own (src/bruised.ts), and its colors are all in forward.css.
+  const old = { blood: 'red', greed: 'green', cyanotic: 'blue' }[saved('kt-theme')];
+  const theme = old ? 'bruised' : saved('kt-theme');
+  if (theme === 'bruised') {
+    root.setAttribute('data-kt-accent', old || saved('kt-br-accent') || 'red');
+  }
   if (theme) {
     root.setAttribute('data-kt-theme', theme);
     const accent = saved('kt-av').split('|');

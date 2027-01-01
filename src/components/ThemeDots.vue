@@ -2,6 +2,7 @@
 import type { KtAccentKey, KtThemeKey } from '@/themes';
 import { useEventListener, useStorage } from '@vueuse/core';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import { bruisedLook } from '@/bruised';
 import { useStyleStore } from '@/stores/style.store';
 import { ACCENT_THEMES, accentFamilyOf, accentSwatch, ktAccents, ktThemes, THEME_DEFAULT_ACCENT } from '@/themes';
 import { px } from '@/utils/px';
@@ -26,7 +27,7 @@ function accentLabel(name: KtAccentKey) {
   return t(ACCENT_LABEL_KEYS[name]);
 }
 
-// Accents apply to the neutral themes (Dark / Light / Black), Trash Polka and Exposure
+// Accents apply to the neutral themes (Dark / Light / Black), Trash Polka, Exposure and Bruised
 const accentsVisible = computed(() => ACCENT_THEMES.includes(styleStore.ktTheme));
 
 const accentFamily = computed(() => accentFamilyOf(styleStore.ktTheme) ?? 'dark');
@@ -34,7 +35,7 @@ const accentFamily = computed(() => accentFamilyOf(styleStore.ktTheme) ?? 'dark'
 const effectiveAccent = computed(() =>
   styleStore.activeAccent || THEME_DEFAULT_ACCENT[styleStore.ktTheme] || 'teal');
 
-// The theme dots for neutral themes show the shared neutral accent; Trash Polka's and Exposure's show their own
+// The theme dots for neutral themes show the shared neutral accent; the other three show their own
 function dotAccentFor(key: KtThemeKey) {
   return styleStore.accentFor(key).value || THEME_DEFAULT_ACCENT[key] || 'teal';
 }
@@ -97,6 +98,10 @@ function themeDotAccent(theme: typeof ktThemes[number]) {
   if (!family) {
     return theme.swatchAccent;
   }
+  // Bruised shows its letters' color on a piece of its page
+  if (family === 'bruised') {
+    return bruisedLook(dotAccentFor(theme.key)).warm;
+  }
   // The dark color of Exposure would vanish on its dark piece
   return ktAccents[family][dotAccentFor(theme.key)];
 }
@@ -106,7 +111,8 @@ function swatchStyle(theme: typeof ktThemes[number]) {
     // A picture of its own ink in its accent, so it never reads as the plain Black one next to it
     return { '--quad-fill': `${theme.swatchBg} url('/brand/tp-dot-${dotAccentFor(theme.key)}.webp') center / cover`, '--sw-accent': 'transparent' };
   }
-  return { '--quad-fill': theme.swatchBg, '--sw-accent': themeDotAccent(theme) };
+  const piece = theme.key === 'bruised' ? bruisedLook(dotAccentFor(theme.key)).piece : theme.swatchBg;
+  return { '--quad-fill': piece, '--sw-accent': themeDotAccent(theme) };
 }
 
 // Accent popup docks to the top rail (KillerPDF annotation-bar behavior):
@@ -210,7 +216,7 @@ function startDrag(e: PointerEvent) {
         :aria-pressed="styleStore.ktTheme === theme.key"
         @click="selectTheme(theme.key)"
       >
-        <span class="kt-quad kt-quad-theme" :class="`kt-quad-${i % 5 + 1}`" :style="swatchStyle(theme)"><span class="kt-quad-art" /></span>
+        <span class="kt-quad kt-quad-theme" :class="`kt-quad-${(i + Math.floor(i / 7)) % 5 + 1}`" :style="swatchStyle(theme)"><span class="kt-quad-art" /></span>
       </button>
       <!-- Film Grain: its own row under the swatches, behind a faded rule (apps' theme menu) -->
       <div class="tgrp-sep" aria-hidden="true" />
@@ -274,7 +280,7 @@ function startDrag(e: PointerEvent) {
   position: relative;
 }
 
-/* Seven in a row, so no piece has the shape of the one above it */
+/* Seven in a row. The second row starts one shape further on, so no piece has the shape of the one above it. */
 .tgrp {
   --place: 32PX;
   display: none;

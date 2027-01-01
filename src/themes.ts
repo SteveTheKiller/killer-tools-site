@@ -1,21 +1,24 @@
 import type { GlobalThemeOverrides } from 'naive-ui';
+import { bruised, BRUISED_ACCENT, BRUISED_TEXT, bruisedColumn, bruisedLook, toRgb } from './bruised';
 import { exposure, EXPOSURE_ACCENT, EXPOSURE_IS_OUT, EXPOSURE_ON_FILL, EXPOSURE_QUIET, EXPOSURE_TEXT } from './exposure';
 
 // ── KillerTools Grunge theme engine: six family themes + per-theme accents,
 // ported from the apps/landing pages. What a first visit gets is in first-look.ts.
-// Neutral themes (Dark, Light, Black) support eight accent colors; the
-// colored themes (Blood, Greed, Cyanotic) have fixed palettes.
+// Neutral themes (Dark, Light, Black) support eight accent colors; Bruised has
+// eight colors for the whole page, and the grunge themes have fixed palettes.
 
-export type KtThemeKey = 'dark' | 'light' | 'black' | 'blood' | 'greed' | 'cyanotic'
+export type KtThemeKey = 'dark' | 'light' | 'black' | 'bruised'
   | 'ectoplasm' | 'decay' | 'malaise' | 'sepulchre' | 'delirium' | 'mourning' | 'trashpolka' | 'exposure';
 export type KtAccentKey = 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'magenta';
-export type KtAccentFamily = 'dark' | 'light' | 'black' | 'trashpolka' | 'exposure';
+export type KtAccentFamily = 'dark' | 'light' | 'black' | 'trashpolka' | 'exposure' | 'bruised';
+// Bruised has its colors in a table of its own (bruised.ts), like the themes without a choice
+type KtInkFamily = Exclude<KtAccentFamily, 'bruised'>;
 
 export const NEUTRAL_THEMES: KtThemeKey[] = ['dark', 'light', 'black'];
 
-// Themes with an accent picker: the neutral three plus Trash Polka and Exposure, which keep
-// their own accent choices (KillerUI stores them per family, Red and Orange by default)
-export const ACCENT_THEMES: KtThemeKey[] = [...NEUTRAL_THEMES, 'trashpolka', 'exposure'];
+// Themes with an accent picker: the neutral three plus Trash Polka, Exposure and Bruised, which keep
+// their own accent choices (KillerUI stores them per family)
+export const ACCENT_THEMES: KtThemeKey[] = [...NEUTRAL_THEMES, 'trashpolka', 'exposure', 'bruised'];
 
 export function accentFamilyOf(theme: KtThemeKey): KtAccentFamily | null {
   return ACCENT_THEMES.includes(theme) ? theme as KtAccentFamily : null;
@@ -35,6 +38,7 @@ export const ktAccents: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
   light: { red: '#FF6F61', orange: '#FF9F33', yellow: '#FFE81A', green: '#6BE45C', teal: '#38DCCB', blue: '#5CC4FF', purple: '#BB80FF', magenta: '#FF7AD0' },
   black: { red: '#FF2929', orange: '#FF910A', yellow: '#FFEB00', green: '#00FF66', teal: '#0AFFE7', blue: '#298DFF', purple: '#BD37FF', magenta: '#FF2BBD' },
   exposure: fromExposure(look => look.bright),
+  bruised: bruisedColumn('swatch'),
 };
 
 /** The color of an accent in the menu. Exposure shows the dark one that fills things, and keeps the bright one for what is small. */
@@ -49,11 +53,12 @@ export const THEME_DEFAULT_ACCENT: Partial<Record<KtThemeKey, KtAccentKey>> = {
   black: 'teal',
   trashpolka: 'red',
   exposure: EXPOSURE_ACCENT,
+  bruised: BRUISED_ACCENT,
 };
 
 // The muted accent per family and accent, one flat color each, for tab stripes and
 // the filled part of sliders. Selected rows have their own table, ACCENT_SELECTION.
-const ktAccentSel: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
+const ktAccentSel: Record<KtInkFamily, Record<KtAccentKey, string>> = {
   trashpolka: { red: '#4A1218', orange: '#55300E', yellow: '#EED500', green: '#303A1D', teal: '#153A39', blue: '#1D2D4A', purple: '#352346', magenta: '#502636' },
   dark: { red: '#5E1C1C', orange: '#5E3B16', yellow: '#2A2908', green: '#1C5E38', teal: '#1C5E5C', blue: '#1C3B5E', purple: '#411C5E', magenta: '#2A0D24' },
   black: { red: '#380000', orange: '#4E2900', yellow: '#2E2B00', green: '#003314', teal: '#003832', blue: '#0A2C50', purple: '#250038', magenta: '#2E0022' },
@@ -65,7 +70,7 @@ const ktAccentSel: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
 const LIGHT_THIN = '#24231C';
 
 // The lightest paper that small text in the accent lies on: a card with an output box in it, and the page
-const TEXT_GROUNDS: Record<Exclude<KtAccentFamily, 'light' | 'exposure'>, [card: string, page: string]> = {
+const TEXT_GROUNDS: Record<Exclude<KtInkFamily, 'light' | 'exposure'>, [card: string, page: string]> = {
   dark: ['#262626', '#333333'],
   black: ['#383838', '#202020'],
   trashpolka: ['#2a2a2a', '#333333'],
@@ -110,8 +115,8 @@ function readableOn(ground: string, accent: string): string | undefined {
 
 export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): AccentTriple | null {
   const fam = accentFamilyOf(theme);
-  if (!fam) {
-    return null; // fixed-palette theme
+  if (!fam || fam === 'bruised') {
+    return null; // the stylesheet has the colors
   }
   const name: KtAccentKey = (accent && ktAccents[fam][accent]) ? accent as KtAccentKey : THEME_DEFAULT_ACCENT[theme]!;
   const base = ktAccents[fam][name];
@@ -192,11 +197,9 @@ const ACCENT_SELECTION: Record<KtAccentFamily, Record<KtAccentKey, SelectionLook
     magenta: ['#e4588e', '#cd4f80', '#111111'],
   },
   exposure: fromExposure(look => [look.top, look.bottom, EXPOSURE_ON_FILL]),
+  bruised: Object.fromEntries(Object.entries(bruised).map(([accent, { warm, bottom, cards }]) => [accent, [warm, bottom, cards]])) as Record<KtAccentKey, SelectionLook>,
 };
 const THEME_SELECTION: Record<Exclude<KtThemeKey, KtAccentFamily>, SelectionLook> = {
-  blood: ['#f8c99e', '#d0a884', '#2c1012'],
-  greed: ['#e0d49a', '#bcb281', '#002e1c'],
-  cyanotic: ['#e0d49a', '#bcb281', '#00263a'],
   ectoplasm: ['#fff58a', '#ceb600', '#1e1f22'],
   decay: ['#6c6f60', '#5a5e4b', '#f2f4f3'],
   malaise: ['#ffb199', '#d6957f', '#17171b'],
@@ -340,7 +343,7 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
     },
 
     // Checks and radios follow the theme accent (the apps' RadioAccent), not
-    // primaryColor: Blood, Greed and Cyanotic keep the install-button green
+    // primaryColor: Bruised in red, green and blue keeps the install-button green
     // or gold as primary, which would otherwise color every check box
     // Naive UI's red for code is a little too dark
     Code: { 'hue-5': '#ef8a92' },
@@ -398,8 +401,8 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
       itemHeight: '32px',
       color: 'transparent',
       ...SELECTED_ITEM,
-      /* Text accent, NOT the button color: colored themes (Blood/Greed/
-         Cyanotic) use warm cream lettering while their buttons stay green/gold */
+      /* Text accent, NOT the button color: Bruised uses warm cream
+         lettering while some of its controls are green or gold */
       itemTextColorChildActive: p.textAccent ?? p.text ?? p.accentSmall,
       itemIconColorChildActive: p.textAccent ?? p.text ?? p.accentHex,
       itemColorHover: 'rgba(255, 255, 255, 0.07)',
@@ -542,15 +545,11 @@ function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
 
 // Surface palettes for the dark-family themes (accent fields injected per call)
 type Surfaces = Omit<DarkPalette, 'accent' | 'accentHex' | 'accentHover' | 'accentPressed' | 'accentSmall'>;
-const SURFACES: Record<Exclude<KtThemeKey, 'light' | 'exposure'>, Surfaces> = {
+const SURFACES: Record<Exclude<KtThemeKey, 'light' | 'exposure' | 'bruised'>, Surfaces> = {
   black: { bg: '#161616', chrome: '#000000', chromeBorder: '#1f1f1f', panel: '#000000', panelBorder: '#2a2a2a', input: '#000000', popup: '#202020', tableTd: '#161616', tableTh: '#161616', notif: '#202020' },
   dark: { bg: '#333333', chrome: '#1c1c1c', chromeBorder: '#3f3f3f', panel: '#3a3a3a', panelBorder: '#3f3f3f', input: '#2b2b2b', popup: '#141414', tableTd: '#2f2f2f', tableTh: '#262626', notif: '#141414' },
-  // In these three a text field has the color of the bars, like KillerUI's TextFieldBrush
-  blood: { bg: '#4c2328', chrome: '#240c0d', chromeBorder: '#401d1d', panel: '#2c1012', panelBorder: '#401d1d', input: '#240c0d', popup: '#160607', tableTd: '#2c1012', tableTh: '#401d1d', notif: '#160607', text: '#fffde8', text2: '#b09e9c', textAccent: '#f8c99e' },
-  greed: { bg: '#00462d', chrome: '#002115', chromeBorder: '#0f4a30', panel: '#002e1c', panelBorder: '#0f4a30', input: '#002115', popup: '#00140c', tableTd: '#002e1c', tableTh: '#0f4a30', notif: '#00140c', text: '#fffde8', text2: '#a6a99a', textAccent: '#e0d49a' },
-  cyanotic: { bg: '#003a5a', chrome: '#001a28', chromeBorder: '#183450', panel: '#00263a', panelBorder: '#183450', input: '#001a28', popup: '#000f1a', tableTd: '#00263a', tableTh: '#183450', notif: '#000f1a', text: '#fffde8', text2: '#9ba3ac', textAccent: '#e0d49a' },
   // The six grunge themes, ported from the landing pages (kp.css/kd.css). Unlike
-  // blood/greed/cyanotic these carry a REAL accent of their own, so textAccent is
+  // Bruised these carry a REAL accent of their own, so textAccent is
   // that accent rather than a warm cream.
   ectoplasm: { bg: '#293c3f', chrome: '#314548', chromeBorder: '#096366', panel: '#293c3f', panelBorder: '#096366', input: '#223335', popup: '#1c292b', tableTd: '#293c3f', tableTh: '#096366', notif: '#1c292b', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#ead900' },
   decay: { bg: '#403f3b', chrome: '#514e48', chromeBorder: '#5c554c', panel: '#403f3b', panelBorder: '#5c554c', input: '#35342f', popup: '#2b2d32', tableTd: '#403f3b', tableTh: '#5c554c', notif: '#2b2d32', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#d1c8aa' },
@@ -563,6 +562,11 @@ const SURFACES: Record<Exclude<KtThemeKey, 'light' | 'exposure'>, Surfaces> = {
 };
 
 function surfacesOf(theme: Exclude<KtThemeKey, 'light'>, accent?: KtAccentKey | ''): Surfaces {
+  if (theme === 'bruised') {
+    // A text field has the color of the bars, like KillerUI's TextFieldBrush
+    const { page, bars, edge, cards, menu, quiet, warm } = bruisedLook(accent);
+    return { bg: page, chrome: bars, chromeBorder: edge, panel: cards, panelBorder: edge, input: bars, popup: menu, tableTd: cards, tableTh: edge, notif: menu, text: BRUISED_TEXT, text2: quiet, textAccent: warm };
+  }
   if (theme !== 'exposure') {
     return SURFACES[theme];
   }
@@ -570,13 +574,8 @@ function surfacesOf(theme: Exclude<KtThemeKey, 'light'>, accent?: KtAccentKey | 
   return { bg: page, chrome: bars, chromeBorder: edge, panel: surface, panelBorder: edge, input: field, popup: menu, tableTd: page, tableTh: surface, notif: menu, inputHover: lineHover, text: EXPOSURE_TEXT, text2: EXPOSURE_QUIET };
 }
 
-// Fixed button/control colors for the colored themes (landing --btn):
-// Blood/Cyanotic solid controls are green, Greed's are gold. Text accents for
-// these themes are the WHITE landing --accent, set in the CSS var table.
+// Fixed button/control colors for the themes whose accents are in the CSS var table
 const FIXED_ACCENTS: Partial<Record<KtThemeKey, AccentTriple>> = {
-  blood: { base: '#1ea54c', hover: '#2EBD5E', pressed: '#178A3F', sel: 'rgba(255, 255, 255, 0.27)', rgb: [30, 165, 76] },
-  greed: { base: '#e6b800', hover: '#F2CA1F', pressed: '#C19B00', sel: 'rgba(255, 255, 255, 0.27)', rgb: [230, 184, 0] },
-  cyanotic: { base: '#1ea54c', hover: '#2EBD5E', pressed: '#178A3F', sel: 'rgba(255, 255, 255, 0.27)', rgb: [30, 165, 76] },
   // Grunge themes: base = the theme's own accent; sel = the landing tab-edge.
   // Primary/hover/pressed trios match KillerUI Themes/*.xaml (audited 2026-11-23).
   // Malaise: peach primary, mint tab edge in App.vue.
@@ -588,8 +587,15 @@ const FIXED_ACCENTS: Partial<Record<KtThemeKey, AccentTriple>> = {
   mourning: { base: '#ffa9bd', hover: '#ff86a2', pressed: '#e85e80', sel: 'rgba(255, 169, 189, 0.42)', rgb: [255, 169, 189] },
 };
 
+// Bruised's controls: green in red and blue, gold in green, as they were when those were themes of their own. In the
+// other colors they have the warm color of the letters, like everything in KillerUI.
+function bruisedControls(accent?: KtAccentKey | ''): AccentTriple {
+  const { control, controlHover, controlPressed } = bruisedLook(accent);
+  return { base: control, hover: controlHover, pressed: controlPressed, sel: 'rgba(255, 255, 255, 0.27)', rgb: toRgb(control) };
+}
+
 export function buildOverridesFor(theme: KtThemeKey, accent?: KtAccentKey | ''): GlobalThemeOverrides {
-  const t = accentTriple(theme, accent) ?? FIXED_ACCENTS[theme]!;
+  const t = accentTriple(theme, accent) ?? (theme === 'bruised' ? bruisedControls(accent) : FIXED_ACCENTS[theme]!);
   if (theme === 'light') {
     return buildLightOverrides(t);
   }
@@ -613,9 +619,7 @@ export const ktThemes: KtThemeDef[] = [
   { key: 'dark', label: 'Dark', isDark: true, swatchBg: '#2b2b2b', swatchAccent: '#50AEE8' },
   { key: 'light', label: 'Light', isDark: false, swatchBg: '#e8e8e8', swatchAccent: '#5CC4FF' },
   { key: 'black', label: 'Black', isDark: true, swatchBg: '#000000', swatchAccent: '#0AFFE7' },
-  { key: 'blood', label: 'Blood', isDark: true, swatchBg: '#73000e', swatchAccent: '#f8c99e' },
-  { key: 'greed', label: 'Greed', isDark: true, swatchBg: '#004d32', swatchAccent: '#e0d49a' },
-  { key: 'cyanotic', label: 'Cyanotic', isDark: true, swatchBg: '#003450', swatchAccent: '#e0d49a' },
+  { key: 'bruised', label: 'Bruised', isDark: true, swatchBg: bruised.red.piece, swatchAccent: bruised.red.warm },
   { key: 'ectoplasm', label: 'Ectoplasm', isDark: true, swatchBg: '#5e1764', swatchAccent: '#ead900' },
   { key: 'decay', label: 'Decay', isDark: true, swatchBg: '#403f3b', swatchAccent: '#d1c8aa' },
   { key: 'malaise', label: 'Malaise', isDark: true, swatchBg: '#563343', swatchAccent: '#ffb199' },

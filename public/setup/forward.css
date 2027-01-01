@@ -1,4 +1,4 @@
-/* The pages below /setup that lead to a download, in the look of the site. The colors are those of src/App.vue
+/* The pages below /setup that lead to a download, in the look of the site. The colors are those of src/App.vue and src/bruised.ts
    (SetupDownload.test.ts compares them), and forward.js puts the saved theme and accent on <html>. */
 @font-face { font-family: 'KtKiller'; src: url('/brand/KillerSans-Regular.ttf') format('truetype'); font-display: swap; size-adjust: 110%; }
 @font-face { font-family: 'KtAccent'; src: url('/brand/Lacquer-Regular.ttf') format('truetype'); font-display: swap; }
@@ -8,9 +8,14 @@
 html[data-kt-theme='black'] { --bg: #161616; --accent: #0AFFE7; --accent-rgb: 10, 255, 231; --rail-text: #888888; --grain: url('/grain-a17-highlights.png'); }
 html[data-kt-theme='dark'] { --bg: #333333; --accent: #50AEE8; --accent-rgb: 80, 174, 232; --rail-text: #9a9a9a; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='light'] { --bg: #e0e0e0; --accent: #24231C; --accent-rgb: 36, 35, 28; --rail-text: #2b2b2b; --grain: url('/grain-a14.png'); --ink: #5CC4FF; --text: rgba(0, 0, 0, .8); --button: rgba(36, 35, 28, .08); --button-hover: rgba(36, 35, 28, .16); }
-html[data-kt-theme='blood'] { --bg: #4c2328; --accent: #f8c99e; --accent-rgb: 248, 201, 158; --rail-text: #b09e9c; --grain: url('/grain-a17.png'); }
-html[data-kt-theme='greed'] { --bg: #00462d; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #a6a99a; --grain: url('/grain-a17.png'); }
-html[data-kt-theme='cyanotic'] { --bg: #003a5a; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #9ba3ac; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='bruised'] { --bg: #4c2328; --accent: #f8c99e; --accent-rgb: 248, 201, 158; --rail-text: #b09e9c; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='bruised'][data-kt-accent='orange'] { --bg: #642500; --accent: #f8c99e; --accent-rgb: 248, 201, 158; --rail-text: #b6a7a1; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='bruised'][data-kt-accent='yellow'] { --bg: #483a00; --accent: #f0dc78; --accent-rgb: 240, 220, 120; --rail-text: #a8a598; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='bruised'][data-kt-accent='green'] { --bg: #00462d; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #a6a99a; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='bruised'][data-kt-accent='teal'] { --bg: #004143; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #98a8a9; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='bruised'][data-kt-accent='blue'] { --bg: #003a5a; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #9ba3ac; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='bruised'][data-kt-accent='purple'] { --bg: #452566; --accent: #e0d49a; --accent-rgb: 224, 212, 154; --rail-text: #a7a2ae; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='bruised'][data-kt-accent='magenta'] { --bg: #5e1844; --accent: #f8c99e; --accent-rgb: 248, 201, 158; --rail-text: #b4a6ad; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='ectoplasm'] { --bg: #293c3f; --accent: #ead900; --accent-rgb: 234, 217, 0; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='decay'] { --bg: #403f3b; --accent: #d1c8aa; --accent-rgb: 209, 200, 170; --rail-text: #b5ad9e; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='malaise'] { --bg: #303638; --accent: #ffb199; --accent-rgb: 255, 177, 153; --rail-text: #b6ad9e; --grain: url('/grain-a17.png'); }

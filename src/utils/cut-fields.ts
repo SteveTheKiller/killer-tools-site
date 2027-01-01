@@ -1,4 +1,5 @@
 import type { KtAccentKey, KtThemeKey } from '@/themes';
+import { bruisedLook } from '@/bruised';
 import { exposure, EXPOSURE_ACCENT } from '@/exposure';
 
 // Text boxes and dropdown fields cut from paper (Controls/CutFace.cs in KillerUI). A field has no layers of its own to draw
@@ -13,14 +14,11 @@ const CUTS = [
 ];
 
 /** The fill, and the line at rest and under the pointer: the kit's TextFieldBrush, InputBorderBrush and InputHoverBrush. */
-const FIELDS: Record<Exclude<KtThemeKey, 'exposure'>, [fill: string, line: string, hover: string]> = {
+const FIELDS: Record<Exclude<KtThemeKey, 'exposure' | 'bruised'>, [fill: string, line: string, hover: string]> = {
   black: ['#0e0e0e', '#282828', '#aaaaaa'],
   dark: ['#101010', '#2e2e2e', '#707070'],
   light: ['#f2f2f2', '#8a8a8a', '#5e5e5e'],
   trashpolka: ['#000000', '#2e2e2e', '#707070'],
-  blood: ['', '#633030', '#a8434f'],
-  greed: ['', '#0f4a30', '#2a7a52'],
-  cyanotic: ['', '#183450', '#2f6f9c'],
   ectoplasm: ['', '#096366', '#ead900'],
   decay: ['', '#5c554c', '#c2b280'],
   malaise: ['', '#394742', '#c2b280'],
@@ -47,8 +45,8 @@ function picture([ax, ay, bx, by, cx, cy, dx, dy]: number[], color: string, widt
  * An empty check box has the same fill and the same line, from --kt-input and --kt-field-line.
  */
 export function fieldVars(theme: KtThemeKey, focus: string, own?: string | null, accent?: KtAccentKey | ''): Record<string, string> {
-  const film = exposure[accent || EXPOSURE_ACCENT];
-  const [fill, line, hover] = theme === 'exposure' ? ['', film.line, film.lineHover] : FIELDS[theme];
+  const whole = theme === 'bruised' ? bruisedLook(accent) : exposure[accent || EXPOSURE_ACCENT];
+  const [fill, line, hover] = theme === 'exposure' || theme === 'bruised' ? ['', whole.line, whole.lineHover] : FIELDS[theme];
   const vars: Record<string, string> = { '--kt-input': fill || own || '#101010', '--kt-field-line': line };
   const width = theme === 'light' ? 3 : 2;
   CUTS.forEach((cut, i) => {

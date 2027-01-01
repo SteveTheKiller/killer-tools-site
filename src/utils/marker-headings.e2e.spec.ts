@@ -116,7 +116,7 @@ test('a stroke follows the theme, and the front page has its two in every theme'
   const stroke = () => title.evaluate(element => element.style.getPropertyValue('--marker-stroke'));
   await expect(newest).toHaveAttribute('data-marker', '');
   const light = await stroke();
-  await page.evaluate(() => document.documentElement.setAttribute('data-kt-theme', 'blood'));
+  await page.evaluate(() => document.documentElement.setAttribute('data-kt-theme', 'bruised'));
   await expect.poll(stroke).not.toBe(light);
   await expect(newest).toHaveAttribute('data-marker', '');
   await expect(page.locator('.home-all-tools')).toHaveAttribute('data-marker', '');

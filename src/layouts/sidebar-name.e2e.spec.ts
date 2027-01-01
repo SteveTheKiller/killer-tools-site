@@ -46,8 +46,9 @@ test('the logo has the colors of the theme from the first moment, and changes th
   });
   await page.goto('/about');
   await page.locator('.sider-logo .wm').waitFor();
-  await page.locator('.sm-theme-trigger').click();
-  await page.getByRole('button', { name: 'Blood', exact: true }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-kt-theme', 'blood');
+  await expect(page.locator('html')).toHaveAttribute('data-kt-theme', 'bruised');
+  await page.locator('.acc-trigger').click();
+  await page.locator('.acc-popup .acc').first().click();
+  await expect(page.locator('html')).toHaveAttribute('data-kt-accent', 'red');
   await expect.poll(() => page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['rgb(27, 147, 74)', 'rgb(232, 72, 90)']);
 });

@@ -97,8 +97,8 @@ test('the ink is still there after ten changes of the theme', async ({ page }) =
   await open(page, 'trashpolka', 'purple');
   for (let i = 0; i < 10; i++) {
     await page.locator('.sm-theme-trigger').click();
-    await page.getByRole('button', { name: i % 2 ? 'Trash Polka' : 'Blood', exact: true }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-kt-theme', i % 2 ? 'trashpolka' : 'blood');
+    await page.getByRole('button', { name: i % 2 ? 'Trash Polka' : 'Bruised', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-kt-theme', i % 2 ? 'trashpolka' : 'bruised');
   }
   await expect(page.locator('.n-layout.content')).toHaveCSS('background-image', /tp-page-purple\.avif/);
   await page.waitForTimeout(600);

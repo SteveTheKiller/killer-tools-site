@@ -5,9 +5,6 @@ const THEMES: [theme: string, page: string, bars: string][] = [
   ['black', 'rgb(22, 22, 22)', 'rgb(0, 0, 0)'],
   ['dark', 'rgb(51, 51, 51)', 'rgb(28, 28, 28)'],
   ['light', 'rgb(224, 224, 224)', 'rgb(204, 204, 204)'],
-  ['blood', 'rgb(76, 35, 40)', 'rgb(36, 12, 13)'],
-  ['greed', 'rgb(0, 70, 45)', 'rgb(0, 33, 21)'],
-  ['cyanotic', 'rgb(0, 58, 90)', 'rgb(0, 26, 40)'],
   ['ectoplasm', 'rgb(41, 60, 63)', 'linear-gradient(90deg, rgb(94, 23, 100) 0%, rgb(37, 35, 43) 100%)'],
   ['decay', 'rgb(64, 63, 59)', 'linear-gradient(90deg, rgb(59, 63, 70) 0%, rgb(80, 86, 75) 100%)'],
   ['malaise', 'rgb(48, 54, 56)', 'linear-gradient(90deg, rgb(86, 51, 67) 0%, rgb(54, 91, 88) 100%)'],
@@ -25,6 +22,49 @@ for (const [theme, pane, bars] of THEMES) {
     await expect(page.locator('.n-layout.content')).toHaveCSS('background-color', pane);
     await expect(page.locator('.n-layout.content')).toHaveCSS('background-image', /url\(/);
     await expect(page.locator('#kt-sider')).toHaveCSS(bars.startsWith('linear') ? 'background-image' : 'background-color', bars.startsWith('linear') ? new RegExp(bars.replace(/[()]/g, '\\$&')) : bars);
+  });
+}
+
+// Blood, Greed and Cyanotic were themes of their own, and who has one of them saved keeps its color
+for (const [saved, color, pane, bars, shade = ''] of [
+  ['blood', 'red', 'rgb(76, 35, 40)', 'rgb(36, 12, 13)'],
+  ['greed', 'green', 'rgb(0, 70, 45)', 'rgb(0, 33, 21)'],
+  ['cyanotic', 'blue', 'rgb(0, 58, 90)', 'rgb(0, 26, 40)'],
+  ['bruised', 'orange', 'rgb(100, 37, 0)', 'rgb(49, 14, 0)', 'orange'],
+  ['bruised', 'yellow', 'rgb(72, 58, 0)', 'rgb(33, 26, 0)', 'yellow'],
+  ['bruised', 'teal', 'rgb(0, 65, 67)', 'rgb(0, 30, 31)', 'teal'],
+  ['bruised', 'purple', 'rgb(69, 37, 102)', 'rgb(32, 15, 49)', 'purple'],
+  ['bruised', 'magenta', 'rgb(94, 24, 68)', 'rgb(45, 9, 31)', 'magenta'],
+]) {
+  test(`${saved} is Bruised in ${color} on the site and on the download page, and never another color first`, async ({ page }) => {
+    // The download page stays when its file has no content
+    await page.route('https://github.com/**', route => route.fulfill({ status: 204 }));
+    await page.addInitScript(([saved, shade]) => {
+      localStorage.setItem('kt-theme', saved);
+      localStorage.setItem('kt-accent', 'orange');
+      localStorage.setItem('kt-av', '#E8962C|#ba7823|232, 150, 44|#5E3B16');
+      if (shade) {
+        localStorage.setItem('kt-br-accent', shade);
+      }
+      const seen = new Set<string>();
+      Object.assign(window, { seen });
+      const look = () => {
+        if (document.body) {
+          seen.add(getComputedStyle(document.documentElement).backgroundColor);
+        }
+        requestAnimationFrame(look);
+      };
+      look();
+    }, [saved, shade]);
+    await page.goto('/speed-test');
+    await expect(page.locator('.n-layout.content')).toHaveCSS('background-color', pane);
+    await expect(page.locator('#kt-sider')).toHaveCSS('background-color', bars);
+    expect(await page.evaluate(() => [...(window as unknown as { seen: Set<string> }).seen])).toEqual([pane]);
+
+    await page.goto('/setup/download/#deb');
+    await expect(page.locator('#started')).not.toBeEmpty();
+    await expect(page.locator('html')).toHaveAttribute('data-kt-accent', color);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg'))).toBe(`#${pane.match(/\d+/g)!.map(part => Number(part).toString(16).padStart(2, '0')).join('')}`);
   });
 }
 

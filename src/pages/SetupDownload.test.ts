@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { bruisedRules } from '@/bruised';
 import { FIRST_LOOK } from '@/first-look';
 import { accentTriple } from '@/themes';
 
@@ -106,13 +107,28 @@ describe('setup download page', () => {
     expect(root.style.getPropertyValue('--accent')).toBe('#112233');
   });
 
+  it.each([
+    ['blood', undefined, 'red'],
+    ['greed', undefined, 'green'],
+    ['cyanotic', undefined, 'blue'],
+    ['greed', 'purple', 'green'],
+    ['bruised', 'purple', 'purple'],
+    ['bruised', undefined, 'red'],
+  ])('shows %s with the color %s saved as Bruised in %s', (theme, color, shown) => {
+    // kt-av is what Dark left behind
+    open('#deb', { saved: { 'kt-theme': theme, 'kt-av': '#E8962C|#ba7823|232, 150, 44|#5E3B16', ...(color && { 'kt-br-accent': color }) } });
+    expect(root.dataset).toMatchObject({ ktTheme: 'bruised', ktAccent: shown });
+    expect(root.style.getPropertyValue('--accent')).toBe('');
+  });
+
   it('has the colors of the site', () => {
-    const site = readFileSync('src/App.vue', 'utf8');
+    const site = `${readFileSync('src/App.vue', 'utf8')}\n${bruisedRules()}`;
     const value = (css: string, name: string) => css.match(new RegExp(`${name}: ([^;]+);`))?.[1];
-    const themes = [...site.matchAll(/^html\[data-kt-theme='(\w+)'\]\s*(\{ --kt-bg: .*\})$/gm)];
-    expect(themes).toHaveLength(13);
+    const themes = [...site.matchAll(/^html\[data-kt-theme='(\w+(?:'\]\[data-kt-accent='\w+)?)'\]\s*(\{ --kt-bg: .*\})$/gm)];
+    // Ten themes, and Bruised in eight colors
+    expect(themes).toHaveLength(18);
     for (const [, theme, colors] of themes) {
-      const own = style.match(new RegExp(`^html\\[data-kt-theme='${theme}'\\] (\\{ --bg: .*\\})$`, 'm'))![1];
+      const own = style.split('\n').find(line => line.startsWith(`html[data-kt-theme='${theme}'] { --bg: `))!;
       for (const [name, theirs] of [['--bg', '--kt-bg'], ['--accent', '--kt-accent'], ['--accent-rgb', '--kt-accent-rgb'], ['--rail-text', '--kt-rail-text'], ['--grain', '--kt-grain-img']]) {
         expect(value(own, name), `${theme} ${name}`).toBe(value(colors, theirs));
       }
