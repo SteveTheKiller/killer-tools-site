@@ -9,8 +9,12 @@ import NavbarButtons from '@/components/NavbarButtons.vue';
 import ThemeDots from '@/components/ThemeDots.vue';
 import { useStyleStore } from '@/stores/style.store';
 import { useToolStore } from '@/tools/tools.store';
+import { isMobileDevice } from '@/utils/mobileDevice';
 import { picture } from '@/utils/px';
 import MenuLayout from '../components/MenuLayout.vue';
+
+// It runs on Windows and Linux only
+const showSetup = !isMobileDevice();
 
 const themeVars = useThemeVars();
 const styleStore = useStyleStore();
@@ -60,7 +64,7 @@ const tools = computed<ToolCategory[]>(() => [
          fixed shell - present on every page, sidebar-toned, with the content pane
          recessed and scrolling beneath it, exactly like the app windows. -->
     <template #titlebar>
-      <div class="tb-row" :class="{ 'sider-collapsed': styleStore.isMenuCollapsed || styleStore.isSmallScreen }" flex items-center gap-2>
+      <div class="tb-row" :class="{ 'sider-collapsed': styleStore.isMenuCollapsed || styleStore.isSmallScreen, 'without-setup': !showSetup }" flex items-center gap-2>
         <c-button
           class="keep-circle menu-button"
           circle
@@ -82,7 +86,7 @@ const tools = computed<ToolCategory[]>(() => [
           <command-palette />
         </div>
 
-        <c-tooltip class="tb-tip" :tooltip="t('tools.setup.description')" position="bottom">
+        <c-tooltip v-if="showSetup" class="tb-tip" :tooltip="t('tools.setup.description')" position="bottom">
           <RouterLink to="/setup" class="tb-app tb-setup" aria-label="KillerSetup">
             <img class="tb-app-mark" v-bind="picture('/brand/killersetup.png?v=71e9955f', 28)" alt="">
             <img class="tb-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 126)" alt="">
@@ -322,26 +326,34 @@ html:not(.dark) .tb-setup-wm.on-light {
 }
 
 /* Under 412px the wordmark no longer fits beside the buttons at a size that
-   reads, so the icon comes back in its place. */
-@media (max-width: 411px) {
-  .tb-row.sider-collapsed > .tb-brand {
+   reads, so the icon comes back in its place. Without KillerSetup's icon there
+   is room for it down to 360px. */
+.brand-as-icon() {
+  > .tb-brand {
     flex: 0 0 auto;
   }
 
-  .tb-row.sider-collapsed .tb-brand-wm {
+  .tb-brand-wm {
     display: none;
   }
 
-  .tb-row.sider-collapsed .tb-brand-icon {
+  .tb-brand-icon {
     display: block;
     width: 24px;
     height: 24px;
   }
 }
 
-/* The smallest phones have no room for it. The way home is the logo in the menu. */
+@media (max-width: 411px) {
+  .tb-row.sider-collapsed:not(.without-setup) { .brand-as-icon(); }
+}
+@media (max-width: 359px) {
+  .tb-row.sider-collapsed.without-setup { .brand-as-icon(); }
+}
+
+/* The narrowest windows have no room for it beside KillerSetup. The way home is the logo in the menu. */
 @media (max-width: 345px) {
-  .tb-row.sider-collapsed > .tb-brand {
+  .tb-row.sider-collapsed:not(.without-setup) > .tb-brand {
     display: none;
   }
 }
