@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
+import QRCode from 'qrcode';
 
 test('reads a QR image locally without sending its pixels or opening its link', async ({ page }, testInfo) => {
   const contentRequests: string[] = [];
@@ -88,6 +89,22 @@ test('a blocked link says why, and also shows without a reason', async ({ page }
   await expect(results.nth(1).locator('.qr-warnings')).toHaveText('This isn\'t a valid web address.');
   await expect(results.nth(2).locator('.qr-warnings')).toHaveCount(0);
   await expect(page.getByTestId('qr-open')).toHaveCount(0);
+});
+
+test('the reader itself says why a link is blocked, and shows a sign-in code to copy', async ({ page }) => {
+  await page.goto('/qrcode-reader');
+  for (const { text, reason } of [
+    { text: 'file:///C:/Windows/notepad.exe', reason: 'Only web links can be opened.' },
+    { text: 'http://', reason: 'This isn\'t a valid web address.' },
+    { text: 'otpauth://totp/Example:me%40example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example', reason: '' },
+  ]) {
+    await page.locator('input[type="file"]').setInputFiles({ name: 'code.png', mimeType: 'image/png', buffer: await QRCode.toBuffer(text, { width: 480 }) });
+    await expect(page.getByTestId('qr-payload')).toHaveText(text, { timeout: 60000 });
+    await expect(page.getByText('Opening blocked', { exact: true })).toHaveCount(reason ? 1 : 0);
+    await expect(page.locator('.qr-warnings')).toHaveText(reason ? [reason] : []);
+    await expect(page.getByTestId('qr-open')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Copy', exact: true })).toBeVisible();
+  }
 });
 
 test('renders the reader in Black, Light and a narrow viewport', async ({ page }, testInfo) => {
