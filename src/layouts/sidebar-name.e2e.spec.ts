@@ -37,7 +37,7 @@ test('the logo has the colors of the theme from the first moment, and changes th
     const look = () => {
       const paint = document.querySelector('.sider-logo .wm [fill*="--kt-ink-red"], .sider-logo .wm [style*="--kt-ink-red"]');
       const color = paint && getComputedStyle(paint).fill;
-      if (color && seen.at(-1) !== color) {
+      if (color && seen[seen.length - 1] !== color) {
         seen.push(color);
       }
       requestAnimationFrame(look);
