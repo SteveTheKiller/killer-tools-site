@@ -55,6 +55,15 @@ describe('setup film', () => {
     expect((await openInView()).find('video').attributes()).toHaveProperty('autoplay');
   });
 
+  // Browsers keep these files for hours, and an old still under a new film shows two different windows.
+  it('asks for the still and the films of the same version, in the size of the window', async () => {
+    const frame = await openInView();
+    const files = [frame.find('img'), ...frame.findAll('source')].map(file => file.attributes('src')!);
+    expect(files.map(file => file.split('?')[1])).toEqual(['v=3', 'v=3', 'v=3']);
+    expect(frame.find('img').attributes('width')).toBe('1720');
+    expect(frame.find('img').attributes('height')).toBe('1512');
+  });
+
   it('covers the still picture only once it plays', async () => {
     const film = (await openInView()).find('video');
     expect(film.classes()).toEqual([]);
