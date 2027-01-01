@@ -301,10 +301,10 @@ html[data-kt-theme] .kt-cut.kt-cut:is(:disabled, .disabled) {
   );
 }
 
-/* Trash Polka's worded buttons never have a solid face. The ink shows through a dark or a light veil inside a thin
-   outline of the same cut, the accent's for the main button and gray for the others, and they fill under the pointer.
+/* Trash Polka's gray buttons have no solid face, its main ones do. The ink shows through a light veil inside a thin gray
+   outline of the same cut, and they fill under the pointer.
    The outline is a ring: the piece's four corners, then the same four a pixel further in. */
-html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray).kt-cut.kt-cut::after {
+html[data-kt-theme='trashpolka'] .kt-cut-gray.kt-cut.kt-cut::after {
   --ring: 1.25PX;
   --x1: calc(2PX - var(--cut-1x) * var(--cut-size) * 0.5PX); --y1: calc(2PX - var(--cut-1y) * var(--cut-size) * 0.5PX);
   --x2: calc(100% - 2PX + var(--cut-2x) * var(--cut-size) * 0.5PX); --y2: calc(2PX - var(--cut-2y) * var(--cut-size) * 0.5PX);
@@ -320,16 +320,9 @@ html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray).kt-cut.kt-cut::
     calc(var(--x1) + var(--ring)) calc(var(--y1) + var(--ring)));
 }
 /* Over the veil, which would dull it. A raised one has its two edges there instead. */
-html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray).kt-cut.kt-cut::after { z-index: -1; background: var(--cut-edge); }
+html[data-kt-theme='trashpolka'] .kt-cut-gray.kt-cut.kt-cut::after { z-index: -1; background: var(--cut-edge); }
 @media (hover: hover) {
-  html[data-kt-theme='trashpolka'] :is(.kt-cut-main, .kt-cut-gray).kt-cut.kt-cut:not(:disabled, .disabled, :active):hover::after { background: var(--kt-edges-turned); }
-}
-html[data-kt-theme='trashpolka'] .kt-cut-main {
-  --cut-face: rgba(0, 0, 0, 0.55);
-  --cut-hover: var(--kt-selection);
-  --cut-pressed: linear-gradient(#00000038, #00000038), var(--kt-selection);
-  --cut-edge: var(--kt-accent);
-  --cut-ink: #fff;
+  html[data-kt-theme='trashpolka'] .kt-cut-gray.kt-cut.kt-cut:not(:disabled, .disabled, :active):hover::after { background: var(--kt-edges-turned); }
 }
 html[data-kt-theme='trashpolka'] .kt-cut-gray {
   --cut-face: rgba(255, 255, 255, 0.16);
@@ -338,10 +331,8 @@ html[data-kt-theme='trashpolka'] .kt-cut-gray {
   --cut-edge: #a6a6a6;
   --cut-ink: #fff;
 }
-html[data-kt-theme='trashpolka'] .kt-cut-main:not(:disabled, .disabled):active { --cut-ink: var(--kt-selection-text); }
 html[data-kt-theme='trashpolka'] .kt-cut-gray:not(:disabled, .disabled):active { --cut-ink: #111; }
 @media (hover: hover) {
-  html[data-kt-theme='trashpolka'] .kt-cut-main:not(:disabled, .disabled):hover { --cut-ink: var(--kt-selection-text); }
   html[data-kt-theme='trashpolka'] .kt-cut-gray:not(:disabled, .disabled):hover { --cut-ink: #111; }
 }
 

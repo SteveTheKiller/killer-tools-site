@@ -649,7 +649,7 @@ export const ktThemes: KtThemeDef[] = [
 export const ktThemeByKey = Object.fromEntries(ktThemes.map(t => [t.key, t])) as Record<KtThemeKey, KtThemeDef>;
 
 // The page's main buttons have the selection's gradient, as in the apps, and this is what lies over it under the pointer
-// and when it is pressed. Trash Polka's are see-through and get the gradient under the pointer.
+// and when it is pressed.
 export function mainButtonVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Record<string, string> {
   const [top, bottom, words] = selectionLook(theme, accent);
   const fills = [top, bottom];

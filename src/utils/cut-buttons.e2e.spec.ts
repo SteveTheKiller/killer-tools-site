@@ -51,6 +51,30 @@ test('only a button that can not be clicked has grain', async ({ page }) => {
   expect(on).toBeLessThan(1);
 });
 
+for (const accent of ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta']) {
+  test(`a main button of Trash Polka is solid in ${accent}, without an outline, and changes under the pointer`, async ({ page }) => {
+    await page.addInitScript((accent) => {
+      localStorage.setItem('kt-theme', 'trashpolka');
+      localStorage.setItem('kt-tp-accent', accent);
+    }, accent);
+    await page.goto('/password-generator');
+    const button = page.locator('.n-layout.content .kt-cut-main:not(:disabled)').first();
+    await button.waitFor();
+    const look = () => button.evaluate((element) => {
+      const row = Object.assign(document.body.appendChild(document.createElement('i')), { style: 'background: var(--kt-selection); color: var(--kt-selection-text)' });
+      const { backgroundImage: selection, color: words } = getComputedStyle(row);
+      row.remove();
+      return { face: getComputedStyle(element, '::before').backgroundImage, ink: getComputedStyle(element).color, ring: getComputedStyle(element, '::after').clipPath.includes('evenodd'), selection, words };
+    });
+    const rest = await look();
+    expect(rest).toMatchObject({ face: rest.selection, ink: rest.words, ring: false });
+    await button.hover();
+    await expect.poll(async () => (await look()).face).not.toBe(rest.face);
+    // The gray ones stay see-through inside their outline
+    expect(await page.locator('.n-layout.content .kt-cut-gray').first().evaluate(element => getComputedStyle(element, '::after').clipPath)).toContain('evenodd');
+  });
+}
+
 for (const theme of ['dark', 'light']) {
   for (let group = 0; group < GROUPS; group++) {
     test(`every button and field is one clean piece of paper in ${theme}, part ${group + 1} of ${GROUPS}`, async ({ page }) => {
