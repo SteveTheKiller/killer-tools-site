@@ -2,6 +2,24 @@ import { expect, test } from '@playwright/test';
 
 const PAGES = ['/password-generator', '/qrcode-generator', '/uuid-generator', '/ulid-generator', '/dev-calculator', '/base64-string-converter', '/json-to-yaml-converter', '/port-protocol-reference', '/signature-creator'];
 
+for (const path of ['/', '/password-generator']) {
+  test(`in Light a switch is a shade darker than the page and has no line around it, ${path}`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('kt-theme', 'light'));
+    await page.goto(path);
+    const look = () => page.locator('.kt-switch').first().evaluate((one) => {
+      const style = getComputedStyle(one);
+      const probe = document.body.appendChild(document.createElement('i'));
+      probe.style.color = 'var(--kt-bg)';
+      const gray = (color: string) => Number(color.match(/[\d.]+/)![0]);
+      return { line: style.backgroundImage.includes('image/svg'), darker: gray(getComputedStyle(probe).color) - gray(style.backgroundColor) };
+    });
+    expect(await look()).toEqual({ line: false, darker: 20 });
+    // The other themes keep their line
+    await page.evaluate(() => document.documentElement.setAttribute('data-kt-theme', 'dark'));
+    expect((await look()).line).toBe(true);
+  });
+}
+
 for (const lang of ['de', 'ru', 'th', 'ar']) {
   test(`no switch makes a tool page wider than a phone, and its piece covers the picked word, ${lang}`, async ({ page }) => {
     test.setTimeout(120_000);

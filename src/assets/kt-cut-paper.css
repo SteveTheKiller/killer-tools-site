@@ -596,6 +596,8 @@ html[data-kt-theme] .n-color-picker .n-color-picker-trigger :is(.n-color-picker-
   background: var(--field-line-1) 0 0 / 100% 100% no-repeat, var(--kt-grain-img, none) 0 0 / 256PX 256PX, var(--kt-term-bg);
   clip-path: var(--field-cut-1);
 }
+/* A field's line is too dark around it in Light. There it is a shade darker than the page, and its edge is only the cut, as on the cards. */
+html[data-kt-theme='light'] .kt-switch { background: var(--kt-grain-img, none) 0 0 / 256PX 256PX, var(--kt-chrome); }
 .kt-switch-words { display: flex; }
 html[data-kt-theme] .kt-switch .kt-switch-word {
   /* Where the row is too narrow, long words take a second line, and it stays one row */
