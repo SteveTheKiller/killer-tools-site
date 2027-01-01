@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { eightRules } from './eight-colors';
-import { accentSwatch, ktAccents, ktThemes, mainButtonVars, selectionVars } from './themes';
+import { eightRules, hasLightWindow } from './eight-colors';
+import { accentSwatch, ktAccents, ktThemes, mainButtonVars, selectionVars, windowVars } from './themes';
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(at => Number.parseInt(hex.slice(at, at + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -45,6 +45,48 @@ it('gives Sepulchre\'s gray buttons and table headers paper in its own color', (
   expect(teal).toContain(' --kt-gray: linear-gradient(#8fa9a8, #768b8a); --kt-gray-hover: linear-gradient(#b0d1cf, #96b2b1); --kt-gray-pressed: linear-gradient(#7e9594, #657877);');
   expect(magenta).toContain(' --kt-gray: linear-gradient(#bd9bae, #9b7f8e);');
   expect(rules.filter(rule => rule.includes('bruised') && rule.includes('--kt-gray'))).toEqual([]);
+});
+
+describe('mourning', () => {
+  const COLORS = Object.keys(ktAccents.mourning) as ('red' | 'purple')[];
+  const values = (rule: string) => Object.fromEntries([...rule.matchAll(/(--[\w-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]));
+  const rulesOf = (color: string) => {
+    const html = `html[data-kt-theme='mourning']${color === 'purple' ? '' : `[data-kt-accent='${color}']`}`;
+    const rules = eightRules().split('\n');
+    return { page: values(rules.find(rule => rule.startsWith(`${html} {`))!), window: values(rules.find(rule => rule.startsWith(`${html} :where(`))!) };
+  };
+
+  it('has light bars and menus around a dark page, and in lavender they are dark too', () => {
+    expect(rulesOf('red').page).toMatchObject({ '--kt-bg': '#5e5455', '--kt-modal': '#463d3f', '--kt-chrome': '#d197a1', '--kt-accent': '#b0f2f2' });
+    expect(rulesOf('red').window).toMatchObject({ '--kt-modal': '#d1a5ac', '--kt-accent': '#003e3e', '--marker-ink': '#b0f2f2', '--kt-window-text': '#2a181b' });
+    expect(rulesOf('purple').page).toMatchObject({ '--kt-bg': '#5f5c66', '--kt-modal': '#46444c', '--kt-chrome': '#69607c', '--kt-accent': '#ffb199' });
+    expect(rulesOf('purple').window).toMatchObject({ '--kt-modal': '#574e69', '--kt-window-text': '#ffffff' });
+    expect(COLORS.filter(color => hasLightWindow('mourning', color))).toEqual(['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'magenta']);
+    expect([hasLightWindow('mourning', ''), hasLightWindow('bruised', 'red'), hasLightWindow('light', 'red')]).toEqual([false, false, false]);
+  });
+
+  it.each(COLORS)('is easy to read in %s, on the bars, in the menus and on the page', (color) => {
+    const { page, window } = rulesOf(color);
+    for (const ground of [page['--kt-chrome'], window['--kt-modal'], window['--kt-menu-hover']]) {
+      expect(contrast(window['--kt-window-text'], ground), ground).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrast(window['--kt-rail-text'], page['--kt-chrome'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(window['--kt-accent-text'], page['--kt-chrome'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(window['--kt-accent-text'], window['--kt-modal'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(page['--kt-accent-text'], page['--kt-bg'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(page['--kt-accent'], page['--kt-modal'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(windowVars('mourning', color)['--window-selection-text'], windowVars('mourning', color)['--window-selection'].match(/#\w{6}/g)![1])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('has table headers in the color of its bars, and gray buttons a tone deeper', () => {
+    expect(rulesOf('red').page).toMatchObject({ '--kt-gray': 'linear-gradient(#ce8c97, #a8727b)', '--kt-head': 'linear-gradient(#e4a5af, #be8993)' });
+    expect(rulesOf('purple').page).toMatchObject({ '--kt-gray': 'linear-gradient(#beb2d5, #9e94b1)', '--kt-head': 'linear-gradient(#beb2d5, #9e94b1)' });
+  });
+
+  it('shows the paper of its table headers in the accent bar', () => {
+    expect(accentSwatch('mourning', 'red')).toBe('linear-gradient(#d197a1, #af7e87)');
+    expect(accentSwatch('mourning', 'purple')).toBe('linear-gradient(#aea3c3, #9288a3)');
+  });
 });
 
 describe('a main button', () => {

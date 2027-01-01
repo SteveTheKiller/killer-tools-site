@@ -1,4 +1,96 @@
 /* ── The themes with eight colors, each in every color ───────────────────────
-   They are in src/eight-colors.ts, and the build writes them in here. */
+   They are in src/eight-colors.ts, and the build writes them in here. The class kt-window
+   is in this file only. The build puts the bars, the sidebar and everything that opens
+   over the page in its place, without weight. */
 
 /* %EIGHT_COLORS% */
+
+/* ── Bars and menus with other colors than the page ──────────────────────────
+   Mourning has them, and the style store says so on <html>. What the page works out
+   from its colors is worked out again here. */
+html[data-kt-window] .kt-window {
+  --kt-grain-img: var(--window-grain);
+  --kt-term-bg: var(--kt-modal);
+  --cut-under: var(--kt-modal);
+  --kt-selection: var(--window-selection);
+  --kt-selection-hover: var(--window-selection-hover);
+  --kt-selection-text: var(--window-selection-text);
+  --kt-selection-shadow: var(--window-selection-shadow);
+  --kt-input: var(--window-input);
+  --kt-field-line: var(--window-field-line);
+  --field-line-1: var(--window-field-line-1); --field-hover-1: var(--window-field-hover-1); --field-focus-1: var(--window-field-focus-1); --field-error-1: var(--window-field-error-1);
+  --field-line-2: var(--window-field-line-2); --field-hover-2: var(--window-field-hover-2); --field-focus-2: var(--window-field-focus-2); --field-error-2: var(--window-field-error-2);
+  --field-line-3: var(--window-field-line-3); --field-hover-3: var(--window-field-hover-3); --field-focus-3: var(--window-field-focus-3); --field-error-3: var(--window-field-error-3);
+  color: var(--kt-window-text);
+}
+html[data-kt-window] .kt-titlebar-shell { --cut-under: var(--kt-chrome); }
+html[data-kt-grain='off'] { --window-grain: none !important; }
+/* What shows of the window around the page */
+html.dark[data-kt-window] .n-layout.content-col { background-image: var(--window-grain), linear-gradient(var(--kt-chrome), var(--kt-chrome)) !important; }
+html[data-kt-window] .kt-cut-close.kt-cut-close.kt-cut-close:not(:hover, :active, :focus-visible) { --cut-ink: var(--kt-window-close, #ff8a8a); }
+
+/* Lavender is too light for a paler row with white words on it, so there a row gets darker under the pointer */
+@media (hover: hover) {
+  html[data-kt-window='dark'] .n-menu .n-menu-item-content:not(.n-menu-item-content--selected):hover::before { background: rgba(0, 0, 0, 0.3); }
+}
+html[data-kt-window='dark'] .n-menu .n-menu-item-content:not(.n-menu-item-content--selected):active::before { background: rgba(0, 0, 0, 0.42); }
+
+/* ── Light bars and menus around a dark page ─────────────────────────────────
+   The same as in Light, but only for them. */
+html[data-kt-window='light'] .kt-window {
+  --kt-edge-light: rgba(255, 255, 255, 0.7);
+  --kt-edge-dark: rgba(0, 0, 0, 0.4);
+  --kt-pane-edge-light: var(--kt-edge-light);
+  --kt-pane-line: var(--kt-pane-edge-light) var(--kt-edge-dark) var(--kt-edge-dark) var(--kt-pane-edge-light);
+  --kt-edge-top: linear-gradient(var(--kt-edge-light), var(--kt-edge-light)) 0 0 / 100% 3PX no-repeat;
+  --kt-edge-foot: linear-gradient(var(--kt-edge-dark), var(--kt-edge-dark)) 0 100% / 100% 3PX no-repeat;
+  --kt-edges: var(--kt-edge-top), var(--kt-edge-foot), linear-gradient(to bottom right, var(--kt-edge-light) 50%, var(--kt-edge-dark) 50%) 0 3PX / 100% calc(100% - 6PX) no-repeat;
+  --kt-edges-turned: var(--kt-edges);
+}
+html[data-kt-window='light'][dir='rtl'] .kt-window { --kt-edges-turned: var(--kt-edge-top), var(--kt-edge-foot), linear-gradient(to bottom left, var(--kt-edge-light) 50%, var(--kt-edge-dark) 50%) 0 3PX / 100% calc(100% - 6PX) no-repeat; }
+html[data-kt-window='light'] .content { box-shadow: 0 0 16px 1px rgba(0, 0, 0, 0.36); }
+
+/* The sidebar's rows, with the apps' names for light paper */
+@media (hover: hover) {
+  html.dark[data-kt-window='light'] .n-menu .n-menu-item-content:not(.n-menu-item-content--selected):hover::before { background: rgba(0, 0, 0, 0.18); }
+  html.dark[data-kt-window='light'] .n-menu .n-menu-item-content:not(.n-menu-item-content--selected):hover :is(.n-menu-item-content-header, .n-menu-item-content-header a, .n-menu-item-content__icon) { color: var(--kt-window-text); }
+}
+html.dark[data-kt-window='light'] .n-menu .n-menu-item-content:not(.n-menu-item-content--selected):active::before { background: rgba(0, 0, 0, 0.27); }
+html[data-kt-window='light'] #kt-sider .n-menu-item-content-header { text-shadow: none !important; }
+html[data-kt-window='light'] #kt-sider .wm-menu-dark,
+html[data-kt-window='light'] .kt-titlebar-shell :is(.cp-wm-dark, .tb-setup-wm.on-dark) { display: none; }
+html[data-kt-window='light'] #kt-sider .wm-menu-light,
+html[data-kt-window='light'] .kt-titlebar-shell :is(.cp-wm-light, .tb-setup-wm.on-light) { display: block; }
+html[data-kt-window='light'] #kt-sider .toggle-bar::before { background-color: var(--kt-window-text); }
+
+/* Buttons on the bars */
+html[data-kt-window='light'] .kt-window .kt-cut:not(.kt-cut-main, .kt-cut-gray) {
+  --cut-face: color-mix(in srgb, #000 10%, var(--kt-chrome));
+  --cut-hover: color-mix(in srgb, #000 27%, var(--kt-chrome));
+  --cut-pressed: color-mix(in srgb, #000 38%, var(--kt-chrome));
+  --cut-ink: var(--kt-window-text);
+}
+html[data-kt-window='light'] .kt-window .kt-cut.kt-cut-quad {
+  --cut-face: color-mix(in srgb, #000 18%, var(--kt-chrome));
+  --cut-hover: color-mix(in srgb, #000 32%, var(--kt-chrome));
+}
+html[data-kt-window='light'] .kt-window .kt-cut.kt-cut-bare { --cut-face: none; }
+
+/* Words and lines that are white in the dark themes */
+html[data-kt-window='light'] .palette-btn.palette-btn { color: var(--kt-window-text); }
+html[data-kt-window='light'] .kt-titlebar-shell .palette-key { background: color-mix(in srgb, #000 14%, var(--kt-chrome)); color: var(--kt-window-text); }
+html[data-kt-window='light'] .kt-list .kt-select-group { color: var(--kt-rail-text); }
+html[data-kt-window='light'] :is(.kt-list .kt-select-search, .kt-titlebar-shell .c-input-text) input { color: var(--kt-window-text) !important; }
+html[data-kt-window='light'] :is(.kt-list .kt-select-search, .kt-titlebar-shell .c-input-text) input::placeholder { color: var(--kt-rail-text) !important; }
+html[data-kt-window='light'] .kt-list-row.kt-list-row:not([aria-selected='true'], [aria-checked='true']) { color: var(--kt-window-text); }
+html[data-kt-window='light'] .kt-list-row:is(:hover, .kt-list-row-at):not(:disabled, [aria-selected='true'], [aria-checked='true'])::before { background: var(--kt-menu-hover); }
+html[data-kt-window='light'] .n-dropdown-menu .n-dropdown-option-body--pending::before { background: var(--kt-menu-hover) !important; }
+html[data-kt-window='light'] .locale-menu .locale-code { opacity: 0.85; }
+@media (hover: hover) {
+  html[data-kt-window='light'] .kt-titlebar-shell .cp-option:not(.cp-option-selected):hover { background: var(--kt-menu-hover); }
+}
+html[data-kt-window='light'] .acc-popup :is(.acc-popup-grip, .acc-popup-label) { color: var(--kt-rail-text); }
+html[data-kt-window='light'] .tgrp .tgrp-sep { background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.18) 15%, rgba(0, 0, 0, 0.18) 85%, transparent 100%); }
+/* Naive UI has its colors on the box itself. The check is dark, on the marker's color. */
+html[data-kt-window='light'] .tgrp .n-checkbox { --n-text-color: var(--kt-window-text) !important; --n-color-checked: var(--marker-ink) !important; }
+html[data-kt-window='light'] .kt-statusbar .kt-grip { background-image: radial-gradient(circle, color-mix(in srgb, var(--kt-window-text) 55%, transparent) 1.1px, transparent 1.6px); }

@@ -36,10 +36,18 @@ function look(page: Page, path: string) {
   });
 }
 
-for (const theme of THEMES) {
-  test(`the sidebar's rows are cut from paper, and hovered and selected ones stand out, ${theme}`, async ({ page }) => {
+// In all of Mourning's colors but its own first one the sidebar is light beside a dark page
+const MOURNING = ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'magenta'].map(color => ['mourning', color]);
+
+for (const [theme, color = ''] of [...THEMES.map(theme => [theme]), ...MOURNING]) {
+  test(`the sidebar's rows are cut from paper, and hovered and selected ones stand out, ${theme}${color && ` ${color}`}`, async ({ page }) => {
     test.slow();
-    await page.addInitScript(theme => localStorage.setItem('kt-theme', theme), theme);
+    await page.addInitScript(([theme, color]) => {
+      localStorage.setItem('kt-theme', theme);
+      if (color) {
+        localStorage.setItem('kt-mo-accent', color);
+      }
+    }, [theme, color]);
     await page.goto('/cve-lookup');
     await expect(row(page, '/cve-lookup')).toHaveClass(/--selected/);
     await page.locator('.tool-title-compact').waitFor();

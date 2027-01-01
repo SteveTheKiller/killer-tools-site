@@ -2,14 +2,15 @@ import type { GlobalThemeOverrides } from 'naive-ui';
 import type { EightTheme } from './eight-colors';
 import { byColor, EIGHT_THEMES, eightLook, forEachEight, isEight, toRgb } from './eight-colors';
 import { exposure, EXPOSURE_ACCENT, EXPOSURE_IS_OUT, EXPOSURE_ON_FILL, EXPOSURE_QUIET, EXPOSURE_TEXT } from './exposure';
+import { lineVars } from './utils/cut-fields';
 
 // ── KillerTools Grunge theme engine: six family themes + per-theme accents,
 // ported from the apps/landing pages. What a first visit gets is in first-look.ts.
-// Neutral themes (Dark, Light, Black) support eight accent colors; Bruised and Sepulchre
+// Neutral themes (Dark, Light, Black) support eight accent colors; Bruised, Mourning and Sepulchre
 // have eight colors of their own (eight-colors.ts), and the other grunge themes have fixed palettes.
 
 export type KtThemeKey = 'dark' | 'light' | 'black' | EightTheme
-  | 'ectoplasm' | 'decay' | 'malaise' | 'delirium' | 'mourning' | 'trashpolka' | 'exposure';
+  | 'ectoplasm' | 'decay' | 'malaise' | 'delirium' | 'trashpolka' | 'exposure';
 export type KtAccentKey = 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'magenta';
 export type KtAccentFamily = 'dark' | 'light' | 'black' | 'trashpolka' | 'exposure' | EightTheme;
 type KtInkFamily = Exclude<KtAccentFamily, EightTheme>;
@@ -204,7 +205,6 @@ const THEME_SELECTION: Record<Exclude<KtThemeKey, KtAccentFamily>, SelectionLook
   decay: ['#6c6f60', '#5a5e4b', '#f2f4f3'],
   malaise: ['#ffb199', '#d6957f', '#17171b'],
   delirium: ['#ea991e', '#c67300', '#1e1f22'],
-  mourning: ['#ffb199', '#db9884', '#1e1f22'],
 };
 
 function selectionLook(theme: KtThemeKey, accent?: KtAccentKey | ''): SelectionLook {
@@ -229,8 +229,7 @@ function selectionTint(theme: KtThemeKey, [top, bottom]: SelectionLook, darkWord
   return (darkWords ? luminance(bottom) > 0.35 : luminance(top) > 0.12) ? '#0000001f' : '#ffffff21';
 }
 
-export function selectionVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Record<string, string> {
-  const look = selectionLook(theme, accent);
+export function selectionVars(theme: KtThemeKey, accent?: KtAccentKey | '', look = selectionLook(theme, accent)): Record<string, string> {
   const [top, bottom, text] = look;
   const darkWords = hexToRgb(text)[0] < 128;
   return {
@@ -239,6 +238,16 @@ export function selectionVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Rec
     '--kt-selection-text': text,
     '--kt-selection-shadow': darkWords ? 'none' : '0 1px 2px rgba(0, 0, 0, 0.5)',
   };
+}
+
+/** The selected rows and the fields on the bars and in the menus, where a theme has other colors there (kt-eight-colors.css). */
+export function windowVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Record<string, string> {
+  const look = isEight(theme) ? eightLook(theme, accent).window : undefined;
+  if (!look) {
+    return {};
+  }
+  const vars = { ...selectionVars(theme, accent, look.selection), ...lineVars(look.field, look.line, look.lineHover, look.accent) };
+  return Object.fromEntries(Object.entries(vars).map(([name, value]) => [name.replace(/^--(?:kt-)?/, '--window-'), value]));
 }
 
 const lightness = (hex: string) => 116 * Math.cbrt(luminance(hex)) - 16;
@@ -461,6 +470,16 @@ function buildDarkOverrides(p: DarkPalette): GlobalThemeOverrides {
   };
 }
 
+// What Naive UI draws on the bars and over the page, where a theme has other colors there
+function buildWindowOverrides({ menu, text, barText }: NonNullable<ReturnType<typeof eightLook>['window']>, { Menu }: GlobalThemeOverrides): GlobalThemeOverrides {
+  return {
+    Menu: { ...Menu, itemTextColor: text, itemIconColor: text, itemTextColorHover: text, itemIconColorHover: text, itemTextColorChildActive: text, itemIconColorChildActive: text },
+    Popover: { color: menu, textColor: text },
+    Dropdown: { color: menu, optionTextColor: text, optionTextColorHover: text },
+    Dialog: { color: menu, textColor: text, titleTextColor: text, closeIconColor: barText, closeIconColorHover: text, closeIconColorPressed: text },
+  };
+}
+
 function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
   const paler = shade(t.sel, 0.3);
   const edge = `1px solid ${LIGHT_THIN}`;
@@ -554,7 +573,6 @@ const SURFACES: Record<Exclude<KtThemeKey, 'light' | 'exposure' | EightTheme>, S
   decay: { bg: '#403f3b', chrome: '#514e48', chromeBorder: '#5c554c', panel: '#403f3b', panelBorder: '#5c554c', input: '#35342f', popup: '#2b2d32', tableTd: '#403f3b', tableTh: '#5c554c', notif: '#2b2d32', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#d1c8aa' },
   malaise: { bg: '#303638', chrome: '#3f4947', chromeBorder: '#394742', panel: '#303638', panelBorder: '#394742', input: '#232a2b', popup: '#171c1d', tableTd: '#303638', tableTh: '#394742', notif: '#171c1d', text: '#f2f4f3', text2: '#d8cfb5', textAccent: '#ffb199' },
   delirium: { bg: '#343344', chrome: '#3e3c50', chromeBorder: '#5c527d', panel: '#343344', panelBorder: '#5c527d', input: '#2b2a38', popup: '#24212b', tableTd: '#343344', tableTh: '#5c527d', notif: '#24212b', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#f29200' },
-  mourning: { bg: '#554c5d', chrome: '#3b3642', chromeBorder: '#756b79', panel: '#554c5d', panelBorder: '#756b79', input: '#463f4d', popup: '#2b2730', tableTd: '#554c5d', tableTh: '#756b79', notif: '#2b2730', text: '#f4f4f0', text2: '#d7d7cf', textAccent: '#ffa9bd' },
   // KillerUI Themes/TrashPolka.xaml: Surface #333 pane, black chrome, Pane #3a3a3a cards
   trashpolka: { bg: '#333333', chrome: '#000000', chromeBorder: '#3f3f3f', panel: '#3a3a3a', panelBorder: '#4a4a4a', input: '#000000', popup: '#121212', tableTd: '#3a3a3a', tableTh: '#2e2e2e', notif: '#121212', text: '#f2f2f2', text2: '#bdbdbd' },
 };
@@ -580,7 +598,6 @@ const FIXED_ACCENTS: Partial<Record<KtThemeKey, AccentTriple>> = {
   decay: { base: '#d1c8aa', hover: '#c2b280', pressed: '#9a8f68', sel: '#8a8a78', rgb: [209, 200, 170] },
   malaise: { base: '#ffb199', hover: '#ff8f6e', pressed: '#e85e80', sel: '#365b58', rgb: [255, 177, 153] },
   delirium: { base: '#f29200', hover: '#e29929', pressed: '#b47009', sel: '#cf1020', rgb: [242, 146, 0] },
-  mourning: { base: '#ffa9bd', hover: '#ff86a2', pressed: '#e85e80', sel: 'rgba(255, 169, 189, 0.42)', rgb: [255, 169, 189] },
 };
 
 function eightControls(theme: EightTheme, accent?: KtAccentKey | ''): AccentTriple {
@@ -594,7 +611,9 @@ export function buildOverridesFor(theme: KtThemeKey, accent?: KtAccentKey | ''):
     return buildLightOverrides(t);
   }
   const s = surfacesOf(theme, accent);
-  return buildDarkOverrides({ ...s, accent: t.rgb, accentHex: t.base, accentHover: t.hover, accentPressed: t.pressed, accentSmall: t.text ?? t.base });
+  const own = buildDarkOverrides({ ...s, accent: t.rgb, accentHex: t.base, accentHover: t.hover, accentPressed: t.pressed, accentSmall: t.text ?? t.base });
+  const around = isEight(theme) ? eightLook(theme, accent).window : undefined;
+  return around ? { ...own, ...buildWindowOverrides(around, own) } : own;
 }
 
 // ── Back-compat exports (default accents) ──
@@ -619,7 +638,7 @@ export const ktThemes: KtThemeDef[] = [
   { key: 'trashpolka', label: 'Trash Polka', isDark: true, swatchBg: '#000000', swatchAccent: '#D7263D' },
   ...(EXPOSURE_IS_OUT ? [{ key: 'exposure', label: 'Exposure', isDark: true, swatchBg: exposure.orange.page, swatchAccent: exposure.orange.fill } as const] : []),
   eightPiece('bruised', 'Bruised'),
-  { key: 'mourning', label: 'Mourning', isDark: true, swatchBg: '#554c5d', swatchAccent: '#ffa9bd' },
+  eightPiece('mourning', 'Mourning'),
   eightPiece('sepulchre', 'Sepulchre'),
   { key: 'ectoplasm', label: 'Ectoplasm', isDark: true, swatchBg: '#5e1764', swatchAccent: '#ead900' },
   { key: 'decay', label: 'Decay', isDark: true, swatchBg: '#403f3b', swatchAccent: '#d1c8aa' },

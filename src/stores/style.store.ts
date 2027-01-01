@@ -3,18 +3,18 @@ import type { KtAccentKey, KtThemeKey } from '@/themes';
 import { useMediaQuery, useStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { computed, nextTick, watch, watchEffect } from 'vue';
-import { EIGHT_THEMES, forEachEight, WAS_A_THEME } from '@/eight-colors';
+import { EIGHT_THEMES, forEachEight, hasLightWindow, WAS_A_THEME } from '@/eight-colors';
 import { EXPOSURE_ACCENT, EXPOSURE_IS_OUT } from '@/exposure';
 import { FIRST_LOOK } from '@/first-look';
-import { silverIcons } from '@/icons';
-import { accentCache, accentTriple, accentVars, mainButtonVars, selectionVars, themeInputColor } from '@/themes';
+import { silverIcons, whiteOnWindow } from '@/icons';
+import { accentCache, accentTriple, accentVars, mainButtonVars, selectionVars, themeInputColor, windowVars } from '@/themes';
 import { fieldVars } from '@/utils/cut-fields';
 import { applyExposure, clearExposure } from '@/utils/exposure-film';
 import { grainTileUrl, parseColor } from '@/utils/grain-tile';
 import { whiteNames } from '@/utils/px';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
 
-const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', ...EIGHT_THEMES, 'ectoplasm', 'decay', 'malaise', 'delirium', 'mourning', 'trashpolka', ...(EXPOSURE_IS_OUT ? ['exposure' as const] : [])];
+const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', ...EIGHT_THEMES, 'ectoplasm', 'decay', 'malaise', 'delirium', 'trashpolka', ...(EXPOSURE_IS_OUT ? ['exposure' as const] : [])];
 const VALID_ACCENTS: (KtAccentKey | '')[] = ['', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'];
 
 export const useStyleStore = defineStore('style', {
@@ -104,6 +104,19 @@ export const useStyleStore = defineStore('style', {
       whiteNames.value = ktTheme.value === 'exposure';
       silverIcons.value = ktTheme.value !== 'light';
 
+      // Bars and menus with other colors than the page (kt-eight-colors.css)
+      const around = windowVars(ktTheme.value, activeAccent.value);
+      const lightWindow = whiteOnWindow.value = hasLightWindow(ktTheme.value, activeAccent.value);
+      if (Object.keys(around).length) {
+        d.setAttribute('data-kt-window', lightWindow ? 'light' : 'dark');
+      }
+      else {
+        d.removeAttribute('data-kt-window');
+      }
+      for (const [name, value] of Object.entries(around)) {
+        d.style.setProperty(name, value);
+      }
+
       const t = accentTriple(ktTheme.value, activeAccent.value);
       // A colored theme has none of these and falls back to the static per-theme CSS table
       for (const [name, value] of Object.entries(accentVars(t))) {
@@ -144,6 +157,10 @@ export const useStyleStore = defineStore('style', {
         const url = grainTileUrl(accent, bg, opacity, black);
         if (url) {
           d.style.setProperty('--kt-grain-img', `url('${url}')`);
+        }
+        const bars = parseColor(css.getPropertyValue('--kt-chrome'));
+        if (bars && Object.keys(around).length) {
+          d.style.setProperty('--window-grain', `url('${grainTileUrl(accent, bars, lightWindow ? 0.20 : 0.24, false)}')`);
         }
       }
 

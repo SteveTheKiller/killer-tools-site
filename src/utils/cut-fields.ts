@@ -1,7 +1,8 @@
 import type { EightTheme } from '@/eight-colors';
 import type { KtAccentKey, KtThemeKey } from '@/themes';
-import { eightLook, isEight } from '@/eight-colors';
-import { exposure, EXPOSURE_ACCENT } from '@/exposure';
+// The build reads this through first-look.ts, where @ isn't known
+import { eightLook, isEight } from '../eight-colors';
+import { exposure, EXPOSURE_ACCENT } from '../exposure';
 
 // Text boxes and dropdown fields cut from paper (Controls/CutFace.cs in KillerUI). A field has no layers of its own to draw
 // on as a button has, so it is clipped to its cut and the thin line along the cut is a picture in its background. In such a
@@ -24,7 +25,6 @@ const FIELDS: Record<Exclude<KtThemeKey, 'exposure' | EightTheme>, [fill: string
   decay: ['', '#5c554c', '#c2b280'],
   malaise: ['', '#394742', '#c2b280'],
   delirium: ['', '#5c527d', '#f29200'],
-  mourning: ['', '#756b79', '#f9f871'],
 };
 
 function clip([ax, ay, bx, by, cx, cy, dx, dy]: number[]) {
@@ -47,10 +47,17 @@ function picture([ax, ay, bx, by, cx, cy, dx, dy]: number[], color: string, widt
 export function fieldVars(theme: KtThemeKey, focus: string, own?: string | null, accent?: KtAccentKey | ''): Record<string, string> {
   const whole = isEight(theme) ? eightLook(theme, accent) : exposure[accent || EXPOSURE_ACCENT];
   const [fill, line, hover] = theme === 'exposure' || isEight(theme) ? ['', whole.line, whole.lineHover] : FIELDS[theme];
-  const vars: Record<string, string> = { '--kt-input': fill || own || '#101010', '--kt-field-line': line };
-  const width = theme === 'light' ? 3 : 2;
+  const vars = lineVars(fill || own || '#101010', line, hover, focus, theme === 'light' ? 3 : 2);
   CUTS.forEach((cut, i) => {
     vars[`--field-cut-${i + 1}`] = clip(cut);
+  });
+  return vars;
+}
+
+/** The same without the cuts, which every field has. */
+export function lineVars(fill: string, line: string, hover: string, focus: string, width = 2): Record<string, string> {
+  const vars: Record<string, string> = { '--kt-input': fill, '--kt-field-line': line };
+  CUTS.forEach((cut, i) => {
     vars[`--field-line-${i + 1}`] = picture(cut, line, width);
     vars[`--field-hover-${i + 1}`] = picture(cut, hover, width);
     vars[`--field-focus-${i + 1}`] = picture(cut, focus, width);

@@ -12,7 +12,7 @@ const THEMES: [theme: string, page: string, bars: string, color?: string][] = [
   ['sepulchre', 'rgb(58, 53, 47)', 'linear-gradient(90deg, rgb(37, 40, 43) 0%, rgb(113, 58, 57) 100%)', 'red'],
   ['sepulchre', 'rgb(58, 53, 47)', 'linear-gradient(90deg, rgb(37, 40, 43) 0%, rgb(51, 78, 113) 100%)', 'blue'],
   ['delirium', 'rgb(52, 51, 68)', 'linear-gradient(90deg, rgb(100, 29, 37) 0%, rgb(47, 40, 83) 100%)'],
-  ['mourning', 'rgb(85, 76, 93)', 'rgb(59, 54, 66)'],
+  ['mourning', 'rgb(95, 92, 102)', 'rgb(105, 96, 124)'],
   ['trashpolka', 'rgb(51, 51, 51)', 'rgb(0, 0, 0)'],
 ];
 

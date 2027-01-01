@@ -79,7 +79,7 @@
   // The themes with eight colors (src/eight-colors.ts) have them all there. Three of Bruised's were themes of their own.
   const old = { blood: 'red', greed: 'green', cyanotic: 'blue' }[saved('kt-theme')];
   const theme = old ? 'bruised' : saved('kt-theme');
-  const eight = { bruised: ['kt-br-accent', 'red'], sepulchre: ['kt-se-accent', 'teal'] }[theme];
+  const eight = { bruised: ['kt-br-accent', 'red'], mourning: ['kt-mo-accent', 'purple'], sepulchre: ['kt-se-accent', 'teal'] }[theme];
   if (eight) {
     root.setAttribute('data-kt-accent', old || saved(eight[0]) || eight[1]);
   }

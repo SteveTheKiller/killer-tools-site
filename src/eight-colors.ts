@@ -1,8 +1,9 @@
 import type { KtAccentKey } from './themes';
 
 // Themes that come in eight colors, where a color changes far more than the accent. The numbers are KillerUI's
-// (Themes/Bruised.xaml, Themes/Sepulchre.xaml and their folders in Themes/Accents). This is the only place for them: the
-// build writes them into kt-eight-colors.css and index.html, so they are there with the first paint.
+// (Themes/Bruised.xaml, Themes/Mourning.xaml, Themes/Sepulchre.xaml and their folders in Themes/Accents and Themes/Panes).
+// This is the only place for them: the build writes them into kt-eight-colors.css and index.html, so they are there with
+// the first paint.
 //
 // Another theme is one more entry in eightColors, and its row leaves App.vue. Only the download page can't read this file:
 // forward.js has the saved names and forward.css the colors, and a test compares them.
@@ -39,7 +40,35 @@ interface Look {
   controlPressed: string
   /** The paper of the gray buttons and the table headers, where it isn't gray: at rest, under the pointer, pressed. */
   paper?: string[]
+  /** The paper of the table headers, where the buttons have another one. */
+  head?: string
+  /** Small text in the accent on the page, where the accent itself is too dark for it. */
+  accentText?: string
+  /** The bars and the menus, where they have more colors of their own. */
+  window?: Window
 }
+
+interface Window {
+  /** Dark words on light paper. The page stays dark. */
+  light: boolean
+  menu: string
+  menuEdge: string
+  menuHover: string
+  field: string
+  line: string
+  lineHover: string
+  /** What is drawn in the accent. On light paper that is a dark ink of it. */
+  accent: string
+  accentText: string
+  marker: string
+  selection: [top: string, bottom: string, words: string]
+  text: string
+  barText: string
+  close: string
+}
+
+/** What has the colors of Window: the bars, the sidebar, and everything that opens over the page. */
+export const WINDOW = '#kt-sider, .kt-titlebar-shell, .kt-statusbar, .kt-list, .n-base-select-menu, .n-dropdown-menu, .acc-popup, .kt-tip, .n-dialog';
 
 interface Theme {
   /** Where the browser keeps the chosen color. */
@@ -97,6 +126,48 @@ function sepulchre(colors: string, papers: string): Look {
   };
 }
 
+// The page is dark in every color. The bars and the menus are light with dark words, except in lavender, and the accent is a
+// second color. The papers are made like Sepulchre's, the table headers' in the color of the bars.
+function mourning(page: string, buttons: string, heads: string, around: string): Look {
+  const [ground, cards, edge, menuHover, line, accent, accentText, pressed, bottom, onSelection, quiet, barText] = split(page);
+  const [chrome, menu, menuEdge, hover, field, windowLine, windowAccent, ink, windowBottom, onWindowSelection, text, footer, close] = split(around);
+  const [shades, [top, foot]] = [split(buttons), split(heads)];
+  const light = text !== '#ffffff';
+  // The paper in the middle, and a sixth darker at its foot
+  const sample = light ? chrome : '#aea3c3';
+  const sampleFoot = `#${toRgb(sample).map(part => Math.floor(part * 0.84).toString(16).padStart(2, '0')).join('')}`;
+  return {
+    paper: [0, 2, 4].map(at => `linear-gradient(${shades[at]}, ${shades[at + 1]})`),
+    head: `linear-gradient(${top}, ${foot})`,
+    swatch: `linear-gradient(${sample}, ${sampleFoot})`,
+    piece: chrome,
+    page: ground,
+    chrome,
+    edge,
+    cards,
+    field: cards,
+    menu: cards,
+    menuEdge: edge,
+    menuHover,
+    line,
+    lineHover: accent,
+    accent,
+    accent2: pressed,
+    accentText,
+    muted: `rgba(${toRgb(accent).join(', ')}, 0.42)`,
+    top: accent,
+    bottom,
+    onSelection,
+    text: '#ffffff',
+    quiet,
+    barText,
+    control: accentText,
+    controlHover: accentText,
+    controlPressed: pressed,
+    window: { light, menu, menuEdge, menuHover: hover, field, line: windowLine, lineHover: windowAccent, accent: windowAccent, accentText: ink, marker: accent, selection: [accent, windowBottom, onWindowSelection], text, barText: footer, close },
+  };
+}
+
 export const eightColors = {
   bruised: {
     saved: 'kt-br-accent',
@@ -110,6 +181,20 @@ export const eightColors = {
       blue: bruised('1a7db0 003450 003a5a 001a28 183450 00263a 000f1a 093250 0a5478 183450 2f6f9c e0d49a bcb281 9ba3ac 1ea54c 2ebd5e 178a3f'),
       purple: bruised('991fe8 452566 452566 200f31 442861 2d1744 130720 3a1e56 5c3584 442861 7c53a3 e0d49a bcb281 a7a2ae e0d49a e0d49a e0d49a'),
       magenta: bruised('c63288 5e1844 5e1844 2d091f 5a1f43 3e0f2c 1d0413 4f1439 7b275b 5a1f43 9e4674 f8c99e d0a884 b4a6ad f8c99e f8c99e f8c99e'),
+    },
+  },
+  mourning: {
+    saved: 'kt-mo-accent',
+    first: 'purple',
+    looks: {
+      red: mourning('5e5455 463d3f 8c656c 764750 926b72 b0f2f2 b0f2f2 96d4d4 96d4d4 2c191c f8eff0 f7e6e9', 'ce8c97 a8727b dcbcc1 d9939f b57b85 91626a', 'e4a5af be8993', 'd197a1 d1a5ac 936870 c08891 deced0 8a6067 003e3e 003e3e 96dbdc 051d1d 2a181b 392327 a6191a'),
+      orange: mourning('5d544f 453e3a 886955 714c31 8e6f5a b2dffe b2dffe 98c1de 98c1de 2a1b11 f7f0ec f5e8e0', 'd99b71 b2805d e4cab8 e3a276 c08964 9c6f51', 'eeb48d c89877', 'dba682 dbb398 9d755a cb9673 e6dad1 946c51 004365 004365 9ac8e9 0a1a25 291a10 382519 a81c1c'),
+      yellow: mourning('58564e 413f38 77704f 5e5427 7c7653 dcc0fb dec2fd bea5db bea5db 231f0e f3f2ea eeecde', 'd6c473 b4a661 f0ecd8 dfcd78 c0b067 a09356', 'eddd93 c9bd7d', 'dbcd88 e1d7a4 a29863 cbbd78 f6f4e6 998e5a 663f8b 663f8b c6a9e5 1c1523 221e0d 2f2a15 a81c1c'),
+      green: mourning('525851 3b413b 5e765b 3d5b3a 637b60 f7bbf0 f7bbf0 d7a0d1 d7a0d1 172316 eef4ed e5eee3', '91b28d 779374 b2daac 98ba93 809d7c 688065', 'a9c9a6 8fa98c', '9cb999 abc0a8 6d836b 8da989 d3dcd1 657a62 642560 642560 e1a4da 20131f 162214 202f1e a81c1c'),
+      teal: mourning('4e5856 38413f 4c776f 205e53 527d75 fdb8b0 ffbdb6 dc9c96 dc9c96 0d2420 ebf4f2 dfefeb', '89c6ba 73a69c a6f0e2 8fcfc2 7bb1a7 65938a', 'a6e0d2 8dbeb2', '99cec2 add4cb 6e968d 89bdb2 dfefeb 658d84 842f28 842f28 e7a099 251311 0c231f 14302b a81c1c'),
+      blue: mourning('50575d 3a4046 54738a 2f5874 5a7990 ffb9cf ffbad0 de9eb2 de9eb2 11212c ecf3f8 e1edf6', '90bede 789eba d1e1ec 96c6e9 80a9c6 6a8ca4', 'abd5f3 91b5cf', '9ec5e1 b0cde3 718fa4 8eb5d1 dfebf5 69869b 802848 802848 e9a2b9 241218 10202b 192c3a a81c1c'),
+      purple: mourning('5f5c66 46444c 7e7494 776991 847a9a ffb199 ffddd2 db9884 db9884 211c2b f3f0f8 ede9f6', 'beb2d5 9e94b1 e0dce8 c6bade aa9fbe 8c839d', 'beb2d5 9e94b1', '69607c 574e69 9389aa 776991 46444c 847a9a ffb199 ffddd2 db9884 211c2b ffffff ede9f6 ffa4a3'),
+      magenta: mourning('5c545b 443d43 836780 6b4968 886d85 aef5c6 aef5c6 94d6ab 94d6ab 271a26 f6eff5 f3e7f1', 'c493be a0799c f1b6ea ce9bc8 ad82a8 8b6987', 'daacd5 b690b1', 'c89ec3 cbacc8 8e6f8a b88fb3 dfd3dd 856681 004424 004424 95deae 0c1c12 261925 342432 a81c1c'),
     },
   },
   sepulchre: {
@@ -136,6 +221,9 @@ export const isEight = (theme: string): theme is EightTheme => theme in eightCol
 
 export const eightLook = (theme: EightTheme, accent?: KtAccentKey | ''): Look => eightColors[theme].looks[accent || eightColors[theme].first];
 
+/** Whether the bars and the menus are light with dark words while the page is dark. */
+export const hasLightWindow = (theme: string, accent?: KtAccentKey | '') => isEight(theme) && !!eightLook(theme, accent).window?.light;
+
 /** The same thing for each of these themes, by its name. */
 export function forEachEight<T>(make: (theme: Theme, key: EightTheme) => T) {
   return Object.fromEntries(EIGHT_THEMES.map(key => [key, make(eightColors[key], key)])) as Record<EightTheme, T>;
@@ -153,8 +241,16 @@ export function toRgb(hex: string) {
 /** What index.html needs to paint the page before the app starts. */
 export const eightFirstPaint = () => JSON.stringify(forEachEight(theme => ({ saved: theme.saved, first: theme.first, pages: byColor(theme, look => look.page) })));
 
-/** The colors of the page in every theme and color, for the stylesheet. */
+const withRgb = (name: string, color: string) => `${name}: ${color}; ${name}-rgb: ${toRgb(color).join(', ')};`;
+
+/** The colors of the page in every theme and color, for the stylesheet, and after them those of the bars and menus where they differ. */
 export function eightRules() {
-  return EIGHT_THEMES.flatMap(theme => Object.entries(eightColors[theme].looks as Theme['looks']).map(([accent, look]) =>
-    `html[data-kt-theme='${theme}']${accent === eightColors[theme].first ? '' : `[data-kt-accent='${accent}']`} { --kt-bg: ${look.page}; --kt-chrome: ${look.chrome};${look.bars ? ` --kt-chrome-bg: ${look.bars};` : ''} --kt-chrome-border: ${look.edge}; --kt-panel: ${look.cards}; --kt-modal: ${look.menu}; --kt-menu-border: ${look.menuEdge}; --kt-menu-hover: ${look.menuHover}; --kt-accent: ${look.accent}; --kt-accent-2: ${look.accent2}; --kt-accent-sel: ${look.muted}; --kt-accent-rgb: ${toRgb(look.accent).join(', ')}; --kt-rail-text: ${look.barText};${look.paper ? ` --kt-gray: ${look.paper[0]}; --kt-gray-hover: ${look.paper[1]}; --kt-gray-pressed: ${look.paper[2]};` : ''} --kt-grain-img: url('/grain-a17.png'); }`)).join('\n');
+  return EIGHT_THEMES.flatMap(theme => Object.entries(eightColors[theme].looks as Theme['looks']).flatMap(([accent, look]) => {
+    const html = `html[data-kt-theme='${theme}']${accent === eightColors[theme].first ? '' : `[data-kt-accent='${accent}']`}`;
+    const { paper, head, accentText, window } = look;
+    const page = `${html} { --kt-bg: ${look.page}; --kt-chrome: ${look.chrome};${look.bars ? ` --kt-chrome-bg: ${look.bars};` : ''} --kt-chrome-border: ${look.edge}; --kt-panel: ${look.cards}; --kt-modal: ${look.menu}; --kt-menu-border: ${look.menuEdge}; --kt-menu-hover: ${look.menuHover}; --kt-accent: ${look.accent}; --kt-accent-2: ${look.accent2}; --kt-accent-sel: ${look.muted}; --kt-accent-rgb: ${toRgb(look.accent).join(', ')}; --kt-rail-text: ${look.barText};${paper ? ` --kt-gray: ${paper[0]}; --kt-gray-hover: ${paper[1]}; --kt-gray-pressed: ${paper[2]};` : ''}${head ? ` --kt-head: ${head};` : ''}${accentText ? ` ${withRgb('--kt-accent-text', accentText)}` : ''} --kt-grain-img: url('/grain-a17.png'); }`;
+    return window
+      ? [page, `${html} :where(${WINDOW}) { --kt-modal: ${window.menu}; --kt-menu-border: ${window.menuEdge}; --kt-menu-hover: ${window.menuHover}; ${withRgb('--kt-accent', window.accent)} --kt-accent-2: ${window.accent}; ${withRgb('--kt-accent-text', window.accentText)} ${withRgb('--kt-card-text', window.accentText)} --marker-ink: ${window.marker}; --kt-rail-text: ${window.barText}; --kt-window-text: ${window.text}; --kt-window-close: ${window.close}; }`]
+      : [page];
+  })).join('\n');
 }
