@@ -9,6 +9,9 @@
 
 /* %EXPOSURE_COLORS% */
 
+/* The KillerTools logo, see kt-logo.css: dark paints, and the letters in white with an edge of their own */
+html[data-kt-theme='exposure'] { --kt-ink-red: #75090D; --kt-ink-orange: #8A2D0B; --kt-ink-yellow: #7C4906; --kt-ink-green: #0F4C23; --kt-ink-teal: #075156; --kt-ink-blue: #0B366E; --kt-ink-purple: #511D67; --kt-ink-magenta: #720E3C; --kt-ink-plain: none; --kt-ink-pale: inline; }
+
 html[data-kt-theme='exposure'] {
   --kt-rail-text: #c9b698;
   --kt-grain-img: url('/grain-a17.png');
