@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { eightRules } from './eight-colors';
 import { accentSwatch, ktAccents, ktThemes, mainButtonVars, selectionVars } from './themes';
 
 function luminance(hex: string) {
@@ -35,6 +36,15 @@ it('shows Sepulchre\'s colors in the accent bar as its selection, and Bruised\'s
   expect(accentSwatch('sepulchre', 'teal')).toBe('linear-gradient(#487074, #204a4d)');
   expect(accentSwatch('sepulchre', 'yellow')).toBe('linear-gradient(#edd14d, #cead26)');
   expect(accentSwatch('bruised', 'red')).toBe('#cc1a2b');
+});
+
+it('gives Sepulchre\'s gray buttons and table headers paper in its own color', () => {
+  const rules = eightRules().split('\n');
+  const teal = rules.find(rule => rule.startsWith('html[data-kt-theme=\'sepulchre\'] {'))!;
+  const magenta = rules.find(rule => rule.startsWith('html[data-kt-theme=\'sepulchre\'][data-kt-accent=\'magenta\'] {'))!;
+  expect(teal).toContain(' --kt-gray: linear-gradient(#8fa9a8, #768b8a); --kt-gray-hover: linear-gradient(#b0d1cf, #96b2b1); --kt-gray-pressed: linear-gradient(#7e9594, #657877);');
+  expect(magenta).toContain(' --kt-gray: linear-gradient(#bd9bae, #9b7f8e);');
+  expect(rules.filter(rule => rule.includes('bruised') && rule.includes('--kt-gray'))).toEqual([]);
 });
 
 describe('a main button', () => {

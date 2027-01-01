@@ -37,6 +37,8 @@ interface Look {
   control: string
   controlHover: string
   controlPressed: string
+  /** The paper of the gray buttons and the table headers, where it isn't gray: at rest, under the pointer, pressed. */
+  paper?: string[]
 }
 
 interface Theme {
@@ -60,10 +62,13 @@ function bruised(colors: string): Look {
   return { swatch, piece, page, chrome, edge, cards, field: chrome, menu, menuEdge, menuHover, line, lineHover, accent, accent2: text, muted: 'rgba(255, 255, 255, 0.27)', top: accent, bottom, onSelection: cards, text, quiet, barText: quiet, control, controlHover, controlPressed };
 }
 
-// The same stone in every color. The accent, the selection and the end of the bars change.
-function sepulchre(colors: string): Look {
+// The same stone in every color. The accent, the selection, the end of the bars and the paper change. The papers are the
+// app's SecondaryGrayBrush in the shades it gets there (Controls/ButtonColors.cs): top and bottom of each of the three.
+function sepulchre(colors: string, papers: string): Look {
   const [accent, controlHover, controlPressed, barsEnd, menuHover, top, bottom, onSelection] = split(colors);
+  const shades = split(papers);
   return {
+    paper: [0, 2, 4].map(at => `linear-gradient(${shades[at]}, ${shades[at + 1]})`),
     swatch: `linear-gradient(${top}, ${bottom})`,
     piece: '#3a352f',
     page: '#3a352f',
@@ -111,14 +116,14 @@ export const eightColors = {
     saved: 'kt-se-accent',
     first: 'teal',
     looks: {
-      red: sepulchre('fea9a5 f48f8d c26866 713a39 a45553 8f5654 662f2f ffffff'),
-      orange: sepulchre('ffac76 fd8f3f ca6711 783900 ab5400 9d5113 693100 ffffff'),
-      yellow: sepulchre('efd55f dfbf00 ae9500 5f4900 8a6b00 edd14d cead26 242729'),
-      green: sepulchre('97cd9c 7abb81 54905b 355538 4d7c52 507153 2a4b2e ffffff'),
-      teal: sepulchre('8ccac8 6bb8b6 458d8c 2c5458 407b7b 487074 204a4d ffffff'),
-      blue: sepulchre('9bc2f6 80aeec 5a84bb 334e71 4a71a5 4e6a8f 284367 ffffff'),
-      purple: sepulchre('cbb5f5 ba9feb 8e76ba 53436e 7962a0 6e5f8c 493964 ffffff'),
-      magenta: sepulchre('f3a9d3 e790c3 b66998 683c56 97577e 865772 5e314c ffffff'),
+      red: sepulchre('fea9a5 f48f8d c26866 713a39 a45553 8f5654 662f2f ffffff', 'c49b99 a07f7d f1bfbc cea3a1 ad8987 8b6e6c'),
+      orange: sepulchre('ffac76 fd8f3f ca6711 783900 ab5400 9d5113 693100 ffffff', 'c49c85 a0806d f1c0a4 cea48c ad8a75 8c6f5f'),
+      yellow: sepulchre('efd55f dfbf00 ae9500 5f4900 8a6b00 edd14d cead26 242729', 'b0a576 908760 d9cb91 b9ad7c 9c9268 7d7553'),
+      green: sepulchre('97cd9c 7abb81 54905b 355538 4d7c52 507153 2a4b2e ffffff', '93ab95 788c7a b4d2b7 9ab39c 819683 687969'),
+      teal: sepulchre('8ccac8 6bb8b6 458d8c 2c5458 407b7b 487074 204a4d ffffff', '8fa9a8 768b8a b0d1cf 96b2b1 7e9594 657877'),
+      blue: sepulchre('9bc2f6 80aeec 5a84bb 334e71 4a71a5 4e6a8f 284367 ffffff', '94a6be 79889c b7cdea 9baec7 8392a8 697687'),
+      purple: sepulchre('cbb5f5 ba9feb 8e76ba 53436e 7962a0 6e5f8c 493964 ffffff', 'aaa0be 8b839c d1c4e9 b2a7c7 968da8 787186'),
+      magenta: sepulchre('f3a9d3 e790c3 b66998 683c56 97577e 865772 5e314c ffffff', 'bd9bae 9b7f8e e9bfd6 c7a3b6 a8899a 866e7b'),
     },
   },
 } satisfies Record<string, Theme>;
@@ -151,5 +156,5 @@ export const eightFirstPaint = () => JSON.stringify(forEachEight(theme => ({ sav
 /** The colors of the page in every theme and color, for the stylesheet. */
 export function eightRules() {
   return EIGHT_THEMES.flatMap(theme => Object.entries(eightColors[theme].looks as Theme['looks']).map(([accent, look]) =>
-    `html[data-kt-theme='${theme}']${accent === eightColors[theme].first ? '' : `[data-kt-accent='${accent}']`} { --kt-bg: ${look.page}; --kt-chrome: ${look.chrome};${look.bars ? ` --kt-chrome-bg: ${look.bars};` : ''} --kt-chrome-border: ${look.edge}; --kt-panel: ${look.cards}; --kt-modal: ${look.menu}; --kt-menu-border: ${look.menuEdge}; --kt-menu-hover: ${look.menuHover}; --kt-accent: ${look.accent}; --kt-accent-2: ${look.accent2}; --kt-accent-sel: ${look.muted}; --kt-accent-rgb: ${toRgb(look.accent).join(', ')}; --kt-rail-text: ${look.barText}; --kt-grain-img: url('/grain-a17.png'); }`)).join('\n');
+    `html[data-kt-theme='${theme}']${accent === eightColors[theme].first ? '' : `[data-kt-accent='${accent}']`} { --kt-bg: ${look.page}; --kt-chrome: ${look.chrome};${look.bars ? ` --kt-chrome-bg: ${look.bars};` : ''} --kt-chrome-border: ${look.edge}; --kt-panel: ${look.cards}; --kt-modal: ${look.menu}; --kt-menu-border: ${look.menuEdge}; --kt-menu-hover: ${look.menuHover}; --kt-accent: ${look.accent}; --kt-accent-2: ${look.accent2}; --kt-accent-sel: ${look.muted}; --kt-accent-rgb: ${toRgb(look.accent).join(', ')}; --kt-rail-text: ${look.barText};${look.paper ? ` --kt-gray: ${look.paper[0]}; --kt-gray-hover: ${look.paper[1]}; --kt-gray-pressed: ${look.paper[2]};` : ''} --kt-grain-img: url('/grain-a17.png'); }`)).join('\n');
 }

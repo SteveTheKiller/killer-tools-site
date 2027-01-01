@@ -176,9 +176,10 @@ html { --cut-under: var(--kt-bg); }
 }
 html:not(.dark) .kt-cut-main { --cut-ink: var(--kt-main-text); }
 .kt-cut-gray {
-  --cut-face: linear-gradient(#a4a4a4, #878787);
-  --cut-hover: linear-gradient(#cbcbcb, #adadad);
-  --cut-pressed: linear-gradient(#939393, #767676);
+  /* A theme can have paper in its own color (src/eight-colors.ts) */
+  --cut-face: var(--kt-gray, linear-gradient(#a4a4a4, #878787));
+  --cut-hover: var(--kt-gray-hover, linear-gradient(#cbcbcb, #adadad));
+  --cut-pressed: var(--kt-gray-pressed, linear-gradient(#939393, #767676));
   --cut-ink: #111;
 }
 html:not(.dark) .kt-cut-gray {
@@ -895,7 +896,7 @@ html[data-kt-theme] .kt-head.kt-head {
   /* How far each corner stands in from the piece's box: x and y, clockwise from the top left */
   --x1: 0PX; --y1: 1PX; --x2: 2PX; --y2: 0PX; --x3: 0PX; --y3: 0PX; --x4: 2PX; --y4: 1PX;
   --head-cut: polygon(var(--x1) var(--y1), calc(100% - var(--x2)) var(--y2), calc(100% - var(--x3)) calc(100% - var(--y3)), var(--x4) calc(100% - var(--y4)));
-  --head-face: linear-gradient(#a4a4a4, #878787);
+  --head-face: var(--kt-gray, linear-gradient(#a4a4a4, #878787));
   --head-shadow: rgba(0, 0, 0, 0.32);
   /* What is free around the piece in its cell */
   --head-room: 3PX 2PX 4PX;
