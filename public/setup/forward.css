@@ -18,6 +18,7 @@ html[data-kt-theme='sepulchre'] { --bg: #3a352f; --accent: #8ccac8; --accent-rgb
 html[data-kt-theme='delirium'] { --bg: #343344; --accent: #f29200; --accent-rgb: 242, 146, 0; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='mourning'] { --bg: #554c5d; --accent: #ffa9bd; --accent-rgb: 255, 169, 189; --rail-text: #b4b6b1; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='trashpolka'] { --bg: #333333; --accent: #D7263D; --accent-rgb: 215, 38, 61; --rail-text: #bdbdbd; --grain: url('/grain-a17.png'); }
+html[data-kt-theme='exposure'] { --bg: #1d120e; --accent: #f26727; --accent-rgb: 242, 103, 39; --rail-text: #c9b698; --grain: url('/grain-a17.png'); --text: #f6ead8; }
 html[data-kt-grain='off'] { --grain: none; }
 html:lang(ar), html:lang(fa), html:lang(ur) { --script: 'Segoe UI', 'Noto Sans Arabic', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif; }
 html:lang(he) { --script: 'Segoe UI', 'Noto Sans Hebrew', 'Arial Hebrew', Arial, sans-serif; }

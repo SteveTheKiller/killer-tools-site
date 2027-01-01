@@ -1910,6 +1910,7 @@ components:
       delirium: Бред
       mourning: Траур
       trashpolka: Треш-полька
+      exposure: Экспозиция
     accentColor: Акцентный цвет
     theme: Тема
     toggleThemeSwatches: Переключить образцы темы

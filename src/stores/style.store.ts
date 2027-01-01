@@ -3,13 +3,15 @@ import type { KtAccentKey, KtThemeKey } from '@/themes';
 import { useMediaQuery, useStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { computed, nextTick, watch, watchEffect } from 'vue';
+import { EXPOSURE_ACCENT, EXPOSURE_IS_OUT } from '@/exposure';
 import { FIRST_LOOK } from '@/first-look';
 import { accentCache, accentTriple, accentVars, mainButtonVars, selectionVars, themeInputColor } from '@/themes';
 import { fieldVars } from '@/utils/cut-fields';
 import { grainTileUrl, parseColor } from '@/utils/grain-tile';
+import { whiteNames } from '@/utils/px';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
 
-const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka'];
+const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', 'blood', 'greed', 'cyanotic', 'ectoplasm', 'decay', 'malaise', 'sepulchre', 'delirium', 'mourning', 'trashpolka', ...(EXPOSURE_IS_OUT ? ['exposure' as const] : [])];
 const VALID_ACCENTS: (KtAccentKey | '')[] = ['', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'];
 
 export const useStyleStore = defineStore('style', {
@@ -38,7 +40,13 @@ export const useStyleStore = defineStore('style', {
     if (!VALID_ACCENTS.includes(ktTpAccent.value)) {
       ktTpAccent.value = 'red';
     }
-    const activeAccent = computed(() => (ktTheme.value === 'trashpolka' ? ktTpAccent.value : ktAccent.value));
+    // So does Exposure, in rust by default
+    const ktExAccent = useStorage('kt-ex-accent', EXPOSURE_ACCENT) as Ref<KtAccentKey | ''>;
+    if (!VALID_ACCENTS.includes(ktExAccent.value)) {
+      ktExAccent.value = EXPOSURE_ACCENT;
+    }
+    const accentFor = (theme: KtThemeKey) => (theme === 'trashpolka' ? ktTpAccent : theme === 'exposure' ? ktExAccent : ktAccent);
+    const activeAccent = computed(() => accentFor(ktTheme.value).value);
 
     // Film Grain switch from the theme flyout, on by default (family app
     // behavior). Off clears --kt-grain-img so every grained surface goes flat.
@@ -61,6 +69,7 @@ export const useStyleStore = defineStore('style', {
       d.setAttribute('data-kt-theme', ktTheme.value);
       d.setAttribute('data-kt-accent', activeAccent.value);
       d.setAttribute('data-kt-grain', ktGrain.value ? 'on' : 'off');
+      whiteNames.value = ktTheme.value === 'exposure';
 
       const t = accentTriple(ktTheme.value, activeAccent.value);
       // A colored theme has none of these and falls back to the static per-theme CSS table
@@ -87,18 +96,18 @@ export const useStyleStore = defineStore('style', {
       const css = getComputedStyle(d);
 
       // Text boxes and dropdowns. The one in use has the accent's line, which is dark in Light.
-      for (const [name, value] of Object.entries(fieldVars(ktTheme.value, css.getPropertyValue('--kt-accent').trim(), themeInputColor(ktTheme.value)))) {
+      for (const [name, value] of Object.entries(fieldVars(ktTheme.value, css.getPropertyValue('--kt-accent').trim(), themeInputColor(ktTheme.value, activeAccent.value), activeAccent.value))) {
         d.style.setProperty(name, value);
       }
 
       // Family film grain (KillerUI GrainTexture port): one tile for every
       // grained surface, leaning toward the accent's complement, at the
-      // theme's GrainOpacity (Black 0.18 highlights only, Light 0.20, others 0.24).
+      // theme's GrainOpacity (Black 0.18 highlights only, Light 0.20, Exposure 0.13, others 0.24).
       const accent = parseColor(css.getPropertyValue('--kt-accent'));
       const bg = parseColor(css.getPropertyValue('--kt-bg'));
       if (accent && bg) {
         const black = ktTheme.value === 'black';
-        const opacity = black ? 0.18 : ktTheme.value === 'light' ? 0.20 : 0.24;
+        const opacity = black ? 0.18 : ktTheme.value === 'light' ? 0.20 : ktTheme.value === 'exposure' ? 0.13 : 0.24;
         const url = grainTileUrl(accent, bg, opacity, black);
         if (url) {
           d.style.setProperty('--kt-grain-img', `url('${url}')`);
@@ -167,14 +176,7 @@ export const useStyleStore = defineStore('style', {
     };
 
     const setAccent = (name: KtAccentKey | '') => {
-      applyThemed(() => {
-        if (ktTheme.value === 'trashpolka') {
-          ktTpAccent.value = name;
-        }
-        else {
-          ktAccent.value = name;
-        }
-      });
+      applyThemed(() => (accentFor(ktTheme.value).value = name));
     };
 
     const setGrain = (on: boolean) => {
@@ -191,7 +193,7 @@ export const useStyleStore = defineStore('style', {
     return {
       ktTheme,
       ktAccent,
-      ktTpAccent,
+      accentFor,
       activeAccent,
       ktGrain,
       isDarkTheme,

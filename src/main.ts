@@ -17,6 +17,7 @@ import 'virtual:uno.css';
 import '@/assets/kt-terminal.css';
 import '@/assets/kt-cut-paper.css';
 import '@/assets/kt-trash-polka.css';
+import '@/assets/kt-exposure.css';
 
 // Pages come from the server first (public/sw-pages.js), but an open tab keeps
 // its build until the worker notices a new one. Browsers only look on a full

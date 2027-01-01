@@ -21,7 +21,7 @@ const styleStore = useStyleStore();
 
 // The site's logo, icon and name in one picture: in two lines in the menu, in one line in the low bar, and only the
 // words there on phones. It is the same in every theme and accent, with other paint and a lighter shadow on Light.
-const look = computed(() => (styleStore.isDarkTheme ? 'dark' : 'light'));
+const look = computed(() => (styleStore.ktTheme === 'exposure' ? 'exposure' : styleStore.isDarkTheme ? 'dark' : 'light'));
 const stackedSrc = computed(() => `/brand/killertools-whole-stacked-${look.value}.png`);
 const wholeSrc = computed(() => `/brand/killertools-whole-${look.value}.png`);
 const wordsSrc = computed(() => `/brand/killertools-wordmark-${look.value}.png`);

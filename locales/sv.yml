@@ -1879,6 +1879,7 @@ components:
       delirium: Delirium
       mourning: Sorg
       trashpolka: Skräppolka
+      exposure: Exponering
     accentColor: Accentfärg
     theme: Tema
     toggleThemeSwatches: Visa/dölj temaprover

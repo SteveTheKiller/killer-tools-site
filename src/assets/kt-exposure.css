@@ -1,0 +1,35 @@
+/* ── Exposure: a damaged strip of film, ported from KillerUI ─────────────────
+   The accent colors the whole window. Its surfaces are in src/exposure.ts, and the
+   build writes them in here. The red pencil, the paper of the gray buttons and of
+   the table headers, and Delete are the same in every accent. */
+
+/* %EXPOSURE_COLORS% */
+
+html[data-kt-theme='exposure'] {
+  --kt-rail-text: #c9b698;
+  --kt-grain-img: url('/grain-a17.png');
+  --kt-paper: linear-gradient(#cdbfa4, #b6a78b);
+}
+
+/* Cards are the menus' color in the other themes, which is darker than this page already is */
+html[data-kt-theme='exposure'] { --kt-term-bg: var(--kt-panel); }
+
+/* ── Headings: light letters in a ring of grease pencil, not on a stroke ── */
+html[data-kt-theme='exposure'] [data-marker][data-marker][data-marker] {
+  --marker-ink: #e5261f;
+  color: #f6ead6 !important;
+}
+/* ringRoom() in utils/marker-stroke.ts */
+html[data-kt-theme='exposure'] [data-marker]:not(.kt-tab-name)::before {
+  inset: calc(-1 * round(0.3em, 1PX)) calc(-8em / 13) calc(-1 * round(0.3em, 1PX)) calc(-7.5em / 13);
+}
+
+/* ── Paper: the gray buttons and the headers of tables ── */
+html[data-kt-theme='exposure'] .kt-cut-gray {
+  --cut-face: var(--kt-paper);
+  --cut-ink: #1d120e;
+}
+html[data-kt-theme='exposure'] .kt-head.kt-head {
+  --head-face: var(--kt-paper);
+  color: #1d120e;
+}

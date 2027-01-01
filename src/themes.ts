@@ -1,4 +1,5 @@
 import type { GlobalThemeOverrides } from 'naive-ui';
+import { exposure, EXPOSURE_ACCENT, EXPOSURE_IS_OUT, EXPOSURE_ON_FILL, EXPOSURE_QUIET, EXPOSURE_TEXT } from './exposure';
 
 // ── KillerTools Grunge theme engine: six family themes + per-theme accents,
 // ported from the apps/landing pages. What a first visit gets is in first-look.ts.
@@ -6,18 +7,22 @@ import type { GlobalThemeOverrides } from 'naive-ui';
 // colored themes (Blood, Greed, Cyanotic) have fixed palettes.
 
 export type KtThemeKey = 'dark' | 'light' | 'black' | 'blood' | 'greed' | 'cyanotic'
-  | 'ectoplasm' | 'decay' | 'malaise' | 'sepulchre' | 'delirium' | 'mourning' | 'trashpolka';
+  | 'ectoplasm' | 'decay' | 'malaise' | 'sepulchre' | 'delirium' | 'mourning' | 'trashpolka' | 'exposure';
 export type KtAccentKey = 'red' | 'orange' | 'yellow' | 'green' | 'teal' | 'blue' | 'purple' | 'magenta';
-export type KtAccentFamily = 'dark' | 'light' | 'black' | 'trashpolka';
+export type KtAccentFamily = 'dark' | 'light' | 'black' | 'trashpolka' | 'exposure';
 
 export const NEUTRAL_THEMES: KtThemeKey[] = ['dark', 'light', 'black'];
 
-// Themes with an accent picker: the neutral three plus Trash Polka, which keeps
-// its own accent choice (KillerUI stores it per family, Red by default)
-export const ACCENT_THEMES: KtThemeKey[] = [...NEUTRAL_THEMES, 'trashpolka'];
+// Themes with an accent picker: the neutral three plus Trash Polka and Exposure, which keep
+// their own accent choices (KillerUI stores them per family, Red and Orange by default)
+export const ACCENT_THEMES: KtThemeKey[] = [...NEUTRAL_THEMES, 'trashpolka', 'exposure'];
 
 export function accentFamilyOf(theme: KtThemeKey): KtAccentFamily | null {
-  return theme === 'light' || theme === 'black' || theme === 'dark' || theme === 'trashpolka' ? theme : null;
+  return ACCENT_THEMES.includes(theme) ? theme as KtAccentFamily : null;
+}
+
+function fromExposure<T>(pick: (look: typeof exposure.red) => T) {
+  return Object.fromEntries(Object.entries(exposure).map(([accent, look]) => [accent, pick(look)])) as Record<KtAccentKey, T>;
 }
 
 // Per-family accent palette, copied from the app (kf.js ACCENTS). Trash Polka
@@ -29,7 +34,13 @@ export const ktAccents: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
   dark: { red: '#E25A55', orange: '#E8962C', yellow: '#EAD900', green: '#22BB56', teal: '#1FB8A8', blue: '#50AEE8', purple: '#C08FE6', magenta: '#FF6CD1' },
   light: { red: '#FF6F61', orange: '#FF9F33', yellow: '#FFE81A', green: '#6BE45C', teal: '#38DCCB', blue: '#5CC4FF', purple: '#BB80FF', magenta: '#FF7AD0' },
   black: { red: '#FF2929', orange: '#FF910A', yellow: '#FFEB00', green: '#00FF66', teal: '#0AFFE7', blue: '#298DFF', purple: '#BD37FF', magenta: '#FF2BBD' },
+  exposure: fromExposure(look => look.bright),
 };
+
+/** The color of an accent in the menu. Exposure shows the dark one that fills things, and keeps the bright one for what is small. */
+export function accentSwatch(family: KtAccentFamily, accent: KtAccentKey) {
+  return family === 'exposure' ? exposure[accent].fill : ktAccents[family][accent];
+}
 
 // Theme default accents (used when the user has not picked one)
 export const THEME_DEFAULT_ACCENT: Partial<Record<KtThemeKey, KtAccentKey>> = {
@@ -37,6 +48,7 @@ export const THEME_DEFAULT_ACCENT: Partial<Record<KtThemeKey, KtAccentKey>> = {
   light: 'blue',
   black: 'teal',
   trashpolka: 'red',
+  exposure: EXPOSURE_ACCENT,
 };
 
 // The muted accent per family and accent, one flat color each, for tab stripes and
@@ -46,13 +58,14 @@ const ktAccentSel: Record<KtAccentFamily, Record<KtAccentKey, string>> = {
   dark: { red: '#5E1C1C', orange: '#5E3B16', yellow: '#2A2908', green: '#1C5E38', teal: '#1C5E5C', blue: '#1C3B5E', purple: '#411C5E', magenta: '#2A0D24' },
   black: { red: '#380000', orange: '#4E2900', yellow: '#2E2B00', green: '#003314', teal: '#003832', blue: '#0A2C50', purple: '#250038', magenta: '#2E0022' },
   light: ktAccents.light,
+  exposure: fromExposure(look => look.marker),
 };
 
 // What Light draws in place of the accent wherever something is thin, and the words on its inks
 const LIGHT_THIN = '#24231C';
 
 // The lightest paper that small text in the accent lies on: a card with an output box in it, and the page
-const TEXT_GROUNDS: Record<Exclude<KtAccentFamily, 'light'>, [card: string, page: string]> = {
+const TEXT_GROUNDS: Record<Exclude<KtAccentFamily, 'light' | 'exposure'>, [card: string, page: string]> = {
   dark: ['#262626', '#333333'],
   black: ['#383838', '#202020'],
   trashpolka: ['#2a2a2a', '#333333'],
@@ -107,7 +120,12 @@ export function accentTriple(theme: KtThemeKey, accent?: KtAccentKey | ''): Acce
     // Text, icons and outlines are dark; sel is the ink that fills things
     return { base: LIGHT_THIN, hover: LIGHT_THIN, pressed: LIGHT_THIN, sel, rgb: hexToRgb(LIGHT_THIN) };
   }
-  const [text, pageText] = TEXT_GROUNDS[fam].map(ground => readableOn(ground, base));
+  const grounds = fam === 'exposure' ? [exposure[name].surface, exposure[name].page] : TEXT_GROUNDS[fam];
+  const [text, pageText] = grounds.map(ground => readableOn(ground, base));
+  if (fam === 'exposure') {
+    const { hover, pressed } = exposure[name];
+    return { base, hover, pressed, sel, rgb: hexToRgb(base), text, pageText };
+  }
   if (fam === 'trashpolka') {
     // KillerUI Trash Polka: hover and pressed are the base ink itself
     return { base, hover: base, pressed: base, sel, rgb: hexToRgb(base), text, pageText };
@@ -173,6 +191,7 @@ const ACCENT_SELECTION: Record<KtAccentFamily, Record<KtAccentKey, SelectionLook
     purple: ['#8a4cc2', '#7741a7', '#ffffff'],
     magenta: ['#e4588e', '#cd4f80', '#111111'],
   },
+  exposure: fromExposure(look => [look.top, look.bottom, EXPOSURE_ON_FILL]),
 };
 const THEME_SELECTION: Record<Exclude<KtThemeKey, KtAccentFamily>, SelectionLook> = {
   blood: ['#f8c99e', '#d0a884', '#2c1012'],
@@ -253,7 +272,9 @@ function veil(fills: string[], words: string, steps: number, colors: ('#ffffff' 
 // The accent the way the first-paint script in index.html reads it
 export function accentCache(theme: KtThemeKey, accent?: KtAccentKey | ''): string | null {
   const triple = accentTriple(theme, accent);
-  return triple && [triple.base, triple.pressed, triple.rgb.join(', '), triple.sel].join('|');
+  // Exposure's accents color the page as well
+  const page = theme === 'exposure' ? [exposure[accent || EXPOSURE_ACCENT].page] : [];
+  return triple && [triple.base, triple.pressed, triple.rgb.join(', '), triple.sel, ...page].join('|');
 }
 
 // An empty check box looks like an empty text field (utils/cut-fields.ts)
@@ -520,7 +541,8 @@ function buildLightOverrides(t: AccentTriple): GlobalThemeOverrides {
 }
 
 // Surface palettes for the dark-family themes (accent fields injected per call)
-const SURFACES: Record<Exclude<KtThemeKey, 'light'>, Omit<DarkPalette, 'accent' | 'accentHex' | 'accentHover' | 'accentPressed' | 'accentSmall'>> = {
+type Surfaces = Omit<DarkPalette, 'accent' | 'accentHex' | 'accentHover' | 'accentPressed' | 'accentSmall'>;
+const SURFACES: Record<Exclude<KtThemeKey, 'light' | 'exposure'>, Surfaces> = {
   black: { bg: '#161616', chrome: '#000000', chromeBorder: '#1f1f1f', panel: '#000000', panelBorder: '#2a2a2a', input: '#000000', popup: '#202020', tableTd: '#161616', tableTh: '#161616', notif: '#202020' },
   dark: { bg: '#333333', chrome: '#1c1c1c', chromeBorder: '#3f3f3f', panel: '#3a3a3a', panelBorder: '#3f3f3f', input: '#2b2b2b', popup: '#141414', tableTd: '#2f2f2f', tableTh: '#262626', notif: '#141414' },
   // In these three a text field has the color of the bars, like KillerUI's TextFieldBrush
@@ -539,6 +561,14 @@ const SURFACES: Record<Exclude<KtThemeKey, 'light'>, Omit<DarkPalette, 'accent' 
   // KillerUI Themes/TrashPolka.xaml: Surface #333 pane, black chrome, Pane #3a3a3a cards
   trashpolka: { bg: '#333333', chrome: '#000000', chromeBorder: '#3f3f3f', panel: '#3a3a3a', panelBorder: '#4a4a4a', input: '#000000', popup: '#121212', tableTd: '#3a3a3a', tableTh: '#2e2e2e', notif: '#121212', text: '#f2f2f2', text2: '#bdbdbd' },
 };
+
+function surfacesOf(theme: Exclude<KtThemeKey, 'light'>, accent?: KtAccentKey | ''): Surfaces {
+  if (theme !== 'exposure') {
+    return SURFACES[theme];
+  }
+  const { page, bars, edge, surface, field, menu, lineHover } = exposure[accent || EXPOSURE_ACCENT];
+  return { bg: page, chrome: bars, chromeBorder: edge, panel: surface, panelBorder: edge, input: field, popup: menu, tableTd: page, tableTh: surface, notif: menu, inputHover: lineHover, text: EXPOSURE_TEXT, text2: EXPOSURE_QUIET };
+}
 
 // Fixed button/control colors for the colored themes (landing --btn):
 // Blood/Cyanotic solid controls are green, Greed's are gold. Text accents for
@@ -563,7 +593,7 @@ export function buildOverridesFor(theme: KtThemeKey, accent?: KtAccentKey | ''):
   if (theme === 'light') {
     return buildLightOverrides(t);
   }
-  const s = SURFACES[theme as Exclude<KtThemeKey, 'light'>];
+  const s = surfacesOf(theme, accent);
   return buildDarkOverrides({ ...s, accent: t.rgb, accentHex: t.base, accentHover: t.hover, accentPressed: t.pressed, accentSmall: t.text ?? t.base });
 }
 
@@ -593,6 +623,7 @@ export const ktThemes: KtThemeDef[] = [
   { key: 'delirium', label: 'Delirium', isDark: true, swatchBg: '#641d25', swatchAccent: '#f29200' },
   { key: 'mourning', label: 'Mourning', isDark: true, swatchBg: '#554c5d', swatchAccent: '#ffa9bd' },
   { key: 'trashpolka', label: 'Trash Polka', isDark: true, swatchBg: '#000000', swatchAccent: '#D7263D' },
+  ...(EXPOSURE_IS_OUT ? [{ key: 'exposure', label: 'Exposure', isDark: true, swatchBg: exposure.orange.page, swatchAccent: exposure.orange.fill } as const] : []),
 ];
 
 export const ktThemeByKey = Object.fromEntries(ktThemes.map(t => [t.key, t])) as Record<KtThemeKey, KtThemeDef>;
@@ -614,9 +645,9 @@ export function mainButtonVars(theme: KtThemeKey, accent?: KtAccentKey | ''): Re
 
 // Field (text input) fill for a colored theme; neutral themes return null and
 // keep their tuned CSS field tones
-export function themeInputColor(theme: KtThemeKey): string | null {
+export function themeInputColor(theme: KtThemeKey, accent?: KtAccentKey | ''): string | null {
   if (NEUTRAL_THEMES.includes(theme)) {
     return null;
   }
-  return SURFACES[theme as Exclude<KtThemeKey, 'light'>]?.input ?? null;
+  return surfacesOf(theme as Exclude<KtThemeKey, 'light'>, accent)?.input ?? null;
 }

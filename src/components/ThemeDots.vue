@@ -3,7 +3,7 @@ import type { KtAccentKey, KtThemeKey } from '@/themes';
 import { useEventListener, useStorage } from '@vueuse/core';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useStyleStore } from '@/stores/style.store';
-import { ACCENT_THEMES, accentFamilyOf, ktAccents, ktThemes, THEME_DEFAULT_ACCENT } from '@/themes';
+import { ACCENT_THEMES, accentFamilyOf, accentSwatch, ktThemes, THEME_DEFAULT_ACCENT } from '@/themes';
 import { px } from '@/utils/px';
 
 const { t } = useI18n();
@@ -26,7 +26,7 @@ function accentLabel(name: KtAccentKey) {
   return t(ACCENT_LABEL_KEYS[name]);
 }
 
-// Accents apply to the neutral themes (Dark / Light / Black) and Trash Polka
+// Accents apply to the neutral themes (Dark / Light / Black), Trash Polka and Exposure
 const accentsVisible = computed(() => ACCENT_THEMES.includes(styleStore.ktTheme));
 
 const accentFamily = computed(() => accentFamilyOf(styleStore.ktTheme) ?? 'dark');
@@ -34,9 +34,9 @@ const accentFamily = computed(() => accentFamilyOf(styleStore.ktTheme) ?? 'dark'
 const effectiveAccent = computed(() =>
   styleStore.activeAccent || THEME_DEFAULT_ACCENT[styleStore.ktTheme] || 'teal');
 
-// The theme dots for neutral themes show the shared neutral accent; Trash Polka's shows its own
+// The theme dots for neutral themes show the shared neutral accent; Trash Polka's and Exposure's show their own
 function dotAccentFor(key: KtThemeKey) {
-  return (key === 'trashpolka' ? styleStore.ktTpAccent : styleStore.ktAccent) || THEME_DEFAULT_ACCENT[key] || 'teal';
+  return styleStore.accentFor(key).value || THEME_DEFAULT_ACCENT[key] || 'teal';
 }
 
 // The themes are in a menu behind the piece that shows the current one
@@ -89,7 +89,7 @@ useEventListener(document, 'keydown', (e: KeyboardEvent) => {
 });
 
 function accentColor(name: KtAccentKey) {
-  return ktAccents[accentFamily.value][name];
+  return accentSwatch(accentFamily.value, name);
 }
 
 function themeDotAccent(theme: typeof ktThemes[number]) {
@@ -97,7 +97,7 @@ function themeDotAccent(theme: typeof ktThemes[number]) {
   if (!family) {
     return theme.swatchAccent;
   }
-  return ktAccents[family][dotAccentFor(theme.key)];
+  return accentSwatch(family, dotAccentFor(theme.key));
 }
 
 function swatchStyle(theme: typeof ktThemes[number]) {

@@ -8,6 +8,9 @@ query?.addEventListener?.('change', () => (desktop.value = query.matches));
 
 export const isDesktop = computed(() => desktop.value);
 
+/** True in the theme Exposure, where the accents are dark and the names in the logos white. The style store sets it. */
+export const whiteNames = ref(false);
+
 /** A size in script or on a component, the way the CSS gets it: as written on phones, the real one from 766px up. */
 export function px(size: number, kind?: SizeKind): number {
   return desktop.value ? realSize(size, kind) : size;
@@ -17,7 +20,8 @@ export function px(size: number, kind?: SizeKind): number {
  * A small picture by its width ('w') or height ('h'): on desktop screens a file of exactly that size, or twice that.
  * scripts/small-pictures.py makes the files. A new picture or size has to go in its list.
  */
-export function picture(src: string, size: number, by: 'w' | 'h' = 'w') {
+export function picture(source: string, size: number, by: 'w' | 'h' = 'w') {
+  const src = whiteNames.value ? source.replace('-whole-dark', '-whole-exposure') : source;
   if (!desktop.value) {
     return { src };
   }

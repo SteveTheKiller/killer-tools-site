@@ -64,7 +64,7 @@
        white flash and no theme flicker (same trick as the landing pages). */
     (function () {
       var d = document.documentElement;
-      var bg = { dark: '#333333', light: '#e0e0e0', black: '#161616', blood: '#4c2328', greed: '#00462d', cyanotic: '#003a5a', ectoplasm: '#293c3f', decay: '#403f3b', malaise: '#303638', sepulchre: '#3a352f', delirium: '#343344', mourning: '#554c5d', trashpolka: '#333333' };
+      var bg = { dark: '#333333', light: '#e0e0e0', black: '#161616', blood: '#4c2328', greed: '#00462d', cyanotic: '#003a5a', ectoplasm: '#293c3f', decay: '#403f3b', malaise: '#303638', sepulchre: '#3a352f', delirium: '#343344', mourning: '#554c5d', trashpolka: '#333333', exposure: '#1d120e' };
       /* The build fills in the look of a first visit from src/first-look.ts */
       var t = '%FIRST_THEME%';
       var first = '%FIRST_ACCENT%';
@@ -87,8 +87,13 @@
         d.setAttribute('data-kt-accent', ink);
         ['page-' + ink, 'page-gray', 'chrome-' + ink, 'chrome-gray'].forEach(function (name) { new Image().src = '/brand/tp-' + name + '.avif'; });
       }
-      /* Saved accent (neutral themes only), cached by the style store */
-      if ({ dark: 1, light: 1, black: 1, trashpolka: 1 }[t]) {
+      /* Exposure's accent colors the whole page */
+      if (t === 'exposure') {
+        try { d.setAttribute('data-kt-accent', (localStorage.getItem('kt-ex-accent') || 'orange').replace(/[^a-z]/g, '')); }
+        catch (e) {}
+      }
+      /* Saved accent (themes that have a choice), cached by the style store */
+      if ({ dark: 1, light: 1, black: 1, trashpolka: 1, exposure: 1 }[t]) {
         try {
           var v = localStorage.getItem('kt-av') || first;
           if (v) {
@@ -97,6 +102,7 @@
             d.style.setProperty('--kt-accent-2', s[1]);
             if (s[2]) { d.style.setProperty('--kt-accent-rgb', s[2]); }
             if (s[3]) { d.style.setProperty('--kt-accent-sel', s[3]); }
+            if (s[4] && t === 'exposure') { d.style.backgroundColor = s[4]; }
           }
         }
         catch (e) {}

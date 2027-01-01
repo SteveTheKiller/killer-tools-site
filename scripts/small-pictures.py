@@ -12,6 +12,9 @@ from PIL import Image
 
 PUBLIC = Path(__file__).resolve().parent.parent / 'public'
 
+# Exposure's logos have white names, see picture() in src/utils/px.ts
+LOOKS = ('dark', 'light', 'exposure')
+
 WIDE = {
     'app-icon-512': (44,),
     'android-chrome-192x192': (38, 44),
@@ -19,28 +22,28 @@ WIDE = {
     'brand/mcp': (44,),
     **{f'brand/{app}-icon': (44,) for app in ('kp', 'kn', 'ks', 'ksh', 'kd', 'kb', 'kst')},
     # At the top of their pages
-    **{f'brand/killersetup-whole-{look}': (534,) for look in ('dark', 'light')},
-    **{f'brand/killermcp-whole-{look}': (469,) for look in ('dark', 'light')},
+    **{f'brand/killersetup-whole-{look}': (534,) for look in LOOKS},
+    **{f'brand/killermcp-whole-{look}': (469,) for look in LOOKS},
     # The site's own logo, in two lines in the menu
-    **{f'brand/killertools-whole-stacked-{look}': (240,) for look in ('dark', 'light')},
+    **{f'brand/killertools-whole-stacked-{look}': (240,) for look in LOOKS},
 }
 HIGH = {
     # In the cards, the sidebar, the search, and on the About page
     f'brand/{app}-whole-{look}': (32, 33, 39, 64)
     for app in ('killerpdf', 'killernotes', 'killerscan', 'killershell', 'killendar', 'killerbench', 'killershot')
-    for look in ('dark', 'light')
+    for look in LOOKS
 } | {
     # Only in the sidebar
     f'brand/killermcp-whole-{look}': (33,)
-    for look in ('dark', 'light')
+    for look in LOOKS
 } | {
     # On the front page, in the search, and in the top bar
     f'brand/killersetup-whole-{look}': (36, 39, 58)
-    for look in ('dark', 'light')
+    for look in LOOKS
 } | {
     # In the top bar while the menu is closed
     f'brand/killertools-whole-{look}': (38,)
-    for look in ('dark', 'light')
+    for look in LOOKS
 }
 SCALE = .9
 

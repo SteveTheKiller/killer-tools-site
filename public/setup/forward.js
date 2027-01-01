@@ -80,10 +80,14 @@
   if (theme) {
     root.setAttribute('data-kt-theme', theme);
     const accent = saved('kt-av').split('|');
-    if (/^(?:dark|light|black|trashpolka)$/.test(theme) && accent.length > 3) {
+    if (/^(?:dark|light|black|trashpolka|exposure)$/.test(theme) && accent.length > 3) {
       root.style.setProperty('--accent', accent[0]);
       root.style.setProperty('--accent-rgb', accent[2]);
       root.style.setProperty('--ink', accent[3]);
+      // Exposure's accent colors the page as well
+      if (theme === 'exposure' && accent[4]) {
+        root.style.setProperty('--bg', accent[4]);
+      }
     }
   }
   // landing-ink.js draws the marker stroke behind the heading while this is set.

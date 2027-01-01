@@ -1884,6 +1884,7 @@ components:
       delirium: Delirium
       mourning: Trauer
       trashpolka: Müllpolka
+      exposure: Belichtung
     accentColor: Akzentfarbe
     theme: Design
     toggleThemeSwatches: Design-Farbmuster umschalten

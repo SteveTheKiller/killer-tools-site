@@ -1879,6 +1879,7 @@ components:
       delirium: Delírium
       mourning: Gyász
       trashpolka: Szemétpolka
+      exposure: Expozíció
     accentColor: 'Kiemelőszín'
     theme: 'Téma'
     toggleThemeSwatches: Téma minták be- vagy kikapcsolása

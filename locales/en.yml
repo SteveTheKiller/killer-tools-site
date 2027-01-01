@@ -1879,6 +1879,7 @@ components:
       delirium: Delirium
       mourning: Mourning
       trashpolka: Trash Polka
+      exposure: Exposure
     accentColor: Accent color
     theme: Theme
     toggleThemeSwatches: Toggle theme swatches

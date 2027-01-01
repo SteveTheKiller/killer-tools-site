@@ -1883,6 +1883,7 @@ components:
       delirium: Delirio
       mourning: Luto
       trashpolka: Polca basura
+      exposure: Exposición
     accentColor: Color de acento
     theme: Tema
     toggleThemeSwatches: Mostrar u ocultar muestras de tema

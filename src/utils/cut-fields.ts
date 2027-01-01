@@ -1,4 +1,5 @@
-import type { KtThemeKey } from '@/themes';
+import type { KtAccentKey, KtThemeKey } from '@/themes';
+import { exposure, EXPOSURE_ACCENT } from '@/exposure';
 
 // Text boxes and dropdown fields cut from paper (Controls/CutFace.cs in KillerUI). A field has no layers of its own to draw
 // on as a button has, so it is clipped to its cut and the thin line along the cut is a picture in its background. In such a
@@ -12,7 +13,7 @@ const CUTS = [
 ];
 
 /** The fill, and the line at rest and under the pointer: the kit's TextFieldBrush, InputBorderBrush and InputHoverBrush. */
-const FIELDS: Record<KtThemeKey, [fill: string, line: string, hover: string]> = {
+const FIELDS: Record<Exclude<KtThemeKey, 'exposure'>, [fill: string, line: string, hover: string]> = {
   black: ['#0e0e0e', '#282828', '#aaaaaa'],
   dark: ['#101010', '#2e2e2e', '#707070'],
   light: ['#f2f2f2', '#8a8a8a', '#5e5e5e'],
@@ -45,8 +46,9 @@ function picture([ax, ay, bx, by, cx, cy, dx, dy]: number[], color: string, widt
  * The variables that .kt-field in kt-cut-paper.css draws with. A theme with a field color of its own gives it here.
  * An empty check box has the same fill and the same line, from --kt-input and --kt-field-line.
  */
-export function fieldVars(theme: KtThemeKey, focus: string, own?: string | null): Record<string, string> {
-  const [fill, line, hover] = FIELDS[theme];
+export function fieldVars(theme: KtThemeKey, focus: string, own?: string | null, accent?: KtAccentKey | ''): Record<string, string> {
+  const film = exposure[accent || EXPOSURE_ACCENT];
+  const [fill, line, hover] = theme === 'exposure' ? ['', film.line, film.lineHover] : FIELDS[theme];
   const vars: Record<string, string> = { '--kt-input': fill || own || '#101010', '--kt-field-line': line };
   const width = theme === 'light' ? 3 : 2;
   CUTS.forEach((cut, i) => {
