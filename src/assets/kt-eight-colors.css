@@ -29,6 +29,12 @@ html[data-kt-grain='off'] { --window-grain: none !important; }
 html.dark[data-kt-window] .n-layout.content-col { background-image: var(--window-grain), linear-gradient(var(--kt-chrome), var(--kt-chrome)) !important; }
 html[data-kt-window] .kt-cut-close.kt-cut-close.kt-cut-close:not(:hover, :active, :focus-visible) { --cut-ink: var(--kt-window-close, #ff8a8a); }
 
+/* The app logos have the bright border of Light in every color, on the dark page as well */
+html[data-kt-window] :is(.wm-menu-dark.wm-menu, .tc-wm-dark.tc-wm, .cp-wm-dark.cp-wm, .app-wm.wm-dark, .tb-setup-wm.on-dark, .home-setup-wm.on-dark),
+html[data-kt-window] h1 .on-dark { display: none; }
+html[data-kt-window] :is(.wm-menu-light.wm-menu, .tc-wm-light.tc-wm, .cp-wm-light.cp-wm, .app-wm.wm-light, .tb-setup-wm.on-light, .home-setup-wm.on-light) { display: block; }
+html[data-kt-window] h1 .on-light { display: inline; }
+
 /* Lavender is too light for a paler row with white words on it, so there a row gets darker under the pointer */
 @media (hover: hover) {
   html[data-kt-window='dark'] .n-menu .n-menu-item-content:not(.n-menu-item-content--selected):hover::before { background: rgba(0, 0, 0, 0.3); }
@@ -57,10 +63,6 @@ html[data-kt-window='light'] .content { box-shadow: 0 0 16px 1px rgba(0, 0, 0, 0
 }
 html.dark[data-kt-window='light'] .n-menu .n-menu-item-content:not(.n-menu-item-content--selected):active::before { background: rgba(0, 0, 0, 0.27); }
 html[data-kt-window='light'] #kt-sider .n-menu-item-content-header { text-shadow: none !important; }
-html[data-kt-window='light'] #kt-sider .wm-menu-dark,
-html[data-kt-window='light'] .kt-titlebar-shell :is(.cp-wm-dark, .tb-setup-wm.on-dark) { display: none; }
-html[data-kt-window='light'] #kt-sider .wm-menu-light,
-html[data-kt-window='light'] .kt-titlebar-shell :is(.cp-wm-light, .tb-setup-wm.on-light) { display: block; }
 html[data-kt-window='light'] #kt-sider .toggle-bar::before { background-color: var(--kt-window-text); }
 
 /* Buttons on the bars */

@@ -48,6 +48,24 @@ for (const [color, isLight] of [['red', true], ['purple', false]] as const) {
   });
 }
 
+for (const color of ['purple', 'green']) {
+  test(`every app logo of Mourning in ${color} has the bright border, on the page and on the bars`, async ({ page }) => {
+    await open(page, color);
+    await page.locator('.palette-btn').click();
+    await page.locator('.palette-card input').fill('killer');
+    await page.locator('.palette-card .cp-option img:visible').first().waitFor();
+    for (const path of ['', '/', '/about', '/setup', '/mcp']) {
+      if (path) {
+        await page.goto(path);
+        await page.locator('.n-layout.content img[src*="-whole-"]:visible').first().waitFor();
+      }
+      const logos = await page.locator('img[src*="-whole-"]:visible').evaluateAll(images => images.map(image => image.getAttribute('src')!));
+      expect(logos.length, path).toBeGreaterThan(1);
+      expect(logos.filter(src => !src.includes('-whole-light')), path).toEqual([]);
+    }
+  });
+}
+
 test('Film Grain off takes the grain from the light bars as well', async ({ page }) => {
   await open(page, 'red', { 'kt-grain': 'false' });
   for (const selector of ['#kt-sider', '.kt-titlebar-shell', '.n-layout.content-col', '.n-layout.content']) {
