@@ -1745,7 +1745,7 @@ tools:
       EmbeddedDestination: Vsebuje drug spletni cilj. Preusmeritve niso bile obiskane.
       HiddenCharacters: Skriti znaki lahko prikrijejo ta naslov.
       DisguisedDownload: Pred drugo pripono je skrita pripona izvršljive datoteke.
-      UnsupportedScheme: Killer Tools odpira samo spletne povezave.
+      UnsupportedScheme: Odpreti je mogoče samo spletne povezave.
       InvalidAddress: To ni veljaven spletni naslov.
     scanClear: Ni najdenih težav
     scanReview: Preverite pred odpiranjem

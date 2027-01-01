@@ -1745,7 +1745,7 @@ tools:
       EmbeddedDestination: Bevat een andere webbestemming. Omleidingen zijn niet gevolgd.
       HiddenCharacters: Verborgen tekens kunnen dit adres vermommen.
       DisguisedDownload: Een uitvoerbare extensie is verstopt vóór een andere extensie.
-      UnsupportedScheme: Killer Tools opent alleen webkoppelingen.
+      UnsupportedScheme: Alleen webkoppelingen kunnen worden geopend.
       InvalidAddress: Dit is geen geldig webadres.
     scanClear: Geen problemen gevonden
     scanReview: Controleer voor het openen

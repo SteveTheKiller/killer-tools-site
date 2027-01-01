@@ -84,7 +84,7 @@ test('a blocked link says why, and also shows without a reason', async ({ page }
   const results = page.locator('.qr-result');
   await expect(results).toHaveCount(3);
   await expect(results.getByText('Opening blocked', { exact: true })).toHaveCount(3);
-  await expect(results.nth(0).locator('.qr-warnings')).toHaveText('Killer Tools opens web links only.');
+  await expect(results.nth(0).locator('.qr-warnings')).toHaveText('Only web links can be opened.');
   await expect(results.nth(1).locator('.qr-warnings')).toHaveText('This isn\'t a valid web address.');
   await expect(results.nth(2).locator('.qr-warnings')).toHaveCount(0);
   await expect(page.getByTestId('qr-open')).toHaveCount(0);

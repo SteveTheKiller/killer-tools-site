@@ -1745,7 +1745,7 @@ tools:
       EmbeddedDestination: इसमें एक और वेब गंतव्य मौजूद है। रीडायरेक्ट का पालन नहीं किया गया।
       HiddenCharacters: छिपे हुए वर्ण इस एड्रेस को भेस में छिपा सकते हैं।
       DisguisedDownload: दूसरे एक्सटेंशन से पहले एक एक्ज़ीक्यूटेबल एक्सटेंशन छिपा हुआ है।
-      UnsupportedScheme: Killer Tools केवल वेब लिंक खोलता है।
+      UnsupportedScheme: केवल वेब लिंक खोले जा सकते हैं।
       InvalidAddress: यह मान्य वेब पता नहीं है।
     scanClear: कोई समस्या नहीं मिली
     scanReview: खोलने से पहले जाँचें

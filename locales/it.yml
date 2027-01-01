@@ -1562,7 +1562,7 @@ tools:
       EmbeddedDestination: "Contiene un’altra destinazione web. I reindirizzamenti non sono stati seguiti."
       HiddenCharacters: "I caratteri nascosti possono mascherare questo indirizzo."
       DisguisedDownload: "Un’estensione eseguibile è nascosta prima di un’altra estensione."
-      UnsupportedScheme: "Killer Tools apre solo link web."
+      UnsupportedScheme: "Si possono aprire solo link web."
       InvalidAddress: "Questo non è un indirizzo web valido."
     scanClear: "Nessun problema rilevato"
     scanReview: "Controllare prima di aprire"

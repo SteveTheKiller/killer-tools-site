@@ -1562,7 +1562,7 @@ tools:
       EmbeddedDestination: "Zawiera inny adres docelowy. Przekierowania nie były śledzone."
       HiddenCharacters: "Ukryte znaki mogą maskować ten adres."
       DisguisedDownload: "Rozszerzenie pliku wykonywalnego jest ukryte przed innym rozszerzeniem."
-      UnsupportedScheme: "Killer Tools otwiera tylko łącza internetowe."
+      UnsupportedScheme: "Można otwierać tylko łącza internetowe."
       InvalidAddress: "To nie jest prawidłowy adres internetowy."
     scanClear: "Nie znaleziono problemów"
     scanReview: "Sprawdź przed otwarciem"

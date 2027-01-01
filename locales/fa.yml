@@ -1745,7 +1745,7 @@ tools:
       EmbeddedDestination: "مقصد وب دیگری را شامل می‌شود. تغییر مسیرها دنبال نشدند."
       HiddenCharacters: "نویسه‌های پنهان می‌توانند ماهیت واقعی این آدرس را پنهان کنند."
       DisguisedDownload: "یک پسوند اجرایی پیش از پسوند دیگر پنهان شده است."
-      UnsupportedScheme: "Killer Tools فقط پیوندهای وب را باز می‌کند."
+      UnsupportedScheme: "فقط پیوندهای وب باز می‌شوند."
       InvalidAddress: "این نشانی وب معتبر نیست."
     scanClear: "مشکلی یافت نشد"
     scanReview: "پیش از باز کردن بررسی کنید"

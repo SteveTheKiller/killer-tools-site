@@ -1703,7 +1703,7 @@ tools:
       EmbeddedDestination: "Başka bir web hedefi içeriyor. Yönlendirmeler takip edilmedi."
       HiddenCharacters: "Gizli karakterler bu adresi gizleyebilir."
       DisguisedDownload: "Çalıştırılabilir bir uzantı başka bir uzantıdan önce gizlenmiş."
-      UnsupportedScheme: "Killer Tools yalnızca web bağlantılarını açar."
+      UnsupportedScheme: "Yalnızca web bağlantıları açılabilir."
       InvalidAddress: "Bu geçerli bir web adresi değil."
     scanClear: "Sorun bulunamadı"
     scanReview: "Açmadan önce inceleyin"

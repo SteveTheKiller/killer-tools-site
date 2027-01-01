@@ -1758,7 +1758,7 @@ tools:
       EmbeddedDestination: "Másik webes célt tartalmaz. Az átirányításokat nem követtük."
       HiddenCharacters: "Rejtett karakterek elfedhetik ezt a címet."
       DisguisedDownload: "Egy futtatható kiterjesztés egy másik kiterjesztés előtt rejtőzik."
-      UnsupportedScheme: "A Killer Tools csak webes hivatkozásokat nyit meg."
+      UnsupportedScheme: "Csak webes hivatkozások nyithatók meg."
       InvalidAddress: "Ez nem érvényes webcím."
     scanClear: "Nem találhatók problémák"
     scanReview: "Megnyitás előtt ellenőrizze"

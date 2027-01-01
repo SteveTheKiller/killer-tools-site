@@ -1745,7 +1745,7 @@ tools:
       EmbeddedDestination: "Contains another web destination. Redirects were not followed."
       HiddenCharacters: "Hidden characters can disguise this address."
       DisguisedDownload: "An executable extension is hidden before another extension."
-      UnsupportedScheme: "Killer Tools opens web links only."
+      UnsupportedScheme: "Only web links can be opened."
       InvalidAddress: "This isn't a valid web address."
     scanClear: "No issues found"
     scanReview: "Review before opening"

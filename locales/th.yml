@@ -1745,7 +1745,7 @@ tools:
       EmbeddedDestination: มีปลายทางเว็บอีกแห่งซ่อนอยู่ ไม่ได้ติดตามการเปลี่ยนเส้นทาง
       HiddenCharacters: อักขระที่ซ่อนอยู่อาจอำพรางที่อยู่นี้
       DisguisedDownload: มีนามสกุลไฟล์ปฏิบัติการซ่อนอยู่หน้านามสกุลอื่น
-      UnsupportedScheme: Killer Tools เปิดเฉพาะลิงก์เว็บเท่านั้น
+      UnsupportedScheme: เปิดได้เฉพาะลิงก์เว็บเท่านั้น
       InvalidAddress: นี่ไม่ใช่ที่อยู่เว็บที่ถูกต้อง
     scanClear: ไม่พบปัญหา
     scanReview: ตรวจดูก่อนเปิด

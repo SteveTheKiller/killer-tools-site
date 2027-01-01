@@ -1707,7 +1707,7 @@ tools:
       EmbeddedDestination: "Chứa một địa chỉ web khác. Không theo dõi chuyển hướng."
       HiddenCharacters: "Ký tự ẩn có thể ngụy trang địa chỉ này."
       DisguisedDownload: "Phần mở rộng thực thi bị ẩn trước một phần mở rộng khác."
-      UnsupportedScheme: "Killer Tools chỉ mở liên kết web."
+      UnsupportedScheme: "Chỉ có thể mở liên kết web."
       InvalidAddress: "Đây không phải là địa chỉ web hợp lệ."
     scanClear: "Không tìm thấy vấn đề"
     scanReview: "Kiểm tra trước khi mở"

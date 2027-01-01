@@ -1746,7 +1746,7 @@ tools:
       EmbeddedDestination: "يحتوي على وجهة ويب أخرى. لم تتم متابعة عمليات إعادة التوجيه."
       HiddenCharacters: "يمكن لأحرف مخفية أن تموّه هذا العنوان."
       DisguisedDownload: "امتداد تنفيذي مخفي قبل امتداد آخر."
-      UnsupportedScheme: "لا يفتح Killer Tools إلا روابط الويب."
+      UnsupportedScheme: "يمكن فتح روابط الويب فقط."
       InvalidAddress: "هذا ليس عنوان ويب صالحًا."
     scanClear: "لم يتم العثور على مشكلات"
     scanReview: "راجع قبل الفتح"

@@ -1745,7 +1745,7 @@ tools:
       EmbeddedDestination: "Berisi tujuan web lain. Pengalihan tidak diikuti."
       HiddenCharacters: "Karakter tersembunyi dapat menyamarkan alamat ini."
       DisguisedDownload: "Ekstensi yang dapat dieksekusi disembunyikan sebelum ekstensi lain."
-      UnsupportedScheme: "Killer Tools hanya membuka tautan web."
+      UnsupportedScheme: "Hanya tautan web yang dapat dibuka."
       InvalidAddress: "Ini bukan alamat web yang valid."
     scanClear: "Tidak ada masalah ditemukan"
     scanReview: "Tinjau sebelum membuka"

@@ -24,6 +24,7 @@ describe('the reasons of the QR code reader', () => {
   it.each(readdirSync('locales').filter(file => file.endsWith('.yml')))('each have a text in %s', (file) => {
     const warnings = parse(readFileSync(`locales/${file}`, 'utf8')).tools['qrcode-reader'].warnings;
     expect(REASONS.filter(reason => !warnings[reason]?.trim())).toEqual([]);
-    expect(warnings.UnsupportedScheme).toContain('Killer Tools');
+    // The words are KillerShot's, which names itself in this one
+    expect(warnings.UnsupportedScheme).not.toContain('Killer');
   });
 });

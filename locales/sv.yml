@@ -1745,7 +1745,7 @@ tools:
       EmbeddedDestination: "Innehåller ett annat webbmål. Omdirigeringar följdes inte."
       HiddenCharacters: "Dolda tecken kan maskera den här adressen."
       DisguisedDownload: "En körbar filändelse döljs före en annan filändelse."
-      UnsupportedScheme: "Killer Tools öppnar bara webblänkar."
+      UnsupportedScheme: "Bara webblänkar kan öppnas."
       InvalidAddress: "Det här är inte en giltig webbadress."
     scanClear: "Inga problem hittades"
     scanReview: "Granska innan du öppnar"

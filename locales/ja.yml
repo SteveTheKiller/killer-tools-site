@@ -1562,7 +1562,7 @@ tools:
       EmbeddedDestination: "別のウェブアドレスが含まれています。リダイレクトは追跡していません。"
       HiddenCharacters: "非表示の文字でアドレスが偽装されている可能性があります。"
       DisguisedDownload: "実行可能な拡張子が別の拡張子の前に隠れています。"
-      UnsupportedScheme: "Killer Toolsで開けるのはWebリンクだけです。"
+      UnsupportedScheme: "開けるのはWebリンクだけです。"
       InvalidAddress: "有効なWebアドレスではありません。"
     scanClear: "問題は見つかりませんでした"
     scanReview: "開く前に確認してください"
