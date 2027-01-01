@@ -281,6 +281,17 @@ html [class*="-category-header"][class] {
   column-gap: 16px;
 }
 
+/* The one of the lookup tools */
+.lookup-category-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.2);
+  color: var(--kt-accent);
+  text-transform: uppercase;
+}
+
 /* Each tool sets its own grid-template-columns on .kt-row */
 .kt-row {
   display: grid;

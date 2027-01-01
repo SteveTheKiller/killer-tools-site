@@ -96,6 +96,23 @@ test('the pieces of a domain\'s status start at the left, and GIFs lie two besid
   expect(tops[2]).toBeGreaterThan(tops[0]);
 });
 
+test('Emoji Picker\'s heading is on a stroke like the one of the other lookup tools', async ({ page }) => {
+  await answer(page);
+  for (const width of [412, 1280]) {
+    const looks: unknown[] = [];
+    for (const path of ['/windows-error-codes?q=0x80070005', '/emoji-picker?q=fire']) {
+      await open(page, path, width);
+      const heading = page.locator('.tool-content .kt-heading').first();
+      await expect.poll(() => heading.evaluate(e => getComputedStyle(e, '::before').backgroundImage.startsWith('url("data:image/svg'))).toBe(true);
+      looks.push(await heading.evaluate((e) => {
+        const { fontFamily, fontSize, color, textTransform } = getComputedStyle(e);
+        return { fontFamily, fontSize, color, textTransform, left: Math.round(e.getBoundingClientRect().left) };
+      }));
+    }
+    expect(looks[1]).toEqual(looks[0]);
+  }
+});
+
 test('the help is there before a search', async ({ page }) => {
   await answer(page);
   await open(page, '/windows-error-codes', 412);

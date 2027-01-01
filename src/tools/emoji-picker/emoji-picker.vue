@@ -62,8 +62,8 @@ const { searchResult } = useFuzzySearch({
       </div>
 
       <div v-else>
-        <div class="emoji-found" mt-4 text-20px font-bold>
-          {{ t('tools.emoji-picker.ui.searchResult') }}
+        <div class="lookup-category-header">
+          <span class="kt-heading">{{ t('tools.emoji-picker.ui.searchResult') }}</span>
           <ShareHere />
         </div>
 
@@ -86,10 +86,6 @@ const { searchResult } = useFuzzySearch({
 </template>
 
 <style scoped>
-@media (max-width: 765px) {
-  .emoji-found { display: flex; align-items: center; margin-block: 0 8px; }
-}
-
 /* Category headers: family card-title face with text stroke */
 .emoji-group-title {
   font-family: var(--kt-font-card-title);

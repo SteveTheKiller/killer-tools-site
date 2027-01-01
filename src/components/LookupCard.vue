@@ -43,17 +43,6 @@ function copyCode() {
 <style>
 .lookup-section { margin-bottom: 32px; }
 
-/* The name of a group, on a stroke like the other headings (kt-terminal.css) */
-.lookup-category-header {
-  display: flex;
-  align-items: center;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(var(--kt-accent-rgb), 0.2);
-  color: var(--kt-accent);
-  text-transform: uppercase;
-}
-
 /* Each card keeps its own height, and the columns fill up one after the other */
 .lookup-grid {
   columns: var(--lookup-column, 270px) auto;
