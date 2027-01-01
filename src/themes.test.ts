@@ -93,10 +93,10 @@ describe('delirium', () => {
   const ruleOf = (color: string) => eightRules().split('\n').find(rule => rule.startsWith(`html[data-kt-theme='delirium']${color === 'red' ? '' : `[data-kt-accent='${color}']`} {`))!;
 
   it.each([
-    // Delirium, Malaise and Ectoplasm as they were
+    // Delirium and Malaise as they were, and Ectoplasm with another end of its bars and lighter words on them
     ['red', '--kt-bg: #343344; --kt-chrome: #3e3c50; --kt-chrome-bg: linear-gradient(90deg, #641d25 0%, #2f2853 100%); --kt-chrome-border: #5c527d; --kt-panel: #343344; --kt-modal: #24212b; --kt-menu-border: #5c527d; --kt-menu-hover: #9c630e; --kt-accent: #f29200; --kt-accent-2: #b47009; --kt-accent-sel: #cf1020; --kt-accent-rgb: 242, 146, 0; --kt-rail-text: #b4b6b1;'],
     ['teal', '--kt-bg: #303638; --kt-chrome: #3f4947; --kt-chrome-bg: linear-gradient(90deg, #563343 0%, #365b58 100%); --kt-chrome-border: #394742; --kt-panel: #303638; --kt-modal: #171c1d; --kt-menu-border: #394742; --kt-menu-hover: #6b705c; --kt-accent: #ffb199; --kt-accent-2: #e85e80; --kt-accent-sel: #365b58; --kt-accent-rgb: 255, 177, 153; --kt-rail-text: #b6ad9e;'],
-    ['purple', '--kt-bg: #293c3f; --kt-chrome: #314548; --kt-chrome-bg: linear-gradient(90deg, #5e1764 0%, #25232b 100%); --kt-chrome-border: #096366; --kt-panel: #293c3f; --kt-modal: #1c292b; --kt-menu-border: #526466; --kt-menu-hover: #ead900; --kt-accent: #ead900; --kt-accent-2: #beb109; --kt-accent-sel: rgba(234, 217, 0, 0.42); --kt-accent-rgb: 234, 217, 0; --kt-rail-text: #b4b6b1;'],
+    ['purple', '--kt-bg: #293c3f; --kt-chrome: #314548; --kt-chrome-bg: linear-gradient(90deg, #5e1764 0%, #004a4c 100%); --kt-chrome-border: #096366; --kt-panel: #293c3f; --kt-modal: #1c292b; --kt-menu-border: #526466; --kt-menu-hover: #ead900; --kt-accent: #ead900; --kt-accent-2: #beb109; --kt-accent-sel: rgba(234, 217, 0, 0.42); --kt-accent-rgb: 234, 217, 0; --kt-rail-text: #d4d6d1;'],
     // One of the new ones
     ['orange', '--kt-bg: #2b3546; --kt-chrome: #343e50; --kt-chrome-bg: linear-gradient(90deg, #6e3a0c 0%, #182c52 100%); --kt-chrome-border: #4a5b78; --kt-panel: #2b3546; --kt-modal: #1b222e; --kt-menu-border: #4a5b78; --kt-menu-hover: #00625b; --kt-accent: #35d3c6; --kt-accent-2: #00998f; --kt-accent-sel: #aa6632; --kt-accent-rgb: 53, 211, 198; --kt-rail-text: #c0c2bd;'],
   ])('has its page and its bars in %s', (color, values) => {
@@ -108,6 +108,7 @@ describe('delirium', () => {
   it('shows the two colors of its window in the accent bar, from top to bottom', () => {
     expect(accentSwatch('delirium', 'orange')).toBe('linear-gradient(#6e3a0c, #182c52)');
     expect(accentSwatch('delirium', 'teal')).toBe('linear-gradient(#563343, #365b58)');
+    expect(accentSwatch('delirium', 'purple')).toBe('linear-gradient(#5e1764, #004a4c)');
   });
 
   it('has the accent of each color in its controls and selected rows', () => {

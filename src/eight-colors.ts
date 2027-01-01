@@ -222,7 +222,7 @@ export const eightColors = {
       green: delirium('0e4b31 522d16', '#377e5c', '2c3a34 35433d 24302b 1b2521 7c5f4e 7e2515 7c5f4e ff8269 ff8269 ed725a c34c36 ff8269 d85f48 0e1012 f4f4f0 d7d7cf c7c9c4'),
       teal: delirium('563343 365b58', '#365b58', '303638 3f4947 232a2b 171c1d 394742 6b705c 394742 c2b280 ffb199 ff8f6e e85e80 ffb199 d6957f 17171b f2f4f3 d8cfb5 b6ad9e'),
       blue: delirium('17326f 561430', '#3c61b0', '382f45 41384f 2e2739 241e2d 7f4d5e 83375c 7f4d5e ff93c4 ff93c4 ee83b4 c45e8f ff93c4 d971a1 0e1012 f4f4f0 d7d7cf babcb7'),
-      purple: delirium('5e1764 25232b', 'rgba(234, 217, 0, 0.42)', '293c3f 314548 223335 1c292b 526466 ead900 096366 ead900 ead900 eddf29 beb109 fff58a ceb600 1e1f22 f4f4f0 d7d7cf b4b6b1'),
+      purple: delirium('5e1764 004a4c', 'rgba(234, 217, 0, 0.42)', '293c3f 314548 223335 1c292b 526466 ead900 096366 ead900 ead900 eddf29 beb109 fff58a ceb600 1e1f22 f4f4f0 d7d7cf d4d6d1'),
       magenta: delirium('6e144c 40430f', '#ae3d7f', '373a2c 404335 2d3024 22241a 6e7250 667f00 6e7250 c6f135 c6f135 b6e010 94b700 c6f135 a5cb00 0e1012 f4f4f0 d7d7cf cdcfca'),
     },
   },

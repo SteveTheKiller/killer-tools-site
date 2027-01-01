@@ -35,7 +35,7 @@ for (const [theme, pane, bars, color = ''] of THEMES) {
 // Malaise and Ectoplasm were themes of their own, and who has one of them saved gets it as a color of Delirium
 for (const [saved, color, pane, bars] of [
   ['malaise', 'teal', 'rgb(48, 54, 56)', 'rgb(86, 51, 67) 0%, rgb(54, 91, 88) 100%'],
-  ['ectoplasm', 'purple', 'rgb(41, 60, 63)', 'rgb(94, 23, 100) 0%'],
+  ['ectoplasm', 'purple', 'rgb(41, 60, 63)', 'rgb(94, 23, 100) 0%, rgb(0, 74, 76) 100%'],
 ]) {
   test(`${saved} is Delirium in ${color} on the site and on the download page`, async ({ page }) => {
     await page.route('https://github.com/**', route => route.fulfill({ status: 204 }));
