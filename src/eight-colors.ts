@@ -64,7 +64,7 @@ function bruised(colors: string): Look {
 function sepulchre(colors: string): Look {
   const [accent, controlHover, controlPressed, barsEnd, menuHover, top, bottom, onSelection] = split(colors);
   return {
-    swatch: accent,
+    swatch: `linear-gradient(${top}, ${bottom})`,
     piece: '#3a352f',
     page: '#3a352f',
     chrome: '#454039',

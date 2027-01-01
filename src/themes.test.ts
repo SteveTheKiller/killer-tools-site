@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ktAccents, ktThemes, mainButtonVars, selectionVars } from './themes';
+import { accentSwatch, ktAccents, ktThemes, mainButtonVars, selectionVars } from './themes';
 
 function luminance(hex: string) {
   const [r, g, b] = [1, 3, 5].map(at => Number.parseInt(hex.slice(at, at + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
@@ -29,6 +29,12 @@ const apart = (one: string, two: string) => Math.hypot(...lab(one).map((part, i)
 it('lists the themes with accents first', () => {
   // Exposure comes after Trash Polka once it is out
   expect(ktThemes.map(({ key }) => key).filter(key => key !== 'exposure')).toEqual(['dark', 'light', 'black', 'trashpolka', 'bruised', 'mourning', 'sepulchre', 'ectoplasm', 'decay', 'malaise', 'delirium']);
+});
+
+it('shows Sepulchre\'s colors in the accent bar as its selection, and Bruised\'s as the color itself', () => {
+  expect(accentSwatch('sepulchre', 'teal')).toBe('linear-gradient(#487074, #204a4d)');
+  expect(accentSwatch('sepulchre', 'yellow')).toBe('linear-gradient(#edd14d, #cead26)');
+  expect(accentSwatch('bruised', 'red')).toBe('#cc1a2b');
 });
 
 describe('a main button', () => {
