@@ -121,14 +121,11 @@ describe('every page', () => {
     for (const file of ['src/components/ToolCard.vue', 'src/components/CollapsibleToolMenu.vue', 'src/modules/command-palette/components/command-palette-option.vue']) {
       const code = read(file);
       const sizes = (picture: RegExp) => [...new Set([...code.matchAll(picture)].map(m => realSide(Number(m[1]))))].flatMap(n => [n, n * 2]);
-      const icons = sizes(/picture\(brand\.icon, ([\d.]+)\)/g);
-      const names = sizes(/wordmark-(?:dark|light)\.png`, ([\d.]+), 'h'\)/g);
-      const brands = [...code.matchAll(/icon: '\/brand\/([\w-]+)\.png[^']*', wm: '(\w+)'/g)];
+      const names = sizes(/whole-(?:dark|light)\.png`, ([\d.]+), 'h'\)/g);
+      const brands = [...code.matchAll(/^ {2}'\/[\w-]+': '(\w+)',$/gm)];
       expect([brands.length >= 7, names.length]).toEqual([true, 2]);
-      missing.push(...brands.flatMap(([, icon, wm]) => [
-        ...icons.map(n => `${icon}-${n}w.png`),
-        ...names.flatMap(n => [`${wm}-wordmark-dark-${n}h.png`, `${wm}-wordmark-light-${n}h.png`]),
-      ]).filter(f => !existsSync(resolve(root, 'public/brand', f))));
+      missing.push(...brands.flatMap(([, app]) => names.flatMap(n => [`${app}-whole-dark-${n}h.png`, `${app}-whole-light-${n}h.png`]))
+        .filter(f => !existsSync(resolve(root, 'public/brand', f))));
     }
     expect(missing).toEqual([]);
   });
@@ -138,12 +135,10 @@ describe('every page', () => {
     const css = flat(await built(styles[0].content.replace(/v-bind\([^)]*\)/g, 'var(--bound)'), 'layouts/base.layout.less'));
     const shown = (part: string) => Number([...css.matchAll(new RegExp(`\\.sider-logo \\.${part}\\{[^}]*?(?<![-\\w])width: (\\d+)px`, 'g'))].pop()![1]);
     const asked = (part: string) => realSide(Number(template!.content.match(new RegExp(`class="${part}" v-bind="picture\\([^,]+, (\\d+)\\)`))![1]));
-    expect([shown('wm-bg'), shown('wm')]).toEqual([83, 158]);
-    expect([asked('wm-bg'), asked('wm')]).toEqual([83, 158]);
+    expect([shown('wm'), asked('wm')]).toEqual([216, 216]);
 
     // A PNG has its width in the four bytes from the 16th on.
     const wide = (file: string) => existsSync(resolve(root, 'public', file)) && readFileSync(resolve(root, 'public', file)).readUInt32BE(16);
-    expect([1, 2].flatMap(n => [`app-icon-512-${83 * n}w`, `brand/killertools-wordmark-stacked-dark-${158 * n}w`, `brand/killertools-wordmark-stacked-light-${158 * n}w`].map(f => wide(`${f}.png`))))
-      .toEqual([83, 158, 158, 166, 316, 316]);
+    expect([216, 432].flatMap(n => ['dark', 'light'].map(look => wide(`brand/killertools-whole-stacked-${look}-${n}w.png`)))).toEqual([216, 216, 432, 432]);
   });
 });

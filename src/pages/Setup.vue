@@ -191,10 +191,9 @@ useHead({
     <PageTop id="windows" :download="`${downloadUrl}#${onLinux ? linuxFile.id : 'windows'}`" :download-line="onLinux ? linuxFile.name : windowsLine" :facts="facts" class="setup-top">
       <template #name>
         <div class="setup-heading">
-          <img class="setup-mark" v-bind="picture('/brand/killersetup-icon.png?v=f1139326', 162)" alt="">
           <h1>
-            <img class="on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 441)" alt="KillerSetup">
-            <img class="on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 441)" alt="KillerSetup">
+            <img class="on-dark" v-bind="picture('/brand/killersetup-whole-dark.png', 534)" alt="KillerSetup">
+            <img class="on-light" v-bind="picture('/brand/killersetup-whole-light.png', 534)" alt="KillerSetup">
           </h1>
         </div>
       </template>
@@ -284,11 +283,10 @@ html:not(.dark) .setup-page { color: rgba(0, 0, 0, .75); }
 .setup-page p { margin: 0 0 10px; }
 h3 { margin: 18px 0 6px; font-size: inherit; font-weight: 700; }
 
-/* The name is as high as on the apps' sites: the box 162px, and "Killer" in the wordmark as big as there. */
-.setup-heading { display: flex; align-items: center; justify-content: center; gap: 20px; font-size: min(58px, 8.4vw); direction: ltr; }
-.setup-mark { flex: none; width: min(162px, 23.5vw); height: min(162px, 23.5vw); object-fit: contain; }
-/* The art has empty room under the ink, which the margin takes back. */
-h1 { width: min(441px, 63.8vw); margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
+/* Box and name in one picture, with "Killer" as large as on the apps' sites. The picture has more free room below the
+   art than above it, which the top evens out. */
+.setup-heading { display: flex; align-items: center; justify-content: center; height: min(162px, 23.5vw); }
+h1 { position: relative; top: min(11px, 1.6vw); width: min(534px, 77.3vw); margin: 0; line-height: 0; }
 h1 img { width: 100%; height: auto; }
 h1 .on-light, html:not(.dark) h1 .on-dark { display: none; }
 html:not(.dark) h1 .on-light { display: inline; }
@@ -339,7 +337,6 @@ html:not(.dark) .setup-tabs:not(.setup-commands) :deep(.command-table) { backgro
   .setup-two { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 }
 @media (max-width: 720px) {
-  .setup-heading { gap: 8px; }
   .setup-two { padding: 14px 14px 18px; }
   .setup-tabs :deep(.kt-tab small) { display: none; }
 }

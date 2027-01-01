@@ -7,15 +7,15 @@ import KtIcon from './KtIcon.vue';
 const props = defineProps<{ tool: Tool & { category: string } }>();
 const { tool } = toRefs(props);
 
-// Killer app entries carry their own brand icon + wordmark (same as the sidebar)
-const APP_BRAND: Record<string, { icon: string, wm: string }> = {
-  '/killer-pdf': { icon: '/brand/kp-icon.png', wm: 'killerpdf' },
-  '/killer-shell': { icon: '/brand/ksh-icon.png', wm: 'killershell' },
-  '/killer-scan': { icon: '/brand/ks-icon.png', wm: 'killerscan' },
-  '/killer-bench': { icon: '/brand/kb-icon.png', wm: 'killerbench' },
-  '/killer-notes': { icon: '/brand/kn-icon.png', wm: 'killernotes' },
-  '/killendar': { icon: '/brand/kd-icon.png', wm: 'killendar' },
-  '/killer-shot': { icon: '/brand/kst-icon.png', wm: 'killershot' },
+// The Killer apps have their icon and name in one picture, as in the sidebar
+const APP_BRAND: Record<string, string> = {
+  '/killer-pdf': 'killerpdf',
+  '/killer-shell': 'killershell',
+  '/killer-scan': 'killerscan',
+  '/killer-bench': 'killerbench',
+  '/killer-notes': 'killernotes',
+  '/killendar': 'killendar',
+  '/killer-shot': 'killershot',
 };
 
 const brand = computed(() => APP_BRAND[tool.value.path]);
@@ -30,9 +30,8 @@ const id = useId();
       <div class="kt-terminal-bar tc-bar">
         <div :id="`${id}-name`" class="tc-bar-left">
           <template v-if="brand">
-            <img class="tc-icon-img" v-bind="picture(brand.icon, 34)" alt="">
-            <img class="tc-wm tc-wm-dark" v-bind="picture(`/brand/${brand.wm}-wordmark-dark.png`, 24.5, 'h')" :alt="tool.name">
-            <img class="tc-wm tc-wm-light" v-bind="picture(`/brand/${brand.wm}-wordmark-light.png`, 24.5, 'h')" :alt="tool.name">
+            <img class="tc-wm tc-wm-dark" v-bind="picture(`/brand/${brand}-whole-dark.png`, 32, 'h')" :alt="tool.name">
+            <img class="tc-wm tc-wm-light" v-bind="picture(`/brand/${brand}-whole-light.png`, 32, 'h')" :alt="tool.name">
           </template>
           <template v-else>
             <KtIcon v-if="tool.icon" :name="tool.icon" large alive />
@@ -98,23 +97,14 @@ const id = useId();
   gap: 6px;
 }
 
-/* Killer app cards: brand icon + wordmark sized to sit like the title */
-.tc-icon-img {
-  width: 34px;
-  height: 34px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
+/* The Killer apps' icon and name in one picture. They all have the same free room above and below the art
+   (Killer Branding/WORDMARK-SPEC.md), so one height gives every app the same "Killer". With these margins the
+   picture takes as much room as the other cards' icons, and the art is in the middle of it. */
 .tc-wm {
-  /* 24.5, not 18. The wordmark PNGs are generated on ONE shared vertical window
-     (Killer Branding/make-card-wordmarks.py) so every app's "Killer" is the same size at a
-     given height - they used to be cropped to their own ink, which made a lockup with tall
-     ascenders render smaller. A shared window is as tall as the tallest lockup and deep
-     enough for Lacquer's drips, so the height goes up to keep the rendered text the size it
-     already was. */
-  height: 24.5px;
+  flex: none;
+  height: 32px;
   width: auto;
+  margin-block: 4px -2px;
   display: block;
 }
 

@@ -24,7 +24,7 @@ describe('the Killer apps in the sidebar', () => {
     });
     await flushPromises();
     const dark = menu.findAll('img.wm-menu-dark');
-    expect(dark.map(picture => picture.attributes('src')!.match(/brand\/(\w+)-wordmark/)![1])).toEqual([...order, 'killermcp']);
+    expect(dark.map(picture => picture.attributes('src')!.match(/brand\/(\w+)-whole/)![1])).toEqual([...order, 'killermcp']);
     expect(dark[order.length].element.closest('a')!.getAttribute('href')).toBe('/mcp');
   });
 

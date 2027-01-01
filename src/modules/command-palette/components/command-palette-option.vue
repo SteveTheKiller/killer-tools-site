@@ -10,18 +10,16 @@ const { option } = toRefs(props);
 
 const { selected } = toRefs(props);
 
-// Killer app entries and KillerSetup carry their own brand icon + wordmark
-const APP_BRAND: Record<string, { icon: string, wm: string }> = {
-  '/killer-pdf': { icon: '/brand/kp-icon.png', wm: 'killerpdf' },
-  '/killer-shell': { icon: '/brand/ksh-icon.png', wm: 'killershell' },
-  '/killer-scan': { icon: '/brand/ks-icon.png', wm: 'killerscan' },
-  '/killer-bench': { icon: '/brand/kb-icon.png', wm: 'killerbench' },
-  // killer-notes was missing here while present in the other three maps, so KillerNotes showed
-  // a generic icon in the palette only. Added 2026-07-30 alongside killendar.
-  '/killer-notes': { icon: '/brand/kn-icon.png', wm: 'killernotes' },
-  '/killendar': { icon: '/brand/kd-icon.png', wm: 'killendar' },
-  '/killer-shot': { icon: '/brand/kst-icon.png', wm: 'killershot' },
-  '/setup': { icon: '/brand/killersetup-icon.png', wm: 'killersetup' },
+// The Killer apps and KillerSetup have their icon and name in one picture
+const APP_BRAND: Record<string, string> = {
+  '/killer-pdf': 'killerpdf',
+  '/killer-shell': 'killershell',
+  '/killer-scan': 'killerscan',
+  '/killer-bench': 'killerbench',
+  '/killer-notes': 'killernotes',
+  '/killendar': 'killendar',
+  '/killer-shot': 'killershot',
+  '/setup': 'killersetup',
 };
 
 const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[option.value.to] : undefined));
@@ -36,18 +34,14 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
     w-full flex cursor-pointer items-center overflow-hidden
     @click="() => emit('activated', option)"
   >
-    <template v-if="brand">
-      <img v-bind="picture(brand.icon, 30)" alt="" mr-3 h-30px w-30px shrink-0>
+    <div v-if="brand" min-w-0 flex-1>
+      <img class="cp-wm cp-wm-dark" v-bind="picture(`/brand/${brand}-whole-dark.png`, 39, 'h')" :alt="option.name">
+      <img class="cp-wm cp-wm-light" v-bind="picture(`/brand/${brand}-whole-light.png`, 39, 'h')" :alt="option.name">
 
-      <div flex-1 overflow-hidden>
-        <img class="cp-wm cp-wm-dark" v-bind="picture(`/brand/${brand.wm}-wordmark-dark.png`, 30, 'h')" :alt="option.name">
-        <img class="cp-wm cp-wm-light" v-bind="picture(`/brand/${brand.wm}-wordmark-light.png`, 30, 'h')" :alt="option.name">
-
-        <div v-if="option.description" truncate lh-tight op-60>
-          {{ option.description }}
-        </div>
+      <div v-if="option.description" truncate lh-tight op-60>
+        {{ option.description }}
       </div>
-    </template>
+    </div>
 
     <template v-else>
       <KtIcon v-if="option.icon" :name="option.icon" large alive :run="selected" mr-3 />
@@ -102,14 +96,14 @@ const brand = computed(() => (typeof option.value.to === 'string' ? APP_BRAND[op
   }
 }
 
-/* Brand wordmarks sized to sit like the option title, dark/light swap */
+/* Icon and name in one picture, one for dark themes and one for Light */
 .cp-wm {
-  /* The shared-window wordmarks have empty canvas under the letters, and the description
-     moves up into it. See Killer Branding/make-card-wordmarks.py. */
-  height: 30px;
+  /* The pictures have free room above and below the art (Killer Branding/WORDMARK-SPEC.md), and the
+     description moves up into it. */
+  height: 39px;
   width: auto;
   display: block;
-  margin: -0.5px 0 -3px;
+  margin: -5px 0 -7px;
 }
 
 .cp-wm-light {

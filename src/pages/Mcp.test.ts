@@ -71,7 +71,7 @@ describe('mcp page', () => {
     const pictures = (await open('/mcp')).findAll('h1 img');
     expect(pictures.map(picture => [picture.classes()[0], picture.attributes('alt')])).toEqual([['on-dark', 'KillerMCP'], ['on-light', 'KillerMCP']]);
     const files = pictures.map(picture => picture.attributes('src')!);
-    expect(files.map(file => file.replace(/-\d+w/, ''))).toEqual(['/brand/killermcp-wordmark-dark.png', '/brand/killermcp-wordmark-light.png']);
+    expect(files.map(file => file.replace(/-\d+w/, ''))).toEqual(['/brand/killermcp-whole-dark.png', '/brand/killermcp-whole-light.png']);
     expect(files.filter(file => !existsSync(`public${file}`))).toEqual([]);
   });
 

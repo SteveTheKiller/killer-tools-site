@@ -13,9 +13,8 @@ vi.mock('@/components/SetupFilm.vue', () => ({ default: { template: '<div />' } 
 const copied = vi.hoisted((): string[] => []);
 vi.mock('@/composable/copy', () => ({ useCopy: () => ({ copy: (text: string) => copied.push(text) }) }));
 // Outside a browser, the pictures in public can't be loaded.
-vi.mock('/brand/killersetup-icon.png?v=f1139326', () => ({ default: '' }));
-vi.mock('/brand/killersetup-wordmark-dark.png', () => ({ default: '' }));
-vi.mock('/brand/killersetup-wordmark-light.png', () => ({ default: '' }));
+vi.mock('/brand/killersetup-whole-dark.png', () => ({ default: '' }));
+vi.mock('/brand/killersetup-whole-light.png', () => ({ default: '' }));
 vi.mock('/brand/mcp.png?v=c4ff5c1a', () => ({ default: '' }));
 vi.mock('/brand/killersetup.png?v=16aaf0a3', () => ({ default: '' }));
 

@@ -19,10 +19,12 @@ const showSetup = !isMobileDevice();
 const themeVars = useThemeVars();
 const styleStore = useStyleStore();
 
-// The site's name is one logo in every theme and accent. Only its "Killer" is dark on Light.
-// It has one line in the low bar, and two beside the large icon in the menu.
-const wmSrc = computed(() => `/brand/killertools-wordmark-${styleStore.isDarkTheme ? 'dark' : 'light'}.png`);
-const stackedSrc = computed(() => wmSrc.value.replace('wordmark-', 'wordmark-stacked-'));
+// The site's logo, icon and name in one picture: in two lines in the menu, in one line in the low bar, and only the
+// words there on phones. It is the same in every theme and accent, with other paint and a lighter shadow on Light.
+const look = computed(() => (styleStore.isDarkTheme ? 'dark' : 'light'));
+const stackedSrc = computed(() => `/brand/killertools-whole-stacked-${look.value}.png`);
+const wholeSrc = computed(() => `/brand/killertools-whole-${look.value}.png`);
+const wordsSrc = computed(() => `/brand/killertools-wordmark-${look.value}.png`);
 
 const { t } = useI18n();
 
@@ -51,9 +53,8 @@ const tools = computed<ToolCategory[]>(() => [
           <NIcon size="25" :component="ChevronLeft" />
         </button>
         <RouterLink to="/" class="sider-logo" :aria-label="t('layouts.base.homeLabel')">
-          <!-- The icon in front of the name's first stroke. They come out 83 and 158 pixels wide, on phones 78 and 150. -->
-          <img class="wm-bg" v-bind="picture('/app-icon-512.png', 92)" width="78" height="78" alt="" aria-hidden="true">
-          <img class="wm" v-bind="picture(stackedSrc, 176)" width="150" height="62" alt="KillerTOOLS">
+          <!-- It comes out 216 pixels wide, on phones 203 -->
+          <img class="wm" v-bind="picture(stackedSrc, 240)" width="203" height="80" alt="KillerTOOLS">
         </RouterLink>
 
         <CollapsibleToolMenu :tools-by-category="tools" />
@@ -78,7 +79,8 @@ const tools = computed<ToolCategory[]>(() => [
         <!-- Mobile home link while the sidebar logo is hidden. -->
         <RouterLink to="/" class="tb-brand" :aria-label="t('layouts.base.homeLabel')">
           <img class="tb-brand-icon" src="/app-icon-512.png" alt="">
-          <img class="tb-brand-wm" v-bind="picture(wmSrc, 36, 'h')" alt="KillerTOOLS">
+          <img class="tb-brand-whole" v-bind="picture(wholeSrc, 38, 'h')" alt="KillerTOOLS">
+          <img class="tb-brand-wm" :src="wordsSrc" alt="KillerTOOLS">
         </RouterLink>
 
         <!-- The first thing to give up width. It is never narrower than its word and shortcut. -->
@@ -89,8 +91,8 @@ const tools = computed<ToolCategory[]>(() => [
         <c-tooltip v-if="showSetup" class="tb-tip" :tooltip="t('tools.setup.description')" position="bottom">
           <RouterLink to="/setup" class="tb-app tb-setup" aria-label="KillerSetup">
             <img class="tb-app-mark" v-bind="picture('/brand/killersetup.png?v=16aaf0a3', 28)" alt="">
-            <img class="tb-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 126)" alt="">
-            <img class="tb-setup-wm on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 126)" alt="">
+            <img class="tb-setup-wm on-dark" v-bind="picture('/brand/killersetup-whole-dark.png', 39, 'h')" alt="">
+            <img class="tb-setup-wm on-light" v-bind="picture('/brand/killersetup-whole-light.png', 39, 'h')" alt="">
           </RouterLink>
         </c-tooltip>
         <div class="tb-spacer" flex-1 />
@@ -171,17 +173,21 @@ const tools = computed<ToolCategory[]>(() => [
   outline-offset: 2px;
 }
 
+/* Only the box, where the bar has no room for the name */
 .tb-app-mark {
+  display: none;
   flex: none;
   width: 28px;
   height: 28px;
 }
 
-/* The art has more room under the ink than above it, which the top margin evens out */
+/* Box and name in one picture, with free room above and below the art, so the bar stays as high as it is.
+   There is more of it below, and the margins bring the art itself to the middle. */
 .tb-setup-wm {
-  width: 126px;
-  height: auto;
-  margin-top: 6px;
+  flex: none;
+  width: auto;
+  height: 39px;
+  margin-block: -1px -8px;
 }
 
 .tb-setup-wm.on-light,
@@ -229,6 +235,10 @@ html:not(.dark) .tb-setup-wm.on-light {
   .tb-app .tb-setup-wm {
     display: none !important;
   }
+
+  .tb-app .tb-app-mark {
+    display: block;
+  }
 }
 
 /* Step 2: the right-hand buttons sit closer together */
@@ -272,56 +282,53 @@ html:not(.dark) .tb-setup-wm.on-light {
     display: flex;
     flex-shrink: 0;
     align-items: center;
-    gap: 7px;
     position: static;
     pointer-events: auto;
   }
 
-  .tb-brand-icon {
-    width: 27px;
-    height: 27px;
+  .tb-brand-icon,
+  .tb-brand-wm {
+    display: none;
   }
 
-  .tb-brand-wm {
-    /* 36px art height renders the "Tools" ink at ~27px, matching the
-       .tb-brand-icon beside it so the lockup reads even */
-    height: 36px;
+  /* Icon and name in one picture, in the middle like KillerSetup's */
+  .tb-brand-whole {
     display: block;
+    width: auto;
+    height: 38px;
+    margin-block: -1px -8px;
   }
 }
 
-/* Small screens: the wordmark fills the room between the menu button and the search
-   icon. It is 140px wide where that fits, and it is the only thing in the row that
+/* Small screens: the logo fills the room between the menu button and the search
+   icon. It is 174px wide where that fits, and it is the only thing in the row that
    gives up width where it doesn't. */
 @media (max-width: 765px) {
   .tb-row.sider-collapsed > .tb-brand {
-    flex: 0 1 174px; /* 27px icon, 7px gap, 140px wordmark */
+    flex: 0 1 174px;
     min-width: 0;
   }
 
-  .tb-row.sider-collapsed .tb-brand-icon {
-    flex-shrink: 0;
-  }
-
-  .tb-row.sider-collapsed .tb-brand-wm {
-    flex: 0 1 140px;
-    min-width: 0;
+  .tb-row.sider-collapsed :is(.tb-brand-whole, .tb-brand-wm) {
+    width: 100%;
     height: auto;
-    /* The art is transparent above and below the letters, so that part can
-       overhang the row and the bar keeps its height */
-    margin-block: -6px;
+    /* Of the width, because the height goes with it */
+    margin-block: -1.5% -6.6%;
   }
 }
 
-/* Step 4: phones keep the wordmark and drop the brand icon, the same as the
-   landing pages */
+/* Step 4: phones have only the words, the same as the landing pages */
 @media (max-width: 470px) {
   .tb-row.sider-collapsed > .tb-brand {
     flex-basis: 140px;
   }
 
-  .tb-row.sider-collapsed .tb-brand-icon {
+  .tb-row.sider-collapsed .tb-brand-whole {
     display: none;
+  }
+
+  .tb-row.sider-collapsed .tb-brand-wm {
+    display: block;
   }
 }
 
@@ -377,35 +384,20 @@ html[dir='rtl'] .menu-chevron.collapsed {
   transform: none;
 }
 
-/* The icon beside the name, on phones. What can be seen of the icon is 73px high, and the name is
-   centered on that, because the picture has clear room at its edges: 2px above, 3px below, 3px left and 4px right.
-   The name starts 18px behind the icon, and a drip of its paint hangs 5px below it. On phones the start side leaves room for the menu's back arrow. */
+/* Icon and name in one picture, about 80px high on phones. There the start side leaves room for the menu's back arrow. */
 .sider-logo {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  /* Icon and then name on right-to-left pages too, like every logo */
-  direction: ltr;
   height: 87PX;
   padding: 6PX 5PX 0;
   text-decoration: none;
 
-  .wm-bg {
-    position: relative;
-    z-index: 1;
-    flex: none;
-    width: 78PX;
-    height: 78PX;
-    margin-inline: -3PX -22PX;
-    pointer-events: none;
-  }
-
   .wm {
     flex: none;
     display: block;
-    width: 150PX;
+    width: 203PX;
     height: auto;
-    margin-top: 10PX;
   }
 }
 
@@ -414,15 +406,8 @@ html[dir='rtl'] .menu-chevron.collapsed {
   .sider-logo {
     height: 92PX;
 
-    .wm-bg {
-      width: 83PX;
-      height: 83PX;
-      margin-inline: -3PX -22PX;
-    }
-
     .wm {
-      width: 158PX;
-      margin-top: 11PX;
+      width: 216PX;
     }
   }
 }

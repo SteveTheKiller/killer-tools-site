@@ -13,16 +13,16 @@ const { toolsByCategory } = toRefs(props);
 const { locale } = useI18n();
 const route = useRoute();
 
-// Killer app entries carry their own brand icon + wordmark in the menu
-const APP_BRAND: Record<string, { icon: string, wm: string }> = {
-  '/killer-pdf': { icon: '/brand/kp-icon.png', wm: 'killerpdf' },
-  '/killer-shell': { icon: '/brand/ksh-icon.png', wm: 'killershell' },
-  '/killer-scan': { icon: '/brand/ks-icon.png', wm: 'killerscan' },
-  '/killer-bench': { icon: '/brand/kb-icon.png', wm: 'killerbench' },
-  '/killer-notes': { icon: '/brand/kn-icon.png', wm: 'killernotes' },
-  '/killendar': { icon: '/brand/kd-icon.png', wm: 'killendar' },
-  '/killer-shot': { icon: '/brand/kst-icon.png', wm: 'killershot' },
-  '/mcp': { icon: '/brand/mcp.png?v=c4ff5c1a', wm: 'killermcp' },
+// The Killer apps have their icon and name in one picture
+const APP_BRAND: Record<string, string> = {
+  '/killer-pdf': 'killerpdf',
+  '/killer-shell': 'killershell',
+  '/killer-scan': 'killerscan',
+  '/killer-bench': 'killerbench',
+  '/killer-notes': 'killernotes',
+  '/killendar': 'killendar',
+  '/killer-shot': 'killershot',
+  '/mcp': 'killermcp',
 };
 
 // The last of the Killer apps here. It has a page of its own and is no tool, so it isn't in the tool list.
@@ -34,21 +34,16 @@ function makeLabel(tool: MenuEntry) {
     const brand = APP_BRAND[tool.path];
     if (brand) {
       return h(RouterLink, { to: tool.path }, { default: () => [
-        h('img', { class: 'wm-menu wm-menu-dark', ...picture(`/brand/${brand.wm}-wordmark-dark.png`, 26, 'h'), alt: tool.name }),
-        h('img', { class: 'wm-menu wm-menu-light', ...picture(`/brand/${brand.wm}-wordmark-light.png`, 26, 'h'), alt: tool.name }),
+        h('img', { class: 'wm-menu wm-menu-dark', ...picture(`/brand/${brand}-whole-dark.png`, 33, 'h'), alt: tool.name }),
+        h('img', { class: 'wm-menu wm-menu-light', ...picture(`/brand/${brand}-whole-light.png`, 33, 'h'), alt: tool.name }),
       ] });
     }
     return h(RouterLink, { to: tool.path }, { default: () => tool.name });
   };
 }
-// Both branches go through MenuIconItem. The brand entries used to return a bare <img>,
-// which skipped the isNew dot that component draws - so a new Killer app was the one kind
-// of tool that could never show it.
+// A Killer app's icon is in its name's picture. Only the dot of a new one is drawn here.
 function makeIcon(tool: MenuEntry) {
-  return () => {
-    const brand = APP_BRAND[tool.path];
-    return h(MenuIconItem, brand ? { tool, src: brand.icon } : { tool });
-  };
+  return () => h(MenuIconItem, { tool: APP_BRAND[tool.path] ? { ...tool, icon: undefined } : tool });
 }
 
 const collapsedCategories = useStorage<Record<string, boolean>>(
@@ -238,19 +233,18 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
       text-shadow: var(--kt-selection-shadow) !important;
     }
 
-    /* Killer app entries: brand icon + wordmark sized to sit like text */
-    ::v-deep(.menu-app-icon) {
-      width: 21px;
-      height: 21px;
-      object-fit: contain;
-      display: block;
+    /* The Killer apps' icon and name in one picture, where the other rows have their icon */
+    ::v-deep(.n-menu-item-content:has(.wm-menu) .n-menu-item-content__icon) {
+      width: 0 !important;
+      margin-inline-end: 0 !important;
     }
     ::v-deep(.wm-menu) {
-      /* 26: the "Killer" part reads at the menu text size and the app name
-         stands above it. See Killer Branding/make-card-wordmarks.py. */
-      height: 26px;
+      /* "Killer" is as large as the menu's text. Every one of these pictures has free room above and more of it
+         below (Killer Branding/WORDMARK-SPEC.md). The margins take it back and bring the art to the middle. */
+      height: 33px;
       width: auto;
       display: block;
+      margin-block: -1px -7px;
     }
     ::v-deep(.wm-menu-light) {
       display: none;
@@ -284,6 +278,6 @@ html:not(.dark) .menu-wrapper ::v-deep(.wm-menu-light) {
   .cat-arrow :deep(svg) { width: 18PX; height: 18PX; }
   /* Two gaps that Naive UI has in its styles and not in its theme */
   .menu :deep(.n-menu-item-content) { padding-inline-end: 16PX !important; }
-  .menu :deep(.n-menu-item-content__icon) { margin-inline-end: 7PX !important; }
+  .menu :deep(.n-menu-item-content:not(:has(.wm-menu)) .n-menu-item-content__icon) { margin-inline-end: 7PX !important; }
 }
 </style>

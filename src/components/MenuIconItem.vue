@@ -1,20 +1,16 @@
 <script setup lang="ts">
 import type { Tool } from '@/tools/tools.types';
-import { picture } from '@/utils/px';
 import KtIcon from './KtIcon.vue';
 
-// `src` is the Killer app entries' own brand icon. They render an <img> instead of the
-// tool's icon, but they still have to go through this component rather than around it -
-// the isNew dot lives here, and an entry that skipped it lost its dot (KillerShell and
-// KillerNotes were both new and both undotted).
-const props = defineProps<{ tool: Pick<Tool, 'isNew' | 'isUpdated'> & Partial<Pick<Tool, 'icon'>>, src?: string }>();
+// The Killer apps' entries have their icon in one picture with their name, so they come here without one. They still
+// need this component, because the dot of a new or updated tool is here.
+const props = defineProps<{ tool: Pick<Tool, 'isNew' | 'isUpdated'> & Partial<Pick<Tool, 'icon'>> }>();
 const { tool } = toRefs(props);
 </script>
 
 <template>
-  <div class="menu-icon-item">
-    <img v-if="src" class="menu-app-icon" v-bind="picture(src, 21)" alt="">
-    <KtIcon v-else-if="tool.icon" :name="tool.icon" alive />
+  <div class="menu-icon-item" :class="{ 'only-dot': !tool.icon }">
+    <KtIcon v-if="tool.icon" :name="tool.icon" alive />
     <div v-if="tool.isNew || tool.isUpdated" class="badge" />
   </div>
 </template>
@@ -24,6 +20,10 @@ const { tool } = toRefs(props);
   position: relative;
   /* As high as the icon, or the middle of the row is between two pixels */
   display: flex;
+
+  &.only-dot {
+    height: 21px;
+  }
 
   @media (min-width: 766px) {
     > .kt-icon {

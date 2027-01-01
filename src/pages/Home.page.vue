@@ -100,9 +100,8 @@ const sortedTools = computed(() => {
       <!-- KillerSetup installs the desktop apps and is no tool of this site, so it stands above the tools -->
       <RouterLink v-if="showSetup" to="/setup" class="home-setup-link kt-cut-card">
         <div class="home-setup kt-terminal kt-cut-face">
-          <img class="home-setup-mark" v-bind="picture('/brand/killersetup.png?v=16aaf0a3', 28)" alt="">
-          <img class="home-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 118)" alt="KillerSetup">
-          <img class="home-setup-wm on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 118)" alt="KillerSetup">
+          <img class="home-setup-wm on-dark" v-bind="picture('/brand/killersetup-whole-dark.png', 36, 'h')" alt="KillerSetup">
+          <img class="home-setup-wm on-light" v-bind="picture('/brand/killersetup-whole-light.png', 36, 'h')" alt="KillerSetup">
           <span>{{ t('tools.setup.description') }}</span>
         </div>
       </RouterLink>
@@ -199,18 +198,12 @@ html:not(.dark) .home-setup {
   color: rgba(0, 0, 0, 0.82);
 }
 
-.home-setup-mark {
-  flex: none;
-  width: 28px;
-  height: 28px;
-}
-
-/* The art has more room under the ink than above it, which the top margin evens out */
+/* Icon and name in one picture, with more free room below the art than above it, which the margin evens out */
 .home-setup-wm {
   flex: none;
-  width: 118px;
-  height: auto;
-  margin-top: 6px;
+  width: auto;
+  height: 36px;
+  margin-block: 0 -6px;
 }
 
 .home-setup-wm.on-light,
@@ -302,7 +295,6 @@ html:not(.dark) .home-setup-wm.on-light {
 /* Its pictures are 25px high, so this is the height with whole pixels around them */
 @media (min-width: 766px) {
   .home-setup { min-height: 39PX; }
-  .home-setup-wm { margin-top: 6PX; }
 }
 
 /* On phones KillerSetup's text has several lines */

@@ -49,9 +49,13 @@ for (const width of [320, 360, 390, 412, 485]) {
       await page.addInitScript(lang => localStorage.setItem('locale', lang), lang);
       await page.goto('/speed-test');
       await page.locator('.tool-title-compact').waitFor();
-      const name = page.locator('.tb-brand-wm');
+      // Phones have only the words there, and wider screens the icon and the name in one picture
+      const name = page.locator(width <= 470 ? '.tb-brand-wm' : '.tb-brand-whole');
       if (width >= 360) {
-        expect((await name.boundingBox())!.width).toBeGreaterThanOrEqual(100);
+        const { y, width: wide, height } = (await name.boundingBox())!;
+        expect(wide).toBeGreaterThanOrEqual(100);
+        // The art starts 3% below the picture's top, and none of it is above the screen
+        expect(y + height * 0.03).toBeGreaterThanOrEqual(0);
       }
       else {
         await expect(name).toBeHidden();

@@ -13,34 +13,33 @@ from PIL import Image
 PUBLIC = Path(__file__).resolve().parent.parent / 'public'
 
 WIDE = {
-    'app-icon-512': (44, 92),
+    'app-icon-512': (44,),
     'android-chrome-192x192': (38, 44),
     'brand/killersetup': (28, 38, 44),
-    'brand/killersetup-icon': (30, 162),
-    'brand/killersetup-wordmark-dark': (118, 126, 441),
-    'brand/killersetup-wordmark-light': (118, 126, 441),
-    'brand/killermcp-wordmark-dark': (370,),
-    'brand/killermcp-wordmark-light': (370,),
-    'brand/mcp': (21, 44, 162),
-    **{f'brand/{app}-icon': (21, 30, 34, 44, 66) for app in ('kp', 'kn', 'ks', 'ksh', 'kd', 'kb', 'kst')},
-    # The site's own name, in two lines in the menu
-    **{f'brand/killertools-wordmark-stacked-{look}': (176,) for look in ('dark', 'light')},
+    'brand/mcp': (44,),
+    **{f'brand/{app}-icon': (44,) for app in ('kp', 'kn', 'ks', 'ksh', 'kd', 'kb', 'kst')},
+    # At the top of their pages
+    **{f'brand/killersetup-whole-{look}': (534,) for look in ('dark', 'light')},
+    **{f'brand/killermcp-whole-{look}': (469,) for look in ('dark', 'light')},
+    # The site's own logo, in two lines in the menu
+    **{f'brand/killertools-whole-stacked-{look}': (240,) for look in ('dark', 'light')},
 }
 HIGH = {
-    f'brand/{app}-wordmark-{look}': (24.5, 26, 30, 50)
+    # In the cards, the sidebar, the search, and on the About page
+    f'brand/{app}-whole-{look}': (32, 33, 39, 64)
     for app in ('killerpdf', 'killernotes', 'killerscan', 'killershell', 'killendar', 'killerbench', 'killershot')
     for look in ('dark', 'light')
 } | {
     # Only in the sidebar
-    f'brand/killermcp-wordmark-{look}': (26,)
+    f'brand/killermcp-whole-{look}': (33,)
     for look in ('dark', 'light')
 } | {
-    # In the search
-    f'brand/killersetup-wordmark-{look}': (30,)
+    # On the front page, and in the top bar and the search
+    f'brand/killersetup-whole-{look}': (36, 39)
     for look in ('dark', 'light')
 } | {
     # In the top bar while the menu is closed
-    f'brand/killertools-wordmark-{look}': (36,)
+    f'brand/killertools-whole-{look}': (38,)
     for look in ('dark', 'light')
 }
 SCALE = .9

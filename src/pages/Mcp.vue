@@ -172,10 +172,9 @@ useHead({
     <PageTop id="install" :download="mainDownload" :download-line="linux ? linuxPackage.file : windowsLine" :facts="facts">
       <template #name>
         <div class="mcp-heading">
-          <img class="mcp-mark" v-bind="picture('/brand/mcp.png?v=c4ff5c1a', 162)" alt="" aria-hidden="true">
           <h1>
-            <img class="on-dark" v-bind="picture('/brand/killermcp-wordmark-dark.png', 370)" alt="KillerMCP">
-            <img class="on-light" v-bind="picture('/brand/killermcp-wordmark-light.png', 370)" alt="KillerMCP">
+            <img class="on-dark" v-bind="picture('/brand/killermcp-whole-dark.png', 469)" alt="KillerMCP">
+            <img class="on-light" v-bind="picture('/brand/killermcp-whole-light.png', 469)" alt="KillerMCP">
           </h1>
         </div>
       </template>
@@ -374,11 +373,10 @@ useHead({
 html:not(.dark) .mcp-page { color: rgba(0, 0, 0, .75); }
 .mcp-page a { color: var(--kt-accent); }
 .mcp-page p { margin: 0 0 10px; }
-/* The name is as high as on the apps' sites: the mark 162px, and "Killer" in the wordmark as big as there. */
-.mcp-heading { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: min(58px, 8.4vw); direction: ltr; }
-.mcp-mark { flex: none; width: min(162px, 23.5vw); height: min(162px, 23.5vw); object-fit: contain; }
-/* The art has empty room under the ink, which the margin takes back. */
-h1 { width: min(370px, 53.6vw); margin: 0 0 -.3em; font-size: 1em; line-height: 0; }
+/* Mark and name in one picture, with "Killer" as large as on the apps' sites. The picture has more free room below the
+   art than above it, which the top evens out. */
+.mcp-heading { display: flex; align-items: center; justify-content: center; height: min(162px, 23.5vw); }
+h1 { position: relative; top: min(11px, 1.6vw); width: min(469px, 67.9vw); margin: 0; line-height: 0; }
 h1 img { width: 100%; height: auto; }
 h1 .on-light, html:not(.dark) h1 .on-dark { display: none; }
 html:not(.dark) h1 .on-light { display: inline; }
