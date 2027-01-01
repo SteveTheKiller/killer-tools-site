@@ -1,18 +1,105 @@
 /* ── Exposure: a damaged strip of film, ported from KillerUI ─────────────────
    The accent colors the whole window. Its surfaces are in src/exposure.ts, and the
-   build writes them in here. The red pencil, the paper of the gray buttons and of
-   the table headers, and Delete are the same in every accent. */
+   build writes them in here. The film comes as finished pictures (public/brand/ex-*,
+   the same as on the landing pages), and utils/exposure-film.ts puts them in
+   --kt-ex-page, -chrome, -film and -crack when they are loaded. The light leaks are
+   drawn here, so they follow the window's size: the numbers are the landing pages'.
+   The red pencil, the paper of the gray buttons and of the table headers, and
+   Delete are the same in every accent. */
 
 /* %EXPOSURE_COLORS% */
 
 html[data-kt-theme='exposure'] {
   --kt-rail-text: #c9b698;
   --kt-grain-img: url('/grain-a17.png');
-  --kt-paper: linear-gradient(#cdbfa4, #b6a78b);
+  --kt-paper: #c2b397;
+  /* Cards are the menus' color in the other themes, which is darker than this page already is. The film shows through a little. */
+  --kt-term-bg: color-mix(in srgb, var(--kt-panel) 78%, transparent);
+  --kt-ex-size: max(2560PX, 100vw, 178vh) auto;
+  --kt-ex-heat: #fff 0, #fffae4 5%, rgb(255 222 130 / 92%) 13%, rgb(255 140 30 / 74%) 25%, rgb(196 54 6 / 48%) 44%, rgb(70 10 2 / 26%) 70%, transparent;
+  /* The leak runs down the whole right side and never ends: a thin white line, and two long swells that taper off.
+     The last one is the glow in the lower left corner. */
+  --kt-ex-light:
+    linear-gradient(to left, #fff 0, #fffae4 1PX, rgb(255 222 130 / 85%) 2.5PX, rgb(255 140 30 / 60%) 5PX, rgb(196 54 6 / 34%) 8PX, transparent 13PX),
+    radial-gradient(ellipse 34PX 30vh at 100% 31vh, var(--kt-ex-heat)),
+    radial-gradient(ellipse 27PX 26vh at 100% 62vh, var(--kt-ex-heat)),
+    radial-gradient(ellipse 90PX 52vh at 100% 46vh, rgb(196 54 6 / 26%), rgb(92 18 4 / 16%) 50%, transparent),
+    radial-gradient(ellipse 190PX 150PX at 0 100vh, rgb(255 150 38 / 30%), rgb(206 62 8 / 27%) 34%, rgb(92 18 4 / 24%) 66%, transparent);
+  --kt-ex-beam: linear-gradient(114deg, transparent 54%, rgb(92 18 4 / 30%) 57%, rgb(206 62 8 / 26%) 59.5%, rgb(92 18 4 / 26%) 62%, transparent 64.5%, rgb(150 40 6 / 20%) 66%, transparent 67.5%);
+  --kt-ex-crack-size: 900PX;
 }
 
-/* Cards are the menus' color in the other themes, which is darker than this page already is */
-html[data-kt-theme='exposure'] { --kt-term-bg: var(--kt-panel); }
+/* ── The film ────────────────────────────────────────────────────────────────
+   Every surface pins its picture and its light to the window, so they go on from
+   one surface to the next. The first rule is the page before the app has started. */
+html[data-kt-theme='exposure'][data-kt-theme] { background-image: none; }
+
+html[data-kt-theme='exposure'][data-kt-theme] .n-layout {
+  background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, var(--kt-ex-light), var(--kt-ex-crack, none) right 54vh / var(--kt-ex-crack-size) auto no-repeat, var(--kt-ex-beam), var(--kt-ex-page, none) 0 0 / var(--kt-ex-size) no-repeat var(--kt-bg) !important;
+}
+html[data-kt-theme='exposure'][data-kt-theme] #kt-sider,
+html[data-kt-theme='exposure'][data-kt-theme] .n-layout-sider,
+html[data-kt-theme='exposure'][data-kt-theme] .n-layout.content-col,
+html[data-kt-theme='exposure'][data-kt-theme] .kt-titlebar-shell,
+html[data-kt-theme='exposure'][data-kt-theme] .kt-statusbar {
+  background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, var(--kt-ex-light), var(--kt-ex-chrome, none) 0 0 / var(--kt-ex-size) no-repeat var(--kt-chrome) !important;
+}
+/* The grain moves with its surface, everything after it is pinned. On its own, because --kt-ex-light is a whole list. */
+html[data-kt-theme='exposure'][data-kt-theme] :is(#kt-sider, .n-layout, .kt-titlebar-shell, .kt-statusbar) {
+  background-attachment: scroll, fixed, fixed, fixed, fixed, fixed, fixed, fixed, fixed !important;
+}
+/* Firefox pins the sidebar's pieces to the sidebar, so at the left it has only the glow in the corner, not the light of
+   the window's right side */
+html[data-kt-theme='exposure']:not([dir='rtl']) #kt-sider {
+  --kt-ex-light: none, none, none, none, radial-gradient(ellipse 190PX 150PX at 0 100vh, rgb(255 150 38 / 30%), rgb(206 62 8 / 27%) 34%, rgb(92 18 4 / 24%) 66%, transparent);
+}
+@media (max-width: 765px) {
+  html[data-kt-theme='exposure']:not([dir='rtl']) #kt-sider { --kt-ex-light: none; }
+}
+/* The light goes over the pane's side without the pane's edge or shadow in it */
+html[data-kt-theme='exposure']:not([dir='rtl']) .n-layout.content {
+  border-right-color: transparent;
+  clip-path: inset(-30PX 0 -30PX -30PX);
+}
+
+/* Popups and menus lie on top and show only a little of it */
+html[data-kt-theme='exposure'][data-kt-theme] .n-base-select-menu,
+html[data-kt-theme='exposure'][data-kt-theme] .n-dropdown-menu,
+html[data-kt-theme='exposure'][data-kt-theme] .n-popover:not(.n-tooltip),
+html[data-kt-theme='exposure'][data-kt-theme] .palette-card.kt-card,
+html[data-kt-theme='exposure'][data-kt-theme] .kt-list,
+html[data-kt-theme='exposure'][data-kt-theme] .acc-popup,
+html[data-kt-theme='exposure'][data-kt-theme] .tgrp.tgrp-open {
+  background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, linear-gradient(color-mix(in srgb, var(--kt-modal) 78%, transparent) 0 0), var(--kt-ex-page, none) 0 0 / var(--kt-ex-size) no-repeat var(--kt-modal) !important;
+}
+
+/* The strip with the sprocket holes along both bars. --kt-ex-free leaves it only where there is nothing to read or to click. */
+html[data-kt-theme='exposure'] .kt-titlebar-shell::before,
+html[data-kt-theme='exposure'] .kt-statusbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--kt-ex-film, none) center / auto 100% repeat-x;
+  -webkit-mask: var(--kt-ex-free, linear-gradient(transparent 0 0));
+  mask: var(--kt-ex-free, linear-gradient(transparent 0 0));
+  pointer-events: none;
+}
+/* The text and the grip at the right of the bar stand clear of the light */
+html[data-kt-theme='exposure'] .kt-statusbar { padding-right: 34px; }
+html[data-kt-theme='exposure'] .kt-statusbar .kt-grip { right: 22px; }
+
+/* A phone has less of everything, and nothing that is costly to scroll */
+@media (max-width: 765px) {
+  html[data-kt-theme='exposure'] {
+    --kt-ex-beam: linear-gradient(transparent 0 0);
+    --kt-ex-light:
+      linear-gradient(to left, #fff 0, rgb(255 222 130 / 80%) 1px, rgb(255 140 30 / 52%) 2.5px, rgb(196 54 6 / 28%) 4px, transparent 7px),
+      radial-gradient(ellipse 22px 30vh at 100% 40vh, var(--kt-ex-heat));
+    --kt-ex-crack-size: 420px;
+  }
+  html[data-kt-theme='exposure'] .kt-statusbar { padding-right: 22px; }
+  html[data-kt-theme='exposure'] .kt-statusbar .kt-grip { right: 10px; }
+}
 
 /* ── Headings: light letters in a ring of grease pencil, not on a stroke ── */
 html[data-kt-theme='exposure'] [data-marker][data-marker][data-marker] {
@@ -27,9 +114,13 @@ html[data-kt-theme='exposure'] [data-marker]:not(.kt-tab-name)::before {
 /* ── Paper: the gray buttons and the headers of tables ── */
 html[data-kt-theme='exposure'] .kt-cut-gray {
   --cut-face: var(--kt-paper);
-  --cut-ink: #1d120e;
+  --cut-ink: #17120d;
 }
 html[data-kt-theme='exposure'] .kt-head.kt-head {
-  --head-face: var(--kt-paper);
-  color: #1d120e;
+  --head-face: linear-gradient(var(--kt-paper) 0 0);
+  color: #17120d;
+}
+
+@media (forced-colors: active) {
+  html[data-kt-theme='exposure'] :is(.kt-titlebar-shell, .kt-statusbar)::before { content: none; }
 }

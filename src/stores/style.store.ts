@@ -7,6 +7,7 @@ import { EXPOSURE_ACCENT, EXPOSURE_IS_OUT } from '@/exposure';
 import { FIRST_LOOK } from '@/first-look';
 import { accentCache, accentTriple, accentVars, mainButtonVars, selectionVars, themeInputColor } from '@/themes';
 import { fieldVars } from '@/utils/cut-fields';
+import { applyExposure, clearExposure } from '@/utils/exposure-film';
 import { grainTileUrl, parseColor } from '@/utils/grain-tile';
 import { whiteNames } from '@/utils/px';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
@@ -120,6 +121,12 @@ export const useStyleStore = defineStore('style', {
       }
       else {
         clearTrashPolka();
+      }
+      if (ktTheme.value === 'exposure') {
+        applyExposure(activeAccent.value || EXPOSURE_ACCENT);
+      }
+      else {
+        clearExposure();
       }
     });
 

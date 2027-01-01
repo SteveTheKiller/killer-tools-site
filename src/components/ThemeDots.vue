@@ -3,7 +3,7 @@ import type { KtAccentKey, KtThemeKey } from '@/themes';
 import { useEventListener, useStorage } from '@vueuse/core';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useStyleStore } from '@/stores/style.store';
-import { ACCENT_THEMES, accentFamilyOf, accentSwatch, ktThemes, THEME_DEFAULT_ACCENT } from '@/themes';
+import { ACCENT_THEMES, accentFamilyOf, accentSwatch, ktAccents, ktThemes, THEME_DEFAULT_ACCENT } from '@/themes';
 import { px } from '@/utils/px';
 
 const { t } = useI18n();
@@ -97,7 +97,8 @@ function themeDotAccent(theme: typeof ktThemes[number]) {
   if (!family) {
     return theme.swatchAccent;
   }
-  return accentSwatch(family, dotAccentFor(theme.key));
+  // The dark color of Exposure would vanish on its dark piece
+  return ktAccents[family][dotAccentFor(theme.key)];
 }
 
 function swatchStyle(theme: typeof ktThemes[number]) {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { exposure, EXPOSURE_ON_FILL, EXPOSURE_QUIET, EXPOSURE_TEXT, exposureRules } from './exposure';
 import { accentTriple, buildOverridesFor, ktAccents, selectionVars } from './themes';
+import { filmMask } from './utils/exposure-film';
 import { pencilRing } from './utils/marker-stroke';
 
 function luminance(hex: string) {
@@ -36,6 +37,13 @@ describe('exposure', () => {
     const rules = exposureRules();
     expect(rules).toContain(`html[data-kt-theme='exposure'] {\n  --kt-bg: #1d120e;`);
     expect(rules).toContain(`html[data-kt-theme='exposure'][data-kt-accent='blue'] {\n  --kt-bg: #10151c;`);
+  });
+
+  it('shows the film only where a bar has nothing to read or to click, and fades it out before that', () => {
+    // A button at the left, two at the right that overlap, and a bar that is 1000 wide
+    expect(filmMask(1000, [[900, 960], [10, 40], [940, 990]])).toBe('linear-gradient(to right, transparent 0, transparent 52px, #000 112px, #000 828px, transparent 888px, transparent 100%)');
+    // No room for it
+    expect(filmMask(400, [[10, 180], [240, 390]])).toBe('linear-gradient(to right, transparent 0, transparent 100%)');
   });
 
   it('rings a heading in one line that stays inside its room and is the same on every visit', () => {
