@@ -16,7 +16,7 @@ const { t } = useI18n();
       <div class="page-top-words">
         <slot />
         <a class="page-get setup-download kt-cut kt-cut-main" :href="download" target="_blank" rel="noopener">
-          <img v-bind="picture('/brand/killersetup.png?v=71e9955f', 38)" alt="">
+          <img v-bind="picture('/brand/killersetup.png?v=16aaf0a3', 38)" alt="">
           <span><b>{{ t('pages.mcp.setup.get') }}</b><small dir="ltr">{{ downloadLine }}</small></span>
         </a>
         <!-- Gray buttons (kt-search-btn) -->

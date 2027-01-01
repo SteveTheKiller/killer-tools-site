@@ -88,7 +88,7 @@ const tools = computed<ToolCategory[]>(() => [
 
         <c-tooltip v-if="showSetup" class="tb-tip" :tooltip="t('tools.setup.description')" position="bottom">
           <RouterLink to="/setup" class="tb-app tb-setup" aria-label="KillerSetup">
-            <img class="tb-app-mark" v-bind="picture('/brand/killersetup.png?v=71e9955f', 28)" alt="">
+            <img class="tb-app-mark" v-bind="picture('/brand/killersetup.png?v=16aaf0a3', 28)" alt="">
             <img class="tb-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 126)" alt="">
             <img class="tb-setup-wm on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 126)" alt="">
           </RouterLink>

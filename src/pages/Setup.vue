@@ -165,7 +165,7 @@ const apps = [
   { name: 'The Killendar', url: 'https://killendar.net', icon: 'kd-icon.png' },
   { name: 'KillerBench', url: 'https://killerbench.net', icon: 'kb-icon.png' },
   { name: 'KillerShot', url: 'https://killershot.net', icon: 'kst-icon.png' },
-  { name: 'KillerMCP', url: '/mcp', icon: 'mcp.png?v=c11f3506' },
+  { name: 'KillerMCP', url: '/mcp', icon: 'mcp.png?v=c4ff5c1a' },
 ];
 
 const pageTitle = computed(() => `KillerSetup | ${text('metadata.setupTitle')}`);
@@ -191,7 +191,7 @@ useHead({
     <PageTop id="windows" :download="`${downloadUrl}#${onLinux ? linuxFile.id : 'windows'}`" :download-line="onLinux ? linuxFile.name : windowsLine" :facts="facts" class="setup-top">
       <template #name>
         <div class="setup-heading">
-          <img class="setup-mark" v-bind="picture('/brand/killersetup-icon.png?v=2e20b531', 162)" alt="">
+          <img class="setup-mark" v-bind="picture('/brand/killersetup-icon.png?v=f1139326', 162)" alt="">
           <h1>
             <img class="on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 441)" alt="KillerSetup">
             <img class="on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 441)" alt="KillerSetup">

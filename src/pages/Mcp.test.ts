@@ -10,9 +10,9 @@ import Mcp from './Mcp.vue';
 vi.mock('@unhead/vue', () => ({ useHead: () => {} }));
 vi.mock('@/composable/copy', () => ({ useCopy: () => ({ copy: () => {} }) }));
 // Outside a browser, the pictures in public can't be loaded.
-vi.mock('/brand/mcp.png?v=c11f3506', () => ({ default: '' }));
+vi.mock('/brand/mcp.png?v=c4ff5c1a', () => ({ default: '' }));
 vi.mock('/brand/killermcp-setup.webp', () => ({ default: '' }));
-vi.mock('/brand/killersetup.png?v=71e9955f', () => ({ default: '' }));
+vi.mock('/brand/killersetup.png?v=16aaf0a3', () => ({ default: '' }));
 
 const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36';
 const FEDORA = 'Mozilla/5.0 (X11; Fedora; Linux x86_64; rv:150.0) Gecko/20100101 Firefox/150.0';

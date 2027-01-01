@@ -146,7 +146,7 @@ const apps = [
   { name: 'KillerBench', icon: 'kb-icon.png', url: 'https://killerbench.net/mcp', keys: ['bench1', 'bench2'] },
   { name: 'KillerShot', icon: 'kst-icon.png', url: 'https://killershot.net/mcp', keys: ['shot2', 'shot4'] },
 ];
-const icons = [...apps, { name: 'KillerSetup', icon: 'killersetup.png?v=71e9955f', url: '/setup' }];
+const icons = [...apps, { name: 'KillerSetup', icon: 'killersetup.png?v=16aaf0a3', url: '/setup' }];
 
 const pageTitle = computed(() => `KillerMCP | ${t('metadata.mcpTitle')}`);
 const pageDescription = computed(() => t('pages.mcp.description'));
@@ -172,7 +172,7 @@ useHead({
     <PageTop id="install" :download="mainDownload" :download-line="linux ? linuxPackage.file : windowsLine" :facts="facts">
       <template #name>
         <div class="mcp-heading">
-          <img class="mcp-mark" v-bind="picture('/brand/mcp.png?v=c11f3506', 162)" alt="" aria-hidden="true">
+          <img class="mcp-mark" v-bind="picture('/brand/mcp.png?v=c4ff5c1a', 162)" alt="" aria-hidden="true">
           <h1>
             <img class="on-dark" v-bind="picture('/brand/killermcp-wordmark-dark.png', 370)" alt="KillerMCP">
             <img class="on-light" v-bind="picture('/brand/killermcp-wordmark-light.png', 370)" alt="KillerMCP">

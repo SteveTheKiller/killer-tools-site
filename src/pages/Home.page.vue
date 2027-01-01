@@ -100,7 +100,7 @@ const sortedTools = computed(() => {
       <!-- KillerSetup installs the desktop apps and is no tool of this site, so it stands above the tools -->
       <RouterLink v-if="showSetup" to="/setup" class="home-setup-link kt-cut-card">
         <div class="home-setup kt-terminal kt-cut-face">
-          <img class="home-setup-mark" v-bind="picture('/brand/killersetup.png?v=71e9955f', 28)" alt="">
+          <img class="home-setup-mark" v-bind="picture('/brand/killersetup.png?v=16aaf0a3', 28)" alt="">
           <img class="home-setup-wm on-dark" v-bind="picture('/brand/killersetup-wordmark-dark.png', 118)" alt="KillerSetup">
           <img class="home-setup-wm on-light" v-bind="picture('/brand/killersetup-wordmark-light.png', 118)" alt="KillerSetup">
           <span>{{ t('tools.setup.description') }}</span>

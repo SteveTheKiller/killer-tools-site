@@ -22,7 +22,7 @@ const APP_BRAND: Record<string, { icon: string, wm: string }> = {
   '/killer-notes': { icon: '/brand/kn-icon.png', wm: 'killernotes' },
   '/killendar': { icon: '/brand/kd-icon.png', wm: 'killendar' },
   '/killer-shot': { icon: '/brand/kst-icon.png', wm: 'killershot' },
-  '/mcp': { icon: '/brand/mcp.png?v=c11f3506', wm: 'killermcp' },
+  '/mcp': { icon: '/brand/mcp.png?v=c4ff5c1a', wm: 'killermcp' },
 };
 
 // The last of the Killer apps here. It has a page of its own and is no tool, so it isn't in the tool list.
