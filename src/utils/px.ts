@@ -21,7 +21,8 @@ export function px(size: number, kind?: SizeKind): number {
  * scripts/small-pictures.py makes the files. A new picture or size has to go in its list.
  */
 export function picture(source: string, size: number, by: 'w' | 'h' = 'w') {
-  const src = whiteNames.value ? source.replace('-whole-dark', '-whole-exposure') : source;
+  // The dark logos got a silver border under their old names, and browsers keep a picture for four hours
+  const src = whiteNames.value ? source.replace('-whole-dark', '-whole-exposure') : source.replace(/-whole-dark\.png$/, '$&?v=2');
   if (!desktop.value) {
     return { src };
   }

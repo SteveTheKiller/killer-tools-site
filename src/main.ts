@@ -16,6 +16,7 @@ import { followNewBuild } from './utils/newBuild';
 import 'virtual:uno.css';
 import '@/assets/kt-terminal.css';
 import '@/assets/kt-cut-paper.css';
+import '@/assets/kt-logo.css';
 import '@/assets/kt-trash-polka.css';
 import '@/assets/kt-exposure.css';
 

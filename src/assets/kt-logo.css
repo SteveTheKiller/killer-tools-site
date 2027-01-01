@@ -1,0 +1,24 @@
+/* ── The KillerTools logo in the theme's colors ──────────────────────────────
+   components/KillerToolsLogo.vue draws it in the page, in the boxes of its three
+   shapes. The eight paints come from Killer Branding's killertools-colors.css. The
+   border is silver without a color here, and white in Light.
+   The theme is on <html> before the first paint, so they are right from the start. */
+
+.kt-logo > svg { display: block; width: 100%; height: 100%; }
+.kt-logo-stacked { aspect-ratio: 1300 / 514; }
+.kt-logo-whole { aspect-ratio: 1331 / 340; }
+.kt-logo-words { aspect-ratio: 1107 / 340; }
+
+html[data-kt-theme='dark'] { --kt-ink-red: #E25A55; --kt-ink-orange: #E8962C; --kt-ink-yellow: #EAD900; --kt-ink-green: #22BB56; --kt-ink-teal: #1FB8A8; --kt-ink-blue: #50AEE8; --kt-ink-purple: #C08FE6; --kt-ink-magenta: #FF6CD1; }
+html[data-kt-theme='light'] { --kt-ink-red: #FF6F61; --kt-ink-orange: #FF9F33; --kt-ink-yellow: #FFE81A; --kt-ink-green: #6BE45C; --kt-ink-teal: #38DCCB; --kt-ink-blue: #5CC4FF; --kt-ink-purple: #BB80FF; --kt-ink-magenta: #FF7AD0; --kt-ink-border-top: #f0f0f0; --kt-ink-border-bottom: #a0a0a0; --kt-ink-shadow: 0.42; }
+html[data-kt-theme='black'] { --kt-ink-red: #FF2929; --kt-ink-orange: #FF910A; --kt-ink-yellow: #FFEB00; --kt-ink-green: #00FF66; --kt-ink-teal: #0AFFE7; --kt-ink-blue: #298DFF; --kt-ink-purple: #BD37FF; --kt-ink-magenta: #FF2BBD; }
+html[data-kt-theme='blood'] { --kt-ink-red: #E8485A; --kt-ink-orange: #E2B58A; --kt-ink-yellow: #F8C99E; --kt-ink-green: #E8B45C; --kt-ink-teal: #FCE6D2; --kt-ink-blue: #FF6666; --kt-ink-purple: #DE3648; --kt-ink-magenta: #F08C78; }
+html[data-kt-theme='greed'] { --kt-ink-red: #1B934A; --kt-ink-orange: #E6B800; --kt-ink-yellow: #E0D49A; --kt-ink-green: #3FBF6F; --kt-ink-teal: #7BC96F; --kt-ink-blue: #C0AA68; --kt-ink-purple: #499367; --kt-ink-magenta: #AECE84; }
+html[data-kt-theme='cyanotic'] { --kt-ink-red: #1F84B8; --kt-ink-orange: #C0AA68; --kt-ink-yellow: #E0D49A; --kt-ink-green: #3AA0D8; --kt-ink-teal: #70C0E0; --kt-ink-blue: #8FC4FF; --kt-ink-purple: #4A88BB; --kt-ink-magenta: #B4CDBE; }
+html[data-kt-theme='ectoplasm'] { --kt-ink-red: #CB22D4; --kt-ink-orange: #BEB109; --kt-ink-yellow: #EAD900; --kt-ink-green: #FFF58A; --kt-ink-teal: #109FA3; --kt-ink-blue: #3CC6CA; --kt-ink-purple: #DB68E1; --kt-ink-magenta: #74979A; }
+html[data-kt-theme='decay'] { --kt-ink-red: #8F8476; --kt-ink-orange: #C2B280; --kt-ink-yellow: #D1C8AA; --kt-ink-green: #7F8C6A; --kt-ink-teal: #A3AA8C; --kt-ink-blue: #8E949C; --kt-ink-purple: #9A8F68; --kt-ink-magenta: #E4DCC4; }
+html[data-kt-theme='malaise'] { --kt-ink-red: #FF8F6E; --kt-ink-orange: #FFB199; --kt-ink-yellow: #D8CFB5; --kt-ink-green: #8FA58E; --kt-ink-teal: #A0FFE6; --kt-ink-blue: #6FB3A6; --kt-ink-purple: #C2B280; --kt-ink-magenta: #DB7F5C; }
+html[data-kt-theme='sepulchre'] { --kt-ink-red: #B07C45; --kt-ink-orange: #C9A36B; --kt-ink-yellow: #DCC7A0; --kt-ink-green: #458D8C; --kt-ink-teal: #8CCAC8; --kt-ink-blue: #4FAAA8; --kt-ink-purple: #94836C; --kt-ink-magenta: #B5DEDC; }
+html[data-kt-theme='delirium'] { --kt-ink-red: #E63A48; --kt-ink-orange: #F29200; --kt-ink-yellow: #FFC260; --kt-ink-green: #B9750F; --kt-ink-teal: #8F82BE; --kt-ink-blue: #B5AADC; --kt-ink-purple: #8475BB; --kt-ink-magenta: #F0735A; }
+html[data-kt-theme='mourning'] { --kt-ink-red: #FF6F91; --kt-ink-orange: #FFB199; --kt-ink-yellow: #F9F871; --kt-ink-green: #A0FFE6; --kt-ink-teal: #6CC9B2; --kt-ink-blue: #A396AC; --kt-ink-purple: #C06A80; --kt-ink-magenta: #FFA9BD; }
+html[data-kt-theme='trashpolka'] { --kt-ink-red: #D7263D; --kt-ink-orange: #EE7B22; --kt-ink-yellow: #EED500; --kt-ink-green: #7A9A3A; --kt-ink-teal: #1E9A96; --kt-ink-blue: #3A6FD0; --kt-ink-purple: #8A4CC2; --kt-ink-magenta: #E4588E; }

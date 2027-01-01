@@ -24,8 +24,6 @@ WIDE = {
     # At the top of their pages
     **{f'brand/killersetup-whole-{look}': (534,) for look in LOOKS},
     **{f'brand/killermcp-whole-{look}': (469,) for look in LOOKS},
-    # The site's own logo, in two lines in the menu
-    **{f'brand/killertools-whole-stacked-{look}': (240,) for look in LOOKS},
 }
 HIGH = {
     # In the cards, the sidebar, the search, and on the About page
@@ -39,10 +37,6 @@ HIGH = {
 } | {
     # On the front page, in the search, and in the top bar
     f'brand/killersetup-whole-{look}': (36, 39, 58)
-    for look in LOOKS
-} | {
-    # In the top bar while the menu is closed
-    f'brand/killertools-whole-{look}': (38,)
     for look in LOOKS
 }
 SCALE = .9

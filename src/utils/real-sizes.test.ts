@@ -129,16 +129,4 @@ describe('every page', () => {
     }
     expect(missing).toEqual([]);
   });
-
-  it('has the sidebar logo as wide as its pictures', async () => {
-    const { template, styles } = parse(read('src/layouts/base.layout.vue')).descriptor;
-    const css = flat(await built(styles[0].content.replace(/v-bind\([^)]*\)/g, 'var(--bound)'), 'layouts/base.layout.less'));
-    const shown = (part: string) => Number([...css.matchAll(new RegExp(`\\.sider-logo \\.${part}\\{[^}]*?(?<![-\\w])width: (\\d+)px`, 'g'))].pop()![1]);
-    const asked = (part: string) => realSide(Number(template!.content.match(new RegExp(`class="${part}" v-bind="picture\\([^,]+, (\\d+)\\)`))![1]));
-    expect([shown('wm'), asked('wm')]).toEqual([216, 216]);
-
-    // A PNG has its width in the four bytes from the 16th on.
-    const wide = (file: string) => existsSync(resolve(root, 'public', file)) && readFileSync(resolve(root, 'public', file)).readUInt32BE(16);
-    expect([216, 432].flatMap(n => ['dark', 'light'].map(look => wide(`brand/killertools-whole-stacked-${look}-${n}w.png`)))).toEqual([216, 216, 432, 432]);
-  });
 });

@@ -25,21 +25,29 @@ for (const [name, width, locale] of [['desktop', 1280, 'en'], ['desktop, right t
     const apart = arrow.x >= picture.x + picture.width || arrow.x + arrow.width <= picture.x || arrow.y + arrow.height <= picture.y;
     // The first line of the name ends well before the second, and the arrow of the desktop's sidebar is beside that one
     expect(apart || arrow.x >= picture.x + picture.width * 0.8).toBe(true);
-    await expect(page.locator('.sider-logo img[alt="KillerTOOLS"]')).toHaveCount(1);
+    await expect(page.locator('.sider-logo [role="img"][aria-label="KillerTools"] svg')).toHaveCount(1);
   });
 }
 
-test('the menu does not move when the name has loaded', async ({ page }) => {
-  // Once without the pictures, and once with them
-  const pictures = /\/brand\/killertools-whole-stacked[^/]*\.png/;
-  const first = page.locator('#kt-sider .cat-name').first();
-  // The development server also has a script for one of them, without which there is no page
-  await page.route(pictures, route => route.request().resourceType() === 'image' ? route.abort() : route.continue());
+test('the logo has the colors of the theme from the first moment, and changes them with it', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('kt-theme', 'greed');
+    const seen: string[] = [];
+    Object.assign(window, { seen });
+    const look = () => {
+      const paint = document.querySelector('.sider-logo .wm [fill*="--kt-ink-red"], .sider-logo .wm [style*="--kt-ink-red"]');
+      const color = paint && getComputedStyle(paint).fill;
+      if (color && seen.at(-1) !== color) {
+        seen.push(color);
+      }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
   await page.goto('/about');
-  await first.waitFor();
-  const before = (await first.boundingBox())!.y;
-  await page.unroute(pictures);
-  await page.reload();
-  await expect.poll(() => page.locator('.sider-logo .wm').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
-  expect((await first.boundingBox())!.y).toBeCloseTo(before, 1);
+  await page.locator('.sider-logo .wm').waitFor();
+  await page.locator('.sm-theme-trigger').click();
+  await page.getByRole('button', { name: 'Blood', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-kt-theme', 'blood');
+  await expect.poll(() => page.evaluate(() => (window as unknown as { seen: string[] }).seen)).toEqual(['rgb(27, 147, 74)', 'rgb(232, 72, 90)']);
 });

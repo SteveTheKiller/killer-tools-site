@@ -5,6 +5,7 @@ import { NIcon, useThemeVars } from 'naive-ui';
 import { storeToRefs } from 'pinia';
 import { RouterLink } from 'vue-router';
 import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
+import KillerToolsLogo from '@/components/KillerToolsLogo.vue';
 import NavbarButtons from '@/components/NavbarButtons.vue';
 import ThemeDots from '@/components/ThemeDots.vue';
 import { useStyleStore } from '@/stores/style.store';
@@ -18,13 +19,6 @@ const showSetup = !isMobileDevice();
 
 const themeVars = useThemeVars();
 const styleStore = useStyleStore();
-
-// The site's logo, icon and name in one picture: in two lines in the menu, in one line in the low bar, and only the
-// words there on phones. It is the same in every theme and accent, with other paint and a lighter shadow on Light.
-const look = computed(() => (styleStore.ktTheme === 'exposure' ? 'exposure' : styleStore.isDarkTheme ? 'dark' : 'light'));
-const stackedSrc = computed(() => `/brand/killertools-whole-stacked-${look.value}.png`);
-const wholeSrc = computed(() => `/brand/killertools-whole-${look.value}.png`);
-const wordsSrc = computed(() => `/brand/killertools-wordmark-${look.value}.png`);
 
 const { t } = useI18n();
 
@@ -54,7 +48,7 @@ const tools = computed<ToolCategory[]>(() => [
         </button>
         <RouterLink to="/" class="sider-logo" :aria-label="t('layouts.base.homeLabel')">
           <!-- It comes out 216 pixels wide, on phones 203 -->
-          <img class="wm" v-bind="picture(stackedSrc, 240)" width="203" height="80" alt="KillerTOOLS">
+          <KillerToolsLogo class="wm" shape="stacked" />
         </RouterLink>
 
         <CollapsibleToolMenu :tools-by-category="tools" />
@@ -79,8 +73,8 @@ const tools = computed<ToolCategory[]>(() => [
         <!-- Mobile home link while the sidebar logo is hidden. -->
         <RouterLink to="/" class="tb-brand" :aria-label="t('layouts.base.homeLabel')">
           <img class="tb-brand-icon" src="/app-icon-512.png" alt="">
-          <img class="tb-brand-whole" v-bind="picture(wholeSrc, 38, 'h')" alt="KillerTOOLS">
-          <img class="tb-brand-wm" :src="wordsSrc" alt="KillerTOOLS">
+          <KillerToolsLogo class="tb-brand-whole" shape="whole" />
+          <KillerToolsLogo class="tb-brand-wm" shape="words" />
         </RouterLink>
 
         <!-- The first thing to give up width. It is never narrower than its word and shortcut. -->
