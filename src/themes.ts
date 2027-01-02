@@ -1,7 +1,7 @@
 import type { GlobalThemeOverrides } from 'naive-ui';
 import type { EightTheme } from './eight-colors';
 import { byColor, EIGHT_THEMES, eightLook, forEachEight, isEight, toRgb } from './eight-colors';
-import { exposure, EXPOSURE_ACCENT, EXPOSURE_IS_OUT, EXPOSURE_ON_FILL, EXPOSURE_QUIET, EXPOSURE_TEXT } from './exposure';
+import { exposure, EXPOSURE_ACCENT, EXPOSURE_ON_FILL, EXPOSURE_QUIET, EXPOSURE_TEXT } from './exposure';
 import { lineVars } from './utils/cut-fields';
 
 // ── KillerTools Grunge theme engine: six family themes + per-theme accents,
@@ -624,7 +624,7 @@ export const ktThemes: KtThemeDef[] = [
   { key: 'light', label: 'Light', isDark: false, swatchBg: '#e8e8e8', swatchAccent: '#5CC4FF' },
   { key: 'black', label: 'Black', isDark: true, swatchBg: '#000000', swatchAccent: '#0AFFE7' },
   { key: 'trashpolka', label: 'Trash Polka', isDark: true, swatchBg: '#000000', swatchAccent: '#D7263D' },
-  ...(EXPOSURE_IS_OUT ? [{ key: 'exposure', label: 'Exposure', isDark: true, swatchBg: exposure.orange.page, swatchAccent: exposure.orange.fill } as const] : []),
+  { key: 'exposure', label: 'Exposure', isDark: true, swatchBg: exposure.orange.page, swatchAccent: exposure.orange.fill },
   eightPiece('bruised', 'Bruised'),
   eightPiece('mourning', 'Mourning'),
   eightPiece('delirium', 'Delirium'),

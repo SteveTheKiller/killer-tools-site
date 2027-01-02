@@ -4,9 +4,6 @@ import type { KtAccentKey } from './themes';
 // its own surfaces. The numbers are KillerUI's (Themes/Exposure.xaml and Themes/Accents/Exposure). This is the only
 // place for them: the build writes them into kt-exposure.css, so they are there with the first paint.
 
-/** The apps get the theme with their next release, and the site shows it from that day on. Until then only a build with VITE_EXPOSURE=1 has it. */
-export const EXPOSURE_IS_OUT = import.meta.env?.VITE_EXPOSURE === '1';
-
 export const EXPOSURE_TEXT = '#f6ead8';
 export const EXPOSURE_QUIET = '#c9b698';
 /** The words on everything that is filled with an accent. */

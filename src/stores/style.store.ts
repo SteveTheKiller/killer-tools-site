@@ -4,7 +4,7 @@ import { useMediaQuery, useStorage } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { computed, nextTick, watch, watchEffect } from 'vue';
 import { EIGHT_THEMES, forEachEight, hasLightWindow, WAS_A_THEME } from '@/eight-colors';
-import { EXPOSURE_ACCENT, EXPOSURE_IS_OUT } from '@/exposure';
+import { EXPOSURE_ACCENT } from '@/exposure';
 import { FIRST_LOOK } from '@/first-look';
 import { silverIcons, whiteOnWindow } from '@/icons';
 import { accentCache, accentTriple, accentVars, mainButtonVars, selectionVars, themeInputColor, windowVars } from '@/themes';
@@ -14,7 +14,7 @@ import { grainTileUrl, parseColor } from '@/utils/grain-tile';
 import { whiteNames } from '@/utils/px';
 import { applyTrashPolka, clearTrashPolka } from '@/utils/trash-polka-layers';
 
-const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', ...EIGHT_THEMES, 'decay', 'trashpolka', ...(EXPOSURE_IS_OUT ? ['exposure' as const] : [])];
+const VALID_THEMES: KtThemeKey[] = ['dark', 'light', 'black', ...EIGHT_THEMES, 'decay', 'trashpolka', 'exposure'];
 const VALID_ACCENTS: (KtAccentKey | '')[] = ['', 'red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'];
 
 export const useStyleStore = defineStore('style', {

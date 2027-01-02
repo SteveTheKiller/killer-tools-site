@@ -18,7 +18,10 @@ html[data-kt-theme='exposure'] {
   --kt-paper: #c2b397;
   /* Cards are the menus' color in the other themes, which is darker than this page already is. The film shows through a little. */
   --kt-term-bg: color-mix(in srgb, var(--kt-panel) 78%, transparent);
-  --kt-ex-size: max(2560PX, 100vw, 178vh) auto;
+  --kt-ex-size: max(1600PX, 100vw, 178vh) auto;
+  --kt-ex-at: 0PX;
+  /* The crack's width. It starts at the window's right edge, a little under the middle. */
+  --kt-ex-lens: clamp(277PX, min(51vw, 84.8vh), 988PX);
   --kt-ex-heat: #fff 0, #fffae4 5%, rgb(255 222 130 / 92%) 13%, rgb(255 140 30 / 74%) 25%, rgb(196 54 6 / 48%) 44%, rgb(70 10 2 / 26%) 70%, transparent;
   /* The leak runs down the whole right side and never ends: a thin white line, and two long swells that taper off.
      The last one is the glow in the lower left corner. */
@@ -29,7 +32,6 @@ html[data-kt-theme='exposure'] {
     radial-gradient(ellipse 90PX 52vh at 100% 46vh, rgb(196 54 6 / 26%), rgb(92 18 4 / 16%) 50%, transparent),
     radial-gradient(ellipse 190PX 150PX at 0 100vh, rgb(255 150 38 / 30%), rgb(206 62 8 / 27%) 34%, rgb(92 18 4 / 24%) 66%, transparent);
   --kt-ex-beam: linear-gradient(114deg, transparent 54%, rgb(92 18 4 / 30%) 57%, rgb(206 62 8 / 26%) 59.5%, rgb(92 18 4 / 26%) 62%, transparent 64.5%, rgb(150 40 6 / 20%) 66%, transparent 67.5%);
-  --kt-ex-crack-size: 900PX;
 }
 
 /* ── The film ────────────────────────────────────────────────────────────────
@@ -38,14 +40,14 @@ html[data-kt-theme='exposure'] {
 html[data-kt-theme='exposure'][data-kt-theme] { background-image: none; }
 
 html[data-kt-theme='exposure'][data-kt-theme] .n-layout {
-  background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, var(--kt-ex-light), var(--kt-ex-crack, none) right 54vh / var(--kt-ex-crack-size) auto no-repeat, var(--kt-ex-beam), var(--kt-ex-page, none) 0 0 / var(--kt-ex-size) no-repeat var(--kt-bg) !important;
+  background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, var(--kt-ex-light), var(--kt-ex-crack, none) right calc(54vh - .709 * var(--kt-ex-lens)) / var(--kt-ex-lens) auto no-repeat, var(--kt-ex-beam), var(--kt-ex-page, none) var(--kt-ex-at) 0 /var(--kt-ex-size) no-repeat var(--kt-bg) !important;
 }
 html[data-kt-theme='exposure'][data-kt-theme] #kt-sider,
 html[data-kt-theme='exposure'][data-kt-theme] .n-layout-sider,
 html[data-kt-theme='exposure'][data-kt-theme] .n-layout.content-col,
 html[data-kt-theme='exposure'][data-kt-theme] .kt-titlebar-shell,
 html[data-kt-theme='exposure'][data-kt-theme] .kt-statusbar {
-  background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, var(--kt-ex-light), var(--kt-ex-chrome, none) 0 0 / var(--kt-ex-size) no-repeat var(--kt-chrome) !important;
+  background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, var(--kt-ex-light), var(--kt-ex-chrome, none) var(--kt-ex-at) 0 /var(--kt-ex-size) no-repeat var(--kt-chrome) !important;
 }
 /* The grain moves with its surface, everything after it is pinned. On its own, because --kt-ex-light is a whole list. */
 html[data-kt-theme='exposure'][data-kt-theme] :is(#kt-sider, .n-layout, .kt-titlebar-shell, .kt-statusbar) {
@@ -73,11 +75,28 @@ html[data-kt-theme='exposure'][data-kt-theme] .palette-card.kt-card,
 html[data-kt-theme='exposure'][data-kt-theme] .kt-list,
 html[data-kt-theme='exposure'][data-kt-theme] .acc-popup,
 html[data-kt-theme='exposure'][data-kt-theme] .tgrp.tgrp-open {
-  background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, linear-gradient(color-mix(in srgb, var(--kt-modal) 78%, transparent) 0 0), var(--kt-ex-page, none) 0 0 / var(--kt-ex-size) no-repeat var(--kt-modal) !important;
+  background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, linear-gradient(color-mix(in srgb, var(--kt-modal) 78%, transparent) 0 0), var(--kt-ex-page, none) var(--kt-ex-at) 0 /var(--kt-ex-size) no-repeat var(--kt-modal) !important;
 }
 
-/* The strip with the sprocket holes along both bars. --kt-ex-free leaves it only where there is nothing to read or to click. */
-html[data-kt-theme='exposure'] .kt-titlebar-shell::before,
+/* The print in the top bar and the holes in the sidebar, drawn by utils/exposure-print.ts. They lie behind everything there. */
+html[data-kt-theme='exposure'] .kt-film {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: KtKiller;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* In Firefox the list repeats the sidebar's background (App.vue), which would cover the holes */
+@supports (-moz-appearance: none) {
+  html[data-kt-theme='exposure'][data-kt-theme] #kt-sider :is(.n-scrollbar, .n-scrollbar-container, .n-scrollbar-content) { background: none !important; }
+}
+
+/* The strip with the sprocket holes along the bottom bar. --kt-ex-free leaves it only where there is nothing to read or to click. */
 html[data-kt-theme='exposure'] .kt-statusbar::before {
   content: '';
   position: absolute;
@@ -94,11 +113,13 @@ html[data-kt-theme='exposure'] .kt-statusbar .kt-grip { right: 22px; }
 /* A phone has less of everything, and nothing that is costly to scroll */
 @media (max-width: 765px) {
   html[data-kt-theme='exposure'] {
+    /* The part with the tape and the strip, not the picture's dark corner */
+    --kt-ex-size: max(1300PX, 180vh) auto;
+    --kt-ex-at: -19vh;
     --kt-ex-beam: linear-gradient(transparent 0 0);
     --kt-ex-light:
       linear-gradient(to left, #fff 0, rgb(255 222 130 / 80%) 1px, rgb(255 140 30 / 52%) 2.5px, rgb(196 54 6 / 28%) 4px, transparent 7px),
       radial-gradient(ellipse 22px 30vh at 100% 40vh, var(--kt-ex-heat));
-    --kt-ex-crack-size: 420px;
   }
   html[data-kt-theme='exposure'] .kt-statusbar { padding-right: 22px; }
   html[data-kt-theme='exposure'] .kt-statusbar .kt-grip { right: 10px; }
@@ -119,5 +140,6 @@ html[data-kt-theme='exposure'] .kt-head.kt-head {
 }
 
 @media (forced-colors: active) {
-  html[data-kt-theme='exposure'] :is(.kt-titlebar-shell, .kt-statusbar)::before { content: none; }
+  html[data-kt-theme='exposure'] .kt-statusbar::before { content: none; }
+  html[data-kt-theme='exposure'] .kt-film { display: none; }
 }

@@ -1,8 +1,11 @@
+import type { Box } from './exposure-print';
 import type { KtAccentKey } from '@/themes';
+import { edgePrint, filmHoles } from './exposure-print';
 
 // Exposure's film, as finished pictures in public/brand: the page's and the bars' in the accent's color, the strip with the
-// sprocket holes for the bars, and the cracked lens that all accents share. The page has its plain dark color until a picture
-// is here and decoded. The light leaks are drawn in kt-exposure.css, so they follow the window's size.
+// sprocket holes for the bottom bar, and the cracked lens that all accents share. The page has its plain dark color until a
+// picture is here and decoded. The light leaks are drawn in kt-exposure.css, so they follow the window's size. The top bar
+// has a film's print and the sidebar a row of holes, both drawn in exposure-print.ts.
 const SURFACES = ['page', 'chrome', 'film'] as const;
 const TRIES = 5;
 
@@ -52,11 +55,11 @@ export function filmMask(width: number, taken: [from: number, to: number][]) {
   return `linear-gradient(to right, ${stops.join(', ')}, transparent 100%)`;
 }
 
-/** Where a bar has words, icons and buttons. What hangs under the bar or lies over the page doesn't count. */
+/** Where a bar has words, icons and buttons, from its own corner. What hangs under the bar or lies over the page doesn't count. */
 function takenIn(bar: Element) {
-  const { left } = bar.getBoundingClientRect();
-  const taken: [number, number][] = [];
-  const add = (boxes: Iterable<DOMRect>) => [...boxes].forEach(box => box.width && taken.push([box.left - left, box.right - left]));
+  const { left, top } = bar.getBoundingClientRect();
+  const taken: Box[] = [];
+  const add = (boxes: Iterable<DOMRect>) => [...boxes].forEach(box => box.width && box.height && taken.push({ left: box.left - left, right: box.right - left, top: box.top - top, bottom: box.bottom - top }));
   const walk = (at: Element) => at.childNodes.forEach((node) => {
     if (node instanceof Text && node.data.trim()) {
       const range = document.createRange();
@@ -64,7 +67,8 @@ function takenIn(bar: Element) {
       add(range.getClientRects());
     }
     else if (node instanceof Element && !/absolute|fixed/.test(getComputedStyle(node).position)) {
-      if (node.matches('a, button, img, svg')) {
+      // A button is taken as a whole, and the sidebar's links only where their words are
+      if (node.matches('img, svg, button, .kt-titlebar-shell a, .kt-statusbar a')) {
         add([node.getBoundingClientRect()]);
       }
       else {
@@ -76,15 +80,71 @@ function takenIn(bar: Element) {
   return taken;
 }
 
+const BAR = '.kt-titlebar-shell';
+const FOOT = '.kt-statusbar';
+const SIDE = '#kt-sider';
+/** A sidebar that is narrower has no holes. */
+const SIDEBAR = 120;
+
+const spans = (boxes: Box[]) => boxes.map(({ left, right }): [number, number] => [left, right]);
+
+function printFor(bar: HTMLElement) {
+  const { width, height, top } = bar.getBoundingClientRect();
+  const row = bar.querySelector('.tb-row')?.getBoundingClientRect();
+  return edgePrint(wanted || 'orange', width, height, row ? row.top + row.height / 2 - top : height / 2, spans(takenIn(bar)));
+}
+
+function holesFor(side: HTMLElement) {
+  const { width, height, top, left } = side.getBoundingClientRect();
+  const page = document.querySelector('.n-layout.content');
+  if (width < SIDEBAR || !page) {
+    return '';
+  }
+  const atRight = document.documentElement.dir === 'rtl';
+  const rows = [...side.querySelectorAll('.n-menu-item-content, .cat-header')].map((one) => {
+    const box = one.getBoundingClientRect();
+    return { left: box.left - left, right: box.right - left, top: box.top - top, bottom: box.bottom - top };
+  });
+  return filmHoles(wanted || 'orange', {
+    edge: atRight ? 0 : width,
+    way: atRight ? 1 : -1,
+    top: Math.max(0, page.getBoundingClientRect().top - top),
+    bottom: height,
+    words: takenIn(side),
+    rows,
+  });
+}
+
+/** Lays a drawing behind everything that an element has. */
+function lay(on: HTMLElement, drawing: string) {
+  let film = on.querySelector(':scope > .kt-film');
+  if (!film) {
+    film = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    film.setAttribute('class', 'kt-film');
+    film.setAttribute('aria-hidden', 'true');
+    on.prepend(film);
+  }
+  if (film.getAttribute('data-drawn') !== drawing) {
+    film.innerHTML = drawing;
+    film.setAttribute('data-drawn', drawing);
+  }
+}
+
 let asked = 0;
 let watching: { sizes: ResizeObserver, changes: MutationObserver } | undefined;
-const bars = () => document.querySelectorAll<HTMLElement>('.kt-titlebar-shell, .kt-statusbar');
+const all = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)];
 
 function later() {
   asked ||= requestAnimationFrame(() => {
     asked = 0;
-    const masks = [...bars()].map(bar => [bar, filmMask(bar.getBoundingClientRect().width, takenIn(bar))] as const);
+    if (!wanted) {
+      return;
+    }
+    // Everything is measured before anything is changed
+    const masks = all(FOOT).map(bar => [bar, filmMask(bar.getBoundingClientRect().width, spans(takenIn(bar)))] as const);
+    const drawings = [...all(BAR).map(bar => [bar, printFor(bar)] as const), ...all(SIDE).map(side => [side, holesFor(side)] as const)];
     masks.forEach(([bar, mask]) => bar.style.setProperty('--kt-ex-free', mask));
+    drawings.forEach(([on, drawing]) => lay(on, drawing));
   });
 }
 
@@ -93,21 +153,32 @@ function watch() {
   if (watching) {
     return;
   }
+  const places = [BAR, FOOT, SIDE].join();
   const sizes = new ResizeObserver(later);
   const follow = () => {
     sizes.disconnect();
-    bars().forEach(bar => [bar, ...bar.querySelectorAll('.tb-row > *')].forEach(part => sizes.observe(part)));
+    all(places).forEach(bar => [bar, ...bar.querySelectorAll('.tb-row > *, .sider-content')].forEach(part => sizes.observe(part)));
   };
   const changes = new MutationObserver((seen) => {
-    const inBar = ({ target, addedNodes }: MutationRecord) => (target instanceof Element ? target : target.parentElement)?.closest('.kt-titlebar-shell, .kt-statusbar')
-      || [...addedNodes].some(node => node instanceof Element && (node.matches('.kt-titlebar-shell, .kt-statusbar') || node.querySelector('.kt-titlebar-shell')));
-    if (seen.some(inBar)) {
+    const ours = ({ target, addedNodes }: MutationRecord) => {
+      const at = target instanceof Element ? target : target.parentElement;
+      const added = [...addedNodes].filter(node => node instanceof Element);
+      return !at?.closest('.kt-film') && !added.some(node => node.matches('.kt-film')) && (at?.closest(places) || added.some(node => node.matches(places) || node.querySelector(places)));
+    };
+    if (seen.some(ours)) {
       follow();
     }
   });
   changes.observe(document.body, { childList: true, subtree: true, characterData: true });
+  document.addEventListener('scroll', listMoved, { capture: true, passive: true });
   watching = { sizes, changes };
   follow();
+}
+
+function listMoved({ target }: Event) {
+  if (target instanceof Element && target.closest(SIDE)) {
+    later();
+  }
 }
 
 export function clearExposure() {
@@ -117,7 +188,9 @@ export function clearExposure() {
   wanted = '';
   watching?.sizes.disconnect();
   watching?.changes.disconnect();
+  document.removeEventListener('scroll', listMoved, { capture: true });
   watching = undefined;
+  all('.kt-film').forEach(film => film.remove());
   [...SURFACES, 'crack'].forEach(surface => document.documentElement.style.removeProperty(`--kt-ex-${surface}`));
 }
 

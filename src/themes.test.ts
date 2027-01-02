@@ -28,8 +28,7 @@ function lab(hex: string) {
 const apart = (one: string, two: string) => Math.hypot(...lab(one).map((part, i) => part - lab(two)[i]));
 
 it('lists the themes with accents first', () => {
-  // Exposure comes after Trash Polka once it is out
-  expect(ktThemes.map(({ key }) => key).filter(key => key !== 'exposure')).toEqual(['dark', 'light', 'black', 'trashpolka', 'bruised', 'mourning', 'delirium', 'sepulchre', 'decay']);
+  expect(ktThemes.map(({ key }) => key)).toEqual(['dark', 'light', 'black', 'trashpolka', 'exposure', 'bruised', 'mourning', 'delirium', 'sepulchre', 'decay']);
 });
 
 it('shows Sepulchre\'s colors in the accent bar as its selection, and Bruised\'s as the color itself', () => {
