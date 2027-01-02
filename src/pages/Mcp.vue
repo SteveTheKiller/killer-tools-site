@@ -7,6 +7,7 @@ import PageTop from '@/components/PageTop.vue';
 import TextLines from '@/components/TextLines.vue';
 import { useHashScroll } from '@/composable/hashScroll';
 import { linuxOf } from '@/utils/linuxSystem';
+import { isMobileDevice } from '@/utils/mobileDevice';
 import { picture } from '@/utils/px';
 import { sentences } from '@/utils/sentences';
 import { windowsLine } from '@/utils/setupFile';
@@ -146,7 +147,8 @@ const apps = [
   { name: 'KillerBench', icon: 'kb-icon.png', url: 'https://killerbench.net/mcp', keys: ['bench1', 'bench2'] },
   { name: 'KillerShot', icon: 'kst-icon.png', url: 'https://killershot.net/mcp', keys: ['shot2', 'shot4'] },
 ];
-const icons = [...apps, { name: 'KillerSetup', icon: 'killersetup.png?v=16aaf0a3', url: '/setup' }];
+// KillerSetup runs on Windows and Linux only
+const icons = isMobileDevice() ? apps : [...apps, { name: 'KillerSetup', icon: 'killersetup.png?v=16aaf0a3', url: '/setup' }];
 
 const pageTitle = computed(() => `KillerMCP | ${t('metadata.mcpTitle')}`);
 const pageDescription = computed(() => t('pages.mcp.description'));

@@ -5,6 +5,7 @@ import GithubIcon from '~icons/mdi/github';
 import { useFuzzySearch } from '@/composable/fuzzySearch';
 import { useStyleStore } from '@/stores/style.store';
 import { useToolStore } from '@/tools/tools.store';
+import { isMobileDevice } from '@/utils/mobileDevice';
 
 export const useCommandPaletteStore = defineStore('command-palette', () => {
   const toolStore = useToolStore();
@@ -66,14 +67,17 @@ export const useCommandPaletteStore = defineStore('command-palette', () => {
       keywords: ['about', 'learn', 'more', 'info', 'information'],
       icon: 'about',
     },
-    {
-      // It installs the apps and isn't one of them, so this is its only entry. The apps' lists leave it out.
-      name: 'KillerSetup',
-      description: t('tools.setup.description'),
-      to: '/setup',
-      category: 'Pages',
-      keywords: ['setup', 'install', 'installer', 'update', 'download', t('pages.mcp.install'), ...t('tools.setup.search').split(', ')],
-    },
+    // It installs the apps and isn't one of them, so this is its only entry. The apps' lists leave it out.
+    // It runs on Windows and Linux only, so phones and tablets don't get it.
+    ...(isMobileDevice()
+      ? []
+      : [{
+          name: 'KillerSetup',
+          description: t('tools.setup.description'),
+          to: '/setup',
+          category: 'Pages',
+          keywords: ['setup', 'install', 'installer', 'update', 'download', t('pages.mcp.install'), ...t('tools.setup.search').split(', ')],
+        }]),
   ]);
 
   const { searchResult } = useFuzzySearch({
