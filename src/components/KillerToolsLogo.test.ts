@@ -7,7 +7,8 @@ import KillerToolsLogo from './KillerToolsLogo.vue';
 
 const PAINTS = ['red', 'orange', 'yellow', 'green', 'teal', 'blue', 'purple', 'magenta'];
 const SHAPES = ['stacked', 'whole', 'words'] as const;
-const style = readFileSync('src/assets/kt-logo.css', 'utf8');
+// Exposure has its paints with the rest of its look
+const style = ['kt-logo', 'kt-exposure'].map(file => readFileSync(`src/assets/${file}.css`, 'utf8')).join('\n');
 
 describe('the KillerTools logo', () => {
   // The first color of a theme in eight is the theme's own rule
