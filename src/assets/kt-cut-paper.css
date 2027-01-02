@@ -1167,6 +1167,8 @@ html[data-kt-theme] .kt-cut-card.kt-cut-card .kt-cut-face.kt-cut-face {
   .kt-cut-card:hover { --kt-term-bg: color-mix(in srgb, #fff 16%, var(--kt-bg)); }
   /* Black's cards are lighter than its page to begin with */
   html[data-kt-theme='black'] :is(.kt-cut-card, .kt-card-button.kt-card-button):hover { --kt-term-bg: color-mix(in srgb, #fff 23%, var(--kt-bg)); }
+  /* Mourning's page is the lightest of the dark ones, and a card that is much lighter would leave its words too pale */
+  html[data-kt-theme='mourning'] :is(.kt-cut-card, .kt-card-button.kt-card-button):hover { --kt-term-bg: color-mix(in srgb, #fff 8%, var(--kt-bg)); }
   html:not(.dark) .kt-cut-card:hover { --kt-term-bg: color-mix(in srgb, #000 12%, var(--kt-bg)); }
   html[data-kt-theme] .kt-cut-card.kt-cut-card:hover .kt-cut-face.kt-cut-face {
     top: -1PX;
