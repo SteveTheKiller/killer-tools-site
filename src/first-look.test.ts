@@ -32,9 +32,31 @@ describe('what the site looks like on arrival', () => {
     window.matchMedia = vi.fn().mockReturnValue({ matches: false, addEventListener: () => {}, removeEventListener: () => {} });
   });
 
-  it('is Dark with orange on a first visit, from the first paint on', async () => {
-    expect(firstPaint()).toEqual(['dark', '#E8962C']);
-    expect(await app()).toEqual(['dark', 'orange', '#E8962C']);
+  it('is Exposure in rust on a first visit, from the first paint on', async () => {
+    expect(firstPaint()).toEqual(['exposure', '#f26727']);
+    expect(root.dataset.ktAccent).toBe('orange');
+    const painted = root.style.backgroundColor;
+    root.style.backgroundColor = '#1d120e';
+    expect(painted).toBe(root.style.backgroundColor);
+    expect(await app()).toEqual(['exposure', 'orange', '#f26727']);
+    expect(root.dataset).toMatchObject({ ktTheme: 'exposure', ktAccent: 'orange' });
+    // Dark has the same orange for somebody new as before
+    useStyleStore().setTheme('dark');
+    await nextTick();
+    expect(useStyleStore().activeAccent).toBe('orange');
+  });
+
+  // Dark with orange was what a first visit got before, and the site saves that for everybody
+  it.each([
+    ['dark', 'kt-accent', 'orange', '#E8962C|#ba7823|232, 150, 44|#5E3B16', '#E8962C'],
+    ['exposure', 'kt-ex-accent', 'blue', '#50a2eb|#4082bc|80, 162, 235|#0b366e|#10151c', '#50a2eb'],
+  ] as const)('keeps a saved %s and its color', async (theme, key, color, cache, accent) => {
+    localStorage.setItem('kt-theme', theme);
+    localStorage.setItem(key, color);
+    localStorage.setItem('kt-av', cache);
+    expect(firstPaint()).toEqual([theme, accent]);
+    expect(await app()).toEqual([theme, color, accent]);
+    expect([localStorage.getItem('kt-theme'), localStorage.getItem(key)]).toEqual([theme, color]);
   });
 
   it('stays Black with red for somebody who has that', async () => {
@@ -52,7 +74,11 @@ describe('what the site looks like on arrival', () => {
     localStorage.clear();
     localStorage.setItem('kt-accent', 'teal');
     firstPaint();
-    expect(await app()).toEqual(['dark', 'teal', '#1FB8A8']);
+    // That accent is the gray themes' one
+    expect(await app()).toEqual(['exposure', 'orange', '#f26727']);
+    useStyleStore().setTheme('dark');
+    await nextTick();
+    expect(useStyleStore().activeAccent).toBe('teal');
   });
 
   it('stays what a returning visitor had', async () => {

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eightRules } from '@/eight-colors';
+import { exposure, EXPOSURE_TEXT } from '@/exposure';
 import { FIRST_LOOK } from '@/first-look';
 import { accentTriple } from '@/themes';
 
@@ -162,7 +163,11 @@ describe('setup download page', () => {
       }
     }
     const first = style.match(/^:root (\{ --bg: .*\})$/m)![1];
-    expect(value(first, '--bg')).toBe(value(themes.find(([, theme]) => theme === FIRST_LOOK.theme)![2], '--kt-bg'));
+    expect(FIRST_LOOK).toEqual({ theme: 'exposure', accent: 'orange' });
+    expect(value(first, '--bg')).toBe(exposure.orange.page);
     expect(value(first, '--accent')).toBe(accentTriple(FIRST_LOOK.theme, FIRST_LOOK.accent)!.base);
+    // Exposure's own words are only for a first visit, because the other themes take theirs from :root
+    expect(value(first, '--text')).toBe('rgba(255, 255, 255, .85)');
+    expect(style).toContain(`\n:root:not([data-kt-theme]) { --text: ${EXPOSURE_TEXT}; }`);
   });
 });

@@ -4,7 +4,8 @@
 @font-face { font-family: 'KtAccent'; src: url('/brand/Lacquer-Regular.ttf') format('truetype'); font-display: swap; }
 
 /* What a first visit gets (src/first-look.ts) */
-:root { --bg: #333333; --accent: #E8962C; --accent-rgb: 232, 150, 44; --rail-text: #9a9a9a; --grain: url('/grain-a17.png'); --text: rgba(255, 255, 255, .85); --button: rgba(0, 0, 0, .35); --button-hover: rgba(10, 10, 12, .95); --script: 'Courier New', monospace; }
+:root { --bg: #1d120e; --accent: #f26727; --accent-rgb: 242, 103, 39; --rail-text: #c9b698; --grain: url('/grain-a17.png'); --text: rgba(255, 255, 255, .85); --button: rgba(0, 0, 0, .35); --button-hover: rgba(10, 10, 12, .95); --script: 'Courier New', monospace; }
+:root:not([data-kt-theme]) { --text: #f6ead8; }
 html[data-kt-theme='black'] { --bg: #161616; --accent: #0AFFE7; --accent-rgb: 10, 255, 231; --rail-text: #888888; --grain: url('/grain-a17-highlights.png'); }
 html[data-kt-theme='dark'] { --bg: #333333; --accent: #50AEE8; --accent-rgb: 80, 174, 232; --rail-text: #9a9a9a; --grain: url('/grain-a17.png'); }
 html[data-kt-theme='light'] { --bg: #e0e0e0; --accent: #24231C; --accent-rgb: 36, 35, 28; --rail-text: #2b2b2b; --grain: url('/grain-a14.png'); --ink: #5CC4FF; --text: rgba(0, 0, 0, .8); --button: rgba(36, 35, 28, .08); --button-hover: rgba(36, 35, 28, .16); }
