@@ -64,7 +64,9 @@ for (const { width, lang } of [
         const range = document.createRange();
         range.selectNodeContents(element);
         const lines = element.matches('.tc-title, .tc-desc') ? [...range.getClientRects()].filter(line => line.bottom <= element.getBoundingClientRect().bottom + 1) : [element.getBoundingClientRect()];
-        return lines.some(r => r.width && [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]].some(([x, y]) => !inside(x - box.left, y - box.top)));
+        // KillerSetup's picture has free room under its art, which its margin takes back
+        const free = element.matches('.home-setup-wm') ? -Number.parseFloat(getComputedStyle(element).marginBottom) : 0;
+        return lines.some(r => r.width && [[r.left, r.top], [r.right, r.top], [r.right, r.bottom - free], [r.left, r.bottom - free]].some(([x, y]) => !inside(x - box.left, y - box.top)));
       }).map(element => element.textContent || element.className.toString());
       // The KillerSetup row above the lists is a piece of its own
       const list = card.closest('.grid') ? [...document.querySelectorAll('.grid')].indexOf(card.closest('.grid')!) : -1;

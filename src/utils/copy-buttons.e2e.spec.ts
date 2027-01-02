@@ -44,16 +44,17 @@ test('Copy on a script\'s card is the colored button, Download beside it is gray
   expect((await copy.boundingBox())!.width).toBe(width);
 });
 
-test('in Trash Polka Copy is an outline in the accent', async ({ page }) => {
+test('in Trash Polka Copy is solid in the selection\'s colors', async ({ page }) => {
   await killerScripts(page, { theme: 'trashpolka' });
   await page.mouse.move(2, 2);
-  const outline = await page.locator('.ks-btn-copy').first().evaluate((button) => {
-    const accent = Object.assign(document.body.appendChild(document.createElement('i')), { style: 'color: var(--kt-accent)' });
-    const [edge, face, wants] = [getComputedStyle(button, '::after').backgroundColor, getComputedStyle(button, '::before').backgroundColor, getComputedStyle(accent).color];
-    accent.remove();
-    return { edge: edge === wants, face };
+  const [face, selection] = await page.locator('.ks-btn-copy').first().evaluate((button) => {
+    const piece = Object.assign(document.body.appendChild(document.createElement('i')), { style: 'background: var(--kt-selection)' });
+    const faces = [getComputedStyle(button, '::before').backgroundImage, getComputedStyle(piece).backgroundImage];
+    piece.remove();
+    return faces;
   });
-  expect(outline).toEqual({ edge: true, face: 'rgba(0, 0, 0, 0.55)' });
+  expect(selection).toContain('linear-gradient(');
+  expect(face).toBe(selection);
 });
 
 for (const [path, count] of [['/killer-modules', 2], ['/ascii-word-art', 1], ['/html-entities', 2], ['/og-meta-generator', 1], ['/roman-numeral-converter', 2], ['/text-to-binary', 2], ['/text-to-nato-alphabet', 1]] as const) {
