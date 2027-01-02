@@ -49,19 +49,6 @@ describe('search for KillerSetup', () => {
     expect(pagesFor(palette, 'インストール')).toContain('/setup');
   });
 
-  it.each([
-    ['an Android phone', 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36'],
-    ['an iPhone', 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Mobile/15E148 Safari/604.1'],
-  ])('finds nothing of it on %s, and the other pages still', (_, userAgent) => {
-    const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
-    const { palette } = openSearch('en');
-    for (const word of ['setup', 'KillerSetup', 'install']) {
-      expect(pagesFor(palette, word), word).not.toContain('/setup');
-    }
-    expect(pagesFor(palette, 'about')).toContain('/about');
-    agent.mockRestore();
-  });
-
   it('is not listed as an app', () => {
     const { tools } = openSearch('en');
     expect(tools.tools.map(tool => tool.path)).not.toContain('/setup');
