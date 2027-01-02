@@ -26,7 +26,7 @@ for (const width of [1280, 390]) {
   test(`the page fades only where there is more of it, at ${width}px`, async ({ page }) => {
     await open(page, '/port-protocol-reference', { width });
     await expect.poll(() => fades(page)).toEqual([0, 1]);
-    await scrollTo(page, 8);
+    await scrollTo(page, 32);
     await expect.poll(() => fades(page)).toEqual([0.5, 1]);
     await scrollTo(page, 300);
     await expect.poll(() => fades(page)).toEqual([1, 1]);
@@ -34,6 +34,26 @@ for (const width of [1280, 390]) {
     await expect.poll(() => fades(page)).toEqual([1, 0]);
   });
 }
+
+test('the fade is 64 pixels high, and an eighth of the pane in a low window', async ({ page }) => {
+  await open(page, '/port-protocol-reference');
+  const size = () => page.locator('.n-layout.content').evaluate(pane => Number.parseFloat(getComputedStyle(pane, '::after').getPropertyValue('--fade-size')));
+  await expect.poll(size).toBe(64);
+  await page.setViewportSize({ width: 1280, height: 380 });
+  const eighth = await page.locator('.n-layout.content > .n-layout-scroll-container').evaluate(scroller => Math.round(scroller.clientHeight / 8));
+  expect(eighth).toBeLessThan(64);
+  await expect.poll(size).toBe(eighth);
+});
+
+test('the fade is the pane\'s own paper, so it can\'t be seen where there is nothing on the page, exposure', async ({ page }) => {
+  await open(page, '/port-protocol-reference', { theme: 'exposure' });
+  await expect.poll(() => page.locator('html').evaluate(html => html.style.getPropertyValue('--kt-ex-page'))).toContain('url');
+  const [pane, ...fade] = await page.locator('.n-layout.content').evaluate(pane => [undefined, '::before', '::after'].map((side) => {
+    const { backgroundImage, backgroundColor, backgroundBlendMode, backgroundAttachment, backgroundSize } = getComputedStyle(pane, side);
+    return [backgroundImage, backgroundColor, backgroundBlendMode, backgroundAttachment, backgroundSize];
+  }));
+  expect(fade).toEqual([pane, pane]);
+});
 
 test('a page that fits has no fade', async ({ page }) => {
   await open(page, '/ip-lookup');

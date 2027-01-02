@@ -1,7 +1,7 @@
 import type { KtAccentKey } from '@/themes';
 import { exposure } from '@/exposure';
 
-// The print of a film's rim in the top bar and the row of film holes in the sidebar, ported from KillerUI
+// The print of a film's rim in the top and the bottom bar and the row of film holes in the sidebar, ported from KillerUI
 // (Controls/FilmCalm.cs, with its numbers). Both are only where nothing is read or clicked.
 
 export interface Box { left: number, right: number, top: number, bottom: number }
@@ -20,7 +20,7 @@ function hued(accent: KtAccentKey, color: number[], alpha: number) {
   return `fill="rgb(${fill.map(of => Math.round(bright * (1 - strong * (1 - (of - least) / spread)))).join(',')})" fill-opacity="${round(alpha / 255)}"`;
 }
 
-// ── The print in the top bar ──
+// ── The print in the bars ──
 
 const LEAST = 45;
 const MOST = 90;
@@ -34,6 +34,7 @@ const ARROW = 78.4;
 const NUMBER = 89.6;
 const CODE = 120;
 const CODE_WIDE = 44;
+const WHOLE = CODE + CODE_WIDE;
 const FILM_WIDE = 38.9;
 /** This site sets Killer Sans 10 percent larger. */
 const SET = 1.1;
@@ -43,7 +44,7 @@ const numberWide = (group: number) => NUMBER - ARROW + (group % 2 ? 15.6 : 9.3);
 interface Dark { from: number, to: number, before: number, after: number }
 
 /** Where the film is dark because something is there, and how far it fades at each side. */
-function darkIn(width: number, taken: Span[]) {
+function darkIn(width: number, taken: Span[], wanted: number) {
   const spans: Span[] = [];
   for (const [left, right] of [...taken].sort((a, b) => a[0] - b[0])) {
     const [from, to] = [Math.max(0, Math.floor(left) - 6), Math.min(width, Math.ceil(right) + 6)];
@@ -56,7 +57,11 @@ function darkIn(width: number, taken: Span[]) {
     }
   }
   const ends = spans.map(([from, to]) => [from < 2 * LEAST ? 0 : from, width - to < 2 * LEAST ? width : to]);
-  const soft = (free: number) => Math.max(LEAST, Math.min(MOST, free / 3));
+  // The fades are short where a whole group wouldn't fit between the long ones
+  const soft = (free: number) => {
+    const long = Math.max(LEAST, Math.min(MOST, free / 3));
+    return free - 1.5 * long < wanted ? LEAST : long;
+  };
   return ends.map(([from, to], i): Dark => ({
     from,
     to,
@@ -67,8 +72,9 @@ function darkIn(width: number, taken: Span[]) {
 
 /** The print for a bar, as the inside of an SVG. Its line is at `middle`. */
 export function edgePrint(accent: KtAccentKey, width: number, height: number, middle: number, taken: Span[]) {
-  const dark = darkIn(width, taken);
-  const size = height / BAR;
+  // The bottom bar is lower, and smaller letters couldn't be read there
+  const size = Math.max(1, height / BAR);
+  const dark = darkIn(width, taken, WHOLE * size);
   const clear = (x: number) => Math.min(1, ...dark.map(({ from, to, before, after }) => {
     const away = x < from ? (from - x) / before : x > to ? (x - to) / after : 0;
     return away >= 1 ? 1 : away * away * (3 - 2 * away);
@@ -84,6 +90,7 @@ export function edgePrint(accent: KtAccentKey, width: number, height: number, mi
     }
   };
   const words = (text: string, x: number, high: number, font: number, ink: string) => `<text x="${round(x)}" y="${high / 2}" font-size="${round(font / SET)}" ${ink}>${text}</text>`;
+  const name = (x: number, end: number) => put(x, FILM_WIDE, end, ink => words('KILLER 400', -0.7, 5.2, 10.4, ink(150)));
   const frame = (x: number, end: number) => {
     const text = `${21 + group % 16}${group % 2 ? 'A' : ''}`;
     put(x, numberWide(group), end, ink => `<path d="M0-4.8 7.2 0 0 4.8Z" ${ink(150)}/>${words(text, NUMBER - ARROW - 0.7, 6, 12, ink(170))}`);
@@ -112,17 +119,21 @@ export function edgePrint(accent: KtAccentKey, width: number, height: number, mi
     // The pieces begin where the film is nearly clear again
     const from = left ? left.to + 0.75 * left.after : 16;
     const to = right ? right.from - 0.75 * right.before : width - LIGHT;
-    // Where not even one group has room, the number with its arrow stands alone in the middle
-    if (to - from < (CODE + CODE_WIDE) * size) {
-      const x = (from + to - numberWide(group) * size) / 2;
-      if (x >= from) {
-        frame(x, to);
+    // Where not even one group has room, the name stands in the middle, with the number if that fits. Nothing stands there without the name.
+    if (to - from < WHOLE * size) {
+      const wide = [ARROW + numberWide(group), FILM_WIDE].find(wide => wide * size <= to - from);
+      if (wide) {
+        const x = (from + to - wide * size) / 2;
+        name(x, to);
+        if (wide > FILM_WIDE) {
+          frame(x + ARROW * size, to);
+        }
+        group++;
       }
-      group++;
       continue;
     }
     for (let x = from; x < to; x += GROUP * size, group++) {
-      put(x, FILM_WIDE, to, ink => words('KILLER 400', -0.7, 5.2, 10.4, ink(150)));
+      name(x, to);
       frame(x + ARROW * size, to);
       code(x + CODE * size, to);
     }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { KillerModule } from './killer-modules.data';
+import { titleColors } from '@/utils/title-colors';
 import { modules } from './killer-modules.data';
 
 const { t, te } = useI18n();
@@ -39,7 +40,7 @@ function openRepo(mod: KillerModule) {
       >
         <div class="kt-terminal-bar km-bar">
           <div class="km-heading">
-            <h2 class="km-title kt-heading">
+            <h2 class="km-title kt-heading" :style="titleColors(mod.name)">
               {{ mod.name }}
             </h2>
             <span v-if="mod.expansion" class="km-expansion">{{ mod.expansion }}</span>

@@ -13,7 +13,7 @@ const footerLeft = computed(() => (isMenuCollapsed.value || isSmallScreen.value 
 
 // The page fades out at an edge of the pane while more of it lies past that edge. The fade comes and goes over its own
 // height, so nothing jumps when the page starts to move.
-const FADE = 16;
+const FADE = 64;
 const contentEl = ref<{ $el: HTMLElement } | null>(null);
 let scroller: HTMLElement | null = null;
 let resizeObs: ResizeObserver | null = null;
@@ -25,9 +25,12 @@ function updateFades() {
   }
   const above = scroller.scrollTop;
   const below = scroller.scrollHeight - scroller.clientHeight - above;
+  // A low window keeps most of its height to read in
+  const size = Math.min(FADE, Math.round(scroller.clientHeight / 8)) || FADE;
   const values = {
-    '--fade-top': above > 0.5 ? Math.min(above / FADE, 1).toFixed(2) : '0',
-    '--fade-foot': below > 0.5 ? Math.min(below / FADE, 1).toFixed(2) : '0',
+    '--fade-size': `${size}px`,
+    '--fade-top': above > 0.5 ? Math.min(above / size, 1).toFixed(2) : '0',
+    '--fade-foot': below > 0.5 ? Math.min(below / size, 1).toFixed(2) : '0',
     '--fade-bar': `${scroller.offsetWidth - scroller.clientWidth}px`,
   };
   for (const [name, value] of Object.entries(values)) {
@@ -166,7 +169,7 @@ onBeforeUnmount(() => {
     padding: 8px;
     scrollbar-gutter: stable;
     /* What is scrolled to never stops inside a fade */
-    scroll-padding-block: 16px;
+    scroll-padding-block: var(--fade-size, 64PX);
 
     @media (max-width: 640px) {
       padding: 12px 6px;
@@ -249,27 +252,29 @@ onBeforeUnmount(() => {
    the pane's. The scroll bar stays free. */
 .content::before,
 .content::after {
-  --fade-size: 16PX;
+  /* From the edge inward. It starts and ends softly, and right at the edge nothing of the page is left. */
+  --fade: #000, rgb(0 0 0 / 97%) calc(var(--fade-size, 64PX) * 0.1), rgb(0 0 0 / 84%) calc(var(--fade-size, 64PX) * 0.25), rgb(0 0 0 / 50%) calc(var(--fade-size, 64PX) * 0.5), rgb(0 0 0 / 16%) calc(var(--fade-size, 64PX) * 0.75), rgb(0 0 0 / 3%) calc(var(--fade-size, 64PX) * 0.9), transparent var(--fade-size, 64PX);
   content: '';
   position: absolute;
   z-index: 5;
   inset: 0;
   background: inherit;
+  background-blend-mode: inherit;
   pointer-events: none;
 }
 .content::before {
-  clip-path: inset(0 var(--fade-bar, 0px) calc(100% - var(--fade-size)) 0);
-  mask-image: linear-gradient(to bottom, #000, transparent var(--fade-size));
+  clip-path: inset(0 var(--fade-bar, 0px) calc(100% - var(--fade-size, 64PX)) 0);
+  mask-image: linear-gradient(to bottom, var(--fade));
   opacity: var(--fade-top, 0);
 }
 .content::after {
-  clip-path: inset(calc(100% - var(--fade-size)) var(--fade-bar, 0px) 0 0);
-  mask-image: linear-gradient(to top, #000, transparent var(--fade-size));
+  clip-path: inset(calc(100% - var(--fade-size, 64PX)) var(--fade-bar, 0px) 0 0);
+  mask-image: linear-gradient(to top, var(--fade));
   opacity: var(--fade-foot, 0);
 }
 /* The scroll bar is on the left */
-:global(html[dir='rtl'] .n-layout.content::before) { clip-path: inset(0 0 calc(100% - var(--fade-size)) var(--fade-bar, 0px)); }
-:global(html[dir='rtl'] .n-layout.content::after) { clip-path: inset(calc(100% - var(--fade-size)) 0 0 var(--fade-bar, 0px)); }
+:global(html[dir='rtl'] .n-layout.content::before) { clip-path: inset(0 0 calc(100% - var(--fade-size, 64PX)) var(--fade-bar, 0px)); }
+:global(html[dir='rtl'] .n-layout.content::after) { clip-path: inset(calc(100% - var(--fade-size, 64PX)) 0 0 var(--fade-bar, 0px)); }
 
 html:not(.dark) .content {
   box-shadow: 0 0 16px 1px rgba(0, 0, 0, 0.26);

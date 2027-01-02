@@ -32,16 +32,19 @@ function film(page: Page, bar: string) {
 
 test('exposure has all of its film pictures', async ({ page }) => {
   await open(page, 1280);
-  for (const surface of ['page', 'chrome', 'film', 'crack']) {
+  for (const surface of ['page', 'chrome', 'crack']) {
     await expect.poll(() => page.locator('html').evaluate((html, surface) => html.style.getPropertyValue(`--kt-ex-${surface}`), surface)).toContain('/brand/ex-');
   }
 });
 
-for (const [width, lang] of [[1280, 'en'], [1600, 'de'], [1600, 'ar']] as const) {
+for (const [width, lang] of [[1255, 'en'], [1600, 'de'], [1600, 'ar']] as const) {
   test(`the edge print and the film holes stay clear of everything that is read or clicked, ${width} px, ${lang}`, async ({ page }) => {
     await open(page, width, lang);
-    for (const bar of ['.kt-titlebar-shell', '#kt-sider']) {
+    for (const bar of ['.kt-titlebar-shell', '.kt-statusbar', '#kt-sider']) {
       await expect.poll(async () => (await film(page, bar)).count, bar).toBeGreaterThan(0);
+      if (bar !== '#kt-sider') {
+        await expect(page.locator(`${bar} .kt-film [data-piece]`).first()).toHaveText('KILLER 400');
+      }
       await expect.poll(async () => (await film(page, bar)).touching, bar).toBe(0);
     }
     // Also after the list has moved

@@ -2,11 +2,11 @@ import type { Box } from './exposure-print';
 import type { KtAccentKey } from '@/themes';
 import { edgePrint, filmHoles } from './exposure-print';
 
-// Exposure's film, as finished pictures in public/brand: the page's and the bars' in the accent's color, the strip with the
-// sprocket holes for the bottom bar, and the cracked lens that all accents share. The page has its plain dark color until a
-// picture is here and decoded. The light leaks are drawn in kt-exposure.css, so they follow the window's size. The top bar
-// has a film's print and the sidebar a row of holes, both drawn in exposure-print.ts.
-const SURFACES = ['page', 'chrome', 'film'] as const;
+// Exposure's film, as finished pictures in public/brand: the page's and the bars' in the accent's color, and the
+// cracked lens that all accents share. The page has its plain color until a picture is here and decoded. The light leaks are
+// drawn in kt-exposure.css, so they follow the window's size. The top and the bottom bar have a film's print and the sidebar
+// a row of holes, both drawn in exposure-print.ts.
+const SURFACES = ['page', 'chrome'] as const;
 const TRIES = 5;
 
 const names = (accent: string) => [...SURFACES.map(surface => [surface, `${surface}-${accent}`]), ['crack', 'crack']];
@@ -36,25 +36,6 @@ async function bring(surface: string, name: string, accent: KtAccentKey, tries =
   }
 }
 
-const SOFT = 60;
-const AWAY = 12;
-const LEAST = 170;
-
-/** The film's mask for a bar: clear in its free space, and gone before everything that is read or clicked there. */
-export function filmMask(width: number, taken: [from: number, to: number][]) {
-  const stops = ['transparent 0'];
-  let from = 0;
-  for (const [left, right] of [...taken].sort((a, b) => a[0] - b[0]).concat([[width, width]])) {
-    if (left - from >= LEAST) {
-      const soft = Math.min(SOFT, (left - from) / 3);
-      const at = [from + AWAY, from + AWAY + soft, left - AWAY - soft, left - AWAY].map(Math.round);
-      stops.push(`transparent ${at[0]}px`, `#000 ${at[1]}px`, `#000 ${at[2]}px`, `transparent ${at[3]}px`);
-    }
-    from = Math.max(from, right);
-  }
-  return `linear-gradient(to right, ${stops.join(', ')}, transparent 100%)`;
-}
-
 /** Where a bar has words, icons and buttons, from its own corner. What hangs under the bar or lies over the page doesn't count. */
 function takenIn(bar: Element) {
   const { left, top } = bar.getBoundingClientRect();
@@ -66,9 +47,9 @@ function takenIn(bar: Element) {
       range.selectNodeContents(node);
       add(range.getClientRects());
     }
-    else if (node instanceof Element && !/absolute|fixed/.test(getComputedStyle(node).position)) {
+    else if (node instanceof Element && (node.matches('.kt-grip') || !/absolute|fixed/.test(getComputedStyle(node).position))) {
       // A button is taken as a whole, and the sidebar's links only where their words are
-      if (node.matches('img, svg, button, .kt-titlebar-shell a, .kt-statusbar a')) {
+      if (node.matches('img, svg, button, .kt-grip, .kt-titlebar-shell a, .kt-statusbar a')) {
         add([node.getBoundingClientRect()]);
       }
       else {
@@ -141,9 +122,7 @@ function later() {
       return;
     }
     // Everything is measured before anything is changed
-    const masks = all(FOOT).map(bar => [bar, filmMask(bar.getBoundingClientRect().width, spans(takenIn(bar)))] as const);
-    const drawings = [...all(BAR).map(bar => [bar, printFor(bar)] as const), ...all(SIDE).map(side => [side, holesFor(side)] as const)];
-    masks.forEach(([bar, mask]) => bar.style.setProperty('--kt-ex-free', mask));
+    const drawings = [...all(`${BAR}, ${FOOT}`).map(bar => [bar, printFor(bar)] as const), ...all(SIDE).map(side => [side, holesFor(side)] as const)];
     drawings.forEach(([on, drawing]) => lay(on, drawing));
   });
 }

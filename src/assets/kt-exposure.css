@@ -2,7 +2,7 @@
    The accent colors the whole window. Its surfaces are in src/exposure.ts, and the
    build writes them in here. The film comes as finished pictures (public/brand/ex-*,
    the same as on the landing pages), and utils/exposure-film.ts puts them in
-   --kt-ex-page, -chrome, -film and -crack when they are loaded. The light leaks are
+   --kt-ex-page, -chrome and -crack when they are loaded. The light leaks are
    drawn here, so they follow the window's size: the numbers are the landing pages'.
    The paper of the gray buttons and of the table headers, and
    Delete are the same in every accent. */
@@ -16,8 +16,10 @@ html[data-kt-theme='exposure'] {
   --kt-rail-text: #c9b698;
   --kt-grain-img: url('/grain-a17.png');
   --kt-paper: #c2b397;
-  /* Cards are the menus' color in the other themes, which is darker than this page already is. The film shows through a little. */
+  /* Fields and boxes on the page. The film shows through a little. */
   --kt-term-bg: color-mix(in srgb, var(--kt-panel) 78%, transparent);
+  /* Cards are nearly black, with a hint of the accent, and no film shows through */
+  --kt-ex-card: color-mix(in srgb, var(--kt-panel) 22%, #000);
   --kt-ex-size: max(1600PX, 100vw, 178vh) auto;
   --kt-ex-at: 0PX;
   /* The crack's width. It starts at the window's right edge, a little under the middle. */
@@ -62,6 +64,7 @@ html[data-kt-theme='exposure']:not([dir='rtl']) #kt-sider {
   html[data-kt-theme='exposure']:not([dir='rtl']) #kt-sider { --kt-ex-light: none; }
 }
 /* The light goes over the pane's side without the pane's edge or shadow in it */
+html[data-kt-theme='exposure'] .n-layout.content { --kt-pane-line: var(--kt-ex-pane-edge) var(--kt-edge-dark) var(--kt-edge-dark) var(--kt-ex-pane-edge); }
 html[data-kt-theme='exposure']:not([dir='rtl']) .n-layout.content {
   border-right-color: transparent;
   clip-path: inset(-30PX 0 -30PX -30PX);
@@ -78,7 +81,15 @@ html[data-kt-theme='exposure'][data-kt-theme] .tgrp.tgrp-open {
   background: var(--kt-grain-img, none) 0 0 / 256px 256px repeat, linear-gradient(color-mix(in srgb, var(--kt-modal) 78%, transparent) 0 0), var(--kt-ex-page, none) var(--kt-ex-at) 0 /var(--kt-ex-size) no-repeat var(--kt-modal) !important;
 }
 
-/* The print in the top bar and the holes in the sidebar, drawn by utils/exposure-print.ts. They lie behind everything there. */
+/* Only the cards are darker, with the open tab of one. What lies in a card keeps the color it had on the lighter card:
+   the panel's own, which that card was. Both rules count less than the color of a card under the pointer. */
+:where(html[data-kt-theme='exposure']) :is(.kt-cut-card, .kt-tab, .ehp-auth-entry, :is(.kt-card, .kt-terminal, .n-card):not(.kt-cut-face)):where(:not(.setup-tabs *)) { --kt-term-bg: var(--kt-ex-card); }
+:where(html[data-kt-theme='exposure'] :is(.kt-card, .kt-terminal, .n-card) > :not(.kt-cut-face, .ehp-auth-entry)) { --kt-term-bg: var(--kt-panel); --cut-under: var(--kt-panel); }
+
+/* A switch is as dark as the fields */
+html[data-kt-theme='exposure'] .kt-switch { background-color: var(--kt-input); }
+
+/* The print in the top and the bottom bar and the holes in the sidebar, drawn by utils/exposure-print.ts. They lie behind everything there. */
 html[data-kt-theme='exposure'] .kt-film {
   position: absolute;
   z-index: 0;
@@ -96,16 +107,6 @@ html[data-kt-theme='exposure'] .kt-film {
   html[data-kt-theme='exposure'][data-kt-theme] #kt-sider :is(.n-scrollbar, .n-scrollbar-container, .n-scrollbar-content) { background: none !important; }
 }
 
-/* The strip with the sprocket holes along the bottom bar. --kt-ex-free leaves it only where there is nothing to read or to click. */
-html[data-kt-theme='exposure'] .kt-statusbar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--kt-ex-film, none) center / auto 100% repeat-x;
-  -webkit-mask: var(--kt-ex-free, linear-gradient(transparent 0 0));
-  mask: var(--kt-ex-free, linear-gradient(transparent 0 0));
-  pointer-events: none;
-}
 /* The text and the grip at the right of the bar stand clear of the light */
 html[data-kt-theme='exposure'] .kt-statusbar { padding-right: 34px; }
 html[data-kt-theme='exposure'] .kt-statusbar .kt-grip { right: 22px; }
@@ -127,7 +128,7 @@ html[data-kt-theme='exposure'] .kt-statusbar .kt-grip { right: 22px; }
 
 /* ── Headings: the accents are dark here, so the letters on the marker stroke are light ── */
 html[data-kt-theme='exposure'] { --marker-ink: var(--kt-accent-sel); }
-html[data-kt-theme='exposure'] [data-marker][data-marker][data-marker] { color: #f6ead6 !important; }
+html[data-kt-theme='exposure'] [data-marker][data-marker][data-marker] { color: var(--marker-words, #f6ead6) !important; }
 
 /* ── Paper: the gray buttons and the headers of tables ── */
 html[data-kt-theme='exposure'] .kt-cut-gray {
@@ -140,6 +141,5 @@ html[data-kt-theme='exposure'] .kt-head.kt-head {
 }
 
 @media (forced-colors: active) {
-  html[data-kt-theme='exposure'] .kt-statusbar::before { content: none; }
   html[data-kt-theme='exposure'] .kt-film { display: none; }
 }

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { titleColors } from '@/utils/title-colors';
+
 const { t, locale } = useI18n();
 
 const scripts = ref<{ name: string, download_url: string }[]>([]);
@@ -76,30 +78,6 @@ function downloadScript(script: { name: string, download_url: string }) {
   window.open(script.download_url, '_blank', 'noopener');
 }
 
-// The strokes behind the names are in each script's main console color, as on thekiller.net (its assets/js/software.js
-// and data/software.yaml). A script that isn't here has the theme's color.
-const INKS: Record<string, string> = {
-  AMORT: '#2ec9c9',
-  BEAM: '#2a8a8a',
-  BERET: '#e8485a',
-  DEBLOAT: '#a83240',
-  DEFEND: '#2ec9c9',
-  DEPOT: '#a83240',
-  FACTS: '#3fbf6f',
-  MACE: '#e8485a',
-  ODD: '#c56ce0',
-  ORCA: '#2ec9c9',
-  PEEK: '#4f7fe8',
-  PRINT: '#1f8a4c',
-  PRUNE: '#1f8a4c',
-  SHADE: '#2ec9c9',
-  STARE: '#c56ce0',
-  TICK: '#1f8a4c',
-  URT: '#3fbf6f',
-  VITALS: '#3fbf6f',
-  WURSA: '#e8485a',
-};
-
 // The copy button steps down per card so the header never overflows: icon and "Copy Command",
 // then icon and "Copy", then the bare icon. Each card measures its own header, so a long acronym
 // (DEBLOAT) drops a step before a short one (OPP) does.
@@ -166,7 +144,7 @@ onBeforeUnmount(() => fitObserver?.disconnect());
           class="kt-terminal ks-card"
         >
           <div class="kt-terminal-bar ks-bar">
-            <h2 class="ks-acronym kt-heading" :style="{ '--marker-ink': INKS[acronym(script.name)] }">
+            <h2 class="ks-acronym kt-heading" :style="titleColors(acronym(script.name))">
               {{ acronym(script.name) }}
             </h2>
             <div class="ks-actions">

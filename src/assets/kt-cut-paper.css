@@ -16,14 +16,15 @@ html [data-marker][data-marker][data-marker] {
   position: relative;
   /* Keeps the stroke above the card and below the words */
   isolation: isolate;
-  color: #000 !important;
+  /* A title with colors of its own sets --marker-ink and --marker-words on itself (utils/title-colors.ts), and no theme changes them */
+  color: var(--marker-words, #000) !important;
   opacity: 1;
   filter: none;
   text-shadow: none !important;
   -webkit-text-stroke: 0;
 }
 html[data-kt-theme='light'] [data-marker][data-marker][data-marker] {
-  color: #24231C !important;
+  color: var(--marker-words, #24231C) !important;
 }
 [data-marker]::before {
   content: '';

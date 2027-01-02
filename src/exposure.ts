@@ -36,6 +36,14 @@ export const exposure: Record<KtAccentKey, Look> = {
 /** Rust is what people get who pick Exposure for the first time. */
 export const EXPOSURE_ACCENT: KtAccentKey = 'orange';
 
+/** The light edge of the pane: gray with a touch of the accent, and as bright in every accent as the gray alone. */
+export function paneEdge(accent: KtAccentKey) {
+  const [GRAY, TOUCH, STRONG] = [187, 0.38, 0.35];
+  const [r, g, b] = [1, 3, 5].map(at => Number.parseInt(exposure[accent].bright.slice(at, at + 2), 16));
+  const bright = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return `rgb(${[r, g, b].map(value => Math.round(GRAY + TOUCH * (value - bright))).join(' ')} / ${STRONG * 100}%)`;
+}
+
 /** The colors of the page in every accent, for the stylesheet. */
 export function exposureRules() {
   return Object.entries(exposure).map(([accent, { bright, pressed, marker, page, bars, surface, menu, edge, menuHover }]) => {
@@ -52,6 +60,7 @@ export function exposureRules() {
   --kt-accent-2: ${pressed};
   --kt-accent-sel: ${marker};
   --kt-accent-rgb: ${rgb};
+  --kt-ex-pane-edge: ${paneEdge(accent as KtAccentKey)};
 }`;
   }).join('\n');
 }
